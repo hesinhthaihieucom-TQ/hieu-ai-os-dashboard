@@ -536,6 +536,10 @@
     var qr = 'https://img.vietqr.io/image/' + BANK.code + '-' + BANK.account + '-compact2.png?amount=' + AMOUNT + '&addInfo=' + encodeURIComponent(content) + '&accountName=' + encodeURIComponent(BANK.accountName);
     $('regWrap').hidden = true;
     var w = $('payWrap'); w.hidden = false; w.innerHTML = '';
+    // Có người sửa/xoá nội dung CK nên ngân hàng không báo về hệ thống → không hiện link Zalo, không có email quà tặng. Nhắc to ngay đầu khối.
+    var warn = document.createElement('div'); warn.className = 'lp-need'; warn.style.cssText = 'margin-bottom:14px;font-weight:700;border:2px solid #e8590c;';
+    warn.innerHTML = '⚠️ QUAN TRỌNG: Bạn phải <u>copy đúng nội dung chuyển khoản</u> bên dưới (<span style="white-space:nowrap">' + content + '</span>), không sửa, không xoá. Sai nội dung thì hệ thống không nhận được, bạn sẽ <u>không thấy link nhóm Zalo và không nhận được email quà tặng</u>.';
+    w.appendChild(warn);
     var c = document.createElement('div'); c.style.textAlign = 'center';
     var img = document.createElement('img'); img.src = qr; img.alt = 'Mã VietQR VietinBank'; img.style.cssText = 'max-width:260px;width:100%;border-radius:12px;border:1px solid var(--line)';
     c.appendChild(img); w.appendChild(c);
@@ -551,7 +555,7 @@
     });
     w.appendChild(box);
     var note = document.createElement('div'); note.className = 'lp-shot-cap'; note.style.marginTop = '14px';
-    note.textContent = 'Giữ nguyên nội dung CK. Chuyển xong, trang này tự nhận và hiện nút vào nhóm Zalo của buổi (thường trong vài chục giây). Cứ giữ trang mở.';
+    note.textContent = 'Đã lỡ sửa nội dung CK? Nhắn Zalo cho Quỳnh kèm ảnh biên lai để được xác nhận tay. Chuyển đúng nội dung xong, trang này tự nhận và hiện nút vào nhóm Zalo của buổi (thường trong vài chục giây). Cứ giữ trang mở.';
     w.appendChild(note);
     var z = document.createElement('a'); z.className = 'lp-cta'; z.style.cssText = 'display:block;text-align:center;margin-top:14px'; z.target = '_blank'; z.rel = 'noopener';
     z.href = 'https://zalo.me/0866849193'; z.textContent = 'Chưa thấy cập nhật? Nhắn Zalo cho Quỳnh →'; w.appendChild(z);
