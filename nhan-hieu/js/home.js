@@ -10,13 +10,20 @@
 // group:'once' — làm 1 lần duy nhất, KHÔNG lặp lại mỗi tuần. group:'weekly' — 3 bước còn lại mới
 // thật sự lặp lại mỗi khi sản xuất content mới.
 const STEPS = [
-  { key:'dinh-vi', label:'Định Vị', group:'once', why:'Nền tảng cho mọi bước sau — trục nội dung, chân dung khách hàng, giọng văn AI dùng lại xuyên suốt đều lấy từ đây. Không cần trả lời hết 16 câu ngay lần đầu — trả lời 3 câu đầu (lĩnh vực/mục tiêu/vấn đề) là đủ để bấm "Xem kết quả ngay", phần còn lại bổ sung dần sau bằng nút "✏️ Sửa" ở từng mục, miễn phí.' },
-  { key:'sua-kenh', label:'Sửa Kênh khớp định vị', group:'once', why:'Đồng bộ ảnh đại diện/ảnh bìa/bio khớp với định vị vừa chốt. Chỉ cần làm 1 lần, nhưng nên làm trước khi đẩy content ra ngoài — bài viral kéo người lạ vào trang mà kênh chưa khớp định vị thì phí mất khách.' },
-  { key:'lich-dang', label:'Lịch Đăng Bài → AI gợi ý lịch tuần', group:'weekly', why:'Lên khung trục nội dung + định dạng cho cả 7 ngày TRƯỚC khi viết bất kỳ bài nào — tránh viết lan man rồi không biết nhét vào đâu. Nhập mục tiêu tuần này (ra mắt sản phẩm, tăng follow...) để AI ưu tiên đúng chỗ.' },
-  { key:'viet-content', label:'Viết từng ô lịch từ Kho Content/Kho Hook', group:'weekly', why:'Ô nào AI đã khớp sẵn 1 bài bạn từng viết — Chấm Điểm Content/Hook nhanh trước khi dùng (1 lượt) để chắc bài đủ chuẩn trước khi lên lịch thật. Ô chưa có bài — bấm "Chọn bài mẫu đúng trục" vào Kho Content/Kho Hook đúng trục để viết; nếu vừa thấy 1 bài viral ở nơi khác thì qua Tái Chế Content Viral thay vì viết từ đầu.' },
-  { key:'day-bai', label:'Đẩy Bài khi bài đạt view tốt', group:'weekly', why:'Gợi ý mốc trên 1000 view. App cũng tự nhắc theo giờ (3h/6h/24h sau khi đăng) để không quên vào kiểm tra — 2 cái bổ trợ nhau, đừng bỏ qua bước này vì đây là lúc tối ưu hoá đúng bài đang viral, không phải lúc để yên.' },
+  { key:'dinh-vi', label:'Định Vị', roadmapLabel:'Định Vị', time:'~15 phút', group:'once', why:'Nền tảng cho mọi bước sau — trục nội dung, chân dung khách hàng, giọng văn AI dùng lại xuyên suốt đều lấy từ đây. Không cần trả lời hết 16 câu ngay lần đầu — trả lời 3 câu đầu (lĩnh vực/mục tiêu/vấn đề) là đủ để bấm "Xem kết quả ngay", phần còn lại bổ sung dần sau bằng nút "✏️ Sửa" ở từng mục, miễn phí.' },
+  { key:'sua-kenh', label:'Sửa Kênh khớp định vị', roadmapLabel:'Sửa Kênh', time:'~10 phút', group:'once', why:'Đồng bộ ảnh đại diện/ảnh bìa/bio khớp với định vị vừa chốt. Chỉ cần làm 1 lần, nhưng nên làm trước khi đẩy content ra ngoài — bài viral kéo người lạ vào trang mà kênh chưa khớp định vị thì phí mất khách.' },
+  { key:'lich-dang', label:'Lịch Đăng Bài → AI gợi ý lịch tuần', roadmapLabel:'Lên Lịch', time:'~5 phút/tuần', group:'weekly', why:'Lên khung trục nội dung + định dạng cho cả 7 ngày TRƯỚC khi viết bất kỳ bài nào — tránh viết lan man rồi không biết nhét vào đâu. Nhập mục tiêu tuần này (ra mắt sản phẩm, tăng follow...) để AI ưu tiên đúng chỗ.' },
+  { key:'viet-content', label:'Viết từng ô lịch từ Kho Content/Kho Hook', roadmapLabel:'Viết Content', time:'~20 phút/tuần', group:'weekly', why:'Ô nào AI đã khớp sẵn 1 bài bạn từng viết — Chấm Điểm Content/Hook nhanh trước khi dùng (1 lượt) để chắc bài đủ chuẩn trước khi lên lịch thật. Ô chưa có bài — bấm "Chọn bài mẫu đúng trục" vào Kho Content/Kho Hook đúng trục để viết; nếu vừa thấy 1 bài viral ở nơi khác thì qua Tái Chế Content Viral thay vì viết từ đầu.' },
+  { key:'day-bai', label:'Đẩy Bài khi bài đạt view tốt', roadmapLabel:'Đẩy Bài', time:'~5 phút/bài', group:'weekly', why:'Gợi ý mốc trên 1000 view. App cũng tự nhắc theo giờ (3h/6h/24h sau khi đăng) để không quên vào kiểm tra — 2 cái bổ trợ nhau, đừng bỏ qua bước này vì đây là lúc tối ưu hoá đúng bài đang viral, không phải lúc để yên.' },
 ];
 const STEP_GROUP_LABEL = { once:'Làm 1 lần đầu tiên (nền tảng)', weekly:'Lặp lại mỗi khi sản xuất content mới' };
+
+// So sánh "làm lung tung" vs "đi theo checklist" — học từ khối ✕/✓ của ladipage checklist-3-thang,
+// chị Quỳnh 2026-11-28: "chỗ nào có gì hay thì học hết".
+const WHY_FOLLOW_ORDER = [
+  { bad:'Mở app là viết content luôn, chưa định vị gì cả — viết xong không biết có đúng trục không.', good:'Đi đúng thứ tự checklist bên dưới — mục nào cũng dựa trên kết quả mục trước đó.' },
+  { bad:'Làm được vài hôm, bỏ dở, tuần sau quay lại không nhớ tới đâu rồi.', good:'Tiến trình tự lưu lại hết — quay lại vẫn còn nguyên, cứ thế đi tiếp.' },
+];
 
 // Icon minh hoạ cho từng bước — chị Quỳnh 2026-11-28: "thêm hình ảnh minh hoạ cho trực quan dễ nhìn
 // dễ học dễ làm", sau đó mở rộng "làm hết" ra mọi màn — dùng chung bộ icon PAGE_ICON_SVG/pageIconHtml
@@ -152,14 +159,43 @@ function render(container, ctx){
     // ở app-shell.js) — đẩy mục Đánh giá lên NGAY SAU checklist thay vì để tít dưới cùng nơi ít ai
     // lướt tới, kèm luôn lời mời nâng cấp ngay bên dưới (theo yêu cầu chị Quỳnh 2026-08-24).
     const isProminent = !!AppState.pastReviewThreshold;
+    const doneCount = STEPS.filter(s=>state.done[s.key]).length;
+    const donePct = Math.round((doneCount/STEPS.length)*100);
     return `
       <div class="page-head">
         <h1>Chào mừng${name?` ${esc(name)}`:''} đến với Xây Nhân Hiệu 👋</h1>
         <p>Đây là nơi bạn đi qua từng bước để xây dựng thương hiệu cá nhân: định vị đúng trục nội dung, tối ưu kênh, để AI viết bài đều đặn theo đúng giọng văn của bạn, và lên lịch đăng không bị đứt quãng. Đi lần lượt theo checklist bên dưới nếu chưa biết bắt đầu từ đâu.</p>
       </div>
 
+      ${!state.loading && doneCount < STEPS.length ? `
+      <div class="vs-row" style="margin-bottom:20px;">
+        ${WHY_FOLLOW_ORDER.map(r=>`
+          <div class="vs-card bad"><span class="mark">✕</span><span>${esc(r.bad)}</span></div>
+          <div class="vs-card good"><span class="mark">✓</span><span>${esc(r.good)}</span></div>
+        `).join('')}
+      </div>` : ''}
+
       <div class="card">
         <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">📋 Quy trình dùng app hiệu quả nhất</h3>
+        ${!state.loading ? `
+        <div class="progress-bar-wrap">
+          <span>${donePct}%</span>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${donePct}%;"></div></div>
+          <span class="progress-bar-count">${doneCount}/${STEPS.length} bước</span>
+        </div>
+        <div class="roadmap">
+          ${STEPS.map((s,i)=>{
+            const isDone = state.done[s.key];
+            const isNext = i===nextIdx;
+            return `
+            <div class="roadmap-step ${isDone?'is-done':''} ${isNext?'is-next':''}">
+              <div class="roadmap-line"></div>
+              <div class="roadmap-dot">${isDone?'✓':(i+1)}</div>
+              <div class="roadmap-label">${esc(s.roadmapLabel)}</div>
+            </div>
+          `;}).join('')}
+        </div>
+        ` : ''}
         ${state.loading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div>` : STEPS.map((s,i)=>{
           const isDone = state.done[s.key];
           const isNext = i===nextIdx;
@@ -176,7 +212,7 @@ function render(container, ctx){
                 <span style="position:absolute;bottom:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink-soft);">${i+1}</span>
               </div>
               <div class="txt">
-                <b>${esc(s.label)}</b><br>
+                <b>${esc(s.label)}</b> <span class="time-chip">⏱ ${esc(s.time)}</span><br>
                 <span style="color:var(--ink-soft);font-size:14.5px;">${esc(s.why)}</span>
               </div>
             </div>

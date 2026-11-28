@@ -23,15 +23,18 @@ body{ background:var(--bg); }
 ::selection{ background:#FDBA74; color:#111827; }
 
 /* ---- Sidebar: viết lại cho nền SÁNG (bản gốc viết cứng màu cho nền tối, không dùng biến) ----
-   Quỳnh 2026-11-28: "các phần mục lục đang bị chìm quá" — bản đầu để badge số + viền sidebar quá
-   nhạt (gần như biến mất trên nền sáng), tăng tương phản lại cho rõ. */
-.sidebar{ border-right:1px solid var(--line); box-shadow:2px 0 14px rgba(17,24,39,.045); }
+   Quỳnh 2026-11-28: "các phần mục lục đang bị chìm quá" — bản tăng tương phản nhẹ lần 1 vẫn chưa đủ
+   (nền sidebar #FFFBF5 quá gần màu nền trang #FFF7ED/panel #FFFFFF, không tách lớp). Đổi hẳn nền
+   sidebar sang trắng tinh (khác màu nền kem của trang) + viền/bóng đậm hơn để tách lớp rõ, và badge
+   số dùng màu cam đậm (--accent-soft/--accent) thay vì xám trung tính cho mọi mục, không chỉ mục
+   đang chọn, để cả khối mục lục nổi bật thay vì chìm vào nền. */
+.sidebar{ background:#FFFFFF; border-right:1px solid rgba(17,24,39,.14); box-shadow:3px 0 20px rgba(17,24,39,.07); }
 .sidebar-brand small{ color:#9CA3AF; }
-.sidebar-item{ color:#374151; }
-.sidebar-item:hover{ background:rgba(234,88,12,.07); color:var(--ink); }
-.sidebar-item.active{ background:var(--accent-soft); color:var(--accent); font-weight:700; }
-.sidebar-item .num{ background:rgba(17,24,39,.08); color:#6B7280; font-weight:700; }
-.sidebar-item.active .num{ background:var(--accent); color:#fff; }
+.sidebar-item{ color:#1F2937; font-weight:500; }
+.sidebar-item:hover{ background:rgba(234,88,12,.08); color:var(--ink); }
+.sidebar-item.active{ background:var(--accent); color:#fff; font-weight:700; }
+.sidebar-item .num{ background:var(--accent-soft); color:var(--accent); font-weight:700; }
+.sidebar-item.active .num{ background:#fff; color:var(--accent); }
 .sidebar-foot{ color:#9CA3AF; border-top-color:var(--line); }
 .sidebar-foot .signout{ color:#6B7280; }
 .sidebar-foot .signout:hover{ color:var(--accent); }
