@@ -66,6 +66,14 @@ ul.tk li.on::before{ background:var(--ok); border-color:var(--ok); content:"✓"
 .tag{ display:inline-block; font-size:12.5px; font-weight:800; border-radius:999px; padding:1px 9px; margin-right:6px; }
 .tag.obs{ background:#DCFCE7; color:#14532D; } .tag.sug{ background:#FEF3C7; color:#78350F; }
 .fmtgrid{ display:grid; gap:12px; }
+ol.steps{ list-style:none; padding:0; margin:8px 0; counter-reset:st; }
+ol.steps li{ counter-increment:st; position:relative; padding:8px 10px 8px 52px; margin:8px 0; background:#FFF7ED; border:1px solid var(--line); border-radius:14px; min-height:48px; }
+ol.steps li:before{ content:counter(st); position:absolute; left:10px; top:8px; width:32px; height:32px; border-radius:50%; background:var(--brand); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+ol.steps.bad li{ background:#FEF2F2; border-color:#FECACA; } ol.steps.bad li:before{ content:'✕'; background:#DC2626; }
+.appimg{ width:100%; max-width:300px; border-radius:12px; border:1px solid var(--line); display:block; margin:8px 0; }
+.jump{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .jump a{ font-size:14px; font-weight:700; background:var(--soft); color:#9A3412; border-radius:999px; padding:5px 11px; text-decoration:none; }
+a.shop{ display:inline-block; background:var(--brand); color:#fff !important; font-weight:800; border-radius:999px; padding:5px 12px; text-decoration:none; font-size:14px; }
+.flash{ outline:3px solid var(--brand); transition:outline .3s; }
 ul.pl{ padding-left:20px; } ul.pl li{ margin:3px 0; }
 .days{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:8px; }
 .dchip{ border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:9px 0; text-align:center; font-weight:800; font-size:15px; cursor:pointer; color:var(--ink); }
@@ -149,7 +157,9 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function linkify(s){
-    return esc(s).replace(/\{\{([A-Z0-9_]+)\|([^}]+)\}\}/g, function(_, k, t){
+    return esc(s).replace(/\{\{([A-Za-z0-9_:\-]+)\|([^}]+)\}\}/g, function(_, k, t){
+      if(k.indexOf('FMT:') === 0) return '<a href="#" data-go="fmt-'+k.slice(4)+'">'+t+'</a>';
+      if(k.indexOf('TAB:') === 0) return '<a href="#" data-go="tab-'+k.slice(4)+'">'+t+'</a>';
       var u = LINKS[k]; if(!u) return t;
       var ext = /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
       return '<a href="'+esc(u)+'"'+ext+'>'+t+'</a>';
@@ -178,15 +188,24 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     return out;
   }
   var AXISNAME = { A:'Hôn nhân, gia đình', B:'Phụ nữ sống cho mình', C:'Da nói thật', D:'Chuyện nghề', INV:'Mời nhẹ' };
+  function stepsHtml(arr, bad){ return '<ol class="steps'+(bad?' bad':'')+'">'+arr.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol>'; }
   function frameHtml(fk){
     var f = FORMATS[fk]; if(!f) return '';
-    var h = '<div class="fr">'+(window.FRAMES && FRAMES[f.frame] ? FRAMES[f.frame] : '')+'</div>';
+    var h = '';
+    if(f.appId){ h += '<img class="appimg" loading="lazy" src="../../nhan-hieu/assets/formats/'+esc(f.appId)+'.jpg" alt="Ví dụ '+esc(f.name)+'">'; }
+    if(window.FRAMES && FRAMES[f.frame]){ h += '<div class="fr">'+FRAMES[f.frame]+'</div>'; }
     h += '<p><b>Khi dùng:</b> '+esc(f.khi)+'</p><p><b>Độ dài:</b> '+esc(f.do_dai)+'</p>';
-    h += '<p><b>Cách làm:</b></p><ul class="pl">'+f.cau_truc.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>';
-    h += '<p><b>Lỗi hay gặp:</b></p><ul class="pl">'+f.loi.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>';
-    if(f.loai === 'bai'){ h += '<p><b>Trước khi đăng (Bước 3, bộ 7 bước):</b></p><ul class="pl">'+POST_CHECK.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul><p class="small">'+esc(POST_OPEN)+'</p>'; }
+    h += '<p><b>Làm theo từng bước:</b></p>'+stepsHtml(f.cau_truc);
+    h += '<p><b>Đừng làm:</b></p>'+stepsHtml(f.loi, true);
+    if(f.loai === 'bai'){ h += '<p><b>Trước khi đăng (Bước 3, bộ 7 bước):</b></p>'+stepsHtml(POST_CHECK)+'<p class="small">'+esc(POST_OPEN)+'</p>'; }
+    else if(f.loai === 'live'){ h += '<p class="small"><b>Nhớ:</b> sau buổi live, cắt đoạn hay thành 1 Reel để dùng lại.</p>'; }
     else { h += '<p class="small"><b>Nhớ:</b> '+esc(ALBUM_RULE)+' Chỉ dùng nhạc miễn phí bản quyền, không dùng nhạc trend.</p>'; }
     return h;
+  }
+  function daysOf(fk){ var r = []; for(var i=0;i<MAINS.length;i++){ if(MAINS[i] && MAINS[i][0] === fk) r.push(i+1); } return r; }
+  function dayBtns(fk){
+    var d = daysOf(fk); if(!d.length) return '';
+    return '<p class="small"><b>Có trong lịch ở ngày:</b> '+d.map(function(n){ return '<a href="#" data-goday="'+n+'">'+n+'</a>'; }).join(', ')+'</p>';
   }
 
   /* ---------- Tick ---------- */
@@ -277,7 +296,7 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     var els = root.querySelectorAll('[data-k]');
     for(var i=0;i<els.length;i++){ (function(el){ el.onclick = function(e){
       if(e.target && e.target.getAttribute && e.target.getAttribute('data-more')){ el.classList.toggle('open'); e.target.textContent = el.classList.contains('open') ? 'Ẩn khung' : 'Xem khung và cách làm'; return; }
-      if(e.target && e.target.closest && e.target.closest('.more')) return;
+      if(e.target && e.target.closest && (e.target.closest('.more') || e.target.closest('a'))) return;
       toggle(el.getAttribute('data-k'), el); }; })(els[i]); }
   }
 
@@ -310,19 +329,22 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     h += '<div class="card"><h3>Mở bài yếu và mở bài mạnh</h3><div class="fr">'+FRAMES.hook+'</div></div>';
     h += '<div class="card"><h3>Nhịp đăng trong một ngày</h3><div class="fr">'+FRAMES.nhip+'</div></div>';
     var keys = Object.keys(FORMATS);
+    h += '<div class="card"><h3>Chọn nhanh một dạng</h3><div class="jump">'+keys.map(function(k){ return '<a href="#" data-go="fmt-'+k+'">'+esc(FORMATS[k].name)+'</a>'; }).join('')+'</div></div>';
     for(var i=0;i<keys.length;i++){
       var f = FORMATS[keys[i]];
-      h += '<div class="card"><h3>'+esc(f.name)+' <span class="chip">'+(f.loai==='reel'?'Reel':'Bài')+'</span></h3>'+frameHtml(keys[i])+'</div>';
+      h += '<div class="card" id="fmt-'+keys[i]+'"><h3>'+esc(f.name)+' <span class="chip">'+(f.loai==='reel'?'Reel':(f.loai==='live'?'Live':'Bài'))+'</span></h3>'+frameHtml(keys[i])+dayBtns(keys[i])+'</div>';
     }
     var HOP = { nen:['Nên làm','ok'], co_the:['Làm sau khi quen','info'], tranh:['Bỏ qua','warn'] };
-    h += '<div class="card"><h2>12 dạng content của app Xây Nhân Hiệu</h2><p class="sub">Lấy nguyên từ mục “12 Dạng Content” trong app, thêm nhận định dạng nào hợp với Hạnh (chủ spa, đề tài hôn nhân và phụ nữ).</p></div>';
+    h += '<div class="card"><h2>12 dạng content của app Xây Nhân Hiệu</h2><p class="sub">Lấy từ mục “12 Dạng Content” trong app, kèm nhận định dạng nào hợp với Hạnh. Cả 12 dạng đều đã chèn vào lịch 90 ngày.</p></div>';
     for(var j=0;j<APP_FORMATS.length;j++){
       var a = APP_FORMATS[j], hp = HOP[a.hop];
-      h += '<div class="card"><h3>'+esc(a.name)+' <span class="chip">'+hp[0]+'</span></h3>'
-         + '<img src="../../nhan-hieu/assets/formats/'+esc(a.id)+'.jpg" alt="Ví dụ '+esc(a.name)+'" loading="lazy" style="width:100%;max-width:260px;border-radius:10px;border:1px solid var(--line);margin:6px 0">'
+      var mine = Object.keys(FORMATS).filter(function(k){ return FORMATS[k].appId === a.id; });
+      h += '<div class="card" id="app-'+esc(a.id)+'"><h3>'+esc(a.name)+' <span class="chip">'+hp[0]+'</span></h3>'
+         + '<img class="appimg" loading="lazy" src="../../nhan-hieu/assets/formats/'+esc(a.id)+'.jpg" alt="Ví dụ '+esc(a.name)+'">'
          + '<p><b>Với Hạnh:</b> '+esc(a.vi_hanh)+'</p>'
+         + (mine.length ? '<p class="small"><b>Trong lịch gọi là:</b> '+mine.map(function(k){ return '<a href="#" data-go="fmt-'+k+'">'+esc(FORMATS[k].name)+'</a>'; }).join(', ')+'</p>' : '')
          + '<p><b>Bản chất:</b> '+esc(a.ban_chat)+'</p><p><b>Khi nào dùng:</b> '+esc(a.khi_nao_dung)+'</p>'
-         + '<p><b>Cách làm (theo app):</b></p><ul class="pl">'+a.cach_lam.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'
+         + '<p><b>Làm theo từng bước (theo app):</b></p>'+stepsHtml(a.cach_lam)
          + '<p class="small"><b>Ngành hợp:</b> '+esc(a.nganh_phu_hop.join('; '))+'. <b>Không hợp:</b> '+esc(a.nganh_khong_hop.join('; '))+'.</p>'
          + '<p class="small">'+esc(a.ket_luan)+'</p></div>';
     }
@@ -355,9 +377,9 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
 
   /* ---------- Đồ nghề / Kênh / Học ---------- */
   function renderGear(){
-    var h = '<div class="card"><h2>Đồ nghề tối thiểu, dưới 1 triệu</h2><p class="sub">Giá chỉ là mức tham khảo, kiểm tra lại khi mua. Đồ nào đã có thì bỏ qua.</p><table><tr><th>Món</th><th>Giá</th><th>Dùng để</th></tr>';
-    for(var i=0;i<GEAR.length;i++){ var g = GEAR[i]; h += '<tr><td><b>'+esc(g.n)+'</b>'+(g.must?' <span class="chip">nên có</span>':'')+'</td><td>'+esc(g.p)+'</td><td>'+esc(g.note)+'</td></tr>'; }
-    h += '</table><p class="small" style="margin-top:8px">Tổng khoảng 500–800k nếu mua đủ phần “nên có”. Mua trong tuần 1.</p></div>';
+    var h = '<div class="card"><h2>Đồ nghề tối thiểu</h2><p class="sub">Xem giá thật ở link Shopee. Đồ nào đã có thì bỏ qua.</p><table><tr><th>Món</th><th>Giá</th><th>Dùng để</th></tr>';
+    for(var i=0;i<GEAR.length;i++){ var g = GEAR[i]; h += '<tr><td><b>'+esc(g.n)+'</b>'+(g.must?' <span class="chip">nên có</span>':'')+'</td><td>'+esc(g.p)+'</td><td>'+esc(g.note)+(g.u?'<br><a class="shop" href="'+esc(g.u)+'" target="_blank" rel="noopener sponsored">Mua ở Shopee</a>':'')+'</td></tr>'; }
+    h += '</table><p class="small" style="margin-top:8px">Mua trong tuần 1 các món “nên có”. Link Shopee là link giới thiệu của Quỳnh (mua qua link, Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi). Đây là những món Quỳnh đã dùng và giới thiệu.</p></div>';
     $('t-gear').innerHTML = h;
   }
   function renderCh(){
@@ -373,6 +395,17 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     $('t-learn').innerHTML = h;
   }
 
+  function flashEl(el){ el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1800); }
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-go],a[data-goday]') : null; if(!a) return;
+    e.preventDefault();
+    var dg = a.getAttribute('data-goday');
+    if(dg){ state.day = +dg; setTab('today'); window.scrollTo(0,0); return; }
+    var g = a.getAttribute('data-go');
+    if(g.indexOf('tab-') === 0){ setTab(g.slice(4)); window.scrollTo(0,0); return; }
+    setTab('fmt');
+    var el = document.getElementById(g); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); flashEl(el); }
+  });
   function setTab(t){
     state.tab = t;
     ['today','all','fmt','pos','gear','ch','learn'].forEach(function(k){ $('t-'+k).classList.toggle('hide', k !== t); });

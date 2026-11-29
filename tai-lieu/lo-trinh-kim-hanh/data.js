@@ -1009,3 +1009,117 @@ const WEEK_RHYTHM = [
 
 /* Quy tắc album và Reel, Bước 2 của bộ 7 bước */
 const ALBUM_RULE = 'Album: toàn ảnh HOẶC toàn Reels, tuyệt đối không trộn trong 1 album. Cần tối thiểu 3 Reels trong 90 ngày để đủ điều kiện kiếm tiền, mỗi tuần 1 Reel là dư.';
+
+
+/* ================= Bổ sung: chèn đủ 12 dạng content của app, link nhảy tới đúng mục, link mua đồ nghề ================= */
+
+/* Link nhảy vào từng bước của bộ 7 bước */
+for (var _b = 1; _b <= 7; _b++) LINKS['BC7_' + _b] = '../bo-cong-cu-7-buoc/#buoc-' + _b;
+
+/* Dạng bài thuộc 12 dạng của app: gắn id để lấy ảnh ví dụ và cách làm của app */
+FORMATS.anhchu.appId = 'text-anh-that';
+FORMATS.reelcanh.appId = 'text-video-that';
+FORMATS.reelchu.appId = 'text-video-that';
+FORMATS.reelcam.appId = 'video-ngoi-noi';
+FORMATS.reelspa.appId = 'pov';
+FORMATS.reelspa.name = 'Reel nghề spa (POV)';
+FORMATS.infographic.appId = 'take-note-ai';
+
+/* 7 dạng còn lại của app, chèn vào lịch 90 ngày */
+FORMATS.anhai = { name: 'Text trên ảnh AI', appId: 'text-anh-ai', loai: 'bai', do_dai: '1 ảnh + tiêu đề dưới 10 chữ',
+  khi: 'Bài triết lý về hôn nhân, phụ nữ cần một hình ẩn dụ. Không dùng cho bài về da (khách cần thấy người thật).',
+  cau_truc: ['Viết ra ẩn dụ trước (vd: “hôn nhân như cái cây, tưới mỗi ngày mới xanh”)', 'Tạo ảnh bằng Canva AI hoặc công cụ ảnh AI, mô tả đúng ẩn dụ đó', 'Đè tiêu đề ngắn, chữ to lên vùng trống của ảnh', 'Giữ cùng một phong cách màu cho cả loạt bài'],
+  loi: ['Ảnh đẹp nhưng không liên quan ý bài', 'Dùng cho bài về da hoặc ảnh khách'] };
+FORMATS.ghichu = { name: 'Ghi chú viết tay', appId: 'ghi-chu-viet-tay-ai', loai: 'bai', do_dai: '1 trang = 1 ý lớn, 3 đến 5 gạch đầu dòng',
+  khi: 'Checklist, các bước, mẹo da. Tạo cảm giác gần gũi như chị em chép cho nhau.',
+  cau_truc: ['Chọn 1 nội dung dạng checklist hoặc các bước', 'Tự viết tay ra giấy trắng rồi chụp (hoặc nhờ AI tạo ảnh kiểu sổ tay)', 'Chữ to, có mũi tên, gạch chân, nhiều khoảng trắng', 'Caption ngắn giải thích bên dưới'],
+  loi: ['Chữ nhỏ, chen chúc', 'Một trang nhồi nhiều ý'] };
+FORMATS.casestudy = { name: 'Case study (chứng minh)', appId: 'case-study', loai: 'bai', do_dai: '200 đến 300 chữ + ảnh (đã xin phép)',
+  khi: 'Khi cần bằng chứng cho người đang phân vân. Mỗi tháng làm 1 bài.',
+  cau_truc: ['Trả lời 4 câu: xuất phát điểm, đã đổi điều gì, điều gì tạo ra kết quả, người đọc học được gì', 'Kể theo trình tự trước và sau, nói NGUYÊN NHÂN chứ không chỉ khoe kết quả', 'Xin phép khách, che tên và mặt nếu cần', 'Kết bằng bài học áp dụng ngay, không cam kết kết quả'],
+  loi: ['Ghi “trị dứt điểm”, “cam kết hết”', 'Dùng ảnh khách khi chưa xin phép'] };
+FORMATS.vlog = { name: 'Vlog một ngày của chủ spa', appId: 'vlog', loai: 'reel', do_dai: '40 đến 60 giây',
+  khi: 'Cho người xem thấy con người và phong cách sống của Hạnh. Nặng công dựng nên mỗi tháng 1 bản.',
+  cau_truc: ['Chọn 1 thông điệp xuyên suốt (vd: “làm nghề chăm người mệt thế nào”)', 'Ghép 5 đến 6 lát cắt trong ngày: mở cửa, đón khách, giờ nghỉ, dọn tiệm, về nhà', 'Mỗi lát cắt 5 đến 8 giây, chữ ngắn có giờ', 'Cuối video là 1 bài học rút ra'],
+  loi: ['Quay mọi thứ không chủ đích', 'Không có bài học cuối, chỉ “hết một ngày”'] };
+FORMATS.livestream = { name: 'Livestream / mini Q&A', appId: 'livestream', loai: 'live', do_dai: '20 phút',
+  khi: 'Khi đã có nhóm chị em hỏi nhiều. Từ tháng 3 mỗi tuần 1 buổi nhỏ.',
+  cau_truc: ['Chuẩn bị 3 đến 5 câu chị em hay hỏi để mở đầu, tránh im lặng', 'Chia 30% Hạnh chia sẻ, 70% trả lời câu hỏi', 'Đọc tên người hỏi, trả lời từng người', 'Sau live, cắt đoạn hay thành 1 Reel hoặc 1 bài'],
+  loi: ['Biến live thành bài giảng một chiều', 'Bán hàng ngay trong live đầu'] };
+FORMATS.videoai = { name: 'Text trên video AI', appId: 'text-video-ai', loai: 'reel', do_dai: '15 đến 20 giây',
+  khi: 'Chỉ cho Reel triết lý hôn nhân, khi cần “hình dung ý tưởng”. Xen với video người thật.',
+  cau_truc: ['Viết 1 ẩn dụ ngắn (vd: “cây khô xanh lại khi được tưới”)', 'Tạo video AI minh họa đúng ẩn dụ đó', 'Thêm 1 dòng chữ và caption giải thích', 'Nhạc miễn phí bản quyền, nhỏ'],
+  loi: ['Lạm dụng, kênh mất người thật', 'Dùng cho bài về da'] };
+FORMATS.meme = { name: 'Bắt trend có góc nhìn', appId: 'meme-trend', loai: 'reel', do_dai: '10 đến 15 giây',
+  khi: 'Chỉ thử 1 lần ở tháng 2 để biết Reel nào hợp. Không dùng làm dạng chính.',
+  cau_truc: ['Chọn trend hợp giọng hài của Hạnh, bỏ trend không liên quan', 'Lồng góc nhìn của chủ spa vào trend, không bắt chước y nguyên', 'DÙNG GIỌNG NÓI CỦA MÌNH, không dùng nhạc trend (bộ 7 bước cấm)', 'Chỉ làm 1 lần để thử'],
+  loi: ['Dùng nhạc bản quyền hoặc nhạc trend', 'Trend lệch hẳn định vị'] };
+
+/* Chèn vào lịch: [ngày] = [dạng, chủ đề, góc triển khai, tiêu đề ngày] */
+var _OV = {
+  37: ['anhai', 'Triết lý phụ nữ', 'Ảnh AI minh họa một ẩn dụ về phụ nữ, chữ nổi bật', 'Ảnh AI triết lý phụ nữ'],
+  38: ['videoai', 'Hôn nhân: triết lý', 'Video AI minh họa “hôn nhân như cái cây”, một dòng chữ', 'Reel video AI triết lý'],
+  47: ['vlog', 'Một ngày của chủ spa', 'Ghép 5 đến 6 lát cắt có giờ, kết bằng 1 bài học', 'Vlog “Một ngày của chủ spa”'],
+  51: ['meme', 'Tiền bạc trong nhà', 'Một trend quen, nói lại bằng góc nhìn Hạnh, giọng của mình, không nhạc trend', 'Reel thử bắt trend 1 lần'],
+  60: ['casestudy', 'Một khách chăm da đều', 'Trước và sau, nguyên nhân vì sao đổi, bài học (đã xin phép)', 'Case study khách'],
+  67: ['ghichu', 'Da nói thật: 5 điều trước khi làm liệu trình', 'Viết tay 1 trang, chụp rõ', 'Ghi chú viết tay về da'],
+  70: ['livestream', 'Chị em hỏi, chị đáp', 'Live 20 phút, 3 đến 5 câu chị em hay hỏi', 'Livestream mini Q&A đầu tiên'],
+  75: ['casestudy', 'Khách quay lại sau vài tuần', 'Quá trình quan trọng hơn kết quả một đêm, xin phép khách', 'Case study khách quay lại'],
+  80: ['livestream', 'Ba bài chị em thích nhất', 'Live 20 phút, kể lại 3 bài và trả lời câu hỏi', 'Livestream mini Q&A thứ hai'],
+  83: ['vlog', 'Tổng kết 90 ngày', 'Vlog 3 tháng, ghép các lát cắt đáng nhớ, không bán hàng', 'Vlog tổng kết 90 ngày'],
+  85: ['anhai', 'Series mới', 'Ảnh AI minh họa điều Hạnh muốn nói ở 90 ngày tới', 'Ảnh AI mở series mới'],
+  86: ['videoai', 'Hôn nhân', 'Video AI minh họa một ý về hôn nhân, giọng nhẹ', 'Reel video AI hôn nhân'],
+  73: ['ghichu', 'Checklist chăm da cuối tuần', 'Viết tay 5 gạch đầu dòng, chụp rõ', 'Ghi chú viết tay chăm da']
+};
+Object.keys(_OV).forEach(function (d) {
+  var o = _OV[d], i = +d - 1;
+  MAINS[i] = [o[0], o[1], o[2]];
+  DAYS[i][0] = o[3];
+  if (DAYS[i][3] && DAYS[i][3].length) DAYS[i][3] = [FORMATS[o[0]].name].concat(FORMATS[o[0]].cau_truc.slice(0, 2));
+});
+/* Ngày trước ngày đầu tiên dùng dạng mới: thêm mục “Học” có link tới dạng đó */
+var _first = { anhai: 37, videoai: 38, vlog: 47, meme: 51, casestudy: 60, ghichu: 67, livestream: 70 };
+Object.keys(_first).forEach(function (k) {
+  var d = _first[k];
+  DAYS[d - 2][1].push('Xem dạng {{FMT:' + k + '|' + FORMATS[k].name + '}} (có ảnh ví dụ của app Xây Nhân Hiệu) để mai làm');
+});
+
+/* Tự gắn link nhảy vào các mục “Học / Làm / Quay” của 90 ngày */
+(function () {
+  var names = Object.keys(FORMATS).map(function (k) { return [k, FORMATS[k].name]; });
+  names.push(['textnen', 'Text nền màu']);
+  function outside(s, fn) { return s.split(/(\{\{[^}]*\}\})/).map(function (p) { return /^\{\{/.test(p) ? p : fn(p); }).join(''); }
+  DAYS.forEach(function (x) {
+    [1, 2, 3].forEach(function (c) {
+      x[c] = x[c].map(function (s) {
+        s = outside(s, function (p) {
+          return p
+            .replace(/Bước ([1-7])/g, '{{BC7_$1|Bước $1}}')
+            .replace(/7 dạng bài/g, '{{TAB:fmt|7 dạng bài}}')
+            .replace(/đồ nghề/gi, function (m) { return '{{TAB:gear|' + m + '}}'; })
+            .replace(/Định vị/g, '{{TAB:pos|Định vị}}')
+            .replace(/kênh tham khảo/gi, function (m) { return '{{TAB:ch|' + m + '}}'; });
+        });
+        if (c === 3 && !/\{\{/.test(s)) {
+          for (var i = 0; i < names.length; i++) {
+            if (s.toLowerCase().indexOf(names[i][1].toLowerCase()) === 0) { s = '{{FMT:' + names[i][0] + '|' + s.slice(0, names[i][1].length) + '}}' + s.slice(names[i][1].length); break; }
+          }
+        }
+        return s;
+      });
+    });
+  });
+})();
+
+/* Đồ nghề: gắn link mua (affiliate Shopee của Quỳnh) cho 4 món đã dùng và giới thiệu trước đó */
+GEAR.length = 0;
+[
+  { n: 'Điện thoại đang dùng', p: 'Có sẵn', note: 'Quay dọc 1080p, bật lưới và khoá lấy nét. Quay bằng chế độ làm đẹp của iPhone nếu có.', must: true },
+  { n: 'Đèn livestream nhỏ (đèn trợ sáng, không thể thiếu)', p: 'Xem giá ở link', note: 'Rẻ, gọn, mang đi khắp nơi. Quay ban ngày thì ngồi gần cửa sổ.', must: true, u: 'https://s.shopee.vn/16vaOpp6U' },
+  { n: 'Giá đỡ điện thoại siêu dài và chắc', p: 'Xem giá ở link', note: 'Đỡ rung và rảnh tay khi quay.', must: true, u: 'https://s.shopee.vn/6VKPJmJyS0' },
+  { n: 'Mic cho điện thoại', p: 'Xem giá ở link', note: 'Tiếng rõ hơn mic trong máy. Cần khi làm Reel nói thẳng camera và livestream.', must: false, u: 'https://s.shopee.vn/1LcJAxdS2V' },
+  { n: 'Kệ để laptop', p: 'Xem giá ở link', note: 'Dựng video và viết bài đỡ mỏi lưng, máy đỡ nóng. Không bắt buộc.', must: false, u: 'https://s.shopee.vn/6fdqzDSbNE' },
+  { n: 'Tấm bìa trắng hoặc xốp phản sáng', p: '≈ 30k', note: 'Hắt sáng lên mặt, da trông đều hơn. Mua ở tiệm văn phòng phẩm.', must: false },
+  { n: 'Khăn lau ống kính', p: '≈ 20k', note: 'Ống kính sạch thì hình mới nét.', must: false },
+  { n: 'Ứng dụng miễn phí', p: '0đ', note: 'CapCut dựng video, Canva làm ảnh, Meta Business Suite lên lịch.', must: true }
+].forEach(function (g) { GEAR.push(g); });
