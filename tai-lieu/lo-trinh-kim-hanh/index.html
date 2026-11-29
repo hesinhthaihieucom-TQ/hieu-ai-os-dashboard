@@ -74,6 +74,10 @@ ol.steps.bad li{ background:#FEF2F2; border-color:#FECACA; } ol.steps.bad li:bef
 .jump{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .jump a{ font-size:14px; font-weight:700; background:var(--soft); color:#9A3412; border-radius:999px; padding:5px 11px; text-decoration:none; }
 a.shop{ display:inline-block; background:var(--brand); color:#fff !important; font-weight:800; border-radius:999px; padding:5px 12px; text-decoration:none; font-size:14px; }
 .flash{ outline:3px solid var(--brand); transition:outline .3s; }
+.fx{ background:#FFF7ED; border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:6px 0; line-height:2.1; font-weight:700; color:#7C2D12; }
+.fx .slot{ display:inline-block; background:var(--brand); color:#fff; border-radius:10px; padding:1px 10px; margin:0 2px; line-height:1.6; }
+.fx.ex .slot{ background:#16A34A; }
+.path{ margin-top:6px; display:flex; flex-wrap:wrap; align-items:center; gap:4px; } .path span{ background:#fff; border:1px solid var(--line); border-radius:8px; padding:2px 8px; font-size:14px; font-weight:700; color:#7C2D12; } .path i{ color:var(--brand); font-style:normal; font-weight:800; }
 ul.pl{ padding-left:20px; } ul.pl li{ margin:3px 0; }
 .days{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-top:8px; }
 .dchip{ border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:9px 0; text-align:center; font-weight:800; font-size:15px; cursor:pointer; color:var(--ink); }
@@ -126,6 +130,7 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
       <button class="tab" data-t="all">90 ngày</button>
       <button class="tab" data-t="fmt">Dạng bài</button>
       <button class="tab" data-t="pos">Định vị</button>
+      <button class="tab" data-t="guide">Hướng dẫn từng bước</button>
       <button class="tab" data-t="gear">Đồ nghề</button>
       <button class="tab" data-t="ch">Kênh tham khảo</button>
       <button class="tab" data-t="learn">Học</button>
@@ -134,6 +139,7 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     <section id="t-today"></section>
     <section id="t-all" class="hide"></section>
     <section id="t-fmt" class="hide"></section>
+    <section id="t-guide" class="hide"></section>
     <section id="t-pos" class="hide"></section>
     <section id="t-gear" class="hide"></section>
     <section id="t-ch" class="hide"></section>
@@ -144,6 +150,7 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="data.js"></script>
 <script src="frames.js"></script>
+<script src="guides.js"></script>
 <script>
 (function(){
   'use strict';
@@ -159,6 +166,7 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
   function linkify(s){
     return esc(s).replace(/\{\{([A-Za-z0-9_:\-]+)\|([^}]+)\}\}/g, function(_, k, t){
       if(k.indexOf('FMT:') === 0) return '<a href="#" data-go="fmt-'+k.slice(4)+'">'+t+'</a>';
+      if(k.indexOf('GD:') === 0) return '<a href="#" data-go="gd-'+k.slice(3)+'">'+t+'</a>';
       if(k.indexOf('TAB:') === 0) return '<a href="#" data-go="tab-'+k.slice(4)+'">'+t+'</a>';
       var u = LINKS[k]; if(!u) return t;
       var ext = /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
@@ -352,6 +360,24 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
   }
   function li(a){ return '<ul class="pl">'+a.map(function(s){ return '<li>'+boldMd(s)+'</li>'; }).join('')+'</ul>'; }
   function boldMd(s){ return esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>'); }
+  function fxHtml(a, cls){ return '<div class="fx '+(cls||'')+'">'+a.map(function(p){ return /^\[/.test(p) ? '<span class="slot">'+esc(p.replace(/^\[|\]$/g,''))+'</span>' : '<span>'+esc(p)+'</span>'; }).join(' ')+'</div>'; }
+  function pathHtml(a){ return '<div class="path">'+a.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('<i>▸</i>')+'</div>'; }
+  function renderGuide(){
+    var h = '<div class="card"><h2>Hướng dẫn từng bước nhỏ</h2><p class="sub">Mỗi việc ở tuần 1 được chia nhỏ tới mức làm theo là xong: công thức, ví dụ điền sẵn, đường bấm trên Facebook, hình vẽ. Từ các ngày, bấm “Xem…” là tới đúng mục. Tên mục trên Facebook có thể khác chút, cứ theo màn hình của Hạnh.</p>';
+    h += '<div class="jump">'+GUIDES.map(function(g){ return '<a href="#" data-go="gd-'+g.k+'">'+esc(g.t.split(':')[0])+'</a>'; }).join('')+'</div></div>';
+    for(var i=0;i<GUIDES.length;i++){
+      var g = GUIDES[i];
+      h += '<div class="card" id="gd-'+g.k+'"><h3>'+esc(g.t)+' <span class="chip">⏱ '+esc(g.time)+'</span></h3><p class="small">'+esc(g.why)+'</p>';
+      if(g.fx){ h += '<p><b>Công thức</b></p>'+fxHtml(g.fx); }
+      if(g.vd){ h += '<p><b>Ví dụ cho Hạnh (sửa theo lời của Hạnh)</b></p>'+fxHtml(g.vd,'ex'); }
+      if(g.frame && window.FRAMES && FRAMES[g.frame]){ h += '<div class="fr">'+FRAMES[g.frame]+'</div>'; }
+      h += '<p><b>Làm lần lượt:</b></p><ol class="steps">'+g.steps.map(function(s){ return '<li>'+esc(s[0])+(s[1]?pathHtml(s[1]):'')+'</li>'; }).join('')+'</ol>';
+      h += '<p><b>Xong khi:</b></p><ul class="pl">'+g.xong.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+      if(g.luu) h += '<div class="msg info">'+esc(g.luu)+'</div>';
+      h += '</div>';
+    }
+    $('t-guide').innerHTML = h;
+  }
   function renderPos(){
     var P = POS, i, h = '';
     h += '<div class="card"><h2>Bài định vị (bản nháp theo khuôn app Xây Nhân Hiệu)</h2>'
@@ -403,12 +429,12 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     if(dg){ state.day = +dg; setTab('today'); window.scrollTo(0,0); return; }
     var g = a.getAttribute('data-go');
     if(g.indexOf('tab-') === 0){ setTab(g.slice(4)); window.scrollTo(0,0); return; }
-    setTab('fmt');
+    setTab(g.indexOf('gd-') === 0 ? 'guide' : 'fmt');
     var el = document.getElementById(g); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); flashEl(el); }
   });
   function setTab(t){
     state.tab = t;
-    ['today','all','fmt','pos','gear','ch','learn'].forEach(function(k){ $('t-'+k).classList.toggle('hide', k !== t); });
+    ['today','all','fmt','guide','pos','gear','ch','learn'].forEach(function(k){ $('t-'+k).classList.toggle('hide', k !== t); });
     var tabs = $('mainTabs').querySelectorAll('.tab'); for(var i=0;i<tabs.length;i++) tabs[i].classList.toggle('on', tabs[i].getAttribute('data-t') === t);
     if(t === 'today') renderToday(); else if(t === 'all') renderAll();
   }
@@ -458,7 +484,7 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     loadRemote(function(){
       if(!state.data.start){ var t = new Date(); t.setDate(t.getDate()+0); state.data.start = '2026-11-30'; }
       state.day = todayIndex();
-      renderGear(); renderCh(); renderLearn(); renderFmt(); renderPos();
+      renderGear(); renderCh(); renderLearn(); renderFmt(); renderGuide(); renderPos();
       updateProgress(); setTab('today');
     });
   }
