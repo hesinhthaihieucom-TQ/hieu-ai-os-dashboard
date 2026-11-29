@@ -184,6 +184,8 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
     h += '<p><b>Khi dùng:</b> '+esc(f.khi)+'</p><p><b>Độ dài:</b> '+esc(f.do_dai)+'</p>';
     h += '<p><b>Cách làm:</b></p><ul class="pl">'+f.cau_truc.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>';
     h += '<p><b>Lỗi hay gặp:</b></p><ul class="pl">'+f.loi.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>';
+    if(f.loai === 'bai'){ h += '<p><b>Trước khi đăng (Bước 3, bộ 7 bước):</b></p><ul class="pl">'+POST_CHECK.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul><p class="small">'+esc(POST_OPEN)+'</p>'; }
+    else { h += '<p class="small"><b>Nhớ:</b> '+esc(ALBUM_RULE)+' Chỉ dùng nhạc miễn phí bản quyền, không dùng nhạc trend.</p>'; }
     return h;
   }
 
@@ -302,13 +304,27 @@ th{ background:var(--soft); font-size:13px; text-transform:uppercase; letter-spa
 
   /* ---------- Dạng bài, Định vị ---------- */
   function renderFmt(){
-    var h = '<div class="card"><h2>10 dạng bài và khung minh họa</h2><p class="sub">Mỗi dạng có hình mẫu, cách làm và lỗi hay gặp. Trong từng ngày, bấm “Xem khung và cách làm” để xem lại.</p></div>';
+    var h = '<div class="card"><h2>10 dạng bài đăng hằng ngày và khung minh họa</h2><p class="sub">Mỗi dạng có hình mẫu, cách làm và lỗi hay gặp. Trong từng ngày, bấm “Xem khung và cách làm” để xem lại.</p></div>';
+    h += '<div class="card"><h3>Lịch 1 tuần mẫu (bộ 7 bước)</h3><table>'+WEEK_RHYTHM.map(function(r){ return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</table></div>';
+    h += '<div class="card"><h3>5 việc làm cho mỗi bài (Bước 3)</h3>'+li(POST_CHECK)+'<p class="small">'+esc(POST_OPEN)+'</p><p class="small">'+esc(ALBUM_RULE)+'</p></div>';
     h += '<div class="card"><h3>Mở bài yếu và mở bài mạnh</h3><div class="fr">'+FRAMES.hook+'</div></div>';
     h += '<div class="card"><h3>Nhịp đăng trong một ngày</h3><div class="fr">'+FRAMES.nhip+'</div></div>';
     var keys = Object.keys(FORMATS);
     for(var i=0;i<keys.length;i++){
       var f = FORMATS[keys[i]];
       h += '<div class="card"><h3>'+esc(f.name)+' <span class="chip">'+(f.loai==='reel'?'Reel':'Bài')+'</span></h3>'+frameHtml(keys[i])+'</div>';
+    }
+    var HOP = { nen:['Nên làm','ok'], co_the:['Làm sau khi quen','info'], tranh:['Bỏ qua','warn'] };
+    h += '<div class="card"><h2>12 dạng content của app Xây Nhân Hiệu</h2><p class="sub">Lấy nguyên từ mục “12 Dạng Content” trong app, thêm nhận định dạng nào hợp với Hạnh (chủ spa, đề tài hôn nhân và phụ nữ).</p></div>';
+    for(var j=0;j<APP_FORMATS.length;j++){
+      var a = APP_FORMATS[j], hp = HOP[a.hop];
+      h += '<div class="card"><h3>'+esc(a.name)+' <span class="chip">'+hp[0]+'</span></h3>'
+         + '<img src="../../nhan-hieu/assets/formats/'+esc(a.id)+'.jpg" alt="Ví dụ '+esc(a.name)+'" loading="lazy" style="width:100%;max-width:260px;border-radius:10px;border:1px solid var(--line);margin:6px 0">'
+         + '<p><b>Với Hạnh:</b> '+esc(a.vi_hanh)+'</p>'
+         + '<p><b>Bản chất:</b> '+esc(a.ban_chat)+'</p><p><b>Khi nào dùng:</b> '+esc(a.khi_nao_dung)+'</p>'
+         + '<p><b>Cách làm (theo app):</b></p><ul class="pl">'+a.cach_lam.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'
+         + '<p class="small"><b>Ngành hợp:</b> '+esc(a.nganh_phu_hop.join('; '))+'. <b>Không hợp:</b> '+esc(a.nganh_khong_hop.join('; '))+'.</p>'
+         + '<p class="small">'+esc(a.ket_luan)+'</p></div>';
     }
     $('t-fmt').innerHTML = h;
   }
