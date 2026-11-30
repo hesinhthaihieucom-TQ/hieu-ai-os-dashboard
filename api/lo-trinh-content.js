@@ -17,7 +17,7 @@ const { supabaseAdmin } = require('./_lib/supabase-admin');
 const STUDENTS = {
   'kim-hanh': 'Kim Hạnh',
 };
-const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com'];
+const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com', 'hackhoai061@gmail.com']; // email Quỳnh + email học viên Kim Hạnh (được vào Lộ trình 90 ngày)
 const AMOUNTS = [5900000, 8900000];
 const FILES = ['data.js', 'frames.js', 'guides.js'];
 
