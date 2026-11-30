@@ -387,6 +387,7 @@ body{ background:#F9FAFB; }
     h += '<div class="crumb">Tuần '+w.n+' · '+esc(w.name)+'</div>';
     h += '<h2>'+esc(x[0])+'</h2>';
     h += '<div class="meta">Ngày '+d+'/90'+(dateOf(d)?' · '+esc(dateOf(d)):'')+' · ⏱ khoảng '+minutesOf(d)+' phút</div>';
+    h += '<div class="jump quick"><a href="#" data-go="tab-gear">🛒 Đồ nghề</a><a href="#" data-go="tab-fmt">🧩 Dạng bài</a><a href="#" data-go="tab-guide">📖 Hướng dẫn từng bước</a><a href="#" data-go="tab-pos">🎯 Định vị</a><a href="#" data-go="tab-ch">📺 Kênh tham khảo</a><a href="#" data-go="tab-learn">🔗 Học</a></div>';
     var fl = [];
     if(x[1].length) fl.push(['📖','Học']);
     if(x[2].length) fl.push(['🛠️','Làm']);
