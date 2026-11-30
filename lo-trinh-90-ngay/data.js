@@ -4,8 +4,8 @@
    Bài phụ trong ngày được tự xoay từ kho HOOK_A / HOOK_B / INVITE bên dưới (gợi ý, sửa theo chuyện thật của Hạnh). */
 
 const LINKS = {
-  BC7:  '../bo-cong-cu-7-buoc/',
-  CK3:  '../checklist-3-thang/',
+  BC7:  'https://hesinhthaihieu.com/tailieu/bo-cong-cu-7-buoc/',
+  CK3:  'https://hesinhthaihieu.com/tailieu/checklist-3-thang/',
   GIANG:'https://www.facebook.com/giangoivlog/',
   HANNAH:'https://www.facebook.com/hannaholala1/',
   MBS:  'https://business.facebook.com/latest/home',
@@ -1017,7 +1017,7 @@ const ALBUM_RULE = 'Album: toàn ảnh HOẶC toàn Reels, tuyệt đối không
 /* ================= Bổ sung: chèn đủ 12 dạng content của app, link nhảy tới đúng mục, link mua đồ nghề ================= */
 
 /* Link nhảy vào từng bước của bộ 7 bước */
-for (var _b = 1; _b <= 7; _b++) LINKS['BC7_' + _b] = '../bo-cong-cu-7-buoc/#buoc-' + _b;
+for (var _b = 1; _b <= 7; _b++) LINKS['BC7_' + _b] = 'https://hesinhthaihieu.com/tailieu/bo-cong-cu-7-buoc/#buoc-' + _b;
 
 /* Dạng bài thuộc 12 dạng của app: gắn id để lấy ảnh ví dụ và cách làm của app */
 FORMATS.anhchu.appId = 'text-anh-that';

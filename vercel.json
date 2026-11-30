@@ -1,5 +1,9 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    { "source": "/tai-lieu/lo-trinh-kim-hanh", "destination": "/lo-trinh-90-ngay/", "permanent": false },
+    { "source": "/tai-lieu/lo-trinh-kim-hanh/", "destination": "/lo-trinh-90-ngay/", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/nhan-hieu/api/:path*", "destination": "/api/:path*" },
     { "source": "/san-pham-so/api/:path*", "destination": "/api/:path*" },

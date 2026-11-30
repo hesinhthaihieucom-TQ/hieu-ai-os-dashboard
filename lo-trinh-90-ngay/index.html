@@ -325,7 +325,7 @@ body{ background:#F9FAFB; }
   function frameHtml(fk){
     var f = FORMATS[fk]; if(!f) return '';
     var h = '';
-    if(f.appId){ h += '<img class="appimg" loading="lazy" src="../../nhan-hieu/assets/formats/'+esc(f.appId)+'.jpg" alt="Ví dụ '+esc(f.name)+'">'; }
+    if(f.appId){ h += '<img class="appimg" loading="lazy" src="https://hesinhthaihieu.com/webxaynhanhieu/assets/formats/'+esc(f.appId)+'.jpg" alt="Ví dụ '+esc(f.name)+'">'; }
     if(f.ex){ h += '<figure class="exfig"><img class="appimg" loading="lazy" src="'+esc(f.ex.src)+'" alt="Ví dụ thật"><figcaption class="small">'+esc(f.ex.cap)+'</figcaption></figure>'; }
     if(window.FRAMES && FRAMES[f.frame]){ h += '<div class="fr">'+FRAMES[f.frame]+'</div>'; }
     if(f.qn){ h += '<p><b>Quỳnh dặn:</b></p>'+li(f.qn); }
@@ -534,7 +534,7 @@ body{ background:#F9FAFB; }
     }
     var nt = p.length ? 'Đây là gợi ý chủ đề và dạng bài, Hạnh tự viết nội dung bằng chuyện thật của mình. Tránh lời cam kết tuyệt đối, không ghi giá, chỉ dùng nhạc miễn phí bản quyền.' : 'Ba ngày đầu chỉ dọn nền, chưa cần đăng. Làm xong cái nền này thì những bài sau mới có người ở lại xem.';
     h += '<div class="note"><b>🧠 Nhớ một điều: </b>'+esc(nt)+'</div>';
-    if([28,56,84].indexOf(d) >= 0) h += '<div class="note"><b>🚪 Mốc qua cửa: </b>hôm nay kiểm tra các mục “mốc qua cửa” của tháng '+(d/28)+' trong <a href="../checklist-3-thang/">Checklist 3 tháng</a>.</div>';
+    if([28,56,84].indexOf(d) >= 0) h += '<div class="note"><b>🚪 Mốc qua cửa: </b>hôm nay kiểm tra các mục “mốc qua cửa” của tháng '+(d/28)+' trong <a href="https://hesinhthaihieu.com/tailieu/checklist-3-thang/">Checklist 3 tháng</a>.</div>';
     if(d < 90){ var np = postsOf(d+1); if(np.length) h += '<div class="box"><details><summary>🌙 Tối nay chuẩn bị cho ngày mai</summary><ul class="pl" style="margin-top:8px">'+np.map(function(y){ return '<li>'+esc(FORMATS[y.fk].name)+': '+esc(y.t)+'</li>'; }).join('')+'</ul></details></div>'; }
     var dn = !!state.data.done[d];
     h += '<button class="btn done-btn'+(dn?' is-done':'')+'" id="donebtn" type="button">'+(dn?'✓ Đã học xong (bấm để bỏ)':'Đã học xong bài này')+'</button>';
@@ -634,7 +634,7 @@ body{ background:#F9FAFB; }
       var a = APP_FORMATS[j], hp = HOP[a.hop];
       var mine = Object.keys(FORMATS).filter(function(k){ return FORMATS[k].appId === a.id; });
       h += '<div class="card" id="app-'+esc(a.id)+'"><h3>'+esc(a.name)+' <span class="chip">'+hp[0]+'</span></h3>'
-         + '<img class="appimg" loading="lazy" src="../../nhan-hieu/assets/formats/'+esc(a.id)+'.jpg" alt="Ví dụ '+esc(a.name)+'">'
+         + '<img class="appimg" loading="lazy" src="https://hesinhthaihieu.com/webxaynhanhieu/assets/formats/'+esc(a.id)+'.jpg" alt="Ví dụ '+esc(a.name)+'">'
          + '<p><b>Với Hạnh:</b> '+esc(a.vi_hanh)+'</p>'
          + (mine.length ? '<p class="small"><b>Trong lịch gọi là:</b> '+mine.map(function(k){ return '<a href="#" data-go="fmt-'+k+'">'+esc(FORMATS[k].name)+'</a>'; }).join(', ')+'</p>' : '')
          + '<p><b>Bản chất:</b> '+esc(a.ban_chat)+'</p><p><b>Khi nào dùng:</b> '+esc(a.khi_nao_dung)+'</p>'
