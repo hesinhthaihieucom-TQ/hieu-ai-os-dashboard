@@ -377,9 +377,13 @@ FORMATS.anhchu.viral = [
   { u: FB+'1227047629425101', who: 'Youth Memories', hook: 'PHỤ NỮ THÔNG MINH CHỌN ĐÀN ÔNG KẾT HÔN…', st: '1,6K thích · 53 bình luận · 1,2K chia sẻ', note: 'Một ảnh đời thường đẹp, câu mở bằng chữ in hoa.' }
 ];
 FORMATS.infographic.viral = [
+  { u: 'https://www.facebook.com/share/p/19utkLbEe2/', who: 'Tuấn Lê', hook: 'Một cô gái được yêu không phải là cô gái đẹp, không phải cô gái thông minh… mà là cô gái quyến rũ', st: '204 thích · 9 bình luận · 15 chia sẻ', note: 'Hình vẽ minh hoạ chia ý theo từng ô “Không phải là…”, chốt bằng 1 câu lớn ở dưới. Mẫu rất gần dạng “Nên và Không nên”.' },
   { u: FB+'122121070215341180', who: 'Nghệ Thuật Hôn Nhân', hook: 'Cả đời mong muốn tìm một người vợ tốt, rồi lại tự tay mình đánh mất vì rung động bên ngoài…', st: '857 thích · 81 bình luận · 297 chia sẻ', note: 'Tranh vẽ đơn giản kể một tình huống, ít chữ.' },
   { u: FB+'122126351343341180', who: 'Nghệ Thuật Hôn Nhân', hook: '13 điều phụ nữ khôn ngoan thường “giả vờ không biết” để hôn nhân bền lâu…', st: '188 thích · 4 bình luận · 83 chia sẻ', note: 'Dạng danh sách “N điều…” kèm hình vẽ, dễ lưu và chia sẻ.' }
 ];
 FORMATS.textngan.viral = [
-  { u: FB+'3744052529076586', who: 'VÉN KHÉO', hook: 'Vì sao con gái ngoài 30 tuổi khi được mai mối thường được giới thiệu với đàn ông đã ly hôn?', st: '223 thích · 310 bình luận · 14 chia sẻ', note: 'Câu hỏi gây tranh luận, ít chia sẻ nhưng rất nhiều bình luận.' }
+  { u: 'https://www.facebook.com/share/p/1A3JaMoMgx/', who: 'VÉN KHÉO', hook: 'Vì sao con gái ngoài 30 tuổi khi được mai mối thường được giới thiệu với đàn ông đã ly hôn?', st: '223 thích · 310 bình luận · 14 chia sẻ', note: 'Câu hỏi gây tranh luận, ít chia sẻ nhưng rất nhiều bình luận.' }
+];
+FORMATS.album.viral = [
+  { u: 'https://www.facebook.com/share/p/1DhMPEed6W/', who: 'KimMy Bùi (album “Love story”)', hook: 'Khi phụ nữ bước vào một mối quan hệ nghiêm túc, thứ quý giá nhất không phải là tình cảm, mà là thời gian và tuổi trẻ…', st: '528 thích · 49 bình luận · 33 chia sẻ', note: 'Album ảnh thật của chính chủ kênh kèm đoạn chữ dài đặt ở đầu bài.' }
 ];
