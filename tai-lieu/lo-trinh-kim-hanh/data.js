@@ -995,7 +995,9 @@ const POST_CHECK = [
   'Dùng định dạng giữ người đọc: text dài có “Xem thêm”, nhiều ảnh vuốt ngang, bình luận chuỗi đánh số 1, 2, 3.',
   'Cài từ khoá ngách vào chữ trong bài và chữ trên ảnh (vd: hôn nhân, làm vợ, làm mẹ, chăm da).',
   'Trả lời mỗi người một câu KHÁC NHAU. Copy một câu cho tất cả là tự bóp reach.',
-  'Không ghi số tiền trong bài hay trên ảnh.'
+  'Không ghi số tiền trong bài hay trên ảnh.',
+  'Bài nào cũng có ảnh hoặc video, không đăng chữ trơn. Chưa có ảnh hợp thì chụp mới hoặc dùng ảnh thật trong kho của mình (ảnh khách thật, ảnh tiệm).',
+  'Đăng xong bình luận ngay 1 câu của chính mình dưới bài rồi ghim: chỉ cách nhắn tin hoặc mời xem thêm. Mỗi bài một bình luận, đừng dồn vào một câu. Bài hẹn giờ thì phải quay lại bình luận sau khi bài lên.'
 ];
 const POST_OPEN = 'Mẫu câu mở dùng được ngay: “Mình từng [nỗi đau]. Sau [thời gian], mình chỉ đổi đúng 1 điều này:” rồi mới vào chi tiết.';
 
