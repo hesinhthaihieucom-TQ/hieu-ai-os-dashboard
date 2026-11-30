@@ -1,8 +1,8 @@
 {
   "cleanUrls": true,
   "redirects": [
-    { "source": "/tai-lieu/lo-trinh-kim-hanh", "destination": "/lo-trinh-90-ngay/", "permanent": false },
-    { "source": "/tai-lieu/lo-trinh-kim-hanh/", "destination": "/lo-trinh-90-ngay/", "permanent": false }
+    { "source": "/tai-lieu/lo-trinh-kim-hanh", "destination": "/lo-trinh-90-ngay/kim-hanh/", "permanent": false },
+    { "source": "/tai-lieu/lo-trinh-kim-hanh/", "destination": "/lo-trinh-90-ngay/kim-hanh/", "permanent": false }
   ],
   "rewrites": [
     { "source": "/nhan-hieu/api/:path*", "destination": "/api/:path*" },
@@ -15,10 +15,13 @@
     { "source": "/edit-video-ai/api/:path*", "destination": "/api/:path*" },
     { "source": "/zoom-dung-video-ai/api/:path*", "destination": "/api/:path*" },
     { "source": "/xay-nhan-hieu-1-1/api/:path*", "destination": "/api/:path*" },
-    { "source": "/xay-kenh/api/:path*", "destination": "/api/:path*" }
+    { "source": "/xay-kenh/api/:path*", "destination": "/api/:path*" },
+    { "source": "/lo-trinh-90-ngay/api/:path*", "destination": "/api/:path*" },
+    { "source": "/lo-trinh-90-ngay/:slug([a-z0-9-]+)", "destination": "/lo-trinh-90-ngay/index.html" },
+    { "source": "/lo-trinh-90-ngay/:slug([a-z0-9-]+)/", "destination": "/lo-trinh-90-ngay/index.html" }
   ],
   "functions": {
-    "api/*.js": { "maxDuration": 300, "includeFiles": "api/_lib/fonts/**" },
+    "api/*.js": { "maxDuration": 300, "includeFiles": "{api/_lib/fonts/**,api/_lib/lotrinh/**}" },
     "api/cron/*.js": { "maxDuration": 300, "includeFiles": "api/_lib/fonts/**" }
   },
   "crons": [

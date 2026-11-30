@@ -21,3 +21,7 @@ create policy "lo_trinh_progress_insert_own" on lo_trinh_progress
 drop policy if exists "lo_trinh_progress_update_own" on lo_trinh_progress;
 create policy "lo_trinh_progress_update_own" on lo_trinh_progress
   for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- Cấp tay quyền vào Lộ trình 90 ngày (khoá Huấn Luyện 1:1) cho 1 tài khoản: vào bảng profiles, bật hl11_access = true.
+-- Học viên đã đóng khoá 1:1 qua ladipage (SePay) và admin tự có quyền, không cần bật cột này.
+alter table profiles add column if not exists hl11_access boolean not null default false;

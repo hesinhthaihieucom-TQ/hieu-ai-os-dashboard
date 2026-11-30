@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var m=location.pathname.match(/^(.*?\/(?:lotrinh90ngay|lo-trinh-90-ngay)\/)/);var b=m?m[1]:"/";window.LT_BASE=b;window.LT_SLUG=(location.pathname.slice(b.length).split("/")[0]||"").toLowerCase().replace(/[^a-z0-9-]/g,"");if(window.LT_SLUG==="index-html"||window.LT_SLUG==="index")window.LT_SLUG="";document.write('<base href="'+b+'">');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFF7ED">
@@ -247,6 +248,18 @@ body{ background:#F9FAFB; }
   </div>
 </div>
 
+<section id="locked" class="login hide">
+  <div class="login-card">
+    <div class="login-brand">Xây kênh<br>90 ngày</div>
+    <div style="font-size:46px;line-height:1">🔒</div>
+    <h1 id="lockTitle" style="margin-top:8px">Đã khoá</h1>
+    <p id="lockMsg">Lộ trình này nằm trong khoá Huấn Luyện 1:1 và chỉ mở cho học viên đã đăng ký.</p>
+    <a class="btn" href="/xay-nhan-hieu-1-1/lp/" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:10px">Xem khoá Huấn Luyện 1:1 →</a>
+    <a class="btn ghost" href="https://zalo.me/0866849193" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:10px">Đã đăng ký? Nhắn Zalo Quỳnh</a>
+    <button class="btn ghost" id="lockOut" type="button" style="width:100%">Đăng xuất</button>
+  </div>
+</section>
+
 <div id="help" class="help hide">
   <div class="help-card">
     <h2>Cách học trong trang này</h2>
@@ -262,9 +275,6 @@ body{ background:#F9FAFB; }
 </div>
 
 <script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="data.js"></script>
-<script src="frames.js"></script>
-<script src="guides.js"></script>
 <script>
 (function(){
   'use strict';
@@ -562,7 +572,7 @@ body{ background:#F9FAFB; }
     var t = todayIndex(), nxt = 1, k;
     for(k=1;k<=90;k++){ if(!state.data.done[k]){ nxt = k; break; } }
     var steps = [['🧹','Dọn nền trang cá nhân','Ngày 1 đến 3: chốt ngách, ảnh đại diện, ảnh bìa, giới thiệu'],['🛒','Mua đồ nghề','Ngày 5: đèn, giá đỡ, mic, có link Shopee ở mục Đồ nghề'],['📝','Đăng 2 đến 4 bài mỗi ngày','Từ ngày 4: chủ đề và dạng bài đã xếp sẵn, Hạnh viết bằng chuyện thật'],['🎬','Quay Reel đều','Theo từng ngày trong lịch, quay chung một khung'],['💬','Mời nhẹ về spa','Giai đoạn cuối: bài mời, ghim bình luận chỉ cách nhắn tin']];
-    var h = '<div class="crumb">Chào mừng Hạnh</div><h2>Xây kênh 90 ngày, từng bước một</h2>'
+    var h = '<div class="crumb">Chào mừng '+esc(state.studentName||'bạn')+'</div><h2>Xây kênh 90 ngày, từng bước một</h2>'
       + '<p class="meta">90 ngày, mỗi ngày là một bài ngắn: học gì, làm gì, quay gì, đăng bài gì. Làm theo thứ tự, tick xong thì bấm “Đã học xong bài này”. Tiến độ tự lưu theo tài khoản.</p>'
       + '<div class="box qs"><h3>⚡ Toàn cảnh: 5 chặng</h3><ol class="qs-list">'+steps.map(function(s,i){ return '<li><span class="qs-ico">'+s[0]+'</span><div><b>'+(i+1)+'. '+linkify(s[1])+'</b><div class="meta">'+linkify(s[2])+'</div></div></li>'; }).join('')+'</ol></div>'
       + appStatusHtml()
@@ -752,6 +762,7 @@ body{ background:#F9FAFB; }
 
   function flashEl(el){ el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1800); }
   document.addEventListener('click', function(e){
+    var ha = e.target && e.target.closest ? e.target.closest('a[href="#"]') : null; if(ha) e.preventDefault();
     var cb = e.target && e.target.closest ? e.target.closest('button[data-copy]') : null;
     if(cb){
       var box = cb.parentNode.querySelector('.copytext'), tx = box ? box.textContent : '';
@@ -811,8 +822,35 @@ body{ background:#F9FAFB; }
     if(/Email not confirmed/i.test(m)) return 'Email chưa xác nhận, mở thư của hệ thống và bấm link xác nhận.';
     return m || 'Có lỗi, thử lại giúp mình.';
   }
+  function showLock(title, msg){
+    $('authwrap').classList.add('hide'); $('app').classList.add('hide'); $('locked').classList.remove('hide');
+    $('lockTitle').textContent = title; $('lockMsg').textContent = msg;
+    $('lockOut').onclick = function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); };
+  }
+  /* Nội dung chỉ tải về sau khi máy chủ xác nhận tài khoản là học viên 1:1 (không còn file tĩnh ai cũng xem được) */
+  function loadContent(user, ok){
+    if(typeof DAYS !== 'undefined'){ ok(); return; }
+    $('authMsg').innerHTML = '';
+    sb.auth.getSession().then(function(r){
+      var tok = r && r.data && r.data.session && r.data.session.access_token;
+      return fetch(window.LT_BASE + 'api/lo-trinh-content?slug=' + encodeURIComponent(window.LT_SLUG || ''), { headers:{ Authorization:'Bearer ' + tok } });
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if(!d || !d.access){
+        var pre = d && d.name ? d.name + ', ' : '';
+        if(d && d.reason === 'link') showLock('Link chưa đúng', 'Link này không dành cho tài khoản nào. Hãy mở đúng link riêng được gửi cho bạn, hoặc nhắn Zalo để được cấp.');
+        else showLock('Đã khoá', pre + 'tài khoản này chưa được mở lộ trình. Lộ trình nằm trong khoá Huấn Luyện 1:1 và chỉ mở cho học viên đã đăng ký.');
+        return;
+      }
+      state.studentName = d.name || '';
+      var el = document.createElement('script'); el.text = d.js; document.head.appendChild(el);
+      ok();
+    }).catch(function(){ showLock('Chưa tải được', 'Không kết nối được máy chủ. Bạn tải lại trang giúp mình.'); });
+  }
   function enterApp(user){
     state.user = user;
+    loadContent(user, function(){ enterApp2(user); });
+  }
+  function enterApp2(user){
     $('authwrap').classList.add('hide'); $('app').classList.remove('hide');
     var loc = loadLocal(); if(loc) state.data = Object.assign({ start:'', ticks:{}, done:{}, last:0 }, loc);
     loadRemote(function(){
