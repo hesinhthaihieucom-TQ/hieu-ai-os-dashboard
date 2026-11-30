@@ -328,7 +328,7 @@ body{ background:#F9FAFB; }
     if(f.ex){ h += '<figure class="exfig"><img class="appimg" loading="lazy" src="'+esc(f.ex.src)+'" alt="Ví dụ thật"><figcaption class="small">'+esc(f.ex.cap)+'</figcaption></figure>'; }
     if(window.FRAMES && FRAMES[f.frame]){ h += '<div class="fr">'+FRAMES[f.frame]+'</div>'; }
     if(f.qn){ h += '<p><b>Quỳnh dặn:</b></p>'+li(f.qn); }
-    if(f.viral){ h += '<p><b>🔥 Bài đang viral cùng đề tài (xem để học, đừng chép nguyên):</b></p><ul class="pl">'+f.viral.map(function(v){ return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">'+esc(v.who)+'</a>: “'+esc(v.hook)+'”<br><span class="small">'+esc(v.st)+'. '+esc(v.note)+'</span></li>'; }).join('')+'</ul><p class="small">Số liệu lấy lúc xem, ngày 30/11/2026.</p>'; }
+    if(f.viral){ h += '<p><b>🔥 Bài đang viral cùng đề tài (xem để học, đừng chép nguyên):</b></p><ul class="pl">'+f.viral.map(function(v){ return '<li><a href="'+esc(v.u)+'" target="_blank" rel="noopener">'+esc(v.who)+'</a>'+(v.hook?': “'+esc(v.hook)+'”':'')+'<br><span class="small">'+esc(v.st)+'. '+esc(v.note)+'</span></li>'; }).join('')+'</ul><p class="small">Số liệu lấy lúc xem, ngày 30/11/2026.</p>'; }
     if(f.tools){ h += '<p>'+f.tools.map(function(t){ return '<a class="btn small" href="'+esc(t.u)+'" target="_blank" rel="noopener">'+esc(t.t)+'</a>'; }).join(' ')+'</p>'; }
     if(f.prompt){ h += promptBox(f.prompt.label, f.prompt.text, f.prompt.note); }
     h += '<p><b>Khi dùng:</b> '+esc(f.khi)+'</p><p><b>Độ dài:</b> '+esc(f.do_dai)+'</p>';
@@ -513,7 +513,7 @@ body{ background:#F9FAFB; }
     var ex = dayExample(d, MAINS[d-1] && MAINS[d-1][0], MAINS[d-1] && (MAINS[d-1][1]+' '+MAINS[d-1][2]));
     if(ex){
       h += '<div class="box"><h3>🔥 Ví dụ cho hôm nay'+(ex.kind==='profile' ? '' : (ex.exact ? ' (dạng '+esc(ex.kindName)+')' : ' (cùng chủ đề, dạng '+esc(ex.kindName)+')'))+'</h3>'
-         + '<p><a href="'+esc(ex.u)+'" target="_blank" rel="noopener"><b>'+esc(ex.who)+'</b></a>: “'+esc(ex.hook)+'”</p>'
+         + '<p><a href="'+esc(ex.u)+'" target="_blank" rel="noopener"><b>'+esc(ex.who)+'</b></a>'+(ex.hook?': “'+esc(ex.hook)+'”':'')+'</p>'
          + (ex.st ? '<p class="small">'+esc(ex.st)+' (lúc xem 30/11/2026)</p>' : '')
          + '<p class="small">'+esc(ex.note)+' Xem để học cách làm, đừng chép nguyên.</p></div>';
     }

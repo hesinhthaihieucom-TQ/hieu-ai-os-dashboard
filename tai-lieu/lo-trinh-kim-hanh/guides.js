@@ -374,7 +374,9 @@ FORMATS.anhchu.cau_truc = ['Mở mẫu Canva có sẵn, thay ảnh nền bằng 
    Số liệu là lúc xem. Chỉ để học cách làm, không chép nguyên. kind = dạng bài; tag: da = chăm da, hn = hôn nhân, phụ nữ ---------- */
 const FB = 'https://www.facebook.com/photo/?fbid=';
 const FBS = 'https://www.facebook.com/share/p/';
+const RL = 'https://www.facebook.com/reel/';
 const VIRAL = [
+  { kind:'textnen', tag:'hn', u: FBS+'19rkE18p3G/', who:'Tú Quỳnh', hook:'Tiết kiệm là đổi vận. Ngủ sớm là sống thọ. Giữ miệng là tránh họa. Hiếu thuận là phước báu. Hòa khí có thể sanh tài.', st:'2,4K thích · 40 bình luận · 267 chia sẻ', note:'Bài nền màu 5 câu ngắn của chính Quỳnh, đúng dạng “text nền màu” dưới 20 chữ mỗi câu.' },
   { kind:'anhchu', tag:'hn', u: FB+'1115965401242609', who:'Nguyễn Trà Giang', hook:'SỐNG VỚI CHỒNG VÔ TÂM, ĐAU LÒNG HƠN CẢ CHỊU KHỔ…', st:'3,1K thích · 437 bình luận · 291 chia sẻ', note:'Ảnh người thật, chữ lớn 3 dòng, một dòng nhấn màu.' },
   { kind:'anhchu', tag:'hn', u: FB+'1227047629425101', who:'Youth Memories', hook:'PHỤ NỮ THÔNG MINH CHỌN ĐÀN ÔNG KẾT HÔN…', st:'1,6K thích · 53 bình luận · 1,2K chia sẻ', note:'Một ảnh đời thường đẹp, câu mở in hoa.' },
   { kind:'anhchu', tag:'hn', u: FB+'704525822696875', who:'Bác Sĩ Hạnh', hook:'Phụ nữ bây giờ lạ thật…', st:'2,5K thích · 239 bình luận · 74 chia sẻ', note:'Ảnh chân dung đẹp, câu mở ngắn gợi tò mò.' },
@@ -383,6 +385,16 @@ const VIRAL = [
   { kind:'infographic', tag:'hn', u: FB+'122121070215341180', who:'Nghệ Thuật Hôn Nhân', hook:'Cả đời mong muốn tìm một người vợ tốt, rồi lại tự tay mình đánh mất vì rung động bên ngoài…', st:'857 thích · 81 bình luận · 297 chia sẻ', note:'Tranh vẽ đơn giản kể một tình huống, ít chữ.' },
   { kind:'infographic', tag:'hn', u: FB+'122126351343341180', who:'Nghệ Thuật Hôn Nhân', hook:'13 điều phụ nữ khôn ngoan thường “giả vờ không biết” để hôn nhân bền lâu…', st:'188 thích · 4 bình luận · 83 chia sẻ', note:'Dạng danh sách “N điều…” kèm hình vẽ, dễ lưu và chia sẻ.' },
   { kind:'infographic', tag:'da', u: FB+'1383173353824926', who:'Cơ Thể 30+', hook:'Phụ nữ 35 tuổi muốn da sáng… đừng chỉ dựa vào mỹ phẩm', st:'617 thích · 29 bình luận · 316 chia sẻ', note:'Tranh vẽ nét chì, tiêu đề lớn ở trên, đề tài da rất sát với Hạnh.' },
+  { kind:'reelcam', tag:'da', u: RL+'1407125084755814', who:'HannahOlala (Reel nói thẳng camera)', hook:'', st:'3,1 triệu lượt xem', note:'Một người nói thẳng vào camera, cảnh đơn giản, một khung quay. Xem 3 giây đầu để học cách mở.' },
+  { kind:'reelcam', tag:'da', u: RL+'1106837748813595', who:'HannahOlala (Reel nói về sản phẩm chăm da)', hook:'', st:'744K lượt xem', note:'Cầm sản phẩm trên tay, nói tự nhiên như trò chuyện. Rất gần Reel chia sẻ về da của Hạnh.' },
+  { kind:'reelcam', tag:'hn', u: RL+'1214556166577371', who:'Giang Ơi (Reel nói thẳng camera)', hook:'', st:'2,8 triệu lượt xem', note:'Ngồi yên một khung, nói thẳng vào camera một ý duy nhất, nền phòng đơn giản.' },
+  { kind:'reelcam', tag:'hn', u: RL+'435219212714285', who:'Giang Ơi (Reel nói thẳng camera)', hook:'', st:'268K lượt xem', note:'Nói chuyện thân thiện, có cử chỉ tay, mặt lấp đầy khung.' },
+  { kind:'reelcanh', tag:'hn', u: RL+'540182122174082', who:'Giang Ơi (Reel cảnh đời thường)', hook:'', st:'5,2 triệu lượt xem', note:'Cảnh đi siêu thị quay từ phía sau lưng, giọng đọc dẫn chuyện. Đây là Reel cao nhất của kênh, xem để học nhịp cảnh.' },
+  { kind:'reelcanh', tag:'hn', u: RL+'2111726246101891', who:'Giang Ơi (Reel cảnh đời thường)', hook:'', st:'475K lượt xem', note:'Cảnh cho con ăn, quay cận, nhịp chậm, chữ rất ít.' },
+  { kind:'reelcanh', tag:'da', u: RL+'1889910021960871', who:'HannahOlala (Reel phong cách)', hook:'', st:'4,6 triệu lượt xem', note:'Reel phong cách, hình đẹp, ít lời. Xem để học cách lên hình.' },
+  { kind:'reelchu', tag:'hn', u: RL+'2046969959091554', who:'Giang Ơi (Reel chữ trên 1 khung quay)', hook:'', st:'246K lượt xem', note:'Một khung quay cảnh đường phố, chữ nền đen hiện ở giữa (“Khi mà chúng ta làm điều gì đó một lần cuối…”), người xem đọc là hiểu.' },
+  { kind:'reelspa', tag:'da', u: RL+'1007232779117136', who:'Kim Hạnh (Reel của chính Hạnh)', hook:'', st:'2,2K lượt xem', note:'Reel nghề spa của Hạnh có lượt xem cao nhất. Xem lại để biết khung nào đang chạy tốt rồi làm tiếp.' },
+  { kind:'reelspa', tag:'da', u: RL+'1152804560571120', who:'Kim Hạnh (Reel của chính Hạnh)', hook:'', st:'744 lượt xem', note:'Cảnh làm việc cùng khách ở tiệm. So với Reel 2,2K để thấy khác nhau ở đâu.' },
   { kind:'textngan', tag:'hn', u: FBS+'1A3JaMoMgx/', who:'VÉN KHÉO', hook:'Vì sao con gái ngoài 30 tuổi khi được mai mối thường được giới thiệu với đàn ông đã ly hôn?', st:'223 thích · 310 bình luận · 14 chia sẻ', note:'Câu hỏi gây tranh luận, ít chia sẻ nhưng rất nhiều bình luận.' },
   { kind:'textngan', tag:'hn', u: FB+'122176026110972097', who:'Nguyễn Thanh Hải', hook:'Vợ càng hy sinh, chồng càng vô tâm – liệu có đúng không?', st:'385 thích · 88 bình luận · 17 chia sẻ', note:'Một câu hỏi đúng nỗi đau, chia sẻ ít nhưng bình luận nhiều.' },
   { kind:'textngan', tag:'da', u: FB+'122147991243031294', who:'Dung Dăng Dung Dẻ Channel', hook:'PHỤ NỮ À, ĐỪNG ĐỢI ĐẾN KHI KIỆT SỨC MỚI THƯƠNG MÌNH…', st:'306 thích · 25 bình luận · 4 chia sẻ', note:'Lời nhắn nhủ nhẹ nhàng, mở bằng “Phụ nữ à”.' },
@@ -390,10 +402,10 @@ const VIRAL = [
   { kind:'textdai', tag:'hn', u: FB+'987056114066792', who:'Master Anh Đức', hook:'Ngày chưa cưới, nhà mẹ đẻ là nơi để về. Dù ngoài kia có mệt mỏi bao nhiêu…', st:'875 thích · 87 bình luận · 112 chia sẻ', note:'Kể một cảm xúc quen thuộc của phụ nữ, câu ngắn xuống dòng nhiều.' },
   { kind:'album', tag:'hn', u: FBS+'1DhMPEed6W/', who:'KimMy Bùi (album “Love story”)', hook:'Khi phụ nữ bước vào một mối quan hệ nghiêm túc, thứ quý giá nhất không phải là tình cảm, mà là thời gian và tuổi trẻ…', st:'528 thích · 49 bình luận · 33 chia sẻ', note:'Ảnh thật của chính chủ kênh kèm đoạn chữ dài đặt ở đầu bài.' }
 ];
-['anhchu','infographic','textngan','textdai','album'].forEach(function(k){ FORMATS[k].viral = VIRAL.filter(function(v){ return v.kind === k; }); });
-/* Dạng chưa có kho riêng dùng kho gần nhất (ghi rõ trong ví dụ) */
-const VIRAL_MAP = { textnen:'anhchu', anhchu:'anhchu', textngan:'textngan', textdai:'textdai', infographic:'infographic', album:'album', casestudy:'textdai', ghichu:'textdai' };
-const KIND_NAME = { anhchu:'Ảnh + chữ to', infographic:'Infographic', textngan:'Text ngắn', textdai:'Text dài', album:'Album ảnh' };
+['textnen','anhchu','infographic','textngan','textdai','album','reelcam','reelcanh','reelchu','reelspa'].forEach(function(k){ FORMATS[k].viral = VIRAL.filter(function(v){ return v.kind === k; }); });
+/* Vlog, video AI dùng kho Reel cảnh; Live, Meme dùng kho Reel nói; dạng còn lại thiếu thì lấy bài cùng chủ đề (ghi rõ trong ví dụ) */
+const VIRAL_MAP = { textnen:'textnen', anhchu:'anhchu', textngan:'textngan', textdai:'textdai', infographic:'infographic', album:'album', casestudy:'textdai', ghichu:'textdai', anhai:'anhchu', reelcam:'reelcam', reelcanh:'reelcanh', reelchu:'reelchu', reelspa:'reelspa', vlog:'reelcanh', videoai:'reelcanh', livestream:'reelcam', meme:'reelcam' };
+const KIND_NAME = { textnen:'Text nền màu', reelcam:'Reel nói thẳng camera', reelcanh:'Reel cảnh đời thường', reelchu:'Reel chữ trên 1 khung quay', reelspa:'Reel nghề spa', anhchu:'Ảnh + chữ to', infographic:'Infographic', textngan:'Text ngắn', textdai:'Text dài', album:'Album ảnh' };
 /* Mỗi ngày 1 ví dụ: theo dạng bài chính của ngày; dạng chưa có kho riêng (Reel, live...) thì lấy bài cùng chủ đề và ghi rõ dạng của bài mẫu */
 function dayExample(d, fk, topic){
   if(d === 1 || d === 3) return { u:'https://www.facebook.com/tuquynh911/', who:'Trang cá nhân của Quỳnh', hook:'Ảnh đại diện, ảnh bìa và 1 câu giới thiệu “Giúp bạn…”', st:'', note:'Xem cách trang cá nhân nói rõ giúp ai và làm gì ngay từ cái nhìn đầu tiên.', kind:'profile' };
