@@ -17,8 +17,8 @@
     { "source": "/xay-nhan-hieu-1-1/api/:path*", "destination": "/api/:path*" },
     { "source": "/xay-kenh/api/:path*", "destination": "/api/:path*" },
     { "source": "/lo-trinh-90-ngay/api/:path*", "destination": "/api/:path*" },
-    { "source": "/lo-trinh-90-ngay/:slug([a-z0-9-]+)", "destination": "/lo-trinh-90-ngay/index.html" },
-    { "source": "/lo-trinh-90-ngay/:slug([a-z0-9-]+)/", "destination": "/lo-trinh-90-ngay/index.html" }
+    { "source": "/lo-trinh-90-ngay/:slug([a-z0-9-]+)", "destination": "/lo-trinh-90-ngay/" },
+    { "source": "/lo-trinh-90-ngay/:slug([a-z0-9-]+)/", "destination": "/lo-trinh-90-ngay/" }
   ],
   "functions": {
     "api/*.js": { "maxDuration": 300, "includeFiles": "{api/_lib/fonts/**,api/_lib/lotrinh/**}" },
