@@ -276,47 +276,67 @@ var GUIDES = [
 ];
 
 
-/* ---------- Viết lại ngày 1 đến 7 thành các bước nhỏ, mỗi bước có link tới hướng dẫn ---------- */
+/* ---------- Tuần 1 đi bằng app Xây Nhân Hiệu (Quỳnh 11/30): những gì làm ở tuần 1 đều có sẵn trong app,
+   trang này chỉ dẫn đường (link mở thẳng từng mục) và tự tick theo những gì khách đã làm trong app ---------- */
+Object.assign(LINKS, {
+  APP_HOME: 'https://hesinhthaihieu.com/webxaynhanhieu/',
+  APP_DV:   'https://hesinhthaihieu.com/webxaynhanhieu/#dinh-vi',
+  APP_SK:   'https://hesinhthaihieu.com/webxaynhanhieu/#sua-kenh',
+  APP_DD:   'https://hesinhthaihieu.com/webxaynhanhieu/#dinh-dang-content',
+  APP_KHO:  'https://hesinhthaihieu.com/webxaynhanhieu/#kho-content',
+  APP_HOOK: 'https://hesinhthaihieu.com/webxaynhanhieu/#kho-hook',
+  APP_VIET: 'https://hesinhthaihieu.com/webxaynhanhieu/#viet-content',
+  APP_TC:   'https://hesinhthaihieu.com/webxaynhanhieu/#tai-che-viral',
+  APP_LICH: 'https://hesinhthaihieu.com/webxaynhanhieu/#lich-dang',
+  APP_DAY:  'https://hesinhthaihieu.com/webxaynhanhieu/#day-bai',
+  APP_ANH:  'https://hesinhthaihieu.com/webxaynhanhieu/#tao-anh'
+});
+/* Ô nào tự tick khi app ghi nhận khách đã làm: khoá ô -> điều kiện (xem appOk trong index.html) */
+const AUTO = { d1_l2:'dv', d2_l1:'audit', d4_l2:'posts3', d7_l0:'cal' };
 (function () {
-  function set(d, hoc, lam, quay) { DAYS[d - 1][1] = hoc; DAYS[d - 1][2] = lam; if (quay) DAYS[d - 1][3] = quay; }
-  set(1, ['Đọc {{BC7_1|Bước 1}} của {{BC7|bộ 7 bước}}, chỉ đọc phần “Làm theo thứ tự” (10 phút)'], [
-    'Mở Ghi chú điện thoại, đặt tên “Kênh của Hạnh” (1 phút)',
-    'Viết câu ngách “Mình giúp [ai] [làm được gì]”. {{GD:nganh|Xem công thức, ví dụ và 7 bước nhỏ}} (15 phút)',
-    'Đọc to câu đó 1 lần, không đọc nổi trong 1 hơi thì cắt ngắn (2 phút)',
-    'Chọn 2 trục nội dung A và B. {{GD:truc|Xem cách chọn}} (5 phút)',
-    'Bấm hẹn giờ 15 phút, viết 10 câu chuyện thật, mỗi chuyện 1 dòng. {{GD:truc|Xem 10 gợi ý nhớ chuyện}}',
-    'Khoanh 3 chuyện thấy nghẹn nhất: đây là 3 bài đầu tiên (2 phút)',
+  function set(d, title, hoc, lam, quay) { var x = DAYS[d - 1]; if (title) x[0] = title; x[1] = hoc; x[2] = lam; if (quay) x[3] = quay; }
+  set(1, 'Làm Định Vị trong app Xây Nhân Hiệu', ['Đọc {{BC7_1|Bước 1}} của {{BC7|bộ 7 bước}}, chỉ đọc phần “Làm theo thứ tự” (10 phút)'], [
+    'Mở app Xây Nhân Hiệu, đăng nhập bằng đúng email đang dùng ở trang này. {{APP_HOME|Mở app Xây Nhân Hiệu}} (2 phút)',
+    'Bấm hẹn giờ 10 phút, nhớ lại 10 chuyện thật của Hạnh, mỗi chuyện 1 dòng, để trả lời Định Vị dễ hơn. {{GD:truc|Xem 10 gợi ý nhớ chuyện}}',
+    'Làm Định Vị: trả lời hết các câu hỏi rồi bấm tạo kết quả. {{APP_DV|Mở Định Vị trong app}} (20 đến 30 phút). Làm xong ô này tự tick.',
+    'Đọc kết quả: kết luận định vị, công thức, trục chính và trụ phụ. Chỗ nào chưa đúng thì sửa ngay trong app (5 phút). Kết quả cũng hiện ở tab {{TAB:pos|Định vị}} của trang này.',
+    'Đọc to công thức định vị 1 lần, không đọc nổi trong 1 hơi thì rút ngắn. {{GD:nganh|Xem cách rút câu ngách}}',
     'Chốt giữ trang cá nhân hay lập Page. {{GD:loai|Xem gợi ý}} (3 phút)'
   ]);
-  set(2, ['Xem 20 Reel gần nhất của {{GIANG|Giang Ơi}}, ghi 5 điều lặp lại. {{GD:quansat|Xem cách ghi bảng}}', 'Xem 10 Reel của {{HANNAH|HannahOlala}}, chỉ ghi cách mở 3 giây đầu'], [
-    'Ghi sổ: Reel nào xem hết, vì sao (5 phút)',
-    'Chọn 1 màu chủ đạo cho kênh: be, nâu hoặc hồng đất (3 phút)',
+  set(2, 'Sửa Kênh trong app, bật chế độ chuyên nghiệp', ['Xem 20 Reel gần nhất của {{GIANG|Giang Ơi}}, ghi 5 điều lặp lại. {{GD:quansat|Xem cách ghi bảng}}', 'Xem 10 Reel của {{HANNAH|HannahOlala}}, chỉ ghi cách mở 3 giây đầu'], [
+    'Chụp màn hình ảnh đại diện, ảnh bìa, phần giới thiệu, bio và bài ghim hiện tại của Hạnh trên Facebook (5 phút)',
+    'Mở Sửa Kênh, tải các ảnh đã chụp lên, dán bio rồi bấm chấm kênh. {{APP_SK|Mở Sửa Kênh trong app}} (10 phút). Làm xong ô này tự tick.',
+    'Đọc điểm app chỉ ra và ghi 3 việc sửa trước vào Ghi chú (5 phút)',
     'Bật chế độ chuyên nghiệp. {{GD:chuyennghiep|Xem đường bấm từng bước}} (10 phút)',
     'Cài thanh toán và thuế. {{GD:thanhtoan|Xem từng bước}} (10 phút)'
   ]);
-  set(3, ['Dành 15 phút làm quen {{CANVA|Canva}}: mở, tìm “Ảnh bìa Facebook”, thử thay chữ'], [
+  set(3, 'Sửa ảnh đại diện, ảnh bìa, giới thiệu', ['Mở lại kết quả Sửa Kênh của hôm qua để làm theo. {{APP_SK|Mở Sửa Kênh}}', 'Làm quen {{CANVA|Canva}}: mở, tìm “Ảnh bìa Facebook”, thử thay chữ (15 phút)'], [
     'Đổi ảnh đại diện: mặt rõ, sáng, mỉm cười. {{GD:avatar|Xem hình nên và đừng}} (15 phút)',
-    'Làm ảnh bìa đúng 1 câu dưới 8 chữ. {{GD:bia|Xem công thức và 8 bước}} (25 phút)',
+    'Làm ảnh bìa đúng 1 câu dưới 8 chữ, lấy câu từ công thức Định Vị. {{GD:bia|Xem công thức và 8 bước}} (25 phút)',
     'Viết phần giới thiệu theo công thức. {{GD:gioithieu|Xem công thức và ví dụ}} (20 phút)',
+    'Chụp lại và chấm kênh lần nữa trong Sửa Kênh để xem điểm có lên không. {{APP_SK|Mở Sửa Kênh}} (5 phút)',
     'Nhờ 1 người lạ mở trang trong 2 giây rồi nói Hạnh làm gì. Nói đúng là xong.'
   ]);
-  set(4, ['Đọc {{BC7_2|Bước 2}} ({{TAB:fmt|7 dạng bài}}) trong {{BC7|bộ 7 bước}}'], [
-    'Viết 3 bài tự giới thiệu (mình là ai, vì sao lập kênh, kênh dành cho ai). {{GD:baigt|Xem công thức và các bước}}',
-    'Mỗi bài: 2 dòng đầu đánh vào nỗi đau hoặc 1 cảnh. Không ghi giá, không hứa kết quả.'
+  set(4, 'Viết 3 bài tự giới thiệu trong app', ['Đọc {{BC7_2|Bước 2}} ({{TAB:fmt|7 dạng bài}}) trong {{BC7|bộ 7 bước}}'], [
+    'Mở Viết Content, nhập chủ đề “Mình là ai”, để app viết bản nháp theo giọng của Hạnh (lấy từ Định Vị). {{APP_VIET|Mở Viết Content}}',
+    'Sửa nháp bằng chuyện thật của Hạnh, mỗi đoạn 2 đến 3 dòng. {{GD:baigt|Xem công thức và các bước}}',
+    'Lưu đủ 3 bài vào Kho Content: mình là ai, vì sao lập kênh, kênh dành cho ai. Có đủ 3 bài thì ô này tự tick.',
+    'Hook chưa mạnh thì đổi bằng {{APP_HOOK|Kho Hook}}. Hai dòng đầu đánh vào nỗi đau hoặc 1 cảnh, không ghi giá, không hứa kết quả.'
   ]);
-  set(5, ['Đọc nhanh {{CREATORS|hướng dẫn tạo nội dung của Facebook}} phần Reels'], [
+  set(5, null, ['Đọc nhanh {{CREATORS|hướng dẫn tạo nội dung của Facebook}} phần Reels'], [
     'Mở tab {{TAB:gear|Đồ nghề}}, bấm “Mua ở Shopee” 3 món “nên có” (10 phút)',
     'Trong lúc chờ hàng: thử góc sáng bằng điện thoại và giá đỡ sẵn có. {{GD:gocquay|Xem hình góc quay}}',
     'Quay thử 15 giây nói “Xin chào” ở 3 góc, chọn góc đẹp nhất'
   ]);
-  set(6, ['Học cách lọc “K shares” trên Facebook ({{BC7_4|Bước 4}})', 'Xem {{SAPO|bài về viết content trên Facebook}}'], [
-    'Tìm 10 bài trong ngách chị em, hôn nhân, gia đình có 100+ chia sẻ. {{GD:sanmau|Xem từng bước}}',
-    'Ghi vào bảng: hook, dạng bài, vì sao hay',
-    'Viết thử 3 bản của Hạnh: giữ cấu trúc, đổi hook, ý, ví dụ, bố cục'
+  set(6, 'Săn bài mẫu trong Kho Content', ['Học cách lọc “K shares” trên Facebook ({{BC7_4|Bước 4}})', 'Xem {{SAPO|bài về viết content trên Facebook}}'], [
+    'Mở Kho Content, lấy 10 bài viral hợp ngách chị em, hôn nhân, gia đình. {{APP_KHO|Mở Kho Content}}. Tự tìm thêm trên Facebook: {{GD:sanmau|Xem từng bước}}',
+    'Tái chế: dán bài mẫu vào Tái Chế Content Viral, app giữ cấu trúc và đổi hook, ý, ví dụ. {{APP_TC|Mở Tái Chế Content Viral}}',
+    'Xem lại các {{APP_DD|Dạng Content}} trong app và {{TAB:fmt|dạng bài}} ở trang này, ghi dạng nào hợp bài mẫu'
   ]);
-  set(7, ['Học lên lịch bằng {{MBS|Meta Business Suite}}. {{GD:lenlich|Xem từng bước}}'], [
-    'Lên lịch 7 ngày tới, mỗi ngày 3 bài (nếu không có chức năng thì đặt nhắc giờ đăng tay)',
-    'Kiểm tra bài nào đã kèm bình luận',
+  set(7, 'Lên lịch tuần đầu trong app', ['Xem tab Lịch trong app và cách đặt giờ đăng. {{APP_LICH|Mở Lịch Đăng Bài}}'], [
+    'Mở Lịch Đăng Bài, nói mục tiêu tuần để AI gợi ý chủ đề, xếp 7 ngày tới mỗi ngày 3 bài. {{APP_LICH|Mở Lịch Đăng Bài}}. Có bài trong lịch thì ô này tự tick.',
+    'Đăng theo lịch. Nếu dùng Meta Business Suite thì chép lịch sang. {{GD:lenlich|Xem từng bước}} (không có chức năng cho trang cá nhân thì đặt nhắc giờ đăng tay)',
+    'Bài nào đã đăng thì lấy gợi ý bình luận ở Đẩy Bài và CTA Comment. {{APP_DAY|Mở Đẩy Bài}}',
     'Đọc lại phần giới thiệu, soát lỗi chính tả'
   ]);
 })();

@@ -191,6 +191,10 @@ body{ background:#F9FAFB; }
 .sheet-body{ padding:6px 16px 22px; }
 .sheet-body h3{ display:none; }
 @media (max-width:560px){ .sheet{ align-items:flex-end; padding:0; } .sheet-card{ max-height:92vh; border-radius:18px 18px 0 0; } }
+.apl{ list-style:none; margin:6px 0 4px; padding:0; display:grid; gap:8px; }
+.aps{ display:flex; gap:10px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 12px; }
+.aps .apd{ flex:none; width:22px; height:22px; border-radius:50%; border:2px solid var(--brand2); color:#fff; font-weight:900; font-size:13px; line-height:18px; text-align:center; margin-top:2px; }
+.aps.ok{ background:#F0FDF4; border-color:#BBF7D0; } .aps.ok .apd{ background:var(--ok); border-color:var(--ok); }
 </style>
 </head>
 <body>
@@ -336,6 +340,66 @@ body{ background:#F9FAFB; }
     return '<p class="small"><b>Có trong lịch ở ngày:</b> '+d.map(function(n){ return '<a href="#" data-goday="'+n+'">'+n+'</a>'; }).join(', ')+'</p>';
   }
 
+  /* ---------- Đồng bộ từ app Xây Nhân Hiệu (cùng tài khoản Supabase, chỉ ĐỌC dữ liệu của chính khách nhờ RLS) ---------- */
+  var APP = { ok:false, loading:false, at:0, dv:null, audit:0, posts:0, cal:0, hooks:0, err:'' };
+  function txt(v){
+    if(v == null) return '';
+    if(typeof v === 'string') return v;
+    if(Array.isArray(v)) return v.map(txt).filter(Boolean).join('; ');
+    if(typeof v === 'object') return Object.keys(v).map(function(k){ return txt(v[k]); }).filter(Boolean).join(' ');
+    return String(v);
+  }
+  function appOk(k){
+    if(!APP.ok) return false;
+    if(k === 'dv') return !!APP.dv;
+    if(k === 'audit') return APP.audit > 0;
+    if(k === 'posts3') return APP.posts >= 3;
+    if(k === 'cal') return APP.cal > 0;
+    return false;
+  }
+  function cnt(table, uid){
+    return sb.from(table).select('id', { count:'exact', head:true }).eq('user_id', uid).then(function(r){ return (r && !r.error && typeof r.count === 'number') ? r.count : null; }, function(){ return null; });
+  }
+  function syncApp(done){
+    if(!sb || !state.user || APP.loading){ if(done) done(); return; }
+    APP.loading = true; var uid = state.user.id;
+    Promise.all([
+      sb.from('positioning_results').select('luot1,luot2,updated_at').eq('user_id', uid).maybeSingle().then(function(r){ return r; }, function(){ return { error:true }; }),
+      cnt('channel_audits', uid), cnt('posts', uid), cnt('calendar_entries', uid), cnt('hooks_bank_personal', uid)
+    ]).then(function(a){
+      var pr = a[0], d = pr && pr.data;
+      APP.ok = !(pr && pr.error && !pr.data);
+      APP.dv = (d && d.luot1 && d.luot1.ket_luan_dinh_vi) ? { l1:d.luot1, l2:d.luot2 || {}, at:d.updated_at } : null;
+      APP.audit = a[1] || 0; APP.posts = a[2] || 0; APP.cal = a[3] || 0; APP.hooks = a[4] || 0;
+      APP.at = Date.now(); APP.loading = false; if(done) done();
+    }, function(){ APP.loading = false; if(done) done(); });
+  }
+  function refreshView(){
+    var y = window.scrollY || 0;
+    renderPos(); updateProgress();
+    if(!$('lesson').classList.contains('hide')){ if(state.welcome) openWelcome(true); else openLesson(state.day, true); }
+    window.scrollTo(0, y);
+  }
+  function appStatusHtml(){
+    function row(ok, label, link, note){ return '<li class="aps '+(ok?'ok':'')+'"><span class="apd">'+(ok?'✓':'')+'</span><div><b>'+label+'</b>'+(note?'<div class="small">'+note+'</div>':'')+(ok?'':' <a href="'+link+'" target="_blank" rel="noopener">Mở trong app</a>')+'</div></li>'; }
+    var dvNote = APP.dv ? 'Trục chính: '+esc(txt(APP.dv.l2.he_truc_noi_dung && APP.dv.l2.he_truc_noi_dung.truc_chinh)||'đã có kết quả') : 'Chưa làm Định Vị';
+    return '<div class="box qs"><h3>🔗 Đang làm trong app Xây Nhân Hiệu</h3>'
+      + (APP.ok ? '<ul class="apl">'
+        + row(!!APP.dv, 'Định Vị', LINKS.APP_DV, dvNote)
+        + row(APP.audit>0, 'Sửa Kênh', LINKS.APP_SK, APP.audit>0 ? 'Đã chấm kênh '+APP.audit+' lần' : 'Chưa chấm kênh')
+        + row(APP.posts>=3, 'Bài đã viết và lưu', LINKS.APP_VIET, APP.posts+' bài (cần ít nhất 3 bài tự giới thiệu)')
+        + row(APP.cal>0, 'Lịch Đăng Bài', LINKS.APP_LICH, APP.cal+' ô trong lịch')
+        + '</ul><p class="small">Làm xong ở app, quay lại trang này là các ô tương ứng tự tick. <button class="lnk" id="syncbtn" type="button">🔄 Cập nhật ngay</button></p>'
+        : '<p class="small">Chưa đọc được dữ liệu từ app. Hạnh đăng nhập app bằng đúng email này, rồi bấm <button class="lnk" id="syncbtn" type="button">🔄 thử lại</button>.</p>')
+      + '<p><a class="btn small" href="'+LINKS.APP_HOME+'" target="_blank" rel="noopener">Mở app Xây Nhân Hiệu</a></p></div>';
+  }
+  function bindSync(){
+    var b = $('syncbtn'); if(b) b.onclick = function(){ b.textContent = 'Đang cập nhật…'; syncApp(refreshView); };
+  }
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && state.user && Date.now() - APP.at > 15000) syncApp(refreshView);
+  });
+
   /* ---------- Tiến độ: mỗi ngày là 1 bài, "Đã học xong" tính vào % (giống app Học Edit Video Bằng AI) ---------- */
   function dayKeys(d){
     var x = DAYS[d-1], ks = [], i;
@@ -400,14 +464,15 @@ body{ background:#F9FAFB; }
   }
 
   /* ---------- 1 ngày = 1 bài học ---------- */
-  function openLesson(d){
-    d = Math.max(1, Math.min(90, d)); state.day = d; state.data.last = d; queueSave();
+  function openLesson(d, keep){
+    d = Math.max(1, Math.min(90, d)); state.day = d; state.welcome = false; if(!keep){ state.data.last = d; queueSave(); }
     showMain('lesson');
     var x = DAYS[d-1], w = WEEKS[weekOf(d)-1], p = postsOf(d), i, h = '';
     h += '<div class="crumb">Tuần '+w.n+' · '+esc(w.name)+'</div>';
     h += '<h2>'+esc(x[0])+'</h2>';
     h += '<div class="meta">Ngày '+d+'/90'+(dateOf(d)?' · '+esc(dateOf(d)):'')+' · ⏱ khoảng '+minutesOf(d)+' phút</div>';
-    h += '<div class="jump quick"><a href="#" data-go="tab-gear">🛒 Đồ nghề</a><a href="#" data-go="tab-fmt">🧩 Dạng bài</a><a href="#" data-go="tab-guide">📖 Hướng dẫn từng bước</a><a href="#" data-go="tab-pos">🎯 Định vị</a><a href="#" data-go="tab-ch">📺 Kênh tham khảo</a><a href="#" data-go="tab-learn">🔗 Học</a></div>';
+    h += '<div class="jump quick"><a href="'+LINKS.APP_HOME+'" target="_blank" rel="noopener">🧩 App Xây Nhân Hiệu</a><a href="#" data-go="tab-gear">🛒 Đồ nghề</a><a href="#" data-go="tab-fmt">🧩 Dạng bài</a><a href="#" data-go="tab-guide">📖 Hướng dẫn từng bước</a><a href="#" data-go="tab-pos">🎯 Định vị</a><a href="#" data-go="tab-ch">📺 Kênh tham khảo</a><a href="#" data-go="tab-learn">🔗 Học</a></div>';
+    if(APP.dv && APP.dv.l2.he_truc_noi_dung && APP.dv.l2.he_truc_noi_dung.truc_chinh) h += '<div class="note" style="margin-top:0"><b>🎯 Trục chính của Hạnh (từ Định Vị trong app): </b>'+esc(txt(APP.dv.l2.he_truc_noi_dung.truc_chinh))+'</div>';
     var fl = [];
     if(x[1].length) fl.push(['📖','Học']);
     if(x[2].length) fl.push(['🛠️','Làm']);
@@ -439,7 +504,7 @@ body{ background:#F9FAFB; }
     for(var s=0;s<sets.length;s++) for(i=0;i<sets[s][1].length;i++) ck.push(['d'+d+'_'+sets[s][0]+i, splitLead(sets[s][1][i]).lead.replace(/[:.]\s*$/,'')]);
     for(i=0;i<p.length;i++) ck.push(['d'+d+'_p'+i, 'Đã đăng: '+FORMATS[p[i].fk].name+' · '+p[i].t]);
     if(ck.length){
-      h += '<div class="box"><h3>✅ Tự kiểm tra</h3><div class="checks">'+ck.map(function(c){ return '<label><input type="checkbox" data-k="'+c[0]+'"'+(state.data.ticks[c[0]]?' checked':'')+'>'+linkify(c[1])+'</label>'; }).join('')+'</div></div>';
+      h += '<div class="box"><h3>✅ Tự kiểm tra</h3><div class="checks">'+ck.map(function(c){ var au = (typeof AUTO !== 'undefined' && AUTO[c[0]] && appOk(AUTO[c[0]])); return '<label><input type="checkbox" data-k="'+c[0]+'"'+((state.data.ticks[c[0]]||au)?' checked':'')+'>'+linkify(c[1])+(au?' <span class="tag obs">✓ app đã ghi nhận</span>':'')+'</label>'; }).join('')+'</div></div>';
     }
     var nt = p.length ? 'Đây là gợi ý chủ đề và dạng bài, Hạnh tự viết nội dung bằng chuyện thật của mình. Tránh lời cam kết tuyệt đối, không ghi giá, chỉ dùng nhạc miễn phí bản quyền.' : 'Ba ngày đầu chỉ dọn nền, chưa cần đăng. Làm xong cái nền này thì những bài sau mới có người ở lại xem.';
     h += '<div class="note"><b>🧠 Nhớ một điều: </b>'+esc(nt)+'</div>';
@@ -462,24 +527,26 @@ body{ background:#F9FAFB; }
     if($('pv')) $('pv').onclick = function(){ openLesson(d-1); };
     if($('nx')) $('nx').onclick = function(){ openLesson(d+1); };
     markMenu('d'+d);
-    window.scrollTo(0,0);
+    if(!keep) window.scrollTo(0,0);
   }
 
   /* ---------- Màn chào ---------- */
-  function openWelcome(){
-    showMain('lesson'); markMenu('');
+  function openWelcome(keep){
+    state.welcome = true; showMain('lesson'); markMenu('');
     var t = todayIndex(), nxt = 1, k;
     for(k=1;k<=90;k++){ if(!state.data.done[k]){ nxt = k; break; } }
     var steps = [['🧹','Dọn nền trang cá nhân','Ngày 1 đến 3: chốt ngách, ảnh đại diện, ảnh bìa, giới thiệu'],['🛒','Mua đồ nghề','Ngày 5: đèn, giá đỡ, mic, có link Shopee ở mục Đồ nghề'],['📝','Đăng 2 đến 4 bài mỗi ngày','Từ ngày 4: chủ đề và dạng bài đã xếp sẵn, Hạnh viết bằng chuyện thật'],['🎬','Quay Reel đều','Theo từng ngày trong lịch, quay chung một khung'],['💬','Mời nhẹ về spa','Giai đoạn cuối: bài mời, ghim bình luận chỉ cách nhắn tin']];
     var h = '<div class="crumb">Chào mừng Hạnh</div><h2>Xây kênh 90 ngày, từng bước một</h2>'
       + '<p class="meta">90 ngày, mỗi ngày là một bài ngắn: học gì, làm gì, quay gì, đăng bài gì. Làm theo thứ tự, tick xong thì bấm “Đã học xong bài này”. Tiến độ tự lưu theo tài khoản.</p>'
       + '<div class="box qs"><h3>⚡ Toàn cảnh: 5 chặng</h3><ol class="qs-list">'+steps.map(function(s,i){ return '<li><span class="qs-ico">'+s[0]+'</span><div><b>'+(i+1)+'. '+linkify(s[1])+'</b><div class="meta">'+linkify(s[2])+'</div></div></li>'; }).join('')+'</ol></div>'
+      + appStatusHtml()
       + '<div class="box"><label for="st">Ngày bắt đầu</label><input type="date" id="st" value="'+esc(state.data.start||'')+'"><p class="small">'+esc(START_NOTE)+' Đổi ngày thì ngày hôm nay đổi theo.</p></div>'
       + '<button class="btn" id="startbtn" type="button">'+(doneDays()?'Học tiếp: Ngày '+nxt:'Bắt đầu: Ngày 1')+' →</button>';
     $('lesson').innerHTML = h;
     $('st').onchange = function(){ state.data.start = this.value; queueSave(); openWelcome(); };
     $('startbtn').onclick = function(){ openLesson(nxt); };
-    window.scrollTo(0,0);
+    bindSync();
+    if(!keep) window.scrollTo(0,0);
   }
 
   /* ---------- Menu trái: 13 tuần (mỗi tuần mở ra các ngày) + Tài liệu ---------- */
@@ -574,6 +641,26 @@ body{ background:#F9FAFB; }
   }
   function renderPos(){
     var P = POS, i, h = '';
+    if(APP.dv){
+      var a = APP.dv.l1, b = APP.dv.l2, tr = b.he_truc_noi_dung || {};
+      h += '<div class="card"><h2>Định vị của Hạnh (lấy từ app Xây Nhân Hiệu)</h2><div class="msg ok">Đây là kết quả thật Hạnh đã làm trong app, cập nhật lúc '+esc(new Date(APP.dv.at).toLocaleString('vi-VN'))+'. Sửa trong app thì quay lại đây bấm cập nhật.</div>'
+         + '<p><a class="btn small" href="'+LINKS.APP_DV+'" target="_blank" rel="noopener">Mở Định Vị trong app</a> <button class="btn ghost small" id="syncbtn2" type="button">🔄 Cập nhật</button></p></div>';
+      h += '<div class="card"><h3>Kết luận định vị</h3><p>'+esc(txt(a.ket_luan_dinh_vi))+'</p>'
+         + (tr.truc_chinh ? '<h3 style="margin-top:10px">Trục chính</h3><p>'+esc(txt(tr.truc_chinh))+'</p>' : '')
+         + (tr.tru_phu && tr.tru_phu.length ? '<h3 style="margin-top:10px">Trụ phụ</h3>'+li(tr.tru_phu.map(function(x){ return '**'+txt(x.ten||x.ten_tru||'')+'**: '+txt(x.vai_tro||x.mo_ta||x); })) : '')+'</div>';
+      var secs = [['Tổng quan thương hiệu',a.tong_quan_thuong_hieu],['Lợi thế cạnh tranh',a.loi_the_canh_tranh],['Hình ảnh nên xây',a.hinh_anh_nen_xay],['Giọng điệu và ngôn ngữ',a.giong_dieu_ngon_ngu],['Không theo đuổi',a.khong_theo_duoi],['Chân dung khách hàng',b.chan_dung_khach_hang],['Khao khát và mục tiêu',b.khao_khat_muc_tieu],['Nỗi đau và rào cản',b.noi_dau_rao_can],['Insight cốt lõi',b.insight_cot_loi]];
+      h += '<div class="card">'+secs.filter(function(x){ return txt(x[1]); }).map(function(x,k){ return '<h3'+(k?' style="margin-top:10px"':'')+'>'+esc(x[0])+'</h3><p>'+esc(txt(x[1]))+'</p>'; }).join('')+'</div>';
+      h += '<div class="card"><details><summary><b>Bản nháp định vị ban đầu (suy ra từ kênh công khai, không dùng nữa)</b></summary><p class="small">Chỉ để đối chiếu.</p>'+draftPos()+'</details></div>';
+      $('t-pos').innerHTML = h; bindSync2(); return;
+    }
+    h += '<div class="card"><h2>Định vị của Hạnh</h2><div class="msg info">Hạnh chưa làm Định Vị trong app Xây Nhân Hiệu, nên đây vẫn là bản nháp suy ra từ kênh công khai. Làm xong ở app, quay lại đây bấm “Cập nhật” là kết quả thật hiện ra và các ô tuần 1 tự tick.</div>'
+       + '<p><a class="btn small" href="'+LINKS.APP_DV+'" target="_blank" rel="noopener">Mở Định Vị trong app</a> <button class="btn ghost small" id="syncbtn2" type="button">🔄 Cập nhật</button></p></div>';
+    h += draftPos();
+    $('t-pos').innerHTML = h; bindSync2();
+  }
+  function bindSync2(){ var b = $('syncbtn2'); if(b) b.onclick = function(){ b.textContent = 'Đang cập nhật…'; syncApp(refreshView); }; }
+  function draftPos(){
+    var P = POS, h = '';
     h += '<div class="card"><h2>Bài định vị (bản nháp theo khuôn app Xây Nhân Hiệu)</h2>'
        + '<div class="msg info">Đây là bản nháp suy ra từ kênh công khai của Hạnh, chưa phải kết quả của app. <span class="tag obs">Quan sát</span> là điều thấy trên kênh, <span class="tag sug">Suy luận</span> là phần mình đoán, cần Hạnh xác nhận. Để có bản chính thức, Hạnh trả lời 16 câu trong mục Định Vị của app rồi dán kết quả vào đây để chỉnh lộ trình.</div>'
        + '<p><a class="btn small" href="https://hesinhthaihieu.com/webxaynhanhieu/#dinh-vi" target="_blank" rel="noopener">Mở Định Vị trong app</a></p></div>';
@@ -592,7 +679,7 @@ body{ background:#F9FAFB; }
     h += '<div class="card"><h3>Lộ trình từ nội dung tới khách</h3><div class="fr">'+FRAMES.phe+'</div>'
        + li(P.lo_trinh.map(function(x){ return '**'+x.buoc+':** '+x.mo_ta; }))+'</div>';
     h += '<div class="card"><h3>Cần sửa ngay</h3>'+li(P.can_sua_ngay)+'<h3 style="margin-top:10px">Hạnh cần trả lời để chốt định vị</h3>'+li(P.can_hoi)+'</div>';
-    $('t-pos').innerHTML = h;
+    return h;
   }
 
   /* ---------- Đồ nghề / Kênh / Học ---------- */
@@ -699,6 +786,7 @@ body{ background:#F9FAFB; }
       renderGear(); renderCh(); renderLearn(); renderFmt(); renderGuide(); renderPos();
       buildMenu(); updateProgress();
       if(state.data.last) openLesson(+state.data.last); else openWelcome();
+      syncApp(refreshView);
       try{ if(!localStorage.getItem('lotrinh_kh_help_seen')) $('help').classList.remove('hide'); }catch(e){}
     });
   }
