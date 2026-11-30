@@ -462,30 +462,35 @@ KIND_NAME.storytelling = 'Storytelling (kể chuyện rồi lồng spa)';
 FORMATS.storytelling.qn.push('Học từ chị Ngô Thùy Linh (chủ chuỗi thẩm mỹ, 421K theo dõi): Reel nhiều lượt xem nhất của chị là nấu ăn, bữa cơm gia đình (đến 1 triệu lượt), còn Reel giới thiệu cơ sở chỉ vài nghìn đến vài chục nghìn. Kéo người xem bằng đời sống thật trước, nghề lồng vào sau.');
 
 /* ---------- Dạng mới (Quỳnh 11/30): Reel đời sống lồng tiếng chủ đề hot, cuối video mời dịch vụ ---------- */
-FORMATS.reeldoisong = { name: 'Reel đời sống lồng tiếng chủ đề hot + mời dịch vụ cuối video', frame: 'reelchu', loai: 'reel', do_dai: '25 đến 40 giây',
-  khi: 'Quay cảnh sinh hoạt thường ngày của Hạnh (pha trà, soi gương, dọn nhà, chuẩn bị mở tiệm), lồng tiếng nói về một chủ đề đang được chị em quan tâm (như lấy chồng muộn). Cuối video mời nhẹ về dịch vụ của tiệm.',
+FORMATS.reeldoisong = { name: 'Reel lồng tiếng đời sống + cảnh spa và mời nhắn tin ở cuối', frame: 'reelchu', loai: 'reel', do_dai: '25 đến 40 giây',
+  khi: 'Phần lớn video là cảnh đời sống thường ngày của Hạnh, lồng tiếng nói về một chủ đề chị em đang quan tâm. Chỉ đoạn cuối chèn vài cảnh ở spa và một lời mời nhắn tin.',
   cau_truc: [
-    'Chọn 1 chủ đề đang hot trong nhóm chị em (lấy chồng muộn, tuổi 30 còn độc thân, làm vợ mệt mỏi, da xuống cấp sau sinh…). Viết 1 câu hỏi hoặc 1 nhận định làm tiêu đề, dưới 10 chữ.',
-    'Quay 4 đến 6 cảnh đời sống thật của Hạnh, mỗi cảnh 4 đến 6 giây, không cần nói trước camera. Cảnh phải đẹp, sáng, liên quan nhẹ tới chủ đề.',
-    'Lồng tiếng Hạnh nói trên các cảnh đó: 3 giây đầu nêu chủ đề, giữa kể góc nhìn của mình (một ý, một ví dụ), 5 giây cuối là lời mời.',
-    'Lời mời cuối (CTA) chỉ 1 câu, không giá, không hứa kết quả. Ví dụ: “Chị nào muốn mình xem da cho thì nhắn mình nhé”. Chữ hiện ở cuối video và ghim bình luận chỉ cách nhắn tin.'
+    'Phần đầu (khoảng 20 đến 30 giây): ghép các cảnh đời sống thật của Hạnh (pha trà, soi gương, dọn nhà, đi chợ…), lồng tiếng nói về chủ đề. Phần này không nhắc spa.',
+    'Đoạn cuối, cảnh spa (5 đến 8 giây): chèn 2 đến 3 cảnh ngắn ở tiệm, mỗi cảnh 2 đến 3 giây: tay đang làm da, khăn ấm, giường và đèn trong phòng, góc tiệm gọn gàng. Không quay mặt khách khi chưa xin phép.',
+    'Lời lồng tiếng đoạn cuối: nối từ chủ đề sang nghề bằng 1 câu (“Làm nghề này mình thấy…”), rồi mời nhắn tin bằng 1 câu. Không giá, không hứa kết quả.',
+    'Chữ cuối video (khoảng 2 giây): 1 dòng ngắn, ví dụ “Nhắn mình để được xem da”. Ghim bình luận chỉ cách nhắn tin.'
   ],
-  loi: ['Nhảy vào bán dịch vụ ngay giây đầu', 'Chủ đề hot nhưng cảnh quay không liên quan, người xem lướt qua', 'Lời mời dài, có giá hoặc cam kết “trị dứt điểm”', 'Dùng nhạc trend (làm mất quyền kiếm tiền), dùng cảnh khách mà chưa xin phép'],
-  prompt: { label: 'Câu lệnh nhờ Claude viết lời lồng tiếng và lời mời cuối',
-    text: 'Mình là chủ spa chăm da ở TP.HCM, kênh Facebook nói về hôn nhân, phụ nữ và chuyện nghề. Mình sắp làm 1 Reel: quay cảnh đời sống hằng ngày của mình, rồi lồng tiếng nói về một chủ đề đang hot trong chị em.\n\nChủ đề: [ví dụ: lấy chồng muộn]\nCác cảnh mình sẽ quay (liệt kê 4 đến 6 cảnh): [ví dụ: pha trà buổi sáng, soi gương thoa kem, dọn tiệm, ngồi bên cửa sổ]\n\nHãy viết giúp mình lời lồng tiếng 25 đến 40 giây, giọng thân mật xưng “mình”, chia theo từng cảnh:\n- 3 giây đầu: nêu chủ đề bằng 1 câu hỏi hoặc nhận định gây tò mò.\n- Phần giữa: 1 góc nhìn của mình, 1 ví dụ thật, không giảng đạo lý.\n- 5 giây cuối: 1 câu mời nhẹ về dịch vụ của tiệm, KHÔNG nói giá, KHÔNG hứa kết quả, không dùng từ tuyệt đối.\nCuối cùng gợi ý 1 dòng chữ hiện ở cuối video và 1 câu để ghim bình luận.\n\nĐừng bịa chi tiết mình chưa kể, chỗ thiếu thì hỏi lại mình.',
-    note: 'Thay phần trong ngoặc vuông bằng chủ đề và cảnh quay thật của Hạnh. Đọc to lời lồng tiếng một lần, câu nào ngượng miệng thì sửa theo cách Hạnh hay nói. Chỉ dùng nhạc miễn phí bản quyền.' }
+  loi: ['Chèn cảnh spa từ giữa video, người xem thấy là quảng cáo và lướt qua', 'Cảnh spa dài hơn 10 giây, tối, rung hoặc có logo thương hiệu khác', 'Lời mời dài, có giá hoặc cam kết “trị dứt điểm”', 'Dùng nhạc trend, hoặc dùng cảnh khách chưa xin phép'],
+  prompt: { label: 'Câu lệnh nhờ Claude viết lời lồng tiếng, phần mời ở cuối và chữ cuối video',
+    text: 'Mình là chủ spa chăm da ở TP.HCM, kênh Facebook nói về hôn nhân, phụ nữ và chuyện nghề. Mình đang làm 1 Reel: phần lớn là cảnh đời sống hằng ngày của mình, lồng tiếng nói về một chủ đề chị em quan tâm. Chỉ đoạn cuối chèn vài cảnh ở spa và mời nhắn tin.\n\nChủ đề: [ví dụ: lấy chồng muộn]\nCác cảnh đời sống mình quay: [ví dụ: pha trà buổi sáng, soi gương thoa kem, dọn nhà]\nCác cảnh spa mình sẽ chèn ở cuối: [ví dụ: tay làm da, khăn ấm, phòng làm việc]\n\nHãy viết lời lồng tiếng 25 đến 40 giây, giọng thân mật xưng “mình”:\n- 3 giây đầu: nêu chủ đề bằng 1 câu hỏi hoặc nhận định.\n- Phần giữa: 1 góc nhìn, 1 ví dụ thật, KHÔNG nhắc spa.\n- Đoạn cuối (5 đến 8 giây, khớp với các cảnh spa): 1 câu nối sang nghề + 1 câu mời nhắn tin. KHÔNG nói giá, KHÔNG hứa kết quả, không dùng từ tuyệt đối.\nRồi gợi ý 1 dòng chữ hiện ở cuối video và 1 câu để ghim bình luận.\n\nĐừng bịa chi tiết mình chưa kể, chỗ thiếu thì hỏi lại mình.',
+    note: 'Thay phần trong ngoặc vuông bằng chủ đề và cảnh thật của Hạnh. Hạnh chỉ cần quay thêm 2 đến 3 cảnh spa để dùng đi dùng lại cho nhiều Reel.' }
 };
-FORMATS.reeldoisong.qn = ['Đây là kiểu Reel nhiều chủ spa, thẩm mỹ đang làm: quay đời sống thường nhật, lồng tiếng chủ đề đang hot, cuối video mời dịch vụ của mình.', 'Phần hút người xem là chủ đề hot và cảnh đời sống đẹp. Lời mời chỉ nằm ở 5 giây cuối.'];
+FORMATS.reeldoisong.qn = ['Kiểu Reel nhiều chủ spa, thẩm mỹ đang làm: phần lớn là đời sống, chỉ đoạn cuối chèn cảnh spa và mời nhắn tin.', 'Quay sẵn 1 bộ 3 đến 5 cảnh spa (khăn ấm, tay làm da, phòng, góc tiệm) rồi dùng lại ở cuối mọi Reel kiểu này.'];
 VIRAL_MAP.reeldoisong = 'reelcanh';
-KIND_NAME.reeldoisong = 'Reel đời sống lồng tiếng + mời dịch vụ';
+KIND_NAME.reeldoisong = 'Reel lồng tiếng đời sống + cảnh spa cuối video';
 (function(){
-  var set = { 30:['Phụ nữ: đừng chờ được hiểu', 'Reel đời sống lồng tiếng về “đừng chờ được hiểu”, cuối video mời nhẹ'],
-              44:['Làm mẹ mà vẫn là mình', 'Reel đời sống mẹ và con lồng tiếng, cuối video mời nhẹ về chăm da'],
-              58:['Phụ nữ: độc lập', 'Reel đời sống một mình lồng tiếng về “lấy chồng muộn”, cuối video mời nhẹ'],
-              65:['Hôn nhân: chia việc nhà', 'Reel đời sống trong nhà lồng tiếng, cuối video mời nhẹ'] };
+  var set = { 16:['Hôn nhân: im lặng quá lâu', 'Reel đời sống lồng tiếng về hôn nhân'],
+              23:['Phụ nữ sống cho mình', 'Reel đời sống lồng tiếng về sống cho mình'],
+              30:['Phụ nữ: đừng chờ được hiểu', 'Reel đời sống lồng tiếng về “đừng chờ được hiểu”'],
+              40:['Nghề spa', 'Reel đời sống một buổi sáng của chủ spa lồng tiếng'],
+              44:['Làm mẹ mà vẫn là mình', 'Reel đời sống mẹ và con lồng tiếng'],
+              51:['Tiền bạc trong nhà', 'Reel đời sống lồng tiếng về chuyện tiền trong nhà'],
+              58:['Phụ nữ: độc lập', 'Reel đời sống một mình lồng tiếng về “lấy chồng muộn”'],
+              65:['Hôn nhân: chia việc nhà', 'Reel đời sống trong nhà lồng tiếng'],
+              72:['Nghề spa', 'Reel đời sống lồng tiếng về chuyện làm nghề'] };
   Object.keys(set).forEach(function(d){ var i = +d - 1;
-    MAINS[i] = ['reeldoisong', set[d][0], set[d][1] + '. Chủ đề hot lấy từ nhóm chị em.'];
-    DAYS[i][0] = 'Reel đời sống lồng tiếng: ' + set[d][0];
+    MAINS[i] = ['reeldoisong', set[d][0], set[d][1] + '. Đoạn cuối chèn cảnh spa và mời nhắn tin. Chủ đề hot lấy từ nhóm chị em.'];
+    DAYS[i][0] = 'Reel lồng tiếng đời sống: ' + set[d][0];
     if (DAYS[i][3] && DAYS[i][3].length) DAYS[i][3] = [FORMATS.reeldoisong.name].concat(FORMATS.reeldoisong.cau_truc.slice(0, 2));
   });
 })();
