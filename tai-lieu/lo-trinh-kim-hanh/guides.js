@@ -369,3 +369,17 @@ FORMATS.infographic.prompt = {
 FORMATS.infographic.cau_truc = ['Chọn chủ đề và 3 đến 5 ý ngắn (mỗi ý dưới 8 chữ)', 'Chép câu lệnh bên dưới vào ChatGPT, thay chủ đề và các ý của Hạnh', 'Đọc lại từng chữ trong ảnh, sai thì nhắn ChatGPT sửa', 'Tải ảnh về, đăng kèm vài dòng chữ, chèn từ khoá ngách'];
 FORMATS.anhchu.tools = [{ t:'🎨 Mở mẫu Canva làm ảnh chữ', u: LINKS.CANVA }];
 FORMATS.anhchu.cau_truc = ['Mở mẫu Canva có sẵn, thay ảnh nền bằng ảnh sáng, rõ của Hạnh', 'Đổi chữ to (dưới 8 chữ), đặt ở nửa dưới, nền tối mờ', 'Thêm 1 dòng chú thích nhỏ, tải ảnh về rồi đăng'];
+
+/* Bài đang viral cùng đề tài (hôn nhân, phụ nữ) tìm trên Facebook ngày 30/11/2026, số liệu là lúc xem. Chỉ để học cách làm, không chép nguyên. */
+const FB = 'https://www.facebook.com/photo/?fbid=';
+FORMATS.anhchu.viral = [
+  { u: FB+'1115965401242609', who: 'Nguyễn Trà Giang', hook: 'SỐNG VỚI CHỒNG VÔ TÂM, ĐAU LÒNG HƠN CẢ CHỊU KHỔ…', st: '3,1K thích · 437 bình luận · 291 chia sẻ', note: 'Ảnh người thật, chữ lớn 3 dòng, một dòng nhấn màu.' },
+  { u: FB+'1227047629425101', who: 'Youth Memories', hook: 'PHỤ NỮ THÔNG MINH CHỌN ĐÀN ÔNG KẾT HÔN…', st: '1,6K thích · 53 bình luận · 1,2K chia sẻ', note: 'Một ảnh đời thường đẹp, câu mở bằng chữ in hoa.' }
+];
+FORMATS.infographic.viral = [
+  { u: FB+'122121070215341180', who: 'Nghệ Thuật Hôn Nhân', hook: 'Cả đời mong muốn tìm một người vợ tốt, rồi lại tự tay mình đánh mất vì rung động bên ngoài…', st: '857 thích · 81 bình luận · 297 chia sẻ', note: 'Tranh vẽ đơn giản kể một tình huống, ít chữ.' },
+  { u: FB+'122126351343341180', who: 'Nghệ Thuật Hôn Nhân', hook: '13 điều phụ nữ khôn ngoan thường “giả vờ không biết” để hôn nhân bền lâu…', st: '188 thích · 4 bình luận · 83 chia sẻ', note: 'Dạng danh sách “N điều…” kèm hình vẽ, dễ lưu và chia sẻ.' }
+];
+FORMATS.textngan.viral = [
+  { u: FB+'3744052529076586', who: 'VÉN KHÉO', hook: 'Vì sao con gái ngoài 30 tuổi khi được mai mối thường được giới thiệu với đàn ông đã ly hôn?', st: '223 thích · 310 bình luận · 14 chia sẻ', note: 'Câu hỏi gây tranh luận, ít chia sẻ nhưng rất nhiều bình luận.' }
+];
