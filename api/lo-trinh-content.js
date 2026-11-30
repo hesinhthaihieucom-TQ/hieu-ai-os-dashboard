@@ -16,6 +16,7 @@ const { supabaseAdmin } = require('./_lib/supabase-admin');
 
 const STUDENTS = {
   'kim-hanh': 'Kim Hạnh',
+  'hanh': 'Kim Hạnh', // link ngắn, đường dẫn mới để Zalo/Facebook đọc lại ảnh xem trước
 };
 const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com', 'hackhoai061@gmail.com']; // email Quỳnh + email học viên Kim Hạnh (được vào Lộ trình 90 ngày)
 const AMOUNTS = [5900000, 8900000];
