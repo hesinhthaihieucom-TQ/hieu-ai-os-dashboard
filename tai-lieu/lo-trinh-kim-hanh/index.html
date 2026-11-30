@@ -252,7 +252,11 @@ body{ background:#F9FAFB; }
   var saveTimer = null;
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function gearLink(h){ return h.replace(/(đồ nghề|Đồ nghề)(?![^<]*<\/a>)/g, '<a href="#" data-go="tab-gear">$1</a>'); }
   function linkify(s){
+    return gearLink(linkifyRaw(s));
+  }
+  function linkifyRaw(s){
     return esc(s).replace(/\{\{([A-Za-z0-9_:\-]+)\|([^}]+)\}\}/g, function(_, k, t){
       if(k.indexOf('FMT:') === 0) return '<a href="#" data-go="fmt-'+k.slice(4)+'">'+t+'</a>';
       if(k.indexOf('GD:') === 0) return '<a href="#" data-go="gd-'+k.slice(3)+'">'+t+'</a>';
@@ -385,10 +389,11 @@ body{ background:#F9FAFB; }
     fl.push(['✅','Tick xong']);
     h += flowHtml(fl);
     var first = (d-1) % 7 === 0;
-    h += '<div class="box goal"><h3>🎯 '+(first?'Mục tiêu cả tuần '+w.n:'Sau hôm nay bạn có')+'</h3><p>'+esc(first ? w.goal : (dayKeys(d).length ? 'Xong '+dayKeys(d).length+' việc nhỏ ở dưới'+(p.length?', trong đó '+p.length+' bài đã đăng':'')+'. Mỗi việc làm xong thì tick ở mục Tự kiểm tra.' : 'Hôm nay không có việc bắt buộc, xem lại bài cũ hoặc nghỉ.'))+'</p></div>';
+    h += '<div class="box goal"><h3>🎯 '+(first?'Mục tiêu cả tuần '+w.n:'Sau hôm nay bạn có')+'</h3><p>'+linkify(first ? w.goal : (dayKeys(d).length ? 'Xong '+dayKeys(d).length+' việc nhỏ ở dưới'+(p.length?', trong đó '+p.length+' bài đã đăng':'')+'. Mỗi việc làm xong thì tick ở mục Tự kiểm tra.' : 'Hôm nay không có việc bắt buộc, xem lại bài cũ hoặc nghỉ.'))+'</p></div>';
     if(first && w.prep.length){
-      h += '<div class="box"><details><summary>🧰 Chuẩn bị cho cả tuần</summary><ul class="pl" style="margin-top:8px">'+w.prep.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul></details></div>';
+      h += '<div class="box"><details><summary>🧰 Chuẩn bị cho cả tuần</summary><ul class="pl" style="margin-top:8px">'+w.prep.map(function(s){ return '<li>'+linkify(s)+'</li>'; }).join('')+'</ul></details></div>';
     }
+    if(/đồ nghề/i.test(x[0])) h += '<div class="box"><h3>🛒 Đồ nghề có link mua</h3><p>Đèn, giá đỡ, mic, kệ laptop: bấm nút dưới là tới danh sách, mỗi món có nút “Mua ở Shopee”.</p><p style="margin-top:10px"><a class="btn" href="#" data-go="tab-gear">Mở danh sách đồ nghề →</a></p></div>';
     var cards = '', n = 0, groups = [['Học',x[1]],['Làm',x[2]],['Quay',x[3]]];
     for(var g=0; g<groups.length; g++) for(i=0;i<groups[g][1].length;i++){ n++; cards += stepHtml(groups[g][0], groups[g][1][i], n); }
     if(cards) h += '<div class="box"><h3>🛠️ Các bước làm</h3><div class="steps-cards">'+cards+'</div></div>';
@@ -403,10 +408,10 @@ body{ background:#F9FAFB; }
     }
     h += '</div>';
     var ck = [], sets = [['h',x[1]],['l',x[2]],['q',x[3]]];
-    for(var s=0;s<sets.length;s++) for(i=0;i<sets[s][1].length;i++) ck.push(['d'+d+'_'+sets[s][0]+i, plain(splitLead(sets[s][1][i]).lead).replace(/[:.]\s*$/,'')]);
+    for(var s=0;s<sets.length;s++) for(i=0;i<sets[s][1].length;i++) ck.push(['d'+d+'_'+sets[s][0]+i, splitLead(sets[s][1][i]).lead.replace(/[:.]\s*$/,'')]);
     for(i=0;i<p.length;i++) ck.push(['d'+d+'_p'+i, 'Đã đăng: '+FORMATS[p[i].fk].name+' · '+p[i].t]);
     if(ck.length){
-      h += '<div class="box"><h3>✅ Tự kiểm tra</h3><div class="checks">'+ck.map(function(c){ return '<label><input type="checkbox" data-k="'+c[0]+'"'+(state.data.ticks[c[0]]?' checked':'')+'>'+esc(c[1])+'</label>'; }).join('')+'</div></div>';
+      h += '<div class="box"><h3>✅ Tự kiểm tra</h3><div class="checks">'+ck.map(function(c){ return '<label><input type="checkbox" data-k="'+c[0]+'"'+(state.data.ticks[c[0]]?' checked':'')+'>'+linkify(c[1])+'</label>'; }).join('')+'</div></div>';
     }
     var nt = p.length ? 'Đây là gợi ý chủ đề và dạng bài, Hạnh tự viết nội dung bằng chuyện thật của mình. Tránh lời cam kết tuyệt đối, không ghi giá, chỉ dùng nhạc miễn phí bản quyền.' : 'Ba ngày đầu chỉ dọn nền, chưa cần đăng. Làm xong cái nền này thì những bài sau mới có người ở lại xem.';
     h += '<div class="note"><b>🧠 Nhớ một điều: </b>'+esc(nt)+'</div>';
@@ -440,7 +445,7 @@ body{ background:#F9FAFB; }
     var steps = [['🧹','Dọn nền trang cá nhân','Ngày 1 đến 3: chốt ngách, ảnh đại diện, ảnh bìa, giới thiệu'],['🛒','Mua đồ nghề','Ngày 5: đèn, giá đỡ, mic, có link Shopee ở mục Đồ nghề'],['📝','Đăng 2 đến 4 bài mỗi ngày','Từ ngày 4: chủ đề và dạng bài đã xếp sẵn, Hạnh viết bằng chuyện thật'],['🎬','Quay Reel đều','Theo từng ngày trong lịch, quay chung một khung'],['💬','Mời nhẹ về spa','Giai đoạn cuối: bài mời, ghim bình luận chỉ cách nhắn tin']];
     var h = '<div class="crumb">Chào mừng Hạnh</div><h2>Xây kênh 90 ngày, từng bước một</h2>'
       + '<p class="meta">90 ngày, mỗi ngày là một bài ngắn: học gì, làm gì, quay gì, đăng bài gì. Làm theo thứ tự, tick xong thì bấm “Đã học xong bài này”. Tiến độ tự lưu theo tài khoản.</p>'
-      + '<div class="box qs"><h3>⚡ Toàn cảnh: 5 chặng</h3><ol class="qs-list">'+steps.map(function(s,i){ return '<li><span class="qs-ico">'+s[0]+'</span><div><b>'+(i+1)+'. '+esc(s[1])+'</b><div class="meta">'+esc(s[2])+'</div></div></li>'; }).join('')+'</ol></div>'
+      + '<div class="box qs"><h3>⚡ Toàn cảnh: 5 chặng</h3><ol class="qs-list">'+steps.map(function(s,i){ return '<li><span class="qs-ico">'+s[0]+'</span><div><b>'+(i+1)+'. '+linkify(s[1])+'</b><div class="meta">'+linkify(s[2])+'</div></div></li>'; }).join('')+'</ol></div>'
       + '<div class="box"><label for="st">Ngày bắt đầu</label><input type="date" id="st" value="'+esc(state.data.start||'')+'"><p class="small">'+esc(START_NOTE)+' Đổi ngày thì ngày hôm nay đổi theo.</p></div>'
       + '<button class="btn" id="startbtn" type="button">'+(doneDays()?'Học tiếp: Ngày '+nxt:'Bắt đầu: Ngày 1')+' →</button>';
     $('lesson').innerHTML = h;
