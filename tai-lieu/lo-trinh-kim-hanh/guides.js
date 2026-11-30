@@ -124,21 +124,23 @@ var GUIDES = [
     ],
     xong: ['Đã chốt giữ trang cá nhân hoặc lập Page'] },
 
-  { k: 'quansat', t: 'Nhờ AI phân tích kênh viral rồi ghi chú lại để học', time: '30 phút', frame: null,
-    why: 'Không cần ngồi xem và tự ghi 30 Reel. Hạnh đưa Reel cho AI (ChatGPT hoặc Gemini) phân tích, AI chỉ ra điều lặp lại, Hạnh đọc rồi chép vào Ghi chú để học. Việc của Hạnh là chọn Reel, đọc kết quả và chốt điều làm được.',
-    prompt: { label: 'Câu lệnh gửi AI sau khi đưa Reel (video hoặc ảnh chụp màn hình)',
-      text: 'Mình đang học cách làm Reel Facebook từ một kênh viral. Mình gửi bạn một số Reel của kênh này (video hoặc ảnh chụp màn hình kèm số lượt xem).\n\nHãy phân tích giúp mình, trả lời bằng tiếng Việt, ngắn gọn, dạng bảng cho từng Reel gồm:\n1. Cảnh quay (quay ở đâu, ai xuất hiện, góc quay)\n2. Chữ trên hình (nếu có, chép lại đúng chữ)\n3. Độ dài\n4. 3 giây đầu: họ mở đầu bằng gì\n5. Lượt xem\n\nSau bảng, hãy viết đúng 5 điều lặp lại ở nhiều Reel (cùng kiểu cảnh, cùng cỡ chữ, cùng kiểu mở đầu). Rồi gợi ý 1 điều mình làm được ngay tuần này và 1 điều để sau. Mình là chủ spa chăm da, kênh nói về hôn nhân, phụ nữ và chuyện nghề. Không bịa số liệu, chỗ nào không chắc thì nói không chắc.',
-      note: 'AI không tự mở được link Facebook. Hạnh phải đưa Reel cho AI: tải video về rồi gửi lên (Gemini nhận video, ChatGPT nhận ảnh và video ngắn), hoặc chụp màn hình khung đầu và số lượt xem của mỗi Reel rồi gửi. Chọn 6 đến 10 Reel nhiều lượt xem nhất, không cần 20.' },
+  { k: 'quansat', t: 'Nhờ Claude trong Chrome phân tích kênh viral, rồi ghi chú lại để học', time: '30 phút', frame: null,
+    why: 'Không cần ngồi xem và tự ghi 30 Reel. Claude (bản Pro Hạnh đã có) chạy ngay trong trình duyệt Chrome, tự mở kênh Facebook, đọc các Reel và chỉ ra điều lặp lại. Việc của Hạnh là đọc kết quả, kiểm lại vài chỗ rồi chép vào Ghi chú để học.',
+    prompt: { label: 'Câu lệnh gửi Claude (dán vào khung chat của Claude trong Chrome)',
+      text: 'Mình đang học cách làm Reel Facebook từ kênh viral. Hãy mở trang Reels của kênh Giang Ơi: https://www.facebook.com/giangoivlog/reels/\n\nChọn 8 Reel có nhiều lượt xem nhất trên trang đó. Với mỗi Reel, ghi cho mình, bằng tiếng Việt:\n1. Lượt xem\n2. Cảnh quay (quay ở đâu, ai xuất hiện, góc quay)\n3. Chữ trên hình (nếu có, chép đúng chữ)\n4. Độ dài\n5. 3 giây đầu: họ mở đầu bằng gì\n\nRồi viết đúng 5 điều lặp lại ở nhiều Reel (cùng kiểu cảnh, cùng cỡ chữ, cùng kiểu mở đầu). Cuối cùng gợi ý 1 điều mình làm được ngay tuần này và 1 điều để sau. Mình là chủ spa chăm da, kênh nói về hôn nhân, phụ nữ và chuyện nghề.\n\nChỉ ghi điều bạn thật sự nhìn thấy trên trang. Chỗ nào không xem được (ví dụ không nghe được tiếng) thì nói rõ là không xem được, đừng đoán.',
+      note: 'Làm lần 2 với kênh HannahOlala: đổi link thành https://www.facebook.com/hannaholala1/reels/ và đổi yêu cầu thành “chỉ ghi cách mở đầu 3 giây đầu của 6 Reel”. Claude đọc được hình và chữ trên trang, thường không nghe được tiếng nói trong Reel, nên phần “nói gì” có thể thiếu. Hạnh mở thử 2 đến 3 Reel để kiểm lại.' },
     steps: [
-      ['Mở kênh Giang Ơi (link ở ngày 2), bấm tab Reels. Chọn 6 đến 10 Reel nhiều lượt xem nhất.', ['Kênh', 'Reels']],
-      ['Với mỗi Reel: chụp màn hình khung đầu kèm số lượt xem (hoặc tải video về).'],
-      ['Mở ChatGPT hoặc Gemini, gửi các ảnh hoặc video đó, rồi dán câu lệnh ở khung bên dưới.'],
-      ['Đọc kết quả. Chỗ nào khác với những gì Hạnh nhìn thấy thì nhắn AI sửa. Đừng tin 100%, AI có thể đoán sai cảnh hoặc chữ.'],
-      ['Mở Ghi chú, chép lại đúng 5 điều lặp lại AI chỉ ra. Không chép hơn.'],
-      ['Làm tương tự với 5 đến 6 Reel của HannahOlala, chỉ chép riêng cách mở 3 giây đầu.'],
+      ['Cài Claude vào Chrome (làm 1 lần): mở Chrome Web Store, tìm “Claude”, bấm Thêm vào Chrome, đăng nhập bằng tài khoản Claude Pro.', ['Chrome Web Store', 'Tìm “Claude”', 'Thêm vào Chrome']],
+      ['Ghim tiện ích Claude lên thanh Chrome để bấm cho nhanh.', ['Biểu tượng mảnh ghép', 'Ghim Claude']],
+      ['Đăng nhập Facebook của Hạnh trong chính Chrome này, để Claude xem được trang Reels.'],
+      ['Mở khung chat của Claude (bấm biểu tượng Claude), dán câu lệnh ở khung bên dưới và gửi. Claude tự mở kênh Giang Ơi và đọc.'],
+      ['Đọc kết quả. Chỗ nào Hạnh thấy lạ thì mở đúng Reel đó ra xem lại. Claude có thể đọc sai chữ hoặc bỏ sót cảnh.'],
+      ['Mở Ghi chú, chép lại đúng 5 điều lặp lại. Không chép hơn.'],
+      ['Làm lại với kênh HannahOlala (đổi link trong câu lệnh), chỉ chép riêng 3 cách mở đầu 3 giây đầu.'],
       ['Chọn 1 điều Hạnh làm được ngay tuần này và 1 điều để sau, ghi vào Ghi chú.']
     ],
-    xong: ['Ghi chú có 5 điều lặp lại của Giang Ơi', 'Ghi chú có 3 cách mở đầu của HannahOlala', 'Có 1 điều làm ngay và 1 điều để sau'] },
+    xong: ['Claude chạy được trong Chrome của Hạnh', 'Ghi chú có 5 điều lặp lại của Giang Ơi', 'Ghi chú có 3 cách mở đầu của HannahOlala', 'Có 1 điều làm ngay và 1 điều để sau'],
+    luu: 'Nếu Claude báo không mở được Facebook hoặc xin quyền truy cập, bấm Cho phép với trang facebook.com. Không gửi mật khẩu Facebook cho Claude. Không có Claude trong Chrome thì dùng cách dự phòng: chụp màn hình các Reel gửi cho ChatGPT hoặc Gemini kèm cùng câu lệnh.' },
 
   { k: 'chuyennghiep', t: 'Bật chế độ chuyên nghiệp và thông báo Kiếm tiền', time: '10 phút', frame: null,
     why: 'Chế độ chuyên nghiệp cho Hạnh thấy số liệu và màn hình Kiếm tiền. Không bật thì tuần 4 không soi số được.',
@@ -308,8 +310,8 @@ const AUTO = { d1_l2:'dv', d2_l2:'audit', d4_l2:'posts3', d7_l0:'cal' };
     'Đọc to công thức định vị 1 lần, không đọc nổi trong 1 hơi thì rút ngắn. {{GD:nganh|Xem cách rút câu ngách}}',
     'Chốt giữ trang cá nhân hay lập Page. {{GD:loai|Xem gợi ý}} (3 phút)'
   ]);
-  set(2, 'Sửa Kênh trong app, bật chế độ chuyên nghiệp', ['Chọn 6 đến 10 Reel nhiều lượt xem của {{GIANG|Giang Ơi}}, chụp màn hình khung đầu kèm số lượt xem. {{GD:quansat|Xem cách làm}}', 'Làm tương tự với 5 đến 6 Reel của {{HANNAH|HannahOlala}}'], [
-    'Gửi ảnh Reel cho ChatGPT hoặc Gemini kèm câu lệnh có sẵn, đọc kết quả rồi chép 5 điều lặp lại và 3 cách mở đầu vào Ghi chú để học. {{GD:quansat|Xem câu lệnh}} (20 phút)',
+  set(2, 'Sửa Kênh trong app, bật chế độ chuyên nghiệp', ['Cài Claude vào Chrome nếu chưa có (làm 1 lần). {{GD:quansat|Xem cách cài và dùng Claude trong Chrome}}', 'Kênh cần phân tích: {{GIANG|Giang Ơi}} và {{HANNAH|HannahOlala}}, Claude tự mở và đọc'], [
+    'Mở Claude trong Chrome, dán câu lệnh có sẵn để Claude tự xem kênh Giang Ơi và HannahOlala, đọc kết quả rồi chép 5 điều lặp lại và 3 cách mở đầu vào Ghi chú để học. {{GD:quansat|Xem câu lệnh}} (20 phút)',
     'Chụp màn hình ảnh đại diện, ảnh bìa, phần giới thiệu, bio và bài ghim hiện tại của Hạnh trên Facebook (5 phút)',
     'Mở Sửa Kênh, tải các ảnh đã chụp lên, dán bio rồi bấm chấm kênh. {{APP_SK|Mở Sửa Kênh trong app}} (10 phút). Làm xong ô này tự tick.',
     'Đọc điểm app chỉ ra và ghi 3 việc sửa trước vào Ghi chú (5 phút)',
