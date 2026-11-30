@@ -180,6 +180,9 @@ body{ background:#F9FAFB; }
 .login-card .btn{ width:100%; font-size:17px; padding:14px 22px; border-radius:14px; box-shadow:0 12px 30px -8px rgba(249,115,22,.55); }
 .login-card #authMsg{ text-align:left; }
 .login-foot{ margin-top:18px; font-size:15px; color:var(--mute); }
+.exfig{ margin:8px 0; } .exfig figcaption{ margin-top:4px; }
+.appimg.wide{ max-width:100%; }
+.shotimg{ display:block; width:100%; max-width:280px; margin:10px 0 2px; border-radius:12px; border:1px solid var(--line); box-shadow:0 8px 22px -14px rgba(17,24,39,.35); }
 </style>
 </head>
 <body>
@@ -301,6 +304,7 @@ body{ background:#F9FAFB; }
     var f = FORMATS[fk]; if(!f) return '';
     var h = '';
     if(f.appId){ h += '<img class="appimg" loading="lazy" src="../../nhan-hieu/assets/formats/'+esc(f.appId)+'.jpg" alt="Ví dụ '+esc(f.name)+'">'; }
+    if(f.ex){ h += '<figure class="exfig"><img class="appimg" loading="lazy" src="'+esc(f.ex.src)+'" alt="Ví dụ thật"><figcaption class="small">'+esc(f.ex.cap)+'</figcaption></figure>'; }
     if(window.FRAMES && FRAMES[f.frame]){ h += '<div class="fr">'+FRAMES[f.frame]+'</div>'; }
     h += '<p><b>Khi dùng:</b> '+esc(f.khi)+'</p><p><b>Độ dài:</b> '+esc(f.do_dai)+'</p>';
     h += '<p><b>Làm theo từng bước:</b></p>'+stepsHtml(f.cau_truc);
@@ -543,7 +547,8 @@ body{ background:#F9FAFB; }
       if(g.fx){ h += '<p><b>Công thức</b></p>'+fxHtml(g.fx); }
       if(g.vd){ h += '<p><b>Ví dụ cho Hạnh (sửa theo lời của Hạnh)</b></p>'+fxHtml(g.vd,'ex'); }
       if(g.frame && window.FRAMES && FRAMES[g.frame]){ h += '<div class="fr">'+FRAMES[g.frame]+'</div>'; }
-      h += '<p><b>Làm lần lượt:</b></p><ol class="steps">'+g.steps.map(function(s){ return '<li>'+esc(s[0])+(s[1]?pathHtml(s[1]):'')+'</li>'; }).join('')+'</ol>';
+      if(g.exs){ h += g.exs.map(function(e){ return '<figure class="exfig"><img class="appimg wide" loading="lazy" src="'+esc(e.src)+'" alt="Ví dụ thật"><figcaption class="small">'+esc(e.cap)+'</figcaption></figure>'; }).join(''); }
+      h += '<p><b>Làm lần lượt:</b></p><ol class="steps">'+g.steps.map(function(s){ return '<li>'+esc(s[0])+(s[1]?pathHtml(s[1]):'')+(s[2]?s[2].map(function(im){ return '<img class="shotimg" loading="lazy" src="img/'+esc(im)+'" alt="Ảnh chụp màn hình bước này">'; }).join(''):'')+'</li>'; }).join('')+'</ol>';
       h += '<p><b>Xong khi:</b></p><ul class="pl">'+g.xong.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
       if(g.luu) h += '<div class="msg info">'+esc(g.luu)+'</div>';
       h += '</div>';

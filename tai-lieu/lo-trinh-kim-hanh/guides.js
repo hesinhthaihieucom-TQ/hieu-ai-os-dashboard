@@ -151,17 +151,31 @@ var GUIDES = [
     xong: ['Đã thấy Bảng điều khiển chuyên nghiệp', 'Đã bật thông báo Kiếm tiền'],
     luu: 'Tên mục trên Facebook thay đổi thường xuyên. Nếu không thấy đúng chữ, tìm mục có chữ “chuyên nghiệp” hoặc “Kiếm tiền”.' },
 
-  { k: 'thanhtoan', t: 'Cài thanh toán và thuế', time: '10 phút', frame: null,
-    why: 'Bộ 7 bước dặn cài ngay từ đầu để không phải làm gấp khi đủ điều kiện.',
+  { k: 'thanhtoan', t: 'Cài thanh toán và thuế (15 bước có ảnh)', time: '10 phút', frame: null,
+    why: 'Làm theo đúng từng ảnh là xong phần thuế và thanh toán để nhận tiền từ Facebook. Hướng dẫn và ảnh lấy từ bài của Quỳnh. Chữ viết tay đỏ, vòng khoanh vàng và đỏ trong ảnh là chỗ cần điền và cần bấm. Tên trong ảnh là tên của Quỳnh làm ví dụ, Hạnh điền tên của Hạnh.',
     steps: [
-      ['Vào Bảng điều khiển chuyên nghiệp, mục Kiếm tiền.', ['Bảng điều khiển', 'Kiếm tiền']],
-      ['Tìm mục Thanh toán hoặc Thông tin thuế.', ['Kiếm tiền', 'Thanh toán']],
-      ['Hạnh tự điền thông tin cá nhân và tài khoản nhận tiền. Không gửi các thông tin này cho ai khác, kể cả khi người ta hỏi qua tin nhắn.'],
-      ['Nếu chưa thấy mục này (chưa đủ điều kiện), bỏ qua, chụp lại và quay lại làm khi mục xuất hiện.']
+      ['Vào Bảng điều khiển chuyên nghiệp, mục Kiếm tiền, bấm thiết lập thanh toán. Chưa thấy mục này (chưa đủ điều kiện) thì bỏ qua, quay lại khi nó hiện.', ['Bảng điều khiển', 'Kiếm tiền', 'Thiết lập thanh toán']],
+      ['Bước 1. Điền TÊN và HỌ đúng như trên căn cước, KHÔNG DẤU, viết HOA. Ví dụ: Tên LAN, Họ NGUYEN. Quốc gia chọn Việt Nam, bấm Tiếp.', null, ['thue/01.jpg']],
+      ['Bước 2. Loại hình doanh nghiệp: chọn CÁ NHÂN. Nhớ kỹ, chọn sai là rắc rối về sau. Bấm Tiếp.', null, ['thue/02.jpg']],
+      ['Bước 3. Điền lại Tên, Tên đệm (nếu có), Họ và ngày tháng năm sinh. Vẫn KHÔNG DẤU. Bấm Tiếp.', null, ['thue/03.jpg']],
+      ['Bước 4. Điền ĐỊA CHỈ và TỈNH đúng như trên căn cước. Thêm số điện thoại, email. Ô Mã số thuế (TIN): nhập SỐ CĂN CƯỚC 12 SỐ. Bấm Tiếp.', null, ['thue/04.jpg']],
+      ['Bước 5. Chọn “Liên kết tài khoản ngân hàng theo cách thủ công”, điền thông tin ngân hàng của chính Hạnh, bấm Kết nối phương thức thanh toán.', null, ['thue/05.jpg']],
+      ['Bước 6. Bấm THÊM THÔNG TIN THUẾ.', null, ['thue/06.jpg']],
+      ['Bước 7. Bấm TIẾP TỤC DƯỚI TÊN của bạn.', null, ['thue/07.jpg']],
+      ['Bước 8. Câu “Bạn có phải công dân Hoa Kỳ…”: chọn KHÔNG.', null, ['thue/08.jpg']],
+      ['Bước 9. Câu “Bạn có đang nhận thanh toán thay người khác…”: chọn KHÔNG. Bấm Tiếp theo.', null, ['thue/09.jpg']],
+      ['Bước 10. Kéo xuống chọn quốc gia VIETNAM. Tick ô “Tôi có Mã số thuế không phải của Hoa Kỳ”, kiểm tra lại mã số đã điền sẵn.', null, ['thue/10.jpg']],
+      ['Bước 11. Chọn “Dịch vụ sẽ KHÔNG được thực hiện trực tiếp trong lãnh thổ Hoa Kỳ”. Bấm Tiếp theo.', null, ['thue/11.jpg']],
+      ['Bước 12. Màn hình BÁO ĐỎ? Đừng hoảng. Việt Nam không có hiệp định thuế này với Mỹ nên Facebook sẽ khấu trừ 30% trên phần thu nhập đến từ Hoa Kỳ. Bình thường, ai ở Việt Nam cũng vậy. Cứ bấm Tiếp theo.'],
+      ['Bước 13. Tick ô xác nhận. Ô Chữ ký: nhập HỌ TÊN GIỐNG HỆT như đã khai ở trên. Nếu ngày bị báo lỗi, chỉnh lùi hoặc tiến 1 ngày theo múi giờ. Bấm Next.', null, ['thue/13.jpg']],
+      ['Bước 14. Tick “Giống địa chỉ thường trú”. Bấm Tiếp theo.', null, ['thue/14.jpg']],
+      ['Bước 15. Hiện chữ xanh “Thông tin thuế của bạn đã đầy đủ”, loại tờ khai W-8BEN là THÀNH CÔNG. Bấm Xong.', null, ['thue/15.jpg']]
     ],
-    xong: ['Đã cài xong hoặc đã ghi “chưa hiện, quay lại sau”'] },
+    xong: ['Thấy chữ xanh “Thông tin thuế của bạn đã đầy đủ”, loại tờ khai W-8BEN', 'Đã cài tài khoản ngân hàng nhận tiền'],
+    luu: '3 điều phải nhớ. (1) Tên, địa chỉ, ngày sinh phải KHỚP 100% với căn cước, sai một chữ là bị kẹt tiền. (2) Chỉ điền trong ứng dụng Facebook chính chủ. TUYỆT ĐỐI không gửi số căn cước, số tài khoản cho ai nhắn tin “hỗ trợ bật kiếm tiền”. (3) Làm xong phần này là đã sẵn sàng nhận tiền, còn bật được hay chưa tuỳ kênh đã đủ điều kiện chưa. Chưa thấy mục thanh toán thì làm sau, đừng làm qua trang lạ.' },
 
   { k: 'avatar', t: 'Đổi ảnh đại diện', time: '15 phút', frame: 'avatar',
+    exs: [{ src:'img/vd/avatar-quynh.jpg', cap:'Ví dụ thật: ảnh đại diện của Quỳnh. Mặt chiếm khoảng nửa khung, cười, nhìn thẳng, nền sáng và mờ phía sau.' }],
     why: 'Ảnh đại diện nhỏ xíu, người ta chỉ nhận ra mặt và nụ cười.',
     steps: [
       ['Chọn buổi sáng, đứng gần cửa sổ, ánh sáng chiếu vào mặt, không đứng ngược sáng.'],
@@ -174,6 +188,7 @@ var GUIDES = [
     xong: ['Ảnh đại diện sáng, thấy rõ mặt khi nhỏ'] },
 
   { k: 'bia', t: 'Làm ảnh bìa có đúng 1 câu', time: '25 phút', frame: 'bia',
+    exs: [{ src:'img/vd/bia-quynh.jpg', cap:'Ví dụ thật: ảnh bìa của Quỳnh. Chữ lớn nằm giữa, người thật nằm bên phải, góc dưới trái chừa cho ảnh đại diện. Hạnh làm đơn giản hơn: chỉ 1 câu dưới 8 chữ.' }],
     why: 'Ảnh bìa là biển hiệu của kênh. Chữ nhiều thì không ai đọc.',
     fx: ['Giúp', '[AI]', '[điều gì]'],
     vd: ['Giúp', '[chị em]', '[sống nhẹ, da đẹp]'],
@@ -190,6 +205,7 @@ var GUIDES = [
     xong: ['Ảnh bìa có đúng 1 câu dưới 8 chữ', 'Chữ không bị ảnh đại diện che'] },
 
   { k: 'gioithieu', t: 'Viết phần giới thiệu và chỗ để khách nhắn tin', time: '20 phút', frame: 'hoso',
+    exs: [{ src:'img/vd/gioithieu-quynh.jpg', cap:'Ví dụ thật: phần giới thiệu của Quỳnh. Một câu “Giúp bạn…” nói rõ giúp ai và được gì, kèm nghề và nơi ở.' }],
     why: 'Phần giới thiệu trả lời 3 câu: Hạnh giúp ai, mỗi ngày kênh có gì, muốn hỏi thì làm gì.',
     fx: ['Mình giúp', '[AI]', '[làm được gì]', '. Mỗi ngày mình chia sẻ', '[loại nội dung]', '. Đang gặp', '[vấn đề]', '? Nhắn mình nhé.'],
     vd: ['Mình giúp', '[chị em 30–45 tuổi]', '[sống nhẹ và đẹp hơn]', '. Mỗi ngày mình chia sẻ', '[chuyện nhà, chuyện da, chuyện nghề spa]', '. Đang gặp', '[chuyện da hay chuyện nhà]', '? Nhắn mình nhé.'],
@@ -304,3 +320,7 @@ var GUIDES = [
     'Đọc lại phần giới thiệu, soát lỗi chính tả'
   ]);
 })();
+
+/* Ví dụ thật lấy từ bài của Quỳnh (bình luận bài "7 dạng bài ra tiền") */
+FORMATS.textnen.ex = { src:'img/vd/textnen-quynh.jpg', cap:'Ví dụ thật của Quỳnh: bài nền màu 5 câu ngắn, 450 lượt thích, 16,9K lượt xem.' };
+FORMATS.textngan.ex = { src:'img/vd/textngan-quynh.jpg', cap:'Ví dụ thật của Quỳnh: text ngắn câu đầu đấm thẳng vào ý chính, 3K lượt thích, 217K lượt xem.' };
