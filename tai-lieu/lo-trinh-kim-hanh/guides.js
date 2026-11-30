@@ -388,6 +388,10 @@ const VIRAL = [
   { kind:'anhchu', tag:'hn', u: FB+'704525822696875', who:'Bác Sĩ Hạnh', hook:'Phụ nữ bây giờ lạ thật…', st:'2,5K thích · 239 bình luận · 74 chia sẻ', note:'Ảnh chân dung đẹp, câu mở ngắn gợi tò mò.' },
   { kind:'anhchu', tag:'hn', u: FB+'1669504888515364', who:'Hôn nhân hạnh phúc', hook:'CÀNG BUÔNG, PHỤ NỮ CÀNG ĐẸP…', st:'2,1K thích', note:'Một câu in hoa, đối lập hai ý (buông và đẹp).' },
   { kind:'anhchu', tag:'hn', u: FB+'1227047629425101', who:'Youth Memories', hook:'PHỤ NỮ THÔNG MINH CHỌN ĐÀN ÔNG KẾT HÔN…', st:'1,6K thích · 53 bình luận · 1,2K chia sẻ', note:'Một ảnh đời thường đẹp, câu mở in hoa.' },
+  { kind:'infographic', tag:'hn', u: FB+'122164129640972097', who:'Nguyễn Thanh Hải', hook:'23 ĐIỀU PHỤ NỮ THÔNG MINH CẦN NHỚ CẢ ĐỜI ĐỂ KHÔNG HỐI HẬN', st:'3,7K thích · 463 bình luận · 472 chia sẻ', note:'Ảnh bìa tiêu đề “N điều” rõ ràng, danh sách đánh số nằm ở phần chữ bên dưới. Đúng mẫu “5 điều…”.' },
+  { kind:'infographic', tag:'hn', u: FB+'1179887397476265', who:'Nguyễn Mạnh Cường', hook:'15 ĐIỀU TẠO NÊN MỘT NGƯỜI PHỤ NỮ TUYỆT VỜI', st:'1,1K thích · 122 bình luận · 211 chia sẻ', note:'Ảnh tiêu đề lớn, danh sách 15 ý đánh số ngay dưới. Hạnh làm gọn hơn: 3 đến 5 ý.' },
+  { kind:'anhchu', tag:'da', u: FB+'1304747021814495', who:'Cỏ mềm HomeLab', hook:'“VŨ KHÍ BÍ MẬT” CHO LÀN DA TRẺ HƠN TUỔI THẬT', st:'4,6K thích · 150 bình luận · 114 chia sẻ', note:'Đề tài da, mở bằng “bí mật” và thói quen nhỏ. Bài có nhắc sản phẩm, Hạnh chỉ học cách mở đầu, không gắn thương hiệu.' },
+  { kind:'album', tag:'da', u: FB+'28422714494024227', who:'Thủy Anh Lê (album)', hook:'Ở tuổi ngoài 40, Thủy Anh yêu những nếp nhăn trên gương mặt mình…', st:'1,1K thích', note:'Album ảnh thật của chính chủ kênh nói về làn da và tuổi tác, giọng chân thật, rất sát Hạnh.' },
   { kind:'textngan', tag:'hn', u: FB+'613659847674431', who:'Kent Trần Master', hook:'Khi một người phụ nữ chọn sự bình yên thay vì một người đàn ông khác, đó là lúc bạn nên hiểu rằng mọi thứ đã thật sự chấm dứt.', st:'3,3K thích', note:'Một nhận định 1 đến 2 câu, đúng dạng “text ngắn câu đầu đấm thẳng”.' },
   { kind:'textngan', tag:'hn', u: FB+'122195097698909284', who:'Quân Dc - Hôn Nhân', hook:'Có những người phụ nữ sống trong hôn nhân bằng một câu rất quen:…', st:'2,0K thích', note:'Mở bằng “Có những người phụ nữ…”, người đọc thấy mình trong đó.' },
   { kind:'textngan', tag:'hn', u: FB+'685568190483596', who:'Kent Trần Master', hook:'Phụ nữ không sai khi hy sinh… Nhưng sai khi nghĩ rằng ai đó sẽ trân trọng điều đó mãi mãi.', st:'1,4K thích', note:'Hai vế đối nhau, ngắn gọn, dễ chia sẻ.' },
@@ -406,7 +410,7 @@ const VIRAL = [
   { kind:'reelcanh', tag:'da', u: RL+'1889910021960871', who:'HannahOlala (Reel phong cách)', hook:'', st:'4,6 triệu lượt xem', note:'Reel phong cách, hình đẹp, ít lời. Xem để học cách lên hình.' },
   { kind:'reelchu', tag:'hn', u: RL+'2046969959091554', who:'Giang Ơi (Reel chữ trên 1 khung quay)', hook:'', st:'246K lượt xem', note:'Một khung quay cảnh đường phố, chữ nền đen hiện ở giữa, người xem đọc là hiểu.' }
 ];
-['textnen','anhchu','textngan','textdai','album','reelcam','reelcanh','reelchu'].forEach(function(k){ FORMATS[k].viral = VIRAL.filter(function(v){ return v.kind === k; }); });
+['textnen','anhchu','infographic','textngan','textdai','album','reelcam','reelcanh','reelchu'].forEach(function(k){ FORMATS[k].viral = VIRAL.filter(function(v){ return v.kind === k; }); });
 /* Chuẩn viral: bài từ 1.000 lượt thích trở lên; Reel chọn từ 100K lượt xem trở lên (Facebook không hiện số thích ở lưới Reel) */
 /* Vlog, video AI dùng kho Reel cảnh; Live, Meme dùng kho Reel nói; dạng còn lại thiếu thì lấy bài cùng chủ đề (ghi rõ trong ví dụ) */
 const VIRAL_MAP = { textnen:'textnen', anhchu:'anhchu', textngan:'textngan', textdai:'textdai', infographic:'infographic', album:'album', casestudy:'textdai', ghichu:'textdai', anhai:'anhchu', reelcam:'reelcam', reelcanh:'reelcanh', reelchu:'reelchu', reelspa:'reelspa', vlog:'reelcanh', videoai:'reelcanh', livestream:'reelcam', meme:'reelcam' };
@@ -417,7 +421,7 @@ function dayExample(d, fk, topic, idx){
   if(idx === 0 && (d === 1 || d === 3)) return { u:'https://www.facebook.com/tuquynh911/', who:'Trang cá nhân của Quỳnh', hook:'Ảnh đại diện, ảnh bìa và 1 câu giới thiệu “Giúp bạn…”', st:'', note:'Xem cách trang cá nhân nói rõ giúp ai và làm gì ngay từ cái nhìn đầu tiên.', kind:'profile' };
   if(idx === 0 && d === 2) return { u: LINKS.GIANG, who:'Giang Ơi', hook:'Kênh tham khảo ngày hôm nay', st:'', note:'Xem 20 Reel gần nhất, ghi 5 điều lặp lại.', kind:'profile' };
   var k = VIRAL_MAP[fk], exact = !!k; if(!k) k = ['anhchu','textngan','textdai'][(d + idx) % 3];
-  var FALL = { infographic:'anhchu', reelspa:'reelcanh' }; if(!VIRAL.some(function(v){ return v.kind === k; })){ k = FALL[k] || 'anhchu'; exact = false; }
+  var FALL = { reelspa:'reelcanh' }; if(!VIRAL.some(function(v){ return v.kind === k; })){ k = FALL[k] || 'anhchu'; exact = false; }
   var da = /da\b|mụn|spa|chăm|làm đẹp|nám|khách|tiệm|nghề/i.test(topic || '');
   var list = VIRAL.filter(function(v){ return v.kind === k; });
   var pref = list.filter(function(v){ return da ? v.tag === 'da' : v.tag !== 'da'; });
