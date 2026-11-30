@@ -183,6 +183,14 @@ body{ background:#F9FAFB; }
 .exfig{ margin:8px 0; } .exfig figcaption{ margin-top:4px; }
 .appimg.wide{ max-width:100%; }
 .shotimg{ display:block; width:100%; max-width:280px; margin:10px 0 2px; border-radius:12px; border:1px solid var(--line); box-shadow:0 8px 22px -14px rgba(17,24,39,.35); }
+
+.sheet{ position:fixed; inset:0; z-index:70; background:rgba(17,24,39,.55); display:flex; align-items:center; justify-content:center; padding:16px; }
+.sheet-card{ background:#fff; width:100%; max-width:680px; max-height:90vh; overflow:auto; border-radius:18px; box-shadow:0 30px 60px -20px rgba(0,0,0,.5); }
+.sheet-top{ position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:8px; justify-content:space-between; padding:10px 12px; background:#fff; border-bottom:1px solid var(--line); }
+.sheet-top b{ flex:1; font-size:15.5px; line-height:1.3; text-align:center; min-width:0; }
+.sheet-body{ padding:6px 16px 22px; }
+.sheet-body h3{ display:none; }
+@media (max-width:560px){ .sheet{ align-items:flex-end; padding:0; } .sheet-card{ max-height:92vh; border-radius:18px 18px 0 0; } }
 </style>
 </head>
 <body>
@@ -222,6 +230,13 @@ body{ background:#F9FAFB; }
       <section id="t-ch" class="hide"></section>
       <section id="t-learn" class="hide"></section>
     </main>
+  </div>
+</div>
+
+<div id="sheet" class="sheet hide">
+  <div class="sheet-card">
+    <div class="sheet-top"><button class="ghost" id="sheetBack" type="button">← Quay lại</button><b id="sheetTitle"></b><button class="ghost" id="sheetClose" type="button">✕ Đóng</button></div>
+    <div id="sheetBody" class="sheet-body"></div>
   </div>
 </div>
 
@@ -306,6 +321,7 @@ body{ background:#F9FAFB; }
     if(f.appId){ h += '<img class="appimg" loading="lazy" src="../../nhan-hieu/assets/formats/'+esc(f.appId)+'.jpg" alt="Ví dụ '+esc(f.name)+'">'; }
     if(f.ex){ h += '<figure class="exfig"><img class="appimg" loading="lazy" src="'+esc(f.ex.src)+'" alt="Ví dụ thật"><figcaption class="small">'+esc(f.ex.cap)+'</figcaption></figure>'; }
     if(window.FRAMES && FRAMES[f.frame]){ h += '<div class="fr">'+FRAMES[f.frame]+'</div>'; }
+    if(f.qn){ h += '<p><b>Quỳnh dặn:</b></p>'+li(f.qn); }
     h += '<p><b>Khi dùng:</b> '+esc(f.khi)+'</p><p><b>Độ dài:</b> '+esc(f.do_dai)+'</p>';
     h += '<p><b>Làm theo từng bước:</b></p>'+stepsHtml(f.cau_truc);
     h += '<p><b>Đừng làm:</b></p>'+stepsHtml(f.loi, true);
@@ -510,6 +526,7 @@ body{ background:#F9FAFB; }
     var h = '<div class="card"><h2>10 dạng bài đăng hằng ngày và khung minh họa</h2><p class="sub">Mỗi dạng có hình mẫu, cách làm và lỗi hay gặp. Trong từng ngày, bấm “Xem khung và cách làm” để xem lại.</p></div>';
     h += '<div class="card"><h3>Lịch 1 tuần mẫu (bộ 7 bước)</h3><table>'+WEEK_RHYTHM.map(function(r){ return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1])+'</td></tr>'; }).join('')+'</table></div>';
     h += '<div class="card"><h3>5 việc làm cho mỗi bài (Bước 3)</h3>'+li(POST_CHECK)+'<p class="small">'+esc(POST_OPEN)+'</p><p class="small">'+esc(ALBUM_RULE)+'</p></div>';
+    h += '<div class="card"><h3>Cách phối 7 dạng trong 1 tuần (Quỳnh)</h3>'+li(PHOI7)+'</div>';
     h += '<div class="card"><h3>Mở bài yếu và mở bài mạnh</h3><div class="fr">'+FRAMES.hook+'</div></div>';
     h += '<div class="card"><h3>Nhịp đăng trong một ngày</h3><div class="fr">'+FRAMES.nhip+'</div></div>';
     var keys = Object.keys(FORMATS);
@@ -599,15 +616,40 @@ body{ background:#F9FAFB; }
   }
 
   function flashEl(el){ el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1800); }
+  /* Hướng dẫn chi tiết mở ngay tại chỗ (cửa sổ nổi), đóng lại là về đúng chỗ đang làm, không bị trôi xuống cuối trang */
+  var sheetStack = [];
+  function sheetRender(){
+    var id = sheetStack[sheetStack.length-1], src = document.getElementById(id);
+    if(!src){ closeSheet(); return; }
+    var t = src.querySelector('h3,h2');
+    $('sheetTitle').textContent = t ? t.textContent.replace(/⏱.*$/, '').trim() : '';
+    $('sheetBody').innerHTML = src.innerHTML;
+    $('sheetBack').classList.toggle('hide', sheetStack.length < 2);
+    $('sheet').classList.remove('hide'); document.body.style.overflow = 'hidden';
+    $('sheet').querySelector('.sheet-card').scrollTop = 0;
+  }
+  function openSheet(id){ if(!document.getElementById(id)) return false; if(sheetStack[sheetStack.length-1] !== id) sheetStack.push(id); sheetRender(); return true; }
+  function closeSheet(){ sheetStack = []; $('sheet').classList.add('hide'); $('sheetBody').innerHTML = ''; document.body.style.overflow = ''; }
+  $('sheetClose').onclick = closeSheet;
+  $('sheetBack').onclick = function(){ sheetStack.pop(); sheetRender(); };
+  $('sheet').addEventListener('click', function(e){ if(e.target === $('sheet')) closeSheet(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('sheet').classList.contains('hide')) closeSheet(); });
+
+  function flashEl(el){ el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1800); }
   document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[data-go],a[data-goday]') : null; if(!a) return;
     e.preventDefault();
     var dg = a.getAttribute('data-goday');
-    if(dg){ openLesson(+dg); return; }
+    if(dg){ closeSheet(); openLesson(+dg); return; }
     var g = a.getAttribute('data-go');
-    if(g.indexOf('tab-') === 0){ var t = g.slice(4); if(t === 'today') openLesson(state.day); else if(t === 'all') openWelcome(); else openDoc(t); return; }
-    openDoc(g.indexOf('gd-') === 0 ? 'guide' : 'fmt');
-    var el = document.getElementById(g); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); flashEl(el); }
+    if(g.indexOf('tab-') === 0){ closeSheet(); var t = g.slice(4); if(t === 'today') openLesson(state.day); else if(t === 'all') openWelcome(); else openDoc(t); return; }
+    // bấm trong chính tab Dạng bài / Hướng dẫn thì cuộn tới mục như cũ; bấm từ bài học thì mở cửa sổ nổi
+    if(a.closest('#t-fmt,#t-guide') && $('sheet').classList.contains('hide')){
+      openDoc(g.indexOf('gd-') === 0 ? 'guide' : 'fmt');
+      var el = document.getElementById(g); if(el){ el.scrollIntoView({behavior:'smooth', block:'start'}); flashEl(el); }
+      return;
+    }
+    if(!openSheet(g)){ openDoc(g.indexOf('gd-') === 0 ? 'guide' : 'fmt'); }
   });
 
   /* ---------- Lưu ---------- */

@@ -324,3 +324,15 @@ var GUIDES = [
 /* Ví dụ thật lấy từ bài của Quỳnh (bình luận bài "7 dạng bài ra tiền") */
 FORMATS.textnen.ex = { src:'img/vd/textnen-quynh.jpg', cap:'Ví dụ thật của Quỳnh: bài nền màu 5 câu ngắn, 450 lượt thích, 16,9K lượt xem.' };
 FORMATS.textngan.ex = { src:'img/vd/textngan-quynh.jpg', cap:'Ví dụ thật của Quỳnh: text ngắn câu đầu đấm thẳng vào ý chính, 3K lượt thích, 217K lượt xem.' };
+FORMATS.textdai.ex = { src:'img/vd/textdai-quynh.jpg', cap:'Ví dụ thật của Quỳnh: bài kể chuyện xuống dòng nhiều, mỗi đoạn 1 đến 2 câu, câu đầu mạnh để người ta bấm “Xem thêm”.' };
+FORMATS.anhchu.ex = { src:'img/vd/anhchu-quynh.jpg', cap:'Ví dụ thật của Quỳnh (dạng “Ảnh đơn”): một ảnh rõ nét có người thật, kèm vài dòng chữ ngắn, 19,2K lượt xem.' };
+FORMATS.reelcam.ex = { src:'img/vd/reelcam-quynh.jpg', cap:'Ví dụ thật của Quỳnh: Reel nói thẳng camera, tiêu đề chữ to “Tiền đi là nghiệp đi”, 223K lượt xem.' };
+/* Lời dặn của Quỳnh cho từng dạng (bình luận tác giả dưới bài “7 dạng bài ra tiền”) */
+FORMATS.textnen.qn = ['Một câu ngắn trên nền màu. Dễ làm nhất, lan nhanh nhất.','Hợp với: câu nói chạm tim, câu hỏi gây tranh luận, sự thật ai cũng gật gù.','Viết DƯỚI 20 CHỮ. Dài quá Facebook tự bỏ nền màu.'];
+FORMATS.textngan.qn = ['3 đến 5 dòng, đọc trong 10 giây.','Hợp với: một bài học, một nhận ra, một chuyện vui trong ngày.','Câu đầu phải ĐẤM THẲNG vào ý chính, không vòng vo. Đăng được NHIỀU NHẤT trong ngày vì viết nhanh.'];
+FORMATS.textdai.qn = ['Bài kể chuyện hoặc hướng dẫn chi tiết. Đây là dạng GIỮ CHÂN người đọc lâu nhất.','Hợp với: câu chuyện thật, danh sách mẹo, hướng dẫn từng bước.','Câu đầu thật mạnh để người ta BẤM “XEM THÊM”. Xuống dòng nhiều, mỗi đoạn 1 đến 2 câu.'];
+FORMATS.anhchu.qn = ['Một tấm ảnh kèm vài dòng chữ.','Hợp với: ảnh đời thường, ảnh hậu trường, ảnh trước và sau.','Ảnh RÕ NÉT, có người thật thì càng tốt. Chữ trên ảnh ngắn, đọc 2 giây là hiểu.'];
+FORMATS.infographic.qn = ['Một ảnh tóm tắt kiến thức: danh sách, bảng so sánh, các bước.','Hợp với: “5 điều…”, “Nên và Không nên”, quy trình từng bước.','Đây là dạng người ta BẤM LƯU và CHIA SẺ nhiều nhất. Chèn TỪ KHÓA NGÁCH lên ảnh để Facebook hiểu bạn nói về gì.'];
+FORMATS.album.qn = ['Nhiều ảnh trong một bài, người xem phải vuốt qua từng ảnh.','Hợp với: chia một bài dài thành 5 đến 10 ảnh, mỗi ảnh một ý. Ảnh 1 phải khiến người ta TÒ MÒ muốn vuốt tiếp.','TOÀN ẢNH hoặc TOÀN REELS. KHÔNG BAO GIỜ trộn lẫn.'];
+FORMATS.reelcam.qn = ['Vẫn cần, nhưng KHÔNG PHẢI MỌI THỨ.','Chỉ cần ÍT NHẤT 3 Reels trong 90 ngày để đủ điều kiện. Không cần quay đẹp, cầm điện thoại nói một mẹo trong 30 giây là đủ.','Chỉ dùng NHẠC MIỄN PHÍ BẢN QUYỀN. Nhạc trend có thể làm mất quyền kiếm tiền.'];
+const PHOI7 = ['Mỗi ngày có ÍT NHẤT 3 dạng khác nhau.','Một ý tưởng làm thành nhiều dạng: text dài → tách thành album → rút câu hay nhất làm text nền màu.','Cuối tuần xem dạng nào được tương tác cao nhất, tuần sau ĐĂNG NHIỀU HƠN dạng đó.','(Điều kiện kiếm tiền có thể khác nhau theo tài khoản, hãy xem màn hình Kiếm tiền của bạn.)'];
