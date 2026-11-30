@@ -252,7 +252,14 @@ body{ background:#F9FAFB; }
   var saveTimer = null;
 
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function gearLink(h){ return h.replace(/(đồ nghề|Đồ nghề)(?![^<]*<\/a>)/g, '<a href="#" data-go="tab-gear">$1</a>'); }
+  function gearLink(h){
+    h = h.replace(/(đồ nghề|Đồ nghề)(?![^<]*<\/a>)/g, '<a href="#" data-go="tab-gear">$1</a>');
+    // Chỗ nào nhắc "tab/mục/phần <tên tab>" thì tên đó bấm được, nhảy ra đúng tab (Hạnh đỡ phải tự đi tìm)
+    var T = { 'dạng bài':'fmt', 'hướng dẫn từng bước':'guide', 'định vị':'pos', 'kênh tham khảo':'ch', 'học':'learn', '90 ngày':'all', 'hôm nay':'today' };
+    return h.replace(/\b(tab|mục|phần)(\s+(?:“|&quot;)?)(Dạng bài|Hướng dẫn từng bước|Định vị|Kênh tham khảo|Học|90 ngày|Hôm nay)(?![^<]*<\/a>)/gi, function(_, w, sp, n){
+      return w + sp + '<a href="#" data-go="tab-' + T[n.toLowerCase()] + '">' + n + '</a>';
+    });
+  }
   function linkify(s){
     return gearLink(linkifyRaw(s));
   }
