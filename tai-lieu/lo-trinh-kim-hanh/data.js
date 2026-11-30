@@ -671,6 +671,7 @@ const GEAR = [
 /* Kênh tham khảo */
 const CHANNELS = [
   { n: 'Trần Công Thịnh', u: 'https://www.facebook.com/tcthinh.vt9x/', why: 'Kênh cá nhân 39K theo dõi nhưng 28 triệu lượt xem Reels. Reel quay 1 người ngồi yên trong xe, chữ dài trên hình, nói chuyện đàn ông, phụ nữ, hôn nhân. Reel lên 1,2M đến 3,6M, có Reel chỉ 17K đến 26K. Học: cùng một khung quay lặp lại, đề tài hôn nhân, và 1 câu chốt mạnh ở cuối. Lưu ý: giữ giọng nhẹ, không chỉ trích một giới.' },
+  { n: 'Ngô Thùy Linh (chủ chuỗi thẩm mỹ, 421K theo dõi)', u: 'https://www.facebook.com/ngothuylinh23/', why: 'Chủ cơ sở làm đẹp nhưng Reel nhiều lượt xem nhất (đến 1 triệu) lại là nấu ăn, bữa cơm gia đình, đời sống. Reel giới thiệu cơ sở chỉ vài nghìn đến vài chục nghìn lượt xem. Bài học: kéo người xem bằng đời sống thật trước, nghề để sau.' },
   { n: 'Giang Ơi', u: LINKS.GIANG, why: 'Reel đời thường kéo hàng trăm nghìn lượt xem. Học cảnh, chữ ngắn, giữ nhân vật quen thuộc.' },
   { n: 'HannahOlala', u: LINKS.HANNAH, why: 'Reel phong cách và nói thẳng camera lên hàng triệu lượt xem. Học cách xây tin cậy bằng kinh nghiệm thật.' },
   { n: 'Phụ Nữ Bỏ Chồng u30_40_50_60', u: LINKS.FSEARCH_PAGE + encodeURIComponent('Phụ Nữ Bỏ Chồng u30_40_50_60'), why: 'Trang chủ đề hôn nhân phụ nữ (khoảng 23K theo dõi). Học chủ đề, không học giọng chỉ trích.' },

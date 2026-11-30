@@ -410,6 +410,10 @@ const VIRAL = [
   { kind:'reelcam', tag:'da', u: RL+'1106837748813595', who:'HannahOlala (Reel về sản phẩm chăm da)', hook:'', st:'744K lượt xem', note:'Cầm sản phẩm trên tay, nói tự nhiên như trò chuyện. Rất gần Reel chia sẻ về da của Hạnh.' },
   { kind:'reelcam', tag:'hn', u: RL+'1214556166577371', who:'Giang Ơi (Reel nói thẳng camera)', hook:'', st:'2,8 triệu lượt xem', note:'Ngồi yên một khung, nói thẳng vào camera một ý duy nhất, nền phòng đơn giản.' },
   { kind:'reelcam', tag:'hn', u: RL+'435219212714285', who:'Giang Ơi (Reel nói thẳng camera)', hook:'', st:'268K lượt xem', note:'Nói chuyện thân thiện, có cử chỉ tay, mặt lấp đầy khung.' },
+  { kind:'reelcanh', tag:'da', u: RL+'1630586967939802', who:'Ngô Thùy Linh (chủ chuỗi thẩm mỹ)', hook:'', st:'1 triệu lượt xem · 9,8K thích · 751 chia sẻ', note:'Chủ cơ sở làm đẹp, Reel nấu phở bò tại nhà, cận cảnh món ăn. Cho thấy đời sống thật kéo nhiều hơn quảng cáo nghề.' },
+  { kind:'reelcanh', tag:'da', u: RL+'2140484786560184', who:'Ngô Thùy Linh (chủ chuỗi thẩm mỹ)', hook:'', st:'948K lượt xem · 8,7K thích · 1,3K chia sẻ', note:'Cảnh làm thịt bò khô cùng con trong bếp, chữ rất ít, ghi một câu ngắn.' },
+  { kind:'reelcanh', tag:'da', u: RL+'1662785625385024', who:'Ngô Thùy Linh (chủ chuỗi thẩm mỹ)', hook:'', st:'769K lượt xem · 4,3K thích', note:'Bữa ăn cả nhà quanh bàn, hình đẹp, mô tả mở bằng một câu gợi tò mò.' },
+  { kind:'reelcanh', tag:'da', u: RL+'1839238410423116', who:'Ngô Thùy Linh (chủ chuỗi thẩm mỹ)', hook:'', st:'564K lượt xem · 3,4K thích', note:'Cảnh nấu bún chả trong bếp, một khung quay đẹp, ít lời.' },
   { kind:'reelcanh', tag:'hn', u: RL+'540182122174082', who:'Giang Ơi (Reel cảnh đời thường)', hook:'', st:'5,2 triệu lượt xem', note:'Cảnh đi siêu thị quay từ phía sau lưng, giọng đọc dẫn chuyện. Reel cao nhất của kênh.' },
   { kind:'reelcanh', tag:'hn', u: RL+'2111726246101891', who:'Giang Ơi (Reel cảnh đời thường)', hook:'', st:'475K lượt xem', note:'Cảnh cho con ăn, quay cận, nhịp chậm, chữ rất ít.' },
   { kind:'reelcanh', tag:'da', u: RL+'1889910021960871', who:'HannahOlala (Reel phong cách)', hook:'', st:'4,6 triệu lượt xem', note:'Reel phong cách, hình đẹp, ít lời. Xem để học cách lên hình.' },
@@ -455,3 +459,4 @@ FORMATS.storytelling = { name: 'Storytelling: kể chuyện rồi lồng spa', f
 FORMATS.storytelling.qn = ['Dạng này Hạnh nói là rất nhiều bài chị em làm: đoạn đầu kể chuyện, đoạn sau lồng ghép spa.', 'Câu chuyện phải thật và hấp dẫn đứng một mình được, đọc đoạn đầu chưa biết đây là bài của chủ spa.'];
 VIRAL_MAP.storytelling = 'textdai';
 KIND_NAME.storytelling = 'Storytelling (kể chuyện rồi lồng spa)';
+FORMATS.storytelling.qn.push('Học từ chị Ngô Thùy Linh (chủ chuỗi thẩm mỹ, 421K theo dõi): Reel nhiều lượt xem nhất của chị là nấu ăn, bữa cơm gia đình (đến 1 triệu lượt), còn Reel giới thiệu cơ sở chỉ vài nghìn đến vài chục nghìn. Kéo người xem bằng đời sống thật trước, nghề lồng vào sau.');
