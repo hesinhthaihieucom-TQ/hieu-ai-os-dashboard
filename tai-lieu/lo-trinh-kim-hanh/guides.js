@@ -412,15 +412,16 @@ const VIRAL = [
 const VIRAL_MAP = { textnen:'textnen', anhchu:'anhchu', textngan:'textngan', textdai:'textdai', infographic:'infographic', album:'album', casestudy:'textdai', ghichu:'textdai', anhai:'anhchu', reelcam:'reelcam', reelcanh:'reelcanh', reelchu:'reelchu', reelspa:'reelspa', vlog:'reelcanh', videoai:'reelcanh', livestream:'reelcam', meme:'reelcam' };
 const KIND_NAME = { textnen:'Text nền màu', reelcam:'Reel nói thẳng camera', reelcanh:'Reel cảnh đời thường', reelchu:'Reel chữ trên 1 khung quay', reelspa:'Reel nghề spa', anhchu:'Ảnh + chữ to', infographic:'Infographic', textngan:'Text ngắn', textdai:'Text dài', album:'Album ảnh' };
 /* Mỗi ngày 1 ví dụ: theo dạng bài chính của ngày; dạng chưa có kho riêng (Reel, live...) thì lấy bài cùng chủ đề và ghi rõ dạng của bài mẫu */
-function dayExample(d, fk, topic){
-  if(d === 1 || d === 3) return { u:'https://www.facebook.com/tuquynh911/', who:'Trang cá nhân của Quỳnh', hook:'Ảnh đại diện, ảnh bìa và 1 câu giới thiệu “Giúp bạn…”', st:'', note:'Xem cách trang cá nhân nói rõ giúp ai và làm gì ngay từ cái nhìn đầu tiên.', kind:'profile' };
-  if(d === 2) return { u: LINKS.GIANG, who:'Giang Ơi', hook:'Kênh tham khảo ngày hôm nay', st:'', note:'Xem 20 Reel gần nhất, ghi 5 điều lặp lại.', kind:'profile' };
-  var k = VIRAL_MAP[fk], exact = !!k; if(!k) k = ['anhchu','textngan','textdai'][d % 3];
+function dayExample(d, fk, topic, idx){
+  idx = idx || 0;
+  if(idx === 0 && (d === 1 || d === 3)) return { u:'https://www.facebook.com/tuquynh911/', who:'Trang cá nhân của Quỳnh', hook:'Ảnh đại diện, ảnh bìa và 1 câu giới thiệu “Giúp bạn…”', st:'', note:'Xem cách trang cá nhân nói rõ giúp ai và làm gì ngay từ cái nhìn đầu tiên.', kind:'profile' };
+  if(idx === 0 && d === 2) return { u: LINKS.GIANG, who:'Giang Ơi', hook:'Kênh tham khảo ngày hôm nay', st:'', note:'Xem 20 Reel gần nhất, ghi 5 điều lặp lại.', kind:'profile' };
+  var k = VIRAL_MAP[fk], exact = !!k; if(!k) k = ['anhchu','textngan','textdai'][(d + idx) % 3];
   var FALL = { infographic:'anhchu', reelspa:'reelcanh' }; if(!VIRAL.some(function(v){ return v.kind === k; })){ k = FALL[k] || 'anhchu'; exact = false; }
   var da = /da\b|mụn|spa|chăm|làm đẹp|nám|khách|tiệm|nghề/i.test(topic || '');
   var list = VIRAL.filter(function(v){ return v.kind === k; });
   var pref = list.filter(function(v){ return da ? v.tag === 'da' : v.tag !== 'da'; });
   if(pref.length) list = pref;
-  var v = list[(d * 7) % list.length];
+  var v = list[(d * 7 + idx * 5) % list.length];
   return Object.assign({}, v, { exact: exact, kindName: KIND_NAME[k] });
 }
