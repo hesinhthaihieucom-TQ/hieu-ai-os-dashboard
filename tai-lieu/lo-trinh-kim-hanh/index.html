@@ -510,6 +510,13 @@ body{ background:#F9FAFB; }
          + '<button class="lnk" data-more="1">Xem khung và cách làm</button><div class="more">'+frameHtml(q.fk)+'</div></div>';
     }
     h += '</div>';
+    var ex = dayExample(d, MAINS[d-1] && MAINS[d-1][0], MAINS[d-1] && (MAINS[d-1][1]+' '+MAINS[d-1][2]));
+    if(ex){
+      h += '<div class="box"><h3>🔥 Ví dụ cho hôm nay'+(ex.kind==='profile' ? '' : (ex.exact ? ' (dạng '+esc(ex.kindName)+')' : ' (cùng chủ đề, dạng '+esc(ex.kindName)+')'))+'</h3>'
+         + '<p><a href="'+esc(ex.u)+'" target="_blank" rel="noopener"><b>'+esc(ex.who)+'</b></a>: “'+esc(ex.hook)+'”</p>'
+         + (ex.st ? '<p class="small">'+esc(ex.st)+' (lúc xem 30/11/2026)</p>' : '')
+         + '<p class="small">'+esc(ex.note)+' Xem để học cách làm, đừng chép nguyên.</p></div>';
+    }
     var ck = [], sets = [['h',x[1]],['l',x[2]],['q',x[3]]];
     for(var s=0;s<sets.length;s++) for(i=0;i<sets[s][1].length;i++) ck.push(['d'+d+'_'+sets[s][0]+i, splitLead(sets[s][1][i]).lead.replace(/[:.]\s*$/,'')]);
     for(i=0;i<p.length;i++) ck.push(['d'+d+'_p'+i, 'Đã đăng: '+FORMATS[p[i].fk].name+' · '+p[i].t]);

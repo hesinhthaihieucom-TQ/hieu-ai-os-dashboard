@@ -370,20 +370,39 @@ FORMATS.infographic.cau_truc = ['Chọn chủ đề và 3 đến 5 ý ngắn (m�
 FORMATS.anhchu.tools = [{ t:'🎨 Mở mẫu Canva làm ảnh chữ', u: LINKS.CANVA }];
 FORMATS.anhchu.cau_truc = ['Mở mẫu Canva có sẵn, thay ảnh nền bằng ảnh sáng, rõ của Hạnh', 'Đổi chữ to (dưới 8 chữ), đặt ở nửa dưới, nền tối mờ', 'Thêm 1 dòng chú thích nhỏ, tải ảnh về rồi đăng'];
 
-/* Bài đang viral cùng đề tài (hôn nhân, phụ nữ) tìm trên Facebook ngày 30/11/2026, số liệu là lúc xem. Chỉ để học cách làm, không chép nguyên. */
+/* ---------- Kho bài đang viral cùng đề tài (tìm trên Facebook ngày 30/11/2026, link lấy bằng Share > Copy link hoặc link ảnh). 
+   Số liệu là lúc xem. Chỉ để học cách làm, không chép nguyên. kind = dạng bài; tag: da = chăm da, hn = hôn nhân, phụ nữ ---------- */
 const FB = 'https://www.facebook.com/photo/?fbid=';
-FORMATS.anhchu.viral = [
-  { u: FB+'1115965401242609', who: 'Nguyễn Trà Giang', hook: 'SỐNG VỚI CHỒNG VÔ TÂM, ĐAU LÒNG HƠN CẢ CHỊU KHỔ…', st: '3,1K thích · 437 bình luận · 291 chia sẻ', note: 'Ảnh người thật, chữ lớn 3 dòng, một dòng nhấn màu.' },
-  { u: FB+'1227047629425101', who: 'Youth Memories', hook: 'PHỤ NỮ THÔNG MINH CHỌN ĐÀN ÔNG KẾT HÔN…', st: '1,6K thích · 53 bình luận · 1,2K chia sẻ', note: 'Một ảnh đời thường đẹp, câu mở bằng chữ in hoa.' }
+const FBS = 'https://www.facebook.com/share/p/';
+const VIRAL = [
+  { kind:'anhchu', tag:'hn', u: FB+'1115965401242609', who:'Nguyễn Trà Giang', hook:'SỐNG VỚI CHỒNG VÔ TÂM, ĐAU LÒNG HƠN CẢ CHỊU KHỔ…', st:'3,1K thích · 437 bình luận · 291 chia sẻ', note:'Ảnh người thật, chữ lớn 3 dòng, một dòng nhấn màu.' },
+  { kind:'anhchu', tag:'hn', u: FB+'1227047629425101', who:'Youth Memories', hook:'PHỤ NỮ THÔNG MINH CHỌN ĐÀN ÔNG KẾT HÔN…', st:'1,6K thích · 53 bình luận · 1,2K chia sẻ', note:'Một ảnh đời thường đẹp, câu mở in hoa.' },
+  { kind:'anhchu', tag:'hn', u: FB+'704525822696875', who:'Bác Sĩ Hạnh', hook:'Phụ nữ bây giờ lạ thật…', st:'2,5K thích · 239 bình luận · 74 chia sẻ', note:'Ảnh chân dung đẹp, câu mở ngắn gợi tò mò.' },
+  { kind:'anhchu', tag:'da', u: FB+'797861569972668', who:'Phụ Nữ Tự Chủ', hook:'Khi nắm tay mình lại, đã đến lúc phải thương mình hơn…', st:'337 thích · 9 bình luận · 49 chia sẻ', note:'Ảnh bàn tay, chữ 3 dòng đặt ngay trên ảnh, rất gần dạng “ảnh chữ” làm bằng Canva.' },
+  { kind:'infographic', tag:'hn', u: FBS+'19utkLbEe2/', who:'Tuấn Lê', hook:'Một cô gái được yêu không phải là cô gái đẹp, không phải cô gái thông minh… mà là cô gái quyến rũ', st:'204 thích · 9 bình luận · 15 chia sẻ', note:'Hình vẽ chia ô “Không phải là…”, chốt bằng 1 câu lớn ở dưới. Mẫu gần dạng “Nên và Không nên”.' },
+  { kind:'infographic', tag:'hn', u: FB+'122121070215341180', who:'Nghệ Thuật Hôn Nhân', hook:'Cả đời mong muốn tìm một người vợ tốt, rồi lại tự tay mình đánh mất vì rung động bên ngoài…', st:'857 thích · 81 bình luận · 297 chia sẻ', note:'Tranh vẽ đơn giản kể một tình huống, ít chữ.' },
+  { kind:'infographic', tag:'hn', u: FB+'122126351343341180', who:'Nghệ Thuật Hôn Nhân', hook:'13 điều phụ nữ khôn ngoan thường “giả vờ không biết” để hôn nhân bền lâu…', st:'188 thích · 4 bình luận · 83 chia sẻ', note:'Dạng danh sách “N điều…” kèm hình vẽ, dễ lưu và chia sẻ.' },
+  { kind:'infographic', tag:'da', u: FB+'1383173353824926', who:'Cơ Thể 30+', hook:'Phụ nữ 35 tuổi muốn da sáng… đừng chỉ dựa vào mỹ phẩm', st:'617 thích · 29 bình luận · 316 chia sẻ', note:'Tranh vẽ nét chì, tiêu đề lớn ở trên, đề tài da rất sát với Hạnh.' },
+  { kind:'textngan', tag:'hn', u: FBS+'1A3JaMoMgx/', who:'VÉN KHÉO', hook:'Vì sao con gái ngoài 30 tuổi khi được mai mối thường được giới thiệu với đàn ông đã ly hôn?', st:'223 thích · 310 bình luận · 14 chia sẻ', note:'Câu hỏi gây tranh luận, ít chia sẻ nhưng rất nhiều bình luận.' },
+  { kind:'textngan', tag:'hn', u: FB+'122176026110972097', who:'Nguyễn Thanh Hải', hook:'Vợ càng hy sinh, chồng càng vô tâm – liệu có đúng không?', st:'385 thích · 88 bình luận · 17 chia sẻ', note:'Một câu hỏi đúng nỗi đau, chia sẻ ít nhưng bình luận nhiều.' },
+  { kind:'textngan', tag:'da', u: FB+'122147991243031294', who:'Dung Dăng Dung Dẻ Channel', hook:'PHỤ NỮ À, ĐỪNG ĐỢI ĐẾN KHI KIỆT SỨC MỚI THƯƠNG MÌNH…', st:'306 thích · 25 bình luận · 4 chia sẻ', note:'Lời nhắn nhủ nhẹ nhàng, mở bằng “Phụ nữ à”.' },
+  { kind:'textdai', tag:'hn', u: FB+'667460622837881', who:'Vì Con', hook:'Phụ nữ, ai cũng từng có một thanh xuân đầy mộng mơ nhiều ước muốn…', st:'1,7K thích · 61 bình luận · 804 chia sẻ', note:'Bài kể dài, mở bằng một nhận định ai đọc cũng thấy mình trong đó.' },
+  { kind:'textdai', tag:'hn', u: FB+'987056114066792', who:'Master Anh Đức', hook:'Ngày chưa cưới, nhà mẹ đẻ là nơi để về. Dù ngoài kia có mệt mỏi bao nhiêu…', st:'875 thích · 87 bình luận · 112 chia sẻ', note:'Kể một cảm xúc quen thuộc của phụ nữ, câu ngắn xuống dòng nhiều.' },
+  { kind:'album', tag:'hn', u: FBS+'1DhMPEed6W/', who:'KimMy Bùi (album “Love story”)', hook:'Khi phụ nữ bước vào một mối quan hệ nghiêm túc, thứ quý giá nhất không phải là tình cảm, mà là thời gian và tuổi trẻ…', st:'528 thích · 49 bình luận · 33 chia sẻ', note:'Ảnh thật của chính chủ kênh kèm đoạn chữ dài đặt ở đầu bài.' }
 ];
-FORMATS.infographic.viral = [
-  { u: 'https://www.facebook.com/share/p/19utkLbEe2/', who: 'Tuấn Lê', hook: 'Một cô gái được yêu không phải là cô gái đẹp, không phải cô gái thông minh… mà là cô gái quyến rũ', st: '204 thích · 9 bình luận · 15 chia sẻ', note: 'Hình vẽ minh hoạ chia ý theo từng ô “Không phải là…”, chốt bằng 1 câu lớn ở dưới. Mẫu rất gần dạng “Nên và Không nên”.' },
-  { u: FB+'122121070215341180', who: 'Nghệ Thuật Hôn Nhân', hook: 'Cả đời mong muốn tìm một người vợ tốt, rồi lại tự tay mình đánh mất vì rung động bên ngoài…', st: '857 thích · 81 bình luận · 297 chia sẻ', note: 'Tranh vẽ đơn giản kể một tình huống, ít chữ.' },
-  { u: FB+'122126351343341180', who: 'Nghệ Thuật Hôn Nhân', hook: '13 điều phụ nữ khôn ngoan thường “giả vờ không biết” để hôn nhân bền lâu…', st: '188 thích · 4 bình luận · 83 chia sẻ', note: 'Dạng danh sách “N điều…” kèm hình vẽ, dễ lưu và chia sẻ.' }
-];
-FORMATS.textngan.viral = [
-  { u: 'https://www.facebook.com/share/p/1A3JaMoMgx/', who: 'VÉN KHÉO', hook: 'Vì sao con gái ngoài 30 tuổi khi được mai mối thường được giới thiệu với đàn ông đã ly hôn?', st: '223 thích · 310 bình luận · 14 chia sẻ', note: 'Câu hỏi gây tranh luận, ít chia sẻ nhưng rất nhiều bình luận.' }
-];
-FORMATS.album.viral = [
-  { u: 'https://www.facebook.com/share/p/1DhMPEed6W/', who: 'KimMy Bùi (album “Love story”)', hook: 'Khi phụ nữ bước vào một mối quan hệ nghiêm túc, thứ quý giá nhất không phải là tình cảm, mà là thời gian và tuổi trẻ…', st: '528 thích · 49 bình luận · 33 chia sẻ', note: 'Album ảnh thật của chính chủ kênh kèm đoạn chữ dài đặt ở đầu bài.' }
-];
+['anhchu','infographic','textngan','textdai','album'].forEach(function(k){ FORMATS[k].viral = VIRAL.filter(function(v){ return v.kind === k; }); });
+/* Dạng chưa có kho riêng dùng kho gần nhất (ghi rõ trong ví dụ) */
+const VIRAL_MAP = { textnen:'anhchu', anhchu:'anhchu', textngan:'textngan', textdai:'textdai', infographic:'infographic', album:'album', casestudy:'textdai', ghichu:'textdai' };
+const KIND_NAME = { anhchu:'Ảnh + chữ to', infographic:'Infographic', textngan:'Text ngắn', textdai:'Text dài', album:'Album ảnh' };
+/* Mỗi ngày 1 ví dụ: theo dạng bài chính của ngày; dạng chưa có kho riêng (Reel, live...) thì lấy bài cùng chủ đề và ghi rõ dạng của bài mẫu */
+function dayExample(d, fk, topic){
+  if(d === 1 || d === 3) return { u:'https://www.facebook.com/tuquynh911/', who:'Trang cá nhân của Quỳnh', hook:'Ảnh đại diện, ảnh bìa và 1 câu giới thiệu “Giúp bạn…”', st:'', note:'Xem cách trang cá nhân nói rõ giúp ai và làm gì ngay từ cái nhìn đầu tiên.', kind:'profile' };
+  if(d === 2) return { u: LINKS.GIANG, who:'Giang Ơi', hook:'Kênh tham khảo ngày hôm nay', st:'', note:'Xem 20 Reel gần nhất, ghi 5 điều lặp lại.', kind:'profile' };
+  var k = VIRAL_MAP[fk], exact = !!k; if(!k) k = ['anhchu','textngan','textdai','infographic'][d % 4];
+  var da = /da\b|mụn|spa|chăm|làm đẹp|nám|khách|tiệm|nghề/i.test(topic || '');
+  var list = VIRAL.filter(function(v){ return v.kind === k; });
+  var pref = list.filter(function(v){ return da ? v.tag === 'da' : v.tag !== 'da'; });
+  if(pref.length) list = pref;
+  var v = list[(d * 7) % list.length];
+  return Object.assign({}, v, { exact: exact, kindName: KIND_NAME[k] });
+}
