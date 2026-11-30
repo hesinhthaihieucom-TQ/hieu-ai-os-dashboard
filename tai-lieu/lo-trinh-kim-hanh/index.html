@@ -195,6 +195,8 @@ body{ background:#F9FAFB; }
 .aps{ display:flex; gap:10px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:12px; padding:9px 12px; }
 .aps .apd{ flex:none; width:22px; height:22px; border-radius:50%; border:2px solid var(--brand2); color:#fff; font-weight:900; font-size:13px; line-height:18px; text-align:center; margin-top:2px; }
 .aps.ok{ background:#F0FDF4; border-color:#BBF7D0; } .aps.ok .apd{ background:var(--ok); border-color:var(--ok); }
+.pbox{ margin:8px 0; }
+.copytext{ background:#0B1120; color:#E5E7EB; border-radius:12px; padding:12px 14px; font-size:14.5px; line-height:1.55; white-space:pre-wrap; margin:6px 0 10px; user-select:all; }
 </style>
 </head>
 <body>
@@ -326,6 +328,8 @@ body{ background:#F9FAFB; }
     if(f.ex){ h += '<figure class="exfig"><img class="appimg" loading="lazy" src="'+esc(f.ex.src)+'" alt="Ví dụ thật"><figcaption class="small">'+esc(f.ex.cap)+'</figcaption></figure>'; }
     if(window.FRAMES && FRAMES[f.frame]){ h += '<div class="fr">'+FRAMES[f.frame]+'</div>'; }
     if(f.qn){ h += '<p><b>Quỳnh dặn:</b></p>'+li(f.qn); }
+    if(f.tools){ h += '<p>'+f.tools.map(function(t){ return '<a class="btn small" href="'+esc(t.u)+'" target="_blank" rel="noopener">'+esc(t.t)+'</a>'; }).join(' ')+'</p>'; }
+    if(f.prompt){ h += '<div class="pbox"><p><b>📋 '+esc(f.prompt.label)+'</b></p><div class="copytext">'+esc(f.prompt.text)+'</div><button class="btn small" type="button" data-copy="1">📋 Sao chép câu lệnh</button><p class="small" style="margin-top:6px">'+esc(f.prompt.note)+'</p></div>'; }
     h += '<p><b>Khi dùng:</b> '+esc(f.khi)+'</p><p><b>Độ dài:</b> '+esc(f.do_dai)+'</p>';
     h += '<p><b>Làm theo từng bước:</b></p>'+stepsHtml(f.cau_truc);
     h += '<p><b>Đừng làm:</b></p>'+stepsHtml(f.loi, true);
@@ -384,6 +388,7 @@ body{ background:#F9FAFB; }
     function row(ok, label, link, note){ return '<li class="aps '+(ok?'ok':'')+'"><span class="apd">'+(ok?'✓':'')+'</span><div><b>'+label+'</b>'+(note?'<div class="small">'+note+'</div>':'')+(ok?'':' <a href="'+link+'" target="_blank" rel="noopener">Mở trong app</a>')+'</div></li>'; }
     var dvNote = APP.dv ? 'Trục chính: '+esc(txt(APP.dv.l2.he_truc_noi_dung && APP.dv.l2.he_truc_noi_dung.truc_chinh)||'đã có kết quả') : 'Chưa làm Định Vị';
     return '<div class="box qs"><h3>🔗 Đang làm trong app Xây Nhân Hiệu</h3>'
+      + '<p class="small"><b>Gói 1:1:</b> được dùng app Xây Nhân Hiệu miễn phí 1 tháng. Chưa vào được app thì nhắn Quỳnh để bật tài khoản.</p>'
       + (APP.ok ? '<ul class="apl">'
         + row(!!APP.dv, 'Định Vị', LINKS.APP_DV, dvNote)
         + row(APP.audit>0, 'Sửa Kênh', LINKS.APP_SK, APP.audit>0 ? 'Đã chấm kênh '+APP.audit+' lần' : 'Chưa chấm kênh')
@@ -724,6 +729,13 @@ body{ background:#F9FAFB; }
 
   function flashEl(el){ el.classList.add('flash'); setTimeout(function(){ el.classList.remove('flash'); }, 1800); }
   document.addEventListener('click', function(e){
+    var cb = e.target && e.target.closest ? e.target.closest('button[data-copy]') : null;
+    if(cb){
+      var box = cb.parentNode.querySelector('.copytext'), tx = box ? box.textContent : '';
+      var ok = function(){ cb.textContent = '✓ Đã sao chép'; setTimeout(function(){ cb.textContent = '📋 Sao chép câu lệnh'; }, 2500); };
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(tx).then(ok, function(){ cb.textContent = 'Bôi đen rồi chép tay'; }); } else { cb.textContent = 'Bôi đen rồi chép tay'; }
+      return;
+    }
     var a = e.target && e.target.closest ? e.target.closest('a[data-go],a[data-goday]') : null; if(!a) return;
     e.preventDefault();
     var dg = a.getAttribute('data-goday');

@@ -193,7 +193,7 @@ var GUIDES = [
     fx: ['Giúp', '[AI]', '[điều gì]'],
     vd: ['Giúp', '[chị em]', '[sống nhẹ, da đẹp]'],
     steps: [
-      ['Mở Canva, tìm “Ảnh bìa Facebook”.', ['Canva', 'Tìm kiếm', 'Ảnh bìa Facebook']],
+      ['Mở mẫu Canva có sẵn (bấm nút Mở mẫu Canva ở tab Dạng bài, mục Ảnh + chữ to), đổi kích thước thành Ảnh bìa Facebook nếu Canva cho phép.', ['Canva', 'Đổi kích thước', 'Ảnh bìa Facebook']],
       ['Chọn 1 mẫu nền sáng, ít chi tiết (be, hồng đất, nâu nhạt).'],
       ['Xoá hết chữ của mẫu. Gõ đúng 1 câu theo công thức, dưới 8 chữ.'],
       ['Chữ to, 1 màu đậm. Chữ để ở giữa hoặc bên phải, chừa góc dưới bên trái cho ảnh đại diện.'],
@@ -296,7 +296,7 @@ const AUTO = { d1_l2:'dv', d2_l1:'audit', d4_l2:'posts3', d7_l0:'cal' };
 (function () {
   function set(d, title, hoc, lam, quay) { var x = DAYS[d - 1]; if (title) x[0] = title; x[1] = hoc; x[2] = lam; if (quay) x[3] = quay; }
   set(1, 'Làm Định Vị trong app Xây Nhân Hiệu', ['Đọc {{BC7_1|Bước 1}} của {{BC7|bộ 7 bước}}, chỉ đọc phần “Làm theo thứ tự” (10 phút)'], [
-    'Mở app Xây Nhân Hiệu, đăng nhập bằng đúng email đang dùng ở trang này. {{APP_HOME|Mở app Xây Nhân Hiệu}} (2 phút)',
+    'Mở app Xây Nhân Hiệu, đăng nhập bằng đúng email đang dùng ở trang này. {{APP_HOME|Mở app Xây Nhân Hiệu}} (2 phút). Gói 1:1 được dùng app miễn phí 1 tháng, chưa vào được thì nhắn Quỳnh.',
     'Bấm hẹn giờ 10 phút, nhớ lại 10 chuyện thật của Hạnh, mỗi chuyện 1 dòng, để trả lời Định Vị dễ hơn. {{GD:truc|Xem 10 gợi ý nhớ chuyện}}',
     'Làm Định Vị: trả lời hết các câu hỏi rồi bấm tạo kết quả. {{APP_DV|Mở Định Vị trong app}} (20 đến 30 phút). Làm xong ô này tự tick.',
     'Đọc kết quả: kết luận định vị, công thức, trục chính và trụ phụ. Chỗ nào chưa đúng thì sửa ngay trong app (5 phút). Kết quả cũng hiện ở tab {{TAB:pos|Định vị}} của trang này.',
@@ -310,7 +310,7 @@ const AUTO = { d1_l2:'dv', d2_l1:'audit', d4_l2:'posts3', d7_l0:'cal' };
     'Bật chế độ chuyên nghiệp. {{GD:chuyennghiep|Xem đường bấm từng bước}} (10 phút)',
     'Cài thanh toán và thuế. {{GD:thanhtoan|Xem từng bước}} (10 phút)'
   ]);
-  set(3, 'Sửa ảnh đại diện, ảnh bìa, giới thiệu', ['Mở lại kết quả Sửa Kênh của hôm qua để làm theo. {{APP_SK|Mở Sửa Kênh}}', 'Làm quen {{CANVA|Canva}}: mở, tìm “Ảnh bìa Facebook”, thử thay chữ (15 phút)'], [
+  set(3, 'Sửa ảnh đại diện, ảnh bìa, giới thiệu', ['Mở lại kết quả Sửa Kênh của hôm qua để làm theo. {{APP_SK|Mở Sửa Kênh}}', 'Mở {{CANVA|mẫu Canva làm ảnh chữ}}, thử đổi chữ và ảnh nền (15 phút)'], [
     'Đổi ảnh đại diện: mặt rõ, sáng, mỉm cười. {{GD:avatar|Xem hình nên và đừng}} (15 phút)',
     'Làm ảnh bìa đúng 1 câu dưới 8 chữ, lấy câu từ công thức Định Vị. {{GD:bia|Xem công thức và 8 bước}} (25 phút)',
     'Viết phần giới thiệu theo công thức. {{GD:gioithieu|Xem công thức và ví dụ}} (20 phút)',
@@ -356,3 +356,13 @@ FORMATS.infographic.qn = ['Một ảnh tóm tắt kiến thức: danh sách, b�
 FORMATS.album.qn = ['Nhiều ảnh trong một bài, người xem phải vuốt qua từng ảnh.','Hợp với: chia một bài dài thành 5 đến 10 ảnh, mỗi ảnh một ý. Ảnh 1 phải khiến người ta TÒ MÒ muốn vuốt tiếp.','TOÀN ẢNH hoặc TOÀN REELS. KHÔNG BAO GIỜ trộn lẫn.'];
 FORMATS.reelcam.qn = ['Vẫn cần, nhưng KHÔNG PHẢI MỌI THỨ.','Chỉ cần ÍT NHẤT 3 Reels trong 90 ngày để đủ điều kiện. Không cần quay đẹp, cầm điện thoại nói một mẹo trong 30 giây là đủ.','Chỉ dùng NHẠC MIỄN PHÍ BẢN QUYỀN. Nhạc trend có thể làm mất quyền kiếm tiền.'];
 const PHOI7 = ['Mỗi ngày có ÍT NHẤT 3 dạng khác nhau.','Một ý tưởng làm thành nhiều dạng: text dài → tách thành album → rút câu hay nhất làm text nền màu.','Cuối tuần xem dạng nào được tương tác cao nhất, tuần sau ĐĂNG NHIỀU HƠN dạng đó.','(Điều kiện kiếm tiền có thể khác nhau theo tài khoản, hãy xem màn hình Kiếm tiền của bạn.)'];
+
+/* ---------- Infographic làm bằng ChatGPT (câu lệnh chép dán) và ảnh chữ làm bằng mẫu Canva (Quỳnh 11/30) ---------- */
+FORMATS.infographic.prompt = {
+  label: 'Câu lệnh cho ChatGPT làm infographic',
+  text: 'Hãy vẽ cho mình 1 ảnh infographic dọc, tỉ lệ 4:5, để đăng Facebook.\n\nChủ đề: 3 bước chăm da cho người bận\n\nChữ trong ảnh (tiếng Việt có dấu, giữ đúng từng chữ, không tự thêm hay sửa):\n- Tiêu đề: 3 BƯỚC CHĂM DA CHO NGƯỜI BẬN\n- 1. Rửa mặt nhẹ, 1 phút\n- 2. Chống nắng mỗi sáng\n- 3. Ngủ trước 11 giờ\n- Dòng nhỏ ở góc dưới: Kim Hạnh\n\nPhong cách: nền màu be hoặc hồng đất nhạt, chữ nâu đậm to rõ để đọc được trên điện thoại, mỗi ý có số thứ tự lớn và 1 icon đơn giản, nhiều khoảng trống, gọn gàng. Không có ảnh người, không ghi giá, không có logo hay thương hiệu nào khác.',
+  note: 'Chủ đề và các ý là ví dụ. Hạnh thay bằng chủ đề của mình (3 đến 5 ý, mỗi ý dưới 8 chữ). ChatGPT hay viết sai dấu tiếng Việt, nên đọc kỹ từng chữ. Sai chỗ nào thì nhắn tiếp: “Sửa chữ … thành …, giữ nguyên bố cục”. Không sửa được thì tải ảnh về, đổi chữ trong Canva.'
+};
+FORMATS.infographic.cau_truc = ['Chọn chủ đề và 3 đến 5 ý ngắn (mỗi ý dưới 8 chữ)', 'Chép câu lệnh bên dưới vào ChatGPT, thay chủ đề và các ý của Hạnh', 'Đọc lại từng chữ trong ảnh, sai thì nhắn ChatGPT sửa', 'Tải ảnh về, đăng kèm vài dòng chữ, chèn từ khoá ngách'];
+FORMATS.anhchu.tools = [{ t:'🎨 Mở mẫu Canva làm ảnh chữ', u: LINKS.CANVA }];
+FORMATS.anhchu.cau_truc = ['Mở mẫu Canva có sẵn, thay ảnh nền bằng ảnh sáng, rõ của Hạnh', 'Đổi chữ to (dưới 8 chữ), đặt ở nửa dưới, nền tối mờ', 'Thêm 1 dòng chú thích nhỏ, tải ảnh về rồi đăng'];

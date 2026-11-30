@@ -12,7 +12,7 @@ const LINKS = {
   BLUEPRINT:'https://www.facebook.com/business/learn',
   CREATORS:'https://creators.facebook.com/create/best-practices/',
   CAPCUT:'https://www.capcut.com/',
-  CANVA:'https://www.canva.com/',
+  CANVA:'https://canva.link/dencsrv1ywtq6hh',
   SAPO: 'https://www.sapo.vn/blog/cach-viet-content-quang-cao-facebook',
   POLICY:'https://www.sapo.vn/blog/cac-tu-vi-pham-chinh-sach-facebook',
   TCT:'https://www.facebook.com/tcthinh.vt9x/',
@@ -292,7 +292,7 @@ const DAYS = [
   ['Xem 20 Reel gần nhất của {{GIANG|Giang Ơi}}, ghi 5 điều lặp lại (cảnh, chữ, độ dài)', 'Xem 10 Reel của {{HANNAH|HannahOlala}}, ghi cách mở 3 giây đầu'],
   ['Ghi sổ: Reel nào xem hết, vì sao', 'Chọn 1 màu chủ đạo cho kênh (be, nâu, hồng đất)'], [], null],
 ['Dọn bộ mặt kênh',
-  ['Dành 20 phút làm quen {{CANVA|Canva}}: tạo ảnh bìa mẫu'],
+  ['Dành 20 phút mở {{CANVA|mẫu Canva làm ảnh chữ}}, thử đổi chữ và ảnh nền'],
   ['Đổi ảnh đại diện: mặt rõ, sáng, mỉm cười', 'Làm ảnh bìa có đúng 1 câu (dưới 8 chữ) nói Hạnh giúp ai', 'Viết phần giới thiệu: Mình giúp… Mỗi ngày mình chia sẻ… Cần tư vấn da? Nhắn mình', 'Gắn nút Nhắn tin, bật chế độ chuyên nghiệp, cài thanh toán và thuế'], [], null],
 ['Tự giới thiệu, đăng bài đầu tiên',
   ['Đọc Bước 2 (7 dạng bài) trong {{BC7|Bộ công cụ 7 bước}}'],
@@ -325,7 +325,7 @@ const DAYS = [
   ['Ảnh + chữ to', 'Chữ: “Phụ nữ cần một góc riêng.”']],
 ['Infographic đầu tiên',
   ['Học làm infographic: 1 ảnh, 3 đến 5 ý, mỗi ý 1 dòng'],
-  ['Làm infographic “3 bước chăm da cho người bận” bằng Canva'], [],
+  ['Làm infographic “3 bước chăm da cho người bận” bằng ChatGPT. {{FMT:infographic|Xem câu lệnh có sẵn}}'], [],
   ['Infographic', '3 bước chăm da tối giản: làm sạch, giữ ẩm, chống nắng']],
 ['Album ảnh',
   ['Nhớ quy tắc: album chỉ toàn ảnh HOẶC toàn Reels'],
@@ -665,7 +665,7 @@ const GEAR = [
   { n: 'Tấm phông vải sáng màu', p: '≈ 50–100k', note: 'Làm sau lưng khi quay nói thẳng camera.', must: false },
   { n: 'Tấm bìa trắng hoặc xốp phản sáng', p: '≈ 30k', note: 'Hắt sáng lên mặt, da trông đều hơn.', must: false },
   { n: 'Khăn lau ống kính', p: '≈ 20k', note: 'Ống kính sạch thì hình mới nét.', must: false },
-  { n: 'Ứng dụng miễn phí', p: '0đ', note: 'CapCut dựng video, Canva làm ảnh, Meta Business Suite lên lịch.', must: true }
+  { n: 'Ứng dụng miễn phí', p: '0đ', note: 'CapCut dựng video, Canva làm ảnh chữ, ChatGPT làm infographic, Meta Business Suite lên lịch.', must: true }
 ];
 
 /* Kênh tham khảo */
@@ -687,7 +687,7 @@ const LEARN = [
   { n: 'Meta Blueprint', u: LINKS.BLUEPRINT, d: 'Khoá học miễn phí của Meta về Facebook.' },
   { n: 'Hướng dẫn tạo nội dung của Facebook', u: LINKS.CREATORS, d: 'Mẹo Reels và video do Facebook viết.' },
   { n: 'CapCut', u: LINKS.CAPCUT, d: 'Dựng video, thêm chữ, nhạc miễn phí bản quyền.' },
-  { n: 'Canva', u: LINKS.CANVA, d: 'Làm ảnh bìa, infographic, ảnh chữ to.' },
+  { n: 'Canva (mẫu ảnh chữ)', u: LINKS.CANVA, d: 'Mở mẫu có sẵn, đổi chữ và ảnh nền để làm ảnh chữ. Infographic thì làm bằng ChatGPT.' },
   { n: 'Viết content Facebook (Sapo)', u: LINKS.SAPO, d: 'Cách viết bài bán hàng và bài thường.' },
   { n: 'Từ dễ bị Facebook từ chối (Sapo)', u: LINKS.POLICY, d: 'Đọc trước khi viết bài về da, thẩm mỹ.' }
 ];
@@ -1123,5 +1123,5 @@ GEAR.length = 0;
   { n: 'Kệ để laptop', p: 'Xem giá ở link', note: 'Dựng video và viết bài đỡ mỏi lưng, máy đỡ nóng. Không bắt buộc.', must: false, u: 'https://s.shopee.vn/6fdqzDSbNE' },
   { n: 'Tấm bìa trắng hoặc xốp phản sáng', p: '≈ 30k', note: 'Hắt sáng lên mặt, da trông đều hơn. Mua ở tiệm văn phòng phẩm.', must: false },
   { n: 'Khăn lau ống kính', p: '≈ 20k', note: 'Ống kính sạch thì hình mới nét.', must: false },
-  { n: 'Ứng dụng miễn phí', p: '0đ', note: 'CapCut dựng video, Canva làm ảnh, Meta Business Suite lên lịch.', must: true }
+  { n: 'Ứng dụng miễn phí', p: '0đ', note: 'CapCut dựng video, Canva làm ảnh chữ, ChatGPT làm infographic, Meta Business Suite lên lịch.', must: true }
 ].forEach(function (g) { GEAR.push(g); });
