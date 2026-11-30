@@ -421,7 +421,8 @@ const VIRAL = [
 const VIRAL_MAP = { textnen:'textnen', anhchu:'anhchu', textngan:'textngan', textdai:'textdai', infographic:'infographic', album:'album', casestudy:'textdai', ghichu:'textdai', anhai:'anhchu', reelcam:'reelcam', reelcanh:'reelcanh', reelchu:'reelchu', reelspa:'reelspa', vlog:'reelcanh', videoai:'reelcanh', livestream:'reelcam', meme:'reelcam' };
 const KIND_NAME = { textnen:'Text nền màu', reelcam:'Reel nói thẳng camera', reelcanh:'Reel cảnh đời thường', reelchu:'Reel chữ trên 1 khung quay', reelspa:'Reel nghề spa', anhchu:'Ảnh + chữ to', infographic:'Infographic', textngan:'Text ngắn', textdai:'Text dài', album:'Album ảnh' };
 /* Mỗi ngày 1 ví dụ: theo dạng bài chính của ngày; dạng chưa có kho riêng (Reel, live...) thì lấy bài cùng chủ đề và ghi rõ dạng của bài mẫu */
-function dayExample(d, fk, topic, idx){
+function dayExample(d, fk, topic, idx, skip){
+  skip = skip || [];
   idx = idx || 0;
   if(idx === 0 && (d === 1 || d === 3)) return { u:'https://www.facebook.com/tuquynh911/', who:'Trang cá nhân của Quỳnh', hook:'Ảnh đại diện, ảnh bìa và 1 câu giới thiệu “Giúp bạn…”', st:'', note:'Xem cách trang cá nhân nói rõ giúp ai và làm gì ngay từ cái nhìn đầu tiên.', kind:'profile' };
   if(idx === 0 && d === 2) return { u: LINKS.GIANG, who:'Giang Ơi', hook:'Kênh tham khảo ngày hôm nay', st:'', note:'Xem 20 Reel gần nhất, ghi 5 điều lặp lại.', kind:'profile' };
@@ -432,5 +433,25 @@ function dayExample(d, fk, topic, idx){
   var pref = list.filter(function(v){ return da ? v.tag === 'da' : v.tag !== 'da'; });
   if(pref.length) list = pref;
   var v = list[(d * 7 + idx * 5) % list.length];
+  for(var t = 0; t < list.length && skip.indexOf(v.u) >= 0; t++) v = list[((d * 7 + idx * 5) + t + 1) % list.length];
+  if(skip.indexOf(v.u) >= 0){ var all = VIRAL.filter(function(x){ return skip.indexOf(x.u) < 0 && x.kind === v.kind; }); if(all.length) v = all[0]; }
   return Object.assign({}, v, { exact: exact, kindName: KIND_NAME[k] });
 }
+
+/* ---------- Dạng mới (Quỳnh 11/30): Storytelling, đoạn đầu kể chuyện, đoạn sau lồng ghép spa ---------- */
+FORMATS.storytelling = { name: 'Storytelling: kể chuyện rồi lồng spa', frame: 'textdai', loai: 'bai', do_dai: '200 đến 350 chữ, chia 2 phần',
+  khi: 'Muốn người đọc quen và tin Hạnh trước, rồi mới nhẹ nhàng nhắc tới nghề. Hợp bài mời nhẹ và các ngày chuyện nghề.',
+  cau_truc: [
+    'Phần 1 (khoảng 70% bài): kể 1 chuyện thật, không nhắc spa. Có nhân vật (khách, chị em, chính Hạnh), 1 cảnh cụ thể, 1 cảm xúc.',
+    'Phần chuyển: 1 câu nối tự nhiên, ví dụ “Chuyện này làm mình nhớ tới một khách ở tiệm…” hoặc “Làm nghề, mình thấy điều này rất nhiều…”.',
+    'Phần 2 (khoảng 30% bài): lồng spa như một phần của câu chuyện, chỉ là điều Hạnh đã nhìn thấy hoặc đã làm, không quảng cáo, không giá, không hứa kết quả.',
+    'Kết: 1 câu rút ra cho người đọc, rồi 1 lời mời rất nhẹ (“ai cần thì nhắn mình”) hoặc để trống và ghim bình luận chỉ cách nhắn tin.'
+  ],
+  loi: ['Nhắc spa ngay câu đầu, nghe như quảng cáo', 'Chuyện kể xong rồi chèn spa gượng ép, không liên quan', 'Ghi giá, ghi liệu trình, hứa “trị dứt điểm”', 'Kể chuyện của người khác mà chưa xin phép, lộ tên hoặc ảnh khách'],
+  prompt: { label: 'Câu lệnh nhờ Claude giúp viết bản nháp storytelling',
+    text: 'Mình là chủ spa chăm da ở TP.HCM, kênh Facebook nói về hôn nhân, phụ nữ và chuyện nghề. Hãy giúp mình viết 1 bài storytelling để đăng Facebook, giọng thân mật, xưng “mình”.\n\nChuyện thật của mình (dán vào đây, 3 đến 5 dòng): [kể chuyện: ai, chuyện gì xảy ra, mình cảm thấy gì]\n\nYêu cầu:\n- Phần đầu khoảng 70% bài: kể câu chuyện trên, KHÔNG nhắc spa, có 1 cảnh cụ thể và 1 cảm xúc.\n- Một câu chuyển tự nhiên sang nghề của mình.\n- Phần sau khoảng 30%: lồng chuyện spa như điều mình nhìn thấy khi làm nghề, không quảng cáo, không ghi giá, không hứa kết quả, không dùng từ tuyệt đối như “100%”, “trị dứt điểm”.\n- Kết bằng 1 câu rút ra cho người đọc và 1 lời mời nhẹ nhàng.\n- 200 đến 350 chữ, xuống dòng nhiều, mỗi đoạn 1 đến 2 câu, 2 dòng đầu thật cuốn.\n\nĐừng bịa chi tiết mình chưa kể. Chỗ nào thiếu thì hỏi lại mình.',
+    note: 'Dán chuyện thật của Hạnh vào chỗ trong ngoặc vuông. Đọc lại và sửa bằng giọng của Hạnh, bỏ chi tiết nào chưa đúng sự thật. Chưa xin phép khách thì đổi tên và không đăng ảnh.' }
+};
+FORMATS.storytelling.qn = ['Dạng này Hạnh nói là rất nhiều bài chị em làm: đoạn đầu kể chuyện, đoạn sau lồng ghép spa.', 'Câu chuyện phải thật và hấp dẫn đứng một mình được, đọc đoạn đầu chưa biết đây là bài của chủ spa.'];
+VIRAL_MAP.storytelling = 'textdai';
+KIND_NAME.storytelling = 'Storytelling (kể chuyện rồi lồng spa)';

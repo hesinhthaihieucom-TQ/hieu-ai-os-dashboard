@@ -307,7 +307,7 @@ body{ background:#F9FAFB; }
     if(n === 0) return out;
     if(m){ out.push({ fk:m[0], t:m[1], g:m[2], slot:SLOTS[0], main:true }); used[m[0]] = 1; }
     var ALLOW = { A:['textdai','textngan','textnen','anhchu'], B:['textnen','anhchu','textngan','textdai'],
-                  C:['infographic','textngan','album','textdai'], D:['album','textdai','anhchu','textngan'], INV:['textdai','textngan'] };
+                  C:['infographic','textngan','album','textdai'], D:['storytelling','album','textdai','anhchu','textngan'], INV:['storytelling','textdai','storytelling','textngan'] };
     while(out.length < n){
       var invite = (d >= 57 && d % 5 === 0 && out.length === n - 1);
       var axis = invite ? 'INV' : AXIS_CYCLE[(d * 3 + out.length) % AXIS_CYCLE.length];
@@ -474,8 +474,10 @@ body{ background:#F9FAFB; }
     return Math.max(10, Math.round(s/5)*5);
   }
 
+  var usedEx = [];
   function postExample(d, i, q){
-    var e = dayExample(d, q.fk, (q.t||'')+' '+(q.g||''), i+1); if(!e || !e.u) return '';
+    if(i === 0) usedEx = [];
+    var e = dayExample(d, q.fk, (q.t||'')+' '+(q.g||''), i+1, usedEx); if(!e || !e.u) return ''; usedEx.push(e.u);
     return '<div class="pex">🔥 <b>Ví dụ:</b> <a href="'+esc(e.u)+'" target="_blank" rel="noopener">'+esc(e.who)+'</a>'+(e.hook?': “'+esc(e.hook)+'”':'')+(e.st?' <span class="small">('+esc(e.st)+')</span>':'')+'<div class="small">'+esc(e.note)+(e.exact===false&&e.kindName?' (mẫu cùng chủ đề, dạng '+esc(e.kindName)+')':'')+'</div></div>';
   }
 
