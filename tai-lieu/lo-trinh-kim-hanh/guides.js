@@ -187,22 +187,25 @@ var GUIDES = [
     ],
     xong: ['Ảnh đại diện sáng, thấy rõ mặt khi nhỏ'] },
 
-  { k: 'bia', t: 'Làm ảnh bìa có đúng 1 câu', time: '25 phút', frame: 'bia',
+  { k: 'bia', t: 'Làm ảnh bìa bằng ChatGPT (theo gợi ý của app)', time: '25 phút', frame: 'bia',
     exs: [{ src:'img/vd/bia-quynh.jpg', cap:'Ví dụ thật: ảnh bìa của Quỳnh. Chữ lớn nằm giữa, người thật nằm bên phải, góc dưới trái chừa cho ảnh đại diện. Hạnh làm đơn giản hơn: chỉ 1 câu dưới 8 chữ.' }],
-    why: 'Ảnh bìa là biển hiệu của kênh. Chữ nhiều thì không ai đọc.',
+    why: 'Ảnh bìa là biển hiệu của kênh. Làm giống app Xây Nhân Hiệu: dùng chính ảnh thật của Hạnh làm gốc, nhờ ChatGPT biến thành ảnh bìa có sẵn chữ tiêu đề. Không dùng ảnh người lạ do AI tự vẽ.',
     fx: ['Giúp', '[AI]', '[điều gì]'],
     vd: ['Giúp', '[chị em]', '[sống nhẹ, da đẹp]'],
+    prompt: { label: 'Câu lệnh dự phòng (dùng khi chưa có prompt từ Sửa Kênh)',
+      text: 'Using the uploaded photo of this person as reference, transform it into a wide Facebook cover image (aspect ratio about 16:9). Keep the face natural and recognizable. Soft warm beige and dusty-rose background, clean and minimal, the person on the right side, keep the bottom-left corner uncluttered. Draw this Vietnamese title text directly on the image, exactly as written, with correct diacritics: "GIÚP CHỊ EM SỐNG NHẸ VÀ ĐẸP HƠN". Large bold dark-brown font that is easy to read on a phone. No prices, no logos, no extra text.',
+      note: 'Thay câu trong dấu ngoặc kép bằng câu ngách của Hạnh (dưới 8 chữ). Tốt nhất dùng prompt riêng do Sửa Kênh tạo, vì nó khớp với định vị đã chốt.' },
     steps: [
-      ['Mở mẫu Canva có sẵn (bấm nút Mở mẫu Canva ở tab Dạng bài, mục Ảnh + chữ to), đổi kích thước thành Ảnh bìa Facebook nếu Canva cho phép.', ['Canva', 'Đổi kích thước', 'Ảnh bìa Facebook']],
-      ['Chọn 1 mẫu nền sáng, ít chi tiết (be, hồng đất, nâu nhạt).'],
-      ['Xoá hết chữ của mẫu. Gõ đúng 1 câu theo công thức, dưới 8 chữ.'],
-      ['Chữ to, 1 màu đậm. Chữ để ở giữa hoặc bên phải, chừa góc dưới bên trái cho ảnh đại diện.'],
-      ['Dòng nhỏ bên dưới (không bắt buộc): Chuyện nhà · Chuyện da · Chuyện nghề.'],
-      ['Tải về dạng PNG.'],
+      ['Làm Sửa Kênh trong app trước (ngày 2). Kết quả có mục “Gợi ý ảnh bìa phù hợp” kèm prompt có sẵn.', ['App Xây Nhân Hiệu', 'Sửa Kênh', 'Gợi ý ảnh bìa phù hợp']],
+      ['Chọn 1 ảnh chân dung rõ mặt, sáng, của chính Hạnh (không ảnh nhóm, không kính đen).'],
+      ['Mở ChatGPT. TẢI ẢNH CHÂN DUNG LÊN TRƯỚC, rồi mới dán prompt.', ['ChatGPT', 'Dấu +', 'Tải ảnh lên']],
+      ['Bấm Copy prompt trong app (hoặc hiện ở khung bên dưới), dán nguyên văn vào ChatGPT. Prompt đã bảo ChatGPT vẽ luôn chữ tiêu đề tiếng Việt, không cần ghép chữ thêm.'],
+      ['Đọc kỹ từng chữ trên ảnh. Sai dấu thì nhắn: “Sửa chữ … thành …, giữ nguyên bố cục”.'],
+      ['Tải ảnh về điện thoại.'],
       ['Đổi ảnh bìa: vào trang cá nhân, chạm biểu tượng máy ảnh trên ảnh bìa, tải ảnh lên.', ['Trang cá nhân', 'Biểu tượng máy ảnh', 'Tải ảnh lên']],
-      ['Xem thử trên điện thoại và máy tính. Chữ bị cắt hoặc bị ảnh đại diện che thì dời chữ.']
+      ['Xem thử trên điện thoại và máy tính. Chữ bị cắt hoặc bị ảnh đại diện che thì nhắn ChatGPT dời chữ.']
     ],
-    xong: ['Ảnh bìa có đúng 1 câu dưới 8 chữ', 'Chữ không bị ảnh đại diện che'] },
+    xong: ['Ảnh bìa có đúng 1 câu dưới 8 chữ, chữ đúng dấu', 'Chữ không bị ảnh đại diện che'] },
 
   { k: 'gioithieu', t: 'Viết phần giới thiệu và chỗ để khách nhắn tin', time: '20 phút', frame: 'hoso',
     exs: [{ src:'img/vd/gioithieu-quynh.jpg', cap:'Ví dụ thật: phần giới thiệu của Quỳnh. Một câu “Giúp bạn…” nói rõ giúp ai và được gì, kèm nghề và nơi ở.' }],
@@ -310,9 +313,9 @@ const AUTO = { d1_l2:'dv', d2_l1:'audit', d4_l2:'posts3', d7_l0:'cal' };
     'Bật chế độ chuyên nghiệp. {{GD:chuyennghiep|Xem đường bấm từng bước}} (10 phút)',
     'Cài thanh toán và thuế. {{GD:thanhtoan|Xem từng bước}} (10 phút)'
   ]);
-  set(3, 'Sửa ảnh đại diện, ảnh bìa, giới thiệu', ['Mở lại kết quả Sửa Kênh của hôm qua để làm theo. {{APP_SK|Mở Sửa Kênh}}', 'Mở {{CANVA|mẫu Canva làm ảnh chữ}}, thử đổi chữ và ảnh nền (15 phút)'], [
+  set(3, 'Sửa ảnh đại diện, ảnh bìa, giới thiệu', ['Mở lại kết quả Sửa Kênh của hôm qua để làm theo. {{APP_SK|Mở Sửa Kênh}}'], [
     'Đổi ảnh đại diện: mặt rõ, sáng, mỉm cười. {{GD:avatar|Xem hình nên và đừng}} (15 phút)',
-    'Làm ảnh bìa đúng 1 câu dưới 8 chữ, lấy câu từ công thức Định Vị. {{GD:bia|Xem công thức và 8 bước}} (25 phút)',
+    'Làm ảnh bìa bằng ChatGPT: tải ảnh chân dung của Hạnh lên, dán prompt ảnh bìa lấy từ Sửa Kênh. {{GD:bia|Xem từng bước và câu lệnh}} (25 phút)',
     'Viết phần giới thiệu theo công thức. {{GD:gioithieu|Xem công thức và ví dụ}} (20 phút)',
     'Chụp lại và chấm kênh lần nữa trong Sửa Kênh để xem điểm có lên không. {{APP_SK|Mở Sửa Kênh}} (5 phút)',
     'Nhờ 1 người lạ mở trang trong 2 giây rồi nói Hạnh làm gì. Nói đúng là xong.'

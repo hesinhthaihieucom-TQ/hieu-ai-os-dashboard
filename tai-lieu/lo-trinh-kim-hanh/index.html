@@ -329,7 +329,7 @@ body{ background:#F9FAFB; }
     if(window.FRAMES && FRAMES[f.frame]){ h += '<div class="fr">'+FRAMES[f.frame]+'</div>'; }
     if(f.qn){ h += '<p><b>Quỳnh dặn:</b></p>'+li(f.qn); }
     if(f.tools){ h += '<p>'+f.tools.map(function(t){ return '<a class="btn small" href="'+esc(t.u)+'" target="_blank" rel="noopener">'+esc(t.t)+'</a>'; }).join(' ')+'</p>'; }
-    if(f.prompt){ h += '<div class="pbox"><p><b>📋 '+esc(f.prompt.label)+'</b></p><div class="copytext">'+esc(f.prompt.text)+'</div><button class="btn small" type="button" data-copy="1">📋 Sao chép câu lệnh</button><p class="small" style="margin-top:6px">'+esc(f.prompt.note)+'</p></div>'; }
+    if(f.prompt){ h += promptBox(f.prompt.label, f.prompt.text, f.prompt.note); }
     h += '<p><b>Khi dùng:</b> '+esc(f.khi)+'</p><p><b>Độ dài:</b> '+esc(f.do_dai)+'</p>';
     h += '<p><b>Làm theo từng bước:</b></p>'+stepsHtml(f.cau_truc);
     h += '<p><b>Đừng làm:</b></p>'+stepsHtml(f.loi, true);
@@ -338,6 +338,7 @@ body{ background:#F9FAFB; }
     else { h += '<p class="small"><b>Nhớ:</b> '+esc(ALBUM_RULE)+' Chỉ dùng nhạc miễn phí bản quyền, không dùng nhạc trend.</p>'; }
     return h;
   }
+  function promptBox(label, text, note, extra){ return '<div class="pbox"><p><b>📋 '+esc(label)+'</b></p>'+(extra||'')+'<div class="copytext">'+esc(text)+'</div><button class="btn small" type="button" data-copy="1">📋 Sao chép câu lệnh</button>'+(note?'<p class="small" style="margin-top:6px">'+esc(note)+'</p>':'')+'</div>'; }
   function daysOf(fk){ var r = []; for(var i=0;i<MAINS.length;i++){ if(MAINS[i] && MAINS[i][0] === fk) r.push(i+1); } return r; }
   function dayBtns(fk){
     var d = daysOf(fk); if(!d.length) return '';
@@ -345,7 +346,7 @@ body{ background:#F9FAFB; }
   }
 
   /* ---------- Đồng bộ từ app Xây Nhân Hiệu (cùng tài khoản Supabase, chỉ ĐỌC dữ liệu của chính khách nhờ RLS) ---------- */
-  var APP = { ok:false, loading:false, at:0, dv:null, audit:0, posts:0, cal:0, hooks:0, err:'' };
+  var APP = { ok:false, loading:false, at:0, dv:null, audit:0, posts:0, cal:0, hooks:0, cover:null, err:'' };
   function txt(v){
     if(v == null) return '';
     if(typeof v === 'string') return v;
@@ -369,18 +370,21 @@ body{ background:#F9FAFB; }
     APP.loading = true; var uid = state.user.id;
     Promise.all([
       sb.from('positioning_results').select('luot1,luot2,updated_at').eq('user_id', uid).maybeSingle().then(function(r){ return r; }, function(){ return { error:true }; }),
-      cnt('channel_audits', uid), cnt('posts', uid), cnt('calendar_entries', uid), cnt('hooks_bank_personal', uid)
+      cnt('channel_audits', uid), cnt('posts', uid), cnt('calendar_entries', uid), cnt('hooks_bank_personal', uid),
+      sb.from('channel_audits').select('result,created_at').eq('user_id', uid).order('created_at', { ascending:false }).limit(1).then(function(r){ return r; }, function(){ return { error:true }; })
     ]).then(function(a){
       var pr = a[0], d = pr && pr.data;
       APP.ok = !(pr && pr.error && !pr.data);
       APP.dv = (d && d.luot1 && d.luot1.ket_luan_dinh_vi) ? { l1:d.luot1, l2:d.luot2 || {}, at:d.updated_at } : null;
       APP.audit = a[1] || 0; APP.posts = a[2] || 0; APP.cal = a[3] || 0; APP.hooks = a[4] || 0;
+      var au = a[5] && a[5].data && a[5].data[0], gb = au && au.result && au.result.goi_y_anh_bia;
+      APP.cover = (gb && gb.prompt_anh_bia) ? { prompt: txt(gb.prompt_anh_bia), ly_do: txt(gb.ly_do) } : null;
       APP.at = Date.now(); APP.loading = false; if(done) done();
     }, function(){ APP.loading = false; if(done) done(); });
   }
   function refreshView(){
     var y = window.scrollY || 0;
-    renderPos(); updateProgress();
+    renderPos(); renderGuide(); updateProgress();
     if(!$('lesson').classList.contains('hide')){ if(state.welcome) openWelcome(true); else openLesson(state.day, true); }
     window.scrollTo(0, y);
   }
@@ -637,6 +641,8 @@ body{ background:#F9FAFB; }
       if(g.vd){ h += '<p><b>Ví dụ cho Hạnh (sửa theo lời của Hạnh)</b></p>'+fxHtml(g.vd,'ex'); }
       if(g.frame && window.FRAMES && FRAMES[g.frame]){ h += '<div class="fr">'+FRAMES[g.frame]+'</div>'; }
       if(g.exs){ h += g.exs.map(function(e){ return '<figure class="exfig"><img class="appimg wide" loading="lazy" src="'+esc(e.src)+'" alt="Ví dụ thật"><figcaption class="small">'+esc(e.cap)+'</figcaption></figure>'; }).join(''); }
+      if(g.k === 'bia' && APP.cover && APP.cover.prompt){ h += promptBox('Prompt ảnh bìa của Hạnh (lấy từ Sửa Kênh trong app)', APP.cover.prompt, 'Nhớ tải ảnh chân dung của Hạnh lên ChatGPT trước rồi mới dán.', APP.cover.ly_do ? '<p class="small">'+esc(APP.cover.ly_do)+'</p>' : ''); }
+      if(g.prompt){ h += promptBox(g.prompt.label, g.prompt.text, g.prompt.note); }
       h += '<p><b>Làm lần lượt:</b></p><ol class="steps">'+g.steps.map(function(s){ return '<li>'+esc(s[0])+(s[1]?pathHtml(s[1]):'')+(s[2]?s[2].map(function(im){ return '<img class="shotimg" loading="lazy" src="img/'+esc(im)+'" alt="Ảnh chụp màn hình bước này">'; }).join(''):'')+'</li>'; }).join('')+'</ol>';
       h += '<p><b>Xong khi:</b></p><ul class="pl">'+g.xong.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
       if(g.luu) h += '<div class="msg info">'+esc(g.luu)+'</div>';
