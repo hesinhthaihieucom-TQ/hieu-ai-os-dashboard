@@ -556,6 +556,7 @@ module.exports = async (req, res) => {
               if (!profile.gn_has_paid && profile.email) {
                 try {
                   await sendEmail({
+                    fromName: '21 Ngày Giải Nghiệp - Hệ Sinh Thái HIỂU',
                     to: profile.email,
                     subject: '✅ Đã kích hoạt 21 Ngày Giải Nghiệp!',
                     html: `
@@ -662,6 +663,7 @@ module.exports = async (req, res) => {
             if (!profile.tc_has_paid && profile.email) {
               try {
                 await sendEmail({
+                  fromName: 'Sổ Dòng Tiền Tâm Thức - Hệ Sinh Thái HIỂU',
                   to: profile.email,
                   subject: '✅ Đã kích hoạt Sổ Dòng Tiền Tâm Thức trọn đời!',
                   html: `

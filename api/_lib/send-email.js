@@ -11,7 +11,7 @@ const SIGNATURE_HTML = `<div style="margin-top:22px;padding-top:12px;border-top:
 // Tên hiển thị người gửi lấy từ biến RESEND_FROM_EMAIL (dùng chung mọi app, có thể đang là tên app khác).
 // Truyền fromName để đổi RIÊNG tên hiển thị cho 1 loại email mà vẫn giữ nguyên địa chỉ gửi đã xác minh với Resend.
 function fromWithName(fromName) {
-  if (!fromName) return RESEND_FROM;
+  if (!fromName) fromName = 'Hệ Sinh Thái HIỂU'; // mặc định chung; mỗi chương trình truyền tên riêng: "Tên chương trình - Hệ Sinh Thái HIỂU"
   const m = /<([^>]+)>/.exec(RESEND_FROM);
   const addr = m ? m[1] : RESEND_FROM;
   return `${fromName} <${addr}>`;
