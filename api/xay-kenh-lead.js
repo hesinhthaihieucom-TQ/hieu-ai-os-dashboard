@@ -45,6 +45,7 @@ module.exports = async (req, res) => {
   if (to) {
     const r = await sendEmail({
       to,
+      signature: false,
       subject: `Khách mới từ checklist xây kênh: ${name} → ${row.recommended || '?'}`,
       html: `<p><b>${escHtml(name)}</b> — Zalo: ${escHtml(zalo)}${email ? ' — ' + escHtml(email) : ''}</p><p>Nền tảng: ${escHtml(row.platform)}<br>Giai đoạn: ${escHtml(row.stage)}<br>Vướng nhất: ${escHtml(row.pain)}<br>Muốn: ${escHtml(row.support)}<br>Gợi ý sản phẩm: <b>${escHtml(row.recommended)}</b></p>`,
     });

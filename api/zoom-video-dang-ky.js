@@ -39,6 +39,7 @@ module.exports = async (req, res) => {
   if (to) {
     const r = await sendEmail({
       to,
+      signature: false,
       subject: `Đăng ký Zoom dựng video AI: ${name} (${device})`,
       html: `<p><b>${escHtml(name)}</b> — ${escHtml(device)}</p><p>Zalo: ${escHtml(zalo)}<br>Email: ${escHtml(email)}<br>Chip/macOS: ${escHtml(row.chip)} / ${escHtml(row.macos)}<br>Kênh: ${escHtml(row.channel)}<br>Mã CK: <code>${escHtml(row.ref_code)}</code><br>Trạng thái: ${row.status}</p>`,
     });

@@ -39,6 +39,7 @@ module.exports = async (req, res) => {
   if (to) {
     await sendEmail({
       to,
+      signature: false,
       subject: `Đăng ký buổi 5/12: ${name} (chờ CK 79K)`,
       html: `<p><b>${escHtml(name)}</b> — Zalo: ${escHtml(zalo)}${email ? ' — ' + escHtml(email) : ''}</p><p>Mã CK: <code>SEVQR BUOI29 ${ref}</code></p>`,
     }).catch(() => {});
