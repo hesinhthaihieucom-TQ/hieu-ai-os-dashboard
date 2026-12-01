@@ -141,6 +141,12 @@ function render(container, ctx){
       <p>Nhập chủ đề/ý tưởng, hoặc bấm "Viết →" từ 1 ý tưởng ở bước khác — AI sẽ viết bài đầy đủ.</p>
       ${(state.result || state.ideaText || state.khoGocSource) ? `<span class="btn-ghost btn btn-sm" data-action="reset-draft" style="margin-top:8px;">Reset, làm bài mới</span>` : ''}
       </div>
+      <div class="chip-links">
+        <a class="chip-link" href="#kho-content">📚 Kho Content</a>
+        <a class="chip-link" href="#kho-hook">🪝 Kho Hook</a>
+        <a class="chip-link" href="#cham-diem-hub">📊 Chấm Điểm</a>
+        <a class="chip-link" href="#lich-dang">🗓️ Lịch Đăng Bài</a>
+      </div>
       ${!state.positioning ? `<div class="hint-box">Chưa có Định Vị đã lưu — vẫn viết được bình thường, nhưng nếu <a href="#dinh-vi">làm Định Vị trước</a>, bài viết sẽ đúng giọng văn và đối tượng của bạn hơn.</div>` : ''}
       <div class="card">
         ${state.khoGocSource ? `
