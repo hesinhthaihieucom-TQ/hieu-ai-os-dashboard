@@ -497,7 +497,8 @@ module.exports = async (req, res) => {
             try {
               await sendEmail({
                 to: rows[0].email,
-                subject: `Chào mừng bạn đến buổi chia sẻ Facebook ${BUOI.timeLabel} ${BUOI.dateLabel}`,
+                fromName: BUOI.brand,
+                subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`,
                 html: welcomeEmailHtml(rows[0].name, escHtml),
               });
             } catch (e) { /* bỏ qua */ }

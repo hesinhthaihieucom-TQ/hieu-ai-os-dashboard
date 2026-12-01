@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
         // Không nhắc mốc đã qua TRƯỚC khi người này đăng ký (họ vừa nhận email chào mừng kèm link Zoom rồi).
         if (done.includes(step.key) || created > step.at) continue;
         const mail = reminderEmail(step, r.name, escHtml);
-        const out = await sendEmail({ to: r.email, subject: mail.subject, html: mail.html });
+        const out = await sendEmail({ to: r.email, subject: mail.subject, html: mail.html, fromName: BUOI.brand });
         if (out && out.ok) {
           done.push(step.key); sent++;
           await supabaseAdmin(`xay_kenh_buoi_dang_ky?id=eq.${r.id}`, { method: 'PATCH', body: JSON.stringify({ nhac_da_gui: done.join(',') }) });

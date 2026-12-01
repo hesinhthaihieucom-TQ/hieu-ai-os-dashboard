@@ -4,14 +4,23 @@
 // hàm này — gửi email chỉ là tiện ích phụ, không bao giờ là điều kiện để kích hoạt tài khoản.
 const RESEND_FROM = process.env.RESEND_FROM_EMAIL || 'Hệ Sinh Thái HIỂU <onboarding@resend.dev>';
 
-async function sendEmail({ to, subject, html }) {
+// Tên hiển thị người gửi lấy từ biến RESEND_FROM_EMAIL (dùng chung mọi app, có thể đang là tên app khác).
+// Truyền fromName để đổi RIÊNG tên hiển thị cho 1 loại email mà vẫn giữ nguyên địa chỉ gửi đã xác minh với Resend.
+function fromWithName(fromName) {
+  if (!fromName) return RESEND_FROM;
+  const m = /<([^>]+)>/.exec(RESEND_FROM);
+  const addr = m ? m[1] : RESEND_FROM;
+  return `${fromName} <${addr}>`;
+}
+
+async function sendEmail({ to, subject, html, fromName }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { skipped: true, reason: 'RESEND_API_KEY chưa được cấu hình' };
   try {
     const resp = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: RESEND_FROM, to, subject, html }),
+      body: JSON.stringify({ from: fromWithName(fromName), to, subject, html }),
     });
     if (!resp.ok) {
       const errText = await resp.text().catch(() => '');
