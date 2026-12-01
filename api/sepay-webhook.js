@@ -14,7 +14,7 @@
 const crypto = require('crypto');
 const { currentCycleKey, paidCycleAnchor } = require('./_lib/quota-cycle');
 const { sendEmail, escHtml } = require('./_lib/send-email');
-const { BUOI, zoomBlock, docsBlock } = require('./_lib/xay-kenh-buoi');
+const { BUOI, welcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
 
 const SUPABASE_URL = 'https://ltcjlnvceuspnwldsbgi.supabase.co';
 
@@ -498,7 +498,7 @@ module.exports = async (req, res) => {
               await sendEmail({
                 to: rows[0].email,
                 subject: `Chào mừng bạn đến buổi chia sẻ Facebook ${BUOI.timeLabel} ${BUOI.dateLabel}`,
-                html: `<p>Chào ${escHtml(rows[0].name)},</p><p>Mình đã nhận được phí cam kết của bạn. Chào mừng bạn đến buổi chia sẻ xây kênh Facebook qua Zoom lúc <b>${BUOI.timeLabel} ${BUOI.dateLabel}</b>.</p>${zoomBlock()}<p><b>👉 Việc cần làm ngay: vào nhóm Zalo</b> để nhận thông báo và thông tin buổi:<br><a href="${XAY_KENH_ZALO_GROUP}" style="display:inline-block;margin-top:6px;background:#EA580C;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Vào nhóm Zalo buổi ${BUOI.dateLabel}</a></p>${docsBlock()}<p><b>🎁 Quà tặng thêm: 7 ngày dùng app Xây Nhân Hiệu miễn phí.</b> <b style="color:#B45309">Lưu ý quan trọng:</b> bạn đăng ký hoặc đăng nhập app bằng <u><b>đúng email này</b></u> (dùng email khác sẽ không được tặng tự động).</p><p><b>Cách vào app và cài về máy dùng như một ứng dụng:</b></p><ol><li><b>Mở link app:</b> <a href="https://hesinhthaihieu.com/webxaynhanhieu/">hesinhthaihieu.com/webxaynhanhieu</a></li><li><b>Nếu bạn mở link từ Zalo</b>, app sẽ hiện cảnh báo vì trình duyệt trong Zalo không lưu đăng nhập. Bạn bấm nút <b>⋯</b> (góc dưới màn hình) rồi chọn <b>"Mở bằng Safari"</b> (iPhone) hoặc <b>"Mở bằng trình duyệt"</b> (Android). Hoặc bấm nút <b>"Copy link"</b> trong cảnh báo rồi dán vào Safari/Chrome.</li><li><b>Chọn "Đăng ký"</b>, điền đúng email này và đặt mật khẩu (ít nhất 6 ký tự). Nếu đã có tài khoản thì chọn "Đăng nhập".</li><li><b>Cài về máy:</b><ul><li><b>iPhone (Safari):</b> bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên) &rarr; chọn <b>"Thêm vào Màn hình chính"</b> &rarr; bật <b>"Mở dưới dạng ứng dụng web"</b> &rarr; bấm <b>"Thêm"</b>.</li><li><b>Android (Chrome):</b> bấm nút <b>⋮</b> &rarr; chọn <b>"Thêm vào Màn hình chính"</b> (hoặc "Cài đặt ứng dụng") &rarr; bấm <b>"Thêm"</b>.</li><li><b>Máy tính (Chrome):</b> bấm biểu tượng cài đặt ở cuối thanh địa chỉ, hoặc menu <b>⋮</b> &rarr; <b>"Cài đặt Xây Nhân Hiệu"</b>.</li></ul></li></ol><p>Cài xong, biểu tượng <b>Xây Nhân Hiệu</b> hiện ngoài màn hình chính, bấm vào là mở như một app bình thường.</p><p><b>Chuẩn bị cho buổi:</b> mở sẵn trang Facebook hoặc kênh bạn đang làm để mình chỉ thẳng vào đó.</p><p><b>Trong lúc chờ buổi, bạn có thể xem thêm:</b></p><ul><li>Tìm hiểu thêm về app Xây Nhân Hiệu (sẽ được hướng dẫn dùng trong buổi): <a href="https://hesinhthaihieu.com/webxaynhanhieu/lp/">hesinhthaihieu.com/webxaynhanhieu/lp/</a></li><li>Khoá Làm Chủ Edit Video Bằng AI: <a href="https://hesinhthaihieu.com/edit-video-ai/lp/">hesinhthaihieu.com/edit-video-ai/lp/</a></li></ul><p>Hẹn gặp bạn,<br>Tú Quỳnh</p>`,
+                html: welcomeEmailHtml(rows[0].name, escHtml),
               });
             } catch (e) { /* bỏ qua */ }
           }
