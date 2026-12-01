@@ -258,6 +258,7 @@ body{ background:#F9FAFB; }
   </div>
 </div>
 
+<section id="kit" class="hide"></section>
 <section id="locked" class="login hide">
   <div class="login-card">
     <div class="login-brand">Xây kênh<br>90 ngày</div>
@@ -837,6 +838,16 @@ body{ background:#F9FAFB; }
     $('lockTitle').textContent = title; $('lockMsg').textContent = msg;
     $('lockOut').onclick = function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); };
   }
+  /* Trang riêng của học viên bộ kit "Hiểu để Xây Kênh": các bảng do bộ kit tự đẩy lên (kit-view.js), không dùng nội dung lộ trình của Hạnh */
+  function showKit(d){
+    $('authwrap').classList.add('hide'); $('app').classList.add('hide'); $('locked').classList.add('hide');
+    var host = $('kit'); host.classList.remove('hide');
+    var go = function(){ window.KitView.render(host, d, { logout:function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); } }); };
+    if(window.KitView){ go(); return; }
+    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=1'; sc.onload = go;
+    sc.onerror = function(){ showLock('Chưa tải được', 'Không tải được trang bảng. Bạn tải lại trang giúp mình.'); };
+    document.head.appendChild(sc);
+  }
   /* Nội dung chỉ tải về sau khi máy chủ xác nhận tài khoản là học viên 1:1 (không còn file tĩnh ai cũng xem được) */
   function loadContent(user, ok){
     if(typeof DAYS !== 'undefined'){ ok(); return; }
@@ -847,10 +858,13 @@ body{ background:#F9FAFB; }
     }).then(function(r){ return r.json(); }).then(function(d){
       if(!d || !d.access){
         var pre = d && d.name ? d.name + ', ' : '';
-        if(d && d.reason === 'link') showLock('Link chưa đúng', 'Link này không dành cho tài khoản nào. Hãy mở đúng link riêng được gửi cho bạn, hoặc nhắn Zalo để được cấp.');
+        if(d && d.reason === 'khong-phai-cua-ban') showLock('Không phải trang của bạn', 'Trang này là của học viên khác. Hãy mở đúng link riêng của bạn (đăng nhập bằng tài khoản của bạn rồi vào /lotrinh90ngay/ để tự chuyển tới trang của mình).');
+        else if(d && d.reason === 'link') showLock('Link chưa đúng', 'Link này không dành cho tài khoản nào. Hãy mở đúng link riêng được gửi cho bạn, hoặc nhắn Zalo để được cấp.');
         else showLock('Đã khoá', pre + 'tài khoản này chưa được mở lộ trình. Lộ trình nằm trong khoá Huấn Luyện 1:1 và chỉ mở cho học viên đã đăng ký.');
         return;
       }
+      if(d.mode === 'redirect'){ location.replace(window.LT_BASE + d.slug + '/'); return; }
+      if(d.mode === 'kit'){ showKit(d); return; }
       state.studentName = d.name || '';
       var el = document.createElement('script'); el.text = d.js; document.head.appendChild(el);
       ok();

@@ -22,6 +22,37 @@ const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com', 'hackhoai061@gmail.com']; // 
 const AMOUNTS = [5900000, 8900000];
 const FILES = ['data.js', 'frames.js', 'guides.js'];
 
+// Học viên của bộ kit "Hiểu để Xây Kênh": trang riêng do bộ kit tự tạo (api/hieukenh-publish.js), KHÔNG nằm trong STUDENTS.
+// Chỉ chủ trang và admin xem được. Admin ở đây = email chị Quỳnh hoặc profiles.role='admin'. KHÔNG dùng OWNER_EMAILS
+// ở trên làm admin, vì danh sách đó có cả email học viên 1:1 (Hạnh) và sẽ cho họ xem trang của người khác.
+const KIT_ADMIN_EMAILS = ['ruby.tuquynh911@gmail.com'];
+
+async function serveKit(res, user, slug) {
+  const email = String(user.email || '').toLowerCase();
+  let isAdmin = KIT_ADMIN_EMAILS.includes(email);
+  if (!isAdmin) {
+    const pr = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=role`);
+    const prof = pr.ok ? (await pr.json())[0] : null;
+    isAdmin = !!(prof && prof.role === 'admin');
+  }
+  if (!slug) {
+    // vào /lotrinh90ngay/ không kèm tên: nếu đã có trang riêng thì chuyển tới đúng trang đó
+    const mine = await supabaseAdmin(`hieukenh_sites?user_id=eq.${encodeURIComponent(user.id)}&select=slug`);
+    const row = mine.ok ? (await mine.json())[0] : null;
+    if (row) { res.status(200).json({ ok: true, access: true, mode: 'redirect', slug: row.slug }); return; }
+    res.status(200).json({ ok: true, access: false, reason: 'link' }); return;
+  }
+  const sr = await supabaseAdmin(`hieukenh_sites?slug=eq.${encodeURIComponent(slug)}&select=user_id,ten`);
+  const site = sr.ok ? (await sr.json())[0] : null;
+  if (!site) { res.status(200).json({ ok: true, access: false, reason: 'link' }); return; }
+  if (site.user_id !== user.id && !isAdmin) { res.status(200).json({ ok: true, access: false, reason: 'khong-phai-cua-ban' }); return; }
+  const pr = await supabaseAdmin(`hieukenh_pages?user_id=eq.${encodeURIComponent(site.user_id)}&select=page_key,data,updated_at`);
+  const rows = pr.ok ? await pr.json() : [];
+  const pages = {};
+  rows.forEach(r => { pages[r.page_key] = { data: r.data, updated_at: r.updated_at }; });
+  res.status(200).json({ ok: true, access: true, mode: 'kit', name: site.ten, pages });
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const slug = String((req.method === 'GET' ? req.query.slug : (req.body || {}).slug) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
@@ -29,7 +60,7 @@ module.exports = async (req, res) => {
   if (!user) { res.status(401).json({ error: 'Bạn cần đăng nhập.' }); return; }
 
   const name = STUDENTS[slug];
-  if (!name) { res.status(200).json({ ok: true, access: false, reason: 'link' }); return; }
+  if (!name) { await serveKit(res, user, slug); return; }
 
   const email = String(user.email || '').toLowerCase();
   let access = OWNER_EMAILS.includes(email) || String(process.env.LOTRINH_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(email);
