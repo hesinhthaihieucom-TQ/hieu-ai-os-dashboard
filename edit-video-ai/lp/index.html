@@ -240,6 +240,8 @@
       <input class="lp-signup-input" id="lp-su-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name">
       <label class="lp-signup-label">Số điện thoại Zalo *</label>
       <input class="lp-signup-input" id="lp-su-phone" type="tel" inputmode="numeric" placeholder="0912345678" autocomplete="tel">
+      <label class="lp-signup-label">Email nhận link học *</label>
+      <input class="lp-signup-input" id="lp-su-email" type="email" placeholder="email@gmail.com" autocomplete="email">
       <div id="lp-signup-error" class="lp-signup-error" hidden></div>
       <button class="lp-cta" id="lp-su-submit" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Xác nhận thông tin — lấy mã QR →</button>
     </div>
@@ -319,16 +321,22 @@
   // Trang không lưu dữ liệu khách; họ tên + SĐT chỉ dùng để tạo nội dung chuyển khoản và tra giao dịch.
   let pollTimer = null;
   $('lp-su-submit').onclick = () => {
-    const name = $('lp-su-name').value.trim(), phone = $('lp-su-phone').value.replace(/[\s.\-]/g,'');
+    const name = $('lp-su-name').value.trim(), phone = $('lp-su-phone').value.replace(/[\s.\-]/g,''), email = $('lp-su-email').value.trim();
     $('lp-signup-error').hidden = true;
     if(!name){ showError('Vui lòng nhập họ tên.'); return; }
     if(!/^0\d{9}$/.test(phone)){ showError('Số điện thoại cần đủ 10 số, bắt đầu bằng 0.'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showError('Vui lòng nhập email hợp lệ để nhận link học.'); return; }
+    luuDangKy(name, phone, email);
     guiHoTen(name, phone);
     renderPayment(name, phone);
   };
 
   // Gửi họ tên + SĐT về Google Sheet (Apps Script web app, doPost) để sheet ghi tên cạnh số tiền về. Để trống = không gửi.
   // Lỗi mạng/Sheet không bao giờ chặn khách thanh toán (no-cors, bắt lỗi im lặng).
+  // Lưu họ tên + SĐT + email để sau khi chuyển khoản hệ thống tự gửi email link học (api/edit-ai-dang-ky.js). Lỗi không chặn thanh toán.
+  function luuDangKy(name, phone, email){
+    try { fetch('../api/edit-ai-dang-ky', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({name:name, phone:phone, email:email}) }).catch(()=>{}); } catch(e){}
+  }
   const SHEET_HOOK = '';
   function guiHoTen(name, phone){
     if(!SHEET_HOOK) return;

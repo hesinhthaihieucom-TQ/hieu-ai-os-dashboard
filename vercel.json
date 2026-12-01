@@ -28,7 +28,8 @@
     { "path": "/api/cron/send-reminders", "schedule": "*/15 * * * *" },
     { "path": "/api/cron/auto-publish-fb", "schedule": "*/15 * * * *" },
     { "path": "/api/cron/auto-fill-schedule", "schedule": "0 */3 * * *" },
-    { "path": "/api/cron/xay-kenh-nhac-buoi", "schedule": "*/15 * * * *" }
+    { "path": "/api/cron/xay-kenh-nhac-buoi", "schedule": "*/15 * * * *" },
+    { "path": "/api/cron/edit-ai-gui-email", "schedule": "*/15 * * * *" }
   ],
   "headers": [
     {
