@@ -87,3 +87,8 @@ create table if not exists xay_kenh_events (
 );
 alter table xay_kenh_events enable row level security;
 create index if not exists xay_kenh_events_created_idx on xay_kenh_events (created_at desc);
+
+
+-- Nhắc lịch tham gia buổi Zoom (2026-12-01): api/cron/xay-kenh-nhac-buoi.js đánh dấu mốc đã gửi cho từng người (sang,t60,t15) để không gửi trùng.
+-- PHẢI chạy dòng này thì email nhắc mới hoạt động (chưa chạy: cron báo lỗi rõ ràng và không gửi gì).
+alter table xay_kenh_buoi_dang_ky add column if not exists nhac_da_gui text not null default '';
