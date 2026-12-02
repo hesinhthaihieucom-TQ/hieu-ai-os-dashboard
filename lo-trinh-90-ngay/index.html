@@ -190,6 +190,10 @@ body{ background:#F9FAFB; }
 .login-card input:focus{ border-color:#F97316; outline:none; }
 .login-card .btn{ width:100%; font-size:17px; padding:14px 22px; border-radius:14px; box-shadow:0 12px 30px -8px rgba(249,115,22,.55); }
 .login-card #authMsg{ text-align:left; }
+.pwbox{ position:relative; }
+.pwbox input{ padding-right:74px; }
+.pweye{ position:absolute; right:8px; top:8px; border:0; background:#FFF7ED; color:#C2410C; font-weight:700; font-size:15px; padding:6px 10px; border-radius:10px; cursor:pointer; }
+.login-card .forgot{ display:block; margin:12px auto 0; font-size:15.5px; }
 .login-foot{ margin-top:18px; font-size:15px; color:var(--mute); }
 .exfig{ margin:8px 0; } .exfig figcaption{ margin-top:4px; }
 .appimg.wide{ max-width:100%; }
@@ -216,16 +220,17 @@ body{ background:#F9FAFB; }
   <div class="login-card" id="auth">
     <div class="login-brand">Xây kênh<br>90 ngày</div>
     <h1 id="authTitle">Vào học</h1>
-    <p>Đăng nhập bằng email của bạn để xem lộ trình và lưu tiến độ.</p>
+    <p id="authSub">Đăng nhập bằng email của bạn để xem lộ trình và lưu tiến độ.</p>
     <div class="tabs" id="authTabs">
       <button class="tab on" data-m="login">Đăng nhập</button>
       <button class="tab" data-m="signup">Đăng ký</button>
     </div>
     <input id="em" type="email" autocomplete="email" inputmode="email" placeholder="Email của bạn">
-    <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu, ít nhất 6 ký tự">
+    <div class="pwbox"><input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu, ít nhất 6 ký tự"><button type="button" class="pweye" id="pwEye">Hiện</button></div>
     <button class="btn" id="authGo">Vào học →</button>
+    <button type="button" class="lnk forgot" id="forgotBtn">Quên mật khẩu?</button>
     <div id="authMsg"></div>
-    <div class="login-foot">Chưa có tài khoản? Bấm tab Đăng ký, tạo 1 lần là dùng được trên mọi thiết bị.</div>
+    <div class="login-foot" id="authFoot">Chưa có tài khoản? Bấm tab Đăng ký, tạo 1 lần là dùng được trên mọi thiết bị.</div>
   </div>
 </section>
 
@@ -901,8 +906,44 @@ body{ background:#F9FAFB; }
       if(u) enterApp(u);
     });
   }
-  $('authGo').onclick = go;
-  $('pw').addEventListener('keydown', function(e){ if(e.key === 'Enter') go(); });
+  // Học viên không rành máy hay gõ sai mật khẩu mà không biết: cho bấm "Hiện" để nhìn lại chữ đã gõ.
+  $('pwEye').onclick = function(){ var s = $('pw').type === 'password'; $('pw').type = s ? 'text' : 'password'; $('pwEye').textContent = s ? 'Ẩn' : 'Hiện'; };
+  // Quên mật khẩu: Supabase gửi email có link quay lại đúng trang này; bấm link thì Supabase bắn PASSWORD_RECOVERY
+  // (bắt ở onAuthStateChange cuối file) và màn đổi sang ô "đặt mật khẩu mới". Cùng cách nhan-hieu/js/app-shell.js.
+  // redirectTo phải nằm trong danh sách Redirect URLs của Supabase, nếu không Supabase quay về Site URL mặc định.
+  $('forgotBtn').onclick = function(){
+    if(!sb){ authMsg('Không kết nối được hệ thống đăng nhập, tải lại trang giúp mình.'); return; }
+    var em = $('em').value.trim();
+    if(!em){ authMsg('Gõ email của bạn vào ô Email trước, rồi bấm lại "Quên mật khẩu?".'); $('em').focus(); return; }
+    authMsg('Đang gửi email…', 'info');
+    sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + window.LT_BASE }).then(function(r){
+      if(r.error){ authMsg(vnErr(r.error.message)); return; }
+      authMsg('Đã gửi. Mở email (xem cả mục Spam/Quảng cáo), bấm link trong thư để đặt mật khẩu mới.', 'ok');
+    });
+  };
+  var recovering = false;
+  function showRecovery(){
+    recovering = true; mode = 'recover';
+    $('authwrap').classList.remove('hide'); $('app').classList.add('hide');
+    $('authTitle').textContent = 'Đặt mật khẩu mới';
+    $('authSub').textContent = 'Gõ mật khẩu mới (ít nhất 6 ký tự), bấm "Hiện" để xem lại cho chắc rồi bấm Lưu.';
+    $('authTabs').classList.add('hide'); $('em').classList.add('hide'); $('forgotBtn').classList.add('hide'); $('authFoot').classList.add('hide');
+    $('pw').value = ''; $('pw').setAttribute('autocomplete', 'new-password'); $('pw').placeholder = 'Mật khẩu mới, ít nhất 6 ký tự';
+    $('authGo').textContent = 'Lưu mật khẩu mới →'; authMsg('');
+  }
+  function saveNewPw(){
+    var pw = $('pw').value;
+    if(pw.length < 6){ authMsg('Mật khẩu cần ít nhất 6 ký tự.'); return; }
+    $('authGo').disabled = true; authMsg('Đang lưu…', 'info');
+    sb.auth.updateUser({ password: pw }).then(function(r){
+      $('authGo').disabled = false;
+      if(r.error){ authMsg(vnErr(r.error.message)); return; }
+      authMsg('Đã đổi mật khẩu. Đang vào lộ trình…', 'ok');
+      setTimeout(function(){ location.replace(window.LT_BASE); }, 900);
+    });
+  }
+  $('authGo').onclick = function(){ if(mode === 'recover') saveNewPw(); else go(); };
+  $('pw').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('authGo').onclick(); });
   var at = $('authTabs').querySelectorAll('.tab');
   for(var a=0;a<at.length;a++){ (function(b){ b.onclick = function(){
     mode = b.getAttribute('data-m');
@@ -915,7 +956,13 @@ body{ background:#F9FAFB; }
   $('helpclose').onclick = function(){ $('help').classList.add('hide'); try{ localStorage.setItem('lotrinh_kh_help_seen','1'); }catch(e){} };
   $('logout').onclick = function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); };
 
-  if(sb){ sb.auth.getSession().then(function(r){ var s = r && r.data && r.data.session; if(s && s.user) enterApp(s.user); }); }
+  // Đăng ký nghe PASSWORD_RECOVERY TRƯỚC getSession: link khôi phục cũng tạo phiên, nếu không chặn thì trang
+  // nhảy thẳng vào lộ trình và học viên không bao giờ được đặt mật khẩu mới.
+  var isRecoveryLink = /type=recovery/.test(location.hash + location.search);
+  if(sb){
+    sb.auth.onAuthStateChange(function(ev){ if(ev === 'PASSWORD_RECOVERY') showRecovery(); });
+    sb.auth.getSession().then(function(r){ var s = r && r.data && r.data.session; if(isRecoveryLink || recovering){ if(s) showRecovery(); return; } if(s && s.user) enterApp(s.user); });
+  }
 })();
 </script>
 </body>
