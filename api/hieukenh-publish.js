@@ -12,7 +12,7 @@ const { requireUser } = require('./_lib/auth');
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 
 const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com'];
-const PAGE_KEYS = ['ho-so', 'lich', 'hom-nay', 'duyet-dang', 'tuan'];
+const PAGE_KEYS = ['ho-so', 'lich', 'hom-nay', 'duyet-dang', 'tuan', 'bo-link'];
 const MAX_PAGE_BYTES = 300 * 1024;   // 1 trang
 const MAX_TOTAL_BYTES = 1000 * 1024; // cả lần gửi
 const RESERVED = ['kim-hanh', 'hanh', 'index', 'index-html', 'api', 'img', 'hoc-vien'];

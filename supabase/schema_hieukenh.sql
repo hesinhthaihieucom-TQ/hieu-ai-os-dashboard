@@ -17,11 +17,17 @@ create table if not exists hieukenh_sites (
 
 create table if not exists hieukenh_pages (
   user_id uuid not null references auth.users(id) on delete cascade,
-  page_key text not null check (page_key in ('ho-so','lich','hom-nay','duyet-dang','tuan')),
+  page_key text not null check (page_key in ('ho-so','lich','hom-nay','duyet-dang','tuan','bo-link')),
   data jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now(),
   primary key (user_id, page_key)
 );
+
+-- 02/12/2026: thêm bảng 'bo-link' (lệnh 6 Bộ link sản phẩm). Bảng tạo từ trước vẫn giữ ràng buộc cũ
+-- (create table if not exists không đổi bảng có sẵn), nên phải thay ràng buộc ở đây; không làm thì lệnh 6 đẩy lên bị từ chối.
+alter table hieukenh_pages drop constraint if exists hieukenh_pages_page_key_check;
+alter table hieukenh_pages add constraint hieukenh_pages_page_key_check
+  check (page_key in ('ho-so','lich','hom-nay','duyet-dang','tuan','bo-link'));
 
 alter table hieukenh_sites enable row level security;
 alter table hieukenh_pages enable row level security;

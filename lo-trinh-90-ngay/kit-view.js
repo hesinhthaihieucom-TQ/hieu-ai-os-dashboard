@@ -7,7 +7,8 @@
     { key:'lich',       ten:'Lịch 13 tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
     { key:'hom-nay',    ten:'Hôm nay',      lenh:'/hieukenh-3-hom-nay' },
     { key:'duyet-dang', ten:'Duyệt đăng',   lenh:'/hieukenh-4-dang-va-tuong-tac' },
-    { key:'tuan',       ten:'Báo cáo tuần', lenh:'/hieukenh-5-tuan' }
+    { key:'tuan',       ten:'Báo cáo tuần', lenh:'/hieukenh-5-tuan' },
+    { key:'bo-link',    ten:'Bộ link sản phẩm', lenh:'/hieukenh-6-bo-link' }
   ];
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
@@ -214,7 +215,7 @@
     if(D.du_phong && D.du_phong.length) root.appendChild(el('p','kvmo','Bài viral dự phòng cho ngày mai: '+D.du_phong.map(function(x){return '<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.kenh)+'</a> ('+esc(x.thich)+' thích, '+esc(x.cong_thuc)+')';}).join(' · ')));
   }
 
-  var RENDER = { 'ho-so':renderBang, 'lich':renderLich, 'hom-nay':renderHomNay, 'duyet-dang':renderBang, 'tuan':renderBang };
+  var RENDER = { 'ho-so':renderBang, 'lich':renderLich, 'hom-nay':renderHomNay, 'duyet-dang':renderBang, 'tuan':renderBang, 'bo-link':renderBang };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
