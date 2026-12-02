@@ -140,7 +140,7 @@
     function showCell(p,r,i){
       var c=p.tuan&&p.tuan[r]&&p.tuan[r][i]; if(!c){ det.innerHTML=''; return; }
       var m=byId[c.mau], lk=m&&okLink(m.link);
-      var h='<div style="border:2px solid var(--brand);border-radius:16px;padding:14px;background:#FFFBF5"><div class="kvmo" style="margin:0">'+DAYS[i]+' · '+esc(p.slots[r])+' · '+esc(c.dang)+(c.nganh?' · '+esc(c.nganh):'')+'</div><div style="font-weight:800;font-size:18px;margin:2px 0 4px">'+esc(c.chude)+'</div>';
+      var cdx=colDate(i), h='<div style="border:2px solid var(--brand);border-radius:16px;padding:14px;background:#FFFBF5"><div class="kvmo" style="margin:0">'+DAYS[i]+' '+('0'+cdx.getDate()).slice(-2)+'/'+('0'+(cdx.getMonth()+1)).slice(-2)+' · '+esc(p.slots[r])+' · '+esc(c.dang)+(c.nganh?' · '+esc(c.nganh):'')+'</div><div style="font-weight:800;font-size:18px;margin:2px 0 4px">'+esc(c.chude)+'</div>';
       h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">';
       if(m) h+='<div><div style="'+LBL+'">Bài mẫu gốc</div><div style="white-space:pre-line;font-size:15px;background:#F3EDE4;border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(m.goc||m.tieu_de)+'</div><div class="kvmo" style="margin:4px 0 0">'+esc(m.kenh)+' · '+esc(m.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem bài gốc ↗</a>':'')+'</div></div>';
       if(c.hook) h+='<div><div style="'+LBL+'">Câu mở của bạn, đúng khuôn</div><div style="white-space:pre-line;font-size:16px;font-weight:700;background:#fff;border-left:4px solid var(--brand);border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(c.hook)+'</div></div>';
@@ -162,9 +162,14 @@
       det.innerHTML=h+'</div>';
       var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(txts[k]) txts[k].textContent=b.noi_dung; });
       Array.prototype.forEach.call(det.querySelectorAll('.kvpick'),function(btn){ btn.onclick=function(){ var b=(btn.getAttribute('data-l')==='khac'?c.khac:c.ban)[+btn.getAttribute('data-k')], bm=byId[b.mau]||{}; btn.textContent='Đang lưu...'; btn.disabled=true;
-        pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,ghim:b.ghim||''},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } showCell(p,r,i); var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa sang tab <b>Hôm nay</b> ✓'; }); }; });
+        pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,ghim:b.ghim||''},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } if(CTX.go){ CTX.go('hom-nay'); try{ window.scrollTo(0,0); }catch(e){} } else { showCell(p,r,i); var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa sang tab <b>Hôm nay</b> ✓'; } }); }; });
     }
-    function cellDate(i){ var TN=D.tuan_nay||{}; var s0=new Date((D.start||'')+'T00:00:00'); if(isNaN(s0)) return ''; s0.setDate(s0.getDate()+((TN.n||1)-1)*7+i); return s0.getFullYear()+'-'+('0'+(s0.getMonth()+1)).slice(-2)+'-'+('0'+s0.getDate()).slice(-2); }
+    function cellDate(i){ return isoD(colDate(i)); }
+    // Lịch bắt đầu từ ngày chạy lệnh (Quỳnh 02/12): tuần có ngày đã qua thì bỏ các cột đó. Cột i = thu_hai + i ngày.
+    function colDate(i){ var TN=D.tuan_nay||{}; var b=TN.thu_hai?new Date(TN.thu_hai+'T00:00:00'):new Date((D.start||'')+'T00:00:00'); if(!TN.thu_hai) b.setDate(b.getDate()+((TN.n||1)-1)*7); b.setDate(b.getDate()+i); return b; }
+    function isoD(x){ return isNaN(x)?'':x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
+    function colShow(i){ var TN=D.tuan_nay||{}; return !TN.bat_dau || isoD(colDate(i))>=TN.bat_dau; }
+    var todayIso=isoD(new Date());
     var cur=curP;
     (function draw(){
       tabs.innerHTML='';
@@ -176,15 +181,16 @@
       var h='<div style="font-weight:800;font-size:17px">'+esc(p.goal)+'</div>'+(TN&&TN.vi?'<div class="kvmo" style="margin:2px 0 0">'+esc(TN.vi)+'</div>':'')+'<div class="kvmix">';
       ['kt','ch','bc','ban'].forEach(function(k){ if(p.mix&&p.mix[k]) h+='<span class="'+k+'" style="width:'+Number(p.mix[k])+'%"></span>'; });
       h+='</div><div class="kvleg">'; ['kt','ch','bc','ban'].forEach(function(k){ h+='<span><i class="'+k+'"></i>'+NAME[k]+' '+esc((p.mix&&p.mix[k])||0)+'%</span>'; });
-      h+='</div><div class="kvscroll"><div class="kvgrid"><div></div>';
-      DAYS.forEach(function(d,i){ h+='<div class="kvgh'+(cur===curP&&i===dow?' today':'')+'">'+d+'</div>'; });
+      var vis=[0,1,2,3,4,5,6].filter(colShow);
+      h+='</div><div class="kvscroll"><div class="kvgrid" style="grid-template-columns:54px repeat('+vis.length+',1fr);min-width:'+(110*vis.length+60)+'px"><div></div>';
+      vis.forEach(function(i){ var cd=colDate(i); h+='<div class="kvgh'+(isoD(cd)===todayIso?' today':'')+'">'+DAYS[i]+'<br><span style="font-weight:600;font-size:12px">'+('0'+cd.getDate()).slice(-2)+'/'+('0'+(cd.getMonth()+1)).slice(-2)+'</span></div>'; });
       (p.slots||[]).forEach(function(s,r){ h+='<div class="kvgt">'+esc(s)+'</div>';
-        for(var i=0;i<7;i++){ var c=p.tuan&&p.tuan[r]&&p.tuan[r][i]; var mm=c&&byId[c.mau]; h+=c?'<div class="kvcell '+(/^(kt|ch|bc|ban)$/.test(c.loai)?c.loai:'')+'" data-r="'+r+'" data-i="'+i+'" style="cursor:pointer" title="Bấm để xem câu mở và bố cục"><b>'+esc(c.dang)+(c.nganh?' · '+esc(c.nganh):'')+'</b><span>'+esc(c.chude)+'</span>'+(mm?'<small style="display:block;margin-top:3px;font-size:11px;opacity:.8">✦ '+esc(mm.ten||mm.kenh)+'</small>':'')+'</div>':'<div class="kvcell kvempt">nghỉ</div>'; } });
+        vis.forEach(function(i){ var c=p.tuan&&p.tuan[r]&&p.tuan[r][i]; var mm=c&&byId[c.mau]; h+=c?'<div class="kvcell '+(/^(kt|ch|bc|ban)$/.test(c.loai)?c.loai:'')+'" data-r="'+r+'" data-i="'+i+'" style="cursor:pointer" title="Bấm để xem câu mở và bố cục"><b>'+esc(c.dang)+(c.nganh?' · '+esc(c.nganh):'')+'</b><span>'+esc(c.chude)+'</span>'+(mm?'<small style="display:block;margin-top:3px;font-size:11px;opacity:.8">✦ '+esc(mm.ten||mm.kenh)+'</small>':'')+'</div>':'<div class="kvcell kvempt">nghỉ</div>'; }); });
       plan.innerHTML=h+'</div></div>'+(MAU.length?'<div class="kvmo" style="margin:8px 0 0">Bấm vào một ô để xem câu mở và bố cục bài.</div>':'');
       plan.appendChild(det);
       Array.prototype.forEach.call(plan.querySelectorAll('.kvcell[data-r]'),function(e){ e.onclick=function(){ Array.prototype.forEach.call(plan.querySelectorAll('.kvcell.kvsel'),function(x){x.classList.remove('kvsel');}); e.classList.add('kvsel'); showCell(p,+e.getAttribute('data-r'),+e.getAttribute('data-i')); }; });
       // Mở sẵn ô đầu tiên của hôm nay để học viên thấy ngay cách dùng
-      var first=plan.querySelector('.kvcell[data-i="'+(cur===curP?dow:0)+'"][data-r]')||plan.querySelector('.kvcell[data-r]'); if(first&&MAU.length) first.onclick(); else det.innerHTML='';
+      var ti=vis.filter(function(i){ return isoD(colDate(i))===todayIso; })[0]; var first=(ti!=null&&plan.querySelector('.kvcell[data-i="'+ti+'"][data-r]'))||plan.querySelector('.kvcell[data-r]'); if(first&&MAU.length) first.onclick(); else det.innerHTML='';
     })();
     if(D.tuan_nay&&phases.length){ var ovw=el('div','kvcards'); ovw.style.marginTop='12px'; ovw.style.alignItems='start';
       phases.forEach(function(q){ var c=el('div','kvcard kvcc'); c.style.borderTop='5px solid '+['#EA580C','#0EA5E9','#16A34A'][(q.id||1)-1];
@@ -277,6 +283,7 @@
       body.appendChild(el('div','kvmo','Cập nhật lần cuối: '+esc(ago(p.updated_at))));
       try{ RENDER[cur](body, p.data); }catch(e){ body.appendChild(el('div','kvcard kvempty','Không hiển thị được dữ liệu của mục này. Chạy lại lệnh <code>'+esc(t.lenh)+'</code>.')); if(window.console) console.error(e); }
     }
+    CTX.go=function(k){ cur=k; try{ history.replaceState(null,'','#'+cur); }catch(e){} show(); };
     show();
   }
 
