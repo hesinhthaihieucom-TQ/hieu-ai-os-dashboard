@@ -5,8 +5,9 @@
 // Vì sao tự cấp link thay vì thêm từng người vào danh sách như STUDENTS ở lo-trinh-content.js: chị Quỳnh không muốn
 // phải làm tay cho từng học viên. Slug sinh từ tên, chỉ học viên đó và admin xem được (kiểm ở api/lo-trinh-content.js).
 //
-// Ai được ghi: admin (OWNER_EMAILS / profiles.role='admin'), email trong biến Vercel HIEUKENH_EMAILS, hoặc
-// profiles.hieukenh_access = true. Cần chạy supabase/schema_hieukenh.sql để có bảng và cột này.
+// Ai được ghi: học viên đã đóng khoá Huấn Luyện 1:1 hoặc mua riêng bộ kit 1.490.000đ (cả hai tự động, xem checkAccess), hoặc được cấp tay: admin (OWNER_EMAILS /
+// profiles.role='admin'), email trong biến Vercel HIEUKENH_EMAILS, profiles.hieukenh_access = true.
+// Cần chạy supabase/schema_hieukenh.sql để có bảng và cột hieukenh_access.
 const { requireUser } = require('./_lib/auth');
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 
@@ -44,17 +45,43 @@ function clean(v, depth) {
   return null;
 }
 
-async function hasAccess(user) {
+// 2 đường tự mở quyền (chị Quỳnh chốt 2026-12-01), đều dò thẳng sepay_transactions như api/hl11-status.js, không đụng
+// AMOUNT_TO_DAYS ở sepay-webhook.js:
+//  1) Chương trình Huấn Luyện 1:1 (bộ kit nằm trong đó): nội dung CK "SEVQR HL11 <ref_code>", đúng 5.900.000đ hoặc 8.900.000đ.
+//  2) Mua riêng bộ kit: nội dung CK "SEVQR KIT <ref_code>", đúng 1.490.000đ. Số tiền này TRÙNG giá ladipage Zoom
+//     "dựng video AI" (zoom-dung-video-ai/) nhưng không lẫn: Zoom nhận tiền bằng cờ "SEVQR VIDEO" qua API đăng ký riêng
+//     và webhook SePay không có mức 1.490.000đ, còn đây khớp bằng CẢ cờ KIT lẫn số tiền (cùng cách cờ GN21 ở sepay-webhook.js).
+// Giữ thêm 3 lối cấp tay cho trường hợp đặc biệt (tặng, đóng bằng cách khác): admin, biến HIEUKENH_EMAILS, cột profiles.hieukenh_access.
+const PAID_RULES = [
+  { flag: 'HL11', amounts: [5900000, 8900000] },
+  { flag: 'KIT', amounts: [1490000] },
+];
+const KIT_PRICE = 1490000;
+// trùng PAYMENT_BANK ở nhan-hieu/js/app-shell.js, nhớ đổi cả hai nếu đổi tài khoản
+const PAYMENT_BANK = { ngan_hang: 'VietinBank', so_tai_khoan: '199339288888', ten_tai_khoan: 'LE TU QUYNH' };
+
+async function checkAccess(user) {
   const email = String(user.email || '').toLowerCase();
-  if (OWNER_EMAILS.includes(email)) return true;
-  if (String(process.env.HIEUKENH_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(email)) return true;
-  const r = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=role`);
+  if (OWNER_EMAILS.includes(email)) return { ok: true };
+  if (String(process.env.HIEUKENH_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(email)) return { ok: true };
+  const r = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=role,ref_code`);
   const prof = (r.ok ? await r.json() : [])[0];
-  if (prof && prof.role === 'admin') return true;
+  if (prof && prof.role === 'admin') return { ok: true };
   // cột hieukenh_access có thể chưa tạo: truy vấn riêng, lỗi thì coi như chưa có quyền
   const g = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=hieukenh_access`);
   const row = g.ok ? (await g.json())[0] : null;
-  return !!(row && row.hieukenh_access === true);
+  if (row && row.hieukenh_access === true) return { ok: true };
+  const ref = prof && prof.ref_code && /^[A-Za-z0-9]+$/.test(prof.ref_code) ? prof.ref_code : '';
+  if (ref) {
+    for (const rule of PAID_RULES) {
+      // dấu * là ký tự đại diện của ilike, chịu được việc ngân hàng đổi khoảng trắng/chèn chữ vào nội dung CK
+      const pattern = encodeURIComponent('*' + rule.flag + '*' + ref + '*');
+      const pay = await supabaseAdmin(`sepay_transactions?content=ilike.${pattern}&transfer_amount=in.(${rule.amounts.join(',')})&select=id&limit=1`);
+      const rows = pay.ok ? await pay.json() : [];
+      if (rows.length) return { ok: true };
+    }
+  }
+  return { ok: false, ref };
 }
 
 module.exports = async (req, res) => {
@@ -68,8 +95,15 @@ module.exports = async (req, res) => {
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   if (!body || typeof body !== 'object') { res.status(400).json({ error: 'Dữ liệu gửi lên không đọc được.' }); return; }
 
-  if (!(await hasAccess(user))) {
-    res.status(403).json({ error: 'Tài khoản này chưa được mở bộ kit. Nhắn Zalo để được cấp.', reason: 'chua-cap-quyen' });
+  const acc = await checkAccess(user);
+  if (!acc.ok) {
+    res.status(403).json({
+      error: 'Bộ kit nằm trong chương trình Huấn Luyện 1:1 và tự mở khi hệ thống nhận được học phí. Nếu chưa đăng ký 1:1 bạn có thể mua riêng bộ kit. Đã chuyển khoản mà vẫn thấy lỗi này thì nhắn Zalo để được kiểm tra.',
+      reason: 'chua-cap-quyen',
+      mua_rieng: acc.ref
+        ? { gia: KIT_PRICE, noi_dung: 'SEVQR KIT ' + acc.ref, ...PAYMENT_BANK }
+        : null,
+    });
     return;
   }
 

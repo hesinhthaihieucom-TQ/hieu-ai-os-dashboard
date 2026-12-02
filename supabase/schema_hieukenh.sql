@@ -5,7 +5,7 @@
 --
 -- GHI CHÚ BẢO MẬT: học viên (role authenticated) CHỈ ĐỌC được dòng của chính mình, admin đọc tất cả.
 -- KHÔNG có policy insert/update/delete cho authenticated: mọi lần ghi đi qua API bằng service role,
--- sau khi API kiểm tra quyền (hieukenh_access hoặc admin), giới hạn kích thước và lọc link.
+-- sau khi API kiểm tra quyền (tự mở khi đã đóng 1:1 hoặc mua riêng bộ kit, hoặc cấp tay), giới hạn kích thước và lọc link.
 
 create table if not exists hieukenh_sites (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -34,6 +34,8 @@ drop policy if exists "hieukenh_pages_select_own_or_admin" on hieukenh_pages;
 create policy "hieukenh_pages_select_own_or_admin" on hieukenh_pages
   for select to authenticated using (user_id = auth.uid() or is_admin());
 
--- Cấp quyền dùng bộ kit (đẩy trang lên lộ trình) cho 1 học viên: vào bảng profiles, bật hieukenh_access = true.
+-- Quyền dùng bộ kit (đẩy trang lên lộ trình) TỰ MỞ khi sepay_transactions có khoản "SEVQR HL11 <ref_code>"
+-- (5.900.000đ / 8.900.000đ) hoặc "SEVQR KIT <ref_code>" (1.490.000đ), xem api/hieukenh-publish.js.
+-- Cột dưới đây chỉ để cấp tay trường hợp đặc biệt (tặng, đóng bằng cách khác): bật hieukenh_access = true.
 -- Admin tự có quyền. Cũng có thể cấp nhanh qua biến môi trường Vercel HIEUKENH_EMAILS (email cách nhau dấu phẩy).
 alter table profiles add column if not exists hieukenh_access boolean not null default false;
