@@ -128,6 +128,27 @@
         for(var i=0;i<7;i++){ var c=p.tuan&&p.tuan[r]&&p.tuan[r][i]; h+=c?'<div class="kvcell '+(/^(kt|ch|bc|ban)$/.test(c.loai)?c.loai:'')+'"><b>'+esc(c.dang)+(c.nganh?' · '+esc(c.nganh):'')+'</b><span>'+esc(c.chude)+'</span></div>':'<div class="kvcell kvempt">nghỉ</div>'; } });
       plan.innerHTML=h+'</div></div>';
     })();
+    // Bài viral tham khảo + gợi ý dạng bài: Quỳnh hỏi 02/12 "sao không có link bài viral, phân tích, bài học" — lịch chỉ có bảng dạng thắng thì học viên không biết bắt chước bài nào
+    var okLink=function(u){ return /^https:\/\/(www\.|m\.)?facebook\.com\//.test(u||'')?u:''; };
+    if((D.bai_viral||[]).length){
+      root.appendChild(el('h2','','Bài viral tham khảo'));
+      root.appendChild(el('p','kvmo','Bấm "Xem bài gốc" để xem, bấm "Vì sao viral" để đọc phân tích và cách áp dụng cho bạn.'));
+      var bv=el('div','kvcards');
+      D.bai_viral.forEach(function(x){ var c=el('div','kvcard kvcc'), lk=okLink(x.link);
+        c.innerHTML=(x.nganh?'<span class="kvb info">'+esc(x.nganh)+'</span> ':'')+'<div class="kvmo" style="margin:6px 0 2px">'+esc(x.kenh)+'</div><h4>'+esc(x.tieu_de)+'</h4><div style="font-size:14px;font-weight:700;color:#9A3412">'+esc(x.so)+'</div>'+(lk?'<a href="'+esc(lk)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:800;color:var(--brand)">Xem bài gốc ↗</a>':'')+
+          '<details style="margin:8px 0 0;padding:8px 10px"><summary>Vì sao viral</summary><ul>'+(x.vi_sao||[]).map(function(v){return '<li>'+esc(v)+'</li>';}).join('')+'</ul><p style="margin:8px 0 0;font-size:14.5px"><b>Bài học:</b> '+esc(x.bai_hoc)+'</p><p style="margin:6px 0 0;font-size:14.5px"><b>Áp dụng cho bạn:</b> '+esc(x.ap_dung)+'</p></details>';
+        bv.appendChild(c); });
+      root.appendChild(bv);
+    }
+    if((D.goi_y_dang||[]).length){
+      root.appendChild(el('h2','','Gợi ý dạng bài cho bạn'));
+      root.appendChild(el('p','kvmo','Rút từ các bài viral ở trên và bài thắng của chính kênh bạn.'));
+      var gy=el('div','kvcards');
+      D.goi_y_dang.forEach(function(x){ var c=el('div','kvcard kvcc');
+        c.innerHTML='<h4>'+esc(x.dang)+'</h4>'+(x.dung_khi?'<span class="kvb">'+esc(x.dung_khi)+'</span>':'')+'<p style="margin:8px 0 0;font-size:14.5px">'+esc(x.cach)+'</p>'+(x.vi_du?'<p style="margin:6px 0 0;font-size:14.5px"><b>Ví dụ:</b> '+esc(x.vi_du)+'</p>':'')+(x.hoc_tu?'<div class="kvmo" style="margin:6px 0 0">Học từ: '+esc(x.hoc_tu)+'</div>':'');
+        gy.appendChild(c); });
+      root.appendChild(gy);
+    }
     var d1=el('details'); d1.innerHTML='<summary>Dạng bài đang thắng</summary><table><tr><th>Dạng bài</th><th>Số liệu</th></tr>'+(D.dang_manh||[]).map(function(x){return '<tr><td>'+esc(x.dang)+'</td><td>'+esc(x.ty)+'</td></tr>';}).join('')+'</table><p class="kvmo">'+esc(D.ty_le_ban||'')+'</p>'; root.appendChild(d1);
     var d2=el('details'); var key='kv_lich_done', done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
     function drawT(){ var t='<table><tr><th>Đã đăng</th><th>#</th><th>Góc độ</th><th>Chủ đề</th><th>Dạng</th><th>Công thức</th></tr>'+(D.topics||[]).map(function(x){return '<tr><td><input type="checkbox" data-n="'+esc(x.n)+'"'+(done[x.n]?' checked':'')+'></td><td>'+esc(x.n)+'</td><td>'+esc(x.angle)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.format)+'</td><td>'+esc(x.formula)+'</td></tr>';}).join('')+'</table>'; d2.innerHTML='<summary>25 chủ đề của bạn</summary>'+t; Array.prototype.forEach.call(d2.querySelectorAll('input'),function(i){ i.onchange=function(){ done[i.getAttribute('data-n')]=i.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(e){} }; }); }
