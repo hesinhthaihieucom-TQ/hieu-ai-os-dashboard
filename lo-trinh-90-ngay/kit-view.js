@@ -149,15 +149,19 @@
         h+='<div style="'+LBL+'">Khuôn bài</div><ol style="margin:4px 0 0;padding-left:22px;font-size:15px">'+(m.bo_cuc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
         h+='<details style="margin:10px 0 0;padding:6px 10px"><summary>Mổ xẻ bài mẫu</summary>'+moXe(m)+'</details>'; }
       var ngay=cellDate(i), picked=((CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data&&CTX.pages['hom-nay'].data.da_chon)||[]).filter(function(x){return x.ngay===ngay&&x.gio===p.slots[r];})[0];
-      if((c.ban||[]).length){
-        h+='<div style="'+LBL+'">'+c.ban.length+' bản viết sẵn, chọn bản bạn ưng nhất</div>';
-        c.ban.forEach(function(b,k){ var bm=byId[b.mau]||{}, on=picked&&picked.noi_dung===b.noi_dung;
-          h+='<div style="background:#fff;border:'+(on?'3px solid #16A34A':'1px solid var(--line)')+';border-radius:12px;padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>Bản '+(k+1)+' · theo '+esc(bm.ten||b.mau)+'</b><button type="button" class="kvx kvpick" data-k="'+k+'"'+(on?' style="background:#16A34A;color:#fff;border-color:#16A34A"':'')+'>'+(on?'Đã chọn ✓':'Chọn bài này')+'</button></div><div style="white-space:pre-line;font-size:15px;margin-top:6px"></div>'+(b.ghim?'<div class="kvmo" style="margin:6px 0 0"><b>Bình luận ghim:</b> '+esc(b.ghim)+'</div>':'')+'</div>'; });
+      // 5 bản theo đúng bài mẫu của ô; gợi ý từ kênh khác để MỤC RIÊNG, không trộn (Quỳnh 02/12)
+      function list(arr,key,title){ if(!(arr||[]).length) return ''; var t='<div style="'+LBL+'">'+title+'</div>';
+        arr.forEach(function(b,k){ var bm=byId[b.mau]||{}, on=picked&&picked.noi_dung===b.noi_dung;
+          t+='<div style="background:#fff;border:'+(on?'3px solid #16A34A':'1px solid var(--line)')+';border-radius:12px;padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>'+(key==='ban'?'Bản '+(k+1):'Gợi ý '+(k+1)+' · theo '+esc(bm.ten||b.mau))+'</b><button type="button" class="kvx kvpick" data-l="'+key+'" data-k="'+k+'"'+(on?' style="background:#16A34A;color:#fff;border-color:#16A34A"':'')+'>'+(on?'Đã chọn ✓':'Chọn bài này')+'</button></div><div class="kvtxt" style="white-space:pre-line;font-size:15px;margin-top:6px"></div>'+(b.ghim?'<div class="kvmo" style="margin:6px 0 0"><b>Bình luận ghim:</b> '+esc(b.ghim)+'</div>':'')+'</div>'; });
+        return t; }
+      if((c.ban||[]).length||(c.khac||[]).length){
+        h+=list(c.ban,'ban',(c.ban||[]).length+' bản viết sẵn theo bài mẫu này, chọn bản bạn ưng nhất');
+        if((c.khac||[]).length) h+='<div style="margin-top:14px;border-top:2px dashed var(--line);padding-top:4px">'+list(c.khac,'khac','Gợi ý thêm từ bài viral của kênh khác')+'</div>';
         h+='<div class="kvmo kvpickmsg" style="margin:4px 0 0">Bấm "Chọn bài này": bài sẽ sang tab Hôm nay.</div>';
       } else h+='<div class="kvmo" style="margin:10px 0 0">5 bản viết sẵn cho ô này sẽ có khi chạy <code>/hieukenh-3-hom-nay</code> sáng hôm đó; bạn chọn bản ưng nhất ngay tại đây.</div>';
       det.innerHTML=h+'</div>';
-      var txts=det.querySelectorAll('div[style*="pre-line"][style*="margin-top:6px"]'); (c.ban||[]).forEach(function(b,k){ if(txts[k]) txts[k].textContent=b.noi_dung; });
-      Array.prototype.forEach.call(det.querySelectorAll('.kvpick'),function(btn){ btn.onclick=function(){ var b=c.ban[+btn.getAttribute('data-k')], bm=byId[b.mau]||{}; btn.textContent='Đang lưu...'; btn.disabled=true;
+      var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(txts[k]) txts[k].textContent=b.noi_dung; });
+      Array.prototype.forEach.call(det.querySelectorAll('.kvpick'),function(btn){ btn.onclick=function(){ var b=(btn.getAttribute('data-l')==='khac'?c.khac:c.ban)[+btn.getAttribute('data-k')], bm=byId[b.mau]||{}; btn.textContent='Đang lưu...'; btn.disabled=true;
         pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,ghim:b.ghim||''},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } showCell(p,r,i); var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa sang tab <b>Hôm nay</b> ✓'; }); }; });
     }
     function cellDate(i){ var TN=D.tuan_nay||{}; var s0=new Date((D.start||'')+'T00:00:00'); if(isNaN(s0)) return ''; s0.setDate(s0.getDate()+((TN.n||1)-1)*7+i); return s0.getFullYear()+'-'+('0'+(s0.getMonth()+1)).slice(-2)+'-'+('0'+s0.getDate()).slice(-2); }
