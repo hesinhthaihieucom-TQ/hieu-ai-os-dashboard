@@ -1126,3 +1126,113 @@ GEAR.length = 0;
   { n: 'Khăn lau ống kính', p: '≈ 20k', note: 'Ống kính sạch thì hình mới nét.', must: false },
   { n: 'Ứng dụng miễn phí', p: '0đ', note: 'CapCut dựng video, Canva làm ảnh chữ, ChatGPT làm infographic, Meta Business Suite lên lịch.', must: true }
 ].forEach(function (g) { GEAR.push(g); });
+
+/* Bộ link aff của Quỳnh: CHỈ hiện khi đăng nhập bằng email Quỳnh (xem renderAff trong index.html).
+   Để ở data.js chứ không ở index.html vì data.js chỉ gửi cho người đã đăng nhập đủ quyền.
+   Câu mời có cờ chuan:true = câu chị Quỳnh đã dán nguyên văn, KHÔNG sửa chữ (từng bị nhắc "SAI RỒI" khi tự viết lại).
+   Câu còn lại em viết, tránh nói "chữa/khỏi bệnh" và không nói chị đã đọc/đã dùng khi chưa chắc. */
+const AFF_TOPICS = [
+  ['nghiep',   'Nghiệp, nhân quả, giải nghiệp'],
+  ['tien',     'Tiền bạc, dòng tiền, nợ'],
+  ['tinhyeu',  'Tình yêu, hôn nhân'],
+  ['thanhcong','Thành công, tư duy, kỷ luật'],
+  ['manifest', 'Luật hấp dẫn, manifest'],
+  ['chualanh', 'Chữa lành, bình an, buông bỏ'],
+  ['ngu',      'Overthinking, mất ngủ, căng thẳng'],
+  ['tamlinh',  'Tâm linh, phong thủy, may mắn'],
+  ['kenh',     'Làm video, xây kênh, làm việc online'],
+  ['suckhoe',  'Sức khoẻ, vận động (trang Hiểu Mạnh)']
+];
+const AFF = [
+  /* ---- Sản phẩm của Q: luôn ưu tiên gắn trước ---- */
+  { id:'sdt', nhom:'cua-q', ten:'Sổ Dòng Tiền Tâm Thức', loai:'Sản phẩm số của Q', topics:['tien','nghiep'], uu:1,
+    links:['https://hesinhthaihieu.com/sodongtientamthuc/lp/'], chuan:true,
+    moi:'Muốn ngắt cái vòng lặp Kiếm được bao nhiêu cũng bay sạch, tiền chưa kịp ấm túi đã phải đem đi trả thì phải mở lại van tài chính bị nghẽn.\n\nMình để link trải nghiệm App Sổ Dòng Tiền ở đây, chúc bạn quản lý tiền hiệu quả: https://hesinhthaihieu.com/sodongtientamthuc/lp/' },
+  { id:'21n', nhom:'cua-q', ten:'21 Ngày Giải Nghiệp', loai:'Sản phẩm số của Q', topics:['nghiep','chualanh','tamlinh'], uu:1,
+    links:['https://hesinhthaihieu.com/21ngaygiainghiep/lp/'], chuan:true,
+    moi:'Bạn nào đang muốn bắt đầu hành trình 21 ngày Giải Nghiệp thì mình để link ở đây nha.\n\nChúc bạn bình an trên hành trình của mình 💛\n\n👉 Link nhận file: https://hesinhthaihieu.com/21ngaygiainghiep/lp/' },
+  { id:'tuvi', nhom:'cua-q', ten:'Kết nối thầy tử vi (Zalo Hoài Anh)', loai:'Kết nối, không phải link Shopee', topics:['tamlinh'], uu:3,
+    links:[], chuan:true, ghi:'Chỉ gắn vào bài nói về vận số, chu kỳ cuộc đời, đứng trước quyết định lớn.',
+    moi:'Mình hiện có kết nối với một người thầy chuyên nghiên cứu tử vi và kinh dịch, thiên về phân tích vận số, chu kỳ cuộc đời và những điểm mấu chốt trong hành trình mỗi người. Phù hợp với những ai đang ở giai đoạn cần nhìn lại mình hoặc đứng trước một quyết định quan trọng. Ai cần có thể kết nối với thầy qua zalo: 0916154971 (Hoài Anh)' },
+
+  /* ---- Sách đang dùng ---- */
+  { id:'qln', nhom:'sach', ten:'Quản Lý Nghiệp (Geshe Michael Roach)', loai:'Sách, đang dùng', topics:['nghiep','tien'], uu:1,
+    links:['https://s.shopee.vn/6L0qdOKB3T','https://s.shopee.vn/7AaVkP6gg3','https://s.shopee.vn/2qRJDku1wt'], chuan:true,
+    ghi:'Để đủ 3 link vì hay hết hàng.',
+    moi:'🌱 QUẢN LÝ NGHIỆP\n\nNếu bạn thực sự muốn hiểu vì sao cuộc đời mình cứ lặp lại những mô-típ cũ,\nthì “Quản Lý Nghiệp” của Geshe Michael Roach là một trong những cuốn nên đọc.\n\nAi đang muốn hiểu sâu hơn về “gốc rễ vận mệnh”,\nmình để link ở dưới, nhiều ng đặt nên nhiều khi hết hàng, mình để 3 link cho mng tiện mua luôn nha:\n\nLink 1: https://s.shopee.vn/6L0qdOKB3T\n\nLink 2: https://s.shopee.vn/7AaVkP6gg3\n\nLink 3: https://s.shopee.vn/2qRJDku1wt' },
+  { id:'nqpp', nhom:'sach', ten:'Sách nhân quả, mất – được, Phật pháp', loai:'Sách, đang dùng', topics:['nghiep','chualanh'], uu:2,
+    links:['https://s.shopee.vn/5q4EjDXVev'], chuan:true,
+    moi:'Nếu ai đang muốn đọc thêm một quyển sách nền tảng để hiểu sâu hơn về nhân quả, mất – được và góc nhìn Phật pháp trong đời sống, thì Q để quyển này ở dưới đây. Mình thấy đây là một cuốn đáng đọc cho những ai đang muốn làm tâm mình lắng lại và nhìn mọi chuyện tỉnh hơn: https://s.shopee.vn/5q4EjDXVev' },
+  { id:'nty', nhom:'sach', ten:'Nghiệp Tình Yêu', loai:'Sách, đang dùng', topics:['tinhyeu','nghiep'], uu:1,
+    links:['https://s.shopee.vn/7AaWvKW6SB'], chuan:true,
+    moi:'NGHIỆP TÌNH YÊU: Nếu bạn muốn hiểu vì sao mình cứ yêu sai người, vì sao một mối quan hệ kết thúc rồi mà lòng vẫn chưa buông được, và vì sao có những bài học tình cảm cứ lặp đi lặp lại trong đời mình… thì mình để link quyển Nghiệp Tình Yêu bên dưới: https://s.shopee.vn/7AaWvKW6SB' },
+  { id:'7ql', nhom:'sach', ten:'7 Quy Luật Tinh Thần Của Thành Công', loai:'Sách, đang dùng', topics:['thanhcong','manifest'], uu:1,
+    links:['https://s.shopee.vn/111OlKv8DD'], chuan:true,
+    moi:'7 QUY LUẬT TINH THẦN CỦA THÀNH CÔNG — Có những quy luật chỉ cần hiểu đúng một lần, bạn sẽ bớt rất nhiều lần trả giá bằng trải nghiệm. Mình gắn cuốn “7 Quy Luật Tinh Thần Của Thành Công” ở đây cho những ai muốn tìm hiểu sâu hơn. Chúc bạn nhận được điều mình đang cần. ❤️ https://s.shopee.vn/111OlKv8DD' },
+
+  /* ---- Sách MỚI em đề xuất (tìm 02/12, xếp theo lượt bán/tháng rồi % hoa hồng) ---- */
+  { id:'kinhnq', nhom:'moi', ten:'Kinh Nhân Quả Ba Đời (Upali books)', loai:'Sách mới đề xuất', topics:['nghiep','tamlinh'], uu:1,
+    links:['https://s.shopee.vn/2VtkKQu6Nw'], so:'18.000đ · 5k+ lượt bán/tháng · HH 9,5%',
+    ghi:'Rẻ, dễ chốt nhất. Hợp mọi bài nghiệp, nhân quả, gieo gì gặt nấy.',
+    moi:'Ai đang muốn hiểu vì sao đời này mình gặp chuyện này chuyện kia, thì quyển Kinh Nhân Quả Ba Đời mỏng thôi mà đọc rất thấm: gieo nhân nào gặt quả nấy, nói rõ từng việc.\n\nGiá chưa tới một ly cà phê, mình để link ở đây cho ai cần nha 👇\nhttps://s.shopee.vn/2VtkKQu6Nw' },
+  { id:'babylon', nhom:'moi', ten:'Người Giàu Có Nhất Thành Babylon', loai:'Sách mới đề xuất', topics:['tien','thanhcong'], uu:1,
+    links:['https://s.shopee.vn/1BOMjxzVr6'], so:'70.490đ · 1k+ lượt bán/tháng · HH 17,5%',
+    ghi:'Gắn vào bài tiền bạc, tiết kiệm, nợ. Đi cặp với Sổ Dòng Tiền (sách dạy nguyên tắc, Sổ giúp làm hằng ngày).',
+    moi:'Nguyên tắc giữ tiền đầu tiên mình nghĩ ai cũng nên biết: trích ra một phần cho mình trước, rồi mới tiêu. Cuốn Người Giàu Có Nhất Thành Babylon nói đúng chuyện này, kể bằng chuyện nên đọc rất dễ vào.\n\nAi đang loay hoay vì tiền đến rồi đi thì đọc thử nha 👇\nhttps://s.shopee.vn/1BOMjxzVr6' },
+  { id:'nghigiau', nhom:'moi', ten:'Nghĩ Giàu Và Làm Giàu (Napoleon Hill)', loai:'Sách mới đề xuất', topics:['thanhcong','tien','manifest'], uu:2,
+    links:['https://s.shopee.vn/40iY7At3dH'], so:'89.000đ · 415 lượt bán/tháng · HH 17,5%',
+    ghi:'Bài về mục tiêu, khát khao, kỷ luật, đổi tư duy.',
+    moi:'Tiền đi theo cách mình nghĩ trước, rồi mới tới cách mình làm. Ai muốn đổi cái gốc suy nghĩ về tiền thì Nghĩ Giàu Và Làm Giàu là cuốn kinh điển nên có trên kệ.\n\nMình để link ở đây nha 👇\nhttps://s.shopee.vn/40iY7At3dH' },
+  { id:'namcham', nhom:'moi', ten:'Người Nam Châm – Bí Mật Của Luật Hấp Dẫn', loai:'Sách mới đề xuất', topics:['manifest','tinhyeu'], uu:1,
+    links:['https://s.shopee.vn/W8fwaFmd9'], so:'92.070đ · 436 lượt bán/tháng · HH 17,55%',
+    ghi:'Bài manifest, thu hút, năng lượng, tự yêu bản thân.',
+    moi:'Mình hút về những gì mình nghĩ và cảm nhận mỗi ngày, cả điều tốt lẫn điều mình sợ. Ai muốn hiểu cho đúng luật hấp dẫn, không mơ hồ, thì đọc cuốn Người Nam Châm nha.\n\nLink ở đây 👇\nhttps://s.shopee.vn/W8fwaFmd9' },
+  { id:'lhdsk', nhom:'moi', ten:'Luật Hấp Dẫn – Thu Hút Sức Khoẻ Và Năng Lượng', loai:'Sách mới đề xuất (dự phòng)', topics:['manifest','suckhoe'], uu:3,
+    links:['https://s.shopee.vn/2gDAWZB6sW'], so:'64.499đ · 1k+ lượt bán/tháng · HH 14,5%',
+    ghi:'Dự phòng khi bài manifest đã có Người Nam Châm. Tên sách có chữ "tự chữa lành": câu mời không hứa khỏi bệnh.',
+    moi:'Ai đang muốn giữ cho mình năng lượng tích cực mỗi ngày, nghĩ về cơ thể mình bằng sự biết ơn thay vì lo lắng, thì đọc thử cuốn Luật Hấp Dẫn về sức khoẻ và năng lượng này nha 👇\nhttps://s.shopee.vn/2gDAWZB6sW' },
+  { id:'hptt', nhom:'moi', ten:'Hạnh Phúc Từ Tâm', loai:'Sách mới đề xuất', topics:['chualanh','ngu'], uu:1,
+    links:['https://s.shopee.vn/2qWaizh3GS'], so:'116.820đ · 1k+ lượt bán/tháng · HH 16,5%',
+    ghi:'Bài bình an, buông bỏ, sống chậm, an trong tâm.',
+    moi:'Bình an không nằm ở chuyện bên ngoài yên ổn, mà ở chỗ trong lòng mình có chỗ dựa hay không. Ai đang muốn tìm lại sự nhẹ nhõm từ bên trong thì cuốn Hạnh Phúc Từ Tâm rất hợp để đọc chậm mỗi tối.\n\nMình để link ở đây 👇\nhttps://s.shopee.vn/2qWaizh3GS' },
+  { id:'lennhat', nhom:'moi', ten:'Lén Nhặt Chuyện Đời (Mộc Trầm)', loai:'Sách mới đề xuất', topics:['chualanh','tinhyeu'], uu:2,
+    links:['https://s.shopee.vn/6VPt5jCO6e'], so:'73.939đ · 938 lượt bán/tháng · HH 17,5%',
+    ghi:'Tản văn nhẹ, hợp bài tâm sự, buồn, mất mát, tổn thương.',
+    moi:'Có những ngày chỉ cần đọc vài trang nhẹ nhàng cũng thấy lòng dịu lại. Lén Nhặt Chuyện Đời là tản văn ngắn, mỗi bài một câu chuyện đời thường, đọc trước khi ngủ rất hợp.\n\nAi cần thì mình để link nha 👇\nhttps://s.shopee.vn/6VPt5jCO6e' },
+  { id:'overthink', nhom:'moi', ten:'Stop Overthinking – Sống Tự Do, Không Âu Lo', loai:'Sách mới đề xuất', topics:['ngu','chualanh'], uu:1,
+    links:['https://s.shopee.vn/5LDvhalLtp'], so:'80.750đ · 676 lượt bán/tháng · HH 14,5%',
+    ghi:'Bài suy nghĩ nhiều, lo âu, đêm không ngủ được. Đi cặp với Trà Dưỡng Tâm.',
+    moi:'Nếu bạn cũng hay nghĩ đi nghĩ lại một chuyện tới mức mệt cả người, thì cuốn Stop Overthinking chỉ cách dừng vòng suy nghĩ đó lại, rất thực tế, đọc là làm được ngay.\n\nMình để link ở đây cho ai cần nha 👇\nhttps://s.shopee.vn/5LDvhalLtp' },
+
+  /* ---- Đồ dùng ---- */
+  { id:'tra', nhom:'moi', ten:'Trà Dưỡng Tâm Ngủ Ngon An Nhiên', loai:'Đồ dùng, chị chọn 02/12', topics:['ngu','chualanh','suckhoe'], uu:1,
+    links:['https://s.shopee.vn/1gKdKLOTRy'], so:'185.000đ · 30k+ lượt bán · HH 17,5%',
+    ghi:'Không viết "chữa mất ngủ". Hợp bài đăng buổi tối.',
+    moi:'🍵 TRÀ DƯỠNG TÂM NGỦ NGON\n\nAi hay trằn trọc, nằm mãi mà đầu vẫn chạy suy nghĩ không vào giấc được thì thử pha một ấm trà dưỡng tâm thảo mộc buổi tối nha. Uống ấm ấm cho tâm dịu lại, người thả lỏng hơn trước khi ngủ.\n\nLoại này hơn 30 nghìn người mua rồi, mình để link ở đây cho ai cần nè 👇\nhttps://s.shopee.vn/1gKdKLOTRy' },
+  { id:'tram', nhom:'moi', ten:'Vòng tay trầm hương 108 hạt (Mộc Trầm Hương MTH)', loai:'Đồ dùng mới đề xuất', topics:['tamlinh','chualanh'], uu:2,
+    links:['https://s.shopee.vn/9fMurcpEqJ'], so:'271.700đ · 30k+ lượt bán · HH 12%',
+    ghi:'Chọn shop có thương hiệu thay vì loại 25k (dễ hàng giả). Không hứa "đeo vào là hết xui".',
+    moi:'Nhiều bạn hỏi mình đeo gì cho tâm an. Một chuỗi trầm hương 108 hạt vừa thơm nhẹ, vừa nhắc mình mỗi lần chạm tay vào thì hít thở chậm lại một nhịp.\n\nMình để link shop trầm có thương hiệu ở đây nha 👇\nhttps://s.shopee.vn/9fMurcpEqJ' },
+  { id:'thachanh', nhom:'do', ten:'Vòng thạch anh tím', loai:'Đồ dùng, đang dùng', topics:['tamlinh','tinhyeu'], uu:2,
+    links:['https://s.shopee.vn/6L6E3Dd0xE'],
+    moi:'Ai thích đá phong thuỷ thì vòng thạch anh tím màu rất dịu, đeo hằng ngày nhẹ tay. Mình để link ở đây nha 👇\nhttps://s.shopee.vn/6L6E3Dd0xE' },
+  { id:'den', nhom:'do', ten:'Bộ đồ quay video (đèn, mic, giá đỡ)', loai:'Đồ dùng, đang dùng', topics:['kenh'], uu:1,
+    links:['https://s.shopee.vn/16vaOpp6U','https://s.shopee.vn/1LcJAxdS2V','https://s.shopee.vn/6VKPJmJyS0'], chuan:true,
+    moi:'Nhiều bạn hỏi là mình làm thế nào để quay video được nét và sáng thế\nThì mình quay chế độ iphone của beauty cam\nVà mình sài cài Đèn Livestream nhỏ xinh này thui nha. Rẻ mà tiện mang đi được khắp mọi nơi:\n\nĐÈN TRỢ SÁNG (ko thể thiếuuu nha): https://s.shopee.vn/16vaOpp6U\n\nNgoài ra tiện m gửi đây tất cả những công cụ mình sài để làm video nha, sài thật mới gửi:\n\n1. Mic : ko sài :)))) nhưng Q hướng dẫn cho học viên sài loại này thấy ổn áp nè:\nhttps://s.shopee.vn/1LcJAxdS2V\n\n2. Giá đỡ điện thoại siêu dài và chắc: https://s.shopee.vn/6VKPJmJyS0' },
+  { id:'kelap', nhom:'do', ten:'Kệ để laptop', loai:'Đồ dùng, đang dùng', topics:['kenh'], uu:2,
+    links:['https://s.shopee.vn/6fdqzDSbNE'], chuan:true,
+    moi:'Ê tui kiếm đc cái kệ để laptop đỡ đau mỏi lưng hay lắm nha :)))) \nCái bàn khu t thiết kế để ngồi tâm sự á mà cái lưng cứ cúi gù xuống cho vừa cái lap, từ lúc có cái kệ kê lap lên cao để làm việc là thấy ưng ý, lại đỡ nóng máy, lap chạy mượt hẳn kkk\n\nhttps://s.shopee.vn/6fdqzDSbNE' },
+  { id:'goi', nhom:'do', ten:'Gối VINBUY', loai:'Đồ dùng (trang Hiểu Mạnh)', topics:['suckhoe','ngu'], uu:3,
+    links:['https://s.shopee.vn/gRrM8hvb9'],
+    moi:'Ai hay mỏi cổ vai gáy khi ngủ thì đổi cái gối cho đúng dáng nằm cũng đỡ hơn nhiều. Mình để link gối ở đây nha 👇\nhttps://s.shopee.vn/gRrM8hvb9' },
+  { id:'yoga', nhom:'do', ten:'Thảm yoga TPE 8mm', loai:'Đồ dùng (trang Hiểu Mạnh)', topics:['suckhoe'], uu:3,
+    links:['https://s.shopee.vn/3LScTdpqQv'],
+    moi:'Ai bắt đầu tập ở nhà thì một tấm thảm dày êm giúp mình tập đều hơn hẳn. Tấm 8mm này mình để link ở đây nha 👇\nhttps://s.shopee.vn/3LScTdpqQv' }
+];
+const AFF_RULES = [
+  'Mỗi bài: gắn 1 sản phẩm của Q (Sổ Dòng Tiền hoặc 21 Ngày) trước, rồi thêm 1–2 link Shopee hợp chủ đề. Tối đa 3 bình luận link mỗi bài.',
+  'Mỗi sản phẩm 1 bình luận riêng. Câu có nhãn "Câu chuẩn của Q" thì dán nguyên văn, không sửa chữ.',
+  'Facebook đã chặn bình luận ngày 29/11 vì đăng liên tục: mỗi đợt tối đa 5–6 bài, nghỉ vài giờ giữa các đợt, đổi câu mở đầu giữa các bài.',
+  'Bài không hợp sản phẩm nào thì để Sổ Dòng Tiền: bài nào cũng nói được chuyện tiền và năng lượng.',
+  'Khoá dựng video AI: câu mời cũ ghi khai giảng 27/11 đã qua, chị gửi câu mới thì em thêm vào.'
+];

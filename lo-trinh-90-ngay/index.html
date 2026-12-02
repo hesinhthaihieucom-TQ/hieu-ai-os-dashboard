@@ -83,6 +83,12 @@ ol.steps li:before{ content:counter(st); position:absolute; left:10px; top:8px; 
 ol.steps.bad li{ background:#FEF2F2; border-color:#FECACA; } ol.steps.bad li:before{ content:'✕'; background:#DC2626; }
 .appimg{ width:100%; max-width:300px; border-radius:12px; border:1px solid var(--line); display:block; margin:8px 0; }
 .jump{ display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; } .jump a{ font-size:14px; font-weight:700; background:var(--soft); color:#9A3412; border-radius:999px; padding:5px 11px; text-decoration:none; }
+.aff-item{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin:8px 0; }
+.aff-item summary{ cursor:pointer; font-weight:800; list-style:none; font-size:16px; }
+.aff-item summary::-webkit-details-marker{ display:none; }
+.aff-item .so{ font-weight:600; color:#6B7280; font-size:14px; display:block; margin-top:2px; }
+.aff-new{ background:#DCFCE7; color:#166534; }
+.aff-sel{ font:inherit; font-size:16px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); max-width:100%; }
 a.shop{ display:inline-block; background:var(--brand); color:#fff !important; font-weight:800; border-radius:999px; padding:5px 12px; text-decoration:none; font-size:14px; }
 .flash{ outline:3px solid var(--brand); transition:outline .3s; }
 .fx{ background:#FFF7ED; border:1px solid var(--line); border-radius:14px; padding:10px 12px; margin:6px 0; line-height:2.1; font-weight:700; color:#7C2D12; }
@@ -252,6 +258,7 @@ body{ background:#F9FAFB; }
       <section id="t-gear" class="hide"></section>
       <section id="t-ch" class="hide"></section>
       <section id="t-learn" class="hide"></section>
+      <section id="t-aff" class="hide"></section>
     </main>
   </div>
 </div>
@@ -749,6 +756,43 @@ body{ background:#F9FAFB; }
     h += '<p class="small" style="margin-top:10px">Kênh không có link trực tiếp sẽ mở trang tìm kiếm trên Facebook, chọn đúng trang theo tên.</p></div>';
     $('t-ch').innerHTML = h;
   }
+  /* Bộ link aff: chỉ email Quỳnh thấy (học viên không cần, và đây là link hoa hồng riêng của chị).
+     Dữ liệu AFF nằm ở api/_lib/lotrinh/data.js, chỉ gửi cho tài khoản đủ quyền. */
+  var AFF_OWNER = 'ruby.tuquynh911@gmail.com';
+  function affOn(){ return typeof AFF !== 'undefined' && state.user && String(state.user.email||'').toLowerCase() === AFF_OWNER; }
+  function renderAff(){
+    var tname = {}; AFF_TOPICS.forEach(function(t){ tname[t[0]] = t[1]; });
+    var NHOM = { 'cua-q':'Sản phẩm của Q', 'sach':'Sách đang dùng', 'moi':'Mới đề xuất', 'do':'Đồ dùng' };
+    function byTopic(k){ return AFF.filter(function(a){ return a.topics.indexOf(k) >= 0; }).sort(function(a,b){ return a.uu - b.uu; }); }
+    var h = '<div class="card"><h2>Bộ link aff</h2><p class="sub">Chỉ tài khoản của Quỳnh thấy mục này. Chọn chủ đề bài, mở sản phẩm, bấm sao chép câu mời rồi dán vào bình luận.</p>';
+    h += '<div class="box"><b>Cách gắn</b><ul class="pl" style="margin-top:6px">'+AFF_RULES.map(function(r){ return '<li>'+esc(r)+'</li>'; }).join('')+'</ul></div>';
+    h += '<h3 style="margin-top:14px">Chủ đề bài → nên gắn gì (thứ tự ưu tiên)</h3><table><tr><th>Chủ đề bài</th><th>Gắn</th></tr>';
+    AFF_TOPICS.forEach(function(t){ var l = byTopic(t[0]).slice(0,5); h += '<tr><td><b>'+esc(t[1])+'</b></td><td>'+l.map(function(a){ return esc(a.ten); }).join(' · ')+'</td></tr>'; });
+    h += '</table>';
+    h += '<p style="margin-top:14px"><label for="affTopic"><b>Lọc theo chủ đề: </b></label><select id="affTopic" class="aff-sel"><option value="">Tất cả sản phẩm ('+AFF.length+')</option>'+AFF_TOPICS.map(function(t){ return '<option value="'+t[0]+'">'+esc(t[1])+'</option>'; }).join('')+'</select></p><div id="affList"></div></div>';
+    $('t-aff').innerHTML = h;
+    function list(k){
+      var arr = k ? byTopic(k) : AFF.slice(), out = '', last = '';
+      arr.forEach(function(a){
+        if(!k && a.nhom !== last){ last = a.nhom; out += '<h3 style="margin-top:14px">'+esc(NHOM[a.nhom]||a.nhom)+'</h3>'; }
+        out += '<details class="aff-item"><summary>'+esc(a.ten)+(a.nhom==='moi'?' <span class="chip aff-new">mới</span>':'')+(a.chuan?' <span class="chip">Câu chuẩn của Q</span>':'')+'<span class="so">'+esc(a.loai)+(a.so?' · '+esc(a.so):'')+'</span></summary>';
+        out += '<p style="margin-top:8px"><b>Gắn vào bài:</b> '+a.topics.map(function(t){ return esc(tname[t]||t); }).join(', ')+'</p>';
+        if(a.ghi) out += '<p class="small">'+esc(a.ghi)+'</p>';
+        out += '<div class="copytext">'+esc(a.moi)+'</div><button class="btn small" type="button" data-affcopy="1">📋 Sao chép câu mời</button>';
+        if(a.links.length) out += ' '+a.links.map(function(u,i){ return '<a class="shop" href="'+esc(u)+'" target="_blank" rel="noopener">Mở link'+(a.links.length>1?' '+(i+1):'')+'</a>'; }).join(' ');
+        out += '</details>';
+      });
+      $('affList').innerHTML = out;
+    }
+    list('');
+    $('affTopic').onchange = function(){ list(this.value); };
+  }
+  document.addEventListener('click', function(e){
+    var cb = e.target && e.target.closest ? e.target.closest('button[data-affcopy]') : null; if(!cb) return;
+    var box = cb.parentNode.querySelector('.copytext'), tx = box ? box.textContent : '';
+    var ok = function(){ cb.textContent = '✓ Đã sao chép'; setTimeout(function(){ cb.textContent = '📋 Sao chép câu mời'; }, 2500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(tx).then(ok, function(){ cb.textContent = 'Bôi đen rồi chép tay'; }); } else { cb.textContent = 'Bôi đen rồi chép tay'; }
+  });
   function renderLearn(){
     var h = '<div class="card"><h2>Học (link)</h2>';
     for(var i=0;i<LEARN.length;i++){ var l = LEARN[i]; var ext = /^https?:/.test(l.u) ? ' target="_blank" rel="noopener"' : ''; h += '<div class="sec"><h3><a href="'+esc(l.u)+'"'+ext+'>'+esc(l.n)+'</a></h3><p>'+esc(l.d)+'</p></div>'; }
@@ -886,6 +930,7 @@ body{ background:#F9FAFB; }
       if(!state.data.start){ var t = new Date(); t.setDate(t.getDate()+0); state.data.start = '2026-11-30'; }
       state.day = todayIndex();
       renderGear(); renderCh(); renderLearn(); renderFmt(); renderGuide(); renderPos();
+      if(affOn()){ if(!DOCS.some(function(x){ return x[0] === 'aff'; })) DOCS.push(['aff','💰 Bộ link aff (chỉ Quỳnh)']); renderAff(); }
       buildMenu(); updateProgress();
       if(state.data.last) openLesson(+state.data.last); else openWelcome();
       syncApp(refreshView);
