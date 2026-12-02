@@ -149,25 +149,28 @@
     })();
     // Kho bài mẫu để tra lại; phần chính đã nằm trong từng ô lịch (bấm ô là thấy câu mở + bố cục + bài mẫu)
     if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài)</summary><table><tr><th>Bài mẫu</th><th>Kênh</th><th>Số liệu</th><th></th></tr>'+MAU.map(function(x){ var lk=okLink(x.link); return '<tr><td><b>'+esc(x.tieu_de)+'</b><br><span class="kvmo">'+esc(x.ten||'')+'</span></td><td>'+esc(x.kenh)+'</td><td>'+esc(x.so)+'</td><td>'+(lk?'<a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand);white-space:nowrap">Xem ↗</a>':'')+'</td></tr>'; }).join('')+'</table>'; root.appendChild(dv); }
-    // Dạng bài đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
-    var BD=D.dang_bieu_do, COL=['#EA580C','#0EA5E9','#16A34A','#A855F7','#EAB308'];
-    if(BD&&(BD.nhom||[]).length){
+    // Dạng bài và chủ đề đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
+    var COL=['#EA580C','#0EA5E9','#16A34A','#A855F7','#EAB308'];
+    function chart(BD,title,extra){
       var tot=BD.nhom.reduce(function(t,x){return t+(+x.top||0);},0)||1, ang=0, R=54, C=2*Math.PI*R, arcs='';
       BD.nhom.forEach(function(x,k){ var f=(+x.top||0)/tot; arcs+='<circle r="'+R+'" cx="70" cy="70" fill="none" stroke="'+COL[k%5]+'" stroke-width="26" stroke-dasharray="'+(f*C).toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-ang*C).toFixed(1)+'" transform="rotate(-90 70 70)"></circle>'; ang+=f; });
       var mx=Math.max.apply(null,BD.nhom.map(function(x){return +x.xem||0;}))||1;
       var card=el('div','kvcard'); card.style.padding='14px'; card.style.marginTop='16px';
-      card.innerHTML='<h2 style="margin:0 0 2px">Dạng bài đang thắng</h2><p class="kvmo">'+esc(BD.nguon||'')+'</p><div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center">'+
+      card.innerHTML='<h2 style="margin:0 0 2px">'+esc(title)+'</h2><p class="kvmo">'+esc(BD.nguon||'')+'</p><div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center">'+
         '<div style="display:flex;gap:14px;align-items:center"><svg width="140" height="140" viewBox="0 0 140 140">'+arcs+'<text x="70" y="66" text-anchor="middle" style="font:800 22px Be Vietnam Pro,sans-serif;fill:#1F2937">'+esc(BD.top_n||tot)+'</text><text x="70" y="84" text-anchor="middle" style="font:600 11px Be Vietnam Pro,sans-serif;fill:#6B7280">bài cao nhất</text></svg>'+
         '<div>'+BD.nhom.map(function(x,k){ return '<div style="margin:4px 0;font-size:15px"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:'+COL[k%5]+';margin-right:6px"></i><b>'+esc(x.ten)+'</b> '+Math.round((+x.top||0)*100/tot)+'% <span class="kvmo">('+esc(x.top)+' bài)</span></div>'; }).join('')+'</div></div>'+
         '<div style="flex:1;min-width:240px"><div style="font-weight:800;font-size:13px;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Lượt xem bài bình thường</div>'+BD.nhom.map(function(x,k){ return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>'+esc(x.ten)+'</b><span>'+Number(x.xem||0).toLocaleString('vi-VN')+' xem · '+esc(x.bl)+' bình luận</span></div><div style="height:12px;border-radius:999px;background:#F3EDE4;overflow:hidden"><div style="height:100%;width:'+Math.max(3,(+x.xem||0)*100/mx)+'%;background:'+COL[k%5]+'"></div></div></div>'; }).join('')+'</div></div>'+
-        (BD.ket_luan?'<p style="margin:12px 0 0;font-size:15px;font-weight:600">'+esc(BD.ket_luan)+'</p>':'')+(D.ty_le_ban?'<p class="kvmo" style="margin:8px 0 0">'+esc(D.ty_le_ban)+'</p>':'');
+        (BD.ket_luan?'<p style="margin:12px 0 0;font-size:15px;font-weight:600">'+esc(BD.ket_luan)+'</p>':'')+(extra?'<p class="kvmo" style="margin:8px 0 0">'+esc(extra)+'</p>':'');
       root.appendChild(card);
+    }
+    if(D.chu_de_bieu_do&&(D.chu_de_bieu_do.nhom||[]).length) chart(D.chu_de_bieu_do,'Chủ đề đang thắng');
+    var BD=D.dang_bieu_do;
+    if(BD&&(BD.nhom||[]).length){
+      chart(BD,'Dạng bài đang thắng',D.ty_le_ban);
     } else {
       var d1=el('details'); d1.innerHTML='<summary>Dạng bài đang thắng</summary><table><tr><th>Dạng bài</th><th>Số liệu</th></tr>'+(D.dang_manh||[]).map(function(x){return '<tr><td>'+esc(x.dang)+'</td><td>'+esc(x.ty)+'</td></tr>';}).join('')+'</table><p class="kvmo">'+esc(D.ty_le_ban||'')+'</p>'; root.appendChild(d1);
     }
-    var d2=el('details'); var key='kv_lich_done', done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
-    function drawT(){ var t='<table><tr><th>Đã đăng</th><th>#</th><th>Góc độ</th><th>Chủ đề</th><th>Dạng</th><th>Công thức</th></tr>'+(D.topics||[]).map(function(x){return '<tr><td><input type="checkbox" data-n="'+esc(x.n)+'"'+(done[x.n]?' checked':'')+'></td><td>'+esc(x.n)+'</td><td>'+esc(x.angle)+'</td><td>'+esc(x.title)+'</td><td>'+esc(x.format)+'</td><td>'+esc(x.formula)+'</td></tr>';}).join('')+'</table>'; d2.innerHTML='<summary>25 chủ đề của bạn</summary>'+t; Array.prototype.forEach.call(d2.querySelectorAll('input'),function(i){ i.onchange=function(){ done[i.getAttribute('data-n')]=i.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(e){} }; }); }
-    drawT(); root.appendChild(d2);
+    // Bỏ mục "25 chủ đề" (02/12): trùng với lịch, mỗi ô đã có chủ đề + câu mở + bài mẫu
     if(D.nguon) root.appendChild(el('p','kvnote','Nghiên cứu từ '+esc(D.nguon.kenh)+' kênh, '+esc(D.nguon.bai)+' bài, ngày '+esc(D.nguon.ngay)+'. Lịch cập nhật lại sau mỗi lần soi số.'));
   }
 
