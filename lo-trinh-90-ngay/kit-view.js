@@ -132,9 +132,12 @@
     var cur=curP;
     (function draw(){
       tabs.innerHTML='';
-      phases.forEach(function(p){ var b=el('button','kvtab'+(p.id===cur?' on':''),esc(p.name)+' · '+esc(p.weeks)); b.onclick=function(){ cur=p.id; draw(); }; tabs.appendChild(b); });
-      var p=phases[cur-1]; if(!p){ plan.innerHTML=''; return; }
-      var h='<div style="font-weight:800;font-size:17px">'+esc(p.goal)+'</div><div class="kvmix">';
+      // Lịch làm TỪNG TUẦN (Quỳnh chốt 02/12): chỉ tuần này có lưới chi tiết, lệnh 5 làm tuần kế tiếp theo số liệu mới
+      var TN=D.tuan_nay, p;
+      if(TN&&TN.o){ var ph=phases[(TN.phase||1)-1]||{}; p={goal:ph.goal, mix:ph.mix, slots:TN.slots, tuan:TN.o}; tabs.innerHTML='<h2 style="margin:0">Lịch tuần '+esc(TN.n)+(TN.tu?' <span class="kvmo" style="font-size:15px;font-weight:600">('+esc(TN.tu)+' đến '+esc(TN.den)+')</span>':'')+'</h2>'; if(TN.n!==wk) cur=-1; else cur=curP; }
+      else { phases.forEach(function(q){ var b=el('button','kvtab'+(q.id===cur?' on':''),esc(q.name)+' · '+esc(q.weeks)); b.onclick=function(){ cur=q.id; draw(); }; tabs.appendChild(b); }); p=phases[cur-1]; }
+      if(!p){ plan.innerHTML=''; return; }
+      var h='<div style="font-weight:800;font-size:17px">'+esc(p.goal)+'</div>'+(TN&&TN.vi?'<div class="kvmo" style="margin:2px 0 0">'+esc(TN.vi)+'</div>':'')+'<div class="kvmix">';
       ['kt','ch','bc','ban'].forEach(function(k){ if(p.mix&&p.mix[k]) h+='<span class="'+k+'" style="width:'+Number(p.mix[k])+'%"></span>'; });
       h+='</div><div class="kvleg">'; ['kt','ch','bc','ban'].forEach(function(k){ h+='<span><i class="'+k+'"></i>'+NAME[k]+' '+esc((p.mix&&p.mix[k])||0)+'%</span>'; });
       h+='</div><div class="kvscroll"><div class="kvgrid"><div></div>';
@@ -147,6 +150,10 @@
       // Mở sẵn ô đầu tiên của hôm nay để học viên thấy ngay cách dùng
       var first=plan.querySelector('.kvcell[data-i="'+(cur===curP?dow:0)+'"][data-r]')||plan.querySelector('.kvcell[data-r]'); if(first&&MAU.length) first.onclick(); else det.innerHTML='';
     })();
+    if(D.tuan_nay&&phases.length){ var ovw=el('div','kvcards'); ovw.style.marginTop='12px'; ovw.style.alignItems='start';
+      phases.forEach(function(q){ var c=el('div','kvcard kvcc'); c.style.borderTop='5px solid '+['#EA580C','#0EA5E9','#16A34A'][(q.id||1)-1];
+        c.innerHTML='<h4>'+esc(q.name)+' <span class="kvmo" style="font-weight:600">· '+esc(q.weeks)+'</span>'+((D.tuan_nay.phase===q.id)?' <span class="kvb brand">đang ở đây</span>':'')+'</h4><div style="font-size:14.5px">'+esc(q.goal)+'</div><div class="kvleg" style="margin:6px 0 0">'+['kt','ch','bc','ban'].map(function(k){ return '<span><i class="'+k+'"></i>'+NAME[k]+' '+esc((q.mix&&q.mix[k])||0)+'%</span>'; }).join('')+'</div>'; ovw.appendChild(c); });
+      root.appendChild(el('h2','','Chặng đường 13 tuần')); root.appendChild(el('p','kvmo','Lịch chi tiết làm từng tuần. Cuối tuần chạy /hieukenh-5-tuan để soi số và làm lịch tuần sau.')); root.appendChild(ovw); }
     // Kho bài mẫu để tra lại; phần chính đã nằm trong từng ô lịch (bấm ô là thấy câu mở + bố cục + bài mẫu)
     if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài)</summary><table><tr><th>Bài mẫu</th><th>Kênh</th><th>Số liệu</th><th></th></tr>'+MAU.map(function(x){ var lk=okLink(x.link); return '<tr><td><b>'+esc(x.tieu_de)+'</b><br><span class="kvmo">'+esc(x.ten||'')+'</span></td><td>'+esc(x.kenh)+'</td><td>'+esc(x.so)+'</td><td>'+(lk?'<a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand);white-space:nowrap">Xem ↗</a>':'')+'</td></tr>'; }).join('')+'</table>'; root.appendChild(dv); }
     // Dạng bài và chủ đề đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
