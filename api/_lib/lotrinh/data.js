@@ -1160,10 +1160,10 @@ const AFF = [
     links:['https://hesinhthaihieu.com/xay-kenh/'], chuan:true, ghi:'Câu không ghi ngày nên dùng lại được, nhưng sau buổi 5/12 phải xem trang còn nhận đăng ký không rồi mới gắn.',
     moi:"Q mở buổi Zoom giải mã THUẬT TOÁN FACEBOOK: vì sao bị bóp view, cách kiếm tiền, và cách làm kênh nhanh gấp mấy lần bằng AI.\n\nTặng ngay lộ trình check list 3 tháng xây kênh và 7 ngày dùng App Xây nhân hiệu MIỄN PHÍ! \n\n👉 Giữ chỗ tại đây: https://hesinhthaihieu.com/xay-kenh/" },
   { id:'app', nhom:'cua-q', ten:'App Xây Nhân Hiệu', loai:'Sản phẩm của Q', topics:['kenh'], uu:1,
-    links:['https://hesinhthaihieu.com/webxaynhanhieu/lp/'], ghi:'Câu do em viết theo nội dung trang bán (định vị, sửa kênh, viết bài, lịch đăng). Chưa được chị sửa.',
+    chuan:true, links:['https://hesinhthaihieu.com/webxaynhanhieu/lp/'], ghi:'Câu do em viết theo nội dung trang bán (định vị, sửa kênh, viết bài, lịch đăng). Chị đã duyệt 03/12.',
     moi:"Ai đang đăng đều mà kênh vẫn không lên, thường là vì chưa rõ mình nói cho ai và nói gì mỗi ngày. App Xây Nhân Hiệu làm giúp bạn mấy việc đó: định vị kênh, soi chỗ kênh đang yếu, viết bài và lên lịch đăng, mỗi ngày chỉ khoảng 15 phút.\n\nMình để link ở đây cho bạn xem thử nha 👉 https://hesinhthaihieu.com/webxaynhanhieu/lp/" },
   { id:'hl11', nhom:'cua-q', ten:'Huấn Luyện 1:1 Xây Nhân Hiệu', loai:'Sản phẩm của Q', topics:['kenh'], uu:2,
-    links:['https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/'], ghi:'Câu do em viết theo trang bán (lộ trình riêng, Q xem kênh trực tiếp, tặng khoá Edit Video AI + 1 tháng App). Không ghi giá. Gắn vào bài chuyện thật, bằng chứng học viên.',
+    chuan:true, links:['https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/'], ghi:'Câu em viết theo trang bán, chị đã duyệt 03/12 (lộ trình riêng, Q xem kênh trực tiếp, tặng khoá Edit Video AI + 1 tháng App). Không ghi giá. Gắn vào bài chuyện thật, bằng chứng học viên.',
     moi:"Học chung giáo trình mà vẫn không biết áp vào kênh của mình thế nào thì bạn không sai đâu, vì mỗi kênh một ngách, một câu chuyện. Mình nhận đồng hành 1:1: xem thẳng kênh của bạn, làm lộ trình riêng, theo sát tới khi kênh bật lên. Có tặng kèm khoá Edit Video bằng AI và 1 tháng dùng App Xây Nhân Hiệu.\n\nThông tin chi tiết mình để ở đây 👉 https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/" },
   { id:'dongHanh', nhom:'cua-q', ten:'Mời kinh doanh (nhắn chữ “Đồng hành”)', loai:'Lời mời của Q, không có link', topics:['kinhdoanh','tien'], uu:2,
     links:[], chuan:true, ghi:'Chỉ gắn khi bài nói về thu nhập thêm, làm chủ, mô hình kinh doanh. Không hứa thu nhập.',
@@ -1172,7 +1172,7 @@ const AFF = [
     links:['https://www.facebook.com/share/g/1CqsjXJD1s/?mibextid=wwXIfr'], chuan:true,
     moi:"Nếu bạn cũng đang muốn Hiểu cơ thể mình hơn, \nhọc cách Chăm sóc sức khỏe đúng \nvà Giao lưu với những người cùng mindset tích cực, \nthì vào cộng đồng với mình nhé. \nỞ đây mình chia sẻ rất nhiều Kiến thức, Kinh nghiệm thực tế và Động lực để cùng nhau khỏe hơn mỗi ngày:\n\nhttps://www.facebook.com/share/g/1CqsjXJD1s/?mibextid=wwXIfr" },
   { id:'tailieu', nhom:'cua-q', ten:'Tài liệu miễn phí Hiểu Mạnh', loai:'Quà tặng của Q', topics:['suckhoe'], uu:2,
-    links:['https://hesinhthaihieu.com/tailieu/'], ghi:'Câu do em viết theo bài mục lục cũ của trang Hiểu Mạnh. Hợp trang Hiểu Mạnh hơn trang cá nhân.',
+    chuan:true, links:['https://hesinhthaihieu.com/tailieu/'], ghi:'Câu em viết theo bài mục lục cũ của trang Hiểu Mạnh, chị đã duyệt 03/12. Hợp trang Hiểu Mạnh hơn trang cá nhân.',
     moi:"Tất cả tài liệu miễn phí của Hiểu Mạnh mình gom về một chỗ rồi nha: lịch ăn 16:8, cách ăn cho người nghi kháng insulin, sửa 6 sai lầm mỡ bụng, đĩa ăn 7 ngày, thử thách buổi tối.\n\nBạn vào đây lấy nhé 👉 https://hesinhthaihieu.com/tailieu/" },
 
   /* ---- Sách đang dùng ---- */
