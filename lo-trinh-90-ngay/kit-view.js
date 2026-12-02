@@ -106,6 +106,12 @@
   // Học viên bấm "Chọn bài này" ở ô lịch: lưu thẳng vào bảng hom-nay (da_chon) qua API publish bằng phiên đăng nhập của chính họ,
   // để chọn ở máy nào cũng thấy và lệnh 4 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
   var CTX={pages:{},name:''};
+  // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
+  function lamHtml(l){ if(!l) return ''; var h='<div style="margin-top:10px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 12px"><div style="font-size:13px;font-weight:800;color:#0369A1;text-transform:uppercase;letter-spacing:.04em">Cách làm: '+esc(l.ten)+'</div>';
+    if(l.anh) h+='<img loading="lazy" src="'+esc(safeUrl(l.anh))+'" alt="Ví dụ dạng '+esc(l.ten)+'" style="display:block;max-width:240px;width:100%;border-radius:10px;margin:8px 0">';
+    h+='<ol style="margin:6px 0 0;padding-left:22px;font-size:14.5px">'+(l.buoc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
+    if((l.cong_cu||[]).length) h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+l.cong_cu.map(function(t){ return '<a href="'+esc(safeUrl(t.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800;font-size:13.5px;background:#0369A1;color:#fff;border-radius:999px;padding:4px 12px;text-decoration:none">'+esc(t.t)+' ↗</a>'; }).join('')+'</div>';
+    return h+'</div>'; }
   function sbToken(){ try{ var k=Object.keys(localStorage).filter(function(x){return /^sb-.*-auth-token$/.test(x);})[0]; var v=JSON.parse(localStorage.getItem(k)||'null'); return v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)); }catch(e){ return null; } }
   function pushPick(entry, done){
     var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi chọn lại.'); return; }
@@ -144,7 +150,7 @@
       h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">';
       if(m) h+='<div><div style="'+LBL+'">Bài mẫu gốc</div><div style="white-space:pre-line;font-size:15px;background:#F3EDE4;border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(m.goc||m.tieu_de)+'</div><div class="kvmo" style="margin:4px 0 0">'+esc(m.kenh)+' · '+esc(m.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem bài gốc ↗</a>':'')+'</div></div>';
       if(c.hook) h+='<div><div style="'+LBL+'">Câu mở của bạn, đúng khuôn</div><div style="white-space:pre-line;font-size:16px;font-weight:700;background:#fff;border-left:4px solid var(--brand);border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(c.hook)+'</div></div>';
-      h+='</div>';
+      h+='</div>'+lamHtml(c.lam);
       if(m){ if(m.diem_thang) h+='<div style="'+LBL+'">Điểm thắng phải giữ</div><div style="font-size:15px;font-weight:600;margin-top:2px">'+esc(m.diem_thang)+'</div>';
         h+='<div style="'+LBL+'">Khuôn bài</div><ol style="margin:4px 0 0;padding-left:22px;font-size:15px">'+(m.bo_cuc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
         h+='<details style="margin:10px 0 0;padding:6px 10px"><summary>Mổ xẻ bài mẫu</summary>'+moXe(m)+'</details>'; }
@@ -162,7 +168,7 @@
       det.innerHTML=h+'</div>';
       var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(txts[k]) txts[k].textContent=b.noi_dung; });
       Array.prototype.forEach.call(det.querySelectorAll('.kvpick'),function(btn){ btn.onclick=function(){ var b=(btn.getAttribute('data-l')==='khac'?c.khac:c.ban)[+btn.getAttribute('data-k')], bm=byId[b.mau]||{}; btn.textContent='Đang lưu...'; btn.disabled=true;
-        pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,ghim:b.ghim||''},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } if(CTX.go){ CTX.go('hom-nay'); try{ window.scrollTo(0,0); }catch(e){} } else { showCell(p,r,i); var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa sang tab <b>Hôm nay</b> ✓'; } }); }; });
+        pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,ghim:b.ghim||'',lam:c.lam||null},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } if(CTX.go){ CTX.go('hom-nay'); try{ window.scrollTo(0,0); }catch(e){} } else { showCell(p,r,i); var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa sang tab <b>Hôm nay</b> ✓'; } }); }; });
     }
     function cellDate(i){ return isoD(colDate(i)); }
     // Lịch bắt đầu từ ngày chạy lệnh (Quỳnh 02/12): tuần có ngày đã qua thì bỏ các cột đó. Cột i = thu_hai + i ngày.
@@ -230,7 +236,7 @@
       root.appendChild(el('h2','','Bài bạn đã chọn từ lịch'));
       var wrap=el('div','kvcards'); wrap.style.alignItems='start';
       DC.forEach(function(x){ var c=el('div','kvcard kvcc'); var lo=/^(kt|ch|bc|ban)$/.test(x.loai)?x.loai:'kt';
-        c.innerHTML='<div class="kvmo" style="margin:0">'+esc(x.thu||'')+' '+esc(x.ngay||'')+' · '+esc(x.gio||'')+' · '+esc(x.dang||'')+(x.nganh?' · '+esc(x.nganh):'')+'</div><h4>'+esc(x.chude||'')+'</h4><div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(x.mau||'')+'</div><div class="hntxt" style="white-space:pre-line;font-size:15px"></div>'+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'')+'<button class="hnbtn" type="button" style="margin-top:8px">Sao chép bài</button>';
+        c.innerHTML='<div class="kvmo" style="margin:0">'+esc(x.thu||'')+' '+esc(x.ngay||'')+' · '+esc(x.gio||'')+' · '+esc(x.dang||'')+(x.nganh?' · '+esc(x.nganh):'')+'</div><h4>'+esc(x.chude||'')+'</h4><div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(x.mau||'')+'</div><div class="hntxt" style="white-space:pre-line;font-size:15px"></div>'+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'')+'<button class="hnbtn" type="button" style="margin-top:8px">Sao chép bài</button>'+lamHtml(x.lam);
         c.querySelector('.hntxt').textContent=x.noi_dung||'';
         c.querySelector('.hnbtn').onclick=function(){ var btn=c.querySelector('.hnbtn'); var ok=function(){ btn.textContent='Đã sao chép'; }, no=function(){ var rg=document.createRange(); rg.selectNodeContents(c.querySelector('.hntxt')); var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); btn.textContent='Đã chọn, bấm Ctrl+C'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(x.noi_dung||'').then(ok,no); else no(); };
         wrap.appendChild(c); });
@@ -252,7 +258,7 @@
         '<div><a href="'+esc(safeUrl(m.link))+'" target="_blank" rel="noopener noreferrer">'+esc(m.kenh)+' ↗</a><div class="hnnums"><b>'+esc(m.thich)+'</b> thích · <b>'+esc(m.binh)+'</b> bình luận · <b>'+esc(m.chia)+'</b> chia sẻ</div><div class="hnnums">Đăng '+esc(m.dang_luc)+'</div></div>'+
         '<div class="hnct">'+esc(b.cong_thuc)+'</div><div><label><input type="checkbox" '+(done[i]?'checked':'')+'> Đã đăng</label></div></div>'+
         '<details><summary>Học công thức và xem bài viết sẵn</summary><div class="hnbody"><div class="hnbox"><h5>Học được gì từ bài mẫu</h5><ul>'+(b.hoc_duoc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><div class="hnscore"><span>Điểm '+esc(ds.tong)+'/16</span><span>Mùi AI: '+esc(ds.mui_ai)+'</span><span>Kiểm chứng: '+esc(ds.kiem_chung)+'</span></div></div>'+
-        '<div class="hnbox"><h5>Bài viết sẵn ('+esc(b.dang)+')</h5><div class="hntxt"></div><button class="hnbtn" type="button">Sao chép bài</button><div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(b.ghim)+'</div></div></div></details>';
+        '<div class="hnbox"><h5>Bài viết sẵn ('+esc(b.dang)+')</h5><div class="hntxt"></div><button class="hnbtn" type="button">Sao chép bài</button><div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(b.ghim)+'</div>'+lamHtml(b.lam)+'</div></div></details>';
       c.querySelector('.hntxt').textContent=b.noi_dung||'';
       c.querySelector('.hnbtn').onclick=function(){ var btn=c.querySelector('.hnbtn'), t=b.noi_dung||''; var ok=function(){ btn.textContent='Đã sao chép'; }, no=function(){ var r=document.createRange(); r.selectNodeContents(c.querySelector('.hntxt')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Đã chọn, bấm Ctrl+C'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,no); else no(); };
       c.querySelector('input').onchange=function(e){ done[i]=e.target.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(x){} c.className=done[i]?'hndone':''; };
