@@ -133,7 +133,7 @@
     if((D.bai_viral||[]).length){
       root.appendChild(el('h2','','Bài viral tham khảo'));
       root.appendChild(el('p','kvmo','Bấm "Xem bài gốc" để xem, bấm "Vì sao viral" để đọc phân tích và cách áp dụng cho bạn.'));
-      var bv=el('div','kvcards');
+      var bv=el('div','kvcards'); bv.style.alignItems='start';
       D.bai_viral.forEach(function(x){ var c=el('div','kvcard kvcc'), lk=okLink(x.link);
         c.innerHTML=(x.nganh?'<span class="kvb info">'+esc(x.nganh)+'</span> ':'')+'<div class="kvmo" style="margin:6px 0 2px">'+esc(x.kenh)+'</div><h4>'+esc(x.tieu_de)+'</h4><div style="font-size:14px;font-weight:700;color:#9A3412">'+esc(x.so)+'</div>'+(lk?'<a href="'+esc(lk)+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-weight:800;color:var(--brand)">Xem bài gốc ↗</a>':'')+
           '<details style="margin:8px 0 0;padding:8px 10px"><summary>Vì sao viral</summary><ul>'+(x.vi_sao||[]).map(function(v){return '<li>'+esc(v)+'</li>';}).join('')+'</ul><p style="margin:8px 0 0;font-size:14.5px"><b>Bài học:</b> '+esc(x.bai_hoc)+'</p><p style="margin:6px 0 0;font-size:14.5px"><b>Áp dụng cho bạn:</b> '+esc(x.ap_dung)+'</p></details>';
@@ -143,7 +143,7 @@
     if((D.goi_y_dang||[]).length){
       root.appendChild(el('h2','','Gợi ý dạng bài cho bạn'));
       root.appendChild(el('p','kvmo','Rút từ các bài viral ở trên và bài thắng của chính kênh bạn.'));
-      var gy=el('div','kvcards');
+      var gy=el('div','kvcards'); gy.style.alignItems='start';
       D.goi_y_dang.forEach(function(x){ var c=el('div','kvcard kvcc');
         c.innerHTML='<h4>'+esc(x.dang)+'</h4>'+(x.dung_khi?'<span class="kvb">'+esc(x.dung_khi)+'</span>':'')+'<p style="margin:8px 0 0;font-size:14.5px">'+esc(x.cach)+'</p>'+(x.vi_du?'<p style="margin:6px 0 0;font-size:14.5px"><b>Ví dụ:</b> '+esc(x.vi_du)+'</p>':'')+(x.hoc_tu?'<div class="kvmo" style="margin:6px 0 0">Học từ: '+esc(x.hoc_tu)+'</div>':'');
         gy.appendChild(c); });
