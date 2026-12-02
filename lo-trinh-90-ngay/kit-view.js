@@ -123,7 +123,7 @@
     var LBL='font-size:13px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin-top:10px';
     function moXe(m){ var x=m.mo_xe; if(!x) return (m.vi_sao||[]).length?'<ul style="margin:6px 0 0;padding-left:18px;font-size:14.5px">'+m.vi_sao.map(function(v){return '<li>'+esc(v)+'</li>';}).join('')+'</ul>':'';
       return '<div style="font-size:14.5px;margin-top:6px"><p style="margin:4px 0"><b>1. Vì sao người đọc dừng lại:</b> '+esc(x.dung_lai)+'</p><p style="margin:4px 0"><b>2. Chỗ chạm cảm xúc mạnh nhất:</b> '+esc(x.cam_xuc)+'</p><p style="margin:4px 0"><b>3. Vì sao người ta chia sẻ:</b> '+esc(x.chia_se)+'</p></div>'; }
-    function baiMoi(m){ return (m.bai_moi||[]).length?'<details style="margin:8px 0 0;padding:6px 10px"><summary>'+m.bai_moi.length+' bài đổi chủ đề, giữ công thức</summary>'+m.bai_moi.map(function(t,k){return '<div style="white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px"><b>Bài '+(k+1)+'</b>\n'+esc(t)+'</div>';}).join('')+'</details>':''; }
+    function baiMoi(m){ return (m.bai_moi||[]).length?'<details style="margin:8px 0 0;padding:6px 10px"><summary>'+m.bai_moi.length+' bài mới viết đúng công thức này</summary>'+m.bai_moi.map(function(t,k){return '<div style="white-space:pre-line;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px"><b>Bài '+(k+1)+'</b>\n'+esc(t)+'</div>';}).join('')+'</details>':''; }
     function showCell(p,r,i){
       var c=p.tuan&&p.tuan[r]&&p.tuan[r][i]; if(!c){ det.innerHTML=''; return; }
       var m=byId[c.mau], lk=m&&okLink(m.link);
@@ -134,8 +134,6 @@
       h+='</div>';
       if(m){ if(m.diem_thang) h+='<div style="'+LBL+'">Điểm thắng phải giữ</div><div style="font-size:15px;font-weight:600;margin-top:2px">'+esc(m.diem_thang)+'</div>';
         h+='<div style="'+LBL+'">Khuôn bài</div><ol style="margin:4px 0 0;padding-left:22px;font-size:15px">'+(m.bo_cuc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
-        // Mặc định GIỮ CHỦ ĐỀ bài gốc, chỉ chỉnh nhẹ giọng (Quỳnh 02/12); bản đổi chủ đề để sau
-        if(m.giu_chu_de) h+='<div style="'+LBL+'">Bản giữ chủ đề, chỉnh nhẹ giọng</div><div style="white-space:pre-line;font-size:15px;background:#fff;border:2px dashed var(--brand);border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(m.giu_chu_de)+'</div>';
         h+='<details style="margin:10px 0 0;padding:6px 10px"><summary>Mổ xẻ bài mẫu</summary>'+moXe(m)+'</details>'+baiMoi(m); }
       h+='<div class="kvmo" style="margin:10px 0 0">Muốn có bài viết đầy đủ: mỗi sáng chạy <code>/hieukenh-3-hom-nay</code>, chọn bài mẫu, bộ kit mổ xẻ rồi viết trọn bài giữ đúng điểm thắng.</div>';
       det.innerHTML=h+'</div>';
@@ -166,7 +164,7 @@
         c.innerHTML='<h4>'+esc(q.name)+' <span class="kvmo" style="font-weight:600">· '+esc(q.weeks)+'</span>'+((D.tuan_nay.phase===q.id)?' <span class="kvb brand">đang ở đây</span>':'')+'</h4><div style="font-size:14.5px">'+esc(q.goal)+'</div><div class="kvleg" style="margin:6px 0 0">'+['kt','ch','bc','ban'].map(function(k){ return '<span><i class="'+k+'"></i>'+NAME[k]+' '+esc((q.mix&&q.mix[k])||0)+'%</span>'; }).join('')+'</div>'; ovw.appendChild(c); });
       root.appendChild(el('h2','','Chặng đường 13 tuần')); root.appendChild(el('p','kvmo','Lịch chi tiết làm từng tuần. Cuối tuần chạy /hieukenh-5-tuan để soi số và làm lịch tuần sau.')); root.appendChild(ovw); }
     // Kho bài mẫu để tra lại; phần chính đã nằm trong từng ô lịch (bấm ô là thấy câu mở + bố cục + bài mẫu)
-    if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài, đã mổ xẻ)</summary>'+MAU.map(function(x){ var lk=okLink(x.link); return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.tieu_de)+'</b><div class="kvmo" style="margin:2px 0 0">'+esc(x.kenh)+' · '+esc(x.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem ↗</a>':'')+'</div>'+(x.diem_thang?'<div style="font-size:14.5px;margin-top:4px"><b>Điểm thắng:</b> '+esc(x.diem_thang)+'</div>':'')+(x.giu_chu_de?'<div style="white-space:pre-line;font-size:14.5px;border:2px dashed var(--brand);border-radius:8px;padding:6px 10px;margin-top:6px"><b>Bản giữ chủ đề:</b>\n'+esc(x.giu_chu_de)+'</div>':'')+moXe(x)+baiMoi(x)+'</div>'; }).join(''); root.appendChild(dv); }
+    if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài, đã mổ xẻ)</summary>'+MAU.map(function(x){ var lk=okLink(x.link); return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.tieu_de)+'</b><div class="kvmo" style="margin:2px 0 0">'+esc(x.kenh)+' · '+esc(x.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem ↗</a>':'')+'</div>'+(x.diem_thang?'<div style="font-size:14.5px;margin-top:4px"><b>Điểm thắng:</b> '+esc(x.diem_thang)+'</div>':'')+moXe(x)+baiMoi(x)+'</div>'; }).join(''); root.appendChild(dv); }
     // Dạng bài và chủ đề đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
     var COL=['#EA580C','#0EA5E9','#16A34A','#A855F7','#EAB308'];
     function chart(BD,title,extra){
