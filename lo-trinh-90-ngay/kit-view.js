@@ -103,6 +103,19 @@
   }
 
   /* ---------- lịch 13 tuần ---------- */
+  // Học viên bấm "Chọn bài này" ở ô lịch: lưu thẳng vào bảng hom-nay (da_chon) qua API publish bằng phiên đăng nhập của chính họ,
+  // để chọn ở máy nào cũng thấy và lệnh 4 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
+  var CTX={pages:{},name:''};
+  function sbToken(){ try{ var k=Object.keys(localStorage).filter(function(x){return /^sb-.*-auth-token$/.test(x);})[0]; var v=JSON.parse(localStorage.getItem(k)||'null'); return v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)); }catch(e){ return null; } }
+  function pushPick(entry, done){
+    var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi chọn lại.'); return; }
+    var cur=(CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]};
+    var hn=JSON.parse(JSON.stringify(cur)); hn.da_chon=(hn.da_chon||[]).filter(function(x){ return !(x.ngay===entry.ngay&&x.gio===entry.gio); }); hn.da_chon.push(entry);
+    hn.da_chon.sort(function(a,b){ return (a.ngay+a.gio).localeCompare(b.ngay+b.gio); });
+    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'hom-nay':hn}})})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
+  }
   function renderLich(root, D){
     var phases=D.phases||[], weeks=D.weeks||[];
     var start=new Date((D.start||'')+'T00:00:00'), today=new Date();
@@ -134,10 +147,20 @@
       h+='</div>';
       if(m){ if(m.diem_thang) h+='<div style="'+LBL+'">Điểm thắng phải giữ</div><div style="font-size:15px;font-weight:600;margin-top:2px">'+esc(m.diem_thang)+'</div>';
         h+='<div style="'+LBL+'">Khuôn bài</div><ol style="margin:4px 0 0;padding-left:22px;font-size:15px">'+(m.bo_cuc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
-        h+='<details style="margin:10px 0 0;padding:6px 10px"><summary>Mổ xẻ bài mẫu</summary>'+moXe(m)+'</details>'+baiMoi(m); }
-      h+='<div class="kvmo" style="margin:10px 0 0">Muốn có bài viết đầy đủ: mỗi sáng chạy <code>/hieukenh-3-hom-nay</code>, chọn bài mẫu, bộ kit mổ xẻ rồi viết trọn bài giữ đúng điểm thắng.</div>';
+        h+='<details style="margin:10px 0 0;padding:6px 10px"><summary>Mổ xẻ bài mẫu</summary>'+moXe(m)+'</details>'; }
+      var ngay=cellDate(i), picked=((CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data&&CTX.pages['hom-nay'].data.da_chon)||[]).filter(function(x){return x.ngay===ngay&&x.gio===p.slots[r];})[0];
+      if((c.ban||[]).length){
+        h+='<div style="'+LBL+'">'+c.ban.length+' bản viết sẵn, chọn bản bạn ưng nhất</div>';
+        c.ban.forEach(function(b,k){ var bm=byId[b.mau]||{}, on=picked&&picked.noi_dung===b.noi_dung;
+          h+='<div style="background:#fff;border:'+(on?'3px solid #16A34A':'1px solid var(--line)')+';border-radius:12px;padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>Bản '+(k+1)+' · theo '+esc(bm.ten||b.mau)+'</b><button type="button" class="kvx kvpick" data-k="'+k+'"'+(on?' style="background:#16A34A;color:#fff;border-color:#16A34A"':'')+'>'+(on?'Đã chọn ✓':'Chọn bài này')+'</button></div><div style="white-space:pre-line;font-size:15px;margin-top:6px"></div>'+(b.ghim?'<div class="kvmo" style="margin:6px 0 0"><b>Bình luận ghim:</b> '+esc(b.ghim)+'</div>':'')+'</div>'; });
+        h+='<div class="kvmo kvpickmsg" style="margin:4px 0 0">Bấm "Chọn bài này": bài sẽ sang tab Hôm nay.</div>';
+      } else h+='<div class="kvmo" style="margin:10px 0 0">5 bản viết sẵn cho ô này sẽ có khi chạy <code>/hieukenh-3-hom-nay</code> sáng hôm đó; bạn chọn bản ưng nhất ngay tại đây.</div>';
       det.innerHTML=h+'</div>';
+      var txts=det.querySelectorAll('div[style*="pre-line"][style*="margin-top:6px"]'); (c.ban||[]).forEach(function(b,k){ if(txts[k]) txts[k].textContent=b.noi_dung; });
+      Array.prototype.forEach.call(det.querySelectorAll('.kvpick'),function(btn){ btn.onclick=function(){ var b=c.ban[+btn.getAttribute('data-k')], bm=byId[b.mau]||{}; btn.textContent='Đang lưu...'; btn.disabled=true;
+        pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,ghim:b.ghim||''},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } showCell(p,r,i); var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa sang tab <b>Hôm nay</b> ✓'; }); }; });
     }
+    function cellDate(i){ var TN=D.tuan_nay||{}; var s0=new Date((D.start||'')+'T00:00:00'); if(isNaN(s0)) return ''; s0.setDate(s0.getDate()+((TN.n||1)-1)*7+i); return s0.getFullYear()+'-'+('0'+(s0.getMonth()+1)).slice(-2)+'-'+('0'+s0.getDate()).slice(-2); }
     var cur=curP;
     (function draw(){
       tabs.innerHTML='';
@@ -164,7 +187,7 @@
         c.innerHTML='<h4>'+esc(q.name)+' <span class="kvmo" style="font-weight:600">· '+esc(q.weeks)+'</span>'+((D.tuan_nay.phase===q.id)?' <span class="kvb brand">đang ở đây</span>':'')+'</h4><div style="font-size:14.5px">'+esc(q.goal)+'</div><div class="kvleg" style="margin:6px 0 0">'+['kt','ch','bc','ban'].map(function(k){ return '<span><i class="'+k+'"></i>'+NAME[k]+' '+esc((q.mix&&q.mix[k])||0)+'%</span>'; }).join('')+'</div>'; ovw.appendChild(c); });
       root.appendChild(el('h2','','Chặng đường 13 tuần')); root.appendChild(el('p','kvmo','Lịch chi tiết làm từng tuần. Cuối tuần chạy /hieukenh-5-tuan để soi số và làm lịch tuần sau.')); root.appendChild(ovw); }
     // Kho bài mẫu để tra lại; phần chính đã nằm trong từng ô lịch (bấm ô là thấy câu mở + bố cục + bài mẫu)
-    if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài, đã mổ xẻ)</summary>'+MAU.map(function(x){ var lk=okLink(x.link); return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.tieu_de)+'</b><div class="kvmo" style="margin:2px 0 0">'+esc(x.kenh)+' · '+esc(x.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem ↗</a>':'')+'</div>'+(x.diem_thang?'<div style="font-size:14.5px;margin-top:4px"><b>Điểm thắng:</b> '+esc(x.diem_thang)+'</div>':'')+moXe(x)+baiMoi(x)+'</div>'; }).join(''); root.appendChild(dv); }
+    if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài, đã mổ xẻ)</summary>'+MAU.map(function(x){ var lk=okLink(x.link); return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.tieu_de)+'</b><div class="kvmo" style="margin:2px 0 0">'+esc(x.kenh)+' · '+esc(x.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem ↗</a>':'')+'</div>'+(x.diem_thang?'<div style="font-size:14.5px;margin-top:4px"><b>Điểm thắng:</b> '+esc(x.diem_thang)+'</div>':'')+moXe(x)+'</div>'; }).join(''); root.appendChild(dv); }
     // Dạng bài và chủ đề đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
     var COL=['#EA580C','#0EA5E9','#16A34A','#A855F7','#EAB308'];
     function chart(BD,title,extra){
@@ -192,6 +215,20 @@
 
   /* ---------- bảng hôm nay ---------- */
   function renderHomNay(root, D){
+    var DC=D.da_chon||[];
+    if(DC.length){
+      root.appendChild(el('h2','','Bài bạn đã chọn từ lịch'));
+      var wrap=el('div','kvcards'); wrap.style.alignItems='start';
+      DC.forEach(function(x){ var c=el('div','kvcard kvcc'); var lo=/^(kt|ch|bc|ban)$/.test(x.loai)?x.loai:'kt';
+        c.innerHTML='<div class="kvmo" style="margin:0">'+esc(x.thu||'')+' '+esc(x.ngay||'')+' · '+esc(x.gio||'')+' · '+esc(x.dang||'')+(x.nganh?' · '+esc(x.nganh):'')+'</div><h4>'+esc(x.chude||'')+'</h4><div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(x.mau||'')+'</div><div class="hntxt" style="white-space:pre-line;font-size:15px"></div>'+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'')+'<button class="hnbtn" type="button" style="margin-top:8px">Sao chép bài</button>';
+        c.querySelector('.hntxt').textContent=x.noi_dung||'';
+        c.querySelector('.hnbtn').onclick=function(){ var btn=c.querySelector('.hnbtn'); var ok=function(){ btn.textContent='Đã sao chép'; }, no=function(){ var rg=document.createRange(); rg.selectNodeContents(c.querySelector('.hntxt')); var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); btn.textContent='Đã chọn, bấm Ctrl+C'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(x.noi_dung||'').then(ok,no); else no(); };
+        wrap.appendChild(c); });
+      root.appendChild(wrap);
+      if(!(D.bai||[]).length) return;
+      root.appendChild(el('h2','','Bài viết sẵn hôm nay'));
+    }
+    if(!(D.bai||[]).length){ root.appendChild(el('div','kvcard kvempty','<b>Chưa có bài hôm nay.</b><br>Chọn bài ở tab Lịch 13 tuần, hoặc chạy <code>/hieukenh-3-hom-nay</code>.')); return; }
     var chips=['Tuần '+D.tuan+' · '+D.giai_doan, 'Hôm nay '+D.so_bai+' bài', (D.thu||'')+' · '+(D.ngay||'')];
     root.appendChild(el('div','kvchips',chips.map(function(c){return '<span class="kvchip">'+esc(c)+'</span>';}).join('')));
     var nc=D.nghien_cuu||{}; root.appendChild(el('p','kvmo','Đã xem '+esc(nc.da_xem||'')+' ngày '+esc(nc.ngay||'')+'. Chỉ lấy bài '+esc(nc.nguong||'')+'. '+esc(nc.ghi_chu||'')));
@@ -222,7 +259,7 @@
   /* d = { name, pages:{ key:{ data, updated_at } } } ; opts = { logout:fn } */
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
-    var pages=(d&&d.pages)||{}, name=(d&&d.name)||'';
+    var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={pages:pages,name:name};
     var head=el('div','kvh','<h1>Lộ trình 90 ngày của <em>'+esc(name)+'</em></h1>');
     var out=el('button','kvx','Thoát'); out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong bộ kit Hiểu để Xây Kênh cập nhật sau mỗi lần bạn chạy lệnh.'));
