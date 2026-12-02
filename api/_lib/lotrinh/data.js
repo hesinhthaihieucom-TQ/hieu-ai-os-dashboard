@@ -1141,7 +1141,8 @@ const AFF_TOPICS = [
   ['ngu',      'Overthinking, mất ngủ, căng thẳng'],
   ['tamlinh',  'Tâm linh, phong thủy, may mắn'],
   ['kenh',     'Làm video, xây kênh, làm việc online'],
-  ['suckhoe',  'Sức khoẻ, vận động (trang Hiểu Mạnh)']
+  ['suckhoe',  'Sức khoẻ, vận động (trang Hiểu Mạnh)'],
+  ['kinhdoanh','Kinh doanh, thu nhập thêm, cộng đồng']
 ];
 const AFF = [
   /* ---- Sản phẩm của Q: luôn ưu tiên gắn trước ---- */
@@ -1155,11 +1156,37 @@ const AFF = [
     links:[], chuan:true, ghi:'Chỉ gắn vào bài nói về vận số, chu kỳ cuộc đời, đứng trước quyết định lớn.',
     moi:'Mình hiện có kết nối với một người thầy chuyên nghiên cứu tử vi và kinh dịch, thiên về phân tích vận số, chu kỳ cuộc đời và những điểm mấu chốt trong hành trình mỗi người. Phù hợp với những ai đang ở giai đoạn cần nhìn lại mình hoặc đứng trước một quyết định quan trọng. Ai cần có thể kết nối với thầy qua zalo: 0916154971 (Hoài Anh)' },
 
+  { id:'zoom', nhom:'cua-q', ten:'Zoom xây kênh Facebook (trang hiện ghi tối 5/12)', loai:'Sản phẩm của Q, sự kiện', topics:['kenh'], uu:1,
+    links:['https://hesinhthaihieu.com/xay-kenh/'], chuan:true, ghi:'Câu không ghi ngày nên dùng lại được, nhưng sau buổi 5/12 phải xem trang còn nhận đăng ký không rồi mới gắn.',
+    moi:"Q mở buổi Zoom giải mã THUẬT TOÁN FACEBOOK: vì sao bị bóp view, cách kiếm tiền, và cách làm kênh nhanh gấp mấy lần bằng AI.\n\nTặng ngay lộ trình check list 3 tháng xây kênh và 7 ngày dùng App Xây nhân hiệu MIỄN PHÍ! \n\n👉 Giữ chỗ tại đây: https://hesinhthaihieu.com/xay-kenh/" },
+  { id:'app', nhom:'cua-q', ten:'App Xây Nhân Hiệu', loai:'Sản phẩm của Q', topics:['kenh'], uu:1,
+    links:['https://hesinhthaihieu.com/webxaynhanhieu/lp/'], ghi:'Câu do em viết theo nội dung trang bán (định vị, sửa kênh, viết bài, lịch đăng). Chưa được chị sửa.',
+    moi:"Ai đang đăng đều mà kênh vẫn không lên, thường là vì chưa rõ mình nói cho ai và nói gì mỗi ngày. App Xây Nhân Hiệu làm giúp bạn mấy việc đó: định vị kênh, soi chỗ kênh đang yếu, viết bài và lên lịch đăng, mỗi ngày chỉ khoảng 15 phút.\n\nMình để link ở đây cho bạn xem thử nha 👉 https://hesinhthaihieu.com/webxaynhanhieu/lp/" },
+  { id:'hl11', nhom:'cua-q', ten:'Huấn Luyện 1:1 Xây Nhân Hiệu', loai:'Sản phẩm của Q', topics:['kenh'], uu:2,
+    links:['https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/'], ghi:'Câu do em viết theo trang bán (lộ trình riêng, Q xem kênh trực tiếp, tặng khoá Edit Video AI + 1 tháng App). Không ghi giá. Gắn vào bài chuyện thật, bằng chứng học viên.',
+    moi:"Học chung giáo trình mà vẫn không biết áp vào kênh của mình thế nào thì bạn không sai đâu, vì mỗi kênh một ngách, một câu chuyện. Mình nhận đồng hành 1:1: xem thẳng kênh của bạn, làm lộ trình riêng, theo sát tới khi kênh bật lên. Có tặng kèm khoá Edit Video bằng AI và 1 tháng dùng App Xây Nhân Hiệu.\n\nThông tin chi tiết mình để ở đây 👉 https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/" },
+  { id:'dongHanh', nhom:'cua-q', ten:'Mời kinh doanh (nhắn chữ “Đồng hành”)', loai:'Lời mời của Q, không có link', topics:['kinhdoanh','tien'], uu:2,
+    links:[], chuan:true, ghi:'Chỉ gắn khi bài nói về thu nhập thêm, làm chủ, mô hình kinh doanh. Không hứa thu nhập.',
+    moi:"Bạn nhắn tin riêng cho mình chữ “Đồng hành” nha.\n\nMình gửi bạn trọn bộ tài liệu để bạn xem kỹ hơn, vì trong comment sẽ khó nói hết:\n✅ Sổ Dòng Tiền để quản lý Tiêu sản - Tài sản và dòng thu chi\n✅ Trợ lý AI giúp bạn quy hoạch cuộc đời rõ hơn theo “3 Cấp độ Cuộc sống”\n✅ Video mô hình kinh doanh mình đang triển khai 6 năm qua để bạn tự xem có phù hợp không" },
+  { id:'congdong', nhom:'cua-q', ten:'Cộng đồng sức khoẻ (nhóm Facebook)', loai:'Lời mời của Q', topics:['suckhoe','kinhdoanh'], uu:1,
+    links:['https://www.facebook.com/share/g/1CqsjXJD1s/?mibextid=wwXIfr'], chuan:true,
+    moi:"Nếu bạn cũng đang muốn Hiểu cơ thể mình hơn, \nhọc cách Chăm sóc sức khỏe đúng \nvà Giao lưu với những người cùng mindset tích cực, \nthì vào cộng đồng với mình nhé. \nỞ đây mình chia sẻ rất nhiều Kiến thức, Kinh nghiệm thực tế và Động lực để cùng nhau khỏe hơn mỗi ngày:\n\nhttps://www.facebook.com/share/g/1CqsjXJD1s/?mibextid=wwXIfr" },
+  { id:'tailieu', nhom:'cua-q', ten:'Tài liệu miễn phí Hiểu Mạnh', loai:'Quà tặng của Q', topics:['suckhoe'], uu:2,
+    links:['https://hesinhthaihieu.com/tailieu/'], ghi:'Câu do em viết theo bài mục lục cũ của trang Hiểu Mạnh. Hợp trang Hiểu Mạnh hơn trang cá nhân.',
+    moi:"Tất cả tài liệu miễn phí của Hiểu Mạnh mình gom về một chỗ rồi nha: lịch ăn 16:8, cách ăn cho người nghi kháng insulin, sửa 6 sai lầm mỡ bụng, đĩa ăn 7 ngày, thử thách buổi tối.\n\nBạn vào đây lấy nhé 👉 https://hesinhthaihieu.com/tailieu/" },
+
   /* ---- Sách đang dùng ---- */
   { id:'qln', nhom:'sach', ten:'Quản Lý Nghiệp (Geshe Michael Roach)', loai:'Sách, đang dùng', topics:['nghiep','tien'], uu:1,
     links:['https://s.shopee.vn/6L0qdOKB3T','https://s.shopee.vn/7AaVkP6gg3','https://s.shopee.vn/2qRJDku1wt'], chuan:true,
     ghi:'Để đủ 3 link vì hay hết hàng.',
     moi:'🌱 QUẢN LÝ NGHIỆP\n\nNếu bạn thực sự muốn hiểu vì sao cuộc đời mình cứ lặp lại những mô-típ cũ,\nthì “Quản Lý Nghiệp” của Geshe Michael Roach là một trong những cuốn nên đọc.\n\nAi đang muốn hiểu sâu hơn về “gốc rễ vận mệnh”,\nmình để link ở dưới, nhiều ng đặt nên nhiều khi hết hàng, mình để 3 link cho mng tiện mua luôn nha:\n\nLink 1: https://s.shopee.vn/6L0qdOKB3T\n\nLink 2: https://s.shopee.vn/7AaVkP6gg3\n\nLink 3: https://s.shopee.vn/2qRJDku1wt' },
+  { id:'qln2', nhom:'sach', ten:'Quản Lý Nghiệp (câu mời bản 2, link riêng)', loai:'Sách, đang dùng', topics:['nghiep','tamlinh'], uu:2,
+    links:['https://s.shopee.vn/1qY9AGKf8I'], chuan:true, ghi:'Bản trong Google Keep, dùng xen kẽ với bản 3 link để không trùng chữ giữa các bài.',
+    moi:"Nếu bạn thực sự muốn hiểu vì sao cuộc đời mình cứ lặp lại những mô-típ cũ,\nthì “Quản Lý Nghiệp” của Geshe Michael Roach là một trong những cuốn nên đọc.\n\nKhông phải kiểu tâm linh mơ hồ,\nmà là cách giải thích rất rõ:\nbạn gieo gì – bạn nhận lại đúng cái đó, trong tài chính, công việc và cả mối quan hệ.\n\nAi đang muốn hiểu sâu hơn về “gốc rễ vận mệnh”, thì nên đọc nhé:\nhttps://s.shopee.vn/1qY9AGKf8I" },
+  { id:'lhd6', nhom:'sach', ten:'Bộ sách Luật Hấp Dẫn (The Secret, The Hero, The Power, The Magic, bìa đen, Bí Mật Tối Cao)', loai:'Sách, đang dùng', topics:['manifest','thanhcong'], uu:1,
+    links:['https://s.shopee.vn/20pjFDWQf7','https://s.shopee.vn/20pjFKTbMY','https://s.shopee.vn/1gCsqntao8','https://s.shopee.vn/20pjFTHIu3'], chuan:true,
+    ghi:'Câu trong Google Keep. Bài gốc "6 cuốn sách về Luật Hấp Dẫn" chị viết là đã đọc cả 6.',
+    moi:"Luật Hấp Dẫn không khó, chỉ là đa số đang hiểu sai từ đầu.\nLink sách mình để ở đây cho ai muốn đọc để hiểu và áp dụng đúng\n\n👉 Link bộ 3 cuốn: The Secret + The Hero + The Power\nhttps://s.shopee.vn/20pjFDWQf7\n\n👉 Link The Magic: https://s.shopee.vn/20pjFKTbMY\n\n👉 Link Luật Hấp Dẫn – Quy Luật Về Sức Mạnh Tâm Trí (bìa đen): https://s.shopee.vn/1gCsqntao8\n\n👉 Link Luật Hấp Dẫn – Bí Mật Tối Cao: https://s.shopee.vn/20pjFTHIu3" },
   { id:'nqpp', nhom:'sach', ten:'Sách nhân quả, mất – được, Phật pháp', loai:'Sách, đang dùng', topics:['nghiep','chualanh'], uu:2,
     links:['https://s.shopee.vn/5q4EjDXVev'], chuan:true,
     moi:'Nếu ai đang muốn đọc thêm một quyển sách nền tảng để hiểu sâu hơn về nhân quả, mất – được và góc nhìn Phật pháp trong đời sống, thì Q để quyển này ở dưới đây. Mình thấy đây là một cuốn đáng đọc cho những ai đang muốn làm tâm mình lắng lại và nhìn mọi chuyện tỉnh hơn: https://s.shopee.vn/5q4EjDXVev' },
@@ -1183,7 +1210,7 @@ const AFF = [
     links:['https://s.shopee.vn/40iY7At3dH'], so:'89.000đ · 415 lượt bán/tháng · HH 17,5%',
     ghi:'Bài về mục tiêu, khát khao, kỷ luật, đổi tư duy.',
     moi:'Tiền đi theo cách mình nghĩ trước, rồi mới tới cách mình làm. Ai muốn đổi cái gốc suy nghĩ về tiền thì Nghĩ Giàu Và Làm Giàu là cuốn kinh điển nên có trên kệ.\n\nMình để link ở đây nha 👇\nhttps://s.shopee.vn/40iY7At3dH' },
-  { id:'namcham', nhom:'moi', ten:'Người Nam Châm – Bí Mật Của Luật Hấp Dẫn', loai:'Sách mới đề xuất', topics:['manifest','tinhyeu'], uu:1,
+  { id:'namcham', nhom:'moi', ten:'Người Nam Châm – Bí Mật Của Luật Hấp Dẫn', loai:'Sách mới đề xuất', topics:['manifest','tinhyeu'], uu:2,
     links:['https://s.shopee.vn/W8fwaFmd9'], so:'92.070đ · 436 lượt bán/tháng · HH 17,55%',
     ghi:'Bài manifest, thu hút, năng lượng, tự yêu bản thân.',
     moi:'Mình hút về những gì mình nghĩ và cảm nhận mỗi ngày, cả điều tốt lẫn điều mình sợ. Ai muốn hiểu cho đúng luật hấp dẫn, không mơ hồ, thì đọc cuốn Người Nam Châm nha.\n\nLink ở đây 👇\nhttps://s.shopee.vn/W8fwaFmd9' },
@@ -1230,9 +1257,10 @@ const AFF = [
     moi:'Ai bắt đầu tập ở nhà thì một tấm thảm dày êm giúp mình tập đều hơn hẳn. Tấm 8mm này mình để link ở đây nha 👇\nhttps://s.shopee.vn/3LScTdpqQv' }
 ];
 const AFF_RULES = [
-  'Mỗi bài: gắn 1 sản phẩm của Q (Sổ Dòng Tiền hoặc 21 Ngày) trước, rồi thêm 1–2 link Shopee hợp chủ đề. Tối đa 3 bình luận link mỗi bài.',
+  'Mỗi bài: gắn 1 sản phẩm của Q hợp chủ đề trước (bài phúc nghiệp: 21 Ngày; bài tiền: Sổ Dòng Tiền; bài xây kênh: Zoom, App Xây Nhân Hiệu hoặc 1:1), rồi thêm 1–2 link Shopee hợp chủ đề. Tối đa 3 bình luận link mỗi bài.',
   'Mỗi sản phẩm 1 bình luận riêng. Câu có nhãn "Câu chuẩn của Q" thì dán nguyên văn, không sửa chữ.',
   'Facebook đã chặn bình luận ngày 29/11 vì đăng liên tục: mỗi đợt tối đa 5–6 bài, nghỉ vài giờ giữa các đợt, đổi câu mở đầu giữa các bài.',
   'Bài không hợp sản phẩm nào thì để Sổ Dòng Tiền: bài nào cũng nói được chuyện tiền và năng lượng.',
-  'Khoá dựng video AI: câu mời cũ ghi khai giảng 27/11 đã qua, chị gửi câu mới thì em thêm vào.'
+  'Khoá dựng video AI: câu mời cũ ghi khai giảng 27/11 đã qua (trang bán cũng còn ghi 27/11), chị gửi câu mới thì em thêm vào.',
+  'Chưa đưa vào: Bộ kit Hiểu để Xây Kênh (chưa có trang bán), Tái Tạo Sinh Khí thải độc (trang thai-doc chưa lên mạng), lớp 8 dòng tiền 05/06 (đã qua).'
 ];
