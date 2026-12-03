@@ -535,7 +535,7 @@
       list.innerHTML='';
       ds.forEach(function(x,k){ var c=el('div','kvcard kvcc');
         var la=/^https?:\/\//.test(x.link||'');
-        c.innerHTML='<div style="display:flex;gap:6px;align-items:flex-start;justify-content:space-between"><h4 style="margin:0">'+(n?(k+1)+'. ':'')+esc(x.ten)+'</h4><span class="kvb '+(x.loai==='shopee'?'info':'brand')+'">'+(x.loai==='shopee'?'Shopee':'Của mình')+'</span></div>'+
+        c.innerHTML='<div style="display:flex;gap:6px;align-items:flex-start;justify-content:space-between"><h4 style="margin:0">'+(n?(k+1)+'. ':'')+esc(x.ten)+'</h4><span class="kvb '+(x.loai==='shopee'?'info':'brand')+'">'+(x.loai==='shopee'?'Shopee':'Của mình')+'</span>'+(x.tu_them?' <span class="kvb warn">Claude tự thêm</span>':'')+'</div>'+
           (x.gia||x.hh?'<div class="kvmo" style="margin:2px 0 0">'+esc([x.gia,x.hh?'hoa hồng '+x.hh:''].filter(Boolean).join(' · '))+'</div>':'')+
           '<div style="font-size:13.5px;margin:6px 0;word-break:break-all">'+(la?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.link)+'</a>':esc(x.link||''))+((x.links||[]).length>1?' <span class="kvmo" style="display:inline">(+'+(x.links.length-1)+' link dự phòng trong câu mời)</span>':'')+'</div>'+
           '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="hnbtn lkm">📋 Chép câu mời</button><button type="button" class="kvx lkl">🔗 Chép link</button></div>'+
