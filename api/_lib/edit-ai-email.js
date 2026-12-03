@@ -8,7 +8,7 @@ const { sendEmail, escHtml } = require('./send-email');
 const BRAND = 'Làm Chủ Edit Video Bằng AI - Hệ Sinh Thái HIỂU';
 const HOC_URL = 'https://hesinhthaihieu.com/edit-video-ai/hoc/';
 const GROUP_URL = 'https://zalo.me/g/c9y7thxlocz9b9axgw1k';
-const AMOUNTS = [990000, 1290000];
+const AMOUNTS = [990000, 1290000, 1189000, 1489000]; // +199k = có thêm "hướng dẫn 1:1 + cài dùm" (2026-12-03)
 const BTN = 'display:inline-block;margin-top:6px;background:#EA580C;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold';
 
 function buildHtml(name, phone) {

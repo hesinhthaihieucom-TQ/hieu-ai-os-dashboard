@@ -195,7 +195,7 @@
         <div class="lp-price-gets-title">Trả một lần, bạn nhận trọn gói:</div>
         <div class="lp-price-gets-item">🎓 <span><b>Khoá học trực tiếp</b> trọn lộ trình 5 module — khai giảng 27/11</span></div>
         <div class="lp-price-gets-item">📦 <span><b>Bộ kit Hiểu Kênh Edit Video AI</b> — dựng video người nói và video cảnh quay, chạy trên máy bạn</span></div>
-        <div class="lp-price-gets-item">📚 <span><b>App học từng bước</b> — cài đặt đơn giản (Claude tự cài mọi thứ giúp bạn) rồi tới edit video từng bước</span></div>
+        <div class="lp-price-gets-item">📚 <span><b>App học từng bước</b> — cài đặt đơn giản (Claude tự cài mọi thứ giúp bạn) rồi tới edit video từng bước. Cần người <b>hướng dẫn 1:1 và cài dùm</b>: thêm <b>199.000đ</b></span></div>
         <div class="lp-price-gets-item">🤝 <span><b>Cầm tay chỉ việc</b> cho tới khi bạn tự làm được, có nhóm Zalo hỗ trợ</span></div>
         <div class="lp-price-gets-item">🔄 <span><b>Cập nhật miễn phí</b> khi có công cụ AI mới (trong nhóm học)</span></div>
         <div class="lp-price-gets-item">✅ <span><b>Bảng kiểm (checklist)</b> quy trình 5 phút cho mỗi video</span></div>
@@ -206,6 +206,9 @@
       </div>
       <div class="lp-need">
         <b>Bạn cần chuẩn bị (không nằm trong học phí):</b> một máy tính Windows 10/11 hoặc Mac, RAM từ 8 GB, một gói Claude trả phí để dùng Claude Code (khoảng 20 USD/tháng, đăng ký trực tiếp với Claude), và tuỳ chọn gói Google AI Pro nếu muốn Claude tự tạo video nền trên Flow.
+      </div>
+      <div class="lp-need" style="border-style:solid;">
+        🛠️ <b>Ngại tự cài đặt? Thêm 199.000đ:</b> mình hướng dẫn 1:1 và <b>cài dùm</b> toàn bộ bộ kit trên máy của bạn, chạy được video đầu tiên mới thôi. Chọn ở bước điền thông tin bên dưới.
       </div>
       <button class="lp-cta lp-cta-pulse" style="margin-top:18px;border:none;cursor:pointer;" id="lp-open-signup">Đăng ký ngay — giữ giá <s class="lp-old-inline lp-old-cta">3.500.000đ</s> <span class="tc-lp-price">990.000đ</span> →</button>
       <div class="lp-price-micro">🔒 Thanh toán 1 lần qua QR · Chuyển khoản xong tự vào nhóm Zalo lớp học</div>
@@ -242,6 +245,11 @@
       <input class="lp-signup-input" id="lp-su-phone" type="tel" inputmode="numeric" placeholder="0912345678" autocomplete="tel">
       <label class="lp-signup-label">Email nhận link học *</label>
       <input class="lp-signup-input" id="lp-su-email" type="email" placeholder="email@gmail.com" autocomplete="email">
+      <label class="lp-need" style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:16px;border-style:solid;">
+        <input type="checkbox" id="lp-su-caidum" style="width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:#F0C24B;">
+        <span><b>Thêm hướng dẫn 1:1 + cài dùm (+199.000đ)</b><br>Mình cài toàn bộ bộ kit trên máy bạn và hướng dẫn 1:1 tới khi chạy được video đầu tiên.</span>
+      </label>
+      <div class="lp-pay-row" style="justify-content:center;">Tổng thanh toán: <b class="gold" id="lp-su-total">990.000đ</b></div>
       <div id="lp-signup-error" class="lp-signup-error" hidden></div>
       <button class="lp-cta" id="lp-su-submit" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Xác nhận thông tin — lấy mã QR →</button>
     </div>
@@ -258,6 +266,7 @@
       <details class="lp-faq-item"><summary>Điện thoại hay máy tính cấu hình yếu có làm được không?</summary><div class="lp-faq-answer">Bộ kit dựng video chạy trên máy tính (Windows hoặc Mac, RAM từ 8 GB; máy 6 GB vẫn chạy được nhưng chậm hơn). Điện thoại dùng để quay video và xem bài học, còn phần dựng làm trên máy tính.</div></details>
       <details class="lp-faq-item"><summary>Mình học thế nào và được hỗ trợ ra sao?</summary><div class="lp-faq-answer">Có. Đây là khoá học trực tiếp: bạn được vào nhóm Zalo lớp học, được cầm tay chỉ việc và góp ý bài 1–1 cho tới khi tự làm được, cùng cập nhật miễn phí khi có công cụ AI mới.</div></details>
       <details class="lp-faq-item"><summary>Mình cần chuẩn bị gì và tốn thêm chi phí gì?</summary><div class="lp-faq-answer">Bạn cần một máy tính (Windows hoặc Mac, RAM từ 8 GB) và một gói Claude trả phí để dùng Claude Code — phí này bạn đăng ký trực tiếp với Claude, theo bảng giá hiện hành của họ, không nằm trong học phí khoá. Bộ kit không cần thêm API key nào khác. Điện thoại dùng để quay video và theo dõi từ xa. Tài khoản Google Flow để tạo clip nền AI là tuỳ chọn.</div></details>
+      <details class="lp-faq-item"><summary>Mình sợ tự cài không được, có ai cài dùm không?</summary><div class="lp-faq-answer">Có. Lúc điền thông tin, bạn tick ô <b>"Thêm hướng dẫn 1:1 + cài dùm (+199.000đ)"</b>. Chuyển khoản xong, nhắn Zalo để hẹn giờ: mình cài toàn bộ bộ kit trên máy bạn và hướng dẫn 1:1 tới khi bạn chạy được video đầu tiên.</div></details>
       <details class="lp-faq-item"><summary>Khoá này hợp với ai, chưa hợp với ai?</summary><div class="lp-faq-answer"><b>Hợp với:</b> người làm nội dung, bán hàng, chuyên gia hay quay video mình nói trước máy, muốn ra video đều mà không phải ngồi dựng thủ công. <b>Chưa hợp với:</b> người chỉ có điện thoại mà không có máy tính để dựng, hoặc muốn làm phim, quảng cáo điện ảnh phức tạp.</div></details>
       <details class="lp-faq-item"><summary>Trả một lần rồi có bị thu thêm phí hàng tháng không?</summary><div class="lp-faq-answer">Không. Học phí trọn gói cho khoá học, trả đúng 1 lần duy nhất.</div></details>
     </div>
@@ -286,6 +295,11 @@
   const deadline = Date.now() + WINDOW_MS;
   const activePrice = () => Date.now() < deadline ? PROMO : REGULAR;
   const fmt = n => n.toLocaleString('vi-VN') + 'đ';
+  const CAI_DUM = 199000;
+  // Cập nhật dòng "Tổng thanh toán" theo ô tick cài dùm
+  function capNhatTong(){ const t = document.getElementById('lp-su-total'), c = document.getElementById('lp-su-caidum'); if(t) t.textContent = fmt(activePrice() + (c && c.checked ? CAI_DUM : 0)); }
+  document.addEventListener('change', e => { if(e.target && e.target.id === 'lp-su-caidum') capNhatTong(); });
+  capNhatTong();
   function updatePriceUI(){
     const p = activePrice();
     document.querySelectorAll('.tc-lp-price').forEach(el => el.textContent = fmt(p));
@@ -347,7 +361,11 @@
     $('lp-signup-form-wrap').hidden = true;
     const wrap = $('lp-payment-wrap'); wrap.hidden = false;
     // Tính giá NGAY LÚC sinh QR (không dùng giá lúc vào trang) để khớp số tiền khách thật sự chuyển.
-    const amount = activePrice();
+    // Tuỳ chọn "hướng dẫn 1:1 + cài dùm" cộng thẳng 199k vào số tiền QR (chị Quỳnh 2026-12-03). Tổng 1.189.000đ không trùng
+    // giá nào khác, nên nhìn số tiền trong sepay_transactions là biết khách nào cần hẹn lịch cài. Nhớ thêm mức mới vào AMOUNTS
+    // của api/edit-ai-lp-status.js, api/edit-ai-hoc.js, api/_lib/edit-ai-email.js nếu đổi giá.
+    const caiDum = !!($('lp-su-caidum') && $('lp-su-caidum').checked);
+    const amount = activePrice() + (caiDum ? CAI_DUM : 0);
     // "SEVQR" ở đầu: bắt buộc với Vietinbank để SePay ghi nhận biến động số dư.
     const memo = 'SEVQR EDITAI ' + phone;
     const qr = 'https://img.vietqr.io/image/'+PAYMENT_BANK.code+'-'+PAYMENT_BANK.account+'-compact2.png?amount='+amount+'&addInfo='+encodeURIComponent(memo)+'&accountName='+encodeURIComponent(PAYMENT_BANK.name);
@@ -359,6 +377,7 @@
       '<div class="lp-pay-row"><b>Chủ tài khoản:</b> '+PAYMENT_BANK.name+'</div>'+
       '<div class="lp-pay-row"><b>Số tiền:</b> <s class="lp-old-inline">3.500.000đ</s> '+fmt(amount)+' <span class="lp-pay-copy" data-copy="'+amount+'">Copy</span></div>'+
       '<div class="lp-pay-row"><b>Nội dung CK (giữ nguyên):</b> '+memo+' <span class="lp-pay-copy" data-copy="'+memo+'">Copy</span></div></div>'+
+      (caiDum ? '<div class="lp-need" style="margin-top:14px;border-style:solid;">🛠️ Bạn đã chọn <b>hướng dẫn 1:1 + cài dùm</b>. Chuyển khoản xong, <a href="'+ZALO+'" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">nhắn Zalo</a> để hẹn giờ cài trên máy bạn.</div>' : '')+
       '<div class="lp-shot-cap" style="margin-top:14px;">Chuyển đúng số tiền, giữ nguyên nội dung chuyển khoản. Khi tiền về, trang này sẽ <b>tự đưa bạn vào nhóm Zalo lớp học</b> (khai giảng 27/11) — bạn không cần làm gì thêm, cứ giữ trang này mở.</div>'+
       '<div class="lp-pay-status" id="lp-pay-status">⏳ Đang chờ chuyển khoản…</div>'+
       '<div class="lp-shot-cap" style="margin-top:10px;">Đã chuyển nhưng sau vài phút chưa thấy tự vào nhóm? <a href="'+ZALO+'" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Nhắn Zalo hỗ trợ</a> kèm ảnh chuyển khoản.</div>';

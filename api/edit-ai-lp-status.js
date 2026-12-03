@@ -9,7 +9,7 @@ const { sendEditAiWelcomeIfDue } = require('./_lib/edit-ai-email');
 const { duocCapTay } = require('./_lib/edit-ai-cap-tay');
 
 const GROUP_URL = 'https://zalo.me/g/c9y7thxlocz9b9axgw1k';
-const AMOUNTS = [990000, 1290000];
+const AMOUNTS = [990000, 1290000, 1189000, 1489000]; // +199k = có thêm "hướng dẫn 1:1 + cài dùm" (2026-12-03)
 
 module.exports = async (req, res) => {
   const phone = String((req.method === 'GET' ? req.query.phone : (req.body || {}).phone) || '');
