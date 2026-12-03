@@ -382,7 +382,8 @@
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
     var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={pages:pages,name:name};
-    var head=el('div','kvh','<h1>Lộ trình 90 ngày của <em>'+esc(name)+'</em></h1>');
+    // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
+    var head=el('div','kvh','<h1>Xây Kênh Viral Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     var out=el('button','kvx','Thoát'); out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong bộ kit Hiểu để Xây Kênh cập nhật sau mỗi lần bạn chạy lệnh.'));
     var tabsEl=el('div','kvtabs'), body=el('div'); host.appendChild(tabsEl); host.appendChild(body);
