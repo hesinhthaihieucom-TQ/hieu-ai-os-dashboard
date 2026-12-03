@@ -14,7 +14,7 @@
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function safeUrl(u){ u = String(u||''); return /^https?:\/\//i.test(u) ? u : '#'; }
+  function safeUrl(u){ u = String(u||''); return /^https?:\/\//i.test(u) || /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) ? u : '#'; }
   function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
   function txt(v){ return v && typeof v==='object' ? v.t : v; }
   function cls(c){ return /^(ok|bad|warn|info|brand)$/.test(c||'') ? c : ''; }
@@ -107,8 +107,11 @@
   // để chọn ở máy nào cũng thấy và lệnh 4 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
   var CTX={pages:{},name:''};
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
+  // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
+  function anhMau(id){ var hs=CTX.pages&&CTX.pages['ho-so']&&CTX.pages['ho-so'].data; return (id&&hs&&hs.anh_mau&&hs.anh_mau[id])||''; }
   function lamHtml(l){ if(!l) return ''; var h='<div style="margin-top:10px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 12px"><div style="font-size:13px;font-weight:800;color:#0369A1;text-transform:uppercase;letter-spacing:.04em">Cách làm: '+esc(l.ten)+'</div>';
-    if(l.anh) h+='<img loading="lazy" src="'+esc(safeUrl(l.anh))+'" alt="Ví dụ dạng '+esc(l.ten)+'" style="display:block;max-width:240px;width:100%;border-radius:10px;margin:8px 0">';
+    var vd=anhMau(l.vi_du), src=vd||l.anh;
+    if(src) h+='<figure style="margin:8px 0"><img loading="lazy" src="'+esc(safeUrl(src))+'" alt="Ví dụ dạng '+esc(l.ten)+'" style="display:block;max-width:280px;width:100%;border-radius:10px;border:1px solid #BAE6FD"><figcaption class="kvmo" style="margin:4px 0 0">'+(vd?'Ví dụ: chính bài mẫu viral'+(l.vi_du_ten?' "'+esc(l.vi_du_ten)+'"':'')+(/reel/i.test(l.ten||'')?' (4 khung hình trong video)':''):'Ví dụ dạng bài trong app Xây Nhân Hiệu')+'</figcaption></figure>';
     h+='<ol style="margin:6px 0 0;padding-left:22px;font-size:14.5px">'+(l.buoc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ol>';
     if((l.cong_cu||[]).length) h+='<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">'+l.cong_cu.map(function(t){ return '<a href="'+esc(safeUrl(t.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800;font-size:13.5px;background:#0369A1;color:#fff;border-radius:999px;padding:4px 12px;text-decoration:none">'+esc(t.t)+' ↗</a>'; }).join('')+'</div>';
     return h+'</div>'; }
@@ -165,7 +168,7 @@
       var tenO=DAYS[i]+' '+('0'+cdx.getDate()).slice(-2)+'/'+('0'+(cdx.getMonth()+1)).slice(-2)+' '+p.slots[r];
       h+='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 0 8px"><button type="button" class="kvx kvdoi">🔄 Đổi bài khác</button>'+((c.ban||[]).length?'<button type="button" class="kvx kvvl">✍️ Viết 5 bản khác</button>':'')+'<span class="kvmo kvdoimsg" style="margin:0">Không ưng bài mẫu này thì bấm đổi bài. Ưng bài mẫu mà không ưng 5 bản thì bấm viết 5 bản khác.</span></div><div class="kvlenh"></div>';
       h+='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">';
-      if(m) h+='<div><div style="'+LBL+'">Bài mẫu gốc</div><div style="white-space:pre-line;font-size:15px;background:#F3EDE4;border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(m.goc||m.tieu_de)+'</div><div class="kvmo" style="margin:4px 0 0">'+esc(m.kenh)+' · '+esc(m.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem bài gốc ↗</a>':'')+'</div></div>';
+      if(m) h+='<div><div style="'+LBL+'">Bài mẫu gốc</div><div style="white-space:pre-line;font-size:15px;background:#F3EDE4;border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(m.goc||m.tieu_de)+'</div><div class="kvmo" style="margin:4px 0 0">'+esc(m.kenh)+' · '+esc(m.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem bài gốc ↗</a>':'')+'</div>'+(anhMau(m.id)?'<img loading="lazy" src="'+esc(safeUrl(anhMau(m.id)))+'" alt="Bài mẫu gốc" style="display:block;max-width:240px;width:100%;border-radius:10px;margin-top:6px;border:1px solid var(--line)">':'')+'</div>';
       if(c.hook) h+='<div><div style="'+LBL+'">Câu mở của bạn, đúng khuôn</div><div style="white-space:pre-line;font-size:16px;font-weight:700;background:#fff;border-left:4px solid var(--brand);border-radius:8px;padding:8px 12px;margin-top:4px">'+esc(c.hook)+'</div></div>';
       h+='</div>'; // Cách làm chỉ hiện ở tab Hôm nay (Quỳnh 03/12), lịch chỉ ghi dạng
       if(m){ if(m.diem_thang) h+='<div style="'+LBL+'">Điểm thắng phải giữ</div><div style="font-size:15px;font-weight:600;margin-top:2px">'+esc(m.diem_thang)+'</div>';
