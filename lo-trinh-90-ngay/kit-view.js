@@ -157,16 +157,22 @@
   // ô nhân bản tự động: 5 bản lấy từ ô gốc (không lưu lại để bảng nhẹ)
   function noiBan(TN){ if(!TN||!TN.o) return; TN.o.forEach(function(row){ row.forEach(function(c){ if(c&&c.ban_tu&&!c.ban){ var r=TN.slots.indexOf(c.ban_tu.gio), g=r>=0&&TN.o[r]&&TN.o[r][c.ban_tu.i]; if(g&&g.ban) Object.defineProperty(c,'ban',{value:g.ban,enumerable:false,configurable:true}); } }); }); }
   function themKhung(nd, n, colOk, tenNgay){
-    var TN=nd.tuan_nay, sl=TN.slots.slice(), them=[];
+    var TN=nd.tuan_nay;
+    // khung do trang tự thêm lần trước (toàn ô tu_dong) thì bỏ đi rồi tạo lại theo số bài mới
+    var giu=TN.slots.map(function(g,r){ return !(TN.o[r]||[]).every(function(c){ return !c||c.tu_dong; }); });
+    TN.o=TN.o.filter(function(_,r){ return giu[r]; }); TN.slots=TN.slots.filter(function(_,r){ return giu[r]; });
+    var sl=TN.slots.slice(), them=[];
     for(var k=0;k<GIO_THEM.length&&sl.length+them.length<n;k++){ var g=GIO_THEM[k], m=phut(g); if(sl.concat(them).every(function(x){ return Math.abs(phut(x)-m)>=30; })) them.push(g); }
-    if(!them.length) return 0;
+    if(!them.length){ TN.uu_tien=(TN.uu_tien||sl).filter(function(g){ return sl.indexOf(g)>=0; }); return 0; }
     var all=sl.concat(them).sort(function(a,b){ return phut(a)-phut(b); }), rowOf={}; sl.forEach(function(g,r){ rowOf[g]=TN.o[r]; });
-    var dung={};
+    var dung={}, daDat={};
     them.forEach(function(g){ var h=phut(g)/60, kieu=h<12?'sang':(h>=19?'toi':null), row=[];
       for(var i=0;i<7;i++){ if(!colOk(i)){ row.push(null); continue; }
         // nguồn: bài không phải Reel, ưu tiên ngày trước đó (nhân bản sau bài gốc), mỗi bài gốc tối đa 2 lần
-        var nguon=[]; sl.forEach(function(gg,r){ for(var j=0;j<7;j++){ var c=TN.o[r][j]; if(c&&!/reel/i.test(c.dang||'')&&!c.ban_tu&&(c.ban||[]).length&&(dung[gg+'|'+j]||0)<2) nguon.push({g:gg,j:j,c:c,d:(j<i?0:(j===i?1:2))*10+Math.abs(i-j-2)}); } });
-        nguon.sort(function(a,b){ return a.d-b.d; }); var ng=nguon[0]; if(!ng){ row.push(null); continue; } dung[ng.g+'|'+ng.j]=(dung[ng.g+'|'+ng.j]||0)+1;
+        // mỗi bài gốc ưu tiên nhân bản 1 lần; không để cùng chủ đề lặp ở cùng ngày hoặc 2 ngày liền nhau (Quỳnh thấy lặp 03/12)
+        var gan={}; [i-1,i,i+1].forEach(function(x){ (daDat[x]||[]).forEach(function(t){ gan[t]=1; }); sl.forEach(function(gg,r){ var c0=TN.o[r]&&TN.o[r][x]; if(c0&&x>=0&&x<7&&colOk(x)) gan[c0.chude]=1; }); });
+        var nguon=[]; for(var lan=0;lan<2&&!nguon.length;lan++) sl.forEach(function(gg,r){ for(var j=0;j<7;j++){ var c=TN.o[r][j]; if(c&&!/reel/i.test(c.dang||'')&&!c.ban_tu&&(c.ban||[]).length&&(dung[gg+'|'+j]||0)<2&&(lan||!gan[c.chude])) nguon.push({g:gg,j:j,c:c,d:(dung[gg+'|'+j]||0)*100+(j<i?0:(j===i?1:2))*10+Math.abs(i-j-2)}); } });
+        nguon.sort(function(a,b){ return a.d-b.d; }); var ng=nguon[0]; if(!ng){ row.push(null); continue; } dung[ng.g+'|'+ng.j]=(dung[ng.g+'|'+ng.j]||0)+1; (daDat[i]=daDat[i]||[]).push(ng.c.chude);
         var loai=kieu||(/nền màu|chữ/i.test(ng.c.dang)?'anh':'nen'), dang={sang:'Reel',anh:'Ảnh',nen:'Chữ nền màu',toi:'Reel ngồi nói'}[loai];
         row.push({dang:dang,nganh:ng.c.nganh,loai:ng.c.loai,chude:ng.c.chude,mau:ng.c.mau,hook:ng.c.hook,lam:LAM_NB[loai],ban_tu:{gio:ng.g,i:ng.j},tu_dong:true,nhan_ban_tu:tenNgay(ng.j)+' '+ng.g+': '+cauMo(ng.c.ban[0].noi_dung)}); }
       rowOf[g]=row; });
@@ -293,7 +299,7 @@
       plan.innerHTML=h+'</div></div>'+(MAU.length?'<div class="kvmo" style="margin:8px 0 0">Bấm vào một ô để xem câu mở và bố cục bài.</div>':'');
       plan.appendChild(det);
       var selB=plan.querySelector('.kvsobai'); if(selB) selB.onchange=function(){ var v=+selB.value, src=(CTX.pages['lich']&&CTX.pages['lich'].data)||D, nd=JSON.parse(JSON.stringify(src)); nd.so_bai_ngay=v; selB.disabled=true;
-        if(v>nd.tuan_nay.slots.length) themKhung(nd, v, colShow, function(j){ var d=colDate(j); return DAYS[j]+' '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); });
+        themKhung(nd, v, colShow, function(j){ var d=colDate(j); return DAYS[j]+' '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); });
         pushLich(nd,function(err){ if(err){ selB.disabled=false; plan.querySelector('.kvsobaimsg').textContent=err; return; } if(CTX.go) CTX.go('lich'); }); };
       if(false){ var lb=plan.querySelector('.kvlenhsb'), cmd='/hieukenh-3-hom-nay đổi số bài mỗi ngày thành '+nBai;
         lb.innerHTML='<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:0 0 10px"><b>Bạn chọn '+nBai+' bài mỗi ngày, lịch tuần này mới có '+soKhung+' khung giờ.</b> Copy câu lệnh dưới đây, dán vào Claude (thư mục bộ kit), Claude thêm khung giờ và viết bài cho đủ, xong tải lại trang này.<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code class="kvcmd" style="font-size:14.5px;background:#fff;border-radius:8px;padding:6px 10px;user-select:all"></code><button type="button" class="kvx kvcopy">Copy</button></div></div>';
