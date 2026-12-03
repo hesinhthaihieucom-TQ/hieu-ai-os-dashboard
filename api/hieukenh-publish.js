@@ -84,7 +84,7 @@ async function checkAccess(user) {
   return { ok: false, ref };
 }
 
-module.exports = async (req, res) => {
+const handler = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.status(405).json({ error: 'Chỉ nhận POST.' }); return; }
 
@@ -150,3 +150,6 @@ module.exports = async (req, res) => {
 
   res.status(200).json({ ok: true, slug: site.slug, url: SITE_ORIGIN + site.slug + '/', saved: keys });
 };
+module.exports = handler;
+// dùng chung cho api/hieukenh-media.js (tải ảnh/video bài đăng), để quyền đọc ghi file khớp đúng quyền đẩy bảng
+module.exports.checkAccess = checkAccess;
