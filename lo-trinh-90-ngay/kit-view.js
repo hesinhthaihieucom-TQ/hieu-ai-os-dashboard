@@ -160,6 +160,7 @@
     var TN=nd.tuan_nay;
     // khung do trang tự thêm lần trước (toàn ô tu_dong) thì bỏ đi rồi tạo lại theo số bài mới
     var giu=TN.slots.map(function(g,r){ return !(TN.o[r]||[]).every(function(c){ return !c||c.tu_dong; }); });
+    TN.o.forEach(function(row,r){ if(!giu[r]) (row||[]).forEach(function(c){ if(c&&!c.ban_tu){ delete c.tu_dong; (TN.du_phong=TN.du_phong||[]).push(c); } }); });
     TN.o=TN.o.filter(function(_,r){ return giu[r]; }); TN.slots=TN.slots.filter(function(_,r){ return giu[r]; });
     var sl=TN.slots.slice(), them=[];
     for(var k=0;k<GIO_THEM.length&&sl.length+them.length<n;k++){ var g=GIO_THEM[k], m=phut(g); if(sl.concat(them).every(function(x){ return Math.abs(phut(x)-m)>=30; })) them.push(g); }
@@ -171,7 +172,18 @@
         // nguồn: bài không phải Reel, ưu tiên ngày trước đó (nhân bản sau bài gốc), mỗi bài gốc tối đa 2 lần
         // mỗi bài gốc ưu tiên nhân bản 1 lần; không để cùng chủ đề lặp ở cùng ngày hoặc 2 ngày liền nhau (Quỳnh thấy lặp 03/12)
         var gan={}; [i-1,i,i+1].forEach(function(x){ (daDat[x]||[]).forEach(function(t){ gan[t]=1; }); sl.forEach(function(gg,r){ var c0=TN.o[r]&&TN.o[r][x]; if(c0&&x>=0&&x<7&&colOk(x)) gan[c0.chude]=1; }); });
-        var nguon=[]; for(var lan=0;lan<2&&!nguon.length;lan++) sl.forEach(function(gg,r){ for(var j=0;j<7;j++){ var c=TN.o[r][j]; if(c&&!/reel/i.test(c.dang||'')&&!c.ban_tu&&(c.ban||[]).length&&(dung[gg+'|'+j]||0)<2&&(lan||!gan[c.chude])) nguon.push({g:gg,j:j,c:c,d:(dung[gg+'|'+j]||0)*100+(j<i?0:(j===i?1:2))*10+Math.abs(i-j-2)}); } });
+        // 1) bài dự phòng còn chưa dùng (bài mới hẳn, hợp khung giờ) -> đặt thẳng vào
+        var dpk=-1; (TN.du_phong||[]).some(function(dp,k){ if(dp&&(dp.ban||[]).length&&!gan[dp.chude]&&hopKhung(dp,g)){ dpk=k; return true; } });
+        if(dpk>=0){ var dp=TN.du_phong.splice(dpk,1)[0]; dp.tu_dong=true; row.push(dp); (daDat[i]=daDat[i]||[]).push(dp.chude); continue; }
+        // 2) nhân bản: bài chưa nhân bản lần nào trước, Reel cũng được nhân bản sang chữ/ảnh ở khung chiều; chỉ khi thiếu hẳn mới cho lặp
+        var chieu=!kieu, nguon=[];
+        for(var lan=0;lan<4&&!nguon.length;lan++) sl.forEach(function(gg,r){ for(var j=0;j<7;j++){ var c=TN.o[r][j], n=dung[gg+'|'+j]||0, reel=c&&/reel/i.test(c.dang||'');
+          if(!c||c.ban_tu||!(c.ban||[]).length) continue;
+          if(lan===0&&(reel||n||gan[c.chude])) continue;
+          if(lan===1&&(n||gan[c.chude]||(reel&&!chieu))) continue;
+          if(lan===2&&(n>=2||gan[c.chude]||reel)) continue;
+          if(lan===3&&(n>=2||(reel&&!chieu))) continue;
+          nguon.push({g:gg,j:j,c:c,d:n*100+(j<i?0:(j===i?1:2))*10+Math.abs(i-j-2)}); } });
         nguon.sort(function(a,b){ return a.d-b.d; }); var ng=nguon[0]; if(!ng){ row.push(null); continue; } dung[ng.g+'|'+ng.j]=(dung[ng.g+'|'+ng.j]||0)+1; (daDat[i]=daDat[i]||[]).push(ng.c.chude);
         var loai=kieu||(/nền màu|chữ/i.test(ng.c.dang)?'anh':'nen'), dang={sang:'Reel',anh:'Ảnh',nen:'Chữ nền màu',toi:'Reel ngồi nói'}[loai];
         row.push({dang:dang,nganh:ng.c.nganh,loai:ng.c.loai,chude:ng.c.chude,mau:ng.c.mau,hook:ng.c.hook,lam:LAM_NB[loai],ban_tu:{gio:ng.g,i:ng.j},tu_dong:true,nhan_ban_tu:tenNgay(ng.j)+' '+ng.g+': '+cauMo(ng.c.ban[0].noi_dung)}); }
