@@ -160,14 +160,14 @@
     var cur=(CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]};
     var hn=JSON.parse(JSON.stringify(cur)); hn.da_chon=(hn.da_chon||[]).filter(function(x){ return !(x.ngay===entry.ngay&&x.gio===entry.gio); }); hn.da_chon.push(entry);
     hn.da_chon.sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); });
-    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'hom-nay':hn}})})
+    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'hom-nay':hn}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
   }
   // Đổi bài ngay trên lịch (Quỳnh 03/12): học viên không ưng bài gợi ý thì bấm đổi, lấy bài dự phòng lệnh 2 viết sẵn
   function pushLich(nd, done){
     var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
-    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'lich':nd}})})
+    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'lich':nd}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['lich']={data:nd,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
   }
@@ -360,7 +360,7 @@
         pushLich(nd,function(err){ if(err){ if(bn) bn.textContent=err; return; }
           function xong(){ CTX.keoMsg='✓ Đã đổi chỗ '+DAYS[a.i]+' '+esc(ga)+' ↔ '+DAYS[b.i]+' '+esc(gb)+'.'+(luuY.length?' Lưu ý: '+esc(luuY.join('; '))+'. Vẫn giữ theo ý bạn, muốn trả lại thì kéo về chỗ cũ.':''); CTX.moO=ca?{r:b.r,i:b.i}:null; if(CTX.go) CTX.go('lich'); }
           if(!doi){ xong(); return; } hn.da_chon.sort(function(x,y){ return x.ngay===y.ngay?gioSo(x.gio)-gioSo(y.gio):(x.ngay<y.ngay?-1:1); });
-          var tok=sbToken(); fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'hom-nay':hn}})}).then(function(r){ if(r.ok) CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; xong(); },xong); }); }
+          var tok=sbToken(); fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'hom-nay':hn}})}).then(function(r){ if(r.ok) CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; xong(); },xong); }); }
       var keoTu=null;
       Array.prototype.forEach.call(plan.querySelectorAll('.kvcell[data-r]'),function(e){ var me={r:+e.getAttribute('data-r'),i:+e.getAttribute('data-i')};
         if(e.getAttribute('draggable')) e.addEventListener('dragstart',function(ev){ keoTu=me; e.style.opacity='.45'; try{ ev.dataTransfer.effectAllowed='move'; ev.dataTransfer.setData('text/plain',me.r+','+me.i); }catch(x){} });
@@ -414,13 +414,13 @@
   function savePicks(list, done){
     var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
     var hn=JSON.parse(JSON.stringify((CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]})); hn.da_chon=list;
-    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'hom-nay':hn}})})
+    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'hom-nay':hn}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
   }
   function saveHN(fn, done){ var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
     var hn=JSON.parse(JSON.stringify((CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]})); fn(hn);
-    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'hom-nay':hn}})})
+    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'hom-nay':hn}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); }); }
   function media(body){ var tok=sbToken(); if(!tok) return Promise.reject(new Error('Phiên đăng nhập hết hạn, tải lại trang.'));
@@ -556,7 +556,7 @@
       .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
       .then(function(j){ var moi=j&&j.pages&&j.pages['duyet-dang']&&j.pages['duyet-dang'].data; var data=moi||(CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data); if(!data){ done('Chưa có bảng duyệt.'); return; }
         apply(data);
-        fetch(base+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'duyet-dang':data}})})
+        fetch(base+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'duyet-dang':data}})})
           .then(function(r){ return r.json().then(function(x){ return {ok:r.ok,j:x}; }); })
           .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['duyet-dang']={data:data,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); }); }); }
   function khoaDong(r){ var o={}; Object.keys(r).forEach(function(k){ if(k!=='tt'&&k!=='tl') o[k]=r[k]; }); return JSON.stringify(o); }

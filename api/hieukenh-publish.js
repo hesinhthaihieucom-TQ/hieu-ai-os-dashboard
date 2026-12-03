@@ -107,6 +107,8 @@ const handler = async (req, res) => {
     return;
   }
 
+  // Trang luôn gửi kèm slug đang xem (03/12: admin mở trang chị Hạnh, bấm trên trang thì lịch chị Hạnh bị lưu đè vào trang của Quỳnh).
+  // Slug là trang của chính người gửi thì đi đường thường; slug của người khác thì chỉ admin được ghi, ghi vào đúng học viên đó.
   // Admin sửa hộ trang của học viên (Quỳnh 03/12: "sửa luôn lịch tuần của chị Hạnh" khi không vào được máy học viên).
   // Chỉ admin; ghi vào user của slug đó, không tạo trang mới, không đổi tên trang.
   let target = user, siteHo = null;
@@ -114,11 +116,11 @@ const handler = async (req, res) => {
     const email = String(user.email || '').toLowerCase();
     let laAdmin = OWNER_EMAILS.includes(email);
     if (!laAdmin) { const ra = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=role`); const pa = (ra.ok ? await ra.json() : [])[0]; laAdmin = !!(pa && pa.role === 'admin'); }
-    if (!laAdmin) { res.status(403).json({ error: 'Chỉ admin mới sửa hộ trang học viên.' }); return; }
     const rs = await supabaseAdmin(`hieukenh_sites?slug=eq.${encodeURIComponent(String(body.slug))}&select=user_id,slug,ten`);
     siteHo = rs.ok ? (await rs.json())[0] : null;
     if (!siteHo) { res.status(404).json({ error: 'Không tìm thấy trang học viên này.' }); return; }
-    target = { id: siteHo.user_id };
+    if (siteHo.user_id === user.id) siteHo = null; // trang của chính mình: đi đường thường
+    else { if (!laAdmin) { res.status(403).json({ error: 'Chỉ admin mới sửa hộ trang học viên.' }); return; } target = { id: siteHo.user_id }; }
   }
 
   const pagesIn = body.pages && typeof body.pages === 'object' ? body.pages : {};
