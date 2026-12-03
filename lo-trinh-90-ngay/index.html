@@ -893,7 +893,7 @@ body{ background:#F9FAFB; }
     var host = $('kit'); host.classList.remove('hide');
     var go = function(){ window.KitView.render(host, d, { logout:function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); } }); };
     if(window.KitView){ go(); return; }
-    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261203l2'; sc.onload = go;
+    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261203b1'; sc.onload = go;
     sc.onerror = function(){ showLock('Chưa tải được', 'Không tải được trang bảng. Bạn tải lại trang giúp mình.'); };
     document.head.appendChild(sc);
   }
@@ -908,6 +908,7 @@ body{ background:#F9FAFB; }
       if(!d || !d.access){
         var pre = d && d.name ? d.name + ', ' : '';
         if(d && d.reason === 'khong-phai-cua-ban') showLock('Không phải trang của bạn', 'Trang này là của học viên khác. Hãy mở đúng link riêng của bạn (đăng nhập bằng tài khoản của bạn rồi vào /lotrinh90ngay/ để tự chuyển tới trang của mình).');
+        else if(d && d.reason === 'chua-mua') showLock('Chưa mở bộ kit', pre + 'tài khoản này chưa được mở bộ kit Xây Kênh Viral Tự Động. Nếu bạn đã chuyển khoản, hãy chắc là đang đăng nhập đúng email đã đăng ký, hoặc nhắn Zalo 0866 849 193 để được mở.');
         else if(d && d.reason === 'link') showLock('Link chưa đúng', 'Link này không dành cho tài khoản nào. Hãy mở đúng link riêng được gửi cho bạn, hoặc nhắn Zalo để được cấp.');
         else showLock('Đã khoá', pre + 'tài khoản này chưa được mở lộ trình. Lộ trình nằm trong khoá Huấn Luyện 1:1 và chỉ mở cho học viên đã đăng ký.');
         return;

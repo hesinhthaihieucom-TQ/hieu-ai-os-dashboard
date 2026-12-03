@@ -26,6 +26,11 @@ const FILES = ['data.js', 'frames.js', 'guides.js'];
 // Chỉ chủ trang và admin xem được. Admin ở đây = email chị Quỳnh hoặc profiles.role='admin'. KHÔNG dùng OWNER_EMAILS
 // ở trên làm admin, vì danh sách đó có cả email học viên 1:1 (Hạnh) và sẽ cho họ xem trang của người khác.
 const KIT_ADMIN_EMAILS = ['ruby.tuquynh911@gmail.com'];
+// Link tải bộ kit đặt trong biến Vercel HIEUKENH_KIT_URL (kho mã công khai, bộ kit là sản phẩm trả phí). Chưa đặt thì trang
+// bảo học viên nhắn Zalo để nhận.
+const KIT_DL = process.env.HIEUKENH_KIT_URL || '';
+const KIT_ZALO = 'https://zalo.me/0866849193';
+const { checkAccess } = require('./hieukenh-publish');
 
 async function serveKit(res, user, slug) {
   const email = String(user.email || '').toLowerCase();
@@ -40,7 +45,16 @@ async function serveKit(res, user, slug) {
     const mine = await supabaseAdmin(`hieukenh_sites?user_id=eq.${encodeURIComponent(user.id)}&select=slug`);
     const row = mine.ok ? (await mine.json())[0] : null;
     if (row) { res.status(200).json({ ok: true, access: true, mode: 'redirect', slug: row.slug }); return; }
-    res.status(200).json({ ok: true, access: false, reason: 'link' }); return;
+    // Người vừa mua bộ kit, chưa chạy lệnh nào nên chưa có trang riêng: vẫn cho vào, hiện tab "Bắt đầu" hướng dẫn cài
+    // (Quỳnh 03/12: mua xong là có tài khoản vào trang này ngay, tự cài theo hướng dẫn giống khoá Edit Video AI)
+    const acc = isAdmin ? { ok: true } : await checkAccess(user);
+    if (acc && acc.ok) {
+      const nr = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=full_name`);
+      const np = nr.ok ? (await nr.json())[0] : null;
+      const ten = (np && np.full_name) || String(user.email || '').split('@')[0];
+      res.status(200).json({ ok: true, access: true, mode: 'kit', name: ten, pages: {}, kitUrl: KIT_DL, zalo: KIT_ZALO }); return;
+    }
+    res.status(200).json({ ok: true, access: false, reason: 'chua-mua' }); return;
   }
   const sr = await supabaseAdmin(`hieukenh_sites?slug=eq.${encodeURIComponent(slug)}&select=user_id,ten`);
   const site = sr.ok ? (await sr.json())[0] : null;
@@ -50,7 +64,7 @@ async function serveKit(res, user, slug) {
   const rows = pr.ok ? await pr.json() : [];
   const pages = {};
   rows.forEach(r => { pages[r.page_key] = { data: r.data, updated_at: r.updated_at }; });
-  res.status(200).json({ ok: true, access: true, mode: 'kit', name: site.ten, pages });
+  res.status(200).json({ ok: true, access: true, mode: 'kit', name: site.ten, pages, kitUrl: KIT_DL, zalo: KIT_ZALO });
 }
 
 module.exports = async (req, res) => {

@@ -5,6 +5,8 @@
   var TABS = [
     // Tên và thứ tự tab đổi 03/12 (Quỳnh): theo đúng thứ tự lệnh 1-7. Tab Bình luận tách khỏi Duyệt & đăng nhưng vẫn đọc
     // chung bảng duyet-dang (các mục tiêu đề "Bình luận: ..."), để khỏi thêm khoá bảng mới phải chạy lại SQL.
+    // Tab Bắt đầu luôn có, không cần dữ liệu: hướng dẫn tự cài bộ kit cho người mới mua (Quỳnh 03/12, giống khoá Edit Video AI)
+    { key:'bat-dau',    ten:'🚀 Bắt đầu', tinh:true },
     { key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
     { key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
     { key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
@@ -68,6 +70,9 @@
   '#kit .hnrow{display:grid;grid-template-columns:70px 1.1fr 1.3fr 1.2fr 96px;gap:12px;align-items:center;padding:12px 14px}#kit .hnhead{background:var(--soft);font-weight:800;font-size:13px;color:#9A3412;text-transform:uppercase;letter-spacing:.04em;padding:8px 14px}#kit .hngio{font-size:20px;font-weight:800;color:var(--brand)}#kit .hntag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-bottom:4px}#kit .hncd{font-weight:800;font-size:16.5px;line-height:1.3}#kit .hndg{font-size:13px;color:var(--mute);font-weight:600}#kit .hnnums{font-size:13px;color:var(--mute);margin-top:2px}#kit .hnnums b{color:var(--ink)}#kit .hnct{font-size:14.5px;font-weight:600}#kit .hnbody{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;padding:4px 0 14px}#kit .hnbox{background:#FFFBF5;border:1px solid #FFEBD6;border-radius:14px;padding:10px 12px}#kit .hnbox h5{margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#9A3412}#kit .hnbox ul{margin:0;padding-left:18px;font-size:14.5px}#kit .hntxt{white-space:pre-wrap;font-size:15px}#kit .hnbtn{font:inherit;font-weight:800;font-size:13.5px;color:#fff;background:var(--brand);border:0;border-radius:999px;padding:5px 14px;cursor:pointer;margin-top:8px}#kit .hnscore{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700}#kit .hnscore span{background:#ECFDF5;color:#166534;border-radius:999px;padding:2px 10px}#kit .hndone .hncd,#kit .hndone .hnct{text-decoration:line-through;opacity:.55}'+
   '@media(max-width:860px){#kit .kvhero{grid-template-columns:1fr}#kit .hnrow{grid-template-columns:1fr 1fr;row-gap:8px}#kit .hnhead{display:none}#kit .hnbody{grid-template-columns:1fr}#kit .kvh h1{font-size:23px}}';
 
+  CSS+='#kit .kvbd{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px;border-top:1px solid var(--line,#F3D9C4)}#kit .kvbd:first-child{border-top:0}'+
+  '#kit .kvbdt{width:36px;height:36px;border-radius:50%;border:2px solid #EA580C;background:#fff;color:#EA580C;font-weight:800;font-size:15px;cursor:pointer}#kit .kvbd.xong .kvbdt{background:#16A34A;border-color:#16A34A;color:#fff}#kit .kvbd.xong .lkt{color:#15803D}'+
+  '#kit .lkc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 150px}@media(max-width:700px){#kit .lkr.lkc{grid-template-columns:1fr}#kit .lkc .kvmo{text-align:left!important}}';
   // Link & câu mời dạng danh sách dòng gọn (Quỳnh 03/12 chê thẻ to, link dài lộn xộn): mỗi món 1 dòng, link rút ngắn 1 dòng
   CSS+='#kit .lkg{margin:18px 0 8px;font-size:17px;font-weight:800}#kit .lkg span{font-weight:600;color:var(--mute);font-size:14px}'+
   '#kit .lkls{border:1px solid var(--line,#F3D9C4);border-radius:14px;background:#fff;overflow:hidden}'+
@@ -582,24 +587,55 @@
     if((D.thieu||[]).length){ var dt=el('details'); dt.innerHTML='<summary>Còn thiếu ('+D.thieu.length+')</summary><ul style="margin:6px 0 0;padding-left:20px;font-size:14.5px">'+D.thieu.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'; root.appendChild(dt); }
   }
 
-  var RENDER = { 'ho-so':renderBang, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
+  function renderBatDau(root){
+    var LS='kv-batdau', tick={}; try{ tick=JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){}
+    var kit=CTX.kitUrl, zalo=CTX.zalo||'https://zalo.me/0866849193';
+    var CAU='Mình vừa mở bộ kit Xây Kênh Viral Tự Động. Bạn đọc CAI_DAT.md và CLAUDE.md, kiểm tra giúp mình Claude trong Chrome đã kết nối chưa, cài các công cụ máy mình còn thiếu (để chép lời video), rồi bắt đầu lệnh /hieukenh-1-phan-tich-kenh cho mình.';
+    var B=[
+      ['may','🖥️','Cài Claude trên MÁY TÍNH và dùng gói Pro','Vào <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>, tải bản cho máy tính (Mac hoặc Windows, không phải điện thoại), đăng nhập rồi nâng gói Pro (khoảng 20 USD/tháng).'],
+      ['chrome','🌐','Cài Claude vào Chrome, đăng nhập Facebook','Mở <a href="https://chromewebstore.google.com/search/Claude" target="_blank" rel="noopener">Chrome Web Store</a>, tìm "Claude" của Anthropic, bấm <b>Add to Chrome</b>. Trong Chrome đó, đăng nhập Facebook của bạn và đăng nhập trang này. Claude chỉ đọc Facebook, không tự đăng gì khi bạn chưa duyệt.'],
+      ['kit','📦','Tải bộ kit và giải nén',(kit?'<a class="hnbtn" style="display:inline-block;margin:4px 0 6px;text-decoration:none" href="'+esc(safeUrl(kit))+'" target="_blank" rel="noopener">📦 Tải bộ kit</a><br>':'Nhắn <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a> để nhận file bộ kit.<br>')+'Giải nén ra một thư mục, ví dụ trong Documents, giữ tên <b>Hieu_de_Xay_Kenh</b>.'],
+      ['mo','📂','Mở bộ kit trong Claude','Mở app Claude, chọn <b>Code</b> (hoặc Cowork), bấm chọn thư mục, chọn đúng thư mục <b>Hieu_de_Xay_Kenh</b> vừa giải nén.'],
+      ['dan','💬','Dán 1 câu để Claude tự cài và bắt đầu','Bấm chép câu dưới đây, dán vào ô chat của Claude rồi gửi. Claude tự kiểm tra và cài phần còn lại, bạn chỉ cần bấm <b>Cho phép</b> khi được hỏi.<div class="kvbdcau"></div>']
+    ];
+    var done=B.filter(function(b){ return tick[b[0]]; }).length;
+    root.appendChild(el('div','kvcard','<h3 style="margin:0 0 4px;font-size:20px">Cài bộ kit (làm 1 lần, khoảng 15 phút)</h3><p class="kvmo" style="margin:0">Cần máy tính Mac hoặc Windows. Xong bước nào bấm ô tròn để đánh dấu. Đã làm <b class="kvbdn">'+done+'/'+B.length+'</b> bước.</p>'));
+    var ls=el('div','lkls'); ls.style.marginTop='12px';
+    B.forEach(function(b,i){ var r=el('div','kvbd'+(tick[b[0]]?' xong':''));
+      r.innerHTML='<button type="button" class="kvbdt" title="Đánh dấu đã làm">'+(tick[b[0]]?'✓':(i+1))+'</button><div><div class="lkt">'+b[1]+' '+esc(b[2])+'</div><div style="font-size:15px;margin-top:4px;line-height:1.55">'+b[3]+'</div></div>';
+      r.querySelector('.kvbdt').onclick=function(){ tick[b[0]]=!tick[b[0]]; try{ localStorage.setItem(LS,JSON.stringify(tick)); }catch(e){} root.innerHTML=''; renderBatDau(root); };
+      var c=r.querySelector('.kvbdcau'); if(c){ var t=el('div','lkx'); t.style.display='block'; t.style.margin='8px 0 6px'; t.textContent=CAU; var bt=el('button','hnbtn','📋 Chép câu cài đặt'); bt.type='button'; bt.onclick=function(){ copyBtn(bt,CAU,t); }; c.appendChild(t); c.appendChild(bt); }
+      ls.appendChild(r); });
+    root.appendChild(ls);
+    var L=[['Làm 1 lần đầu',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm ngách, 12 kênh nên theo dõi và giờ đăng riêng.','Hồ sơ kênh'],['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng theo tuần kèm giờ vàng.','Lịch đăng tuần'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời']]],
+      ['Mỗi ngày',[['/hieukenh-4-hom-nay','Bài cần đăng hôm nay, viết sẵn theo bài viral cùng chủ đề.','Bài hôm nay'],['/hieukenh-5-dang-va-tuong-tac','Bạn duyệt trên trang này, Claude đăng giúp.','Duyệt & đăng'],['/hieukenh-7-binh-luan','Soạn trả lời bình luận, lọc người hỏi mua.','Bình luận']]],
+      ['Mỗi tuần',[['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh lịch và giờ đăng.','Báo cáo tuần']]]];
+    root.appendChild(el('h3','', 'Sau khi cài: gõ lệnh theo thứ tự này')); root.lastChild.style.cssText='margin:22px 0 4px;font-size:18px';
+    root.appendChild(el('p','kvmo','Gõ <b>/hieukenh</b> trong Claude để thấy menu. Mỗi lệnh xong, kết quả tự hiện ở tab tương ứng trên trang này.'));
+    L.forEach(function(g){ root.appendChild(el('div','lkg',esc(g[0]))); var l2=el('div','lkls'); g[1].forEach(function(x){ var r=el('div','lkr lkc');
+      r.innerHTML='<div class="lkt" style="font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all">'+esc(x[0])+'</div><div style="font-size:14.5px">'+esc(x[1])+'</div><div class="kvmo" style="text-align:right">→ tab '+esc(x[2])+'</div>'; l2.appendChild(r); }); root.appendChild(l2); });
+    root.appendChild(el('p','kvmo','Kẹt ở bước nào, chụp màn hình gửi <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a>. Tick các bước lưu trên trình duyệt này.'));
+  }
+
+  var RENDER = { 'bat-dau':renderBatDau, 'ho-so':renderBang, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
   /* d = { name, pages:{ key:{ data, updated_at } } } ; opts = { logout:fn } */
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
-    var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={pages:pages,name:name};
+    var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||''};
     // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
     var head=el('div','kvh','<h1>Xây Kênh Viral Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     var out=el('button','kvx','Thoát'); out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong bộ kit Hiểu để Xây Kênh cập nhật sau mỗi lần bạn chạy lệnh.'));
     var tabsEl=el('div','kvtabs'), body=el('div'); host.appendChild(tabsEl); host.appendChild(body);
-    var first=TABS.filter(function(t){return pages[t.src||t.key];})[0]; var cur=(first||TABS[0]).key;
+    var first=TABS.filter(function(t){return !t.tinh&&pages[t.src||t.key];})[0]||TABS[0]; var cur=(first||TABS[0]).key;
     try{ var h=(location.hash||'').replace('#',''); if(TABS.some(function(t){return t.key===h;})) cur=h; }catch(e){}
     function show(){
       tabsEl.innerHTML=''; TABS.forEach(function(t){ var b=el('button','kvtab'+(t.key===cur?' on':''),esc(t.ten)); b.type='button'; b.onclick=function(){ cur=t.key; try{ history.replaceState(null,'','#'+cur); }catch(e){} show(); }; tabsEl.appendChild(b); });
       body.innerHTML=''; var t=TABS.filter(function(x){return x.key===cur;})[0], p=pages[t.src||cur];
+      if(t.tinh){ try{ RENDER[cur](body); }catch(e){ if(window.console) console.error(e); } return; }
       if(!p||!p.data){ body.appendChild(el('div','kvcard kvempty','<b>Chưa có dữ liệu cho mục này.</b><br>Trong Claude, chạy lệnh <code>'+esc(t.lenh)+'</code>, bảng sẽ tự cập nhật ở đây.')); return; }
       body.appendChild(el('div','kvmo','Cập nhật lần cuối: '+esc(ago(p.updated_at))));
       try{ RENDER[cur](body, p.data); }catch(e){ body.appendChild(el('div','kvcard kvempty','Không hiển thị được dữ liệu của mục này. Chạy lại lệnh <code>'+esc(t.lenh)+'</code>.')); if(window.console) console.error(e); }
