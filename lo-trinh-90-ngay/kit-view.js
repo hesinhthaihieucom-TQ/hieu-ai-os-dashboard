@@ -513,8 +513,8 @@
       h+='<div class="hncd" style="margin:6px 0 2px">'+esc(pk?cauMo(pk.noi_dung):(x.chude||''))+'</div>'+(pk&&pk.mau?'<div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(pk.mau)+'</div>':'');
       // bài không ghi ngách thì mượn ngách của bài khác cùng ngày (03/12: 2 bài Chữ thuần của chị Hạnh không có ngách)
       var ngDu=(baiHom.concat(DC).filter(function(y){ return y&&y.nganh; })[0]||{}).nganh;
-      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0;
-      h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'');
+      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0&&!/nền màu/i.test(x.dang||''), CT=x.cmt_tiep||(b&&b.cmt_tiep)||'';
+      h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+(CT?'<div style="margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">💬 Bình luận đọc tiếp (đăng ngay sau bài)</b><button class="kvx hnctb" type="button" style="margin:0">Chép bình luận</button></div><div class="hnctx" style="white-space:pre-line;font-size:14.5px;margin-top:4px"></div></div>':'')+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'');
       h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>';
       h+='<div class="hntep" style="margin-top:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:10px 12px"></div>';
       var LKS=(x.links&&x.links.length?x.links:(b&&b.links)||[]).filter(function(l){ return l&&l.moi; });
@@ -524,6 +524,8 @@
       c.innerHTML=h; var tx=c.querySelector('.hntxt'); tx.textContent=x.noi_dung||''; thuGon(tx);
       // Sao chép bài kèm luôn hashtag ở cuối, học viên dán một lần là đủ
       c.querySelector('.hncp').onclick=function(){ copyBtn(this, (x.noi_dung||'')+(coHT?'\n\n'+HT:''), tx); };
+      // Chữ thuần chỉ 5-7 dòng, phần sau đăng ở bình luận đầu (Quỳnh 03/12)
+      var cx=c.querySelector('.hnctx'); if(cx){ cx.textContent=CT; c.querySelector('.hnctb').onclick=function(){ copyBtn(this, CT, cx); }; }
       var hx=c.querySelector('.hnhtx'); if(hx){ hx.textContent=HT; c.querySelector('.hnhtb').onclick=function(){ copyBtn(this, HT, hx); }; }
       var lktx=c.querySelectorAll('.hnlktx'); LKS.forEach(function(l,k){ if(lktx[k]) lktx[k].textContent=l.moi; });
       Array.prototype.forEach.call(c.querySelectorAll('.hnlk'),function(bt){ var k=+bt.getAttribute('data-k'); bt.onclick=function(){ copyBtn(bt, LKS[k].moi, lktx[k]); }; });
