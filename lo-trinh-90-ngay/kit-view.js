@@ -465,6 +465,11 @@
     if(dn>today){ var LT0=CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay, coO=false;
       if(LT0&&LT0.o&&LT0.thu_hai){ var c0=Math.round((new Date(today+'T00:00:00')-new Date(LT0.thu_hai+'T00:00:00'))/864e5); if(c0>=0&&c0<7) (LT0.o||[]).forEach(function(r){ var c=r&&r[c0]; if(c&&(c.ban||[]).length) coO=true; }); }
       if(!coO&&!DC.some(function(x){ return x.ngay===today; })){ sapToi=(Math.round((new Date(dn+'T00:00:00')-new Date(today+'T00:00:00'))/864e5)===1)?'Ngày mai':'Sắp tới'; today=dn; now=new Date(dn+'T00:00:00'); } }
+    // Vẽ bài của một ngày. Gọi cho hôm nay, rồi gọi thêm cho ngày mai (Quỳnh 03/12: "cho người ta xem luôn bài ngày mai
+    // để chuẩn bị") — ảnh/video cần quay trước, tải lên trước ở ô từng bài.
+    function boChon(x, btn){ btn.disabled=true; btn.textContent='Đang bỏ...'; savePicks(DC.filter(function(y){ return !(y.ngay===x.ngay&&y.gio===x.gio); }),function(err){ if(err){ btn.disabled=false; btn.textContent='🗑 Bỏ chọn'; alertBox(btn,err); return; } if(CTX.go) CTX.go('hom-nay'); }); }
+    function alertBox(btn,t){ var m=el('div','kvmo',esc(t)); m.style.color='#B91C1C'; btn.parentNode.appendChild(m); }
+    function veNgay(today, now, nhan, chinh){
     var baiHom=(dn===today)?(D.bai||[]):[];
     // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 4 nếu ô đã đổi
     noiBan(CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay);
@@ -485,11 +490,12 @@
     var gios={}; baiHom.forEach(function(b){ gios[b.gio]=1; }); DC.forEach(function(x){ if(x.ngay===today) gios[x.gio]=1; });
     var list=Object.keys(gios).sort(function(a,b){ return gioSo(a)-gioSo(b); });
     var THU=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
-    if(sapToi) root.appendChild(el('p','kvmo','Hôm nay chưa có bài. Claude đã soạn sẵn bài cho '+sapToi.toLowerCase()+', bạn chuẩn bị trước nhé.'));
-    root.appendChild(el('h2','',(sapToi||'Hôm nay')+' '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
-    function boChon(x, btn){ btn.disabled=true; btn.textContent='Đang bỏ...'; savePicks(DC.filter(function(y){ return !(y.ngay===x.ngay&&y.gio===x.gio); }),function(err){ if(err){ btn.disabled=false; btn.textContent='🗑 Bỏ chọn'; alertBox(btn,err); return; } if(CTX.go) CTX.go('hom-nay'); }); }
-    function alertBox(btn,t){ var m=el('div','kvmo',esc(t)); m.style.color='#B91C1C'; btn.parentNode.appendChild(m); }
-    if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
+    if(!chinh&&!list.length) return 0;
+    if(!chinh){ var vc=el('div'); vc.style.cssText='border-top:2px dashed var(--line);margin:22px 0 4px'; root.appendChild(vc); }
+    if(chinh&&sapToi) root.appendChild(el('p','kvmo','Hôm nay chưa có bài. Claude đã soạn sẵn bài cho '+sapToi.toLowerCase()+', bạn chuẩn bị trước nhé.'));
+    root.appendChild(el('h2','',nhan+' '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
+    if(!chinh) root.appendChild(el('p','kvmo','Xem trước để chuẩn bị: quay sẵn video, chụp ảnh, tải lên ở ô từng bài. Muốn đổi bài thì vào tab Lịch đăng tuần.'));
+    else if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
     else root.appendChild(el('p','kvmo','Mỗi giờ một bài. Giờ nào bạn đã chọn ở Lịch thì hiện bài đã chọn; giờ nào chưa chọn thì hiện bài gợi ý. Không ưng thì bấm Bỏ chọn rồi chọn bài khác ở Lịch.'));
     var key='kv_homnay_'+today, done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
     list.forEach(function(g){
@@ -515,13 +521,17 @@
       c.querySelector('input').onchange=function(e){ done[g]=e.target.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(z){} c.classList.toggle('hndone',done[g]); };
       root.appendChild(c);
     });
-    var sau=DC.filter(function(x){ return x.ngay>today; }).sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); });
+    return list.length; }
+    veNgay(today, now, sapToi||'Hôm nay', true);
+    var mai=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1), maiIso=isoL(mai), daVe=today;
+    if(!sapToi&&veNgay(maiIso, mai, 'Ngày mai', false)) daVe=maiIso;
+    var sau=DC.filter(function(x){ return x.ngay>daVe; }).sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); });
     if(sau.length){ var dt=el('details','kvcard'); dt.style.padding='10px 14px'; dt.innerHTML='<summary style="font-weight:800">Bài đã chọn cho những ngày tới ('+sau.length+')</summary>';
       sau.forEach(function(x){ var r=el('div'); r.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 0';
         var nd=x.ngay.split('-'); r.innerHTML='<b style="min-width:120px">'+esc(x.thu||'')+' '+esc(nd[2]+'/'+nd[1])+' · '+esc(x.gio)+'</b><span style="flex:1;min-width:180px">'+esc(String(x.noi_dung||x.chude||'').split('\n')[0])+'</span><button class="kvx" type="button">🗑 Bỏ chọn</button>';
         var bt=r.querySelector('button'); bt.onclick=function(){ boChon(x,bt); }; dt.appendChild(r); });
       root.appendChild(dt); }
-    if(baiHom.length && D.du_phong && D.du_phong.length) root.appendChild(el('p','kvmo','Bài viral dự phòng cho ngày mai: '+D.du_phong.map(function(x){return '<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.kenh)+'</a> ('+esc(x.thich)+' thích, '+esc(x.cong_thuc)+')';}).join(' · ')));
+    if(D.du_phong && D.du_phong.length && dn>=isoL(new Date())) root.appendChild(el('p','kvmo','Bài viral dự phòng cho ngày mai: '+D.du_phong.map(function(x){return '<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.kenh)+'</a> ('+esc(x.thich)+' thích, '+esc(x.cong_thuc)+')';}).join(' · ')));
   }
 
   // Duyệt ngay trên trang (Quỳnh 03/12 hỏi "mục duyệt nằm ở đâu"): bấm Duyệt/Bỏ/Sửa ở từng dòng, lưu thẳng bảng duyet-dang.
