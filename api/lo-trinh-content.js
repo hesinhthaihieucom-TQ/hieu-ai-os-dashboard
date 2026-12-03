@@ -45,13 +45,18 @@ async function kitLink() {
   } catch (e) { return ''; }
 }
 
-async function serveKit(res, user, slug) {
+async function serveKit(res, user, slug, req) {
   const email = String(user.email || '').toLowerCase();
   let isAdmin = KIT_ADMIN_EMAILS.includes(email);
   if (!isAdmin) {
     const pr = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=role`);
     const prof = pr.ok ? (await pr.json())[0] : null;
     isAdmin = !!(prof && prof.role === 'admin');
+  }
+  // Admin xem danh sách trang học viên bộ kit (để mở đúng trang khi học viên báo lỗi)
+  if (isAdmin && String((req && req.query && req.query.ds) || '') === '1') {
+    const all = await supabaseAdmin('hieukenh_sites?select=slug,ten,created_at&order=created_at.desc&limit=200');
+    res.status(200).json({ ok: true, access: false, reason: 'ds', ds: all.ok ? await all.json() : [] }); return;
   }
   if (!slug) {
     // vào /lotrinh90ngay/ không kèm tên: nếu đã có trang riêng thì chuyển tới đúng trang đó
@@ -89,7 +94,7 @@ module.exports = async (req, res) => {
   if (!user) { res.status(401).json({ error: 'Bạn cần đăng nhập.' }); return; }
 
   const name = STUDENTS[slug];
-  if (!name) { await serveKit(res, user, slug); return; }
+  if (!name) { await serveKit(res, user, slug, req); return; }
 
   const email = String(user.email || '').toLowerCase();
   let access = OWNER_EMAILS.includes(email) || String(process.env.LOTRINH_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(email);
