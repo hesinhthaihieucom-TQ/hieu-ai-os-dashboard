@@ -68,6 +68,15 @@
   '#kit .hnrow{display:grid;grid-template-columns:70px 1.1fr 1.3fr 1.2fr 96px;gap:12px;align-items:center;padding:12px 14px}#kit .hnhead{background:var(--soft);font-weight:800;font-size:13px;color:#9A3412;text-transform:uppercase;letter-spacing:.04em;padding:8px 14px}#kit .hngio{font-size:20px;font-weight:800;color:var(--brand)}#kit .hntag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;margin-bottom:4px}#kit .hncd{font-weight:800;font-size:16.5px;line-height:1.3}#kit .hndg{font-size:13px;color:var(--mute);font-weight:600}#kit .hnnums{font-size:13px;color:var(--mute);margin-top:2px}#kit .hnnums b{color:var(--ink)}#kit .hnct{font-size:14.5px;font-weight:600}#kit .hnbody{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;padding:4px 0 14px}#kit .hnbox{background:#FFFBF5;border:1px solid #FFEBD6;border-radius:14px;padding:10px 12px}#kit .hnbox h5{margin:0 0 6px;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:#9A3412}#kit .hnbox ul{margin:0;padding-left:18px;font-size:14.5px}#kit .hntxt{white-space:pre-wrap;font-size:15px}#kit .hnbtn{font:inherit;font-weight:800;font-size:13.5px;color:#fff;background:var(--brand);border:0;border-radius:999px;padding:5px 14px;cursor:pointer;margin-top:8px}#kit .hnscore{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700}#kit .hnscore span{background:#ECFDF5;color:#166534;border-radius:999px;padding:2px 10px}#kit .hndone .hncd,#kit .hndone .hnct{text-decoration:line-through;opacity:.55}'+
   '@media(max-width:860px){#kit .kvhero{grid-template-columns:1fr}#kit .hnrow{grid-template-columns:1fr 1fr;row-gap:8px}#kit .hnhead{display:none}#kit .hnbody{grid-template-columns:1fr}#kit .kvh h1{font-size:23px}}';
 
+  // Link & câu mời dạng danh sách dòng gọn (Quỳnh 03/12 chê thẻ to, link dài lộn xộn): mỗi món 1 dòng, link rút ngắn 1 dòng
+  CSS+='#kit .lkg{margin:18px 0 8px;font-size:17px;font-weight:800}#kit .lkg span{font-weight:600;color:var(--mute);font-size:14px}'+
+  '#kit .lkls{border:1px solid var(--line,#F3D9C4);border-radius:14px;background:#fff;overflow:hidden}'+
+  '#kit .lkr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line,#F3D9C4)}#kit .lkr:first-child{border-top:0}'+
+  '#kit .lkt{font-weight:800;font-size:15.5px;line-height:1.35}#kit .lkt .kvb{margin-left:6px;font-size:11.5px;padding:1px 8px;vertical-align:1px}'+
+  '#kit .lku{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}#kit .lku a{color:inherit}'+
+  '#kit .lkb{display:flex;gap:6px;white-space:nowrap}#kit .lkb button{padding:6px 12px;font-size:13.5px}'+
+  '#kit .lkx{grid-column:1/-1;white-space:pre-line;font-size:14.5px;background:var(--soft);border-radius:10px;padding:10px 12px;display:none}#kit .lkr.mo .lkx{display:block}'+
+  '@media(max-width:700px){#kit .lkr{grid-template-columns:1fr}#kit .lkb{flex-wrap:wrap}}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -543,25 +552,28 @@
     bar.innerHTML='<select class="kvx" style="font-weight:700;padding:6px 12px;max-width:100%"><option value="">Bài của mình thuộc chủ đề nào? (tất cả sản phẩm)</option>'+nhom.map(function(n,i){ return '<option value="'+i+'">'+esc(n.ten)+'</option>'; }).join('')+'</select>'+['Tất cả','Của mình','Shopee'].map(function(t,i){ return '<button type="button" data-l="'+['','cua-minh','shopee'][i]+'"'+(i?'':' class="on"')+'>'+t+'</button>'; }).join('');
     root.appendChild(bar);
     var note=el('p','kvmo'); root.appendChild(note);
-    var list=el('div','kvcards'); root.appendChild(list);
+    var list=el('div'); root.appendChild(list);
+    function rutGon(u){ return String(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/(lp\/?)?$/,'').replace(/\?.*$/,''); }
+    function dong(x,k,n){ var r=el('div','lkr'), la=/^https?:\/\//.test(x.link||''), du=(x.links||[]).length>1;
+      r.innerHTML='<div class="lkt">'+(n?(k+1)+'. ':'')+esc(x.ten)+(x.tu_them?'<span class="kvb warn">Claude tự thêm</span>':'')+(x.cua_minh===false||(!x.cua_minh&&x.loai==='cua-minh')?'<span class="kvb">câu mời Claude viết</span>':'')+
+        (x.gia||x.hh?'<div class="kvmo" style="margin:2px 0 0;font-weight:600">'+esc([x.gia,x.hh?'hoa hồng '+x.hh:''].filter(Boolean).join(' · '))+'</div>':'')+'</div>'+
+        '<div class="lku">'+(la?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.link)+'">'+esc(rutGon(x.link))+'</a>'+(du?' · +'+(x.links.length-1)+' link dự phòng':''):'Không có link, mời nhắn tin')+'</div>'+
+        '<div class="lkb"><button type="button" class="hnbtn lkm">📋 Chép câu mời</button>'+(la?'<button type="button" class="kvx lkl">🔗 Link</button>':'')+'<button type="button" class="kvx lkv" title="Xem câu mời">▾</button></div>'+
+        '<div class="lkx"></div>';
+      var tx=r.querySelector('.lkx'); tx.textContent=(x.moi||'')+(x.ghi?'\n\nGhi chú: '+x.ghi:'');
+      r.querySelector('.lkm').onclick=function(){ copyBtn(this, x.moi||'', tx); };
+      if(la){ var lk=el('span'); lk.textContent=x.link; r.querySelector('.lkl').onclick=function(){ copyBtn(this, x.link, lk); }; }
+      r.querySelector('.lkv').onclick=function(){ var mo=r.classList.toggle('mo'); this.textContent=mo?'▴':'▾'; };
+      return r; }
+    function nhomDs(ten, ds, n){ if(!ds.length) return; if(ten) list.appendChild(el('div','lkg',esc(ten)+' <span>('+ds.length+')</span>')); var ls=el('div','lkls'); ds.forEach(function(x,k){ ls.appendChild(dong(x,k,n)); }); list.appendChild(ls); }
     function draw(){
       var ds=sp.slice(), n=curN!==''?nhom[+curN]:null;
       if(n){ ds=(n.thu_tu||[]).map(function(t){ return sp.filter(function(x){ return x.ten===t; })[0]; }).filter(Boolean); }
       if(curL) ds=ds.filter(function(x){ return x.loai===curL; });
       note.innerHTML=n?'Gắn theo thứ tự từ trên xuống: món 1 trước, thêm món 2, 3 nếu bài dài.':(D.mac_dinh?esc(D.mac_dinh):'');
       list.innerHTML='';
-      ds.forEach(function(x,k){ var c=el('div','kvcard kvcc');
-        var la=/^https?:\/\//.test(x.link||'');
-        c.innerHTML='<div style="display:flex;gap:6px;align-items:flex-start;justify-content:space-between"><h4 style="margin:0">'+(n?(k+1)+'. ':'')+esc(x.ten)+'</h4><span class="kvb '+(x.loai==='shopee'?'info':'brand')+'">'+(x.loai==='shopee'?'Shopee':'Của mình')+'</span>'+(x.tu_them?' <span class="kvb warn">Claude tự thêm</span>':'')+'</div>'+
-          (x.gia||x.hh?'<div class="kvmo" style="margin:2px 0 0">'+esc([x.gia,x.hh?'hoa hồng '+x.hh:''].filter(Boolean).join(' · '))+'</div>':'')+
-          '<div style="font-size:13.5px;margin:6px 0;word-break:break-all">'+(la?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.link)+'</a>':esc(x.link||''))+((x.links||[]).length>1?' <span class="kvmo" style="display:inline">(+'+(x.links.length-1)+' link dự phòng trong câu mời)</span>':'')+'</div>'+
-          '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="hnbtn lkm">📋 Chép câu mời</button><button type="button" class="kvx lkl">🔗 Chép link</button></div>'+
-          '<details style="margin:8px 0 0;padding:6px 10px"><summary style="font-size:13.5px">Xem câu mời'+(x.cua_minh?'':' (Claude viết, chưa sửa)')+'</summary><div class="lktx" style="white-space:pre-line;font-size:14px;margin-top:6px"></div>'+(x.ghi?'<div class="kvmo" style="margin-top:6px">Ghi chú: '+esc(x.ghi)+'</div>':'')+'</details>';
-        var tx=c.querySelector('.lktx'); tx.textContent=x.moi||'';
-        c.querySelector('.lkm').onclick=function(){ copyBtn(this, x.moi||'', tx); };
-        var lk=el('span'); lk.textContent=x.link||'';
-        c.querySelector('.lkl').onclick=function(){ copyBtn(this, x.link||'', lk); };
-        list.appendChild(c); });
+      if(n||curL) nhomDs('', ds, n);
+      else { nhomDs('Sản phẩm của mình', ds.filter(function(x){ return x.loai!=='shopee'; })); nhomDs('Món Shopee', ds.filter(function(x){ return x.loai==='shopee'; })); }
       if(!ds.length) list.appendChild(el('div','kvcard kvempty','Chưa có sản phẩm cho lựa chọn này.'));
     }
     bar.querySelector('select').onchange=function(){ curN=this.value; draw(); };
