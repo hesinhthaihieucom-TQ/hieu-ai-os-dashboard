@@ -3,6 +3,7 @@
 // OWNER_PHONES: sđt chủ khoá (Quỳnh) luôn được vào để xem/thử app, không cần chuyển khoản.
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 const { MODULES } = require('./_lib/edit-ai-hoc-content');
+const { duocCapTay } = require('./_lib/edit-ai-cap-tay');
 // Link tải bộ kit đặt trong BIẾN MÔI TRƯỜNG Vercel EDITAI_KIT_URL (không để trong mã nguồn vì kho mã công khai — ai cũng đọc được; kit là sản phẩm trả phí).
 const KIT_URL = process.env.EDITAI_KIT_URL || '';
 
@@ -20,6 +21,7 @@ module.exports = async (req, res) => {
     const rows = resp.ok ? await resp.json() : [];
     paid = rows.length > 0;
   }
+  if (!paid) paid = await duocCapTay(phone);
   res.setHeader('Cache-Control', 'no-store');
   if (!paid) { res.status(200).json({ ok: true, paid: false }); return; }
   res.status(200).json({ ok: true, paid: true, modules: MODULES, kitUrl: KIT_URL, group: GROUP_URL });

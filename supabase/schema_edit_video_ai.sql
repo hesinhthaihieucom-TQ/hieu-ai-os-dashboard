@@ -11,3 +11,13 @@ create table if not exists edit_ai_dang_ky (
 );
 alter table edit_ai_dang_ky enable row level security;
 create index if not exists edit_ai_dang_ky_created_idx on edit_ai_dang_ky (created_at desc);
+
+-- 03/12/2026: sđt được chị Quỳnh CẤP TAY quyền vào học (tặng kèm bộ kit Xây Kênh, học viên 1:1...) không qua chuyển khoản.
+-- api/edit-ai-hoc.js và api/edit-ai-lp-status.js coi sđt có trong bảng này như đã thanh toán. Thêm người bằng
+-- insert ... on conflict do nothing (file cấp quyền để ngoài repo vì có sđt). Chỉ service role đọc: bật RLS, không policy.
+create table if not exists edit_ai_cap_tay (
+  phone text primary key,          -- 10 số, bắt đầu bằng 0, đúng sđt học viên gõ ở trang học
+  ghi_chu text,
+  created_at timestamptz not null default now()
+);
+alter table edit_ai_cap_tay enable row level security;
