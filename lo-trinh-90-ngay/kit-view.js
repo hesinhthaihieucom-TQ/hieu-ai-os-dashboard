@@ -71,12 +71,12 @@
   // Link & câu mời dạng danh sách dòng gọn (Quỳnh 03/12 chê thẻ to, link dài lộn xộn): mỗi món 1 dòng, link rút ngắn 1 dòng
   CSS+='#kit .lkg{margin:18px 0 8px;font-size:17px;font-weight:800}#kit .lkg span{font-weight:600;color:var(--mute);font-size:14px}'+
   '#kit .lkls{border:1px solid var(--line,#F3D9C4);border-radius:14px;background:#fff;overflow:hidden}'+
-  '#kit .lkr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line,#F3D9C4)}#kit .lkr:first-child{border-top:0}'+
+  '#kit .lkr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 250px;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line,#F3D9C4)}#kit .lkr:first-child{border-top:0}'+
   '#kit .lkt{font-weight:800;font-size:15.5px;line-height:1.35}#kit .lkt .kvb{margin-left:6px;font-size:11.5px;padding:1px 8px;vertical-align:1px}'+
   '#kit .lku{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}#kit .lku a{color:inherit}'+
-  '#kit .lkb{display:flex;gap:6px;white-space:nowrap}#kit .lkb button{padding:6px 12px;font-size:13.5px}'+
+  '#kit .lkb{display:flex;gap:6px;white-space:nowrap;justify-content:flex-end}#kit .lkb button{padding:6px 12px;font-size:13.5px}'+
   '#kit .lkx{grid-column:1/-1;white-space:pre-line;font-size:14.5px;background:var(--soft);border-radius:10px;padding:10px 12px;display:none}#kit .lkr.mo .lkx{display:block}'+
-  '@media(max-width:700px){#kit .lkr{grid-template-columns:1fr}#kit .lkb{flex-wrap:wrap}}';
+  '@media(max-width:700px){#kit .lkr{grid-template-columns:1fr}#kit .lkb{flex-wrap:wrap;justify-content:flex-start}}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
