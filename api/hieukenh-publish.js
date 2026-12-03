@@ -107,6 +107,20 @@ const handler = async (req, res) => {
     return;
   }
 
+  // Admin sửa hộ trang của học viên (Quỳnh 03/12: "sửa luôn lịch tuần của chị Hạnh" khi không vào được máy học viên).
+  // Chỉ admin; ghi vào user của slug đó, không tạo trang mới, không đổi tên trang.
+  let target = user, siteHo = null;
+  if (body.slug) {
+    const email = String(user.email || '').toLowerCase();
+    let laAdmin = OWNER_EMAILS.includes(email);
+    if (!laAdmin) { const ra = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=role`); const pa = (ra.ok ? await ra.json() : [])[0]; laAdmin = !!(pa && pa.role === 'admin'); }
+    if (!laAdmin) { res.status(403).json({ error: 'Chỉ admin mới sửa hộ trang học viên.' }); return; }
+    const rs = await supabaseAdmin(`hieukenh_sites?slug=eq.${encodeURIComponent(String(body.slug))}&select=user_id,slug,ten`);
+    siteHo = rs.ok ? (await rs.json())[0] : null;
+    if (!siteHo) { res.status(404).json({ error: 'Không tìm thấy trang học viên này.' }); return; }
+    target = { id: siteHo.user_id };
+  }
+
   const pagesIn = body.pages && typeof body.pages === 'object' ? body.pages : {};
   const keys = Object.keys(pagesIn).filter(k => PAGE_KEYS.includes(k));
   if (!keys.length) { res.status(400).json({ error: 'Không có bảng hợp lệ để đẩy. Các mục nhận: ' + PAGE_KEYS.join(', ') + '.' }); return; }
@@ -119,9 +133,16 @@ const handler = async (req, res) => {
     const bytes = Buffer.byteLength(JSON.stringify(data), 'utf8');
     if (bytes > MAX_PAGE_BYTES) { res.status(413).json({ error: `Bảng "${k}" quá lớn (${Math.round(bytes / 1024)}KB, tối đa ${MAX_PAGE_BYTES / 1024}KB).` }); return; }
     total += bytes;
-    rows.push({ user_id: user.id, page_key: k, data, updated_at: new Date().toISOString() });
+    rows.push({ user_id: target.id, page_key: k, data, updated_at: new Date().toISOString() });
   }
   if (total > MAX_TOTAL_BYTES) { res.status(413).json({ error: 'Tổng dữ liệu gửi lên quá lớn.' }); return; }
+
+  if (siteHo) {
+    const upH = await supabaseAdmin('hieukenh_pages?on_conflict=user_id,page_key', { method: 'POST', body: JSON.stringify(rows), prefer: 'resolution=merge-duplicates,return=minimal' });
+    if (!upH.ok) { res.status(500).json({ error: 'Không lưu được bảng lên máy chủ. Thử lại giúp mình.' }); return; }
+    res.status(200).json({ ok: true, slug: siteHo.slug, url: SITE_ORIGIN + siteHo.slug + '/', saved: keys, sua_ho: true });
+    return;
+  }
 
   // trang của học viên: đã có thì giữ nguyên slug, chưa có thì tạo từ tên
   const siteResp = await supabaseAdmin(`hieukenh_sites?user_id=eq.${encodeURIComponent(user.id)}&select=slug,ten`);
