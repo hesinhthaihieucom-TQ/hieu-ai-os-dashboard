@@ -5,10 +5,10 @@
   var TABS = [
     { key:'ho-so',      ten:'Hồ sơ kênh',   lenh:'/hieukenh-1-phan-tich-kenh' },
     { key:'lich',       ten:'Lịch tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
-    { key:'hom-nay',    ten:'Hôm nay',      lenh:'/hieukenh-3-hom-nay' },
-    { key:'duyet-dang', ten:'Duyệt đăng',   lenh:'/hieukenh-4-dang-va-tuong-tac' },
-    { key:'tuan',       ten:'Báo cáo tuần', lenh:'/hieukenh-5-tuan' },
-    { key:'bo-link',    ten:'Bộ link sản phẩm', lenh:'/hieukenh-6-bo-link' }
+    { key:'hom-nay',    ten:'Hôm nay',      lenh:'/hieukenh-4-hom-nay' },
+    { key:'duyet-dang', ten:'Duyệt đăng',   lenh:'/hieukenh-5-dang-va-tuong-tac' },
+    { key:'tuan',       ten:'Báo cáo tuần', lenh:'/hieukenh-6-tuan' },
+    { key:'bo-link',    ten:'Bộ link sản phẩm', lenh:'/hieukenh-3-bo-link' }
   ];
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
@@ -104,7 +104,7 @@
 
   /* ---------- lịch 13 tuần ---------- */
   // Học viên bấm "Chọn bài này" ở ô lịch: lưu thẳng vào bảng hom-nay (da_chon) qua API publish bằng phiên đăng nhập của chính họ,
-  // để chọn ở máy nào cũng thấy và lệnh 4 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
+  // để chọn ở máy nào cũng thấy và lệnh 5 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
   var CTX={pages:{},name:''};
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
   // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
@@ -153,7 +153,7 @@
   function hopKhung(sp, slot){ var h=gioCua(slot), dai=/dài/i.test(sp.dang||''), reel=/^reel/i.test(sp.dang||''); if(dai) return h>=19; if(h>=19) return false; if(reel) return h<12; return true; }
   // ===== Tăng số bài mỗi ngày: trang TỰ thêm khung giờ và tự điền bài (Quỳnh 03/12: "chọn số lượng thì lịch phải gợi ý theo số lượng đó")
   // Bài điền thêm = NHÂN BẢN bài sẵn có trong tuần sang dạng khác (sáng Reel chữ trên video, chiều ảnh có chữ hoặc chữ nền màu, tối Reel ngồi nói).
-  // 5 bản không chép lại (bảng tối đa 300KB) mà trỏ về ô gốc qua ban_tu; lần chạy lệnh 3 hoặc 5 Claude thay bằng bài viết riêng.
+  // 5 bản không chép lại (bảng tối đa 300KB) mà trỏ về ô gốc qua ban_tu; lần chạy lệnh 4 hoặc 5 Claude thay bằng bài viết riêng.
   var FMT='https://hesinhthaihieu.com/webxaynhanhieu/assets/formats/';
   var LAM_NB={
     sang:{id:'text-video-that',ten:'Reel chữ chạy trên video (nhân bản)',anh:FMT+'text-video-that.jpg',buoc:['Quay 10 đến 20 giây cảnh đẹp hoặc cảnh bạn đang làm việc (hoặc lấy video nền có sẵn trong CapCut).','Dán từng câu của bản bạn chọn thành chữ chạy giữa màn hình, mỗi câu 2 đến 3 giây, câu mở hiện ngay giây đầu.','Thêm nhạc nhẹ, xuất dọc 9:16, đăng buổi sáng.'],cong_cu:[{t:'CapCut',u:'https://www.capcut.com/'}]},
@@ -194,7 +194,7 @@
     noiBan(D.tuan_nay);
     var phases=D.phases||[], weeks=D.weeks||[];
     var start=new Date((D.start||'')+'T00:00:00'), today=new Date();
-    // Hết 13 tuần lịch vẫn chạy tiếp (Quỳnh chốt 03/12): từ tuần 14 là Chặng 2 "giữ đà và bán đều", lệnh 5 vẫn làm lịch từng tuần
+    // Hết 13 tuần lịch vẫn chạy tiếp (Quỳnh chốt 03/12): từ tuần 14 là Chặng 2 "giữ đà và bán đều", lệnh 6 vẫn làm lịch từng tuần
     var wkThat=Math.floor((today-start)/(7*86400000))+1; if(isNaN(wkThat)||wkThat<1) wkThat=1; var wk=Math.min(wkThat,13);
     var curW=weeks[wk-1]||{phase:1,daily:0,burst:0}, curP=curW.phase||1, dow=(today.getDay()+6)%7;
     root.appendChild(el('p','kvsub',esc((D.ngach||'')+(D.tuyen?' · '+D.tuyen:''))));
@@ -244,7 +244,7 @@
         h+=list(c.ban,'ban',(c.ban||[]).length+' bản viết sẵn theo bài mẫu này, chọn bản bạn ưng nhất');
         if((c.khac||[]).length) h+='<div style="margin-top:14px;border-top:2px dashed var(--line);padding-top:4px">'+list(c.khac,'khac','Gợi ý thêm từ bài viral của kênh khác')+'</div>';
         h+='<div class="kvmo kvpickmsg" style="margin:4px 0 0">Bấm "Chọn bài này": bài sẽ sang tab Hôm nay.</div>';
-      } else h+='<div class="kvmo" style="margin:10px 0 0">5 bản viết sẵn cho ô này sẽ có khi chạy <code>/hieukenh-3-hom-nay</code> sáng hôm đó; bạn chọn bản ưng nhất ngay tại đây.</div>';
+      } else h+='<div class="kvmo" style="margin:10px 0 0">5 bản viết sẵn cho ô này sẽ có khi chạy <code>/hieukenh-4-hom-nay</code> sáng hôm đó; bạn chọn bản ưng nhất ngay tại đây.</div>';
       det.innerHTML=h+'</div>';
       var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(txts[k]) txts[k].textContent=b.noi_dung; });
       var db=det.querySelector('.kvdoi'); if(db) db.onclick=function(){ doiBai(p,r,i,db); };
@@ -256,7 +256,7 @@
     }
     // Kiểu A (Quỳnh chọn 03/12): trang không tự gọi AI; đánh dấu ô + đưa câu lệnh để học viên dán vào Claude của họ, Claude viết lại theo hồ sơ kênh rồi đẩy lên
     function hienLenh(loai,tenO){ var box=det.querySelector('.kvlenh'); if(!box) return;
-      var cmd='/hieukenh-3-hom-nay '+(loai==='viet_lai'?'viết lại 5 bản ô ':'đổi bài ô ')+tenO;
+      var cmd='/hieukenh-4-hom-nay '+(loai==='viet_lai'?'viết lại 5 bản ô ':'đổi bài ô ')+tenO;
       box.innerHTML='<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:0 0 10px"><b>'+(loai==='viet_lai'?'Ô này đang chờ viết lại 5 bản mới.':'Hết bài dự phòng hợp khung giờ này, ô đang chờ đổi bài.')+'</b> Copy câu lệnh dưới đây, dán vào Claude (thư mục bộ kit), khoảng 1 đến 2 phút sau tải lại trang này.<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code class="kvcmd" style="font-size:14.5px;background:#fff;border-radius:8px;padding:6px 10px;user-select:all"></code><button type="button" class="kvx kvcopy">Copy</button></div></div>';
       box.querySelector('.kvcmd').textContent=cmd;
       box.querySelector('.kvcopy').onclick=function(){ var b=this; try{ navigator.clipboard.writeText(cmd).then(function(){ b.textContent='Đã copy ✓'; },function(){ b.textContent='Bôi đen để copy'; }); }catch(e){ b.textContent='Bôi đen để copy'; } }; }
@@ -288,7 +288,7 @@
     var cur=curP;
     (function draw(){
       tabs.innerHTML='';
-      // Lịch làm TỪNG TUẦN (Quỳnh chốt 02/12): chỉ tuần này có lưới chi tiết, lệnh 5 làm tuần kế tiếp theo số liệu mới
+      // Lịch làm TỪNG TUẦN (Quỳnh chốt 02/12): chỉ tuần này có lưới chi tiết, lệnh 6 làm tuần kế tiếp theo số liệu mới
       var TN=D.tuan_nay, p;
       if(TN&&TN.o){ var ph=phases[(TN.phase||1)-1]||phases[phases.length-1]||{}; p={goal:ph.goal, mix:ph.mix, slots:TN.slots, tuan:TN.o}; tabs.innerHTML='<h2 style="margin:0">Lịch tuần '+esc(TN.n)+(TN.tu?' <span class="kvmo" style="font-size:15px;font-weight:600">('+esc(TN.tu)+' đến '+esc(TN.den)+')</span>':'')+'</h2>'; if(TN.n!==wkThat) cur=-1; else cur=curP; }
       else { phases.forEach(function(q){ var b=el('button','kvtab'+(q.id===cur?' on':''),esc(q.name)+' · '+esc(q.weeks)); b.onclick=function(){ cur=q.id; draw(); }; tabs.appendChild(b); }); p=phases[cur-1]; }
@@ -315,7 +315,7 @@
       var selB=plan.querySelector('.kvsobai'); if(selB) selB.onchange=function(){ var v=+selB.value, src=(CTX.pages['lich']&&CTX.pages['lich'].data)||D, nd=JSON.parse(JSON.stringify(src)); nd.so_bai_ngay=v; selB.disabled=true;
         themKhung(nd, v, colShow, function(j){ var d=colDate(j); return DAYS[j]+' '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); });
         pushLich(nd,function(err){ if(err){ selB.disabled=false; plan.querySelector('.kvsobaimsg').textContent=err; return; } if(CTX.go) CTX.go('lich'); }); };
-      if(conCho){ var lb=plan.querySelector('.kvlenhsb'), cmd='/hieukenh-3-hom-nay đổi số bài mỗi ngày thành '+nBai;
+      if(conCho){ var lb=plan.querySelector('.kvlenhsb'), cmd='/hieukenh-4-hom-nay đổi số bài mỗi ngày thành '+nBai;
         lb.innerHTML='<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:0 0 10px"><b>Bạn chọn '+nBai+' bài mỗi ngày. Lịch đã thêm khung giờ và đặt bài dự phòng, còn '+conCho+' ô trống chờ bài mới.</b> Copy câu lệnh dưới đây, dán vào Claude (thư mục bộ kit). Claude sẽ lướt newsfeed tìm thêm bài viral cùng ngách và viết bài cho đủ (không lặp lại bài cũ), xong tải lại trang này.<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code class="kvcmd" style="font-size:14.5px;background:#fff;border-radius:8px;padding:6px 10px;user-select:all"></code><button type="button" class="kvx kvcopy">Copy</button></div></div>';
         lb.querySelector('.kvcmd').textContent=cmd; lb.querySelector('.kvcopy').onclick=function(){ var b=this; try{ navigator.clipboard.writeText(cmd).then(function(){ b.textContent='Đã copy ✓'; },function(){ b.textContent='Bôi đen để copy'; }); }catch(e){ b.textContent='Bôi đen để copy'; } }; }
       // Kéo thả sắp xếp lại lịch (Quỳnh 03/12): thả ô vào ô khác = đổi chỗ; bài đã chọn đi theo ô
@@ -344,10 +344,10 @@
       var ti=vis.filter(function(i){ return isoD(colDate(i))===todayIso; })[0]; var mo=CTX.moO; CTX.moO=null; var first=(mo&&plan.querySelector('.kvcell[data-r="'+mo.r+'"][data-i="'+mo.i+'"]:not([data-trong])'))||(ti!=null&&plan.querySelector('.kvcell[data-i="'+ti+'"][data-r]:not([data-trong])'))||plan.querySelector('.kvcell[data-r]:not([data-trong])'); if(first&&MAU.length) first.onclick(); else det.innerHTML='';
     })();
     if(D.tuan_nay&&phases.length){ var ovw=el('div','kvcards'); ovw.style.marginTop='12px'; ovw.style.alignItems='start';
-      var PH=phases.slice(); if(PH.length<4) PH.push({id:4,name:'Chặng 2: giữ đà và bán đều',weeks:'từ tuần 14, không giới hạn',goal:'Hết 13 tuần lịch vẫn chạy tiếp: mỗi tuần lệnh 5 soi số, giữ dạng bài thắng, nhân bản bài chạy, mời mua đều đặn.',mix:(phases[2]&&phases[2].mix)||{}});
+      var PH=phases.slice(); if(PH.length<4) PH.push({id:4,name:'Chặng 2: giữ đà và bán đều',weeks:'từ tuần 14, không giới hạn',goal:'Hết 13 tuần lịch vẫn chạy tiếp: mỗi tuần lệnh 6 soi số, giữ dạng bài thắng, nhân bản bài chạy, mời mua đều đặn.',mix:(phases[2]&&phases[2].mix)||{}});
       PH.forEach(function(q){ var c=el('div','kvcard kvcc'); c.style.borderTop='5px solid '+['#EA580C','#0EA5E9','#16A34A','#7C3AED'][Math.min(3,(q.id||1)-1)];
         c.innerHTML='<h4>'+esc(q.name)+' <span class="kvmo" style="font-weight:600">· '+esc(q.weeks)+'</span>'+((D.tuan_nay.phase===q.id||(q.id===4&&wkThat>13&&D.tuan_nay.phase<4))?' <span class="kvb brand">đang ở đây</span>':'')+'</h4><div style="font-size:14.5px">'+esc(q.goal)+'</div><div class="kvleg" style="margin:6px 0 0">'+['kt','ch','bc','ban'].map(function(k){ return '<span><i class="'+k+'"></i>'+NAME[k]+' '+esc((q.mix&&q.mix[k])||0)+'%</span>'; }).join('')+'</div>'; ovw.appendChild(c); });
-      root.appendChild(el('h2','','Các chặng xây kênh')); root.appendChild(el('p','kvmo','13 tuần đầu đi 3 giai đoạn, sau đó lịch vẫn chạy tiếp ở Chặng 2. Lịch chi tiết làm từng tuần: cuối tuần chạy /hieukenh-5-tuan để soi số và làm lịch tuần sau.')); root.appendChild(ovw); }
+      root.appendChild(el('h2','','Các chặng xây kênh')); root.appendChild(el('p','kvmo','13 tuần đầu đi 3 giai đoạn, sau đó lịch vẫn chạy tiếp ở Chặng 2. Lịch chi tiết làm từng tuần: cuối tuần chạy /hieukenh-6-tuan để soi số và làm lịch tuần sau.')); root.appendChild(ovw); }
     // Kho bài mẫu để tra lại; phần chính đã nằm trong từng ô lịch (bấm ô là thấy câu mở + bố cục + bài mẫu)
     if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài, đã mổ xẻ)</summary>'+MAU.map(function(x){ var lk=okLink(x.link); return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.tieu_de)+'</b><div class="kvmo" style="margin:2px 0 0">'+esc(x.kenh)+' · '+esc(x.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem ↗</a>':'')+'</div>'+(x.diem_thang?'<div style="font-size:14.5px;margin-top:4px"><b>Điểm thắng:</b> '+esc(x.diem_thang)+'</div>':'')+moXe(x)+'</div>'; }).join(''); root.appendChild(dv); }
     // Dạng bài và chủ đề đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
@@ -377,7 +377,7 @@
 
   /* ---------- bảng hôm nay ---------- */
   // Hôm nay gộp làm MỘT danh sách theo giờ (Quỳnh 03/12 hỏi "1 phần liệt kê 1 phần lịch theo giờ để làm gì"):
-  // giờ nào học viên đã chọn bài ở Lịch thì hiện bài đã chọn, chưa chọn thì hiện bài gợi ý của lệnh 3; bài chọn cho ngày sau gom xuống dưới
+  // giờ nào học viên đã chọn bài ở Lịch thì hiện bài đã chọn, chưa chọn thì hiện bài gợi ý của lệnh 4; bài chọn cho ngày sau gom xuống dưới
   function gioSo(g){ var m=/(\d+)\s*h\s*(\d*)/i.exec(String(g||'')); return m?(+m[1])*60+(+(m[2]||0)):9999; }
   function isoL(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
   function savePicks(list, done){
@@ -391,17 +391,17 @@
   // Bài dài thu gọn, bấm "Đọc thêm" mới mở (luật chung của các app)
   function thuGon(node){ setTimeout(function(){ if(node.scrollHeight<=260) return; node.style.maxHeight='220px'; node.style.overflow='hidden'; var b=el('button','kvx','Đọc thêm ▾'); b.type='button'; b.style.marginTop='6px'; b.onclick=function(){ var mo=node.style.maxHeight==='none'; node.style.maxHeight=mo?'220px':'none'; b.textContent=mo?'Đọc thêm ▾':'Thu gọn ▴'; }; node.parentNode.insertBefore(b,node.nextSibling); },0); }
   // Mỗi bài ở Hôm nay có sẵn 2-3 bình luận link sản phẩm kèm câu mời, học viên bấm Chép rồi tự dán dưới bài (Quỳnh 03/12).
-  // Link lấy từ bo-link.md qua lệnh 3, trang không tự nghĩ link.
+  // Link lấy từ bo-link.md qua lệnh 4, trang không tự nghĩ link.
   function linksHtml(ls){ ls=(ls||[]).filter(function(l){ return l&&l.moi; });
     var h='<div style="margin-top:10px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:10px 12px"><div style="font-size:13px;font-weight:800;color:#C2410C;text-transform:uppercase;letter-spacing:.04em">🔗 Bình luận link gắn kèm'+(ls.length?' ('+ls.length+')':'')+'</div>';
-    if(!ls.length) return h+'<div class="kvmo" style="margin:6px 0 0">Bài này chưa có link. Chạy <code>/hieukenh-6-bo-link</code> để lập bộ link, rồi chạy lại <code>/hieukenh-3-hom-nay</code>.</div></div>';
+    if(!ls.length) return h+'<div class="kvmo" style="margin:6px 0 0">Bài này chưa có link. Chạy <code>/hieukenh-3-bo-link</code> để lập bộ link, rồi chạy lại <code>/hieukenh-4-hom-nay</code>.</div></div>';
     h+='<div class="kvmo" style="margin:4px 0 6px">Đăng bài xong, dán từng cái thành MỘT bình luận riêng ngay dưới bài (sau bình luận ghim).</div>';
     ls.forEach(function(l,k){ h+='<div style="background:#fff;border:1px solid #FED7AA;border-radius:10px;padding:8px 10px;margin:6px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14.5px">'+(k+1)+'. '+esc(l.ten||'Sản phẩm')+(l.loai==='shopee'?' <span style="font-size:12px;font-weight:700;color:#C2410C">· Shopee</span>':(l.loai==='cua-ban'?' <span style="font-size:12px;font-weight:700;color:#15803D">· sản phẩm của bạn</span>':''))+'</b><button type="button" class="kvx hnlk" data-k="'+k+'">Chép bình luận</button></div><div class="hnlktx" style="white-space:pre-line;font-size:14.5px;margin-top:4px"></div></div>'; });
     return h+'</div>'; }
   function renderHomNay(root, D){
     var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
     var baiHom=(D.ngay===today)?(D.bai||[]):[];
-    // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 3 nếu ô đã đổi
+    // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 4 nếu ô đã đổi
     noiBan(CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay);
     var LT=CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay, oLich={};
     var KHh=LT?khungHien(LT,+(CTX.pages['lich'].data.so_bai_ngay||0)||(LT.slots||[]).length):null;
@@ -415,7 +415,7 @@
     root.appendChild(el('h2','','Hôm nay '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
     function boChon(x, btn){ btn.disabled=true; btn.textContent='Đang bỏ...'; savePicks(DC.filter(function(y){ return !(y.ngay===x.ngay&&y.gio===x.gio); }),function(err){ if(err){ btn.disabled=false; btn.textContent='🗑 Bỏ chọn'; alertBox(btn,err); return; } if(CTX.go) CTX.go('hom-nay'); }); }
     function alertBox(btn,t){ var m=el('div','kvmo',esc(t)); m.style.color='#B91C1C'; btn.parentNode.appendChild(m); }
-    if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-3-hom-nay</code>.'));
+    if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
     else root.appendChild(el('p','kvmo','Mỗi giờ một bài. Giờ nào bạn đã chọn ở Lịch thì hiện bài đã chọn; giờ nào chưa chọn thì hiện bài gợi ý. Không ưng thì bấm Bỏ chọn rồi chọn bài khác ở Lịch.'));
     var key='kv_homnay_'+today, done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
     list.forEach(function(g){
