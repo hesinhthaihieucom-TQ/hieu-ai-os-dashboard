@@ -31,6 +31,19 @@ const KIT_ADMIN_EMAILS = ['ruby.tuquynh911@gmail.com'];
 const KIT_DL = process.env.HIEUKENH_KIT_URL || '';
 const KIT_ZALO = 'https://zalo.me/0866849193';
 const { checkAccess } = require('./hieukenh-publish');
+const { SUPABASE_URL } = require('./_lib/supabase-admin');
+// Không đặt biến thì lấy file zip chị Quỳnh đã tải lên kho riêng (api/hieukenh-media.js action kit_up), link ký 1 ngày
+async function kitLink() {
+  if (KIT_DL) return KIT_DL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!key) return '';
+  try {
+    const r = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/hieukenh-media/kit/Hieu_de_Xay_Kenh.zip`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: key, Authorization: `Bearer ${key}` }, body: JSON.stringify({ expiresIn: 86400 }) });
+    if (!r.ok) return '';
+    const d = await r.json();
+    return d && d.signedURL ? `${SUPABASE_URL}/storage/v1${d.signedURL}&download=Hieu_de_Xay_Kenh.zip` : '';
+  } catch (e) { return ''; }
+}
 
 async function serveKit(res, user, slug) {
   const email = String(user.email || '').toLowerCase();
@@ -52,7 +65,7 @@ async function serveKit(res, user, slug) {
       const nr = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=full_name`);
       const np = nr.ok ? (await nr.json())[0] : null;
       const ten = (np && np.full_name) || String(user.email || '').split('@')[0];
-      res.status(200).json({ ok: true, access: true, mode: 'kit', name: ten, pages: {}, kitUrl: KIT_DL, zalo: KIT_ZALO }); return;
+      res.status(200).json({ ok: true, access: true, mode: 'kit', name: ten, pages: {}, kitUrl: await kitLink(), zalo: KIT_ZALO }); return;
     }
     res.status(200).json({ ok: true, access: false, reason: 'chua-mua' }); return;
   }
@@ -64,7 +77,7 @@ async function serveKit(res, user, slug) {
   const rows = pr.ok ? await pr.json() : [];
   const pages = {};
   rows.forEach(r => { pages[r.page_key] = { data: r.data, updated_at: r.updated_at }; });
-  res.status(200).json({ ok: true, access: true, mode: 'kit', name: site.ten, pages, kitUrl: KIT_DL, zalo: KIT_ZALO });
+  res.status(200).json({ ok: true, access: true, mode: 'kit', name: site.ten, pages, kitUrl: await kitLink(), zalo: KIT_ZALO });
 }
 
 module.exports = async (req, res) => {
