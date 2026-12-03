@@ -302,6 +302,11 @@
   function renderHomNay(root, D){
     var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
     var baiHom=(D.ngay===today)?(D.bai||[]):[];
+    // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 3 nếu ô đã đổi
+    var LT=CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay, oLich={};
+    if(LT&&LT.o&&LT.thu_hai){ var ci=Math.round((new Date(today+'T00:00:00')-new Date(LT.thu_hai+'T00:00:00'))/864e5); if(ci>=0&&ci<7) (LT.slots||[]).forEach(function(g,r){ var c=LT.o[r]&&LT.o[r][ci]; if(c) oLich[g]=c; }); }
+    baiHom=baiHom.filter(function(b){ var c=oLich[b.gio]; return !c||c.chude===b.chude; });
+    Object.keys(oLich).forEach(function(g){ var c=oLich[g]; if(!baiHom.some(function(b){return b.gio===g;})&&(c.ban||[]).length) baiHom.push({gio:g,dang:c.dang,nganh:c.nganh,loai:c.loai,chude:c.chude,noi_dung:c.ban[0].noi_dung,ghim:c.ban[0].ghim,lam:c.lam}); });
     var gios={}; baiHom.forEach(function(b){ gios[b.gio]=1; }); DC.forEach(function(x){ if(x.ngay===today) gios[x.gio]=1; });
     var list=Object.keys(gios).sort(function(a,b){ return gioSo(a)-gioSo(b); });
     var THU=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
