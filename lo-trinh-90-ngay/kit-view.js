@@ -92,8 +92,10 @@
         var cot=m.cot||[], hang=m.hang||[];
         var coDuyet=opt&&opt.duyet&&hang.some(function(r){ return r.tt&&/duyệt|Bỏ/i.test(txt(r.tt)||''); });
         var coSua=coDuyet&&cot.some(function(c){ return c.k==='tl'; });
-        if(coDuyet){ var tb=el('div','kvfil'); tb.innerHTML='<button type="button" class="on">✓ Duyệt tất cả dòng đang chờ</button><span class="kvmo" style="margin:4px 0 0"></span>'; wrap.insertBefore(tb,tw); tb.querySelector('button').onclick=function(){ var bt=this; hang.forEach(function(r){ if(/Chờ duyệt/i.test(txt(r.tt)||'')) r.tt={t:'Đã duyệt',c:'ok'}; }); luu(bt); }; }
-        function luu(bt){ var msg=wrap.querySelector('.kvfil .kvmo'); if(msg) msg.textContent='Đang lưu...'; opt.save(function(err){ if(msg){ msg.textContent=err||'Đã lưu ✓ Claude chỉ đăng những dòng Đã duyệt.'; msg.style.color=err?'#B91C1C':'#15803D'; } }); draw(); }
+        if(coDuyet){ var tb=el('div','kvfil'); tb.innerHTML='<button type="button" class="on">✓ Duyệt tất cả dòng đang chờ</button><span class="kvmo" style="margin:4px 0 0"></span>'; wrap.insertBefore(tb,tw); tb.querySelector('button').onclick=function(){ var bt=this, doi=[]; hang.forEach(function(r){ if(/Chờ duyệt/i.test(txt(r.tt)||'')){ r.tt={t:'Đã duyệt',c:'ok'}; doi.push({k:khoaDong(r),tt:r.tt}); } }); luu(bt,doi); }; }
+        function luu(bt, doi){ var msg=wrap.querySelector('.kvfil .kvmo'); if(msg){ msg.textContent='Đang lưu...'; msg.style.color=''; } draw();
+          capNhatDuyet(function(data){ var mm=(data.muc||[]).filter(function(x){ return x.tieu===(m.goc||m.tieu); })[0]; if(!mm) return; doi.forEach(function(d){ var r=(mm.hang||[]).filter(function(x){ return khoaDong(x)===d.k; })[0]; if(!r) return; r.tt=d.tt; if(d.tl!=null) r.tl=d.tl; }); },
+            function(err){ if(err){ if(msg){ msg.textContent=err; msg.style.color='#B91C1C'; } return; } if(CTX.go) CTX.go(opt.tab); }); }
         (function draw(){
           var rows=hang.slice();
           if(m.loc && cur!=='Tất cả') rows=rows.filter(function(r){ return txt(r[m.loc])===cur; });
@@ -106,7 +108,7 @@
           Array.prototype.forEach.call(tw.querySelectorAll('.kvdy'),function(b){ b.onclick=function(){ var r=hang[+b.getAttribute('data-i')], v=b.getAttribute('data-v');
             if(v==='sua'){ var n=window.prompt('Sửa câu trả lời:', r.tl||''); if(n==null||!n.trim()) return; r.tl=n.trim(); r.tt={t:'Đã duyệt',c:'ok'}; }
             else r.tt=v==='ok'?{t:'Đã duyệt',c:'ok'}:{t:'Bỏ, không đăng',c:'bad'};
-            luu(b); }; });
+            luu(b,[{k:khoaDong(r),tt:r.tt,tl:v==='sua'?r.tl:null}]); }; });
           Array.prototype.forEach.call(tw.querySelectorAll('th'),function(t){ t.onclick=function(){ var kk=t.getAttribute('data-k'); if(sk===kk) asc=!asc; else { sk=kk; asc=true; } draw(); }; });
         })();
       }
@@ -489,24 +491,36 @@
 
   // Duyệt ngay trên trang (Quỳnh 03/12 hỏi "mục duyệt nằm ở đâu"): bấm Duyệt/Bỏ/Sửa ở từng dòng, lưu thẳng bảng duyet-dang.
   // Lệnh 5 và lệnh 7 chỉ đăng dòng có trạng thái "Đã duyệt".
-  function saveDuyet(done){ var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
-    var data=CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data; if(!data){ done('Chưa có bảng duyệt.'); return; }
-    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'duyet-dang':data}})})
-      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
-      .then(function(x){ done(x.ok?null:((x.j&&x.j.error)||'Chưa lưu được, thử lại.')); }, function(){ done('Mất mạng, thử lại.'); }); }
+  // Lấy bản mới nhất trên máy chủ rồi mới áp thay đổi (Quỳnh 03/12: lưu xong quay lại thấy như chưa lưu). Trang mở lâu,
+  // mở 2 tab, hay lịch tự chạy của lệnh 7 vừa ghi thêm dòng mới thì lần bấm sau không đè mất dữ liệu của nhau.
+  function capNhatDuyet(apply, done){ var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
+    var base=window.LT_BASE||'/lotrinh90ngay/';
+    fetch(base+'api/lo-trinh-content?slug='+encodeURIComponent(window.LT_SLUG||''),{headers:{Authorization:'Bearer '+tok},cache:'no-store'})
+      .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
+      .then(function(j){ var moi=j&&j.pages&&j.pages['duyet-dang']&&j.pages['duyet-dang'].data; var data=moi||(CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data); if(!data){ done('Chưa có bảng duyệt.'); return; }
+        apply(data);
+        fetch(base+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'duyet-dang':data}})})
+          .then(function(r){ return r.json().then(function(x){ return {ok:r.ok,j:x}; }); })
+          .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['duyet-dang']={data:data,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); }); }); }
+  function khoaDong(r){ var o={}; Object.keys(r).forEach(function(k){ if(k!=='tt'&&k!=='tl') o[k]=r[k]; }); return JSON.stringify(o); }
   function laBL(m){ return /^Bình luận/i.test(m.tieu||''); }
   function renderDuyet(bl){ return function(root, D){
     var muc=(D.muc||[]).filter(function(m){ return bl?laBL(m):!laBL(m); });
-    if(bl){ muc=muc.map(function(m){ var t=String(m.tieu||'').replace(/^Bình luận\s*:?\s*/i,''); return Object.assign({},m,{tieu:t.charAt(0).toUpperCase()+t.slice(1)}); }); }
+    if(bl){ muc=muc.map(function(m){ var t=String(m.tieu||'').replace(/^Bình luận\s*:?\s*/i,''); return Object.assign({},m,{tieu:t.charAt(0).toUpperCase()+t.slice(1),goc:m.tieu}); }); }
     if(!muc.length){ root.appendChild(el('div','kvcard kvempty',bl?'<b>Chưa có bình luận nào cần trả lời.</b><br>Trong Claude, chạy lệnh <code>/hieukenh-7-binh-luan</code>.':'<b>Chưa có bài nào chờ duyệt.</b><br>Trong Claude, chạy lệnh <code>/hieukenh-5-dang-va-tuong-tac</code>.')); return; }
     root.appendChild(el('p','kvmo',bl?'Claude soạn sẵn mỗi người một câu. Bấm ✓ Duyệt, ✗ Bỏ hoặc ✏️ Sửa ở từng dòng; Claude chỉ đăng dòng Đã duyệt.':'Bấm ✓ Duyệt hoặc ✗ Bỏ ở từng bài. Claude chỉ đăng bài Đã duyệt, kèm ảnh/video bạn tải lên ở tab Bài hôm nay.'));
     if(bl) caiDatBL(root, D);
-    renderBang(root, {phu:bl?'':D.phu, chips:bl?[]:D.chips, muc:muc}, {duyet:true, save:saveDuyet}); }; }
+    renderBang(root, {phu:bl?'':D.phu, chips:bl?[]:D.chips, muc:muc}, {duyet:true, tab:bl?'binh-luan':'duyet-dang'}); }; }
   // Cài đặt trả lời bình luận (Quỳnh 03/12): tự trả lời không cần duyệt trong khung giờ, và có gửi thông tin sản phẩm khi trả lời không.
   // Lệnh 7 đọc duyet-dang.cai_dat_bl. Nhóm nhạy cảm (buồn, y tế, khiếu nại, tiền) vẫn luôn để học viên tự trả lời.
   function caiDatBL(root, D){
     var cd=D.cai_dat_bl||{}, c=el('div','kvcard'); c.style.cssText='padding:12px 14px;margin:0 0 6px';
-    c.innerHTML='<div style="font-weight:800;color:var(--brand);margin-bottom:6px">⚙️ Cách Claude trả lời bình luận</div>'+
+    var CK={'0':'Chỉ khi mình gõ lệnh','1':'Mỗi 1 giờ','2':'Mỗi 2 giờ','3':'Mỗi 3 giờ','sau':'1 giờ sau mỗi bài đăng + 21h tối'}, SP={hoi:'Chỉ người hỏi mua, xin link',tu_khoa:'Bài có từ khoá mồi: gửi cho mọi người gõ đúng từ khoá',tat:'Không gửi'};
+    function tomTat(moiLuu){ c.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div style="font-weight:800;color:var(--brand)">⚙️ Cách Claude trả lời bình luận</div><span class="kvb ok">'+(moiLuu?'✓ Đã lưu lúc '+moiLuu:'✓ Đã lưu')+'</span></div>'+
+        '<ul style="margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6"><li><b>Đăng trả lời:</b> '+(cd.tu_dong?'Tự trả lời luôn, không cần duyệt, trong khung giờ '+esc(cd.khung||''):'Soạn sẵn, mình duyệt rồi mới đăng')+'</li><li><b>Claude tự cập nhật:</b> '+esc(CK[String(cd.chu_ky||'2')]||'')+'</li><li><b>Gửi thông tin sản phẩm:</b> '+esc(SP[cd.gui_sp||'hoi']||'')+'</li>'+(cd.lan_cuoi?'<li><b>Lần cập nhật gần nhất:</b> '+esc(cd.lan_cuoi)+(cd.lan_toi?' · lần tới khoảng '+esc(cd.lan_toi):'')+'</li>':'')+'</ul>'+
+        '<button type="button" class="kvx" style="margin-top:8px">✏️ Sửa cài đặt</button>';
+      c.querySelector('button').onclick=form; }
+    function form(){ c.innerHTML='<div style="font-weight:800;color:var(--brand);margin-bottom:6px">⚙️ Cách Claude trả lời bình luận</div>'+
       '<label style="display:block;margin:4px 0"><input type="radio" name="bltd" value="duyet"'+(cd.tu_dong?'':' checked')+'> Soạn sẵn, mình duyệt rồi mới đăng</label>'+
       '<label style="display:block;margin:4px 0"><input type="radio" name="bltd" value="tu"'+(cd.tu_dong?' checked':'')+'> Tự trả lời luôn, không cần duyệt, trong khung giờ: <input class="blk" value="'+esc(cd.khung||'7h-9h, 11h-13h, 19h-22h')+'" style="font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;width:220px"></label>'+
       '<div style="margin:8px 0 4px;font-weight:700">Claude tự đọc bình luận mới và soạn sẵn ở đây: <select class="blck" style="font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:2px 6px">'+[['0','Chỉ khi mình gõ lệnh'],['1','Mỗi 1 giờ'],['2','Mỗi 2 giờ'],['3','Mỗi 3 giờ'],['sau','1 giờ sau mỗi bài đăng + 21h tối']].map(function(o){ return '<option value="'+o[0]+'"'+(String(cd.chu_ky||'2')===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></div>'+
@@ -514,7 +528,10 @@
       '<div style="margin:8px 0 4px;font-weight:700">Gửi thông tin sản phẩm khi trả lời:</div>'+
       [['hoi','Chỉ người hỏi mua, xin link'],['tu_khoa','Bài có từ khoá mồi (vd bài xây kênh "comment KÊNH"): gửi cho mọi người gõ đúng từ khoá, người khác chỉ người hỏi'],['tat','Không gửi, chỉ trả lời cảm ơn']].map(function(o){ return '<label style="display:block;margin:3px 0"><input type="radio" name="blsp" value="'+o[0]+'"'+((cd.gui_sp||'hoi')===o[0]?' checked':'')+'> '+o[1]+'</label>'; }).join('')+
       '<div class="kvmo" style="margin:8px 0 0">Bình luận buồn, hỏi sức khoẻ, khiếu nại, hỏi chuyển khoản: Claude luôn để bạn tự trả lời. Lịch tự cập nhật chạy khi máy tính bật và đang mở app Claude; đổi chu kỳ xong, gõ <code>/hieukenh-7-binh-luan đặt lịch</code> một lần để Claude cài lại lịch.</div><button type="button" class="hnbtn" style="margin-top:8px">Lưu cài đặt</button> <span class="kvmo bls" style="display:inline"></span>';
-    c.querySelector('.hnbtn').onclick=function(){ var td=c.querySelector('input[name=bltd]:checked').value==='tu'; D.cai_dat_bl={tu_dong:td,khung:c.querySelector('.blk').value.trim(),gui_sp:c.querySelector('input[name=blsp]:checked').value,chu_ky:c.querySelector('.blck').value,lan_cuoi:cd.lan_cuoi||'',lan_toi:cd.lan_toi||'',ngay:isoL(new Date())}; var m=c.querySelector('.bls'); m.textContent='Đang lưu...'; saveDuyet(function(err){ m.textContent=err||'Đã lưu ✓'; }); };
+    c.querySelector('.hnbtn').onclick=function(){ var bt=this, td=c.querySelector('input[name=bltd]:checked').value==='tu', moi={tu_dong:td,khung:c.querySelector('.blk').value.trim(),gui_sp:c.querySelector('input[name=blsp]:checked').value,chu_ky:c.querySelector('.blck').value,ngay:isoL(new Date())}; var m=c.querySelector('.bls'); m.textContent='Đang lưu...'; bt.disabled=true;
+      capNhatDuyet(function(data){ var cu=data.cai_dat_bl||{}; moi.lan_cuoi=cu.lan_cuoi||''; moi.lan_toi=cu.lan_toi||''; data.cai_dat_bl=moi; }, function(err){ bt.disabled=false; if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } cd=moi; D.cai_dat_bl=moi; var t=new Date(); tomTat(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)); }); };
+    }
+    if(D.cai_dat_bl) tomTat(); else form();
     root.appendChild(c); }
   // Link & câu mời (Quỳnh 03/12 chê dài dòng): một danh sách sản phẩm gọn, mỗi món có nút chép câu mời và chép link,
   // chọn nhóm chủ đề bài thì chỉ hiện món nên gắn theo đúng thứ tự. Dữ liệu cũ dạng muc vẫn vẽ bằng renderBang.
