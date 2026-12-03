@@ -30,7 +30,7 @@ const KIT_ADMIN_EMAILS = ['ruby.tuquynh911@gmail.com'];
 // bảo học viên nhắn Zalo để nhận.
 const KIT_DL = process.env.HIEUKENH_KIT_URL || '';
 const KIT_ZALO = 'https://zalo.me/0866849193';
-const { checkAccess } = require('./hieukenh-publish');
+const { checkAccess, KIT_PRICE, PAYMENT_BANK } = require('./hieukenh-publish');
 const { SUPABASE_URL } = require('./_lib/supabase-admin');
 // Không đặt biến thì lấy file zip chị Quỳnh đã tải lên kho riêng (api/hieukenh-media.js action kit_up), link ký 1 ngày
 async function kitLink() {
@@ -67,7 +67,9 @@ async function serveKit(res, user, slug) {
       const ten = (np && np.full_name) || String(user.email || '').split('@')[0];
       res.status(200).json({ ok: true, access: true, mode: 'kit', name: ten, pages: {}, kitUrl: await kitLink(), zalo: KIT_ZALO }); return;
     }
-    res.status(200).json({ ok: true, access: false, reason: 'chua-mua' }); return;
+    // Chưa mua: đưa luôn thông tin chuyển khoản mua bộ kit (mã riêng theo ref_code), chuyển xong SePay ghi nhận là tự mở
+    const ref = acc && acc.ref;
+    res.status(200).json({ ok: true, access: false, reason: 'chua-mua', mua_rieng: ref ? Object.assign({ gia: KIT_PRICE, noi_dung: 'SEVQR KIT ' + ref }, PAYMENT_BANK) : null }); return;
   }
   const sr = await supabaseAdmin(`hieukenh_sites?slug=eq.${encodeURIComponent(slug)}&select=user_id,ten`);
   const site = sr.ok ? (await sr.json())[0] : null;

@@ -887,6 +887,19 @@ body{ background:#F9FAFB; }
     $('lockTitle').textContent = title; $('lockMsg').textContent = msg;
     $('lockOut').onclick = function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); };
   }
+  /* Người đã có tài khoản nhưng chưa mua bộ kit: hiện QR chuyển khoản đúng mã riêng, SePay nhận tiền là trang tự mở (Quỳnh 03/12) */
+  function showMua(m, pre){
+    showLock('Mở bộ kit Xây Kênh Viral Tự Động', pre + 'tài khoản này chưa mở bộ kit. Chuyển khoản theo mã QR dưới đây, hệ thống nhận tiền là tự mở, không cần chờ ai duyệt.');
+    var box = document.getElementById('muaKit'); if(!box){ box = document.createElement('div'); box.id = 'muaKit'; $('lockMsg').parentNode.insertBefore(box, $('lockMsg').nextSibling); }
+    if(!m){ box.innerHTML = '<p>Nhắn Zalo 0866 849 193 để được hướng dẫn mua bộ kit.</p>'; return; }
+    var qr = 'https://img.vietqr.io/image/vietinbank-' + m.so_tai_khoan + '-compact2.png?amount=' + m.gia + '&addInfo=' + encodeURIComponent(m.noi_dung) + '&accountName=' + encodeURIComponent(m.ten_tai_khoan);
+    box.innerHTML = '<img src="' + esc(qr) + '" alt="Mã QR chuyển khoản mua bộ kit" style="width:100%;max-width:260px;display:block;margin:6px auto 10px;border-radius:12px">'
+      + '<div style="text-align:left;font-size:15px;line-height:1.7;background:#FFF7ED;border-radius:12px;padding:10px 14px;margin-bottom:12px">'
+      + 'Số tiền: <b>' + Number(m.gia).toLocaleString('vi-VN') + 'đ</b><br>Ngân hàng: <b>' + esc(m.ngan_hang) + '</b><br>Số tài khoản: <b>' + esc(m.so_tai_khoan) + '</b><br>Tên: <b>' + esc(m.ten_tai_khoan) + '</b><br>Nội dung: <b>' + esc(m.noi_dung) + '</b> (giữ đúng, đây là mã riêng của bạn)</div>'
+      + '<button class="btn" type="button" id="muaCheck" style="width:100%;margin-bottom:10px">✓ Mình đã chuyển, kiểm tra lại</button>';
+    $('muaCheck').onclick = function(){ location.reload(); };
+    var hl = document.querySelector('#locked a[href*="xay-nhan-hieu-1-1"]'); if(hl) hl.style.display = 'none';
+  }
   /* Trang riêng của học viên bộ kit "Hiểu để Xây Kênh": các bảng do bộ kit tự đẩy lên (kit-view.js), không dùng nội dung lộ trình của Hạnh */
   function showKit(d){
     $('authwrap').classList.add('hide'); $('app').classList.add('hide'); $('locked').classList.add('hide');
@@ -908,7 +921,7 @@ body{ background:#F9FAFB; }
       if(!d || !d.access){
         var pre = d && d.name ? d.name + ', ' : '';
         if(d && d.reason === 'khong-phai-cua-ban') showLock('Không phải trang của bạn', 'Trang này là của học viên khác. Hãy mở đúng link riêng của bạn (đăng nhập bằng tài khoản của bạn rồi vào /lotrinh90ngay/ để tự chuyển tới trang của mình).');
-        else if(d && d.reason === 'chua-mua') showLock('Chưa mở bộ kit', pre + 'tài khoản này chưa được mở bộ kit Xây Kênh Viral Tự Động. Nếu bạn đã chuyển khoản, hãy chắc là đang đăng nhập đúng email đã đăng ký, hoặc nhắn Zalo 0866 849 193 để được mở.');
+        else if(d && d.reason === 'chua-mua') showMua(d.mua_rieng, pre);
         else if(d && d.reason === 'link') showLock('Link chưa đúng', 'Link này không dành cho tài khoản nào. Hãy mở đúng link riêng được gửi cho bạn, hoặc nhắn Zalo để được cấp.');
         else showLock('Đã khoá', pre + 'tài khoản này chưa được mở lộ trình. Lộ trình nằm trong khoá Huấn Luyện 1:1 và chỉ mở cho học viên đã đăng ký.');
         return;

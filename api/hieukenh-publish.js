@@ -153,3 +153,5 @@ const handler = async (req, res) => {
 module.exports = handler;
 // dùng chung cho api/hieukenh-media.js (tải ảnh/video bài đăng), để quyền đọc ghi file khớp đúng quyền đẩy bảng
 module.exports.checkAccess = checkAccess;
+module.exports.KIT_PRICE = KIT_PRICE;
+module.exports.PAYMENT_BANK = PAYMENT_BANK;
