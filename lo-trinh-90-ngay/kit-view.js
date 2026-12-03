@@ -458,9 +458,9 @@
   // Hashtag cuối bài (Quỳnh 03/12 "thêm hashtag nữa chứ"). Lệnh 4 ghi trường hashtag; bài cũ chưa có thì tạm suy từ tên ngách
   // (viết liền không dấu, kiểu hashtag Facebook Việt hay dùng) để học viên vẫn có cái mà dán.
   function boDau(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D'); }
-  function hashtagCua(x){ var h=x&&x.hashtag; if(Array.isArray(h)) h=h.join(' '); h=String(h||'').trim();
+  function hashtagCua(x, ngDu){ var h=x&&x.hashtag; if(Array.isArray(h)) h=h.join(' '); h=String(h||'').trim();
     if(h) return h.split(/[\s,]+/).filter(Boolean).map(function(t){ return t.charAt(0)==='#'?t:'#'+t; }).join(' ');
-    var ng=String((x&&x.nganh)||'').split(/[,;\/&·+]|\s+và\s+/i).map(function(t){ return boDau(t).toLowerCase().replace(/[^a-z0-9]/g,''); }).filter(function(t){ return t.length>2; });
+    var ng=String((x&&x.nganh)||ngDu||'').split(/[,;\/&·+]|\s+và\s+/i).map(function(t){ return boDau(t).toLowerCase().replace(/[^a-z0-9]/g,''); }).filter(function(t){ return t.length>2; });
     return ng.length?ng.map(function(t){ return '#'+t; }).join(' '):''; }
   function renderHomNay(root, D){
     var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
@@ -511,7 +511,9 @@
       var c=el('div','kvcard'+(done[g]?' hndone':'')); c.style.padding='14px'; c.style.margin='0 0 12px'; c.style.borderLeft='5px solid '+(pk?'#16A34A':'#F59E0B');
       var h='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hngio">'+esc(g)+'</span><span class="hntag '+lo+'">'+NAME[lo]+'</span><span class="hndg">'+esc(x.dang||'')+(x.nganh?' · '+esc(x.nganh):'')+'</span>'+(pk?'<span style="font-size:12.5px;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:999px;padding:2px 10px">✓ Bài bạn đã chọn</span>':'<span style="font-size:12.5px;font-weight:800;color:#B45309;background:#FEF3C7;border-radius:999px;padding:2px 10px">Bài gợi ý, bạn chưa chọn</span>')+'<label style="margin-left:auto;font-weight:700;font-size:14px"><input type="checkbox" '+(done[g]?'checked':'')+'> Đã đăng</label></div>';
       h+='<div class="hncd" style="margin:6px 0 2px">'+esc(pk?cauMo(pk.noi_dung):(x.chude||''))+'</div>'+(pk&&pk.mau?'<div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(pk.mau)+'</div>':'');
-      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x)), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0;
+      // bài không ghi ngách thì mượn ngách của bài khác cùng ngày (03/12: 2 bài Chữ thuần của chị Hạnh không có ngách)
+      var ngDu=(baiHom.concat(DC).filter(function(y){ return y&&y.nganh; })[0]||{}).nganh;
+      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0;
       h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'');
       h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>';
       h+='<div class="hntep" style="margin-top:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:10px 12px"></div>';
