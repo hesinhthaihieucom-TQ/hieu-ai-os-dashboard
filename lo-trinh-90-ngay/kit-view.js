@@ -409,7 +409,7 @@
   /* ---------- bảng hôm nay ---------- */
   // Hôm nay gộp làm MỘT danh sách theo giờ (Quỳnh 03/12 hỏi "1 phần liệt kê 1 phần lịch theo giờ để làm gì"):
   // giờ nào học viên đã chọn bài ở Lịch thì hiện bài đã chọn, chưa chọn thì hiện bài gợi ý của lệnh 4; bài chọn cho ngày sau gom xuống dưới
-  function gioSo(g){ var m=/(\d+)\s*h\s*(\d*)/i.exec(String(g||'')); return m?(+m[1])*60+(+(m[2]||0)):9999; }
+  function gioSo(g){ var m=/(\d+)\s*[h:g]\s*(\d*)/i.exec(String(g||'')); return m?(+m[1])*60+(+(m[2]||0)):9999; }
   function isoL(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
   function savePicks(list, done){
     var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
@@ -457,13 +457,23 @@
     return h+'</div>'; }
   function renderHomNay(root, D){
     var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
-    var baiHom=(D.ngay===today)?(D.bai||[]):[];
+    // Ngày lệnh 4 ghi có thể là "2026-12-03" hoặc "03/12/2026": đổi về một dạng trước khi so
+    var dn=String(D.ngay||''), mm=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dn); if(mm) dn=mm[3]+'-'+('0'+mm[2]).slice(-2)+'-'+('0'+mm[1]).slice(-2);
+    var baiHom=(dn===today)?(D.bai||[]):[];
     // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 4 nếu ô đã đổi
     noiBan(CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay);
     var LT=CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay, oLich={};
     var KHh=LT?khungHien(LT,+(CTX.pages['lich'].data.so_bai_ngay||0)||(LT.slots||[]).length):null;
     if(LT&&LT.o&&LT.thu_hai){ var ci=Math.round((new Date(today+'T00:00:00')-new Date(LT.thu_hai+'T00:00:00'))/864e5); if(ci>=0&&ci<7) (LT.slots||[]).forEach(function(g,r){ var c=LT.o[r]&&LT.o[r][ci]; if(c) oLich[g]=c; }); }
-    baiHom=baiHom.filter(function(b){ var c=oLich[b.gio]; return (!KHh||KHh[b.gio]) && (!c||c.chude===b.chude); });
+    // So giờ theo số phút, không theo chữ ("7h30" và "07:30" là một). Bài lệnh 4 chỉ bị thay khi ô lịch cùng giờ ĐÃ có bài viết
+    // sẵn khác chủ đề; không có thì vẫn hiện bài lệnh 4 (03/12: trang chị Hạnh trống trơn vì giờ ghi lệch kiểu nhau)
+    var oPhut={}; Object.keys(oLich).forEach(function(g){ oPhut[gioSo(g)]=g; });
+    var khPhut=null; if(KHh){ khPhut={}; Object.keys(KHh).forEach(function(g){ khPhut[gioSo(g)]=1; }); }
+    baiHom=baiHom.filter(function(b){ var gl=oPhut[gioSo(b.gio)], c=gl&&oLich[gl];
+      if(gl&&gl!==b.gio) b.gio=gl;
+      if(c&&c.chude!==b.chude&&(c.ban||[]).length) return false;
+      if(khPhut&&!khPhut[gioSo(b.gio)]&&Object.keys(khPhut).length&&gl) return false;
+      return true; });
     Object.keys(oLich).forEach(function(g){ if(KHh&&!KHh[g]) delete oLich[g]; });
     Object.keys(oLich).forEach(function(g){ var c=oLich[g]; if(!baiHom.some(function(b){return b.gio===g;})&&(c.ban||[]).length) baiHom.push({gio:g,dang:c.dang,nganh:c.nganh,loai:c.loai,chude:c.chude,noi_dung:c.ban[0].noi_dung,ghim:c.ban[0].ghim,links:c.links||[],lam:c.lam}); });
     var gios={}; baiHom.forEach(function(b){ gios[b.gio]=1; }); DC.forEach(function(x){ if(x.ngay===today) gios[x.gio]=1; });
