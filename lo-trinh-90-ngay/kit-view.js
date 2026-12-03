@@ -459,6 +459,12 @@
     var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
     // Ngày lệnh 4 ghi có thể là "2026-12-03" hoặc "03/12/2026": đổi về một dạng trước khi so
     var dn=String(D.ngay||''), mm=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(dn); if(mm) dn=mm[3]+'-'+('0'+mm[2]).slice(-2)+'-'+('0'+mm[1]).slice(-2);
+    // Lệnh 4 chạy buổi tối thì soạn sẵn cho NGÀY MAI (D.ngay > hôm nay). Hôm nay không có gì thì hiện luôn bài ngày đó,
+    // đừng báo "chưa có bài" (03/12: trang chị Hạnh trống dù Claude đã soạn đủ 3 bài cho 04/12)
+    var sapToi='';
+    if(dn>today){ var LT0=CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay, coO=false;
+      if(LT0&&LT0.o&&LT0.thu_hai){ var c0=Math.round((new Date(today+'T00:00:00')-new Date(LT0.thu_hai+'T00:00:00'))/864e5); if(c0>=0&&c0<7) (LT0.o||[]).forEach(function(r){ var c=r&&r[c0]; if(c&&(c.ban||[]).length) coO=true; }); }
+      if(!coO&&!DC.some(function(x){ return x.ngay===today; })){ sapToi=(Math.round((new Date(dn+'T00:00:00')-new Date(today+'T00:00:00'))/864e5)===1)?'Ngày mai':'Sắp tới'; today=dn; now=new Date(dn+'T00:00:00'); } }
     var baiHom=(dn===today)?(D.bai||[]):[];
     // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 4 nếu ô đã đổi
     noiBan(CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay);
@@ -479,7 +485,8 @@
     var gios={}; baiHom.forEach(function(b){ gios[b.gio]=1; }); DC.forEach(function(x){ if(x.ngay===today) gios[x.gio]=1; });
     var list=Object.keys(gios).sort(function(a,b){ return gioSo(a)-gioSo(b); });
     var THU=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
-    root.appendChild(el('h2','','Hôm nay '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
+    if(sapToi) root.appendChild(el('p','kvmo','Hôm nay chưa có bài. Claude đã soạn sẵn bài cho '+sapToi.toLowerCase()+', bạn chuẩn bị trước nhé.'));
+    root.appendChild(el('h2','',(sapToi||'Hôm nay')+' '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
     function boChon(x, btn){ btn.disabled=true; btn.textContent='Đang bỏ...'; savePicks(DC.filter(function(y){ return !(y.ngay===x.ngay&&y.gio===x.gio); }),function(err){ if(err){ btn.disabled=false; btn.textContent='🗑 Bỏ chọn'; alertBox(btn,err); return; } if(CTX.go) CTX.go('hom-nay'); }); }
     function alertBox(btn,t){ var m=el('div','kvmo',esc(t)); m.style.color='#B91C1C'; btn.parentNode.appendChild(m); }
     if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
