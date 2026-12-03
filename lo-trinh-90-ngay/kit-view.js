@@ -117,7 +117,7 @@
     var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi chọn lại.'); return; }
     var cur=(CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]};
     var hn=JSON.parse(JSON.stringify(cur)); hn.da_chon=(hn.da_chon||[]).filter(function(x){ return !(x.ngay===entry.ngay&&x.gio===entry.gio); }); hn.da_chon.push(entry);
-    hn.da_chon.sort(function(a,b){ return (a.ngay+a.gio).localeCompare(b.ngay+b.gio); });
+    hn.da_chon.sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); });
     fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'hom-nay':hn}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
@@ -276,42 +276,56 @@
   }
 
   /* ---------- bảng hôm nay ---------- */
+  // Hôm nay gộp làm MỘT danh sách theo giờ (Quỳnh 03/12 hỏi "1 phần liệt kê 1 phần lịch theo giờ để làm gì"):
+  // giờ nào học viên đã chọn bài ở Lịch thì hiện bài đã chọn, chưa chọn thì hiện bài gợi ý của lệnh 3; bài chọn cho ngày sau gom xuống dưới
+  function gioSo(g){ var m=/(\d+)\s*h\s*(\d*)/i.exec(String(g||'')); return m?(+m[1])*60+(+(m[2]||0)):9999; }
+  function isoL(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
+  function savePicks(list, done){
+    var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
+    var hn=JSON.parse(JSON.stringify((CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]})); hn.da_chon=list;
+    fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,pages:{'hom-nay':hn}})})
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
+      .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
+  }
+  function copyBtn(btn, t, node){ var ok=function(){ btn.textContent='Đã sao chép ✓'; }, no=function(){ var rg=document.createRange(); rg.selectNodeContents(node); var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); btn.textContent='Đã chọn, bấm Ctrl+C'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,no); else no(); }
+  // Bài dài thu gọn, bấm "Đọc thêm" mới mở (luật chung của các app)
+  function thuGon(node){ setTimeout(function(){ if(node.scrollHeight<=260) return; node.style.maxHeight='220px'; node.style.overflow='hidden'; var b=el('button','kvx','Đọc thêm ▾'); b.type='button'; b.style.marginTop='6px'; b.onclick=function(){ var mo=node.style.maxHeight==='none'; node.style.maxHeight=mo?'220px':'none'; b.textContent=mo?'Đọc thêm ▾':'Thu gọn ▴'; }; node.parentNode.insertBefore(b,node.nextSibling); },0); }
   function renderHomNay(root, D){
-    var DC=D.da_chon||[];
-    if(DC.length){
-      root.appendChild(el('h2','','Bài bạn đã chọn từ lịch'));
-      var wrap=el('div','kvcards'); wrap.style.alignItems='start';
-      DC.forEach(function(x){ var c=el('div','kvcard kvcc'); var lo=/^(kt|ch|bc|ban)$/.test(x.loai)?x.loai:'kt';
-        c.innerHTML='<div class="kvmo" style="margin:0">'+esc(x.thu||'')+' '+esc(x.ngay||'')+' · '+esc(x.gio||'')+' · '+esc(x.dang||'')+(x.nganh?' · '+esc(x.nganh):'')+'</div><h4>'+esc(x.chude||'')+'</h4><div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(x.mau||'')+'</div><div class="hntxt" style="white-space:pre-line;font-size:15px"></div>'+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'')+'<button class="hnbtn" type="button" style="margin-top:8px">Sao chép bài</button>'+lamHtml(x.lam);
-        c.querySelector('.hntxt').textContent=x.noi_dung||'';
-        c.querySelector('.hnbtn').onclick=function(){ var btn=c.querySelector('.hnbtn'); var ok=function(){ btn.textContent='Đã sao chép'; }, no=function(){ var rg=document.createRange(); rg.selectNodeContents(c.querySelector('.hntxt')); var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); btn.textContent='Đã chọn, bấm Ctrl+C'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(x.noi_dung||'').then(ok,no); else no(); };
-        wrap.appendChild(c); });
-      root.appendChild(wrap);
-      if(!(D.bai||[]).length) return;
-      root.appendChild(el('h2','','Bài viết sẵn hôm nay'));
-    }
-    if(!(D.bai||[]).length){ root.appendChild(el('div','kvcard kvempty','<b>Chưa có bài hôm nay.</b><br>Chọn bài ở tab Lịch 13 tuần, hoặc chạy <code>/hieukenh-3-hom-nay</code>.')); return; }
-    var chips=['Tuần '+D.tuan+' · '+D.giai_doan, 'Hôm nay '+D.so_bai+' bài', (D.thu||'')+' · '+(D.ngay||'')];
-    root.appendChild(el('div','kvchips',chips.map(function(c){return '<span class="kvchip">'+esc(c)+'</span>';}).join('')));
-    var nc=D.nghien_cuu||{}; root.appendChild(el('p','kvmo','Đã xem '+esc(nc.da_xem||'')+' ngày '+esc(nc.ngay||'')+'. Chỉ lấy bài '+esc(nc.nguong||'')+'. '+esc(nc.ghi_chu||'')));
-    var card=el('div','kvcard'); card.style.overflow='hidden';
-    card.innerHTML='<div class="hnrow hnhead"><div>Giờ</div><div>Bài đăng</div><div>Mẫu viral cùng chủ đề</div><div>Công thức</div><div></div></div>';
-    var key='kv_homnay_'+(D.ngay||''), done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
-    (D.bai||[]).forEach(function(b,i){
-      var m=b.mau||{}, ds=b.diem||{}; var c=el('div',done[i]?'hndone':'');
-      var loai=/^(kt|ch|bc|ban)$/.test(b.loai)?b.loai:'kt';
-      c.innerHTML='<div class="hnrow"><div class="hngio">'+esc(b.gio)+'</div><div><span class="hntag '+loai+'">'+NAME[loai]+'</span> <span class="hndg">'+esc(b.dang)+'</span><div class="hncd">'+esc(b.chude)+'</div></div>'+
-        '<div><a href="'+esc(safeUrl(m.link))+'" target="_blank" rel="noopener noreferrer">'+esc(m.kenh)+' ↗</a><div class="hnnums"><b>'+esc(m.thich)+'</b> thích · <b>'+esc(m.binh)+'</b> bình luận · <b>'+esc(m.chia)+'</b> chia sẻ</div><div class="hnnums">Đăng '+esc(m.dang_luc)+'</div></div>'+
-        '<div class="hnct">'+esc(b.cong_thuc)+'</div><div><label><input type="checkbox" '+(done[i]?'checked':'')+'> Đã đăng</label></div></div>'+
-        '<details><summary>Học công thức và xem bài viết sẵn</summary><div class="hnbody"><div class="hnbox"><h5>Học được gì từ bài mẫu</h5><ul>'+(b.hoc_duoc||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul><div class="hnscore"><span>Điểm '+esc(ds.tong)+'/16</span><span>Mùi AI: '+esc(ds.mui_ai)+'</span><span>Kiểm chứng: '+esc(ds.kiem_chung)+'</span></div></div>'+
-        '<div class="hnbox"><h5>Bài viết sẵn ('+esc(b.dang)+')</h5><div class="hntxt"></div><button class="hnbtn" type="button">Sao chép bài</button><div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(b.ghim)+'</div>'+lamHtml(b.lam)+'</div></div></details>';
-      c.querySelector('.hntxt').textContent=b.noi_dung||'';
-      c.querySelector('.hnbtn').onclick=function(){ var btn=c.querySelector('.hnbtn'), t=b.noi_dung||''; var ok=function(){ btn.textContent='Đã sao chép'; }, no=function(){ var r=document.createRange(); r.selectNodeContents(c.querySelector('.hntxt')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Đã chọn, bấm Ctrl+C'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,no); else no(); };
-      c.querySelector('input').onchange=function(e){ done[i]=e.target.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(x){} c.className=done[i]?'hndone':''; };
-      card.appendChild(c);
+    var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
+    var baiHom=(D.ngay===today)?(D.bai||[]):[];
+    var gios={}; baiHom.forEach(function(b){ gios[b.gio]=1; }); DC.forEach(function(x){ if(x.ngay===today) gios[x.gio]=1; });
+    var list=Object.keys(gios).sort(function(a,b){ return gioSo(a)-gioSo(b); });
+    var THU=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+    root.appendChild(el('h2','','Hôm nay '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
+    function boChon(x, btn){ btn.disabled=true; btn.textContent='Đang bỏ...'; savePicks(DC.filter(function(y){ return !(y.ngay===x.ngay&&y.gio===x.gio); }),function(err){ if(err){ btn.disabled=false; btn.textContent='🗑 Bỏ chọn'; alertBox(btn,err); return; } if(CTX.go) CTX.go('hom-nay'); }); }
+    function alertBox(btn,t){ var m=el('div','kvmo',esc(t)); m.style.color='#B91C1C'; btn.parentNode.appendChild(m); }
+    if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch 13 tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-3-hom-nay</code>.'));
+    else root.appendChild(el('p','kvmo','Mỗi giờ một bài. Giờ nào bạn đã chọn ở Lịch thì hiện bài đã chọn; giờ nào chưa chọn thì hiện bài gợi ý. Không ưng thì bấm Bỏ chọn rồi chọn bài khác ở Lịch.'));
+    var key='kv_homnay_'+today, done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
+    list.forEach(function(g){
+      var pk=DC.filter(function(x){ return x.ngay===today&&x.gio===g; })[0], b=baiHom.filter(function(x){ return x.gio===g; })[0], x=pk||b, m=(b&&typeof b.mau==='object'&&b.mau)||{}, ds=(b&&b.diem)||{};
+      var lo=/^(kt|ch|bc|ban)$/.test(x.loai)?x.loai:'kt';
+      var c=el('div','kvcard'+(done[g]?' hndone':'')); c.style.padding='14px'; c.style.margin='0 0 12px'; c.style.borderLeft='5px solid '+(pk?'#16A34A':'#F59E0B');
+      var h='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hngio">'+esc(g)+'</span><span class="hntag '+lo+'">'+NAME[lo]+'</span><span class="hndg">'+esc(x.dang||'')+(x.nganh?' · '+esc(x.nganh):'')+'</span>'+(pk?'<span style="font-size:12.5px;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:999px;padding:2px 10px">✓ Bài bạn đã chọn</span>':'<span style="font-size:12.5px;font-weight:800;color:#B45309;background:#FEF3C7;border-radius:999px;padding:2px 10px">Bài gợi ý, bạn chưa chọn</span>')+'<label style="margin-left:auto;font-weight:700;font-size:14px"><input type="checkbox" '+(done[g]?'checked':'')+'> Đã đăng</label></div>';
+      h+='<div class="hncd" style="margin:6px 0 2px">'+esc(x.chude||'')+'</div>'+(pk&&pk.mau?'<div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(pk.mau)+'</div>':'');
+      h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(x.ghim?'<div class="kvmo" style="margin-top:6px"><b>Bình luận ghim:</b> '+esc(x.ghim)+'</div>':'');
+      h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>';
+      h+=lamHtml(x.lam||(b&&b.lam));
+      if(m.kenh||(b&&(b.hoc_duoc||[]).length)) h+='<details style="margin-top:8px"><summary>Học công thức từ bài mẫu</summary><div class="hnbox" style="margin-top:6px">'+(m.kenh?'<div><a href="'+esc(safeUrl(m.link))+'" target="_blank" rel="noopener noreferrer">'+esc(m.kenh)+' ↗</a> <span class="hnnums"><b>'+esc(m.thich)+'</b> thích · <b>'+esc(m.binh)+'</b> bình luận · <b>'+esc(m.chia)+'</b> chia sẻ</span></div>':'')+(b&&b.cong_thuc?'<div class="hnct" style="margin-top:4px">'+esc(b.cong_thuc)+'</div>':'')+'<ul style="margin-top:6px">'+((b&&b.hoc_duoc)||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+(ds.tong?'<div class="hnscore"><span>Điểm '+esc(ds.tong)+'/16</span><span>Mùi AI: '+esc(ds.mui_ai)+'</span><span>Kiểm chứng: '+esc(ds.kiem_chung)+'</span></div>':'')+'</div></details>';
+      c.innerHTML=h; var tx=c.querySelector('.hntxt'); tx.textContent=x.noi_dung||''; thuGon(tx);
+      c.querySelector('.hncp').onclick=function(){ copyBtn(this, x.noi_dung||'', tx); };
+      var bo=c.querySelector('.hnbo'); if(bo) bo.onclick=function(){ boChon(pk,bo); };
+      var li=c.querySelector('.hnlich'); if(li) li.onclick=function(){ if(CTX.go){ CTX.go('lich'); try{ window.scrollTo(0,0); }catch(e){} } };
+      c.querySelector('input').onchange=function(e){ done[g]=e.target.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(z){} c.classList.toggle('hndone',done[g]); };
+      root.appendChild(c);
     });
-    root.appendChild(card);
-    if(D.du_phong && D.du_phong.length) root.appendChild(el('p','kvmo','Bài viral dự phòng cho ngày mai: '+D.du_phong.map(function(x){return '<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.kenh)+'</a> ('+esc(x.thich)+' thích, '+esc(x.cong_thuc)+')';}).join(' · ')));
+    var sau=DC.filter(function(x){ return x.ngay>today; }).sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); });
+    if(sau.length){ var dt=el('details','kvcard'); dt.style.padding='10px 14px'; dt.innerHTML='<summary style="font-weight:800">Bài đã chọn cho những ngày tới ('+sau.length+')</summary>';
+      sau.forEach(function(x){ var r=el('div'); r.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 0';
+        var nd=x.ngay.split('-'); r.innerHTML='<b style="min-width:120px">'+esc(x.thu||'')+' '+esc(nd[2]+'/'+nd[1])+' · '+esc(x.gio)+'</b><span style="flex:1;min-width:180px">'+esc(String(x.noi_dung||x.chude||'').split('\n')[0])+'</span><button class="kvx" type="button">🗑 Bỏ chọn</button>';
+        var bt=r.querySelector('button'); bt.onclick=function(){ boChon(x,bt); }; dt.appendChild(r); });
+      root.appendChild(dt); }
+    if(baiHom.length && D.du_phong && D.du_phong.length) root.appendChild(el('p','kvmo','Bài viral dự phòng cho ngày mai: '+D.du_phong.map(function(x){return '<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer">'+esc(x.kenh)+'</a> ('+esc(x.thich)+' thích, '+esc(x.cong_thuc)+')';}).join(' · ')));
   }
 
   var RENDER = { 'ho-so':renderBang, 'lich':renderLich, 'hom-nay':renderHomNay, 'duyet-dang':renderBang, 'tuan':renderBang, 'bo-link':renderBang };
