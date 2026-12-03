@@ -1,7 +1,7 @@
 // Ladipage "Khoá Huấn Luyện 1:1" — kiểm tra khách đã đóng học phí chưa, TỰ kích hoạt 2 quà tặng ngay
 // khi phát hiện tiền về (không cần đụng tới AMOUNT_TO_DAYS dùng chung ở api/sepay-webhook.js, tránh
 // rủi ro đụng độ/làm sai lệch luồng kích hoạt gói App bình thường — xem CLAUDE.md "mỗi gói giá phải
-// khác nhau" — 5.900.000đ/8.900.000đ KHÔNG trùng bất kỳ mức giá nào khác trong hệ thống, đã kiểm tra).
+// khác nhau" — 5.900.000đ/7.900.000đ/8.900.000đ KHÔNG trùng bất kỳ mức giá nào khác trong hệ thống, đã kiểm tra).
 // Cùng pattern api/edit-ai-lp-status.js: tự dò thẳng sepay_transactions theo nội dung CK + đúng 1
 // trong 2 mức giá (ưu đãi hiện tại / giá gốc, phòng trường hợp đồng hồ vừa nhảy mốc lúc khách chuyển
 // khoản), KHÔNG cần chờ webhook xử lý trước.
@@ -16,7 +16,7 @@
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 
 const GROUP_URL_EDIT_VIDEO_AI = 'https://zalo.me/g/c9y7thxlocz9b9axgw1k';
-const AMOUNTS = [5900000, 8900000];
+const AMOUNTS = [5900000, 7900000, 8900000];
 const FREE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
 module.exports = async (req, res) => {

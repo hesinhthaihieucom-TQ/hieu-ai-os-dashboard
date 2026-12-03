@@ -47,13 +47,13 @@ function clean(v, depth) {
 
 // 2 đường tự mở quyền (chị Quỳnh chốt 2026-12-01), đều dò thẳng sepay_transactions như api/hl11-status.js, không đụng
 // AMOUNT_TO_DAYS ở sepay-webhook.js:
-//  1) Chương trình Huấn Luyện 1:1 (bộ kit nằm trong đó): nội dung CK "SEVQR HL11 <ref_code>", đúng 5.900.000đ hoặc 8.900.000đ.
+//  1) Chương trình Huấn Luyện 1:1 (bộ kit nằm trong đó): nội dung CK "SEVQR HL11 <ref_code>", đúng 5.900.000đ / 7.900.000đ / 8.900.000đ.
 //  2) Mua riêng bộ kit: nội dung CK "SEVQR KIT <ref_code>", đúng 1.490.000đ. Số tiền này TRÙNG giá ladipage Zoom
 //     "dựng video AI" (zoom-dung-video-ai/) nhưng không lẫn: Zoom nhận tiền bằng cờ "SEVQR VIDEO" qua API đăng ký riêng
 //     và webhook SePay không có mức 1.490.000đ, còn đây khớp bằng CẢ cờ KIT lẫn số tiền (cùng cách cờ GN21 ở sepay-webhook.js).
 // Giữ thêm 3 lối cấp tay cho trường hợp đặc biệt (tặng, đóng bằng cách khác): admin, biến HIEUKENH_EMAILS, cột profiles.hieukenh_access.
 const PAID_RULES = [
-  { flag: 'HL11', amounts: [5900000, 8900000] },
+  { flag: 'HL11', amounts: [5900000, 7900000, 8900000] },
   { flag: 'KIT', amounts: [1490000] },
 ];
 const KIT_PRICE = 1490000;

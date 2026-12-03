@@ -4,7 +4,7 @@
 //
 // Được vào khi: (1) slug nằm trong danh sách STUDENTS bên dưới, VÀ (2) tài khoản đăng nhập thuộc 1 trong:
 //   - admin (profiles.role = 'admin'),
-//   - đã đóng khoá Huấn Luyện 1:1 (sepay_transactions nội dung *HL11*<ref_code>*, đúng 1 trong 2 mức 5.900.000đ / 8.900.000đ,
+//   - đã đóng khoá Huấn Luyện 1:1 (sepay_transactions nội dung *HL11*<ref_code>*, đúng 1 trong 3 mức 5.900.000đ / 7.900.000đ / 8.900.000đ,
 //     cùng cách api/hl11-status.js kiểm tra),
 //   - được cấp tay: profiles.hl11_access = true (cần chạy supabase/schema_lo_trinh_kenh.sql để có cột này),
 //   - email nằm trong biến môi trường Vercel LOTRINH_EMAILS (cách nhau dấu phẩy).
@@ -19,7 +19,7 @@ const STUDENTS = {
   'hanh': 'Kim Hạnh', // link ngắn, đường dẫn mới để Zalo/Facebook đọc lại ảnh xem trước
 };
 const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com', 'hackhoai061@gmail.com']; // email Quỳnh + email học viên Kim Hạnh (được vào Lộ trình 90 ngày)
-const AMOUNTS = [5900000, 8900000];
+const AMOUNTS = [5900000, 7900000, 8900000];
 const FILES = ['data.js', 'frames.js', 'guides.js'];
 
 // Học viên của bộ kit "Hiểu để Xây Kênh": trang riêng do bộ kit tự tạo (api/hieukenh-publish.js), KHÔNG nằm trong STUDENTS.
