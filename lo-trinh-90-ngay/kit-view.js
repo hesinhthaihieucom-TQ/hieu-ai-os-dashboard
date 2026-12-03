@@ -108,7 +108,7 @@
   var CTX={pages:{},name:''};
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
   // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
-  function anhMau(id){ var hs=CTX.pages&&CTX.pages['ho-so']&&CTX.pages['ho-so'].data; return (id&&hs&&hs.anh_mau&&hs.anh_mau[id])||''; }
+  function anhMau(id){ var hs=CTX.pages&&CTX.pages['ho-so']&&CTX.pages['ho-so'].data; var v=id&&hs&&hs.anh_mau&&hs.anh_mau[id]; return Array.isArray(v)?v.join(''):(v||''); } // API cắt chuỗi quá 6000 ký tự nên ảnh lưu thành mảng nhiều đoạn
   function lamHtml(l){ if(!l) return ''; var h='<div style="margin-top:10px;background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:10px 12px"><div style="font-size:13px;font-weight:800;color:#0369A1;text-transform:uppercase;letter-spacing:.04em">Cách làm: '+esc(l.ten)+'</div>';
     var vd=anhMau(l.vi_du), src=vd||l.anh;
     if(src) h+='<figure style="margin:8px 0"><img loading="lazy" src="'+esc(safeUrl(src))+'" alt="Ví dụ dạng '+esc(l.ten)+'" style="display:block;max-width:280px;width:100%;border-radius:10px;border:1px solid #BAE6FD"><figcaption class="kvmo" style="margin:4px 0 0">'+(vd?'Ví dụ: chính bài mẫu viral'+(l.vi_du_ten?' "'+esc(l.vi_du_ten)+'"':'')+(/reel/i.test(l.ten||'')?' (4 khung hình trong video)':''):'Ví dụ dạng bài trong app Xây Nhân Hiệu')+'</figcaption></figure>';
