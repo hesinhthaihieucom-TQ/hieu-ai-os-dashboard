@@ -143,7 +143,38 @@
   function gioCua(s){ var n=parseInt(String(s),10); return isNaN(n)?12:n; }
   // Reel dài chỉ vào khung tối, khung tối chỉ nhận Reel dài, Reel ngắn chỉ buổi sáng (luật REEL NGẮN SÁNG / REEL DÀI TỐI)
   function hopKhung(sp, slot){ var h=gioCua(slot), dai=/dài/i.test(sp.dang||''), reel=/^reel/i.test(sp.dang||''); if(dai) return h>=19; if(h>=19) return false; if(reel) return h<12; return true; }
+  // ===== Tăng số bài mỗi ngày: trang TỰ thêm khung giờ và tự điền bài (Quỳnh 03/12: "chọn số lượng thì lịch phải gợi ý theo số lượng đó")
+  // Bài điền thêm = NHÂN BẢN bài sẵn có trong tuần sang dạng khác (sáng Reel chữ trên video, chiều ảnh có chữ hoặc chữ nền màu, tối Reel ngồi nói).
+  // 5 bản không chép lại (bảng tối đa 300KB) mà trỏ về ô gốc qua ban_tu; lần chạy lệnh 3 hoặc 5 Claude thay bằng bài viết riêng.
+  var FMT='https://hesinhthaihieu.com/webxaynhanhieu/assets/formats/';
+  var LAM_NB={
+    sang:{id:'text-video-that',ten:'Reel chữ chạy trên video (nhân bản)',anh:FMT+'text-video-that.jpg',buoc:['Quay 10 đến 20 giây cảnh đẹp hoặc cảnh bạn đang làm việc (hoặc lấy video nền có sẵn trong CapCut).','Dán từng câu của bản bạn chọn thành chữ chạy giữa màn hình, mỗi câu 2 đến 3 giây, câu mở hiện ngay giây đầu.','Thêm nhạc nhẹ, xuất dọc 9:16, đăng buổi sáng.'],cong_cu:[{t:'CapCut',u:'https://www.capcut.com/'}]},
+    anh:{id:'text-anh-that',ten:'Ảnh có chữ (nhân bản)',anh:FMT+'text-anh-that.jpg',buoc:['Lấy câu mở của bản bạn chọn làm tiêu đề to trên 1 ảnh thật của bạn, tô vàng 2 đến 3 từ khoá.','Phần lời còn lại làm chú thích.','Đăng, ghim bình luận.'],cong_cu:[{t:'Tạo Ảnh Thương Hiệu (app Xây Nhân Hiệu)',u:'https://hesinhthaihieu.com/webxaynhanhieu/#tao-anh'},{t:'Canva',u:'https://www.canva.com/'}]},
+    nen:{id:'chu-nen-mau',ten:'Chữ trên nền màu Facebook (nhân bản)',anh:'https://hesinhthaihieu.com/lotrinh90ngay/assets/chu-nen-mau.jpg',buoc:['Rút bản bạn chọn còn 1 đến 5 dòng (giữ câu mở và câu chốt).','Facebook: bấm "Bạn đang nghĩ gì?", dán, bấm Aa nhiều màu và chọn nền.','Đăng, ghim bình luận.'],cong_cu:[{t:'Mở Facebook',u:'https://www.facebook.com/'}]},
+    toi:{id:'video-ngoi-noi',ten:'Reel ngồi nói (nhân bản)',anh:FMT+'video-ngoi-noi.jpg',buoc:['Đọc lại bản bạn chọn bằng giọng của bạn, nhìn thẳng camera, câu mở nói ngay giây đầu.','CapCut tự tạo phụ đề, tô vàng từ khoá, thêm chữ ký.','Xuất dọc 9:16, đăng buổi tối.'],cong_cu:[{t:'CapCut',u:'https://www.capcut.com/'}]}};
+  var GIO_THEM=['12h00','19h00','21h30','6h30','13h30','9h30','16h00','18h00','22h30','7h30','11h30','14h30','11h00','12h30','16h30','18h30','7h00','9h00','13h00','14h00','21h00','22h00','6h00','23h00','19h30','8h00','10h00','15h30','17h30'];
+  function phut(g){ var m=/(\d+)\s*h\s*(\d*)/i.exec(String(g||'')); return m?(+m[1])*60+(+(m[2]||0)):0; }
+  // ô nhân bản tự động: 5 bản lấy từ ô gốc (không lưu lại để bảng nhẹ)
+  function noiBan(TN){ if(!TN||!TN.o) return; TN.o.forEach(function(row){ row.forEach(function(c){ if(c&&c.ban_tu&&!c.ban){ var r=TN.slots.indexOf(c.ban_tu.gio), g=r>=0&&TN.o[r]&&TN.o[r][c.ban_tu.i]; if(g&&g.ban) Object.defineProperty(c,'ban',{value:g.ban,enumerable:false,configurable:true}); } }); }); }
+  function themKhung(nd, n, colOk, tenNgay){
+    var TN=nd.tuan_nay, sl=TN.slots.slice(), them=[];
+    for(var k=0;k<GIO_THEM.length&&sl.length+them.length<n;k++){ var g=GIO_THEM[k], m=phut(g); if(sl.concat(them).every(function(x){ return Math.abs(phut(x)-m)>=30; })) them.push(g); }
+    if(!them.length) return 0;
+    var all=sl.concat(them).sort(function(a,b){ return phut(a)-phut(b); }), rowOf={}; sl.forEach(function(g,r){ rowOf[g]=TN.o[r]; });
+    var dung={};
+    them.forEach(function(g){ var h=phut(g)/60, kieu=h<12?'sang':(h>=19?'toi':null), row=[];
+      for(var i=0;i<7;i++){ if(!colOk(i)){ row.push(null); continue; }
+        // nguồn: bài không phải Reel, ưu tiên ngày trước đó (nhân bản sau bài gốc), mỗi bài gốc tối đa 2 lần
+        var nguon=[]; sl.forEach(function(gg,r){ for(var j=0;j<7;j++){ var c=TN.o[r][j]; if(c&&!/reel/i.test(c.dang||'')&&!c.ban_tu&&(c.ban||[]).length&&(dung[gg+'|'+j]||0)<2) nguon.push({g:gg,j:j,c:c,d:(j<i?0:(j===i?1:2))*10+Math.abs(i-j-2)}); } });
+        nguon.sort(function(a,b){ return a.d-b.d; }); var ng=nguon[0]; if(!ng){ row.push(null); continue; } dung[ng.g+'|'+ng.j]=(dung[ng.g+'|'+ng.j]||0)+1;
+        var loai=kieu||(/nền màu|chữ/i.test(ng.c.dang)?'anh':'nen'), dang={sang:'Reel',anh:'Ảnh',nen:'Chữ nền màu',toi:'Reel ngồi nói'}[loai];
+        row.push({dang:dang,nganh:ng.c.nganh,loai:ng.c.loai,chude:ng.c.chude,mau:ng.c.mau,hook:ng.c.hook,lam:LAM_NB[loai],ban_tu:{gio:ng.g,i:ng.j},tu_dong:true,nhan_ban_tu:tenNgay(ng.j)+' '+ng.g+': '+cauMo(ng.c.ban[0].noi_dung)}); }
+      rowOf[g]=row; });
+    TN.slots=all; TN.o=all.map(function(g){ return rowOf[g]; });
+    TN.uu_tien=(TN.uu_tien||sl).filter(function(g){ return all.indexOf(g)>=0; }).concat(them);
+    return them.length; }
   function renderLich(root, D){
+    noiBan(D.tuan_nay);
     var phases=D.phases||[], weeks=D.weeks||[];
     var start=new Date((D.start||'')+'T00:00:00'), today=new Date();
     // Hết 13 tuần lịch vẫn chạy tiếp (Quỳnh chốt 03/12): từ tuần 14 là Chặng 2 "giữ đà và bán đều", lệnh 5 vẫn làm lịch từng tuần
@@ -258,12 +289,13 @@
           // Đã chọn bài thì ô hiện luôn tiêu đề bài đã chọn (Quỳnh 03/12)
           var pk=c&&DA_CHON.filter(function(x){return x.ngay===isoD(colDate(i))&&x.gio===s&&x.chude===c.chude;})[0], tde=pk&&cauMo(pk.noi_dung);
           if(tde&&tde.length>70) tde=tde.slice(0,68)+'…';
-          h+=c?'<div class="kvcell '+(/^(kt|ch|bc|ban)$/.test(c.loai)?c.loai:'')+'" data-r="'+r+'" data-i="'+i+'" style="cursor:pointer'+(tde?';box-shadow:inset 0 0 0 3px #16A34A':'')+'" title="Bấm để xem câu mở và bố cục"><b>'+esc(c.dang)+(c.nganh?' · '+esc(c.nganh):'')+'</b>'+(tde?'<span>✓ '+esc(tde)+'</span><small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#15803D">Đã chọn bài</small>':'<span>'+esc(c.chude)+'</span>'+(mm?'<small style="display:block;margin-top:3px;font-size:11px;opacity:.8">✦ '+esc(mm.ten||mm.kenh)+'</small>':''))+(c.nhan_ban_tu?'<small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#15803D">♻️ Nhân bản</small>':'')+(c.muon_doi?'<small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#B91C1C">Chờ đổi bài</small>':(c.viet_lai?'<small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#B45309">Chờ viết lại 5 bản</small>':''))+'</div>':'<div class="kvcell kvempt">nghỉ</div>'; }); });
+          h+=c?'<div class="kvcell '+(/^(kt|ch|bc|ban)$/.test(c.loai)?c.loai:'')+'" data-r="'+r+'" data-i="'+i+'" style="cursor:pointer'+(tde?';box-shadow:inset 0 0 0 3px #16A34A':'')+'" title="Bấm để xem câu mở và bố cục"><b>'+esc(c.dang)+(c.nganh?' · '+esc(c.nganh):'')+'</b>'+(tde?'<span>✓ '+esc(tde)+'</span><small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#15803D">Đã chọn bài</small>':'<span>'+esc(c.chude)+'</span>'+(mm?'<small style="display:block;margin-top:3px;font-size:11px;opacity:.8">✦ '+esc(mm.ten||mm.kenh)+'</small>':''))+(c.nhan_ban_tu?'<small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#15803D">♻️ Nhân bản'+(c.tu_dong?' tự động':'')+'</small>':'')+(c.muon_doi?'<small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#B91C1C">Chờ đổi bài</small>':(c.viet_lai?'<small style="display:block;margin-top:3px;font-size:11px;font-weight:800;color:#B45309">Chờ viết lại 5 bản</small>':''))+'</div>':'<div class="kvcell kvempt">nghỉ</div>'; }); });
       plan.innerHTML=h+'</div></div>'+(MAU.length?'<div class="kvmo" style="margin:8px 0 0">Bấm vào một ô để xem câu mở và bố cục bài.</div>':'');
       plan.appendChild(det);
       var selB=plan.querySelector('.kvsobai'); if(selB) selB.onchange=function(){ var v=+selB.value, src=(CTX.pages['lich']&&CTX.pages['lich'].data)||D, nd=JSON.parse(JSON.stringify(src)); nd.so_bai_ngay=v; selB.disabled=true;
+        if(v>nd.tuan_nay.slots.length) themKhung(nd, v, colShow, function(j){ var d=colDate(j); return DAYS[j]+' '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2); });
         pushLich(nd,function(err){ if(err){ selB.disabled=false; plan.querySelector('.kvsobaimsg').textContent=err; return; } if(CTX.go) CTX.go('lich'); }); };
-      if(nBai>soKhung){ var lb=plan.querySelector('.kvlenhsb'), cmd='/hieukenh-3-hom-nay đổi số bài mỗi ngày thành '+nBai;
+      if(false){ var lb=plan.querySelector('.kvlenhsb'), cmd='/hieukenh-3-hom-nay đổi số bài mỗi ngày thành '+nBai;
         lb.innerHTML='<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:0 0 10px"><b>Bạn chọn '+nBai+' bài mỗi ngày, lịch tuần này mới có '+soKhung+' khung giờ.</b> Copy câu lệnh dưới đây, dán vào Claude (thư mục bộ kit), Claude thêm khung giờ và viết bài cho đủ, xong tải lại trang này.<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code class="kvcmd" style="font-size:14.5px;background:#fff;border-radius:8px;padding:6px 10px;user-select:all"></code><button type="button" class="kvx kvcopy">Copy</button></div></div>';
         lb.querySelector('.kvcmd').textContent=cmd; lb.querySelector('.kvcopy').onclick=function(){ var b=this; try{ navigator.clipboard.writeText(cmd).then(function(){ b.textContent='Đã copy ✓'; },function(){ b.textContent='Bôi đen để copy'; }); }catch(e){ b.textContent='Bôi đen để copy'; } }; }
       Array.prototype.forEach.call(plan.querySelectorAll('.kvcell[data-r]'),function(e){ e.onclick=function(){ Array.prototype.forEach.call(plan.querySelectorAll('.kvcell.kvsel'),function(x){x.classList.remove('kvsel');}); e.classList.add('kvsel'); showCell(p,+e.getAttribute('data-r'),+e.getAttribute('data-i')); }; });
@@ -329,6 +361,7 @@
     var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
     var baiHom=(D.ngay===today)?(D.bai||[]):[];
     // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 3 nếu ô đã đổi
+    noiBan(CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay);
     var LT=CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay, oLich={};
     var KHh=LT?khungHien(LT,+(CTX.pages['lich'].data.so_bai_ngay||0)||(LT.slots||[]).length):null;
     if(LT&&LT.o&&LT.thu_hai){ var ci=Math.round((new Date(today+'T00:00:00')-new Date(LT.thu_hai+'T00:00:00'))/864e5); if(ci>=0&&ci<7) (LT.slots||[]).forEach(function(g,r){ var c=LT.o[r]&&LT.o[r][ci]; if(c) oLich[g]=c; }); }
