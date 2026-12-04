@@ -974,6 +974,13 @@ body{ background:#F9FAFB; }
     });
   }
   // Học viên không rành máy hay gõ sai mật khẩu mà không biết: cho bấm "Hiện" để nhìn lại chữ đã gõ.
+  // Trang xem thử của Quỳnh (slug tu-quynh): trình duyệt có thể tự điền mật khẩu đã lưu, khách bấm "Hiện" là lộ.
+  // Nên ở slug này bỏ nút Hiện, tắt tự điền và xoá ô nếu trình duyệt vẫn điền (Quỳnh 04/12).
+  if(window.LT_SLUG === 'tu-quynh'){
+    $('pwEye').style.display = 'none'; $('pw').setAttribute('autocomplete','new-password'); $('em').setAttribute('autocomplete','off'); $('pw').setAttribute('readonly','readonly');
+    $('pw').addEventListener('focus', function(){ this.removeAttribute('readonly'); });
+    [300,1000,2500].forEach(function(t){ setTimeout(function(){ if(document.activeElement !== $('pw')){ $('pw').value=''; $('em').value=''; } }, t); });
+  }
   $('pwEye').onclick = function(){ var s = $('pw').type === 'password'; $('pw').type = s ? 'text' : 'password'; $('pwEye').textContent = s ? 'Ẩn' : 'Hiện'; };
   // Quên mật khẩu: Supabase gửi email có link quay lại đúng trang này; bấm link thì Supabase bắn PASSWORD_RECOVERY
   // (bắt ở onAuthStateChange cuối file) và màn đổi sang ô "đặt mật khẩu mới". Cùng cách nhan-hieu/js/app-shell.js.
