@@ -17,7 +17,24 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../theme-light.css?v=4">
 <style>
-.k-demo-link{ display:block; text-align:center; margin-top:12px; font-size:16px; font-weight:800; color:#EA580C; text-decoration:none; }
+
+.k-live{ margin:6px 0 0; text-align:center; }
+.k-live-badge{ display:inline-block; background:#DC2626; color:#fff; font-size:13.5px; font-weight:800; letter-spacing:.05em; padding:5px 12px; border-radius:999px; animation:kBlink 1.4s ease-in-out infinite; }
+@keyframes kBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
+.k-live-h{ font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#111827; margin:10px 0 6px; }
+.k-live-h em{ font-style:normal; color:#EA580C; }
+.k-live-p{ font-size:16.5px; line-height:1.5; color:#374151; margin:0 0 14px; }
+.k-live-frame{ position:relative; display:block; border-radius:16px; overflow:hidden; border:2px solid #111827; box-shadow:0 14px 34px rgba(234,88,12,.28); background:#fff; text-decoration:none; }
+.k-live-bar{ display:flex; align-items:center; gap:6px; background:#111827; padding:8px 12px; }
+.k-live-bar i{ width:10px; height:10px; border-radius:50%; background:#F87171; } .k-live-bar i:nth-child(2){ background:#FBBF24; } .k-live-bar i:nth-child(3){ background:#34D399; }
+.k-live-bar span{ flex:1; margin-left:8px; background:#374151; color:#E5E7EB; border-radius:999px; font-size:12.5px; padding:3px 10px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k-live-frame iframe{ display:block; width:100%; height:360px; border:0; pointer-events:none; background:#FFF7ED; }
+.k-live-tap{ position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:#EA580C; color:#fff; font-weight:800; font-size:17px; padding:13px 22px; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.35); white-space:nowrap; animation:kBob 1.6s ease-in-out infinite; }
+@keyframes kBob{ 0%,100%{ transform:translateX(-50%) translateY(0); } 50%{ transform:translateX(-50%) translateY(-6px); } }
+.k-live-btn{ display:block; margin-top:14px; background:#111827; color:#fff; font-size:17px; font-weight:800; padding:15px 18px; border-radius:14px; text-decoration:none; }
+.k-live-note{ font-size:14.5px; color:#6B7280; margin-top:8px; }
+@media (prefers-reduced-motion:reduce){ .k-live-badge,.k-live-tap{ animation:none; } }
+.k-demo-link{ display:block; text-align:center; margin-top:12px; font-size:17px; font-weight:800; color:#EA580C; text-decoration:none; background:#fff; border:2px solid #EA580C; border-radius:14px; padding:11px 14px; box-shadow:0 6px 18px rgba(234,88,12,.18); }
 .k-demo-link:hover{ text-decoration:underline; }
 .k-demo{ margin:16px 0 0; padding:18px 16px; text-align:center; background:#FFF7ED; border:2px dashed #FB923C; border-radius:18px; }
 .k-demo-t{ font-size:20px; font-weight:800; color:#111827; }
@@ -166,7 +183,7 @@
   <div class="lp-cta-wrap">
     <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn có hệ thống →</a>
     <div class="lp-cta-note"><s>5.900.000đ</s> · Hôm nay <b class="kit-price">1.990.000đ</b> · Đóng 1 lần</div>
-    <a class="k-demo-link" href="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/" target="_blank" rel="noopener">👀 Xem trang quản lý kênh thật của Tú Quỳnh<small style="display:block;font-weight:600;font-size:14.5px;color:#6B7280;margin-top:2px">Mở tự do, không cần đăng nhập, chỉ xem</small></a>
+    <a class="k-demo-link" href="#xem-that">👀 Xem trang quản lý kênh thật của Tú Quỳnh<small style="display:block;font-weight:600;font-size:14.5px;color:#6B7280;margin-top:2px">Mở tự do, không cần đăng nhập, chỉ xem</small></a>
   </div>
 
   <div class="k-auto">
@@ -188,6 +205,22 @@
 </section>
 
 <div class="wrap">
+
+  <!-- XEM TRANG THẬT (đặt ngay dưới hero để khách thấy sớm) -->
+  <section class="k-sec" id="xem-that">
+    <div class="k-live">
+      <span class="k-live-badge">● TRANG THẬT ĐANG CHẠY</span>
+      <h2 class="k-live-h">Không tin? <em>Bấm vào xem</em> kênh thật của Tú Quỳnh</h2>
+      <p class="k-live-p">Đây là trang hệ thống tự điền mỗi ngày: kênh viral đã tìm, lịch đăng, bài viết sẵn, bình luận đã trả lời, báo cáo tuần. Mua là bạn có một trang như vậy cho kênh của mình.</p>
+      <a class="k-live-frame" href="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/" target="_blank" rel="noopener" aria-label="Mở trang quản lý kênh thật của Tú Quỳnh">
+        <div class="k-live-bar"><i></i><i></i><i></i><span>hesinhthaihieu.com/lotrinh90ngay/tu-quynh</span></div>
+        <iframe src="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/?xem-thu=1" loading="lazy" tabindex="-1" title="Xem trước trang của Tú Quỳnh"></iframe>
+        <span class="k-live-tap">👆 Bấm để xem trang thật</span>
+      </a>
+      <a class="k-live-btn" href="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/" target="_blank" rel="noopener">Mở trang quản lý kênh thật ↗</a>
+      <div class="k-live-note">Mở tự do, không cần đăng nhập, chỉ xem không sửa được.</div>
+    </div>
+  </section>
 
   <!-- NGƯỜI ĐỒNG HÀNH -->
   <section class="k-sec">
