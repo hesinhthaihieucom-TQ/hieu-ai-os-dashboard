@@ -16,6 +16,76 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Ladipage 21 Ngày làm lại theo khung HIỂU KÊNH (ít chữ nhiều hình, 2026-12-04): các khối g-* vẽ bằng HTML/CSS, tông đen-vàng của HIỂU HẠNH. */
+.g-sec{ padding:34px 0 6px; }
+.g-tag{ text-align:center; font-size:12.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.g-h2{ text-align:center; font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#fff; margin:0 0 8px; }
+.g-h2 em{ font-style:normal; color:var(--gold); }
+.g-sub{ text-align:center; font-size:16px; color:#BDBDBD; margin:0 auto 18px; max-width:440px; line-height:1.5; }
+.g-card{ background:var(--black3); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+.g-lbl{ display:block; text-align:center; font-size:11.5px; font-weight:700; color:#777; letter-spacing:1px; text-transform:uppercase; margin-top:8px; }
+/* Hero: thẻ "Hôm nay · Ngày 3" */
+.g-today{ background:var(--black3); border:1px solid rgba(240,194,75,.35); border-radius:18px; padding:16px; margin:22px 0 4px; text-align:left; box-shadow:0 10px 30px rgba(240,194,75,.08); }
+.g-today-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:1.3px; color:var(--gold); margin-bottom:6px; }
+.g-today-h b{ color:#fff; font-size:13px; }
+.g-today-t{ font-size:22px; font-weight:800; color:#fff; margin:0 0 8px; }
+.g-today-r{ display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:16px; color:#E5E5E5; }
+.g-today-r i{ font-style:normal; font-size:20px; width:28px; text-align:center; }
+.g-today-r u{ margin-left:auto; text-decoration:none; width:24px; height:24px; border-radius:50%; background:var(--gold); color:#241a03; display:grid; place-items:center; font-weight:900; font-size:14px; }
+.g-today-bar{ height:8px; border-radius:99px; background:#2a2a2a; overflow:hidden; margin-top:6px; }
+.g-today-bar u{ display:block; height:100%; width:14%; background:linear-gradient(90deg,var(--gold),var(--orange)); border-radius:99px; }
+.g-today-n{ font-size:13.5px; color:#9a9a9a; margin-top:6px; }
+/* Người đồng hành */
+.g-person{ display:flex; gap:14px; align-items:center; padding:14px; }
+.g-person img{ width:92px; height:92px; border-radius:50%; object-fit:cover; flex:none; border:3px solid rgba(240,194,75,.5); }
+.g-person h3{ font-size:20px; margin:0 0 4px; color:#fff; }
+.g-person p{ margin:0; font-size:15.5px; color:#BDBDBD; line-height:1.45; }
+.g-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 14px 14px; }
+.g-stats div{ background:rgba(240,194,75,.08); border-radius:14px; padding:12px 6px; text-align:center; font-size:13.5px; color:#A8A8A8; line-height:1.3; }
+.g-stats b{ display:block; font-size:22px; color:var(--gold); font-weight:900; }
+/* Nghe có quen không */
+.g-pains{ display:grid; gap:10px; }
+.g-pain{ display:flex; gap:12px; align-items:center; background:var(--black3); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:14px; padding:13px 14px; font-size:16.5px; font-weight:600; color:#F0F0F0; line-height:1.35; }
+.g-pain i{ font-style:normal; font-size:26px; flex:none; }
+/* 6 ô */
+.g-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.g-mini{ padding:16px 12px; text-align:center; }
+.g-mini i{ font-style:normal; font-size:34px; display:block; margin-bottom:6px; }
+.g-mini b{ font-size:16px; color:#fff; display:block; line-height:1.3; }
+.g-mini span{ font-size:14px; color:#9a9a9a; display:block; margin-top:3px; line-height:1.35; }
+/* So sánh có hiệu ứng */
+.g-vsx{ position:relative; background:var(--black3); border:1px solid var(--line); border-radius:20px; padding:14px 12px 16px; overflow:hidden; }
+.g-vsx-band{ position:absolute; top:0; bottom:0; right:12px; width:66px; border-radius:18px; background:linear-gradient(180deg,var(--gold),var(--orange-dark)); opacity:.95; animation:gGlow 2.4s ease-in-out infinite; }
+@keyframes gGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(240,194,75,.3);} 50%{ box-shadow:0 0 26px 6px rgba(240,194,75,.45);} }
+.g-vsx-head,.g-vsx-row{ position:relative; display:grid; grid-template-columns:1fr 62px 66px; gap:4px; align-items:center; }
+.g-vsx-head{ font-size:12px; line-height:1.2; text-align:center; color:#8a8a8a; font-weight:800; padding-bottom:8px; }
+.g-vsx-head b.y{ color:#241a03; }
+.g-vsx-row{ padding:11px 0; border-top:1px solid var(--line); font-size:15.5px; color:#F0F0F0; font-weight:600; line-height:1.35; opacity:0; transform:translateX(-22px); transition:opacity .5s ease var(--d), transform .5s ease var(--d); }
+.g-vsx.in .g-vsx-row{ opacity:1; transform:none; }
+.g-vsx-row i{ font-style:normal; width:30px; height:30px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-weight:900; font-size:15px; }
+.g-vsx-row i.n{ background:#262626; color:#777; }
+.g-vsx-row i.y{ background:#fff; color:#16A34A; font-size:18px; transform:scale(0); }
+.g-vsx.in .g-vsx-row i.y{ animation:gPop .55s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(var(--d) + .25s); }
+@keyframes gPop{ to{ transform:scale(1);} }
+.g-vsx-score{ position:relative; display:grid; gap:10px; margin-top:14px; padding:12px; background:rgba(240,194,75,.08); border-radius:14px; margin-right:76px; }
+.g-sc{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font-size:13px; font-weight:800; color:#8a8a8a; }
+.g-sc.y{ color:var(--gold); } .g-sc b{ font-size:17px; font-weight:900; }
+.g-sc .bar{ grid-column:1/3; height:10px; background:#2a2a2a; border-radius:99px; overflow:hidden; }
+.g-sc .bar u{ display:block; height:100%; width:0; background:#777; border-radius:99px; transition:width 1.6s ease .6s; }
+.g-sc.y .bar u{ background:linear-gradient(90deg,var(--gold),var(--orange)); }
+.g-vsx.in .g-sc .bar u{ width:var(--w); }
+/* 3 tuần */
+.g-step{ margin-bottom:16px; }
+.g-step-h{ display:flex; align-items:center; gap:10px; padding:14px 14px 0; }
+.g-num{ flex:none; min-width:34px; height:34px; padding:0 8px; border-radius:99px; background:var(--gold); color:#241a03; font-weight:900; font-size:13.5px; display:grid; place-items:center; }
+.g-step-h h3{ font-size:19px; margin:0; color:#fff; line-height:1.25; }
+.g-mock{ margin:12px 14px 0; display:flex; flex-wrap:wrap; gap:7px; }
+.g-day{ font-size:14px; font-weight:700; padding:7px 11px; border-radius:99px; background:rgba(240,194,75,.1); border:1px solid rgba(240,194,75,.3); color:var(--gold-light); }
+.g-day b{ color:#fff; margin-right:4px; }
+.g-res{ margin:14px 0 0; padding:11px 14px; background:rgba(240,194,75,.1); border-top:1px solid rgba(240,194,75,.25); font-size:15.5px; font-weight:700; color:var(--gold-light); }
+@media (prefers-reduced-motion:reduce){ .g-vsx-row,.g-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .g-vsx-band{ animation:none; } .g-sc .bar u{ transition:none; width:var(--w); } }
+</style>
 </head>
 <body>
 
@@ -34,6 +104,17 @@
     <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn nhìn ra vòng lặp của mình →</a>
     <div class="lp-cta-note">Tự học trên điện thoại · Mỗi ngày một vòng nhỏ · Truy cập trọn đời</div>
   </div>
+  <div class="g-today">
+    <div class="g-today-h"><span>HÔM NAY TRONG APP</span><b>Ngày 3 / 21</b></div>
+    <div class="g-today-t">Tự Gồng</div>
+    <div class="g-today-r"><i>📖</i> Đọc bài hôm nay <u>✓</u></div>
+    <div class="g-today-r"><i>✏️</i> 3 bài tập áp dụng <u>✓</u></div>
+    <div class="g-today-r"><i>📝</i> 3 câu nhật ký <u>✓</u></div>
+    <div class="g-today-r"><i>✍️</i> Ký cam kết ngày 3 <u>✓</u></div>
+    <div class="g-today-bar"><u></u></div>
+    <div class="g-today-n">Mỗi ngày một vòng nhỏ, tự động lưu</div>
+  </div>
+  <div class="g-lbl">Hình minh hoạ</div>
   <div class="lp-hero-trust">
     <div class="lp-hero-trust-item"><b>21</b> ngày</div>
     <div class="lp-hero-trust-sep"></div>
@@ -77,65 +158,93 @@
 
 <div class="wrap">
 
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Bóc trần nỗi đau</div>
-    <h2 class="lp-h2 lp-h2-center">Vì sao càng cố gắng<br><span class="gold">bạn càng kiệt sức?</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Có phải bạn đã thử đủ cách — đọc sách, học khoá, đổi việc, đổi người — mà cuối cùng vẫn quay về đúng chỗ cũ:</p>
-    <div class="lp-problem-grid">
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Tiền vào rồi lại ra, không bao giờ ở lại</div>
-        <div class="lp-problem-mota">Kiếm được, nhưng luôn có một khoản đột xuất nuốt sạch. Bạn bắt đầu tin mình "sinh ra đã không giữ được tiền".</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Đổi người nhưng kịch bản cũ vẫn lặp lại</div>
-        <div class="lp-problem-mota">Người mới, nhưng vẫn là cảm giác bị bỏ rơi, bị phản bội, bị coi nhẹ. Bạn tự hỏi: "Sao lần nào cũng là mình?"</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Cơ thể mệt, đầu óc nặng — nghỉ mãi không hết</div>
-        <div class="lp-problem-mota">Ngủ đủ giấc vẫn thấy kiệt sức. Cơ thể đang gánh những thứ mà bạn chưa từng gọi tên.</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Làm rất nhiều nhưng không biết mình đang đi về đâu</div>
-        <div class="lp-problem-mota">Bận cả ngày, tối nằm xuống thấy trống rỗng. Cơ hội đến rồi lại tuột khỏi tay đúng lúc bạn sắp nắm được.</div>
-      </div>
+  <!-- NGHE CÓ QUEN KHÔNG -->
+  <section class="g-sec">
+    <div class="g-tag">Nghe có quen không?</div>
+    <h2 class="g-h2">Cố gắng hoài<br><em>mà vẫn quay về chỗ cũ</em></h2>
+    <div class="g-pains" style="margin-top:16px;">
+      <div class="g-pain"><i>💸</i>Tiền vào rồi lại ra, không ở lại</div>
+      <div class="g-pain"><i>💔</i>Đổi người nhưng kịch bản cũ vẫn lặp lại</div>
+      <div class="g-pain"><i>😮‍💨</i>Ngủ đủ giấc vẫn mệt, đầu óc nặng</div>
+      <div class="g-pain"><i>🌀</i>Bận cả ngày, tối nằm thấy trống rỗng</div>
     </div>
-    <div class="lp-callout" style="margin-top:22px;text-align:center;">Đó không phải vì bạn chưa đủ cố gắng. Mà vì có những <b>vòng lặp cũ chưa được nhìn thấy</b> — và thứ chưa được nhìn thấy thì không thể buông.</div>
+    <div class="lp-callout" style="margin-top:16px;text-align:center;">Không phải bạn chưa đủ cố gắng. Là có <b>vòng lặp cũ chưa được nhìn thấy</b>, và thứ chưa thấy thì chưa buông được.</div>
   </section>
 
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Bạn sẽ nhận được gì</div>
-    <h2 class="lp-h2 lp-h2-center">Sau 21 ngày,<br><span class="gold">bạn gỡ được những gì đang đè lên mình</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Không phải thêm một đống kiến thức. Mà là bớt đi những thứ bạn đang gồng gánh mỗi ngày:</p>
-    <div class="lp-problem-grid">
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Hết trốn tránh chuyện tiền bạc và những cuộc nói chuyện khó</div>
-        <div class="lp-problem-mota"><b>Tiền:</b> không dám mở app ngân hàng, không dám đếm số nợ. <b>Tình cảm:</b> biết rõ cần nói thật với chồng/vợ/người yêu nhưng cứ "không sao" cho qua. <b>Công việc:</b> biết cần đổi nhưng cứ trì hoãn. Sau 21 ngày bạn dám mở ra xem, dám nói ra — và thấy nhẹ hơn mình tưởng.</div>
+  <!-- NGƯỜI ĐỒNG HÀNH -->
+  <section class="g-sec">
+    <div class="g-tag">Người đồng hành</div>
+    <h2 class="g-h2">Hành trình do<br><em>Lê Tú Quỳnh</em> đồng hành</h2>
+    <div class="g-card" style="margin-top:16px;">
+      <div class="g-person">
+        <img src="../assets/founder.jpg" alt="Lê Tú Quỳnh" width="184" height="184">
+        <div><h3>Lê Tú Quỳnh</h3><p>Người sáng lập Hệ Sinh Thái HIỂU. Tự viết ebook 21 ngày và làm app này, hỗ trợ bạn qua Zalo.</p></div>
       </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Bớt nổi nóng với con và người thân, không còn ngồi hối hận</div>
-        <div class="lp-problem-mota">Con lỡ làm đổ ly sữa, chồng/vợ nói một câu chạm vào bạn — là bạn quát lên, rồi tối nằm tự trách mình. Sau 21 ngày, bạn có thêm vài giây để dừng lại và chọn cách nói: giữ được bình tĩnh với con, với người thương, với đồng nghiệp.</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Được nghỉ khỏi việc gồng, gánh và chiều lòng mọi người</div>
-        <div class="lp-problem-mota">Bạn dám nói "mình cần", dám nói "không" mà không áy náy. Thôi cho đi đến cạn kiệt rồi âm thầm tủi thân vì không ai thấy.</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Thoát khỏi kịch bản tình cảm cứ lặp lại</div>
-        <div class="lp-problem-mota">Hiểu vì sao mình sợ bị bỏ rơi, vì sao cứ gặp lại đúng kiểu người cũ — và bắt đầu chọn khác, thay vì để nó chọn thay mình.</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Một mối quan hệ mới với tiền và giá trị của chính mình</div>
-        <div class="lp-problem-mota">Bớt xót ruột mỗi lần chi tiền. Dám nhận, dám báo giá. Thôi so sánh với người khác và thôi tự nhủ "mình không đủ tốt".</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Buông được những điều cũ đang kéo chân</div>
-        <div class="lp-problem-mota">Chuyện đã qua, việc dang dở, cả nỗi sợ khi sắp thành công — bạn khép lại một vòng cũ, và biết mình sẽ chọn gì cho 90 ngày tới.</div>
+      <div class="g-stats"><div><b>21</b>ngày</div><div><b>3</b>tuần</div><div><b>3</b>bài tập mỗi ngày</div></div>
+    </div>
+  </section>
+
+  <!-- 6 ĐIỀU BẠN GỠ ĐƯỢC -->
+  <section class="g-sec">
+    <div class="g-tag">Bạn sẽ nhận được gì</div>
+    <h2 class="g-h2">Sau 21 ngày,<br><em>bạn gỡ được 6 điều này</em></h2>
+    <div class="g-grid" style="margin-top:16px;">
+      <div class="g-card g-mini"><i>🗣️</i><b>Dám nói chuyện khó</b><span>tiền bạc, tình cảm, công việc</span></div>
+      <div class="g-card g-mini"><i>🧘</i><b>Bớt nổi nóng</b><span>với con và người thân, bớt hối hận</span></div>
+      <div class="g-card g-mini"><i>🙅</i><b>Thôi gồng, dám nói "không"</b><span>không áy náy</span></div>
+      <div class="g-card g-mini"><i>💞</i><b>Thoát kịch bản tình cảm lặp</b><span>chọn khác thay vì để nó chọn</span></div>
+      <div class="g-card g-mini"><i>💰</i><b>Bớt xót ruột với tiền</b><span>dám nhận, dám báo giá</span></div>
+      <div class="g-card g-mini"><i>🕊️</i><b>Buông chuyện cũ</b><span>khép một vòng, chọn cho 90 ngày tới</span></div>
+    </div>
+  </section>
+
+  <!-- ĐIỂM KHÁC BIỆT -->
+  <section class="g-sec">
+    <div class="g-tag">Chỉ có ở đây</div>
+    <h2 class="g-h2">Khác gì đọc sách<br><em>hay xem khoá lý thuyết?</em></h2>
+    <p class="g-sub">Đọc xong rồi để đó thì không đổi được gì. Ở đây bạn làm mỗi ngày.</p>
+    <div class="g-vsx" id="g-vsx">
+      <div class="g-vsx-band"></div>
+      <div class="g-vsx-head"><span></span><b>Đọc sách<br>thường</b><b class="y">21 Ngày<br>trong app</b></div>
+      <div class="g-vsx-row" style="--d:0.00s"><span>Mỗi ngày một bài nhỏ, không dồn cục</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="g-vsx-row" style="--d:0.16s"><span>3 bài tập áp dụng vào chuyện của bạn</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="g-vsx-row" style="--d:0.32s"><span>3 câu nhật ký, xem lại bất cứ lúc nào</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="g-vsx-row" style="--d:0.48s"><span>Ký cam kết mỗi ngày với chính mình</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="g-vsx-row" style="--d:0.64s"><span>Ví dụ gần gũi, chỉ ra gốc rễ từng vòng lặp</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="g-vsx-row" style="--d:0.80s"><span>Dùng trên điện thoại, tự lưu, trọn đời</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="g-vsx-score">
+        <div class="g-sc"><span>Đọc sách thường</span><b>0/6</b><div class="bar"><u style="--w:0%"></u></div></div>
+        <div class="g-sc y"><span>21 Ngày trong app</span><b>6/6</b><div class="bar"><u style="--w:100%"></u></div></div>
       </div>
     </div>
-    <div class="lp-callout" style="margin-top:22px;text-align:center;">Không hứa đổi đời sau một đêm. Chỉ hứa một điều: sau 21 ngày, bạn <b>nhìn mình rõ hơn và chọn lại sớm hơn</b>. Mỗi ngày chỉ cần một vòng nhỏ — đọc, một bài tập, ba dòng nhật ký, một lời cam kết.</div>
   </section>
+
+  <!-- 3 TUẦN -->
+  <section class="g-sec">
+    <div class="g-tag">Hành trình 21 ngày</div>
+    <h2 class="g-h2">3 tuần,<br><em>mỗi ngày một vòng lặp</em></h2>
+    <div style="margin-top:16px;">
+      <div class="g-card g-step">
+        <div class="g-step-h"><span class="g-num">TUẦN 1</span><h3>Dọn sạch bản thể &amp; kết nối cội nguồn</h3></div>
+        <div class="g-mock"><span class="g-day"><b>1</b>Né Tránh</span><span class="g-day"><b>2</b>Nổi Giận</span><span class="g-day"><b>3</b>Tự Gồng</span><span class="g-day"><b>4</b>Tự Ti</span><span class="g-day"><b>5</b>Không Biết Nhận</span><span class="g-day"><b>6</b>Giữ Quá Khứ</span></div>
+        <div class="g-res">Kết quả: nhìn ra những vòng lặp đầu tiên của chính mình</div>
+      </div>
+      <div class="g-card g-step">
+        <div class="g-step-h"><span class="g-num">TUẦN 2</span><h3>Chuyển hoá năng lượng mối quan hệ</h3></div>
+        <div class="g-mock"><span class="g-day"><b>8</b>Sợ Bị Bỏ Rơi</span><span class="g-day"><b>9</b>Làm Hài Lòng</span><span class="g-day"><b>10</b>Cho Đi Quá Mức</span><span class="g-day"><b>11</b>Thiếu Ranh Giới</span><span class="g-day"><b>12</b>Nén Cảm Xúc</span><span class="g-day"><b>13</b>Yêu Sai Người</span><span class="g-day"><b>14</b>Phản Ứng Tự Động</span></div>
+        <div class="g-res">Kết quả: gỡ kịch bản lặp lại trong tình cảm và các mối quan hệ</div>
+      </div>
+      <div class="g-card g-step">
+        <div class="g-step-h"><span class="g-num">TUẦN 3</span><h3>Khai thông thịnh vượng &amp; kiến tạo định mệnh</h3></div>
+        <div class="g-mock"><span class="g-day"><b>15</b>So Sánh</span><span class="g-day"><b>16</b>Lời Nói Làm Tổn Thương</span><span class="g-day"><b>17</b>Tiền Bạc</span><span class="g-day"><b>18</b>Tôi Không Đủ Tốt</span><span class="g-day"><b>19</b>Không Hoàn Tất</span><span class="g-day"><b>20</b>Sợ Thành Công</span><span class="g-day"><b>21</b>Khép Vòng Cũ</span></div>
+        <div class="g-res">Kết quả: mở đường cho tiền bạc, giá trị bản thân và khép vòng cũ</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="wrap">
 
   <section class="lp-section">
     <div class="lp-eyebrow-label" style="text-align:center;">Một câu hỏi cho riêng bạn</div>
@@ -354,6 +463,14 @@
       } catch(e){}
     }, 4000);
   }
+})();
+
+// Hiệu ứng so sánh: chạy 1 lần khi khối cuộn vào màn hình; trình duyệt không hỗ trợ thì hiện luôn.
+(function(){
+  var el=document.getElementById('g-vsx'); if(!el) return;
+  function go(){ el.classList.add('in'); }
+  if(!('IntersectionObserver' in window)){ go(); return; }
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); go(); } },{threshold:.25}); io.observe(el);
 })();
 </script>
 </body>
