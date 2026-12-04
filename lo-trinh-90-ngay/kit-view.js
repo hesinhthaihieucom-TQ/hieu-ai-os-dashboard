@@ -154,6 +154,15 @@
   // Học viên bấm "Chọn bài này" ở ô lịch: lưu thẳng vào bảng hom-nay (da_chon) qua API publish bằng phiên đăng nhập của chính họ,
   // để chọn ở máy nào cũng thấy và lệnh 5 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
   var CTX={pages:{},name:''};
+  // Bản xem thử: mỗi mục nói rõ điểm đặc biệt, vì khách nhìn tên mục dễ tưởng chỉ là bảng thường (Quỳnh 04/12: "lịch đăng tuần không chỉ xếp lịch")
+  var DEMO_NOTE={
+    'ho-so':'<b>Không phải bảng điền tay.</b> AI đọc Facebook của chủ kênh, chọn ngách hợp nhất và chốt câu định vị. Rồi tự đi tìm các kênh viral cùng ngách (từ 50.000 người theo dõi) và bài viral của họ để học.',
+    'lich':'<b>Không chỉ xếp lịch.</b> AI đã tìm các bài viral cùng ngách, mổ xẻ công thức, rồi mới xếp chủ đề cho cả 13 tuần và chọn giờ vàng riêng cho kênh này. Bài nào không hợp thì bấm đổi, có bài dự phòng viết sẵn.',
+    'hom-nay':'<b>Bài viết sẵn, không phải gợi ý trống.</b> AI lấy bài viral cùng chủ đề, học công thức (không chép chữ), viết lại đúng giọng chủ kênh, chấm điểm trên 100, kèm hashtag, và tự tìm sản phẩm hợp bài để gắn link affiliate.',
+    'duyet-dang':'<b>Duyệt xong là AI đăng.</b> Đăng lên Facebook cá nhân, Fanpage, TikTok, YouTube, hẹn giờ từng nền tảng. Chọn được: duyệt rồi mới đăng, hoặc tự đăng luôn.',
+    'binh-luan':'<b>AI trả lời bình luận thay bạn.</b> Lọc ra người đang hỏi mua, soạn câu trả lời kèm link, gợi ý ẩn bình luận rác. Chỉ ẩn khi chủ kênh đồng ý.',
+    'tuan':'<b>Biết bài nào thắng, bài nào chìm.</b> Cuối tuần AI tổng hợp chủ đề nào được xem nhiều, rồi nói tuần sau nên tăng cái gì, giảm cái gì.'
+  };
   var DEMO_MSG='Đây là bản xem thử, chỉ xem thôi nên không sửa được. Mua Hệ Thống Xây Kênh Tự Động để có trang riêng của bạn.';
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
   // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
@@ -789,8 +798,8 @@
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     if(CTX.demo) host.appendChild(el('div','kvcard','<div style="font-size:20px;font-weight:800;margin-bottom:6px">👀 Đây là trang gì?</div>'
       +'<p style="margin:0 0 8px;font-size:16px;line-height:1.55">Đây là <b>trang quản lý kênh thật của Tú Quỳnh</b>, do <b>Hệ Thống Xây Kênh Tự Động</b> tự cập nhật mỗi ngày. Mua hệ thống là bạn có đúng một trang như vậy cho kênh của mình.</p>'
-      +'<div style="font-size:15.5px;line-height:1.65">👤 <b>Hồ sơ kênh</b>: AI phân tích kênh, chọn ngách, tìm kênh viral để học<br>📅 <b>Lịch đăng tuần</b>: chủ đề cả tuần xếp sẵn<br>📝 <b>Bài hôm nay</b>: bài viết sẵn, gắn link affiliate<br>📤 <b>Đăng tự động</b>: AI đăng lên các nền tảng<br>💬 <b>Bình luận</b>: AI trả lời giúp<br>📊 <b>Báo cáo tuần</b>: biết bài nào thắng</div>'
-      +'<p style="margin:10px 0 0;font-size:15px">👉 Bấm từng mục ở menu bên trái để xem. <b>Chỉ xem, không sửa được.</b> <a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/" style="font-weight:800">Xem giá & đăng ký ↗</a> · <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi qua Zalo ↗</a></p>'));
+      +'<div style="font-size:15.5px;line-height:1.65">👤 <b>Hồ sơ kênh</b>: AI chọn ngách, tìm kênh &amp; bài viral để học<br>📅 <b>Lịch đăng tuần</b>: xếp theo công thức của bài viral, không xếp bừa<br>📝 <b>Bài hôm nay</b>: AI viết lại bài viral theo giọng bạn, tự gắn link affiliate<br>📤 <b>Đăng tự động</b>: lên Facebook, Fanpage, TikTok, YouTube<br>💬 <b>Bình luận</b>: AI lọc người hỏi mua và trả lời<br>📊 <b>Báo cáo tuần</b>: biết bài nào thắng, tuần sau làm gì</div>'
+      +'<p style="margin:10px 0 0;font-size:15px">👉 Bấm từng mục ở menu bên trái, mỗi mục có ô <b>“Điểm đặc biệt”</b> giải thích. <b>Chỉ xem, không sửa được.</b> <a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/" style="font-weight:800">Xem giá & đăng ký ↗</a> · <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi qua Zalo ↗</a></p>'));
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong Hệ Thống Xây Kênh Tự Động cập nhật sau mỗi lần bạn chạy lệnh.'));
     var menuBt=el('button','kvmenu'); menuBt.type='button'; host.appendChild(menuBt);
     var lay=el('div','kvlay'), tabsEl=el('nav','kvside'), ov=el('div','kvov'), body=el('div'); body.style.minWidth='0'; lay.appendChild(tabsEl); lay.appendChild(body); host.appendChild(lay); host.appendChild(ov);
@@ -808,6 +817,7 @@
       body.innerHTML=''; var t=TABS.filter(function(x){return x.key===cur;})[0], p=pages[t.src||cur];
       if(t.tinh){ try{ RENDER[cur](body); }catch(e){ if(window.console) console.error(e); } return; }
       if(!p||!p.data){ body.appendChild(el('div','kvcard kvempty','<b>Chưa có dữ liệu cho mục này.</b><br>Trong Claude, chạy lệnh <code>'+esc(t.lenh)+'</code>, bảng sẽ tự cập nhật ở đây.')); return; }
+      if(CTX.demo&&DEMO_NOTE[cur]) body.appendChild(el('div','kvcard','<span style="font-size:13px;font-weight:800;color:#EA580C;letter-spacing:.04em">ĐIỂM ĐẶC BIỆT CỦA MỤC NÀY</span><br><span style="font-size:16px;line-height:1.55">'+DEMO_NOTE[cur]+'</span>'));
       body.appendChild(el('div','kvmo','Cập nhật lần cuối: '+esc(ago(p.updated_at))));
       try{ RENDER[cur](body, p.data); }catch(e){ body.appendChild(el('div','kvcard kvempty','Không hiển thị được dữ liệu của mục này. Chạy lại lệnh <code>'+esc(t.lenh)+'</code>.')); if(window.console) console.error(e); }
     }
