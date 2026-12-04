@@ -817,7 +817,7 @@
       body.innerHTML=''; var t=TABS.filter(function(x){return x.key===cur;})[0], p=pages[t.src||cur];
       if(t.tinh){ try{ RENDER[cur](body); }catch(e){ if(window.console) console.error(e); } return; }
       if(!p||!p.data){ body.appendChild(el('div','kvcard kvempty','<b>Chưa có dữ liệu cho mục này.</b><br>Trong Claude, chạy lệnh <code>'+esc(t.lenh)+'</code>, bảng sẽ tự cập nhật ở đây.')); return; }
-      if(CTX.demo&&DEMO_NOTE[cur]) body.appendChild(el('div','kvcard','<span style="font-size:13px;font-weight:800;color:#EA580C;letter-spacing:.04em">ĐIỂM ĐẶC BIỆT CỦA MỤC NÀY</span><br><span style="font-size:16px;line-height:1.55">'+DEMO_NOTE[cur]+'</span>'));
+      if(CTX.demo&&DEMO_NOTE[cur]) body.appendChild(el('div','','<div style="margin:0 0 16px"><div style="display:inline-block;background:#111827;color:#FDE68A;font-size:13.5px;font-weight:800;letter-spacing:.06em;padding:6px 14px;border-radius:12px 12px 0 0">⭐ ĐIỂM ĐẶC BIỆT CỦA MỤC NÀY</div><div style="background:linear-gradient(135deg,#FFEDD5,#FEF3C7);border:3px solid #EA580C;border-radius:0 16px 16px 16px;padding:16px 18px;font-size:18px;line-height:1.55;color:#111827;font-weight:600;box-shadow:0 10px 26px rgba(234,88,12,.28)">'+DEMO_NOTE[cur]+'</div></div>'));
       body.appendChild(el('div','kvmo','Cập nhật lần cuối: '+esc(ago(p.updated_at))));
       try{ RENDER[cur](body, p.data); }catch(e){ body.appendChild(el('div','kvcard kvempty','Không hiển thị được dữ liệu của mục này. Chạy lại lệnh <code>'+esc(t.lenh)+'</code>.')); if(window.console) console.error(e); }
     }
