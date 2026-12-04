@@ -1,0 +1,69 @@
+---
+name: hieukenh-ladipage
+description: Làm TRỌN BỘ ladipage bán hàng cho hệ sinh thái HIỂU / HIỂU KÊNH của Quỳnh (khoá học, Hệ Thống Xây Kênh Tự Động, khoá 1:1, sản phẩm số): trang ít chữ nhiều hình, khối "xem trang thật", khối giá 3 tầng + đồng hồ, form đăng ký + VietQR, API dò thanh toán, email tự động sau khi khách chuyển khoản, và nối quà tặng/upsell giữa các sản phẩm. Dùng ngay khi Quỳnh nhắn "làm ladipage", "làm trang bán", "landing page", "email tự động cho khách đăng ký", "sửa trang bán khoá/hệ thống", kể cả khi không nói chữ "skill".
+---
+
+# hieukenh-ladipage — làm ladipage cho HIỂU KÊNH từ A tới Z
+
+Một ladipage xong khi **khách lạ vào → hiểu → tin → chuyển khoản → nhận thư → vào dùng được**. Skill này gồm cả 5 chặng, không chỉ phần giao diện. Bài làm mẫu hoàn chỉnh nhất: `xay-kenh/he-thong-tu-dong/` (Hệ Thống Xây Kênh Tự Động, 1.990.000đ). Mở nó ra copy khung, đừng viết lại từ đầu.
+
+## 0. Quỳnh là ai, làm việc thế nào
+- Quỳnh không rành kỹ thuật, nhắn ngắn, hay viết hoa, hay gửi ảnh chụp màn hình. Cô ấy **nhìn bằng điện thoại**. Chốt mọi thứ bằng ảnh xem thử mobile 375px, không giải thích dài.
+- **Giá, lượt, quà tặng, tên sản phẩm là quyền của Quỳnh.** Đưa khuyến nghị kèm con số và lý do ngắn, chờ cô ấy chốt (ví dụ: phí cài giúp 499k bị chê cao → khuyến nghị 299k, cô ấy OK mới sửa).
+- Chỉ commit + push `main` khi cô ấy nói (hoặc nói "OK/push"). Chỉ `git add` file của việc này (repo có nhiều thay đổi của thread khác). `node --check` mọi file JS.
+- Tên gọi: sản phẩm là **"Hệ Thống Xây Kênh Tự Động"**, không phải "bộ kit". Đường dẫn trang đặt đúng tên sản phẩm (`/xay-kenh/he-thong-tu-dong/`), từng bị chê khi để `bo-kit`. Hỏi tên trước khi đặt thư mục; muốn đổi tên sau thì để redirect cũ trong `vercel.json`.
+
+## 1. Hỏi/lấy đủ trước khi viết
+1. Sản phẩm gồm gì (từng món + giá trị quy đổi), quà tặng kèm.
+2. Giá gốc, giá ưu đãi. **Mỗi số tiền phải duy nhất toàn repo** (webhook SePay đoán gói theo số tiền hoặc cờ trong nội dung CK, xem CLAUDE.md).
+3. Khách mục tiêu + nỗi đau thật.
+4. Bằng chứng thật (ảnh tin nhắn, số liệu). Chưa có thì đánh dấu TODO, **không bịa**.
+5. Điều khoản hoàn tiền/cam kết (chỉ viết điều Quỳnh đồng ý).
+6. Luồng nhận hàng sau khi trả tiền.
+
+## 2. Nguyên tắc nội dung (Quỳnh đã sửa nhiều vòng, đừng lặp lại lỗi)
+- **ÍT CHỮ, NHIỀU HÌNH.** Mỗi khối = một hình minh hoạ/mockup + 1–2 dòng. Không đoạn văn dài. Bản đầu quá nhiều chữ đã bị chê "lắm chữ, không có hình, không có ví dụ".
+- **Có người đồng hành:** ảnh + vài số thật của Quỳnh (25K → 140K người theo dõi, ảnh bằng chứng) ngay đầu trang.
+- **Mở bằng nỗi đau sắc** (3 dòng ngắn) rồi mới tới sản phẩm.
+- **Nêu rõ điều đối thủ KHÔNG làm được.** Với hệ thống xây kênh: tự chọn ngách, tìm kênh/bài viral rồi học công thức, tự gắn link affiliate, tự đăng nhiều nền tảng, trả lời bình luận, báo cáo tuần. Mỗi khối ghi "Kết quả: …".
+- **Khối so sánh phải đẹp và nổi:** cột "của mình" phát sáng, hàng trượt vào lần lượt, dấu ✓ nảy, thanh điểm chạy 0→7. Bảng ✕/✓ phẳng bị chê "chưa đẹp, chưa nổi".
+- **Khối "Xem trang thật đang chạy"** (xem mục 4): đề cao, có khung trình duyệt xem trước + nút nhấp nháy, đặt **SAU phần giải thích sản phẩm, TRƯỚC giá** (Quỳnh chốt: khách hiểu rồi mới nghi "có thật không", đặt đầu trang làm khách rời đi). Ở hero chỉ để nút phụ cuộn xuống khối này. Nút/câu phải nói rõ đây là gì ("Xem trang quản lý kênh thật của Tú Quỳnh"), không để câu cụt.
+- Giọng "mình"/"bạn", không "anh"; câu cụ thể (số, tên việc) thắng câu hoa mỹ.
+- Cỡ chữ: thân 15–16.5px, input ≥16px, H1 `clamp(30px,6.5vw,44px)`, nút 16–17px đậm, font Be Vietnam Pro. Danh sách dài thì thu gọn ("Xem thêm").
+
+## 3. Khung trang (thứ tự)
+Header → **Hero** (nỗi đau, H1 kết quả, CTA + dòng giá gạch/ưu đãi, nút phụ xem trang thật, mockup động) → **Người đồng hành** → "việc hệ thống làm thay bạn" (lưới 4–6 ô) → ✕/✓ → **"Chỉ có ở đây" so sánh có hiệu ứng** → **các bước có mockup** (mỗi bước: tên, hình, 1 dòng "Kết quả") → **Xem trang thật** → bằng chứng (ảnh thật) → hợp với ai (chip) → **Giá** (giá gốc gạch → giá ưu đãi to, −%, tiết kiệm, đồng hồ, 3–4 món nhận được) → FAQ ngắn (5 câu) → CTA cuối → footer → thanh CTA dính đáy → **form đăng ký + QR**.
+Class có sẵn: `lp-hero`, `lp-cta`, `lp-price-card`, `lp-countdown`, `lp-signup-card`, `lp-pay-*`, và `k-*` (xem file mẫu: `k-vsx` so sánh động, `k-live` khung xem trước, `k-auto` mockup tự đăng).
+Hiệu ứng: IntersectionObserver + CSS (trượt vào so le, `kPop`, glow, đếm số), luôn có `prefers-reduced-motion`.
+Đồng hồ: mẫu hiện tại dùng cửa sổ 3 ngày lăn, giá không tăng (như lp 1:1). Quy tắc cũ là 60 phút rồi lặng lẽ lên giá; hỏi Quỳnh dùng kiểu nào, đừng tự chọn.
+
+## 4. Trang xem thử thật (khi sản phẩm có trang dùng thật)
+Ví dụ `/lotrinh90ngay/tu-quynh/`. Làm để **ai có link cũng xem, không đăng nhập, chỉ đọc**:
+- Máy chủ quyết định slug nào được xem (`DEMO_SLUGS` trong `api/lo-trinh-content.js`); API trả `demo:true`, **bỏ** link tải sản phẩm, bộ công cụ trả phí, bảng chứa link riêng (`DEMO_HIDE_PAGES`). API ghi vẫn đòi đúng chủ trang.
+- Phía trước: **không bao giờ hiện màn đăng nhập** (chèn class `demo-boot` ẩn nó ngay từ `<head>`, chỉ hiện lại khi tải lỗi). Quỳnh từng báo "đừng để màn hình đăng nhập".
+- Đầu trang demo có khối giải thích "Đây là trang gì?" và **mỗi mục có ô "ĐIỂM ĐẶC BIỆT"** nói rõ AI làm gì ở mục đó (nổi bật: nền cam vàng, viền đậm, chữ 18px). Mục "Lịch đăng tuần" phải nói nó **không chỉ xếp lịch**: AI tìm bài viral, mổ xẻ công thức rồi mới xếp.
+- Chủ trang đang đăng nhập sẽ thấy bản đầy đủ nên không tự thấy bản khách: có `?xem-thu=1` để xem đúng giao diện khách.
+- Nhúng iframe `?xem-thu=1` vào ladipage (khung giả trình duyệt, `pointer-events:none`, phủ thẻ `<a>` để bấm mở tab mới). Kiểm tra trên bản chạy thật (iframe từ localhost có thể trống).
+
+## 5. Form → thanh toán → quyền truy cập
+- Đăng ký gọi API tạo tài khoản (mẫu: `api/hl11-signup.js`), trả `ref_code`; QR VietinBank từ `PAYMENT_BANK`, nội dung CK `SEVQR <CỜ> <ref_code>` (VietinBank bắt buộc tiền tố SEVQR). Mỗi sản phẩm một **cờ** (HL11, KIT, GN21…) + dải số tiền.
+- Trang dò thanh toán bằng API polling `…-status` đọc thẳng `sepay_transactions` (mẫu: `api/kit-lp-status.js`), không phụ thuộc webhook xử lý xong.
+- Quyền vào sản phẩm khai trong `PAID_RULES` của `api/hieukenh-publish.js` (`{flag, amounts}`), `KIT_AMOUNTS` dùng chung với webhook.
+- Việc cấp quà khác (App 1 tháng, nhóm Zalo…) nếu đang nằm ở API status thì **chuyển/nhân đôi sang webhook** để khách chuyển xong đóng trang vẫn nhận (đã làm cho 1:1).
+- `vercel.json`: thêm `Cache-Control: no-cache` cho đường dẫn lp mới; nếu API nằm dưới prefix mới cần rewrite `/<prefix>/api/*`. Giữ lp dưới prefix Cloudflare Worker đã có (`/xay-kenh`) để khỏi phải thêm Route.
+
+## 6. Email tự động sau khi khách chuyển khoản
+Gửi từ `api/sepay-webhook.js` bằng `sendEmail` (`api/_lib/send-email.js`, Resend; chưa có `RESEND_API_KEY` thì im lặng bỏ qua, không phá luồng). Mỗi sản phẩm một nhánh `isXxx = !isGn21 && isXxxContent(content) && AMOUNTS.includes(amount)` đặt trước `else if (days)`, `status='matched'`, `days/topupLuot = null`. `sepay_id` đã chống gửi trùng. HTML thư ở `api/_lib/<sp>-email.js` (mẫu: `kit-email.js`, `hl11-email.js`); chữ ký Tú Quỳnh tự thêm cuối.
+Cấu trúc thư: **tiêu đề ✅/🎉 + xác nhận đã nhận tiền → nút cam vào trang → 3–4 bước đánh số → ô lưu ý (cần máy tính, Claude gói Pro) → ô upsell → nhắn Zalo khi kẹt**. Thẻ quà viền cam, giọng ấm, câu ngắn. Luôn dựng thử HTML ra file tạm, chụp ảnh xem rồi xoá file tạm trước khi commit.
+Upsell hiện hành (Quỳnh chốt):
+- Mua hệ thống 1.990.000đ → ô "Ngại cài đặt? Mình cài giúp": **299.000đ** (nút nhắn Zalo "CÀI GIÚP", không thu tiền tự động) + ô đen giới thiệu khoá 1:1, ghi "đăng ký khoá 1:1 thì cài giúp miễn phí".
+- Khoá 1:1 (5,9/7,9/8,9 triệu): thư hẹn buổi 1 + 3 món đã mở sẵn: **App Xây Nhân Hiệu 1 tháng**, **khoá Edit Video Bằng AI + 10 template** (nhóm Zalo lớp học), **Hệ Thống Xây Kênh Tự Động** (cài giúp miễn phí). Trang bán 1:1 cũng phải ghi đủ các quà này (khối "2 món quà" + dòng "cài giúp miễn phí").
+Giữ lp, email, app **khớp nhau** về tên và quà; sửa một chỗ thì grep các chỗ còn lại.
+
+## 7. Quy trình làm việc
+1. Hỏi 6 thứ ở mục 1 (một lần, gọn); chưa rõ tên/đường dẫn thì hỏi.
+2. Gửi dàn ý khối + 1 dòng mỗi khối cho Quỳnh duyệt, hoặc làm luôn nếu cô ấy bảo "làm luôn".
+3. Viết trang; xem thử ở 375px (kiểm `scrollWidth==375`, ảnh không vỡ, hiệu ứng chạy); sửa theo ảnh Quỳnh gửi.
+4. Làm API + email nếu có bán; chạy `node --check`; render thử email.
+5. Commit/push khi cô ấy đồng ý; sau deploy thử bản thật (curl 200, mở trang), nhắc Quỳnh **tự chuyển khoản thử một lần** và bật `RESEND_API_KEY`.
+6. Nhắc phần còn TODO (ảnh học viên thật, video demo) và quyết định thuộc về Quỳnh (giá, đồng hồ, tên).
