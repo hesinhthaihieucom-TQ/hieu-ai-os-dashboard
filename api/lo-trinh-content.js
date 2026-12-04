@@ -32,6 +32,7 @@ const KIT_DL = process.env.HIEUKENH_KIT_URL || '';
 const KIT_ZALO = 'https://zalo.me/0866849193';
 const { checkAccess, KIT_PRICE, PAYMENT_BANK } = require('./hieukenh-publish');
 const { SUPABASE_URL } = require('./_lib/supabase-admin');
+const { congCu } = require('./_lib/lotrinh/cong-cu');
 // Không đặt biến thì lấy file zip chị Quỳnh đã tải lên kho riêng (api/hieukenh-media.js action kit_up), link ký 1 ngày
 async function kitLink() {
   if (KIT_DL) return KIT_DL;
@@ -70,7 +71,7 @@ async function serveKit(res, user, slug, req) {
       const nr = await supabaseAdmin(`profiles?id=eq.${encodeURIComponent(user.id)}&select=full_name`);
       const np = nr.ok ? (await nr.json())[0] : null;
       const ten = (np && np.full_name) || String(user.email || '').split('@')[0];
-      res.status(200).json({ ok: true, access: true, mode: 'kit', name: ten, pages: {}, kitUrl: await kitLink(), zalo: KIT_ZALO }); return;
+      res.status(200).json({ ok: true, access: true, mode: 'kit', name: ten, pages: {}, kitUrl: await kitLink(), zalo: KIT_ZALO, congcu: congCu() }); return;
     }
     // Chưa mua: đưa luôn thông tin chuyển khoản mua bộ kit (mã riêng theo ref_code), chuyển xong SePay ghi nhận là tự mở
     const ref = acc && acc.ref;
@@ -84,7 +85,7 @@ async function serveKit(res, user, slug, req) {
   const rows = pr.ok ? await pr.json() : [];
   const pages = {};
   rows.forEach(r => { pages[r.page_key] = { data: r.data, updated_at: r.updated_at }; });
-  res.status(200).json({ ok: true, access: true, mode: 'kit', name: site.ten, pages, kitUrl: await kitLink(), zalo: KIT_ZALO });
+  res.status(200).json({ ok: true, access: true, mode: 'kit', name: site.ten, pages, kitUrl: await kitLink(), zalo: KIT_ZALO, congcu: congCu() });
 }
 
 module.exports = async (req, res) => {

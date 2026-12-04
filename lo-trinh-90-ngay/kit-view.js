@@ -7,6 +7,7 @@
     // chung bảng duyet-dang (các mục tiêu đề "Bình luận: ..."), để khỏi thêm khoá bảng mới phải chạy lại SQL.
     // Tab Bắt đầu luôn có, không cần dữ liệu: hướng dẫn tự cài bộ kit cho người mới mua (Quỳnh 03/12, giống khoá Edit Video AI)
     { key:'bat-dau',    ten:'🚀 Bắt đầu', tinh:true },
+    { key:'cong-cu',    ten:'🧰 Bộ công cụ', tinh:true },
     { key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
     { key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
     { key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
@@ -662,14 +663,39 @@
     root.appendChild(el('p','kvmo','Kẹt ở bước nào, chụp màn hình gửi <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a>. Tick các bước lưu trên trình duyệt này.'));
   }
 
-  var RENDER = { 'bat-dau':renderBatDau, 'ho-so':renderBang, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
+  // Bộ công cụ xây kênh (Quỳnh 04/12): đúng mục "Tài liệu và công cụ" của lộ trình 1:1 chị Hạnh, bản dùng chung cho mọi học viên
+  // (API lo-trinh-content gửi kèm congcu). Mỗi mục thu gọn, bấm mới mở, cho trang khỏi dài.
+  function renderCongCu(root){
+    var C=CTX.congcu; if(!C){ root.appendChild(el('div','kvcard kvempty','Chưa tải được bộ công cụ, bạn tải lại trang giúp mình nhé.')); return; }
+    function fx(a,cls){ return '<div class="fx '+(cls||'')+'">'+a.map(function(p){ return /^\[/.test(p)?'<span class="slot">'+esc(p.replace(/^\[|\]$/g,''))+'</span>':'<span>'+esc(p)+'</span>'; }).join(' ')+'</div>'; }
+    function duong(a){ return '<div class="path">'+a.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('<i>▸</i>')+'</div>'; }
+    function nhom(tieu, phu, html){ var d=el('details','kvcard'); d.style.cssText='padding:12px 16px;margin:0 0 12px'; d.innerHTML='<summary style="font-weight:800;font-size:17px;cursor:pointer">'+tieu+'<div class="kvmo" style="font-weight:500;margin:2px 0 0">'+phu+'</div></summary><div style="margin-top:10px">'+html+'</div>'; root.appendChild(d); return d; }
+    root.appendChild(el('p','kvsub','Những thứ cần để dựng kênh: cài đặt Facebook từng bước có ảnh, 12 dạng bài và cách làm, đồ nghề quay, link học thêm. Bấm từng mục để mở.'));
+    var h=(C.huong_dan||[]).map(function(g){
+      var t='<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="font-weight:800;cursor:pointer">'+esc(g.t)+(g.time?' <span class="kvb info">⏱ '+esc(g.time)+'</span>':'')+'</summary><p class="kvmo">'+esc(g.why||'')+'</p>';
+      if(g.fx) t+='<p><b>Công thức</b></p>'+fx(g.fx);
+      if(g.frame) t+='<div class="fr">'+g.frame+'</div>';
+      if(g.exs) t+=g.exs.map(function(e){ return '<figure style="margin:8px 0"><img loading="lazy" src="'+esc(e.src)+'" alt="Ví dụ thật" style="max-width:100%;border-radius:10px;border:1px solid var(--line)"><figcaption class="kvmo">'+esc(e.cap||'')+'</figcaption></figure>'; }).join('');
+      if(g.prompt) t+='<div style="background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0"><b>📋 '+esc(g.prompt.label||'Câu lệnh')+'</b><div class="cctx" style="white-space:pre-wrap;font-size:14px;margin:6px 0"></div><button type="button" class="kvx ccp">Sao chép câu lệnh</button>'+(g.prompt.note?'<p class="kvmo">'+esc(g.prompt.note)+'</p>':'')+'</div>';
+      t+='<p><b>Làm lần lượt:</b></p><ol class="steps">'+(g.steps||[]).map(function(st){ return '<li>'+esc(st[0])+(st[1]?duong(st[1]):'')+(st[2]?st[2].map(function(im){ return '<img loading="lazy" src="img/'+esc(im)+'" alt="Ảnh chụp màn hình bước này" style="display:block;max-width:100%;margin-top:6px;border-radius:8px;border:1px solid var(--line)">'; }).join(''):'')+'</li>'; }).join('')+'</ol>';
+      if((g.xong||[]).length) t+='<p><b>Xong khi:</b></p><ul>'+g.xong.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>';
+      if(g.luu) t+='<p class="kvmo">'+esc(g.luu)+'</p>';
+      return t+'</details>'; }).join('');
+    var d1=nhom('⚙️ Cài đặt kênh từng bước','Trang cá nhân hay Page, chế độ chuyên nghiệp, thanh toán và thuế, ảnh đại diện, ảnh bìa, giới thiệu, bài tự giới thiệu, góc quay, lên lịch bài', h);
+    Array.prototype.forEach.call(d1.querySelectorAll('details'),function(dd,i){ var g=C.huong_dan[i]; var bx=dd.querySelector('.cctx'); if(bx&&g.prompt){ bx.textContent=g.prompt.text||''; dd.querySelector('.ccp').onclick=function(){ copyBtn(this, g.prompt.text||'', bx); }; } });
+    nhom('🎬 12 dạng bài và cách làm','Ảnh ví dụ, bản chất, khi nào dùng, từng bước làm, ngành hợp và không hợp', (C.dang_bai||[]).map(function(a){
+      return '<details style="border-top:1px solid var(--line);padding:10px 0"><summary style="font-weight:800;cursor:pointer">'+esc(a.name)+'</summary><img loading="lazy" src="https://hesinhthaihieu.com/webxaynhanhieu/assets/formats/'+esc(a.id)+'.jpg" alt="Ví dụ '+esc(a.name)+'" style="display:block;max-width:300px;width:100%;margin:8px 0;border-radius:10px;border:1px solid var(--line)"><p><b>Bản chất:</b> '+esc(a.ban_chat)+'</p><p><b>Khi nào dùng:</b> '+esc(a.khi_nao_dung)+'</p><p><b>Làm theo từng bước:</b></p><ol class="steps">'+a.cach_lam.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol><p class="kvmo"><b>Ngành hợp:</b> '+esc(a.nganh_phu_hop.join('; '))+'. <b>Không hợp:</b> '+esc(a.nganh_khong_hop.join('; '))+'.</p><p class="kvmo">'+esc(a.ket_luan)+'</p></details>'; }).join(''));
+    nhom('🎒 Đồ nghề tối thiểu','Đèn, giá đỡ, mic, ứng dụng miễn phí. Có rồi thì bỏ qua', '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left">Món</th><th style="text-align:left">Giá</th><th style="text-align:left">Dùng để</th></tr>'+(C.do_nghe||[]).map(function(g){ return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0"><b>'+esc(g.n)+'</b>'+(g.must?' <span class="kvb warn">nên có</span>':'')+'</td><td style="padding:6px 8px">'+esc(g.p)+'</td><td style="padding:6px 0">'+esc(g.note||'')+(g.u?'<br><a href="'+esc(safeUrl(g.u))+'" target="_blank" rel="noopener sponsored">Mua ở Shopee ↗</a>':'')+'</td></tr>'; }).join('')+'</table></div><p class="kvmo">Link Shopee là link giới thiệu của Quỳnh: mua qua link Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>');
+    nhom('📚 Học thêm (link)','Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva…', (C.hoc||[]).map(function(l){ return '<div style="border-top:1px solid var(--line);padding:8px 0"><a href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800">'+esc(l.n)+' ↗</a><div class="kvmo" style="margin:2px 0 0">'+esc(l.d||'')+'</div></div>'; }).join(''));
+  }
+  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':renderBang, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
   /* d = { name, pages:{ key:{ data, updated_at } } } ; opts = { logout:fn } */
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
-    var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||''};
+    var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
     // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
     var head=el('div','kvh','<h1>Xây Kênh Viral Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     var out=el('button','kvx','Thoát'); out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
