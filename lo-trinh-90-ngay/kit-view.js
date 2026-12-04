@@ -164,6 +164,8 @@
   '#kit tr:hover td{background:transparent}#kit .kvtw+.kvfil{margin-top:8px}'+
   '#kit td .kvb{white-space:normal;text-align:right}#kit .kvgrid{min-width:0}#kit.kvdark tr{background:#1F2937;border-color:#374151;box-shadow:none}}'+
   '@media(min-width:861px){#kit .kvlay{gap:32px}#kit .kvhome{gap:14px}#kit .kvh1{padding:16px 18px}#kit .kvh1 b{font-size:30px}}';
+  CSS += '#kit .kvtg{display:block;width:100%;margin:8px 0 0;font:inherit;font-weight:800;font-size:14.5px;color:var(--brand);background:#FFF7ED;border:1px dashed #FDBA74;border-radius:10px;padding:8px;cursor:pointer}#kit .kvdt{margin-top:10px}#kit.kvdark .kvtg{background:#2A1F14;border-color:#7C2D12}'+
+  '#kit .kvdemo{margin:4px 0 8px}@media(max-width:860px){#kit .kvd-b{display:none}#kit .kvdemo{padding:9px 14px}#kit .kvd-t{font-size:14.5px}}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -599,7 +601,7 @@
     if(!chinh&&!list.length) return 0;
     if(!chinh){ var vc=el('div'); vc.style.cssText='border-top:2px dashed var(--line);margin:22px 0 4px'; root.appendChild(vc); }
     if(chinh&&sapToi) root.appendChild(el('p','kvmo','Hôm nay chưa có bài. Claude đã soạn sẵn bài cho '+sapToi.toLowerCase()+', bạn chuẩn bị trước nhé.'));
-    root.appendChild(el('h2','',nhan+' '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
+    var h2Hom=el('h2','',nhan+' '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')); root.appendChild(h2Hom);
     if(!chinh) root.appendChild(el('p','kvmo','Xem trước để chuẩn bị: quay sẵn video, chụp ảnh, tải lên ở ô từng bài. Muốn đổi bài thì vào tab Lịch đăng tuần.'));
     else if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
     else root.appendChild(el('p','kvmo','Mỗi giờ một bài. Không ưng thì bấm Bỏ chọn, chọn bài khác ở Lịch.'));
@@ -608,7 +610,7 @@
     // Chuỗi tính từ các ô "Đã đăng" lưu trên máy (kv_homnay_<ngày>), một ngày có ít nhất 1 ô tick là tính; chưa tick hôm nay thì vẫn giữ chuỗi của hôm qua.
     var sum=null, sumKey=null;
     if(chinh&&list.length&&!sapToi){
-      sum=el('div','kvhome'); root.appendChild(sum);
+      sum=el('div','kvhome'); root.insertBefore(sum,h2Hom);
       var tinhChuoi=function(){ var n=0, d=new Date(); var co=function(dt){ var v=null; try{ v=JSON.parse(localStorage.getItem('kv_homnay_'+isoL(dt))||'null'); }catch(e){} return !!v&&Object.keys(v).some(function(k){ return v[k]; }); };
         if(!co(d)) d.setDate(d.getDate()-1); while(co(d)&&n<400){ n++; d.setDate(d.getDate()-1); } return n; };
       var binhLuan=function(){ var P=CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data, n=0; ((P&&P.muc)||[]).forEach(function(m){ (m.the||[]).forEach(function(t){ if(/Bình luận.*chờ duyệt/i.test(t.nhan||'')) n+=parseInt(String(t.so).replace(/\D/g,''),10)||0; }); }); return n; };
@@ -638,6 +640,12 @@
       h+=lamHtml(x.lam||(b&&b.lam));
       if(m.kenh||(b&&(b.hoc_duoc||[]).length)) h+='<details style="margin-top:8px"><summary>Học công thức từ bài mẫu</summary><div class="hnbox" style="margin-top:6px">'+(m.kenh?'<div><a href="'+esc(safeUrl(m.link))+'" target="_blank" rel="noopener noreferrer">'+esc(m.kenh)+' ↗</a> <span class="hnnums"><b>'+esc(m.thich)+'</b> thích · <b>'+esc(m.binh)+'</b> bình luận · <b>'+esc(m.chia)+'</b> chia sẻ</span></div>':'')+(b&&b.cong_thuc?'<div class="hnct" style="margin-top:4px">'+esc(b.cong_thuc)+'</div>':'')+'<ul style="margin-top:6px">'+((b&&b.hoc_duoc)||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+(ds.tong?'<div class="hnscore"><span>Điểm '+esc(ds.tong)+'/16</span><span>Mùi AI: '+esc(ds.mui_ai)+'</span><span>Kiểm chứng: '+esc(ds.kiem_chung)+'</span></div>':'')+'</div></details>';
       c.innerHTML=h; var tx=c.querySelector('.hntxt'); tx.textContent=x.noi_dung||''; thuGon(tx);
+      // Thu gọn từng bài (Quỳnh 04/12 "thử xem"): dòng đầu chỉ có giờ, dạng, tên bài, ô Đã đăng; bấm "Xem bài và cách làm" mới mở nội dung.
+      // Bài kế tiếp (chưa tick, giờ gần nhất) tự mở sẵn.
+      (function(){ var dt=el('div','kvdt'); var nx=tx; while(nx){ var nn=nx.nextSibling; dt.appendChild(nx); nx=nn; } c.appendChild(dt);
+        var mo=(sumKey&&!done[g]&&!c.parentNode&&list.filter(function(q){ return !done[q]&&gioSo(q)>=(now.getHours()*60+now.getMinutes()); })[0]===g)||false;
+        var tg=el('button','kvtg'); tg.type='button'; var set=function(on){ dt.style.display=on?'block':'none'; tg.textContent=on?'▴ Thu gọn':'▾ Xem bài và cách làm'; }; set(mo||(sumKey&&list.filter(function(q){ return !done[q]; })[0]===g));
+        tg.onclick=function(){ set(dt.style.display==='none'); }; c.insertBefore(tg,dt); })();
       // Sao chép bài kèm luôn hashtag ở cuối, học viên dán một lần là đủ
       c.querySelector('.hncp').onclick=function(){ copyBtn(this, (x.noi_dung||'')+(coHT?'\n\n'+HT:''), tx); };
       // Chữ thuần chỉ 5-7 dòng, phần sau đăng ở bình luận đầu (Quỳnh 03/12)
@@ -923,7 +931,7 @@
       if(t.tinh){ try{ RENDER[cur](body); }catch(e){ if(window.console) console.error(e); } return; }
       if(!p||!p.data){ body.appendChild(el('div','kvcard kvempty','<b>Chưa có dữ liệu cho mục này.</b><br>Trong Claude, chạy lệnh <code>'+esc(t.lenh)+'</code>, bảng sẽ tự cập nhật ở đây.')); return; }
       if(CTX.demo&&DEMO_NOTE[cur]) body.appendChild(el('div','','<div class="kvnw" style="margin:0 0 16px"><div class="kvnt" style="display:inline-block;background:#111827;color:#FDE68A;font-size:13.5px;font-weight:800;letter-spacing:.06em;padding:6px 14px;border-radius:12px 12px 0 0">⭐ ĐIỂM ĐẶC BIỆT CỦA MỤC NÀY</div><div class="kvnx" style="background:linear-gradient(135deg,#FFEDD5,#FEF3C7);border:3px solid #EA580C;border-radius:0 16px 16px 16px;padding:12px 16px;font-size:16.5px;line-height:1.5;color:#111827;font-weight:600;box-shadow:0 10px 26px rgba(234,88,12,.28)">'+DEMO_NOTE[cur]+'</div></div>'));
-      body.appendChild(el('div','kvmo kvupd','Cập nhật lần cuối: '+esc(ago(p.updated_at))));
+      if(!CTX.demo) body.appendChild(el('div','kvmo kvupd','Cập nhật lần cuối: '+esc(ago(p.updated_at))));
       try{ RENDER[cur](body, p.data); }catch(e){ body.appendChild(el('div','kvcard kvempty','Không hiển thị được dữ liệu của mục này. Chạy lại lệnh <code>'+esc(t.lenh)+'</code>.')); if(window.console) console.error(e); }
     }
     CTX.go=function(k){ cur=k; try{ history.replaceState(null,'','#'+cur); }catch(e){} show(); };
