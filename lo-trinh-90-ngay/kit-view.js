@@ -151,6 +151,19 @@
   '#kit.kvdark .kvit{color:#D1D5DB}#kit.kvdark .kvit .n{background:#374151}#kit.kvdark .kvit.on{background:var(--brand);color:#fff}#kit.kvdark .kvmenu,#kit.kvdark .kvbar{background:#1F2937!important;color:#E5E7EB;border-color:#374151!important}#kit.kvdark .kvbar button{color:#9CA3AF}#kit.kvdark .kvbar button.on{background:#3B2412;color:#FDBA74}'+
   '#kit.kvdark .kvcb,#kit.kvdark .kvbar2{background:#374151}#kit.kvdark .kvcb b{color:#fff}#kit.kvdark .kvseg{background:#1F2937}#kit.kvdark .kvseg button.on{background:#374151;color:#FDBA74}#kit.kvdark .kvcell,#kit.kvdark .kvg{filter:brightness(.92)}'+
   '#kit.kvdark .kvnx{background:#2A1F14!important;color:#F3F4F6!important;border-color:#7C2D12!important}#kit.kvdark .kvh1 b,#kit.kvdark h2,#kit.kvdark .kvh h1{color:#F9FAFB}#kit.kvdark .kvh h1 em,#kit.kvdark .kvh1 b{color:#FDBA74}#kit.kvdark code{background:#374151;color:#FDE68A}#kit.kvdark .kvcard,#kit.kvdark .kvtw{box-shadow:none!important}#kit.kvdark .kvkpi .n.info{color:#7DD3FC}#kit.kvdark .kvkpi .n.ok{color:#4ADE80}#kit.kvdark .kvb{background:#374151;color:#FDE68A}';
+  // Bố cục (Quỳnh 04/12: "không ở màu sắc mà ở cách trình bày và bố cục"): giữ nguyên màu, đổi cách xếp.
+  // Điện thoại: bảng thành từng thẻ xếp dọc (không còn kéo ngang); tiêu đề mục có vạch cam, khoảng cách đều; thẻ KPI 2 cột.
+  CSS += '#kit h2{display:flex;align-items:center;gap:10px;margin:28px 0 10px}#kit h2::before{content:"";width:5px;height:1.1em;border-radius:3px;background:var(--brand);flex:0 0 auto}'+
+  '#kit .kvcard{margin-bottom:12px}#kit .kvkpis{gap:12px}'+
+  '@media(max-width:700px){'+
+  '#kit .kvkpis{grid-template-columns:1fr 1fr;gap:10px}#kit .kvkpi{padding:12px}#kit .kvkpi .n{font-size:24px}'+
+  '#kit .kvtw{overflow:visible;border:0;background:transparent;box-shadow:none}#kit table{min-width:0;display:block}#kit thead{display:none}#kit tbody{display:block}'+
+  '#kit tr{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 10px;box-shadow:0 8px 20px -18px rgba(234,88,12,.8)}'+
+  '#kit td{display:flex;justify-content:space-between;gap:14px;border:0;padding:5px 0;font-size:15px;text-align:right}#kit td::before{content:attr(data-l);flex:0 0 auto;max-width:42%;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:left;padding-top:2px}'+
+  '#kit td:first-child{display:block;text-align:left;font-weight:800;font-size:16px;padding:0 0 6px;margin-bottom:4px;border-bottom:1px dashed var(--line)}#kit td:first-child::before{display:block;margin-bottom:2px}'+
+  '#kit tr:hover td{background:transparent}#kit .kvtw+.kvfil{margin-top:8px}'+
+  '#kit td .kvb{white-space:normal;text-align:right}#kit .kvgrid{min-width:0}#kit.kvdark tr{background:#1F2937;border-color:#374151;box-shadow:none}}'+
+  '@media(min-width:861px){#kit .kvlay{gap:32px}#kit .kvhome{gap:14px}#kit .kvh1{padding:16px 18px}#kit .kvh1 b{font-size:30px}}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -190,7 +203,7 @@
           if(fb){ var vals=['Tất cả'].concat(hang.map(function(r){return txt(r[m.loc]);}).filter(function(v,i,a){return a.indexOf(v)===i;})); fb.innerHTML=''; vals.forEach(function(v){ var b=el('button',v===cur?'on':'',esc(v)); b.onclick=function(){ cur=v; draw(); }; fb.appendChild(b); }); }
           var h='<table><thead><tr>'+cot.map(function(c){return '<th data-k="'+esc(c.k)+'">'+esc(c.t)+(sk===c.k?(asc?' ▲':' ▼'):'')+'</th>';}).join('')+(coDuyet?'<th>Duyệt</th>':'')+'</tr></thead><tbody>';
           if(!rows.length) h+='<tr><td colspan="'+((cot.length||1)+(coDuyet?1:0))+'" class="kvmo">Chưa có dòng nào</td></tr>';
-          rows.forEach(function(r){ var i=hang.indexOf(r); h+='<tr>'+cot.map(function(c){return '<td>'+cell(r[c.k])+'</td>';}).join('')+(coDuyet&&/Đã đăng/i.test(txt(r.tt)||'')?'<td class="kvmo">Đã lên '+esc((opt&&opt.noiDang)||'Facebook')+'</td>':'')+(coDuyet&&!/Đã đăng/i.test(txt(r.tt)||'')?'<td style="white-space:nowrap"><button type="button" class="kvx kvdy" data-i="'+i+'" data-v="ok">✓ Duyệt</button> <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="bo">✗ Bỏ</button>'+(coSua?' <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="sua">✏️ Sửa</button>':'')+'</td>':'')+'</tr>'; });
+          rows.forEach(function(r){ var i=hang.indexOf(r); h+='<tr>'+cot.map(function(c){return '<td data-l="'+esc(c.t)+'">'+cell(r[c.k])+'</td>';}).join('')+(coDuyet&&/Đã đăng/i.test(txt(r.tt)||'')?'<td class="kvmo">Đã lên '+esc((opt&&opt.noiDang)||'Facebook')+'</td>':'')+(coDuyet&&!/Đã đăng/i.test(txt(r.tt)||'')?'<td style="white-space:nowrap"><button type="button" class="kvx kvdy" data-i="'+i+'" data-v="ok">✓ Duyệt</button> <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="bo">✗ Bỏ</button>'+(coSua?' <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="sua">✏️ Sửa</button>':'')+'</td>':'')+'</tr>'; });
           tw.innerHTML=h+'</tbody></table>';
           Array.prototype.forEach.call(tw.querySelectorAll('.kvdy'),function(b){ b.onclick=function(){ var r=hang[+b.getAttribute('data-i')], v=b.getAttribute('data-v');
             if(v==='sua'){ var n=window.prompt('Sửa câu trả lời:', r.tl||''); if(n==null||!n.trim()) return; r.tl=n.trim(); r.tt={t:'Đã duyệt',c:'ok'}; }
