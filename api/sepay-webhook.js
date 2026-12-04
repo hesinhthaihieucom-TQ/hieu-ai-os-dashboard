@@ -16,6 +16,7 @@ const { currentCycleKey, paidCycleAnchor } = require('./_lib/quota-cycle');
 const { sendEmail, escHtml } = require('./_lib/send-email');
 const { BUOI, welcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
 const { kitEmailHtml } = require('./_lib/kit-email');
+const { hl11EmailHtml } = require('./_lib/hl11-email');
 const { KIT_AMOUNTS } = require('./hieukenh-publish');
 
 const SUPABASE_URL = 'https://ltcjlnvceuspnwldsbgi.supabase.co';
@@ -106,6 +107,10 @@ const GN_AMOUNTS = new Set([149000, 199000, 299000]); // 149k = giá ưu đãi h
 function isGnContent(content) { return /\bGN21\b/i.test(content || ''); }
 // Hệ Thống Xây Kênh Tự Động (xay-kenh/he-thong-tu-dong/, 2026-12-04): nội dung CK "SEVQR KIT <ref_code>". Quyền vào trang do api/hieukenh-publish.js
 // tự dò sepay_transactions nên webhook KHÔNG đổi quyền gì, chỉ ghi giao dịch 'matched' và gửi email xác nhận (best-effort).
+// Khoá Huấn Luyện 1:1 (xay-nhan-hieu-1-1/lp/): nội dung CK "SEVQR HL11 <ref_code>", 3 mức học phí KHÔNG trùng giá nào khác.
+// Webhook gửi email + mở sẵn quà App 1 tháng (cùng cách api/hl11-status.js, chỉ khi has_paid còn false) để khách không cần mở lại trang mới được mở quà.
+const HL11_AMOUNTS = [5900000, 7900000, 8900000];
+function isHl11Content(content) { return /\bHL11\b/i.test(content || ''); }
 function isKitContent(content) { return /\bKIT\b/i.test(content || ''); }
 // Chương trình giới thiệu tai-chinh (2026-08-23, chị Quỳnh chốt "20% cho người giới thiệu") — MỘT
 // CHIỀU, referee vẫn trả nguyên giá đang bán lúc đó (khác nhan-hieu có giảm giá riêng cho referee).
@@ -546,8 +551,9 @@ module.exports = async (req, res) => {
       if (profile) {
         const isGn21 = isGnContent(content);
         const isKit = !isGn21 && isKitContent(content) && KIT_AMOUNTS.includes(Number(transferAmount));
-        const days = (isGn21 || isKit) ? null : AMOUNT_TO_DAYS[transferAmount];
-        const topupLuot = (isGn21 || isKit) ? null : AMOUNT_TO_TOPUP_LUOT[transferAmount];
+        const isHl11 = !isGn21 && !isKit && isHl11Content(content) && HL11_AMOUNTS.includes(Number(transferAmount));
+        const days = (isGn21 || isKit || isHl11) ? null : AMOUNT_TO_DAYS[transferAmount];
+        const topupLuot = (isGn21 || isKit || isHl11) ? null : AMOUNT_TO_TOPUP_LUOT[transferAmount];
         if (isGn21) {
           if (GN_AMOUNTS.has(transferAmount)) {
             // Idempotent tự nhiên (chỉ set cờ boolean) — chuyển trùng/SePay gửi lại không có tác dụng phụ.
@@ -593,6 +599,27 @@ module.exports = async (req, res) => {
             }
           } else {
             status = 'unmatched_amount';
+          }
+        } else if (isHl11) {
+          status = 'matched';
+          matchedProfileId = profile.id;
+          if (!profile.has_paid) {
+            try {
+              await supabaseAdmin(`profiles?id=eq.${profile.id}`, {
+                method: 'PATCH',
+                body: JSON.stringify({ has_paid: true, access_until: new Date(Date.now() + 30 * 86400000).toISOString(), first_paid_at: new Date().toISOString() }),
+              });
+            } catch (e) { /* hl11-status sẽ mở lại khi khách mở trang */ }
+          }
+          if (profile.email) {
+            try {
+              await sendEmail({
+                fromName: 'Huấn Luyện 1:1 - Hệ Sinh Thái HIỂU',
+                to: profile.email,
+                subject: '🎉 Chào mừng bạn vào khoá Huấn Luyện 1:1: hẹn buổi 1 và nhận quà',
+                html: hl11EmailHtml(profile.full_name, profile.email, transferAmount, escHtml),
+              });
+            } catch (e) { /* bỏ qua, xem log Vercel nếu cần điều tra */ }
           }
         } else if (isKit) {
           status = 'matched';
