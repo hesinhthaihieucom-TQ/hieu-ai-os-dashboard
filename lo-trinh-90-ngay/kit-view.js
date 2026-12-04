@@ -105,7 +105,7 @@
   '#kit .lkt{font-weight:800;font-size:15.5px;line-height:1.35}#kit .lkt .kvb{margin-left:6px;font-size:11.5px;padding:1px 8px;vertical-align:1px}'+
   '#kit .lku{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}#kit .lku a{color:inherit}'+
   '#kit .lkb{display:flex;gap:6px;white-space:nowrap;justify-content:flex-end}#kit .lkb button{padding:6px 12px;font-size:13.5px}'+
-  '#kit .lkx{grid-column:1/-1;white-space:pre-line;font-size:14.5px;background:var(--soft);border-radius:10px;padding:10px 12px;display:none}#kit .lkr.mo .lkx{display:block}'+
+  '#kit .lkx{grid-column:1/-1;white-space:pre-line;font-size:14.5px;background:var(--soft);border-radius:10px;padding:10px 12px;display:none}#kit .lkr.mo .lkx{display:block}#kit .lke{grid-column:1/-1;display:none;gap:8px;flex-wrap:wrap}#kit .lkr.mo .lke{display:flex}'+
   '@media(max-width:700px){#kit .lkr{grid-template-columns:1fr}#kit .lkb{flex-wrap:wrap;justify-content:flex-start}}';
   // Giao diện APP điện thoại (Quỳnh 04/12 "thiết kế bản app điện thoại"): từ 860px trở xuống có thanh tab dưới đáy như app thật
   // (4 mục dùng hằng ngày + "Thêm" mở ngăn kéo các mục còn lại), tiêu đề trang dính trên, chừa vùng an toàn của iPhone.
@@ -840,9 +840,15 @@
         (x.gia||x.hh?'<div class="kvmo" style="margin:2px 0 0;font-weight:600">'+esc([x.gia,x.hh?'hoa hồng '+x.hh:''].filter(Boolean).join(' · '))+'</div>':'')+'</div>'+
         '<div class="lku">'+(la?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.link)+'">'+esc(rutGon(x.link))+'</a>'+(du?' · +'+(x.links.length-1)+' link dự phòng':''):(x.an_link?'🔒 Link affiliate riêng, ẩn ở bản xem thử':'Không có link, mời nhắn tin'))+'</div>'+
         '<div class="lkb"><button type="button" class="hnbtn lkm">📋 Chép câu mời</button>'+(la?'<button type="button" class="kvx lkl">🔗 Link</button>':'')+'<button type="button" class="kvx lkv" title="Xem câu mời">▾</button></div>'+
-        '<div class="lkx"></div>';
-      var tx=r.querySelector('.lkx'); tx.textContent=(x.moi||'')+(x.ghi?'\n\nGhi chú: '+x.ghi:'');
-      r.querySelector('.lkm').onclick=function(){ copyBtn(this, x.moi||'', tx); };
+        '<div class="lkx"></div><div class="lke"><button type="button" class="kvx lksua">✏️ Tự sửa câu mời</button><button type="button" class="kvx lkai">🤖 Nhờ AI viết lại</button><button type="button" class="kvx lkre" style="display:none">↩︎ Về câu gốc</button></div>';
+      var KM='kv-moi-'+(x.ten||''), tx=r.querySelector('.lkx');
+      function moiNay(){ var v=''; try{ v=localStorage.getItem(KM)||''; }catch(e){} return v||x.moi||''; }
+      function ve(){ tx.textContent=moiNay()+(x.ghi?'\n\nGhi chú: '+x.ghi:''); var co=moiNay()!==(x.moi||''); r.querySelector('.lkre').style.display=co?'':'none'; }
+      ve();
+      r.querySelector('.lkm').onclick=function(){ copyBtn(this, moiNay(), tx); };
+      r.querySelector('.lksua').onclick=function(){ var ta=el('textarea','kvx'); ta.value=moiNay(); ta.style.cssText='width:100%;min-height:120px;font-size:16px;padding:10px;box-sizing:border-box'; var sv=el('button','hnbtn','Lưu câu mời'); sv.type='button'; sv.style.marginTop='6px'; tx.textContent=''; tx.appendChild(ta); tx.appendChild(sv); sv.onclick=function(){ try{ var t=ta.value.trim(); if(t&&t!==(x.moi||'')) localStorage.setItem(KM,t); else localStorage.removeItem(KM); }catch(e){} ve(); }; };
+      r.querySelector('.lkre').onclick=function(){ try{ localStorage.removeItem(KM); }catch(e){} ve(); };
+      r.querySelector('.lkai').onclick=function(){ copyBtn(this, 'Viết lại giúp mình câu mời gắn link sản phẩm "'+(x.ten||'')+'" theo giọng của mình, ngắn gọn, tự nhiên, không hứa hẹn quá đà. Câu hiện tại:\n\n'+moiNay(), tx); this.textContent='Đã chép, dán vào Claude ✓'; };
       if(la){ var lk=el('span'); lk.textContent=x.link; r.querySelector('.lkl').onclick=function(){ copyBtn(this, x.link, lk); }; }
       r.querySelector('.lkv').onclick=function(){ var mo=r.classList.toggle('mo'); this.textContent=mo?'▴':'▾'; };
       return r; }
