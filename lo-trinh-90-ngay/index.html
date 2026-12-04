@@ -1020,7 +1020,8 @@ body{ background:#F9FAFB; }
   // Đăng ký nghe PASSWORD_RECOVERY TRƯỚC getSession: link khôi phục cũng tạo phiên, nếu không chặn thì trang
   // nhảy thẳng vào lộ trình và học viên không bao giờ được đặt mật khẩu mới.
   var isRecoveryLink = /type=recovery/.test(location.hash + location.search);
-  if(sb){
+  var forceDemo = /[?&]xem-thu=1/.test(location.search) && window.LT_SLUG === 'tu-quynh';
+  if(forceDemo){ loadDemo(); } else if(sb){
     sb.auth.onAuthStateChange(function(ev){ if(ev === 'PASSWORD_RECOVERY') showRecovery(); });
     sb.auth.getSession().then(function(r){ var s = r && r.data && r.data.session; if(isRecoveryLink || recovering){ if(s) showRecovery(); return; } if(s && s.user) enterApp(s.user); else loadDemo(); });
   } else loadDemo();
@@ -1029,7 +1030,7 @@ body{ background:#F9FAFB; }
     if(!window.LT_SLUG) return;
     var maDemo = window.LT_SLUG === 'tu-quynh', aw = $('authwrap'); if(maDemo) aw.classList.add('hide'); /* khỏi nháy màn đăng nhập trong lúc tải */
     var hien = function(){ document.documentElement.className = document.documentElement.className.replace(' demo-boot',''); if(maDemo) aw.classList.remove('hide'); };
-    fetch(window.LT_BASE + 'api/lo-trinh-content?slug=' + encodeURIComponent(window.LT_SLUG)).then(function(r){ return r.ok ? r.json() : null; })
+    fetch(window.LT_BASE + 'api/lo-trinh-content?slug=' + encodeURIComponent(window.LT_SLUG) + (forceDemo ? '&demo=1' : '')).then(function(r){ return r.ok ? r.json() : null; })
       .then(function(d){ if(d && d.access && d.demo && d.mode === 'kit') showKit(d); else hien(); }).catch(hien);
   }
 })();

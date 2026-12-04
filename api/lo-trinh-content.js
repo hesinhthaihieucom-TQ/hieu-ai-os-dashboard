@@ -110,6 +110,8 @@ async function serveKit(res, user, slug, req) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const slug = String((req.method === 'GET' ? req.query.slug : (req.body || {}).slug) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  // ?demo=1: chủ trang tự xem đúng giao diện khách thấy (đang đăng nhập thì mặc định hiện bản đầy đủ nên không tự thấy được)
+  if (DEMO_SLUGS.includes(slug) && String(req.query.demo || '') === '1') { await serveDemo(res, slug); return; }
   const user = await requireUser(req);
   if (!user && DEMO_SLUGS.includes(slug)) { await serveDemo(res, slug); return; }
   if (!user) { res.status(401).json({ error: 'Bạn cần đăng nhập.' }); return; }
