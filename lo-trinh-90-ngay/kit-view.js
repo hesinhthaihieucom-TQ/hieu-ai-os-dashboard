@@ -184,7 +184,7 @@
   '@media(max-width:700px){#kit td:first-child .kvtp{font-size:16.5px}}#kit.kvdark .kvtp{filter:brightness(.95)}';
   // Khung đen cho chỗ đặc biệt cũng có ở trang thật của học viên (Quỳnh 04/12): ghi chú "điểm đặc biệt" mỗi mục + ô Bài kế tiếp ở Hôm nay.
   CSS += '#kit .kvhome .kvh1:first-child{border:2px solid #111827;background:#FFF1E3}#kit .kvhome .kvh1:first-child span{background:#111827;color:#FDE68A;align-self:flex-start;border-radius:6px;padding:2px 8px;letter-spacing:.04em}';
-  CSS += '#kit td.kvtd{min-width:170px}#kit td.kvnum,#kit th:first-child{width:1%;white-space:nowrap}@media(max-width:700px){#kit td.kvtd,#kit td.kvnum{min-width:0;width:auto}}';
+  CSS += '#kit td.kvtd{min-width:170px}#kit td.kvnum,#kit th.kvnum{width:1%;white-space:nowrap}@media(max-width:700px){#kit td.kvtd,#kit td.kvnum{min-width:0;width:auto}}';
   function injectCss(){ document.documentElement.classList.add('kv-on'); if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -230,7 +230,7 @@
           if(m.loc && cur!=='Tất cả') rows=rows.filter(function(r){ return txt(r[m.loc])===cur; });
           if(sk){ rows.sort(function(a,b){ var x=txt(a[sk]),y=txt(b[sk]); var nx=parseFloat(String(x).replace(/\./g,'').replace(',','.')), ny=parseFloat(String(y).replace(/\./g,'').replace(',','.')); var r=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y),'vi'); return asc?r:-r; }); }
           if(fb){ var vals=['Tất cả'].concat(hang.map(function(r){return txt(r[m.loc]);}).filter(function(v,i,a){return a.indexOf(v)===i;})); fb.innerHTML=''; vals.forEach(function(v){ var b=el('button',v===cur?'on':'',esc(v)); b.onclick=function(){ cur=v; draw(); }; fb.appendChild(b); }); }
-          var h='<table><thead><tr>'+cot.map(function(c){return '<th data-k="'+esc(c.k)+'">'+esc(c.t)+(sk===c.k?(asc?' ▲':' ▼'):'')+'</th>';}).join('')+(coDuyet?'<th>Duyệt</th>':'')+'</tr></thead><tbody>';
+          var h='<table><thead><tr>'+cot.map(function(c){return '<th data-k="'+esc(c.k)+'"'+(/^(Số|STT|#)$/i.test(c.t||'')?' class="kvnum"':'')+'>'+esc(c.t)+(sk===c.k?(asc?' ▲':' ▼'):'')+'</th>';}).join('')+(coDuyet?'<th>Duyệt</th>':'')+'</tr></thead><tbody>';
           if(!rows.length) h+='<tr><td colspan="'+((cot.length||1)+(coDuyet?1:0))+'" class="kvmo">Chưa có dòng nào</td></tr>';
           rows.forEach(function(r){ var i=hang.indexOf(r); h+='<tr>'+cot.map(function(c){ var tp=/^(Chủ đề|Ngách)/i.test(c.t||'')&&!/(Kết luận)/i.test(c.t||''); var nm=/^(Số|STT|#)$/i.test(c.t||''); return '<td data-l="'+esc(c.t)+'"'+(tp?' class="kvtd"':(nm?' class="kvnum"':''))+'>'+(tp?'<span class="kvtp t'+(rows.indexOf(r)%6)+'">'+cell(r[c.k])+'</span>':cell(r[c.k]))+'</td>';}).join('')+(coDuyet&&/Đã đăng/i.test(txt(r.tt)||'')?'<td class="kvmo">Đã lên '+esc((opt&&opt.noiDang)||'Facebook')+'</td>':'')+(coDuyet&&!/Đã đăng/i.test(txt(r.tt)||'')?'<td style="white-space:nowrap"><button type="button" class="kvx kvdy" data-i="'+i+'" data-v="ok">✓ Duyệt</button> <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="bo">✗ Bỏ</button>'+(coSua?' <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="sua">✏️ Sửa</button>':'')+'</td>':'')+'</tr>'; });
           tw.innerHTML=h+'</tbody></table>';
@@ -510,26 +510,6 @@
     // Kho bài mẫu để tra lại; phần chính đã nằm trong từng ô lịch (bấm ô là thấy câu mở + bố cục + bài mẫu)
     if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài, đã mổ xẻ)</summary>'+MAU.map(function(x){ var lk=okLink(x.link); return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.tieu_de)+'</b><div class="kvmo" style="margin:2px 0 0">'+esc(x.kenh)+' · '+esc(x.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem ↗</a>':'')+'</div>'+(x.diem_thang?'<div style="font-size:14.5px;margin-top:4px"><b>Điểm thắng:</b> '+esc(x.diem_thang)+'</div>':'')+moXe(x)+'</div>'; }).join(''); root.appendChild(dv); }
     // Dạng bài và chủ đề đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
-    var COL=['#EA580C','#0EA5E9','#16A34A','#A855F7','#EAB308'];
-    function chart(BD,title,extra){
-      var tot=BD.nhom.reduce(function(t,x){return t+(+x.top||0);},0)||1, ang=0, R=54, C=2*Math.PI*R, arcs='';
-      BD.nhom.forEach(function(x,k){ var f=(+x.top||0)/tot; arcs+='<circle r="'+R+'" cx="70" cy="70" fill="none" stroke="'+COL[k%5]+'" stroke-width="26" stroke-dasharray="'+(f*C).toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-ang*C).toFixed(1)+'" transform="rotate(-90 70 70)"></circle>'; ang+=f; });
-      var mx=Math.max.apply(null,BD.nhom.map(function(x){return +x.xem||0;}))||1;
-      var card=el('div','kvcard'); card.style.padding='14px'; card.style.marginTop='16px';
-      card.innerHTML='<h2 style="margin:0 0 2px">'+esc(title)+'</h2><p class="kvmo">'+esc(BD.nguon||'')+'</p><div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center">'+
-        '<div style="display:flex;gap:14px;align-items:center"><svg width="140" height="140" viewBox="0 0 140 140">'+arcs+'<text x="70" y="66" text-anchor="middle" style="font:800 22px Be Vietnam Pro,sans-serif;fill:#1F2937">'+esc(BD.top_n||tot)+'</text><text x="70" y="84" text-anchor="middle" style="font:600 11px Be Vietnam Pro,sans-serif;fill:#6B7280">bài cao nhất</text></svg>'+
-        '<div>'+BD.nhom.map(function(x,k){ return '<div style="margin:4px 0;font-size:15px"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:'+COL[k%5]+';margin-right:6px"></i><b>'+esc(x.ten)+'</b> '+Math.round((+x.top||0)*100/tot)+'% <span class="kvmo">('+esc(x.top)+' bài)</span></div>'; }).join('')+'</div></div>'+
-        '<div style="flex:1;min-width:240px"><div style="font-weight:800;font-size:13px;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Lượt xem bài bình thường</div>'+BD.nhom.map(function(x,k){ return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>'+esc(x.ten)+'</b><span>'+Number(x.xem||0).toLocaleString('vi-VN')+' xem · '+esc(x.bl)+' bình luận</span></div><div style="height:12px;border-radius:999px;background:#F3EDE4;overflow:hidden"><div style="height:100%;width:'+Math.max(3,(+x.xem||0)*100/mx)+'%;background:'+COL[k%5]+'"></div></div></div>'; }).join('')+'</div></div>'+
-        (BD.ket_luan?'<p style="margin:12px 0 0;font-size:15px;font-weight:600">'+esc(BD.ket_luan)+'</p>':'')+(extra?'<p class="kvmo" style="margin:8px 0 0">'+esc(extra)+'</p>':'');
-      root.appendChild(card);
-    }
-    if(D.chu_de_bieu_do&&(D.chu_de_bieu_do.nhom||[]).length) chart(D.chu_de_bieu_do,'Chủ đề đang thắng');
-    var BD=D.dang_bieu_do;
-    if(BD&&(BD.nhom||[]).length){
-      chart(BD,'Dạng bài đang thắng',D.ty_le_ban);
-    } else {
-      var d1=el('details'); d1.innerHTML='<summary>Dạng bài đang thắng</summary><table><tr><th>Dạng bài</th><th>Số liệu</th></tr>'+(D.dang_manh||[]).map(function(x){return '<tr><td>'+esc(x.dang)+'</td><td>'+esc(x.ty)+'</td></tr>';}).join('')+'</table><p class="kvmo">'+esc(D.ty_le_ban||'')+'</p>'; root.appendChild(d1);
-    }
     // Bỏ mục "25 chủ đề" (02/12): trùng với lịch, mỗi ô đã có chủ đề + câu mở + bài mẫu
     if(D.nguon) root.appendChild(el('p','kvnote','Nghiên cứu từ '+esc(D.nguon.kenh)+' kênh, '+esc(D.nguon.bai)+' bài, ngày '+esc(D.nguon.ngay)+'. Lịch cập nhật lại sau mỗi lần soi số.'));
   }
@@ -869,6 +849,30 @@
     if((D.thieu||[]).length){ var dt=el('details'); dt.innerHTML='<summary>Còn thiếu ('+D.thieu.length+')</summary><ul style="margin:6px 0 0;padding-left:20px;font-size:14.5px">'+D.thieu.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul>'; root.appendChild(dt); }
   }
 
+  // Chủ đề và dạng bài đang thắng nằm ở Hồ sơ kênh (Quỳnh 04/12: không để ở Lịch đăng tuần), lấy số từ trang lich
+  function winCards(root){ var L=CTX.pages&&CTX.pages.lich&&CTX.pages.lich.data; if(!L) return; var D=L;
+    var COL=['#EA580C','#0EA5E9','#16A34A','#A855F7','#EAB308'];
+    function chart(BD,title,extra){
+      var tot=BD.nhom.reduce(function(t,x){return t+(+x.top||0);},0)||1, ang=0, R=54, C=2*Math.PI*R, arcs='';
+      BD.nhom.forEach(function(x,k){ var f=(+x.top||0)/tot; arcs+='<circle r="'+R+'" cx="70" cy="70" fill="none" stroke="'+COL[k%5]+'" stroke-width="26" stroke-dasharray="'+(f*C).toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-ang*C).toFixed(1)+'" transform="rotate(-90 70 70)"></circle>'; ang+=f; });
+      var mx=Math.max.apply(null,BD.nhom.map(function(x){return +x.xem||0;}))||1;
+      var card=el('div','kvcard'); card.style.padding='14px'; card.style.marginTop='16px';
+      card.innerHTML='<h2 style="margin:0 0 2px">'+esc(title)+'</h2><p class="kvmo">'+esc(BD.nguon||'')+'</p><div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center">'+
+        '<div style="display:flex;gap:14px;align-items:center"><svg width="140" height="140" viewBox="0 0 140 140">'+arcs+'<text x="70" y="66" text-anchor="middle" style="font:800 22px Be Vietnam Pro,sans-serif;fill:#1F2937">'+esc(BD.top_n||tot)+'</text><text x="70" y="84" text-anchor="middle" style="font:600 11px Be Vietnam Pro,sans-serif;fill:#6B7280">bài cao nhất</text></svg>'+
+        '<div>'+BD.nhom.map(function(x,k){ return '<div style="margin:4px 0;font-size:15px"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:'+COL[k%5]+';margin-right:6px"></i><b>'+esc(x.ten)+'</b> '+Math.round((+x.top||0)*100/tot)+'% <span class="kvmo">('+esc(x.top)+' bài)</span></div>'; }).join('')+'</div></div>'+
+        '<div style="flex:1;min-width:240px"><div style="font-weight:800;font-size:13px;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">Lượt xem bài bình thường</div>'+BD.nhom.map(function(x,k){ return '<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:14px"><b>'+esc(x.ten)+'</b><span>'+Number(x.xem||0).toLocaleString('vi-VN')+' xem · '+esc(x.bl)+' bình luận</span></div><div style="height:12px;border-radius:999px;background:#F3EDE4;overflow:hidden"><div style="height:100%;width:'+Math.max(3,(+x.xem||0)*100/mx)+'%;background:'+COL[k%5]+'"></div></div></div>'; }).join('')+'</div></div>'+
+        (BD.ket_luan?'<p style="margin:12px 0 0;font-size:15px;font-weight:600">'+esc(BD.ket_luan)+'</p>':'')+(extra?'<p class="kvmo" style="margin:8px 0 0">'+esc(extra)+'</p>':'');
+      root.appendChild(card);
+    }
+    if(D.chu_de_bieu_do&&(D.chu_de_bieu_do.nhom||[]).length) chart(D.chu_de_bieu_do,'Chủ đề đang thắng');
+    var BD=D.dang_bieu_do;
+    if(BD&&(BD.nhom||[]).length){
+      chart(BD,'Dạng bài đang thắng',D.ty_le_ban);
+    } else {
+      var d1=el('details'); d1.innerHTML='<summary>Dạng bài đang thắng</summary><table><tr><th>Dạng bài</th><th>Số liệu</th></tr>'+(D.dang_manh||[]).map(function(x){return '<tr><td>'+esc(x.dang)+'</td><td>'+esc(x.ty)+'</td></tr>';}).join('')+'</table><p class="kvmo">'+esc(D.ty_le_ban||'')+'</p>'; root.appendChild(d1);
+    }
+  }
+
   function renderBatDau(root){
     // Hành trình của bạn (Quỳnh 04/12 "làm hết"): 4 bước tự tick theo dữ liệu thật, bấm là nhảy tới mục tương ứng.
     (function(){ var P=CTX.pages||{}, daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
@@ -930,7 +934,7 @@
     nhom('🎒 Đồ nghề tối thiểu','Đèn, giá đỡ, mic, ứng dụng miễn phí. Có rồi thì bỏ qua', '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left">Món</th><th style="text-align:left">Giá</th><th style="text-align:left">Dùng để</th></tr>'+(C.do_nghe||[]).map(function(g){ return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0"><b>'+esc(g.n)+'</b>'+(g.must?' <span class="kvb warn">nên có</span>':'')+'</td><td style="padding:6px 8px">'+esc(g.p)+'</td><td style="padding:6px 0">'+esc(g.note||'')+(g.u?'<br><a href="'+esc(safeUrl(g.u))+'" target="_blank" rel="noopener sponsored">Mua ở Shopee ↗</a>':'')+'</td></tr>'; }).join('')+'</table></div><p class="kvmo">Link Shopee là link giới thiệu của Quỳnh: mua qua link Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>');
     nhom('📚 Học thêm (link)','Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva…', (C.hoc||[]).map(function(l){ return '<div style="border-top:1px solid var(--line);padding:8px 0"><a href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800">'+esc(l.n)+' ↗</a><div class="kvmo" style="margin:2px 0 0">'+esc(l.d||'')+'</div></div>'; }).join(''));
   }
-  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':renderBang, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
+  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ renderBang(r,D); winCards(r); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
