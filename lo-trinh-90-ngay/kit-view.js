@@ -158,7 +158,7 @@
   var DEMO_NOTE={
     'ho-so':'<b>Không phải bảng điền tay.</b> AI đọc Facebook của chủ kênh, chọn ngách hợp nhất và chốt câu định vị. Rồi tự đi tìm các kênh viral cùng ngách (từ 50.000 người theo dõi) và bài viral của họ để học.',
     'lich':'<b>Không chỉ xếp lịch.</b> AI đã tìm các bài viral cùng ngách, mổ xẻ công thức, rồi mới xếp chủ đề cho cả 13 tuần và chọn giờ vàng riêng cho kênh này. Bài nào không hợp thì bấm đổi, có bài dự phòng viết sẵn.',
-    'hom-nay':'<b>Bài viết sẵn, không phải gợi ý trống.</b> AI lấy bài viral cùng chủ đề, học công thức (không chép chữ), viết lại đúng giọng chủ kênh, chấm điểm trên 100, kèm hashtag, và tự tìm sản phẩm hợp bài để gắn link affiliate.',
+    'hom-nay':'<b>Bài viết sẵn, không phải gợi ý trống.</b> AI lấy bài viral cùng chủ đề, học công thức (không chép chữ), viết lại đúng giọng chủ kênh, chấm điểm trên 100, kèm hashtag, và tự tìm sản phẩm hợp bài để gắn link affiliate. Mỗi bài còn có thẻ <b>“Cách làm”</b>: dạng bài hôm nay là gì, ví dụ mẫu, từng bước quay/dựng, link công cụ và video hướng dẫn, nên người chưa biết quay dựng vẫn làm được.',
     'duyet-dang':'<b>Duyệt xong là AI đăng.</b> Đăng lên Facebook cá nhân, Fanpage, TikTok, YouTube, hẹn giờ từng nền tảng. Chọn được: duyệt rồi mới đăng, hoặc tự đăng luôn.',
     'binh-luan':'<b>AI trả lời bình luận thay bạn.</b> Lọc ra người đang hỏi mua, soạn câu trả lời kèm link, gợi ý ẩn bình luận rác. Chỉ ẩn khi chủ kênh đồng ý.',
     'tuan':'<b>Biết bài nào thắng, bài nào chìm.</b> Cuối tuần AI tổng hợp chủ đề nào được xem nhiều, rồi nói tuần sau nên tăng cái gì, giảm cái gì.'
