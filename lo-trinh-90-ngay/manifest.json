@@ -1,6 +1,6 @@
 {
-  "name": "Hiểu Xây Kênh",
-  "short_name": "Hiểu Xây Kênh",
+  "name": "Hiểu Kênh",
+  "short_name": "Hiểu Kênh",
   "description": "Trang riêng của bạn: hôm nay đăng gì, đăng lúc nào, bình luận và báo cáo tuần.",
   "start_url": "./",
   "scope": "./",
