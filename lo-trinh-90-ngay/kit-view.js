@@ -18,6 +18,8 @@
     { ic:'💬', nhom:'Mỗi ngày', key:'binh-luan',  ten:'Bình luận', src:'duyet-dang', lenh:'/hieukenh-7-binh-luan' },
     { ic:'📊', nhom:'Mỗi tuần', key:'tuan',       ten:'Báo cáo tuần',   lenh:'/hieukenh-6-tuan' }
   ];
+  // Mỗi mục dùng để làm gì, 1 dòng ngắn dưới tên mục trong menu (Quỳnh 04/12: học viên không phân biệt được các mục)
+  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Tuần này đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 
@@ -121,6 +123,7 @@
   '@media(max-width:860px) and (display-mode:standalone){#kit{padding-top:calc(8px + env(safe-area-inset-top))}}';
   // Bản WEB (Quỳnh 04/12 "nhìn chuyên nghiệp, đỡ rối mắt, sang hơn, ít chữ"): chỉ áp từ 861px, điện thoại giữ nguyên. Nền ấm nhạt,
   // thẻ phẳng viền mảnh, menu chọn bằng vạch cam thay vì khối cam đặc, bỏ các dòng giải thích phụ.
+  CSS += '#kit .kvtx{display:flex;flex-direction:column;min-width:0}#kit .kvtx small{font-size:12.5px;font-weight:500;color:#A8A29E;line-height:1.3;margin-top:1px}#kit .kvit.on .kvtx small{color:rgba(255,255,255,.85)}';
   CSS += '@media(min-width:861px){'+
   'body{background:#FAF7F4}#kit{max-width:1240px;padding:26px 28px 70px}'+
   '#kit .kvbrand{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#A8A29E;margin:0 0 6px}#kit .kvbrand a{color:#EA580C}'+
@@ -134,7 +137,7 @@
   '#kit .kvit{font-size:15px;font-weight:600;color:#57534E;border-radius:10px;padding:10px 12px;gap:11px;border-left:3px solid transparent;border-radius:0 10px 10px 0}'+
   '#kit .kvit:hover{background:#fff}#kit .kvit.on{background:#fff;color:#C2410C;font-weight:800;border-left-color:#EA580C;box-shadow:0 2px 10px rgba(120,80,40,.07)}'+
   '#kit .kvit .n{flex:0 0 auto;width:auto;height:auto;background:none;font-size:17px;filter:saturate(.8)}#kit .kvit.on .n{background:none}'+
-  '#kit .kvit .s{background:none;color:#D6D3D1;font-size:12px;padding:0}#kit .kvit.on .s{background:none;color:#FDBA74}'+
+  '#kit .kvit .s{background:none;color:#D6D3D1;font-size:12px;padding:0}#kit .kvit.on .s{background:none;color:#FDBA74}#kit .kvit.on .kvtx small{color:#B8793F}'+
   '#kit .kvnw{margin:0 0 20px!important}#kit .kvnt{display:none!important}'+
   '#kit .kvnx{background:#FFF8F1!important;border:1px solid #F8DEC8!important;border-left:4px solid #EA580C!important;border-radius:12px!important;box-shadow:none!important;padding:13px 18px!important;font-size:16px!important;font-weight:600!important;color:#44403C!important}'+
   '#kit .kvnx::before{content:"ĐIỂM ĐẶC BIỆT";display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#EA580C;margin-bottom:3px}'+
@@ -868,7 +871,7 @@
       tabsEl.innerHTML=''; var nhomTruoc='';
       TABS.forEach(function(t){ if(t.nhom!==nhomTruoc){ tabsEl.appendChild(el('div','kvgr',esc(t.nhom))); nhomTruoc=t.nhom; }
         var so=(String(t.lenh||'').match(/hieukenh-(\d)/)||[])[1];
-        var b=el('button','kvit'+(t.key===cur?' on':''),'<span class="n">'+t.ic+'</span><span>'+esc(t.ten)+'</span>'+(so?'<span class="s" title="Lệnh '+so+' trong Claude">'+so+'</span>':'')); b.type='button';
+        var b=el('button','kvit'+(t.key===cur?' on':''),'<span class="n">'+t.ic+'</span><span class="kvtx">'+esc(t.ten)+(DUNG[t.key]?'<small>'+DUNG[t.key]+'</small>':'')+'</span>'+(so?'<span class="s" title="Lệnh '+so+' trong Claude">'+so+'</span>':'')); b.type='button';
         b.onclick=function(){ cur=t.key; try{ history.replaceState(null,'','#'+cur); }catch(e){} dong(); show(); try{ window.scrollTo(0,0); }catch(e){} }; tabsEl.appendChild(b); });
       var tc=TABS.filter(function(x){return x.key===cur;})[0]; menuBt.innerHTML='☰ &nbsp;'+tc.ic+' '+esc(tc.ten);
       // thanh tab dưới đáy: 4 mục hằng ngày có trong danh sách + "Thêm"
