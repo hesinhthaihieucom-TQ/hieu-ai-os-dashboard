@@ -110,8 +110,8 @@
         if(coDuyet){ var tb=el('div','kvfil'); tb.innerHTML='<button type="button" class="on">✓ Duyệt tất cả dòng đang chờ</button><span class="kvmo" style="margin:4px 0 0"></span>'; wrap.insertBefore(tb,tw); tb.querySelector('button').onclick=function(){ var bt=this, doi=[]; hang.forEach(function(r){ if(/Chờ duyệt/i.test(txt(r.tt)||'')){ r.tt={t:'Đã duyệt',c:'ok'}; doi.push({k:khoaDong(r),tt:r.tt}); } }); luu(bt,doi); }; }
         function luu(bt, doi){ var msg=wrap.querySelector('.kvfil .kvmo'); if(msg){ msg.textContent='Đang lưu...'; msg.style.color=''; } draw();
           capNhatDuyet(function(data){ var mm=(data.muc||[]).filter(function(x){ return x.tieu===(m.goc||m.tieu); })[0]; if(!mm) return; doi.forEach(function(d){ var r=(mm.hang||[]).filter(function(x){ return khoaDong(x)===d.k; })[0]; if(!r) return; r.tt=d.tt; if(d.tl!=null) r.tl=d.tl; }); },
-            function(err){ if(err){ if(msg){ msg.textContent=err; msg.style.color='#B91C1C'; } return; } if(CTX.go) CTX.go(opt.tab); }); }
-        (function draw(){
+            function(err){ if(err){ if(msg){ msg.textContent=err; msg.style.color='#B91C1C'; } return; } if(msg){ msg.textContent='Đã lưu ✓'; msg.style.color='#15803D'; } if(CTX.go) CTX.go(opt.tab); }); }
+        function draw(){
           var rows=hang.slice();
           if(m.loc && cur!=='Tất cả') rows=rows.filter(function(r){ return txt(r[m.loc])===cur; });
           if(sk){ rows.sort(function(a,b){ var x=txt(a[sk]),y=txt(b[sk]); var nx=parseFloat(String(x).replace(/\./g,'').replace(',','.')), ny=parseFloat(String(y).replace(/\./g,'').replace(',','.')); var r=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y),'vi'); return asc?r:-r; }); }
@@ -125,7 +125,8 @@
             else r.tt=v==='ok'?{t:'Đã duyệt',c:'ok'}:{t:'Bỏ, không đăng',c:'bad'};
             luu(b,[{k:khoaDong(r),tt:r.tt,tl:v==='sua'?r.tl:null}]); }; });
           Array.prototype.forEach.call(tw.querySelectorAll('th'),function(t){ t.onclick=function(){ var kk=t.getAttribute('data-k'); if(sk===kk) asc=!asc; else { sk=kk; asc=true; } draw(); }; });
-        })();
+        }
+        draw();
       }
     });
   }
