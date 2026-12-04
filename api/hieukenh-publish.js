@@ -54,7 +54,7 @@ function clean(v, depth) {
 // Giữ thêm 3 lối cấp tay cho trường hợp đặc biệt (tặng, đóng bằng cách khác): admin, biến HIEUKENH_EMAILS, cột profiles.hieukenh_access.
 const PAID_RULES = [
   { flag: 'HL11', amounts: [5900000, 7900000, 8900000] },
-  { flag: 'KIT', amounts: [1490000, 1990000] }, // 1.990.000 = giá ladipage xay-kenh/bo-kit (2026-12-04); giữ 1.490.000 cho khách đã thấy giá cũ
+  { flag: 'KIT', amounts: [1490000, 1990000] }, // 1.990.000 = giá ladipage xay-kenh/he-thong-tu-dong (2026-12-04); giữ 1.490.000 cho khách đã thấy giá cũ
 ];
 const KIT_PRICE = 1990000;
 const KIT_AMOUNTS = [1490000, 1990000];

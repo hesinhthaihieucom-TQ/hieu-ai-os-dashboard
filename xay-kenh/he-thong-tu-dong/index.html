@@ -466,7 +466,7 @@
 // Đăng ký + thanh toán ngay tại ladipage. Tạo tài khoản qua api/hl11-signup (dùng chung, chỉ tạo user + trả ref_code),
 // QR nội dung "SEVQR KIT <ref_code>" đúng 1.990.000đ — khớp cờ KIT ở api/hieukenh-publish.js (PAID_RULES) nên khách
 // tự có quyền vào trang Lộ trình ngay khi tiền về, và api/kit-lp-status.js dò sepay_transactions để hiện link tải.
-// Đường dẫn "../../api/..." vì trang nằm ở /xay-kenh/bo-kit/ (vercel.json rewrite /xay-kenh/api/* → /api/*; giữ trong prefix
+// Đường dẫn "../../api/..." vì trang nằm ở /xay-kenh/he-thong-tu-dong/ (vercel.json rewrite /xay-kenh/api/* → /api/*; giữ trong prefix
 // /xay-kenh để Cloudflare Worker proxy khớp route). Mọi ảnh dùng ../img/ cùng lý do.
 (function(){
   const PROMO = 1990000;

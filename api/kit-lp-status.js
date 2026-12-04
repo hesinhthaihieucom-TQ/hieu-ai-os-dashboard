@@ -1,4 +1,4 @@
-// Ladipage "Bộ Kit Xây Kênh Tự Động" (xay-kenh/bo-kit/) — dò khách đã chuyển khoản chưa. Cùng pattern api/hl11-status.js:
+// Ladipage "Bộ Kit Xây Kênh Tự Động" (xay-kenh/he-thong-tu-dong/) — dò khách đã chuyển khoản chưa. Cùng pattern api/hl11-status.js:
 // tìm thẳng sepay_transactions theo nội dung "SEVQR KIT <ref_code>" + đúng giá bộ kit, không đụng AMOUNT_TO_DAYS ở
 // sepay-webhook.js. Quyền vào trang Lộ trình/ghi bài do api/hieukenh-publish.js (PAID_RULES, cờ KIT) tự mở theo cùng
 // dữ liệu này, nên ở đây chỉ báo "đã trả" để ladipage hiện link, không PATCH profiles.

@@ -1,6 +1,8 @@
 {
   "cleanUrls": true,
   "redirects": [
+    { "source": "/xay-kenh/bo-kit", "destination": "/xay-kenh/he-thong-tu-dong/", "permanent": true },
+    { "source": "/xay-kenh/bo-kit/", "destination": "/xay-kenh/he-thong-tu-dong/", "permanent": true },
     { "source": "/tai-lieu/lo-trinh-kim-hanh", "destination": "/lo-trinh-90-ngay/kim-hanh/", "permanent": false },
     { "source": "/tai-lieu/lo-trinh-kim-hanh/", "destination": "/lo-trinh-90-ngay/kim-hanh/", "permanent": false }
   ],
@@ -173,7 +175,7 @@
       "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }]
     },
     {
-      "source": "/xay-kenh/bo-kit/:path*",
+      "source": "/xay-kenh/he-thong-tu-dong/:path*",
       "headers": [{ "key": "Cache-Control", "value": "no-cache, must-revalidate" }]
     },
     {
