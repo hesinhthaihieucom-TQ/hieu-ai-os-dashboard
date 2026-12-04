@@ -133,7 +133,7 @@
   '#kit .kvgr{font-size:13px;color:#57534E}'+
   '#kit .kvnw{margin:0 0 18px!important}'+
   '#kit .kvmo{font-size:14.5px;color:#57534E}'+
-  '#kit .kvkpis{grid-template-columns:repeat(4,1fr)}#kit .kvkpi .n{font-size:32px!important;white-space:nowrap}#kit td:first-child{min-width:190px}'+
+  '#kit .kvkpis{grid-template-columns:repeat(4,1fr)}#kit .kvkpi .n{font-size:32px!important;white-space:nowrap}'+
   '#kit h2{font-size:22px}'+
   '}';
   CSS += '.kvbuy{position:fixed;right:20px;bottom:22px;z-index:70;background:#EA580C;color:#fff!important;font-weight:800;font-size:16.5px;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:0 10px 26px rgba(234,88,12,.45)}@media(max-width:860px){.kvbuy{left:12px;right:12px;text-align:center;bottom:calc(76px + env(safe-area-inset-bottom));padding:13px 16px}}';
@@ -184,6 +184,7 @@
   '@media(max-width:700px){#kit td:first-child .kvtp{font-size:16.5px}}#kit.kvdark .kvtp{filter:brightness(.95)}';
   // Khung đen cho chỗ đặc biệt cũng có ở trang thật của học viên (Quỳnh 04/12): ghi chú "điểm đặc biệt" mỗi mục + ô Bài kế tiếp ở Hôm nay.
   CSS += '#kit .kvhome .kvh1:first-child{border:2px solid #111827;background:#FFF1E3}#kit .kvhome .kvh1:first-child span{background:#111827;color:#FDE68A;align-self:flex-start;border-radius:6px;padding:2px 8px;letter-spacing:.04em}';
+  CSS += '#kit td.kvtd{min-width:170px}#kit td.kvnum,#kit th:first-child{width:1%;white-space:nowrap}@media(max-width:700px){#kit td.kvtd,#kit td.kvnum{min-width:0;width:auto}}';
   function injectCss(){ document.documentElement.classList.add('kv-on'); if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -231,7 +232,7 @@
           if(fb){ var vals=['Tất cả'].concat(hang.map(function(r){return txt(r[m.loc]);}).filter(function(v,i,a){return a.indexOf(v)===i;})); fb.innerHTML=''; vals.forEach(function(v){ var b=el('button',v===cur?'on':'',esc(v)); b.onclick=function(){ cur=v; draw(); }; fb.appendChild(b); }); }
           var h='<table><thead><tr>'+cot.map(function(c){return '<th data-k="'+esc(c.k)+'">'+esc(c.t)+(sk===c.k?(asc?' ▲':' ▼'):'')+'</th>';}).join('')+(coDuyet?'<th>Duyệt</th>':'')+'</tr></thead><tbody>';
           if(!rows.length) h+='<tr><td colspan="'+((cot.length||1)+(coDuyet?1:0))+'" class="kvmo">Chưa có dòng nào</td></tr>';
-          rows.forEach(function(r){ var i=hang.indexOf(r); h+='<tr>'+cot.map(function(c){ var tp=/^(Chủ đề|Ngách)/i.test(c.t||'')&&!/(Kết luận)/i.test(c.t||''); return '<td data-l="'+esc(c.t)+'">'+(tp?'<span class="kvtp t'+(rows.indexOf(r)%6)+'">'+cell(r[c.k])+'</span>':cell(r[c.k]))+'</td>';}).join('')+(coDuyet&&/Đã đăng/i.test(txt(r.tt)||'')?'<td class="kvmo">Đã lên '+esc((opt&&opt.noiDang)||'Facebook')+'</td>':'')+(coDuyet&&!/Đã đăng/i.test(txt(r.tt)||'')?'<td style="white-space:nowrap"><button type="button" class="kvx kvdy" data-i="'+i+'" data-v="ok">✓ Duyệt</button> <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="bo">✗ Bỏ</button>'+(coSua?' <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="sua">✏️ Sửa</button>':'')+'</td>':'')+'</tr>'; });
+          rows.forEach(function(r){ var i=hang.indexOf(r); h+='<tr>'+cot.map(function(c){ var tp=/^(Chủ đề|Ngách)/i.test(c.t||'')&&!/(Kết luận)/i.test(c.t||''); var nm=/^(Số|STT|#)$/i.test(c.t||''); return '<td data-l="'+esc(c.t)+'"'+(tp?' class="kvtd"':(nm?' class="kvnum"':''))+'>'+(tp?'<span class="kvtp t'+(rows.indexOf(r)%6)+'">'+cell(r[c.k])+'</span>':cell(r[c.k]))+'</td>';}).join('')+(coDuyet&&/Đã đăng/i.test(txt(r.tt)||'')?'<td class="kvmo">Đã lên '+esc((opt&&opt.noiDang)||'Facebook')+'</td>':'')+(coDuyet&&!/Đã đăng/i.test(txt(r.tt)||'')?'<td style="white-space:nowrap"><button type="button" class="kvx kvdy" data-i="'+i+'" data-v="ok">✓ Duyệt</button> <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="bo">✗ Bỏ</button>'+(coSua?' <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="sua">✏️ Sửa</button>':'')+'</td>':'')+'</tr>'; });
           tw.innerHTML=h+'</tbody></table>';
           Array.prototype.forEach.call(tw.querySelectorAll('.kvdy'),function(b){ b.onclick=function(){ var r=hang[+b.getAttribute('data-i')], v=b.getAttribute('data-v');
             if(v==='sua'){ var n=window.prompt('Sửa câu trả lời:', r.tl||''); if(n==null||!n.trim()) return; r.tl=n.trim(); r.tt={t:'Đã duyệt',c:'ok'}; }
