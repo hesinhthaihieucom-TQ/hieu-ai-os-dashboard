@@ -67,3 +67,10 @@ Giữ lp, email, app **khớp nhau** về tên và quà; sửa một chỗ thì 
 4. Làm API + email nếu có bán; chạy `node --check`; render thử email.
 5. Commit/push khi cô ấy đồng ý; sau deploy thử bản thật (curl 200, mở trang), nhắc Quỳnh **tự chuyển khoản thử một lần** và bật `RESEND_API_KEY`.
 6. Nhắc phần còn TODO (ảnh học viên thật, video demo) và quyết định thuộc về Quỳnh (giá, đồng hồ, tên).
+
+## 8. Ba khối "chuẩn kiểu" Quỳnh đã chốt (12/04), làm đúng mẫu, đừng tự thiết kế lại
+Trang mẫu để học kiểu: `xay-kenh/he-thong-tu-dong/index.html` (so sánh) và `proeditor.goskill.club` (học viên nói gì). Bản làm xong: `edit-video-ai/lp/`.
+1. **"Nghe có quen không?"** — mỗi hàng 2 thẻ bo góc: trái ✕ nền hồng (cách cũ, đau), phải ✓ nền xanh nhạt (cách mới). Mỗi thẻ 1 câu ngắn, chữ ≥16px, tối đa 4 hàng, dưới là dải 4 số to (`lp-stats`). Hàng trượt vào lần lượt khi cuộn tới.
+2. **"Chỉ có ở đây" (so sánh với đối thủ)** — copy nguyên `.k-vsx` của Xây Kênh Tự Động (CSS dòng ~146–167, HTML ~256–270): bảng trắng, cột cam phát sáng bên phải, cột xám ✕ tròn, hàng trượt vào, ✓ nảy, hai thanh điểm 0/N và N/N đếm số. Chữ hàng 17px đậm, nền xen kẽ cho dễ đọc. Mỗi hàng là một điều **đúng sự thật** đối thủ không làm; nói chung chung, không nêu tên app nào. Bản "hai cột thẻ" tự chế bị chê.
+3. **"Học viên nói gì"** — kiểu proeditor: tiêu đề là một câu trích thật; 3 thẻ lớn đầu (dấu “ vàng, câu nói to 20px đậm, tên + bối cảnh, ảnh chụp tin nhắn thật bo góc, nhãn "Bấm để xem lớn"), phần còn lại vuốt ngang với bộ đếm "1 / N", bấm ảnh mở xem lớn toàn màn hình. Chỉ dùng tin nhắn thật, trích đúng chữ. Code mẫu: `#feedback`, `.fb-*` trong `edit-video-ai/lp/`.
+Sai tên sản phẩm là lỗi hay gặp: bộ kit + app học KHÔNG phải "khoá học trực tiếp", đừng ghi "khai giảng" khi chưa có lớp.
