@@ -8,9 +8,29 @@ const vm = require('vm');
 
 const BO_HUONG_DAN = ['nganh', 'truc', 'quansat', 'sanmau'];
 let cache = null;
+const SUA = [
+  ['bạn đang có 5,6K theo dõi và khách quen ở trang cá nhân.', 'Trang cá nhân đã có người theo dõi và khách quen thì nên giữ.'],
+  ['Đây là gợi ý, bạn và Quỳnh quyết.', 'Đây là gợi ý, bạn tự quyết.'],
+  ['Tên bạn · Chăm da', 'Tên bạn · Ngách của bạn'],
+  ['Kim bạn · Chăm da', 'Tên bạn · Ngách của bạn'],
+  ['bận tiệm', 'bận việc'],
+  ['Không bật thì tuần 4 không soi số được.', 'Không bật thì Claude không đọc được số liệu kênh.'],
+  ['để tuần 4 so sánh', 'để so sánh sau 1 tháng'],
+  ['Làm Sửa Kênh trong app trước (ngày 2).', 'Làm Sửa Kênh trong app Xây Nhân Hiệu trước.'],
+  ['lấy 3 chuyện đã khoanh ở ngày 1.', 'lấy 3 chuyện thật trong tab Hồ sơ kênh.'],
+  ['(link ở ngày 7)', '(link ở mục Học thêm)'],
+  ['theo bảng giờ gợi ý: 7h30, 10h30, 13h, 17h, 20h.', 'theo giờ vàng ở tab Lịch đăng tuần.'],
+  ['Làm cho 3 bài mỗi ngày trong 7 ngày tới.', 'Làm cho đủ số bài mỗi ngày bạn đã chọn, trong 7 ngày tới.'],
+  ['kiểm tra đủ 21 bài, đủ giờ.', 'kiểm tra đủ bài, đủ giờ.'],
+];
 
 function doiTen(v) {
-  if (typeof v === 'string') return v.replace(/chị Hạnh/g, 'bạn').replace(/Hạnh/g, 'bạn').replace(/bận tiệm/g, 'bận việc');
+  if (typeof v === 'string') {
+    let t = v.replace(/chị Hạnh/g, 'bạn').replace(/Kim Hạnh/g, 'Tên bạn').replace(/Hạnh/g, 'bạn');
+    // các câu gắn với số liệu, ngày học và giờ đăng riêng của lộ trình 1:1 chị Hạnh
+    SUA.forEach(([a, b]) => { t = t.split(a).join(b); });
+    return t.replace(/(^|[.!?:]\s+)bạn/g, '$1Bạn');
+  }
   if (Array.isArray(v)) return v.map(doiTen);
   if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach(k => { o[k] = doiTen(v[k]); }); return o; }
   return v;
