@@ -249,3 +249,25 @@ a{ color:var(--orange-dark); }
 .fb-lb-x{ position:fixed; top:14px; right:14px; width:44px; height:44px; border-radius:50%; border:none; background:#fff; font-size:20px; font-weight:900; cursor:pointer; }
 /* Dải tối khối Cam kết: nâng độ ưu tiên để không bị nền xen kẽ (even) đè khi đổi thứ tự khối */
 .lp-section.lp-promise:nth-of-type(n)::before{ background:#111827; }
+
+/* ---- "Nghe có quen không?": cặp TRƯỚC → SAU, biểu tượng to, thẻ SAU phát sáng, trượt vào lần lượt ---- */
+.nq{ display:grid; gap:22px; margin-top:26px; }
+.nq-pair{ opacity:0; transform:translateY(28px); transition:opacity .6s ease var(--d), transform .6s ease var(--d); }
+.nq.in .nq-pair{ opacity:1; transform:none; }
+.nq-no,.nq-yes{ position:relative; display:flex; align-items:center; gap:14px; border-radius:20px; padding:30px 16px 16px; }
+.nq-no p,.nq-yes p{ margin:0; font-size:19px; line-height:1.4; font-weight:800; }
+.nq-ico{ flex:0 0 auto; width:56px; height:56px; border-radius:16px; display:grid; place-items:center; font-size:30px; }
+.nq-tag{ position:absolute; top:-11px; left:16px; font-size:12px; font-weight:900; letter-spacing:1px; padding:4px 12px; border-radius:999px; color:#fff; }
+.nq-no{ background:#FEF2F2; border:2px solid #FECACA; }
+.nq-no p{ color:#991B1B; text-decoration:line-through; text-decoration-color:rgba(220,38,38,.45); text-decoration-thickness:2px; }
+.nq-no .nq-ico{ background:#FEE2E2; filter:grayscale(.3); }
+.nq-no .nq-tag{ background:#DC2626; }
+.nq-arrow{ text-align:center; font-size:26px; line-height:1; color:#EA580C; margin:6px 0 4px; animation:nqBounce 1.6s ease-in-out infinite; }
+@keyframes nqBounce{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(5px);} }
+.nq-yes{ background:linear-gradient(135deg,#ECFDF5,#D1FAE5); border:2px solid #34D399; box-shadow:0 10px 26px rgba(16,185,129,.25); }
+.nq-yes p{ color:#064E3B; font-size:20px; }
+.nq-yes p b{ color:#047857; }
+.nq-yes .nq-ico{ background:#fff; box-shadow:0 4px 12px rgba(16,185,129,.35); }
+.nq-yes .nq-tag{ background:#059669; }
+@media (min-width:760px){ .nq{ grid-template-columns:1fr 1fr; } }
+@media (prefers-reduced-motion:reduce){ .nq-pair{ opacity:1; transform:none; transition:none; } .nq-arrow{ animation:none; } }
