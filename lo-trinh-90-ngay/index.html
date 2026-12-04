@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Hệ Sinh Thái HIỂU">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:title" content="Xây Kênh Viral Tự Động | Hiểu để Xây Kênh">
+<meta property="og:title" content="Hiểu Kênh | Hiểu để Xây Kênh">
 <meta property="og:description" content="Mỗi ngày một bài: học gì, làm gì, quay gì, đăng bài gì. Dành cho học viên khoá Huấn Luyện 1:1.">
 <meta property="og:image" content="https://hesinhthaihieu.com/lotrinh90ngay/img/thumb-lotrinh-v6.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hiểu Kênh">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Xây Kênh Viral Tự Động: hôm nay đăng gì, đăng lúc nào</title>
+<title>Hiểu Kênh: hôm nay đăng gì, đăng lúc nào</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -232,7 +232,7 @@ body{ background:#F9FAFB; }
 <body>
 <section id="authwrap" class="login">
   <div class="login-card" id="auth">
-    <div class="login-brand">Xây Kênh Viral<br>Tự Động</div>
+    <div class="login-brand">Hiểu Kênh</div>
     <h1 id="authTitle">Vào học</h1>
     <p id="authSub">Đăng nhập bằng email của bạn để xem lộ trình và lưu tiến độ.</p>
     <div class="tabs" id="authTabs">
@@ -250,7 +250,7 @@ body{ background:#F9FAFB; }
 
 <div id="app" class="hide">
   <header class="top">
-    <div class="top-brand">Xây Kênh Viral Tự Động</div>
+    <div class="top-brand">Hiểu Kênh</div>
     <div class="top-prog"><div class="pbar"><i id="fill"></i></div><span id="pct">0%</span></div>
     <button id="helpbtn" class="ghost" type="button">❓ Hướng dẫn</button>
     <button id="logout" class="ghost" type="button">Thoát</button>
@@ -281,10 +281,10 @@ body{ background:#F9FAFB; }
 <section id="kit" class="hide"></section>
 <section id="locked" class="login hide">
   <div class="login-card">
-    <div class="login-brand">Xây Kênh Viral<br>Tự Động</div>
+    <div class="login-brand">Hiểu Kênh</div>
     <div style="font-size:46px;line-height:1">🔒</div>
     <h1 id="lockTitle" style="margin-top:8px">Đã khoá</h1>
-    <p id="lockMsg">Xây Kênh Viral Tự Động nằm trong khoá Huấn Luyện 1:1 và chỉ mở cho học viên đã đăng ký.</p>
+    <p id="lockMsg">Hiểu Kênh nằm trong khoá Huấn Luyện 1:1 và chỉ mở cho học viên đã đăng ký.</p>
     <a class="btn" href="/xay-nhan-hieu-1-1/lp/" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:10px">Xem khoá Huấn Luyện 1:1 →</a>
     <a class="btn ghost" href="https://zalo.me/0866849193" target="_blank" rel="noopener" style="display:block;text-decoration:none;margin-bottom:10px">Đã đăng ký? Nhắn Zalo Quỳnh</a>
     <button class="btn ghost" id="lockOut" type="button" style="width:100%">Đăng xuất</button>
@@ -897,7 +897,7 @@ body{ background:#F9FAFB; }
   }
   /* Người đã có tài khoản nhưng chưa mua hệ thống: hiện QR chuyển khoản đúng mã riêng, SePay nhận tiền là trang tự mở (Quỳnh 03/12) */
   function showMua(m, pre){
-    showLock('Mở Hệ Thống Xây Kênh Tự Động', pre + 'tài khoản này chưa mở hệ thống. Chuyển khoản theo mã QR dưới đây, hệ thống nhận tiền là tự mở, không cần chờ ai duyệt.');
+    showLock('Mở Hiểu Kênh', pre + 'tài khoản này chưa mở hệ thống. Chuyển khoản theo mã QR dưới đây, hệ thống nhận tiền là tự mở, không cần chờ ai duyệt.');
     var box = document.getElementById('muaKit'); if(!box){ box = document.createElement('div'); box.id = 'muaKit'; $('lockMsg').parentNode.insertBefore(box, $('lockMsg').nextSibling); }
     if(!m){ box.innerHTML = '<p>Nhắn Zalo 0866 849 193 để được hướng dẫn mua hệ thống.</p>'; return; }
     var qr = 'https://img.vietqr.io/image/vietinbank-' + m.so_tai_khoan + '-compact2.png?amount=' + m.gia + '&addInfo=' + encodeURIComponent(m.noi_dung) + '&accountName=' + encodeURIComponent(m.ten_tai_khoan);
@@ -914,7 +914,7 @@ body{ background:#F9FAFB; }
     var host = $('kit'); host.classList.remove('hide');
     var go = function(){ window.KitView.render(host, d, { logout:function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); } }); };
     if(window.KitView){ go(); return; }
-    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261204k6'; sc.onload = go;
+    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261204k7'; sc.onload = go;
     sc.onerror = function(){ showLock('Chưa tải được', 'Không tải được trang bảng. Bạn tải lại trang giúp mình.'); };
     document.head.appendChild(sc);
   }

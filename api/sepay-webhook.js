@@ -105,7 +105,7 @@ const TC_LIFETIME_AMOUNTS = new Set([TC_PRICE_TIER_1_AMOUNT, TC_PRICE_TIER_2_AMO
 // nhánh số tiền khác, và chỉ nhận đúng 2 mức này — tránh nhầm sang Sổ Dòng Tiền/Xây Nhân Hiệu và ngược lại.
 const GN_AMOUNTS = new Set([149000, 199000, 299000]); // 149k = giá ưu đãi hiện tại (2026-11-04); 199k giữ lại để khách đã thấy bản cũ vẫn kích hoạt được
 function isGnContent(content) { return /\bGN21\b/i.test(content || ''); }
-// Hệ Thống Xây Kênh Tự Động (xay-kenh/he-thong-tu-dong/, 2026-12-04): nội dung CK "SEVQR KIT <ref_code>". Quyền vào trang do api/hieukenh-publish.js
+// Hiểu Kênh (xay-kenh/he-thong-tu-dong/, 2026-12-04): nội dung CK "SEVQR KIT <ref_code>". Quyền vào trang do api/hieukenh-publish.js
 // tự dò sepay_transactions nên webhook KHÔNG đổi quyền gì, chỉ ghi giao dịch 'matched' và gửi email xác nhận (best-effort).
 // Khoá Huấn Luyện 1:1 (xay-nhan-hieu-1-1/lp/): nội dung CK "SEVQR HL11 <ref_code>", 3 mức học phí KHÔNG trùng giá nào khác.
 // Webhook gửi email + mở sẵn quà App 1 tháng (cùng cách api/hl11-status.js, chỉ khi has_paid còn false) để khách không cần mở lại trang mới được mở quà.
@@ -628,9 +628,9 @@ module.exports = async (req, res) => {
           if (profile.email) {
             try {
               await sendEmail({
-                fromName: 'Hệ Thống Xây Kênh Tự Động - Hệ Sinh Thái HIỂU',
+                fromName: 'Hiểu Kênh - Hệ Sinh Thái HIỂU',
                 to: profile.email,
-                subject: '✅ Bạn đã đăng ký thành công Hệ Thống Xây Kênh Tự Động',
+                subject: '✅ Bạn đã đăng ký thành công Hiểu Kênh',
                 html: kitEmailHtml(profile.full_name, profile.email, transferAmount, escHtml),
               });
             } catch (e) { /* bỏ qua, xem log Vercel nếu cần điều tra */ }

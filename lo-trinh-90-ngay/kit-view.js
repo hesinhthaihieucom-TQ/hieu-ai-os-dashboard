@@ -198,7 +198,7 @@
     'tuan':'<b>Biết bài nào thắng</b>, tuần sau nên tăng, giảm gì.'
   };
 
-  var DEMO_MSG='Đây là bản xem thử, chỉ xem thôi nên không sửa được. Mua Hệ Thống Xây Kênh Tự Động để có trang riêng của bạn.';
+  var DEMO_MSG='Đây là bản xem thử, chỉ xem thôi nên không sửa được. Mua Hiểu Kênh để có trang riêng của bạn.';
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
   // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
   function anhMau(id){ var hs=CTX.pages&&CTX.pages['ho-so']&&CTX.pages['ho-so'].data; var v=id&&hs&&hs.anh_mau&&hs.anh_mau[id]; return Array.isArray(v)?v.join(''):(v||''); } // API cắt chuỗi quá 6000 ký tự nên ảnh lưu thành mảng nhiều đoạn
@@ -766,7 +766,7 @@
   function renderBatDau(root){
     var LS='kv-batdau', tick={}; try{ tick=JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){}
     var kit=CTX.kitUrl, zalo=CTX.zalo||'https://zalo.me/0866849193';
-    var CAU='Mình vừa mở Hệ Thống Xây Kênh Tự Động. Bạn đọc CAI_DAT.md và CLAUDE.md, kiểm tra giúp mình Claude trong Chrome đã kết nối chưa, cài các công cụ máy mình còn thiếu (để chép lời video), rồi bắt đầu lệnh /hieukenh-1-phan-tich-kenh cho mình.';
+    var CAU='Mình vừa mở Hiểu Kênh. Bạn đọc CAI_DAT.md và CLAUDE.md, kiểm tra giúp mình Claude trong Chrome đã kết nối chưa, cài các công cụ máy mình còn thiếu (để chép lời video), rồi bắt đầu lệnh /hieukenh-1-phan-tich-kenh cho mình.';
     var B=[
       ['may','🖥️','Cài Claude trên MÁY TÍNH và dùng gói Pro','Vào <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>, tải bản cho máy tính (Mac hoặc Windows, không phải điện thoại), đăng nhập rồi nâng gói Pro (khoảng 20 USD/tháng).'],
       ['chrome','🌐','Cài Claude vào Chrome, đăng nhập Facebook','Mở <a href="https://chromewebstore.google.com/search/Claude" target="_blank" rel="noopener">Chrome Web Store</a>, tìm "Claude" của Anthropic, bấm <b>Add to Chrome</b>. Trong Chrome đó, đăng nhập Facebook của bạn và đăng nhập trang này. Claude chỉ đọc Facebook, không tự đăng gì khi bạn chưa duyệt.'],
@@ -826,10 +826,10 @@
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
     var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={demo:!!(d&&d.demo),pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
-    // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
+    // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Hiểu Kênh", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
     // Nhận diện thương hiệu luôn có mặt (Quỳnh 04/12): dải đầu trang + chân trang liên hệ ở mọi trang Lộ trình, cả bản xem thử
     host.appendChild(el('div','kvbrand','<span class="kvb-dot"></span><b>HỆ SINH THÁI HIỂU</b> <span>·</span> <a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Tú Quỳnh</a>'));
-    var head=el('div','kvh','<h1>'+(CTX.demo?'Kênh của':'Xây Kênh Viral Tự Động <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
+    var head=el('div','kvh','<h1>'+(CTX.demo?'Kênh của':'Hiểu Kênh <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);

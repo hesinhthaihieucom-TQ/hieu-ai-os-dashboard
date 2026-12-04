@@ -1,4 +1,4 @@
-// Email gửi khách NGAY SAU KHI chuyển khoản mua "Hệ Thống Xây Kênh Tự Động" (ladipage xay-kenh/he-thong-tu-dong/, nội dung CK
+// Email gửi khách NGAY SAU KHI chuyển khoản mua "Hiểu Kênh" (ladipage xay-kenh/he-thong-tu-dong/, nội dung CK
 // "SEVQR KIT <ref_code>"). Gọi từ api/sepay-webhook.js. Chữ ký Tú Quỳnh do send-email.js tự thêm cuối thư.
 // Vì sao ghi rõ "làm trên máy tính + Claude gói Pro": đây là điều khách hay hiểu nhầm nhất, nói ngay trong thư để khỏi hỏi lại.
 const LOGIN_URL = 'https://hesinhthaihieu.com/lotrinh90ngay/';
@@ -10,7 +10,7 @@ function kitEmailHtml(name, email, amount, esc) {
   <div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#333;font-size:16px;line-height:1.6;">
     <h2 style="color:#111;margin:0 0 10px;">✅ Bạn đã đăng ký thành công!</h2>
     <p>Chào ${esc(name || 'bạn')},</p>
-    <p>Mình đã nhận được <b>${Number(amount).toLocaleString('vi-VN')}đ</b>. Cảm ơn bạn đã tin tưởng <b>Hệ Thống Xây Kênh Tự Động</b>. Tài khoản <b>${esc(email)}</b> đã được mở quyền vào trang của bạn.</p>
+    <p>Mình đã nhận được <b>${Number(amount).toLocaleString('vi-VN')}đ</b>. Cảm ơn bạn đã tin tưởng <b>Hiểu Kênh</b>. Tài khoản <b>${esc(email)}</b> đã được mở quyền vào trang của bạn.</p>
     <p style="text-align:center;margin:22px 0;"><a href="${LOGIN_URL}" style="${btn}">Vào trang của mình →</a></p>
     <p style="margin:0 0 6px;font-weight:700;color:#111;">Làm theo 4 bước này:</p>
     <table style="border-collapse:collapse;width:100%;">
@@ -32,7 +32,7 @@ function kitEmailHtml(name, email, amount, esc) {
     <div style="background:#111827;color:#fff;border-radius:14px;padding:16px 18px;margin-top:16px;">
       <div style="font-size:13px;font-weight:700;letter-spacing:.06em;color:#FDBA74;">MUỐN ĐI NHANH HƠN, CÓ NGƯỜI ĐỒNG HÀNH?</div>
       <p style="margin:6px 0 8px;color:#fff;">Khoá <b>Huấn Luyện 1:1</b>: mình ngồi cùng bạn <b>3 buổi trực tiếp (6 tiếng)</b>, mở đúng kênh của bạn ra làm, đồng hành tới khi kênh viral. Trọn gói đã gồm:</p>
-      <div style="line-height:1.8;color:#fff;">✅ Hệ Thống Xây Kênh Tự Động (món bạn vừa đăng ký)<br>🎁 <b>App Xây Nhân Hiệu</b> dùng 1 tháng<br>🎁 <b>Công cụ Edit Video Bằng AI</b> kèm <b>10 template</b> dựng sẵn</div>
+      <div style="line-height:1.8;color:#fff;">✅ Hiểu Kênh (món bạn vừa đăng ký)<br>🎁 <b>App Xây Nhân Hiệu</b> dùng 1 tháng<br>🎁 <b>Công cụ Edit Video Bằng AI</b> kèm <b>10 template</b> dựng sẵn</div>
       <p style="margin:12px 0 0;color:#fff;">💡 Đăng ký khoá 1:1, mình <b>cài giúp bạn miễn phí</b>.</p>
       <p style="margin:8px 0 0;"><a href="https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/" style="color:#FDBA74;font-weight:700;">Xem chi tiết khoá 1:1 →</a></p>
     </div>

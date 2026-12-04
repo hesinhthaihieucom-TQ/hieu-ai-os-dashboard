@@ -1,17 +1,17 @@
 ---
 name: hieukenh-ladipage
-description: Làm TRỌN BỘ ladipage bán hàng cho hệ sinh thái HIỂU / HIỂU KÊNH của Quỳnh (khoá học, Hệ Thống Xây Kênh Tự Động, khoá 1:1, sản phẩm số): trang ít chữ nhiều hình, khối "xem trang thật", khối giá 3 tầng + đồng hồ, form đăng ký + VietQR, API dò thanh toán, email tự động sau khi khách chuyển khoản, và nối quà tặng/upsell giữa các sản phẩm. Dùng ngay khi Quỳnh nhắn "làm ladipage", "làm trang bán", "landing page", "email tự động cho khách đăng ký", "sửa trang bán khoá/hệ thống", kể cả khi không nói chữ "skill".
+description: Làm TRỌN BỘ ladipage bán hàng cho hệ sinh thái HIỂU / HIỂU KÊNH của Quỳnh (khoá học, Hiểu Kênh, khoá 1:1, sản phẩm số): trang ít chữ nhiều hình, khối "xem trang thật", khối giá 3 tầng + đồng hồ, form đăng ký + VietQR, API dò thanh toán, email tự động sau khi khách chuyển khoản, và nối quà tặng/upsell giữa các sản phẩm. Dùng ngay khi Quỳnh nhắn "làm ladipage", "làm trang bán", "landing page", "email tự động cho khách đăng ký", "sửa trang bán khoá/hệ thống", kể cả khi không nói chữ "skill".
 ---
 
 # hieukenh-ladipage — làm ladipage cho HIỂU KÊNH từ A tới Z
 
-Một ladipage xong khi **khách lạ vào → hiểu → tin → chuyển khoản → nhận thư → vào dùng được**. Skill này gồm cả 5 chặng, không chỉ phần giao diện. Bài làm mẫu hoàn chỉnh nhất: `xay-kenh/he-thong-tu-dong/` (Hệ Thống Xây Kênh Tự Động, 1.990.000đ). Mở nó ra copy khung, đừng viết lại từ đầu.
+Một ladipage xong khi **khách lạ vào → hiểu → tin → chuyển khoản → nhận thư → vào dùng được**. Skill này gồm cả 5 chặng, không chỉ phần giao diện. Bài làm mẫu hoàn chỉnh nhất: `xay-kenh/he-thong-tu-dong/` (Hiểu Kênh, 1.990.000đ). Mở nó ra copy khung, đừng viết lại từ đầu.
 
 ## 0. Quỳnh là ai, làm việc thế nào
 - Quỳnh không rành kỹ thuật, nhắn ngắn, hay viết hoa, hay gửi ảnh chụp màn hình. Cô ấy **nhìn bằng điện thoại**. Chốt mọi thứ bằng ảnh xem thử mobile 375px, không giải thích dài.
 - **Giá, lượt, quà tặng, tên sản phẩm là quyền của Quỳnh.** Đưa khuyến nghị kèm con số và lý do ngắn, chờ cô ấy chốt (ví dụ: phí cài giúp 499k bị chê cao → khuyến nghị 299k, cô ấy OK mới sửa).
 - Chỉ commit + push `main` khi cô ấy nói (hoặc nói "OK/push"). Chỉ `git add` file của việc này (repo có nhiều thay đổi của thread khác). `node --check` mọi file JS.
-- Tên gọi: sản phẩm là **"Hệ Thống Xây Kênh Tự Động"**, không phải "bộ kit". Đường dẫn trang đặt đúng tên sản phẩm (`/xay-kenh/he-thong-tu-dong/`), từng bị chê khi để `bo-kit`. Hỏi tên trước khi đặt thư mục; muốn đổi tên sau thì để redirect cũ trong `vercel.json`.
+- Tên gọi: sản phẩm là **"Hiểu Kênh"**, không phải "bộ kit". Đường dẫn trang đặt đúng tên sản phẩm (`/xay-kenh/he-thong-tu-dong/`), từng bị chê khi để `bo-kit`. Hỏi tên trước khi đặt thư mục; muốn đổi tên sau thì để redirect cũ trong `vercel.json`.
 
 ## 1. Hỏi/lấy đủ trước khi viết
 1. Sản phẩm gồm gì (từng món + giá trị quy đổi), quà tặng kèm.
@@ -35,7 +35,7 @@ Một ladipage xong khi **khách lạ vào → hiểu → tin → chuyển kho�
 Header → **Hero** (nỗi đau, H1 kết quả, CTA + dòng giá gạch/ưu đãi, nút phụ xem trang thật, mockup động) → **Người đồng hành** → "việc hệ thống làm thay bạn" (lưới 4–6 ô) → ✕/✓ → **"Chỉ có ở đây" so sánh có hiệu ứng** → **các bước có mockup** (mỗi bước: tên, hình, 1 dòng "Kết quả") → **Xem trang thật** → bằng chứng (ảnh thật) → hợp với ai (chip) → **Giá** (giá gốc gạch → giá ưu đãi to, −%, tiết kiệm, đồng hồ, 3–4 món nhận được) → FAQ ngắn (5 câu) → CTA cuối → footer → thanh CTA dính đáy → **form đăng ký + QR**.
 Class có sẵn: `lp-hero`, `lp-cta`, `lp-price-card`, `lp-countdown`, `lp-signup-card`, `lp-pay-*`, và `k-*` (xem file mẫu: `k-vsx` so sánh động, `k-live` khung xem trước, `k-auto` mockup tự đăng).
 Hiệu ứng: IntersectionObserver + CSS (trượt vào so le, `kPop`, glow, đếm số), luôn có `prefers-reduced-motion`.
-Đồng hồ (Hệ Thống Xây Kênh Tự Động, Quỳnh chốt 04/12): **ưu đãi 24 giờ tính từ lúc khách MỞ ladipage lần đầu** (mốc cất ở localStorage), hết 24h giá nhảy từ 1.990.000đ lên **2.990.000đ**, các dòng đồng hồ đổi thành "Ưu đãi 24 giờ đã hết", %/tiết kiệm tự tính lại, QR lấy giá tại lúc sinh. Mọi mức giá (cả giá cũ) phải nằm trong `amounts` của `PAID_RULES`/`KIT_AMOUNTS`. Không thêm cơ chế chống lách. Sản phẩm khác: hỏi Quỳnh dùng kiểu nào (24h từ lúc mở, 60 phút, hay đợt 3 ngày cuốn chiếu như lp 1:1).
+Đồng hồ (Hiểu Kênh, Quỳnh chốt 04/12): **ưu đãi 24 giờ tính từ lúc khách MỞ ladipage lần đầu** (mốc cất ở localStorage), hết 24h giá nhảy từ 1.990.000đ lên **2.990.000đ**, các dòng đồng hồ đổi thành "Ưu đãi 24 giờ đã hết", %/tiết kiệm tự tính lại, QR lấy giá tại lúc sinh. Mọi mức giá (cả giá cũ) phải nằm trong `amounts` của `PAID_RULES`/`KIT_AMOUNTS`. Không thêm cơ chế chống lách. Sản phẩm khác: hỏi Quỳnh dùng kiểu nào (24h từ lúc mở, 60 phút, hay đợt 3 ngày cuốn chiếu như lp 1:1).
 
 ## 4. Trang xem thử thật (khi sản phẩm có trang dùng thật)
 Ví dụ `/lotrinh90ngay/tu-quynh/`. Làm để **ai có link cũng xem, không đăng nhập, chỉ đọc**:
@@ -57,7 +57,7 @@ Gửi từ `api/sepay-webhook.js` bằng `sendEmail` (`api/_lib/send-email.js`, 
 Cấu trúc thư: **tiêu đề ✅/🎉 + xác nhận đã nhận tiền → nút cam vào trang → 3–4 bước đánh số → ô lưu ý (cần máy tính, Claude gói Pro) → ô upsell → nhắn Zalo khi kẹt**. Thẻ quà viền cam, giọng ấm, câu ngắn. Luôn dựng thử HTML ra file tạm, chụp ảnh xem rồi xoá file tạm trước khi commit.
 Upsell hiện hành (Quỳnh chốt):
 - Mua hệ thống 1.990.000đ → ô "Ngại cài đặt? Mình cài giúp": **299.000đ** (nút nhắn Zalo "CÀI GIÚP", không thu tiền tự động) + ô đen giới thiệu khoá 1:1, ghi "đăng ký khoá 1:1 thì cài giúp miễn phí".
-- Khoá 1:1 (5,9/7,9/8,9 triệu): thư hẹn buổi 1 + 3 món đã mở sẵn: **App Xây Nhân Hiệu 1 tháng**, **khoá Edit Video Bằng AI + 10 template** (nhóm Zalo lớp học), **Hệ Thống Xây Kênh Tự Động** (cài giúp miễn phí). Trang bán 1:1 cũng phải ghi đủ các quà này (khối "2 món quà" + dòng "cài giúp miễn phí").
+- Khoá 1:1 (5,9/7,9/8,9 triệu): thư hẹn buổi 1 + 3 món đã mở sẵn: **App Xây Nhân Hiệu 1 tháng**, **khoá Edit Video Bằng AI + 10 template** (nhóm Zalo lớp học), **Hiểu Kênh** (cài giúp miễn phí). Trang bán 1:1 cũng phải ghi đủ các quà này (khối "2 món quà" + dòng "cài giúp miễn phí").
 Giữ lp, email, app **khớp nhau** về tên và quà; sửa một chỗ thì grep các chỗ còn lại.
 
 ## 7. Quy trình làm việc
