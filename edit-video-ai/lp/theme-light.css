@@ -191,30 +191,41 @@ a{ color:var(--orange-dark); }
 @media (prefers-reduced-motion:reduce){ .lp-vs-row{ opacity:1; transform:none; } }
 @media (min-width:900px){ .lp-shot-gallery{ grid-template-columns:repeat(5,1fr); } }
 
-/* ---- So sánh "Chỉ có ở đây": cột của mình phát sáng, hàng trượt vào, dấu ✓ nảy, điểm chạy 0→7 ---- */
-.k-vsx{ display:grid; gap:10px; margin-top:22px; }
-.k-vsx-head,.k-vsx-row,.k-vsx-score{ display:grid; grid-template-columns:1.25fr 1fr; gap:10px; }
-.k-vsx-hme{ background:linear-gradient(135deg,#FB923C,#EA580C); color:#fff; font-weight:900; font-size:16px; text-align:center; padding:14px 8px; border-radius:14px 14px 4px 4px; box-shadow:0 0 0 0 rgba(234,88,12,.5); animation:kGlow 2.2s infinite; }
-.k-vsx-hot{ background:#E5E7EB; color:#6B7280; font-weight:800; font-size:15px; text-align:center; padding:14px 8px; border-radius:14px 14px 4px 4px; }
-@keyframes kGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(234,88,12,.45); } 50%{ box-shadow:0 0 22px 4px rgba(234,88,12,.45); } }
-.k-vsx-row{ opacity:0; transform:translateX(-30px); transition:opacity .55s ease, transform .55s ease; }
+/* ---- So sánh "Chỉ có ở đây": copy đúng kiểu trang Hệ Thống Xây Kênh Tự Động (cột cam phát sáng, hàng trượt vào, ✓ nảy, thanh điểm 0→7) ---- */
+.k-vsx{ position:relative; background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:14px 12px 16px; box-shadow:0 10px 30px rgba(17,24,39,.08); overflow:hidden; }
+.k-vsx-band{ position:absolute; top:0; bottom:0; right:12px; width:66px; border-radius:18px; background:linear-gradient(180deg,#FB923C,#EA580C); box-shadow:0 0 0 0 rgba(234,88,12,.5); opacity:.95; animation:kGlow 2.4s ease-in-out infinite; }
+@keyframes kGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(234,88,12,.35);} 50%{ box-shadow:0 0 26px 6px rgba(234,88,12,.45);} }
+.k-vsx-head,.k-vsx-row{ position:relative; display:grid; grid-template-columns:1fr 62px 66px; gap:4px; align-items:center; }
+.k-vsx-head{ font-size:12px; line-height:1.2; text-align:center; color:#9CA3AF; font-weight:800; padding-bottom:8px; }
+.k-vsx-head b.y{ color:#fff; }
+.k-vsx-row{ padding:11px 0; border-top:1px solid #F3F4F6; font-size:15.5px; color:#111827; font-weight:600; line-height:1.35; opacity:0; transform:translateX(-22px); transition:opacity .5s ease var(--d), transform .5s ease var(--d); }
 .k-vsx.in .k-vsx-row{ opacity:1; transform:none; }
-.k-vsx.in .k-vsx-row:nth-of-type(2){ transition-delay:.1s } .k-vsx.in .k-vsx-row:nth-of-type(3){ transition-delay:.2s } .k-vsx.in .k-vsx-row:nth-of-type(4){ transition-delay:.3s }
-.k-vsx.in .k-vsx-row:nth-of-type(5){ transition-delay:.4s } .k-vsx.in .k-vsx-row:nth-of-type(6){ transition-delay:.5s } .k-vsx.in .k-vsx-row:nth-of-type(7){ transition-delay:.6s } .k-vsx.in .k-vsx-row:nth-of-type(8){ transition-delay:.7s }
-.k-vsx-me{ position:relative; display:flex; gap:8px; align-items:center; background:#FFF7ED; border:2px solid #FB923C; border-radius:14px; padding:12px 34px 12px 10px; font-size:15px; line-height:1.45; color:var(--ink); box-shadow:0 6px 18px rgba(234,88,12,.18); }
-.k-vsx-ico{ font-size:24px; flex:0 0 auto; }
-.k-vsx-tick{ position:absolute; right:8px; top:50%; margin-top:-13px; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%; background:#16A34A; color:#fff; font-style:normal; font-weight:900; font-size:15px; transform:scale(0); }
-.k-vsx.in .k-vsx-tick{ animation:kPop .5s ease forwards; }
-.k-vsx.in .k-vsx-row:nth-of-type(2) .k-vsx-tick{ animation-delay:.35s } .k-vsx.in .k-vsx-row:nth-of-type(3) .k-vsx-tick{ animation-delay:.45s } .k-vsx.in .k-vsx-row:nth-of-type(4) .k-vsx-tick{ animation-delay:.55s }
-.k-vsx.in .k-vsx-row:nth-of-type(5) .k-vsx-tick{ animation-delay:.65s } .k-vsx.in .k-vsx-row:nth-of-type(6) .k-vsx-tick{ animation-delay:.75s } .k-vsx.in .k-vsx-row:nth-of-type(7) .k-vsx-tick{ animation-delay:.85s } .k-vsx.in .k-vsx-row:nth-of-type(8) .k-vsx-tick{ animation-delay:.95s }
-@keyframes kPop{ 0%{ transform:scale(0);} 70%{ transform:scale(1.35);} 100%{ transform:scale(1);} }
-.k-vsx-ot{ position:relative; display:flex; align-items:center; background:#F3F4F6; border-radius:14px; padding:12px 30px 12px 10px; font-size:14.5px; line-height:1.45; color:#9CA3AF; }
-.k-vsx-ot em{ position:absolute; right:10px; top:50%; margin-top:-9px; color:#DC2626; font-style:normal; font-weight:900; font-size:16px; line-height:18px; }
-.k-vsx-score{ margin-top:4px; }
-.k-vsx-sme{ background:linear-gradient(135deg,#FB923C,#EA580C); color:#fff; border-radius:14px; padding:12px; font-size:15px; text-align:center; }
-.k-vsx-sme b{ color:#fff; font-size:34px; font-weight:900; }
-.k-vsx-sme .k-bar{ background:rgba(255,255,255,.3); }
-.k-vsx-sme .k-bar span{ background:#fff; }
-.k-vsx-sot{ background:#E5E7EB; color:#6B7280; border-radius:14px; padding:12px; text-align:center; font-size:15px; }
-.k-vsx-sot b{ color:#6B7280; font-size:34px; font-weight:900; }
-@media (prefers-reduced-motion:reduce){ .k-vsx-row{ opacity:1; transform:none; } .k-vsx-tick{ transform:none; animation:none !important; } .k-vsx-hme{ animation:none; } }
+.k-vsx-row i{ font-style:normal; width:30px; height:30px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-weight:900; font-size:15px; }
+.k-vsx-row i.n{ background:#F3F4F6; color:#9CA3AF; }
+.k-vsx-row i.y{ background:#fff; color:#16A34A; font-size:18px; transform:scale(0); }
+.k-vsx.in .k-vsx-row i.y{ animation:kPop .55s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(var(--d) + .25s); }
+@keyframes kPop{ to{ transform:scale(1);} }
+.k-vsx-score{ position:relative; display:grid; gap:10px; margin-top:14px; padding:12px; background:#FFF7ED; border-radius:14px; margin-right:76px; }
+.k-sc{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font-size:13px; font-weight:800; color:#6B7280; }
+.k-sc.y{ color:#EA580C; } .k-sc b{ font-size:17px; font-weight:900; }
+.k-sc .bar{ grid-column:1/3; height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden; }
+.k-sc .bar u{ display:block; height:100%; width:0; background:#9CA3AF; border-radius:99px; transition:width 1.6s ease .6s; }
+.k-sc.y .bar u{ background:linear-gradient(90deg,#FB923C,#EA580C); }
+.k-vsx.in .k-sc .bar u{ width:var(--w); }
+@media (prefers-reduced-motion:reduce){ .k-vsx-row,.k-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .k-vsx-band{ animation:none; } .k-sc .bar u{ transition:none; width:var(--w); } }
+
+/* ---- So sánh: chữ to, hàng thoáng, dấu rõ hơn cho dễ đọc trên điện thoại ---- */
+.k-vsx{ padding:16px 12px 18px; border:2px solid #FED7AA; }
+.k-vsx-band{ width:76px; right:12px; }
+.k-vsx-head,.k-vsx-row{ grid-template-columns:1fr 64px 76px; gap:6px; }
+.k-vsx-head{ font-size:14px; padding-bottom:12px; }
+.k-vsx-head b{ color:#6B7280; } .k-vsx-head b.y{ color:#fff; font-size:15px; }
+.k-vsx-row{ padding:15px 0; font-size:17px; line-height:1.4; font-weight:700; }
+.k-vsx-row:nth-of-type(odd){ background:linear-gradient(90deg,#FFF7ED,rgba(255,247,237,0) 85%); }
+.k-vsx-row span{ padding-left:6px; }
+.k-vsx-row i{ width:34px; height:34px; font-size:17px; }
+.k-vsx-row i.n{ background:#FEE2E2; color:#DC2626; }
+.k-vsx-row i.y{ width:38px; height:38px; font-size:22px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.k-vsx-score{ margin-right:88px; padding:14px; }
+.k-sc{ font-size:14px; } .k-sc b{ font-size:22px; } .k-sc .bar{ height:12px; }
+.k-sc.y b{ color:#EA580C; }
