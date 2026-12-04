@@ -12,79 +12,169 @@
 <meta property="og:image" content="https://hesinhthaihieu.com/he-sinh-thai-hieu/assets/images/card-21ngay.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#FFF7ED">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="theme-light.css?v=4">
 <style>
-/* Ladipage 21 Ngày làm lại theo khung HIỂU KÊNH (ít chữ nhiều hình, 2026-12-04): các khối g-* vẽ bằng HTML/CSS, tông đen-vàng của HIỂU HẠNH. */
-.g-sec{ padding:34px 0 6px; }
-.g-tag{ text-align:center; font-size:12.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
-.g-h2{ text-align:center; font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#fff; margin:0 0 8px; }
-.g-h2 em{ font-style:normal; color:var(--gold); }
-.g-sub{ text-align:center; font-size:16px; color:#BDBDBD; margin:0 auto 18px; max-width:440px; line-height:1.5; }
-.g-card{ background:var(--black3); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
-.g-lbl{ display:block; text-align:center; font-size:11.5px; font-weight:700; color:#777; letter-spacing:1px; text-transform:uppercase; margin-top:8px; }
-/* Hero: thẻ "Hôm nay · Ngày 3" */
-.g-today{ background:var(--black3); border:1px solid rgba(240,194,75,.35); border-radius:18px; padding:16px; margin:22px 0 4px; text-align:left; box-shadow:0 10px 30px rgba(240,194,75,.08); }
-.g-today-h{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:1.3px; color:var(--gold); margin-bottom:6px; }
-.g-today-h b{ color:#fff; font-size:13px; }
-.g-today-t{ font-size:22px; font-weight:800; color:#fff; margin:0 0 8px; }
-.g-today-r{ display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line); font-size:16px; color:#E5E5E5; }
-.g-today-r i{ font-style:normal; font-size:20px; width:28px; text-align:center; }
-.g-today-r u{ margin-left:auto; text-decoration:none; width:24px; height:24px; border-radius:50%; background:var(--gold); color:#241a03; display:grid; place-items:center; font-weight:900; font-size:14px; }
-.g-today-bar{ height:8px; border-radius:99px; background:#2a2a2a; overflow:hidden; margin-top:6px; }
-.g-today-bar u{ display:block; height:100%; width:14%; background:linear-gradient(90deg,var(--gold),var(--orange)); border-radius:99px; }
-.g-today-n{ font-size:13.5px; color:#9a9a9a; margin-top:6px; }
+
+.k-offer{ background:#DC2626; color:#fff; text-align:center; padding:10px 14px; font-size:15.5px; line-height:1.45; font-weight:600; }
+.k-offer b{ font-weight:800; } .k-offer .kit-countdown{ background:#fff; color:#DC2626; border-radius:8px; padding:1px 8px; font-variant-numeric:tabular-nums; }
+.k-offer-hero{ text-align:center; color:#DC2626; font-weight:800; font-size:15px; line-height:1.4; margin-top:6px; }
+.k-sticky-cd{ font-size:14px; font-weight:700; color:#B91C1C; } .k-sticky-cd .kit-countdown{ font-variant-numeric:tabular-nums; }
+.k-offer-note{ background:#FEF2F2; border:1.5px solid #DC2626; color:#7F1D1D; border-radius:12px; padding:10px 14px; font-size:15px; line-height:1.5; margin:0 0 12px; text-align:left; }
+.k-live{ margin:6px 0 0; text-align:center; }
+.k-live-badge{ display:inline-block; background:#DC2626; color:#fff; font-size:13.5px; font-weight:800; letter-spacing:.05em; padding:5px 12px; border-radius:999px; animation:kBlink 1.4s ease-in-out infinite; }
+@keyframes kBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
+.k-live-h{ font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#111827; margin:10px 0 6px; }
+.k-live-h em{ font-style:normal; color:#EA580C; }
+.k-live-p{ font-size:16.5px; line-height:1.5; color:#374151; margin:0 0 14px; }
+.k-live-frame{ position:relative; display:block; border-radius:16px; overflow:hidden; border:2px solid #111827; box-shadow:0 14px 34px rgba(234,88,12,.28); background:#fff; text-decoration:none; }
+.k-live-bar{ display:flex; align-items:center; gap:6px; background:#111827; padding:8px 12px; }
+.k-live-bar i{ width:10px; height:10px; border-radius:50%; background:#F87171; } .k-live-bar i:nth-child(2){ background:#FBBF24; } .k-live-bar i:nth-child(3){ background:#34D399; }
+.k-live-bar span{ flex:1; margin-left:8px; background:#374151; color:#E5E7EB; border-radius:999px; font-size:12.5px; padding:3px 10px; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k-live-frame iframe{ display:block; width:100%; height:360px; border:0; pointer-events:none; background:#FFF7ED; }
+.k-live-tap{ position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:#EA580C; color:#fff; font-weight:800; font-size:17px; padding:13px 22px; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.35); white-space:nowrap; animation:kBob 1.6s ease-in-out infinite; }
+@keyframes kBob{ 0%,100%{ transform:translateX(-50%) translateY(0); } 50%{ transform:translateX(-50%) translateY(-6px); } }
+.k-live-btn{ display:block; margin-top:14px; background:#111827; color:#fff; font-size:17px; font-weight:800; padding:15px 18px; border-radius:14px; text-decoration:none; }
+.k-live-note{ font-size:14.5px; color:#6B7280; margin-top:8px; }
+@media (prefers-reduced-motion:reduce){ .k-live-badge,.k-live-tap{ animation:none; } }
+.k-demo-link{ display:block; text-align:center; margin-top:12px; font-size:17px; font-weight:800; color:#EA580C; text-decoration:none; background:#fff; border:2px solid #EA580C; border-radius:14px; padding:11px 14px; box-shadow:0 6px 18px rgba(234,88,12,.18); }
+.k-demo-link:hover{ text-decoration:underline; }
+.k-demo{ margin:16px 0 0; padding:18px 16px; text-align:center; background:#FFF7ED; border:2px dashed #FB923C; border-radius:18px; }
+.k-demo-t{ font-size:20px; font-weight:800; color:#111827; }
+.k-demo-s{ font-size:16px; line-height:1.5; color:#374151; margin:6px 0 12px; }
+.k-demo-btn{ display:inline-block; background:#111827; color:#fff; font-size:16.5px; font-weight:800; padding:13px 22px; border-radius:999px; text-decoration:none; }
+.k-sec{ padding:34px 0 6px; }
+.k-tag{ text-align:center; font-size:12.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#EA580C; margin-bottom:8px; }
+.k-h2{ text-align:center; font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#111827; margin:0 0 6px; }
+.k-h2 em{ font-style:normal; color:#EA580C; }
+.k-sub{ text-align:center; font-size:16px; color:#4B5563; margin:0 auto 18px; max-width:440px; }
+.k-card{ background:#fff; border:1px solid #E5E7EB; border-radius:18px; box-shadow:0 6px 22px rgba(17,24,39,.07); overflow:hidden; }
+.k-lbl{ display:inline-block; font-size:11.5px; font-weight:700; color:#9CA3AF; letter-spacing:1px; text-transform:uppercase; }
+
+/* Hero: bảng tự đăng mỗi sáng */
+.k-auto{ background:#111827; border-radius:18px; padding:16px 16px 14px; margin:22px 0 4px; text-align:left; color:#E5E7EB; }
+.k-auto-h{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:1.4px; color:#FDBA74; margin-bottom:12px; }
+.k-dot{ width:9px; height:9px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 4px rgba(34,197,94,.25); }
+.k-row{ display:flex; gap:12px; align-items:center; padding:9px 0; border-top:1px solid rgba(255,255,255,.08); font-size:15.5px; }
+.k-row b{ color:#FDBA74; font-variant-numeric:tabular-nums; min-width:46px; font-size:15px; }
+.k-row.last{ color:#fff; font-weight:700; flex-wrap:wrap; }
+.k-pills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.k-pill{ font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:99px; background:#FFEDD5; color:#C2410C; }
+.k-pill.ok{ background:#DCFCE7; color:#15803D; }
+.k-pill.dk{ background:rgba(255,255,255,.12); color:#fff; }
+
 /* Người đồng hành */
-.g-person{ display:flex; gap:14px; align-items:center; padding:14px; }
-.g-person img{ width:92px; height:92px; border-radius:50%; object-fit:cover; flex:none; border:3px solid rgba(240,194,75,.5); }
-.g-person h3{ font-size:20px; margin:0 0 4px; color:#fff; }
-.g-person p{ margin:0; font-size:15.5px; color:#BDBDBD; line-height:1.45; }
-.g-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 14px 14px; }
-.g-stats div{ background:rgba(240,194,75,.08); border-radius:14px; padding:12px 6px; text-align:center; font-size:13.5px; color:#A8A8A8; line-height:1.3; }
-.g-stats b{ display:block; font-size:22px; color:var(--gold); font-weight:900; }
-/* Nghe có quen không */
-.g-pains{ display:grid; gap:10px; }
-.g-pain{ display:flex; gap:12px; align-items:center; background:var(--black3); border:1px solid var(--line); border-left:4px solid var(--red); border-radius:14px; padding:13px 14px; font-size:16.5px; font-weight:600; color:#F0F0F0; line-height:1.35; }
-.g-pain i{ font-style:normal; font-size:26px; flex:none; }
-/* 6 ô */
-.g-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-.g-mini{ padding:16px 12px; text-align:center; }
-.g-mini i{ font-style:normal; font-size:34px; display:block; margin-bottom:6px; }
-.g-mini b{ font-size:16px; color:#fff; display:block; line-height:1.3; }
-.g-mini span{ font-size:14px; color:#9a9a9a; display:block; margin-top:3px; line-height:1.35; }
-/* So sánh có hiệu ứng */
-.g-vsx{ position:relative; background:var(--black3); border:1px solid var(--line); border-radius:20px; padding:14px 12px 16px; overflow:hidden; }
-.g-vsx-band{ position:absolute; top:0; bottom:0; right:12px; width:66px; border-radius:18px; background:linear-gradient(180deg,var(--gold),var(--orange-dark)); opacity:.95; animation:gGlow 2.4s ease-in-out infinite; }
-@keyframes gGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(240,194,75,.3);} 50%{ box-shadow:0 0 26px 6px rgba(240,194,75,.45);} }
-.g-vsx-head,.g-vsx-row{ position:relative; display:grid; grid-template-columns:1fr 62px 66px; gap:4px; align-items:center; }
-.g-vsx-head{ font-size:12px; line-height:1.2; text-align:center; color:#8a8a8a; font-weight:800; padding-bottom:8px; }
-.g-vsx-head b.y{ color:#241a03; }
-.g-vsx-row{ padding:11px 0; border-top:1px solid var(--line); font-size:15.5px; color:#F0F0F0; font-weight:600; line-height:1.35; opacity:0; transform:translateX(-22px); transition:opacity .5s ease var(--d), transform .5s ease var(--d); }
-.g-vsx.in .g-vsx-row{ opacity:1; transform:none; }
-.g-vsx-row i{ font-style:normal; width:30px; height:30px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-weight:900; font-size:15px; }
-.g-vsx-row i.n{ background:#262626; color:#777; }
-.g-vsx-row i.y{ background:#fff; color:#16A34A; font-size:18px; transform:scale(0); }
-.g-vsx.in .g-vsx-row i.y{ animation:gPop .55s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(var(--d) + .25s); }
-@keyframes gPop{ to{ transform:scale(1);} }
-.g-vsx-score{ position:relative; display:grid; gap:10px; margin-top:14px; padding:12px; background:rgba(240,194,75,.08); border-radius:14px; margin-right:76px; }
-.g-sc{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font-size:13px; font-weight:800; color:#8a8a8a; }
-.g-sc.y{ color:var(--gold); } .g-sc b{ font-size:17px; font-weight:900; }
-.g-sc .bar{ grid-column:1/3; height:10px; background:#2a2a2a; border-radius:99px; overflow:hidden; }
-.g-sc .bar u{ display:block; height:100%; width:0; background:#777; border-radius:99px; transition:width 1.6s ease .6s; }
-.g-sc.y .bar u{ background:linear-gradient(90deg,var(--gold),var(--orange)); }
-.g-vsx.in .g-sc .bar u{ width:var(--w); }
-/* 3 tuần */
-.g-step{ margin-bottom:16px; }
-.g-step-h{ display:flex; align-items:center; gap:10px; padding:14px 14px 0; }
-.g-num{ flex:none; min-width:34px; height:34px; padding:0 8px; border-radius:99px; background:var(--gold); color:#241a03; font-weight:900; font-size:13.5px; display:grid; place-items:center; }
-.g-step-h h3{ font-size:19px; margin:0; color:#fff; line-height:1.25; }
-.g-mock{ margin:12px 14px 0; display:flex; flex-wrap:wrap; gap:7px; }
-.g-day{ font-size:14px; font-weight:700; padding:7px 11px; border-radius:99px; background:rgba(240,194,75,.1); border:1px solid rgba(240,194,75,.3); color:var(--gold-light); }
-.g-day b{ color:#fff; margin-right:4px; }
-.g-res{ margin:14px 0 0; padding:11px 14px; background:rgba(240,194,75,.1); border-top:1px solid rgba(240,194,75,.25); font-size:15.5px; font-weight:700; color:var(--gold-light); }
-@media (prefers-reduced-motion:reduce){ .g-vsx-row,.g-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .g-vsx-band{ animation:none; } .g-sc .bar u{ transition:none; width:var(--w); } }
+.k-person{ display:flex; gap:14px; align-items:center; padding:14px; }
+.k-person img{ width:92px; height:92px; border-radius:50%; object-fit:cover; flex:none; border:3px solid #FED7AA; }
+.k-person h3{ font-size:20px; margin:0 0 4px; color:#111827; }
+.k-person p{ margin:0; font-size:15.5px; color:#4B5563; line-height:1.45; }
+.k-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+.k-stats div{ background:#FFF7ED; border-radius:14px; padding:12px 6px; text-align:center; font-size:13.5px; color:#6B7280; line-height:1.3; }
+.k-stats b{ display:block; font-size:22px; color:#EA580C; font-weight:900; }
+
+/* 4 thứ có sẵn */
+.k-grid4{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-mini{ padding:16px 12px; text-align:center; }
+.k-mini i{ font-style:normal; font-size:34px; display:block; margin-bottom:6px; }
+.k-mini b{ font-size:16px; color:#111827; display:block; line-height:1.3; }
+.k-mini span{ font-size:14px; color:#6B7280; }
+
+/* Từng bước + mockup */
+.k-step{ margin-bottom:18px; }
+.k-step-h{ display:flex; align-items:center; gap:10px; padding:14px 14px 0; }
+.k-num{ flex:none; width:34px; height:34px; border-radius:50%; background:#EA580C; color:#fff; font-weight:900; font-size:17px; display:grid; place-items:center; }
+.k-step-h h3{ font-size:20px; margin:0; color:#111827; line-height:1.25; }
+.k-mock{ margin:12px 14px 0; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px; }
+.k-ticks{ list-style:none; margin:12px 14px 0; padding:0; }
+.k-ticks li{ font-size:16px; color:#374151; padding:3px 0 3px 24px; position:relative; line-height:1.4; }
+.k-ticks li::before{ content:'✓'; position:absolute; left:0; color:#16A34A; font-weight:900; }
+.k-res{ margin:12px 0 0; padding:11px 14px; background:#FFF7ED; border-top:1px solid #FED7AA; font-size:15.5px; font-weight:700; color:#9A3412; }
+
+/* mock: kênh viral */
+.k-ch{ display:flex; align-items:center; gap:10px; padding:7px 0; font-size:15px; color:#111827; }
+.k-ch+ .k-ch{ border-top:1px dashed #E5E7EB; }
+.k-av{ flex:none; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#FDBA74,#EA580C); }
+.k-av.b{ background:linear-gradient(135deg,#93C5FD,#2563EB); } .k-av.g{ background:linear-gradient(135deg,#86EFAC,#16A34A); }
+.k-ch small{ display:block; color:#6B7280; font-size:13px; }
+.k-ch .k-pill{ margin-left:auto; }
+/* mock: lịch */
+.k-cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; text-align:center; font-size:11.5px; color:#9CA3AF; font-weight:700; }
+.k-cal span.c{ height:30px; border-radius:7px; display:grid; place-items:center; font-size:11px; font-weight:800; color:#fff; }
+.c1{ background:#EA580C; } .c2{ background:#2563EB; } .c3{ background:#16A34A; } .c4{ background:#9333EA; } .c0{ background:#E5E7EB; color:#9CA3AF !important; }
+.k-legend{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; font-size:13px; color:#4B5563; }
+.k-legend i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+/* mock: bài viết */
+.k-post-top{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#6B7280; font-weight:700; margin-bottom:8px; }
+.k-score{ background:#DCFCE7; color:#15803D; padding:3px 10px; border-radius:99px; font-weight:800; }
+.k-line{ height:9px; border-radius:6px; background:#E5E7EB; margin:7px 0; }
+.k-line.s{ width:68%; } .k-line.m{ width:86%; }
+.k-hook{ font-weight:800; font-size:16px; color:#111827; line-height:1.35; margin-bottom:4px; }
+.k-src{ font-size:13px; color:#2563EB; font-weight:700; margin-bottom:8px; }
+.k-btns{ display:flex; gap:8px; margin-top:10px; }
+.k-btn{ flex:1; text-align:center; padding:9px; border-radius:10px; font-size:14.5px; font-weight:800; background:#EA580C; color:#fff; }
+.k-btn.g{ background:#fff; color:#374151; border:1px solid #D1D5DB; }
+/* mock: đăng */
+.k-plat{ display:flex; align-items:center; gap:10px; padding:8px 0; font-size:15.5px; font-weight:700; color:#111827; }
+.k-plat+.k-plat{ border-top:1px dashed #E5E7EB; }
+.k-plat small{ margin-left:auto; color:#16A34A; font-weight:800; font-size:13.5px; }
+.k-ico{ flex:none; width:30px; height:30px; border-radius:9px; color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; }
+.k-tog{ display:flex; background:#E5E7EB; border-radius:99px; padding:3px; margin-top:10px; font-size:14px; font-weight:800; text-align:center; }
+.k-tog span{ flex:1; padding:7px 4px; border-radius:99px; color:#6B7280; } .k-tog span.on{ background:#fff; color:#EA580C; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+/* mock: chat */
+.k-bub{ max-width:84%; padding:9px 12px; border-radius:16px; font-size:15px; line-height:1.4; margin:6px 0; }
+.k-bub.u{ background:#E5E7EB; color:#111827; border-bottom-left-radius:4px; }
+.k-bub.a{ background:#EA580C; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+.k-tagrow{ display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+/* mock: báo cáo */
+.k-bars{ display:flex; align-items:flex-end; gap:10px; height:120px; padding:0 6px; border-bottom:2px solid #E5E7EB; }
+.k-bars div{ flex:1; border-radius:8px 8px 0 0; background:#FDBA74; position:relative; }
+.k-bars div.top{ background:#EA580C; }
+.k-bars div::after{ content:attr(data-v); position:absolute; top:-20px; left:0; right:0; text-align:center; font-size:12.5px; font-weight:800; color:#374151; }
+.k-xl{ display:flex; gap:10px; padding:6px 6px 0; font-size:12.5px; color:#6B7280; text-align:center; font-weight:600; }
+.k-xl span{ flex:1; }
+.k-next{ margin-top:10px; font-size:14.5px; font-weight:800; color:#15803D; background:#DCFCE7; border-radius:10px; padding:8px 10px; }
+/* so sánh */
+.k-vs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-vs>div{ border-radius:16px; padding:14px 12px; font-size:15.5px; line-height:1.4; }
+.k-vs .no{ background:#FEF2F2; color:#7F1D1D; } .k-vs .yes{ background:#F0FDF4; color:#14532D; }
+.k-vs h4{ margin:0 0 6px; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+.k-vs p{ margin:0 0 7px; }
+/* quà / giá */
+.k-gets{ display:grid; gap:8px; margin:14px 0; text-align:left; }
+.k-get{ display:flex; gap:10px; align-items:center; background:#fff; border:1px solid #FED7AA; border-radius:14px; padding:10px 12px; font-size:16px; color:#111827; font-weight:600; }
+.k-get i{ font-style:normal; font-size:24px; flex:none; }
+.k-chips{ display:grid; gap:8px; }
+.k-chip{ background:#fff; border:1px solid #E5E7EB; border-radius:14px; padding:11px 14px; font-size:16px; color:#111827; }
+.k-chip.x{ background:#F3F4F6; color:#6B7280; }
+/* So sánh có hiệu ứng: hàng trượt vào lần lượt khi cuộn tới, dấu ✓ nảy lên, cột "Hệ thống này" phát sáng, thanh điểm chạy 0→7/7 */
+.k-vsx{ position:relative; background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:14px 12px 16px; box-shadow:0 10px 30px rgba(17,24,39,.08); overflow:hidden; }
+.k-vsx-band{ position:absolute; top:0; bottom:0; right:12px; width:66px; border-radius:18px; background:linear-gradient(180deg,#FB923C,#EA580C); box-shadow:0 0 0 0 rgba(234,88,12,.5); opacity:.95; animation:kGlow 2.4s ease-in-out infinite; }
+@keyframes kGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(234,88,12,.35);} 50%{ box-shadow:0 0 26px 6px rgba(234,88,12,.45);} }
+.k-vsx-head,.k-vsx-row{ position:relative; display:grid; grid-template-columns:1fr 62px 66px; gap:4px; align-items:center; }
+.k-vsx-head{ font-size:12px; line-height:1.2; text-align:center; color:#9CA3AF; font-weight:800; padding-bottom:8px; }
+.k-vsx-head b.y{ color:#fff; }
+.k-vsx-row{ padding:11px 0; border-top:1px solid #F3F4F6; font-size:15.5px; color:#111827; font-weight:600; line-height:1.35; opacity:0; transform:translateX(-22px); transition:opacity .5s ease var(--d), transform .5s ease var(--d); }
+.k-vsx.in .k-vsx-row{ opacity:1; transform:none; }
+.k-vsx-row i{ font-style:normal; width:30px; height:30px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-weight:900; font-size:15px; }
+.k-vsx-row i.n{ background:#F3F4F6; color:#9CA3AF; }
+.k-vsx-row i.y{ background:#fff; color:#16A34A; font-size:18px; transform:scale(0); }
+.k-vsx.in .k-vsx-row i.y{ animation:kPop .55s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(var(--d) + .25s); }
+@keyframes kPop{ to{ transform:scale(1);} }
+.k-vsx-score{ position:relative; display:grid; gap:10px; margin-top:14px; padding:12px; background:#FFF7ED; border-radius:14px; margin-right:76px; }
+.k-sc{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font-size:13px; font-weight:800; color:#6B7280; }
+.k-sc.y{ color:#EA580C; } .k-sc b{ font-size:17px; font-weight:900; }
+.k-sc .bar{ grid-column:1/3; height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden; }
+.k-sc .bar u{ display:block; height:100%; width:0; background:#9CA3AF; border-radius:99px; transition:width 1.6s ease .6s; }
+.k-sc.y .bar u{ background:linear-gradient(90deg,#FB923C,#EA580C); }
+.k-vsx.in .k-sc .bar u{ width:var(--w); }
+@media (prefers-reduced-motion:reduce){ .k-vsx-row,.k-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .k-vsx-band{ animation:none; } .k-sc .bar u{ transition:none; width:var(--w); } }
+
+/* Thư viện ảnh app: chữ đậm đổi sang tông sáng cho hợp nền trắng */
+.lp-gal-sub b{ color:#111827; }
+.lp-gal-phone{ box-shadow:0 14px 34px rgba(17,24,39,.25), 0 0 0 1px rgba(234,88,12,.25); }
 </style>
 </head>
 <body>
@@ -94,42 +184,129 @@
   <a href="#dang-ky-gia">Bắt đầu →</a>
 </header>
 
-<!-- HERO: nỗi đau TRƯỚC giải pháp (quy tắc chung mọi ladipage) -->
+<!-- HERO: nỗi đau → giải pháp → thẻ "hôm nay trong app" (mockup). Giá KHÔNG ở đây: chỉ hiện ở giữa/cuối trang sau cao trào (Quỳnh chốt 12/2026) -->
 <section class="lp-hero wrap">
   <div class="eyebrow">🪞 Trọn bộ tự học · 21 ngày</div>
-  <div class="lp-hero-pain">Bạn làm cật lực, tiền vẫn cứ chảy đi.<br>Mối quan hệ nào cũng kết thúc theo cùng một kiểu.<br>Cơ thể mệt rã mà không biết vì sao.</div>
-  <h1>Bạn không xui.<br>Bạn đang bị một <span class="gold">vòng lặp cũ</span> kéo ngược — và nó sẽ lặp tiếp cho tới khi bạn nhìn thấy nó</h1>
-  <p class="sub">21 ngày để nhìn ra gốc rễ, rồi buông nó xuống — thay vì tiếp tục cố gắng thêm một vòng nữa.</p>
+  <div class="lp-hero-pain"><span>Bạn làm cật lực, tiền vẫn cứ chảy đi.</span> <span>Mối quan hệ nào cũng kết thúc theo cùng một kiểu.</span> <span>Cơ thể mệt rã mà không biết vì sao.</span></div>
+  <h1>Bạn không xui. Bạn đang bị một <span class="gold">vòng lặp cũ</span> kéo ngược</h1>
+  <p class="sub">21 ngày để nhìn ra gốc rễ, rồi buông nó xuống. Mỗi ngày một vòng nhỏ, ngay trên điện thoại.</p>
   <div class="lp-cta-wrap">
     <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn nhìn ra vòng lặp của mình →</a>
-    <div class="lp-cta-note">Tự học trên điện thoại · Mỗi ngày một vòng nhỏ · Truy cập trọn đời</div>
+    <div class="lp-cta-note">Tự học trên điện thoại · Truy cập trọn đời</div>
+    <a class="k-demo-link" href="#xem-that">👀 Xem thử app thật bên trong<small style="display:block;font-weight:600;font-size:14.5px;color:#6B7280;margin-top:2px">Ảnh chụp màn hình app đang chạy</small></a>
   </div>
-  <div class="g-today">
-    <div class="g-today-h"><span>HÔM NAY TRONG APP</span><b>Ngày 3 / 21</b></div>
-    <div class="g-today-t">Tự Gồng</div>
-    <div class="g-today-r"><i>📖</i> Đọc bài hôm nay <u>✓</u></div>
-    <div class="g-today-r"><i>✏️</i> 3 bài tập áp dụng <u>✓</u></div>
-    <div class="g-today-r"><i>📝</i> 3 câu nhật ký <u>✓</u></div>
-    <div class="g-today-r"><i>✍️</i> Ký cam kết ngày 3 <u>✓</u></div>
-    <div class="g-today-bar"><u></u></div>
-    <div class="g-today-n">Mỗi ngày một vòng nhỏ, tự động lưu</div>
+
+  <div class="k-auto">
+    <div class="k-auto-h"><span class="k-dot"></span> HÔM NAY TRONG APP · NGÀY 3 / 21</div>
+    <div class="k-row"><b>✓</b> Đọc bài: Tự Gồng</div>
+    <div class="k-row"><b>✓</b> Làm 3 bài tập áp dụng</div>
+    <div class="k-row"><b>✓</b> Viết 3 câu nhật ký</div>
+    <div class="k-row last"><b>✓</b> Ký cam kết ngày 3 <span class="k-pills" style="margin:0;"><span class="k-pill ok">Đã tự lưu</span></span></div>
   </div>
-  <div class="g-lbl">Hình minh hoạ</div>
-  <div class="lp-hero-trust">
-    <div class="lp-hero-trust-item"><b>21</b> ngày</div>
-    <div class="lp-hero-trust-sep"></div>
-    <div class="lp-hero-trust-item"><b>3</b> tuần chuyển hoá</div>
-    <div class="lp-hero-trust-sep"></div>
-    <div class="lp-hero-trust-item"><b>Trọn đời</b> truy cập</div>
+  <div class="k-lbl" style="margin-top:6px;">Hình minh hoạ</div>
+
+  <div class="lp-chips" style="margin-top:14px;">
+    <span>✓ 21 ngày · 3 tuần</span><span>✓ Không cần giỏi gì cả</span><span>✓ Đóng 1 lần, dùng trọn đời</span>
   </div>
+  <a class="lp-zalo-box" href="https://zalo.me/0866849193" target="_blank" rel="noopener">
+    <span class="lp-zalo-badge">Zalo</span>
+    <span><b>Tôi muốn hỏi trước</b><br>Nhắn mình, mình nói thẳng hành trình này có hợp với bạn không.</span>
+  </a>
 </section>
 
-<!-- Hình ảnh app thật (chụp từ giai-nghiep/, dữ liệu minh hoạ) để khách hình dung trước khi mua -->
-<section class="lp-section lp-peek">
-  <div class="wrap">
-    <div class="lp-eyebrow-label" style="text-align:center;">Xem thử bên trong app</div>
-    <h2 class="lp-h2 lp-h2-center">21 ngày — <span class="gold">ngay trên điện thoại</span></h2>
-    <div class="lp-gal-sub" style="text-align:center;">Màn hình app thật — <b>lướt sang ngang</b> để xem từng phần →</div>
+<div class="wrap">
+
+  <!-- NỖI ĐAU -->
+  <section class="k-sec">
+    <div class="k-tag">Nghe có quen không?</div>
+    <h2 class="k-h2">Cố gắng hoài<br><em>mà vẫn quay về chỗ cũ</em></h2>
+    <div class="k-chips" style="margin-top:16px;">
+      <div class="k-chip">💸 Tiền vào rồi lại ra, không ở lại</div>
+      <div class="k-chip">💔 Đổi người nhưng kịch bản cũ vẫn lặp lại</div>
+      <div class="k-chip">😮‍💨 Ngủ đủ giấc vẫn mệt, đầu óc nặng</div>
+      <div class="k-chip">🌀 Bận cả ngày, tối nằm thấy trống rỗng</div>
+    </div>
+    <div class="lp-need" style="margin-top:14px;">Không phải bạn chưa đủ cố gắng. Là có <b>vòng lặp cũ chưa được nhìn thấy</b>, và thứ chưa thấy thì chưa buông được.</div>
+  </section>
+
+  <!-- NGƯỜI ĐỒNG HÀNH -->
+  <section class="k-sec">
+    <div class="k-tag">Người đồng hành</div>
+    <h2 class="k-h2">Hành trình do<br><em>Lê Tú Quỳnh</em> đồng hành</h2>
+    <div class="k-card" style="margin-top:16px;">
+      <div class="k-person">
+        <img src="../assets/founder.jpg" alt="Lê Tú Quỳnh" width="184" height="184">
+        <div><h3>Lê Tú Quỳnh</h3><p>Người sáng lập Hệ Sinh Thái HIỂU. Tự viết ebook 21 ngày và làm app này, hỗ trợ bạn qua Zalo.</p></div>
+      </div>
+      <div class="k-stats" style="padding:0 14px 14px;margin-top:0;"><div><b>21</b>ngày</div><div><b>3</b>tuần</div><div><b>3</b>bài tập mỗi ngày</div></div>
+    </div>
+  </section>
+
+  <!-- 6 ĐIỀU GỠ ĐƯỢC -->
+  <section class="k-sec">
+    <div class="k-tag">Bạn sẽ nhận được gì</div>
+    <h2 class="k-h2">Sau 21 ngày,<br><em>bạn gỡ được 6 điều này</em></h2>
+    <div class="k-grid4" style="margin-top:16px;">
+      <div class="k-card k-mini"><i>🗣️</i><b>Dám nói chuyện khó</b><span>tiền bạc, tình cảm, công việc</span></div>
+      <div class="k-card k-mini"><i>🧘</i><b>Bớt nổi nóng</b><span>với con và người thân, bớt hối hận</span></div>
+      <div class="k-card k-mini"><i>🙅</i><b>Thôi gồng</b><span>dám nói "không" mà không áy náy</span></div>
+      <div class="k-card k-mini"><i>💞</i><b>Thoát kịch bản tình cảm lặp</b><span>chọn khác thay vì để nó chọn</span></div>
+      <div class="k-card k-mini"><i>💰</i><b>Bớt xót ruột với tiền</b><span>dám nhận, dám báo giá</span></div>
+      <div class="k-card k-mini"><i>🕊️</i><b>Buông chuyện cũ</b><span>khép một vòng, chọn cho 90 ngày tới</span></div>
+    </div>
+  </section>
+
+  <!-- CHỈ CÓ Ở ĐÂY -->
+  <section class="k-sec">
+    <div class="k-tag">Chỉ có ở đây</div>
+    <h2 class="k-h2">Khác gì đọc sách<br><em>hay xem khoá lý thuyết?</em></h2>
+    <p class="k-sub">Đọc xong rồi để đó thì không đổi được gì. Ở đây bạn làm mỗi ngày.</p>
+    <div class="k-vsx" id="k-vsx">
+      <div class="k-vsx-band"></div>
+      <div class="k-vsx-head"><span></span><b>Đọc sách<br>thường</b><b class="y">21 Ngày<br>trong app</b></div>
+      <div class="k-vsx-row" style="--d:0.00s"><span>Mỗi ngày một bài nhỏ, không dồn cục</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.16s"><span>3 bài tập áp dụng vào chuyện của bạn</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.32s"><span>3 câu nhật ký, xem lại bất cứ lúc nào</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.48s"><span>Ký cam kết mỗi ngày với chính mình</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.64s"><span>Ví dụ gần gũi, chỉ ra gốc rễ từng vòng lặp</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.80s"><span>Dùng trên điện thoại, tự lưu, trọn đời</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-score">
+        <div class="k-sc"><span>Đọc sách thường</span><b>0/6</b><div class="bar"><u style="--w:0%"></u></div></div>
+        <div class="k-sc y"><span>21 Ngày trong app</span><b>6/6</b><div class="bar"><u style="--w:100%"></u></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 TUẦN, mỗi tuần: tên, hình, 1 dòng Kết quả -->
+  <section class="k-sec">
+    <div class="k-tag">Hành trình 21 ngày</div>
+    <h2 class="k-h2">3 tuần,<br><em>mỗi ngày một vòng lặp</em></h2>
+    <div style="margin-top:16px;">
+      <div class="k-card k-step">
+        <div class="k-step-h"><span class="k-num">1</span><h3>Tuần 1: Dọn sạch bản thể &amp; kết nối cội nguồn</h3></div>
+        <div class="k-mock"><div class="k-pills" style="margin:0;"><span class="k-pill">1 · Né Tránh</span><span class="k-pill">2 · Nổi Giận</span><span class="k-pill">3 · Tự Gồng</span><span class="k-pill">4 · Tự Ti</span><span class="k-pill">5 · Không Biết Nhận</span><span class="k-pill">6 · Giữ Quá Khứ</span></div></div>
+        <div class="k-res">Kết quả: nhìn ra những vòng lặp đầu tiên của chính mình</div>
+      </div>
+      <div class="k-card k-step">
+        <div class="k-step-h"><span class="k-num">2</span><h3>Tuần 2: Chuyển hoá năng lượng mối quan hệ</h3></div>
+        <div class="k-mock"><div class="k-pills" style="margin:0;"><span class="k-pill">8 · Sợ Bị Bỏ Rơi</span><span class="k-pill">9 · Làm Hài Lòng</span><span class="k-pill">10 · Cho Đi Quá Mức</span><span class="k-pill">11 · Thiếu Ranh Giới</span><span class="k-pill">12 · Nén Cảm Xúc</span><span class="k-pill">13 · Yêu Sai Người</span><span class="k-pill">14 · Phản Ứng Tự Động</span></div></div>
+        <div class="k-res">Kết quả: gỡ kịch bản lặp lại trong tình cảm và các mối quan hệ</div>
+      </div>
+      <div class="k-card k-step">
+        <div class="k-step-h"><span class="k-num">3</span><h3>Tuần 3: Khai thông thịnh vượng &amp; kiến tạo định mệnh</h3></div>
+        <div class="k-mock"><div class="k-pills" style="margin:0;"><span class="k-pill">15 · So Sánh</span><span class="k-pill">16 · Lời Nói Làm Tổn Thương</span><span class="k-pill">17 · Tiền Bạc</span><span class="k-pill">18 · Tôi Không Đủ Tốt</span><span class="k-pill">19 · Không Hoàn Tất</span><span class="k-pill">20 · Sợ Thành Công</span><span class="k-pill">21 · Khép Vòng Cũ</span></div></div>
+        <div class="k-res">Kết quả: mở đường cho tiền bạc, giá trị bản thân và khép vòng cũ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- XEM TRANG THẬT: khoá này chưa có trang demo công khai nên dùng ảnh chụp app thật -->
+  <section class="k-sec" id="xem-that">
+    <div class="k-live">
+      <span class="k-live-badge">● APP THẬT ĐANG CHẠY</span>
+      <h2 class="k-live-h">Không tin? <em>Xem thử</em> bên trong app</h2>
+      <p class="k-live-p">Đây là màn hình app thật bạn sẽ dùng mỗi ngày. Vuốt sang ngang để xem từng phần.</p>
+    </div>
     <div class="lp-gallery">
       <figure class="lp-gal-item">
         <div class="lp-gal-phone"><img src="../assets/lp-app-bat-dau.jpg" alt="Bắt đầu hành trình — Nghiệp là gì" width="600" height="1000"></div>
@@ -152,99 +329,23 @@
         <figcaption><b>Ký cam kết mỗi ngày</b><span>Một lời cam kết nhỏ, một chữ ký, một ngày hoàn thành — đều đặn 21 ngày.</span></figcaption>
       </figure>
     </div>
+    
     <div class="lp-gal-note">Ảnh chụp màn hình app thật; nội dung viết trong ảnh là dữ liệu minh hoạ.</div>
-  </div>
-</section>
-
-<div class="wrap">
-
-  <!-- NGHE CÓ QUEN KHÔNG -->
-  <section class="g-sec">
-    <div class="g-tag">Nghe có quen không?</div>
-    <h2 class="g-h2">Cố gắng hoài<br><em>mà vẫn quay về chỗ cũ</em></h2>
-    <div class="g-pains" style="margin-top:16px;">
-      <div class="g-pain"><i>💸</i>Tiền vào rồi lại ra, không ở lại</div>
-      <div class="g-pain"><i>💔</i>Đổi người nhưng kịch bản cũ vẫn lặp lại</div>
-      <div class="g-pain"><i>😮‍💨</i>Ngủ đủ giấc vẫn mệt, đầu óc nặng</div>
-      <div class="g-pain"><i>🌀</i>Bận cả ngày, tối nằm thấy trống rỗng</div>
-    </div>
-    <div class="lp-callout" style="margin-top:16px;text-align:center;">Không phải bạn chưa đủ cố gắng. Là có <b>vòng lặp cũ chưa được nhìn thấy</b>, và thứ chưa thấy thì chưa buông được.</div>
   </section>
 
-  <!-- NGƯỜI ĐỒNG HÀNH -->
-  <section class="g-sec">
-    <div class="g-tag">Người đồng hành</div>
-    <h2 class="g-h2">Hành trình do<br><em>Lê Tú Quỳnh</em> đồng hành</h2>
-    <div class="g-card" style="margin-top:16px;">
-      <div class="g-person">
-        <img src="../assets/founder.jpg" alt="Lê Tú Quỳnh" width="184" height="184">
-        <div><h3>Lê Tú Quỳnh</h3><p>Người sáng lập Hệ Sinh Thái HIỂU. Tự viết ebook 21 ngày và làm app này, hỗ trợ bạn qua Zalo.</p></div>
-      </div>
-      <div class="g-stats"><div><b>21</b>ngày</div><div><b>3</b>tuần</div><div><b>3</b>bài tập mỗi ngày</div></div>
+  <!-- BẰNG CHỨNG: TODO ảnh tin nhắn học viên thật (chưa có, không bịa) -->
+
+  <!-- DÀNH CHO AI -->
+  <section class="k-sec">
+    <div class="k-tag">Dành cho ai</div>
+    <h2 class="k-h2">Hành trình hợp với bạn <em>nếu…</em></h2>
+    <div class="k-chips" style="margin-top:14px;">
+      <div class="k-chip">✓ Hay gặp lại cùng một kiểu chuyện về tiền hoặc tình cảm</div>
+      <div class="k-chip">✓ Muốn tự học nhẹ nhàng mỗi ngày trên điện thoại</div>
+      <div class="k-chip">✓ Sẵn sàng viết nhật ký thật với chính mình</div>
+      <div class="k-chip x">⛔ Đang khủng hoảng nặng cần bác sĩ hoặc chuyên gia tâm lý (hành trình này không thay thế)</div>
     </div>
   </section>
-
-  <!-- 6 ĐIỀU BẠN GỠ ĐƯỢC -->
-  <section class="g-sec">
-    <div class="g-tag">Bạn sẽ nhận được gì</div>
-    <h2 class="g-h2">Sau 21 ngày,<br><em>bạn gỡ được 6 điều này</em></h2>
-    <div class="g-grid" style="margin-top:16px;">
-      <div class="g-card g-mini"><i>🗣️</i><b>Dám nói chuyện khó</b><span>tiền bạc, tình cảm, công việc</span></div>
-      <div class="g-card g-mini"><i>🧘</i><b>Bớt nổi nóng</b><span>với con và người thân, bớt hối hận</span></div>
-      <div class="g-card g-mini"><i>🙅</i><b>Thôi gồng, dám nói "không"</b><span>không áy náy</span></div>
-      <div class="g-card g-mini"><i>💞</i><b>Thoát kịch bản tình cảm lặp</b><span>chọn khác thay vì để nó chọn</span></div>
-      <div class="g-card g-mini"><i>💰</i><b>Bớt xót ruột với tiền</b><span>dám nhận, dám báo giá</span></div>
-      <div class="g-card g-mini"><i>🕊️</i><b>Buông chuyện cũ</b><span>khép một vòng, chọn cho 90 ngày tới</span></div>
-    </div>
-  </section>
-
-  <!-- ĐIỂM KHÁC BIỆT -->
-  <section class="g-sec">
-    <div class="g-tag">Chỉ có ở đây</div>
-    <h2 class="g-h2">Khác gì đọc sách<br><em>hay xem khoá lý thuyết?</em></h2>
-    <p class="g-sub">Đọc xong rồi để đó thì không đổi được gì. Ở đây bạn làm mỗi ngày.</p>
-    <div class="g-vsx" id="g-vsx">
-      <div class="g-vsx-band"></div>
-      <div class="g-vsx-head"><span></span><b>Đọc sách<br>thường</b><b class="y">21 Ngày<br>trong app</b></div>
-      <div class="g-vsx-row" style="--d:0.00s"><span>Mỗi ngày một bài nhỏ, không dồn cục</span><i class="n">✕</i><i class="y">✓</i></div>
-      <div class="g-vsx-row" style="--d:0.16s"><span>3 bài tập áp dụng vào chuyện của bạn</span><i class="n">✕</i><i class="y">✓</i></div>
-      <div class="g-vsx-row" style="--d:0.32s"><span>3 câu nhật ký, xem lại bất cứ lúc nào</span><i class="n">✕</i><i class="y">✓</i></div>
-      <div class="g-vsx-row" style="--d:0.48s"><span>Ký cam kết mỗi ngày với chính mình</span><i class="n">✕</i><i class="y">✓</i></div>
-      <div class="g-vsx-row" style="--d:0.64s"><span>Ví dụ gần gũi, chỉ ra gốc rễ từng vòng lặp</span><i class="n">✕</i><i class="y">✓</i></div>
-      <div class="g-vsx-row" style="--d:0.80s"><span>Dùng trên điện thoại, tự lưu, trọn đời</span><i class="n">✕</i><i class="y">✓</i></div>
-      <div class="g-vsx-score">
-        <div class="g-sc"><span>Đọc sách thường</span><b>0/6</b><div class="bar"><u style="--w:0%"></u></div></div>
-        <div class="g-sc y"><span>21 Ngày trong app</span><b>6/6</b><div class="bar"><u style="--w:100%"></u></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 TUẦN -->
-  <section class="g-sec">
-    <div class="g-tag">Hành trình 21 ngày</div>
-    <h2 class="g-h2">3 tuần,<br><em>mỗi ngày một vòng lặp</em></h2>
-    <div style="margin-top:16px;">
-      <div class="g-card g-step">
-        <div class="g-step-h"><span class="g-num">TUẦN 1</span><h3>Dọn sạch bản thể &amp; kết nối cội nguồn</h3></div>
-        <div class="g-mock"><span class="g-day"><b>1</b>Né Tránh</span><span class="g-day"><b>2</b>Nổi Giận</span><span class="g-day"><b>3</b>Tự Gồng</span><span class="g-day"><b>4</b>Tự Ti</span><span class="g-day"><b>5</b>Không Biết Nhận</span><span class="g-day"><b>6</b>Giữ Quá Khứ</span></div>
-        <div class="g-res">Kết quả: nhìn ra những vòng lặp đầu tiên của chính mình</div>
-      </div>
-      <div class="g-card g-step">
-        <div class="g-step-h"><span class="g-num">TUẦN 2</span><h3>Chuyển hoá năng lượng mối quan hệ</h3></div>
-        <div class="g-mock"><span class="g-day"><b>8</b>Sợ Bị Bỏ Rơi</span><span class="g-day"><b>9</b>Làm Hài Lòng</span><span class="g-day"><b>10</b>Cho Đi Quá Mức</span><span class="g-day"><b>11</b>Thiếu Ranh Giới</span><span class="g-day"><b>12</b>Nén Cảm Xúc</span><span class="g-day"><b>13</b>Yêu Sai Người</span><span class="g-day"><b>14</b>Phản Ứng Tự Động</span></div>
-        <div class="g-res">Kết quả: gỡ kịch bản lặp lại trong tình cảm và các mối quan hệ</div>
-      </div>
-      <div class="g-card g-step">
-        <div class="g-step-h"><span class="g-num">TUẦN 3</span><h3>Khai thông thịnh vượng &amp; kiến tạo định mệnh</h3></div>
-        <div class="g-mock"><span class="g-day"><b>15</b>So Sánh</span><span class="g-day"><b>16</b>Lời Nói Làm Tổn Thương</span><span class="g-day"><b>17</b>Tiền Bạc</span><span class="g-day"><b>18</b>Tôi Không Đủ Tốt</span><span class="g-day"><b>19</b>Không Hoàn Tất</span><span class="g-day"><b>20</b>Sợ Thành Công</span><span class="g-day"><b>21</b>Khép Vòng Cũ</span></div>
-        <div class="g-res">Kết quả: mở đường cho tiền bạc, giá trị bản thân và khép vòng cũ</div>
-      </div>
-    </div>
-  </section>
-
-</div>
-
-<div class="wrap">
 
   <section class="lp-section">
     <div class="lp-eyebrow-label" style="text-align:center;">Một câu hỏi cho riêng bạn</div>
@@ -467,7 +568,7 @@
 
 // Hiệu ứng so sánh: chạy 1 lần khi khối cuộn vào màn hình; trình duyệt không hỗ trợ thì hiện luôn.
 (function(){
-  var el=document.getElementById('g-vsx'); if(!el) return;
+  var el=document.getElementById('k-vsx'); if(!el) return;
   function go(){ el.classList.add('in'); }
   if(!('IntersectionObserver' in window)){ go(); return; }
   var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); go(); } },{threshold:.25}); io.observe(el);
