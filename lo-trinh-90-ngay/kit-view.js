@@ -104,6 +104,21 @@
   '#kit .lkb{display:flex;gap:6px;white-space:nowrap;justify-content:flex-end}#kit .lkb button{padding:6px 12px;font-size:13.5px}'+
   '#kit .lkx{grid-column:1/-1;white-space:pre-line;font-size:14.5px;background:var(--soft);border-radius:10px;padding:10px 12px;display:none}#kit .lkr.mo .lkx{display:block}'+
   '@media(max-width:700px){#kit .lkr{grid-template-columns:1fr}#kit .lkb{flex-wrap:wrap;justify-content:flex-start}}';
+  // Giao diện APP điện thoại (Quỳnh 04/12 "thiết kế bản app điện thoại"): từ 860px trở xuống có thanh tab dưới đáy như app thật
+  // (4 mục dùng hằng ngày + "Thêm" mở ngăn kéo các mục còn lại), tiêu đề trang dính trên, chừa vùng an toàn của iPhone.
+  CSS += '#kit .kvdemo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,#FB923C,#EA580C);color:#fff;border-radius:16px;padding:12px 14px;margin:6px 0 10px;box-shadow:0 8px 20px rgba(234,88,12,.25)}'+
+  '#kit .kvd-t{font-size:15.5px;line-height:1.4;flex:1 1 180px}#kit .kvd-b{display:flex;gap:8px;flex-wrap:wrap}#kit .kvd-b a{background:#fff;color:#EA580C;text-decoration:none;font-weight:800;font-size:14.5px;padding:8px 14px;border-radius:999px}#kit .kvd-b a.g{background:rgba(255,255,255,.2);color:#fff}'+
+  '#kit .kvpwa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 10px;font-size:15.5px}#kit .kvpwa summary{cursor:pointer;list-style:none}#kit .kvpwa summary::-webkit-details-marker{display:none}#kit .kvpb{margin-top:8px;line-height:1.6;font-size:15px}#kit .kvpb .kvx{display:inline-block;margin-top:6px}';
+  CSS += '#kit .kvbar{display:none}'+
+  '@media(max-width:860px){'+
+  '#kit{padding-bottom:calc(92px + env(safe-area-inset-bottom))}'+
+  '#kit .kvbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;gap:2px;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px rgba(17,24,39,.10)}'+
+  '#kit .kvbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font:inherit;font-size:12.5px;font-weight:700;color:#6B7280;padding:7px 2px 6px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
+  '#kit .kvbar button i{font-style:normal;font-size:23px;line-height:1.1}#kit .kvbar button.on{color:var(--brand);background:#FFEDD5}'+
+  '#kit .kvmenu{display:block;pointer-events:none;border-radius:14px;margin:8px 0 12px;font-size:19px;padding:12px 14px;background:#fff;color:#111827;border:0;border-left:6px solid var(--brand);box-shadow:0 4px 14px rgba(17,24,39,.08)}#kit .kvmo{font-size:13.5px}'+
+  '#kit .kvh h1{font-size:22px}#kit .kvx{display:none}'+
+  '#kit .kvfoot{margin-bottom:16px}}'+
+  '@media(max-width:860px) and (display-mode:standalone){#kit{padding-top:calc(8px + env(safe-area-inset-top))}}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -158,13 +173,14 @@
   var CTX={pages:{},name:''};
   // Bản xem thử: mỗi mục nói rõ điểm đặc biệt, vì khách nhìn tên mục dễ tưởng chỉ là bảng thường (Quỳnh 04/12: "lịch đăng tuần không chỉ xếp lịch")
   var DEMO_NOTE={
-    'ho-so':'<b>Không phải bảng điền tay.</b> AI đọc Facebook của chủ kênh, chọn ngách hợp nhất và chốt câu định vị. Rồi tự đi tìm các kênh viral cùng ngách (từ 50.000 người theo dõi) và bài viral của họ để học.',
-    'lich':'<b>Không chỉ xếp lịch.</b> AI đã tìm các bài viral cùng ngách, mổ xẻ công thức, rồi mới xếp chủ đề cho cả 13 tuần và chọn giờ vàng riêng cho kênh này. Bài nào không hợp thì bấm đổi, có bài dự phòng viết sẵn.',
-    'hom-nay':'<b>Bài viết sẵn, không phải gợi ý trống.</b> AI lấy bài viral cùng chủ đề, học công thức (không chép chữ), viết lại đúng giọng chủ kênh, chấm điểm trên 100, kèm hashtag, và tự tìm sản phẩm hợp bài để gắn link affiliate. Mỗi bài còn có thẻ <b>“Cách làm”</b>: dạng bài hôm nay là gì, ví dụ mẫu, từng bước quay/dựng, link công cụ và video hướng dẫn, nên người chưa biết quay dựng vẫn làm được.',
-    'duyet-dang':'<b>Duyệt xong là AI đăng.</b> Đăng lên Facebook cá nhân, Fanpage, TikTok, YouTube, hẹn giờ từng nền tảng. Chọn được: duyệt rồi mới đăng, hoặc tự đăng luôn.',
-    'binh-luan':'<b>AI trả lời bình luận thay bạn.</b> Lọc ra người đang hỏi mua, soạn câu trả lời kèm link, gợi ý ẩn bình luận rác. Chỉ ẩn khi chủ kênh đồng ý.',
-    'tuan':'<b>Biết bài nào thắng, bài nào chìm.</b> Cuối tuần AI tổng hợp chủ đề nào được xem nhiều, rồi nói tuần sau nên tăng cái gì, giảm cái gì.'
+    'ho-so':'<b>AI chọn ngách và tìm kênh viral</b> cùng ngách để học, bạn không phải tự mò.',
+    'lich':'<b>Không chỉ xếp lịch.</b> AI tìm bài viral, rút công thức rồi mới xếp 13 tuần và giờ vàng.',
+    'hom-nay':'<b>Bài viết sẵn mỗi sáng</b>, đúng giọng bạn, có link affiliate và cách làm từng dạng.',
+    'duyet-dang':'<b>Duyệt xong AI đăng</b> lên Facebook, Fanpage, TikTok, YouTube, hẹn giờ.',
+    'binh-luan':'<b>AI trả lời bình luận</b>, lọc người hỏi mua, chỉ ẩn khi bạn đồng ý.',
+    'tuan':'<b>Biết bài nào thắng</b>, tuần sau nên tăng, giảm gì.'
   };
+
   var DEMO_MSG='Đây là bản xem thử, chỉ xem thôi nên không sửa được. Mua Hệ Thống Xây Kênh Tự Động để có trang riêng của bạn.';
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
   // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
@@ -536,7 +552,7 @@
     root.appendChild(el('h2','',nhan+' '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')));
     if(!chinh) root.appendChild(el('p','kvmo','Xem trước để chuẩn bị: quay sẵn video, chụp ảnh, tải lên ở ô từng bài. Muốn đổi bài thì vào tab Lịch đăng tuần.'));
     else if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
-    else root.appendChild(el('p','kvmo','Mỗi giờ một bài. Giờ nào bạn đã chọn ở Lịch thì hiện bài đã chọn; giờ nào chưa chọn thì hiện bài gợi ý. Không ưng thì bấm Bỏ chọn rồi chọn bài khác ở Lịch.'));
+    else root.appendChild(el('p','kvmo','Mỗi giờ một bài. Không ưng thì bấm Bỏ chọn, chọn bài khác ở Lịch.'));
     var key='kv_homnay_'+today, done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
     list.forEach(function(g){
       var pk=DC.filter(function(x){ return x.ngay===today&&x.gio===g; })[0], b=baiHom.filter(function(x){ return x.gio===g; })[0], x=pk||b, m=(b&&typeof b.mau==='object'&&b.mau)||{}, ds=(b&&b.diem)||{};
@@ -796,28 +812,26 @@
     // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
     // Nhận diện thương hiệu luôn có mặt (Quỳnh 04/12): dải đầu trang + chân trang liên hệ ở mọi trang Lộ trình, cả bản xem thử
     host.appendChild(el('div','kvbrand','<span class="kvb-dot"></span><b>HỆ SINH THÁI HIỂU</b> <span>·</span> <a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Tú Quỳnh</a>'));
-    var head=el('div','kvh','<h1>'+(CTX.demo?'Trang xem thử: kênh của':'Xây Kênh Viral Tự Động <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
+    var head=el('div','kvh','<h1>'+(CTX.demo?'Kênh của':'Xây Kênh Viral Tự Động <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
-    if(CTX.demo) host.appendChild(el('div','kvcard','<div style="font-size:20px;font-weight:800;margin-bottom:6px">👀 Đây là trang gì?</div>'
-      +'<p style="margin:0 0 8px;font-size:16px;line-height:1.55">Đây là <b>trang quản lý kênh thật của Tú Quỳnh</b>, do <b>Hệ Thống Xây Kênh Tự Động</b> tự cập nhật mỗi ngày. Mua hệ thống là bạn có đúng một trang như vậy cho kênh của mình.</p>'
-      +'<div style="font-size:15.5px;line-height:1.65">👤 <b>Hồ sơ kênh</b>: AI chọn ngách, tìm kênh &amp; bài viral để học<br>📅 <b>Lịch đăng tuần</b>: xếp theo công thức của bài viral, không xếp bừa<br>📝 <b>Bài hôm nay</b>: AI viết lại bài viral theo giọng bạn, tự gắn link affiliate<br>📤 <b>Đăng tự động</b>: lên Facebook, Fanpage, TikTok, YouTube<br>💬 <b>Bình luận</b>: AI lọc người hỏi mua và trả lời<br>📊 <b>Báo cáo tuần</b>: biết bài nào thắng, tuần sau làm gì</div>'
-      +'<p style="margin:10px 0 0;font-size:15px">👉 Bấm từng mục ở menu bên trái, mỗi mục có ô <b>“Điểm đặc biệt”</b> giải thích. <b>Chỉ xem, không sửa được.</b> <a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/" style="font-weight:800">Xem giá & đăng ký ↗</a> · <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi qua Zalo ↗</a></p>'));
-    host.appendChild(el('p','kvsub','Các bảng này do Claude trong Hệ Thống Xây Kênh Tự Động cập nhật sau mỗi lần bạn chạy lệnh.'));
+    if(CTX.demo) host.appendChild(el('div','kvdemo','<div class="kvd-t">👀 <b>Trang thật đang chạy.</b> Chỉ xem, không sửa được.</div><div class="kvd-b"><a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/">Xem giá &amp; đăng ký</a><a class="g" href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>'));
+    if(!CTX.demo) host.appendChild(el('p','kvsub','Claude tự cập nhật các bảng này sau mỗi lần bạn chạy lệnh.'));
     // Gợi ý cài lên màn hình chính điện thoại (PWA, manifest.json + sw.js cùng thư mục). Ẩn nếu đã mở dạng app hoặc khách đã bấm Đã hiểu.
     try{
       var daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone, daDong=localStorage.getItem('kv-pwa-hint')==='1';
       if(!CTX.demo&&!daApp&&!daDong){
-        var pw=el('div','kvcard','<b style="font-size:17px">📱 Dùng như app trên điện thoại</b><div style="font-size:15.5px;line-height:1.6;margin-top:4px"><b>iPhone:</b> mở trang này bằng <b>Safari</b>, bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên), chọn <b>“Thêm vào Màn hình chính”</b>.<br><b>Android:</b> mở bằng <b>Chrome</b>, bấm dấu <b>⋮</b>, chọn <b>“Cài đặt ứng dụng”</b>.<br>Xong là có biểu tượng <b>Hệ Thống Xây Kênh</b> ngoài màn hình, bấm vào là mở toàn màn hình như app.</div>');
-        var bt=el('button','kvx','Đã hiểu, ẩn đi'); bt.type='button'; bt.style.marginTop='8px'; bt.onclick=function(){ try{ localStorage.setItem('kv-pwa-hint','1'); }catch(e){} pw.remove(); }; pw.appendChild(bt); host.appendChild(pw);
+        var pw=el('details','kvpwa','<summary>📱 <b>Cài lên điện thoại như app</b></summary><div class="kvpb"><b>iPhone:</b> Safari, nút Chia sẻ, “Thêm vào Màn hình chính”.<br><b>Android:</b> Chrome, dấu ⋮, “Cài đặt ứng dụng”.</div>');
+        var bt=el('button','kvx','Ẩn'); bt.type='button'; bt.onclick=function(){ try{ localStorage.setItem('kv-pwa-hint','1'); }catch(e){} pw.remove(); }; pw.lastChild.appendChild(bt); host.appendChild(pw);
       }
     }catch(e){}
     var menuBt=el('button','kvmenu'); menuBt.type='button'; host.appendChild(menuBt);
+    var barEl=el('nav','kvbar'); host.appendChild(barEl);
     var lay=el('div','kvlay'), tabsEl=el('nav','kvside'), ov=el('div','kvov'), body=el('div'); body.style.minWidth='0'; lay.appendChild(tabsEl); lay.appendChild(body); host.appendChild(lay); host.appendChild(ov);
     host.appendChild(el('div','kvfoot','<div class="kvf-h"><b>Tú Quỳnh</b> · Founder | Hiểu Hạnh</div><div class="kvf-s">Hệ Sinh Thái HIỂU: Sức khỏe – Tâm thức – Tài chính – Xây kênh</div><div class="kvf-l"><a href="https://zalo.me/0866849193" target="_blank" rel="noopener">💬 Zalo 0866 849 193</a><a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@hieudehanhphuc_tuquynh" target="_blank" rel="noopener">TikTok</a><a href="mailto:Ruby.tuquynh911@gmail.com">Email</a></div><div class="kvf-s" style="margin-top:6px">Cần hỗ trợ, nhắn Zalo, mình trả lời ngay.</div>'));
     function dong(){ tabsEl.classList.remove('mo'); ov.classList.remove('mo'); }
-    menuBt.onclick=function(){ tabsEl.classList.add('mo'); ov.classList.add('mo'); }; ov.onclick=dong;
+    function moNgan(){ tabsEl.classList.add('mo'); ov.classList.add('mo'); } ov.onclick=dong;
     var first=TABS.filter(function(t){return !t.tinh&&pages[t.src||t.key];})[0]||TABS[0]; var cur=(first||TABS[0]).key;
     try{ var h=(location.hash||'').replace('#',''); if(TABS.some(function(t){return t.key===h;})) cur=h; }catch(e){}
     function show(){
@@ -826,11 +840,17 @@
         var so=(String(t.lenh||'').match(/hieukenh-(\d)/)||[])[1];
         var b=el('button','kvit'+(t.key===cur?' on':''),'<span class="n">'+t.ic+'</span><span>'+esc(t.ten)+'</span>'+(so?'<span class="s" title="Lệnh '+so+' trong Claude">'+so+'</span>':'')); b.type='button';
         b.onclick=function(){ cur=t.key; try{ history.replaceState(null,'','#'+cur); }catch(e){} dong(); show(); try{ window.scrollTo(0,0); }catch(e){} }; tabsEl.appendChild(b); });
-      var tc=TABS.filter(function(x){return x.key===cur;})[0]; menuBt.innerHTML='☰ &nbsp;'+tc.ic+' '+esc(tc.ten)+'<span style="float:right;font-weight:600;opacity:.85">Menu</span>';
+      var tc=TABS.filter(function(x){return x.key===cur;})[0]; menuBt.innerHTML='☰ &nbsp;'+tc.ic+' '+esc(tc.ten);
+      // thanh tab dưới đáy: 4 mục hằng ngày có trong danh sách + "Thêm"
+      barEl.innerHTML=''; var CHINH=['hom-nay','lich','duyet-dang','binh-luan'], SHORT={'hom-nay':'Hôm nay','lich':'Lịch','duyet-dang':'Đăng','binh-luan':'Bình luận'}, conLai=false;
+      CHINH.forEach(function(k){ var tt=TABS.filter(function(x){return x.key===k;})[0]; if(!tt) return;
+        var b=el('button',k===cur?'on':'','<i>'+tt.ic+'</i><span>'+SHORT[k]+'</span>'); b.type='button';
+        b.onclick=function(){ cur=k; try{ history.replaceState(null,'','#'+cur); }catch(e){} dong(); show(); try{ window.scrollTo(0,0); }catch(e){} }; barEl.appendChild(b); });
+      var trongBar=CHINH.indexOf(cur)>=0, mb=el('button',trongBar?'':'on','<i>☰</i><span>Thêm</span>'); mb.type='button'; mb.onclick=moNgan; barEl.appendChild(mb);
       body.innerHTML=''; var t=TABS.filter(function(x){return x.key===cur;})[0], p=pages[t.src||cur];
       if(t.tinh){ try{ RENDER[cur](body); }catch(e){ if(window.console) console.error(e); } return; }
       if(!p||!p.data){ body.appendChild(el('div','kvcard kvempty','<b>Chưa có dữ liệu cho mục này.</b><br>Trong Claude, chạy lệnh <code>'+esc(t.lenh)+'</code>, bảng sẽ tự cập nhật ở đây.')); return; }
-      if(CTX.demo&&DEMO_NOTE[cur]) body.appendChild(el('div','','<div style="margin:0 0 16px"><div style="display:inline-block;background:#111827;color:#FDE68A;font-size:13.5px;font-weight:800;letter-spacing:.06em;padding:6px 14px;border-radius:12px 12px 0 0">⭐ ĐIỂM ĐẶC BIỆT CỦA MỤC NÀY</div><div style="background:linear-gradient(135deg,#FFEDD5,#FEF3C7);border:3px solid #EA580C;border-radius:0 16px 16px 16px;padding:16px 18px;font-size:18px;line-height:1.55;color:#111827;font-weight:600;box-shadow:0 10px 26px rgba(234,88,12,.28)">'+DEMO_NOTE[cur]+'</div></div>'));
+      if(CTX.demo&&DEMO_NOTE[cur]) body.appendChild(el('div','','<div style="margin:0 0 16px"><div style="display:inline-block;background:#111827;color:#FDE68A;font-size:13.5px;font-weight:800;letter-spacing:.06em;padding:6px 14px;border-radius:12px 12px 0 0">⭐ ĐIỂM ĐẶC BIỆT CỦA MỤC NÀY</div><div style="background:linear-gradient(135deg,#FFEDD5,#FEF3C7);border:3px solid #EA580C;border-radius:0 16px 16px 16px;padding:12px 16px;font-size:16.5px;line-height:1.5;color:#111827;font-weight:600;box-shadow:0 10px 26px rgba(234,88,12,.28)">'+DEMO_NOTE[cur]+'</div></div>'));
       body.appendChild(el('div','kvmo','Cập nhật lần cuối: '+esc(ago(p.updated_at))));
       try{ RENDER[cur](body, p.data); }catch(e){ body.appendChild(el('div','kvcard kvempty','Không hiển thị được dữ liệu của mục này. Chạy lại lệnh <code>'+esc(t.lenh)+'</code>.')); if(window.console) console.error(e); }
     }

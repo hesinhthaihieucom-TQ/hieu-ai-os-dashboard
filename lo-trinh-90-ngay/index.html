@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>(function(){var m=location.pathname.match(/^(.*?\/(?:lotrinh90ngay|lo-trinh-90-ngay)\/)/);var b=m?m[1]:"/";window.LT_BASE=b;window.LT_SLUG=(location.pathname.slice(b.length).split("/")[0]||"").toLowerCase().replace(/[^a-z0-9-]/g,"");if(window.LT_SLUG==="index-html"||window.LT_SLUG==="index")window.LT_SLUG="";document.write('<base href="'+b+'">');})();</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script>if(window.LT_SLUG==="tu-quynh")document.documentElement.className+=" demo-boot";</script>
 <style>.demo-boot #authwrap{display:none!important}</style>
 <meta property="og:type" content="website">
@@ -914,7 +914,7 @@ body{ background:#F9FAFB; }
     var host = $('kit'); host.classList.remove('hide');
     var go = function(){ window.KitView.render(host, d, { logout:function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); } }); };
     if(window.KitView){ go(); return; }
-    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261204i1'; sc.onload = go;
+    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261204k2'; sc.onload = go;
     sc.onerror = function(){ showLock('Chưa tải được', 'Không tải được trang bảng. Bạn tải lại trang giúp mình.'); };
     document.head.appendChild(sc);
   }
