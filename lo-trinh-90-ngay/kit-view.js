@@ -56,6 +56,8 @@
   '#kit .kvseg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(17,24,39,.14)}'+
   '#kit .kvh{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:space-between}'+
   '#kit .kvh h1{font-size:28px;line-height:1.15;font-weight:800}#kit .kvh h1 em{font-style:normal;color:var(--brand)}'+
+  '#kit .kvbrand{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;letter-spacing:.04em;color:#9A3412;margin:0 0 8px}#kit .kvbrand a{color:#EA580C;font-weight:800;text-decoration:none;letter-spacing:0}#kit .kvb-dot{width:9px;height:9px;border-radius:50%;background:#EA580C;display:inline-block}'+
+  '#kit .kvfoot{margin:28px 0 8px;padding:18px 16px;border-radius:16px;background:#111827;color:#fff;text-align:center}#kit .kvf-h{font-size:17px}#kit .kvf-h b{color:#FDBA74}#kit .kvf-s{font-size:14.5px;color:#D1D5DB;margin-top:2px;line-height:1.5}#kit .kvf-l{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}#kit .kvf-l a{background:#EA580C;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 14px;border-radius:999px}'+
   '#kit .kvx{font:inherit;font-weight:700;font-size:14px;background:#fff;border:1px solid var(--line);color:#9A3412;border-radius:999px;padding:5px 14px;cursor:pointer}'+
   '#kit .kvsub{color:var(--mute);font-size:14.5px;margin:4px 0 10px}'+
   '#kit .kvtabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}'+
@@ -792,6 +794,8 @@
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
     var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={demo:!!(d&&d.demo),pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
     // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
+    // Nhận diện thương hiệu luôn có mặt (Quỳnh 04/12): dải đầu trang + chân trang liên hệ ở mọi trang Lộ trình, cả bản xem thử
+    host.appendChild(el('div','kvbrand','<span class="kvb-dot"></span><b>HỆ SINH THÁI HIỂU</b> <span>·</span> <a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Tú Quỳnh</a>'));
     var head=el('div','kvh','<h1>'+(CTX.demo?'Trang xem thử: kênh của':'Xây Kênh Viral Tự Động <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
@@ -801,8 +805,17 @@
       +'<div style="font-size:15.5px;line-height:1.65">👤 <b>Hồ sơ kênh</b>: AI chọn ngách, tìm kênh &amp; bài viral để học<br>📅 <b>Lịch đăng tuần</b>: xếp theo công thức của bài viral, không xếp bừa<br>📝 <b>Bài hôm nay</b>: AI viết lại bài viral theo giọng bạn, tự gắn link affiliate<br>📤 <b>Đăng tự động</b>: lên Facebook, Fanpage, TikTok, YouTube<br>💬 <b>Bình luận</b>: AI lọc người hỏi mua và trả lời<br>📊 <b>Báo cáo tuần</b>: biết bài nào thắng, tuần sau làm gì</div>'
       +'<p style="margin:10px 0 0;font-size:15px">👉 Bấm từng mục ở menu bên trái, mỗi mục có ô <b>“Điểm đặc biệt”</b> giải thích. <b>Chỉ xem, không sửa được.</b> <a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/" style="font-weight:800">Xem giá & đăng ký ↗</a> · <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi qua Zalo ↗</a></p>'));
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong Hệ Thống Xây Kênh Tự Động cập nhật sau mỗi lần bạn chạy lệnh.'));
+    // Gợi ý cài lên màn hình chính điện thoại (PWA, manifest.json + sw.js cùng thư mục). Ẩn nếu đã mở dạng app hoặc khách đã bấm Đã hiểu.
+    try{
+      var daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone, daDong=localStorage.getItem('kv-pwa-hint')==='1';
+      if(!CTX.demo&&!daApp&&!daDong){
+        var pw=el('div','kvcard','<b style="font-size:17px">📱 Dùng như app trên điện thoại</b><div style="font-size:15.5px;line-height:1.6;margin-top:4px"><b>iPhone:</b> mở trang này bằng <b>Safari</b>, bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên), chọn <b>“Thêm vào Màn hình chính”</b>.<br><b>Android:</b> mở bằng <b>Chrome</b>, bấm dấu <b>⋮</b>, chọn <b>“Cài đặt ứng dụng”</b>.<br>Xong là có biểu tượng <b>Hệ Thống Xây Kênh</b> ngoài màn hình, bấm vào là mở toàn màn hình như app.</div>');
+        var bt=el('button','kvx','Đã hiểu, ẩn đi'); bt.type='button'; bt.style.marginTop='8px'; bt.onclick=function(){ try{ localStorage.setItem('kv-pwa-hint','1'); }catch(e){} pw.remove(); }; pw.appendChild(bt); host.appendChild(pw);
+      }
+    }catch(e){}
     var menuBt=el('button','kvmenu'); menuBt.type='button'; host.appendChild(menuBt);
     var lay=el('div','kvlay'), tabsEl=el('nav','kvside'), ov=el('div','kvov'), body=el('div'); body.style.minWidth='0'; lay.appendChild(tabsEl); lay.appendChild(body); host.appendChild(lay); host.appendChild(ov);
+    host.appendChild(el('div','kvfoot','<div class="kvf-h"><b>Tú Quỳnh</b> · Founder | Hiểu Hạnh</div><div class="kvf-s">Hệ Sinh Thái HIỂU: Sức khỏe – Tâm thức – Tài chính – Xây kênh</div><div class="kvf-l"><a href="https://zalo.me/0866849193" target="_blank" rel="noopener">💬 Zalo 0866 849 193</a><a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@hieudehanhphuc_tuquynh" target="_blank" rel="noopener">TikTok</a><a href="mailto:Ruby.tuquynh911@gmail.com">Email</a></div><div class="kvf-s" style="margin-top:6px">Cần hỗ trợ, nhắn Zalo, mình trả lời ngay.</div>'));
     function dong(){ tabsEl.classList.remove('mo'); ov.classList.remove('mo'); }
     menuBt.onclick=function(){ tabsEl.classList.add('mo'); ov.classList.add('mo'); }; ov.onclick=dong;
     var first=TABS.filter(function(t){return !t.tinh&&pages[t.src||t.key];})[0]||TABS[0]; var cur=(first||TABS[0]).key;

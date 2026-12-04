@@ -19,6 +19,7 @@ function kitEmailHtml(name, email, amount, esc) {
       ${step(3, 'Mở bằng ứng dụng <b>Claude</b> trên máy tính, làm theo hướng dẫn cài (khoảng 15 phút, chỉ làm 1 lần).')}
       ${step(4, 'Chạy lần lượt các lệnh 1, 2, 3… Hệ thống sẽ <b>chọn ngách, tìm kênh viral, viết bài và lên lịch</b> cho bạn. Kết quả hiện thành bảng ngay trên trang của bạn.')}
     </table>
+    <div style="border:1px dashed #EA580C;border-radius:12px;padding:12px 16px;margin-top:18px;font-size:15px;">📱 <b>Mẹo:</b> mở trang của bạn trên điện thoại rồi bấm <b>“Thêm vào Màn hình chính”</b> (iPhone: nút Chia sẻ trong Safari; Android: dấu ⋮ trong Chrome). Bạn sẽ có biểu tượng <b>Hệ Thống Xây Kênh</b> như một app, mở ra xem bài hôm nay chỉ một chạm.</div>
     <div style="background:#FFF7ED;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px;">
       <b>Lưu ý:</b> hệ thống chạy trên <b>máy tính</b> (Mac hoặc Windows) và cần <b>Claude gói Pro</b> (bạn đăng ký riêng với Claude).
     </div>
