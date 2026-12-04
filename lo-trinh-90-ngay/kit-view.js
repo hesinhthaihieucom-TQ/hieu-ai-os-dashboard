@@ -166,6 +166,7 @@
   '@media(min-width:861px){#kit .kvlay{gap:32px}#kit .kvhome{gap:14px}#kit .kvh1{padding:16px 18px}#kit .kvh1 b{font-size:30px}}';
   CSS += '#kit .kvtg{display:block;width:100%;margin:8px 0 0;font:inherit;font-weight:800;font-size:14.5px;color:var(--brand);background:#FFF7ED;border:1px dashed #FDBA74;border-radius:10px;padding:8px;cursor:pointer}#kit .kvdt{margin-top:10px}#kit.kvdark .kvtg{background:#2A1F14;border-color:#7C2D12}'+
   '#kit .kvdemo{margin:4px 0 8px}@media(max-width:860px){#kit .kvd-b{display:none}#kit .kvdemo{padding:9px 14px}#kit .kvd-t{font-size:14.5px}}';
+  CSS += '#kit .kvnoti{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#FFF7ED;border:1px dashed #FDBA74;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:15px;font-weight:600}#kit.kvdark .kvnoti{background:#2A1F14;border-color:#7C2D12}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -622,6 +623,21 @@
           '<div class="kvh1"><span>Bình luận chờ</span><b>'+bl+'</b><small>'+(bl?'vào mục Bình luận duyệt':'không có')+'</small></div>'+
           '<div class="kvh1 kvfire"><span>Chuỗi ngày đăng</span><b>🔥 '+ch+'</b><small>'+(ch?'ngày liền':'tick bài đầu tiên để bắt đầu')+'</small></div>'; };
       sumKey();
+      // Nút bật nhắc giờ đăng (Quỳnh 04/12): Web Push dùng lại hạ tầng có sẵn (api/push-subscribe, app 'hieukenh'). Trên iPhone chỉ chạy khi đã "Thêm vào Màn hình chính".
+      if(!CTX.demo){ var nb=el('div','kvnoti'); root.insertBefore(nb,h2Hom);
+        var VK='BNTlCve7JFY6nki3SBjlPAQVsmOD68oTIvSDMP1VkNe-jWtCPQuPUY4xz2SisvwpU3IWo_ciiGTMxoLJq42QzkE', base=(window.LT_BASE||'/lotrinh90ngay/');
+        var u8=function(b){ var p='='.repeat((4-b.length%4)%4), r=(b+p).replace(/-/g,'+').replace(/_/g,'/'), raw=atob(r), a=new Uint8Array(raw.length); for(var i=0;i<raw.length;i++) a[i]=raw.charCodeAt(i); return a; };
+        var post=function(path,body){ return fetch(base+'api/'+path,{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+sbToken()},body:JSON.stringify(body)}).then(function(r){ if(!r.ok) throw new Error('Chưa lưu được, thử lại.'); }); };
+        var ve=function(on,msg){ var ok=!!(window.PushManager&&navigator.serviceWorker&&window.Notification);
+          if(!ok){ nb.innerHTML='<span>🔔 Muốn được nhắc giờ đăng? Cài app lên màn hình chính trước (hướng dẫn ở đầu trang), rồi mở app và bật nhắc.</span>'; return; }
+          nb.innerHTML='<span>🔔 '+(msg||(on?'Đã bật nhắc giờ đăng trên máy này.':'Nhắc mình khi sắp đến giờ đăng bài.'))+'</span><button type="button" class="kvx">'+(on?'Tắt':'Bật nhắc')+'</button>';
+          nb.querySelector('button').onclick=function(){ var bt=this; bt.disabled=true;
+            (on?navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription().then(function(sub){ if(!sub) return; return post('push-unsubscribe',{endpoint:sub.endpoint}).then(function(){ return sub.unsubscribe(); }); }); }).then(function(){ ve(false); })
+              :Notification.requestPermission().then(function(pm){ if(pm!=='granted') throw new Error('Bạn chưa cho phép thông báo. Vào cài đặt điện thoại để bật lại.'); return navigator.serviceWorker.ready; })
+                .then(function(reg){ return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VK)}); })
+                .then(function(sub){ var j=sub.toJSON(); j.app='hieukenh'; return post('push-subscribe',j); }).then(function(){ ve(true); }))
+            .catch(function(e){ ve(on,(e&&e.message)||'Chưa bật được, thử lại.'); }); }; };
+        if(window.PushManager&&navigator.serviceWorker&&window.Notification){ navigator.serviceWorker.ready.then(function(reg){ return reg.pushManager.getSubscription(); }).then(function(sub){ ve(!!sub); },function(){ ve(false); }); } else ve(false); }
     }
     list.forEach(function(g){
       var pk=DC.filter(function(x){ return x.ngay===today&&x.gio===g; })[0], b=baiHom.filter(function(x){ return x.gio===g; })[0], x=pk||b, m=(b&&typeof b.mau==='object'&&b.mau)||{}, ds=(b&&b.diem)||{};
