@@ -9,17 +9,18 @@
     { ic:'🚀', nhom:'Bắt đầu', key:'bat-dau',    ten:'Bắt đầu', tinh:true },
     { ic:'🧰', nhom:'Bắt đầu', key:'cong-cu',    ten:'Bộ công cụ', tinh:true },
     { ic:'👤', nhom:'Làm 1 lần đầu', key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
-    { ic:'📅', nhom:'Làm 1 lần đầu', key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
     { ic:'🔗', nhom:'Làm 1 lần đầu', key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
     { ic:'📝', nhom:'Mỗi ngày', key:'hom-nay',    ten:'Bài hôm nay',    lenh:'/hieukenh-4-hom-nay' },
     // Đổi tên 04/12 (Quỳnh): "Đăng tự động", chia 4 mục Facebook cá nhân / Fanpage / TikTok / YouTube. Khoá bảng giữ 'duyet-dang'
     // để dữ liệu và lệnh 7 của học viên cũ không phải đổi.
     { ic:'📤', nhom:'Mỗi ngày', key:'duyet-dang', ten:'Đăng tự động',   lenh:'/hieukenh-5-dang-va-tuong-tac' },
     { ic:'💬', nhom:'Mỗi ngày', key:'binh-luan',  ten:'Bình luận', src:'duyet-dang', lenh:'/hieukenh-7-binh-luan' },
+    // Lịch KHÔNG phải làm 1 lần (Quỳnh 04/12): lệnh 2 lập lịch lần đầu, rồi mỗi tuần lệnh 6 làm lịch tuần sau, chạy mãi không giới hạn tuần
+    { ic:'📅', nhom:'Mỗi tuần', key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
     { ic:'📊', nhom:'Mỗi tuần', key:'tuan',       ten:'Báo cáo tuần',   lenh:'/hieukenh-6-tuan' }
   ];
   // Mỗi mục dùng để làm gì, 1 dòng ngắn dưới tên mục trong menu (Quỳnh 04/12: học viên không phân biệt được các mục)
-  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Tuần này đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
+  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Mỗi tuần đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 
@@ -190,7 +191,7 @@
   // Bản xem thử: mỗi mục nói rõ điểm đặc biệt, vì khách nhìn tên mục dễ tưởng chỉ là bảng thường (Quỳnh 04/12: "lịch đăng tuần không chỉ xếp lịch")
   var DEMO_NOTE={
     'ho-so':'<b>AI chọn ngách và tìm kênh viral</b> cùng ngách để học, bạn không phải tự mò.',
-    'lich':'<b>Không chỉ xếp lịch.</b> AI tìm bài viral, rút công thức rồi mới xếp 13 tuần và giờ vàng.',
+    'lich':'<b>Không chỉ xếp lịch.</b> AI tìm bài viral, rút công thức rồi xếp lịch từng tuần, mỗi tuần làm mới theo kết quả thật.',
     'hom-nay':'<b>Bài viết sẵn mỗi sáng</b>, đúng giọng bạn, có link affiliate và cách làm từng dạng.',
     'duyet-dang':'<b>Duyệt xong AI đăng</b> lên Facebook, Fanpage, TikTok, YouTube, hẹn giờ.',
     'binh-luan':'<b>AI trả lời bình luận</b>, lọc người hỏi mua, chỉ ẩn khi bạn đồng ý.',
@@ -782,9 +783,9 @@
       var c=r.querySelector('.kvbdcau'); if(c){ var t=el('div','lkx'); t.style.display='block'; t.style.margin='8px 0 6px'; t.textContent=CAU; var bt=el('button','hnbtn','📋 Chép câu cài đặt'); bt.type='button'; bt.onclick=function(){ copyBtn(bt,CAU,t); }; c.appendChild(t); c.appendChild(bt); }
       ls.appendChild(r); });
     root.appendChild(ls);
-    var L=[['Làm 1 lần đầu',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm ngách, 12 kênh nên theo dõi và giờ đăng riêng.','Hồ sơ kênh'],['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng theo tuần kèm giờ vàng.','Lịch đăng tuần'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời']]],
+    var L=[['Làm 1 lần đầu',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm ngách, 12 kênh nên theo dõi và giờ đăng riêng.','Hồ sơ kênh'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời']]],
       ['Mỗi ngày',[['/hieukenh-4-hom-nay','Bài cần đăng hôm nay, viết sẵn theo bài viral cùng chủ đề.','Bài hôm nay'],['/hieukenh-5-dang-va-tuong-tac','Claude đăng lên Facebook cá nhân, Fanpage, TikTok, YouTube theo cài đặt của bạn.','Đăng tự động'],['/hieukenh-7-binh-luan','Soạn trả lời bình luận, lọc người hỏi mua.','Bình luận']]],
-      ['Mỗi tuần',[['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh lịch và giờ đăng.','Báo cáo tuần']]]];
+      ['Mỗi tuần',[['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng kèm giờ vàng. Làm lần đầu, sau đó mỗi tuần lệnh 6 làm lịch tuần tiếp theo.','Lịch đăng tuần'],['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh lịch và giờ đăng.','Báo cáo tuần']]]];
     root.appendChild(el('h3','', 'Sau khi cài: gõ lệnh theo thứ tự này')); root.lastChild.style.cssText='margin:22px 0 4px;font-size:18px';
     root.appendChild(el('p','kvmo','Gõ <b>/hieukenh</b> trong Claude để thấy menu. Mỗi lệnh xong, kết quả tự hiện ở tab tương ứng trên trang này.'));
     L.forEach(function(g){ root.appendChild(el('div','lkg',esc(g[0]))); var l2=el('div','lkls'); g[1].forEach(function(x){ var r=el('div','lkr lkc');

@@ -1,6 +1,6 @@
 {
-  "name": "Hệ Thống Xây Kênh Tự Động",
-  "short_name": "Xây Kênh",
+  "name": "Hiểu Xây Kênh",
+  "short_name": "Hiểu Xây Kênh",
   "description": "Trang riêng của bạn: hôm nay đăng gì, đăng lúc nào, bình luận và báo cáo tuần.",
   "start_url": "./",
   "scope": "./",
