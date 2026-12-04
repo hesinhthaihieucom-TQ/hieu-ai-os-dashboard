@@ -123,34 +123,17 @@
   '@media(max-width:860px) and (display-mode:standalone){#kit{padding-top:calc(8px + env(safe-area-inset-top))}}';
   // Bản WEB (Quỳnh 04/12 "nhìn chuyên nghiệp, đỡ rối mắt, sang hơn, ít chữ"): chỉ áp từ 861px, điện thoại giữ nguyên. Nền ấm nhạt,
   // thẻ phẳng viền mảnh, menu chọn bằng vạch cam thay vì khối cam đặc, bỏ các dòng giải thích phụ.
-  CSS += '#kit .kvtx{display:flex;flex-direction:column;min-width:0}#kit .kvtx small{font-size:12.5px;font-weight:500;color:#A8A29E;line-height:1.3;margin-top:1px}#kit .kvit.on .kvtx small{color:rgba(255,255,255,.85)}';
+  CSS += '#kit .kvtx{display:flex;flex-direction:column;min-width:0}#kit .kvtx small{font-size:12.5px;font-weight:500;color:#78716C;line-height:1.3;margin-top:1px}#kit .kvit.on .kvtx small{color:rgba(255,255,255,.85)}';
   CSS += '@media(min-width:861px){'+
-  'body{background:#FAF7F4}#kit{max-width:1240px;padding:26px 28px 70px}'+
-  '#kit .kvbrand{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#A8A29E;margin:0 0 6px}#kit .kvbrand a{color:#EA580C}'+
-  '#kit .kvh h1{font-size:34px;font-weight:800;letter-spacing:-.01em}'+
-  '#kit .kvdemo{background:#fff;color:#44403C;border:1px solid #EFE7E0;border-left:4px solid #EA580C;border-radius:14px;box-shadow:none;padding:10px 14px 10px 16px;margin:14px 0 4px}'+
-  '#kit .kvd-t{font-size:15px;color:#57534E}#kit .kvd-t b{color:#1C1917}'+
-  '#kit .kvd-b a{background:#EA580C;color:#fff;font-size:14px;padding:8px 18px}#kit .kvd-b a.g{background:#FFF1E6;color:#C2410C}'+
-  '#kit .kvlay{grid-template-columns:230px minmax(0,1fr);gap:40px;margin-top:22px}'+
-  '#kit .kvside{background:transparent;border:0;box-shadow:none;padding:0;top:24px}'+
-  '#kit .kvgr{font-size:11.5px;letter-spacing:.14em;color:#A8A29E;margin:22px 0 6px 12px}#kit .kvgr:first-child{margin-top:0}'+
-  '#kit .kvit{font-size:15px;font-weight:600;color:#57534E;border-radius:10px;padding:10px 12px;gap:11px;border-left:3px solid transparent;border-radius:0 10px 10px 0}'+
-  '#kit .kvit:hover{background:#fff}#kit .kvit.on{background:#fff;color:#C2410C;font-weight:800;border-left-color:#EA580C;box-shadow:0 2px 10px rgba(120,80,40,.07)}'+
-  '#kit .kvit .n{flex:0 0 auto;width:auto;height:auto;background:none;font-size:17px;filter:saturate(.8)}#kit .kvit.on .n{background:none}'+
-  '#kit .kvit .s{background:none;color:#D6D3D1;font-size:12px;padding:0}#kit .kvit.on .s{background:none;color:#FDBA74}#kit .kvit.on .kvtx small{color:#B8793F}'+
-  '#kit .kvnw{margin:0 0 20px!important}#kit .kvnt{display:none!important}'+
-  '#kit .kvnx{background:#FFF8F1!important;border:1px solid #F8DEC8!important;border-left:4px solid #EA580C!important;border-radius:12px!important;box-shadow:none!important;padding:13px 18px!important;font-size:16px!important;font-weight:600!important;color:#44403C!important}'+
-  '#kit .kvnx::before{content:"ĐIỂM ĐẶC BIỆT";display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#EA580C;margin-bottom:3px}'+
-  '#kit .kvmo{display:none}#kit .kvupd{display:block;font-size:12.5px;color:#A8A29E;margin:-6px 0 14px}'+
-  '#kit h2{font-size:19px;font-weight:800;margin:30px 0 12px;color:#1C1917}'+
-  '#kit .kvcard,#kit .kvtw,#kit .kvlay details,#kit .lkls{border:1px solid #EFE7E0;border-radius:16px;box-shadow:none;background:#fff}'+
-  '#kit .kvkpis{grid-template-columns:repeat(4,1fr);gap:14px}#kit .kvkpi{padding:18px 20px}#kit .kvkpi .l{font-size:12px;letter-spacing:.1em;color:#A8A29E}#kit .kvkpi .n{font-size:34px;margin-top:4px}#kit .kvkpi .kvmo{display:block;font-size:13.5px;color:#78716C;margin-top:4px}'+
-  '#kit th{background:#fff;color:#A8A29E;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:1px solid #EFE7E0;padding:12px 16px}'+
-  '#kit td{padding:13px 16px;border-top:1px solid #F5EFE9;font-size:15px}#kit tr:hover td{background:#FFFCF9}'+
-  '#kit .kvlay p.kvsub{display:none}#kit .kvkpi .n{font-size:30px!important;white-space:nowrap}#kit td:first-child{min-width:190px}#kit .kvit{font-size:15.5px;padding:11px 12px}'+
-  '#kit .kvchips{margin:0 0 14px}#kit .kvchip{background:#fff;border-color:#EFE7E0;font-weight:600;font-size:13.5px;color:#57534E}'+
-  '#kit .kvseg{background:#F3EDE7}'+
-  '#kit .kvfoot{background:#1C1917;border-radius:18px;margin-top:40px}'+
+  '#kit{max-width:1240px;padding:22px 24px 70px}'+
+  '#kit .kvh h1{font-size:32px}'+
+  '#kit .kvlay{grid-template-columns:270px minmax(0,1fr);gap:28px}'+
+  '#kit .kvit{font-size:17px;padding:10px 12px}#kit .kvtx small{font-size:13.5px;color:#78716C}#kit .kvit.on .kvtx small{color:rgba(255,255,255,.92)}'+
+  '#kit .kvgr{font-size:13px;color:#57534E}'+
+  '#kit .kvnw{margin:0 0 18px!important}'+
+  '#kit .kvmo{font-size:14.5px;color:#57534E}'+
+  '#kit .kvkpis{grid-template-columns:repeat(4,1fr)}#kit .kvkpi .n{font-size:32px!important;white-space:nowrap}#kit td:first-child{min-width:190px}'+
+  '#kit h2{font-size:22px}'+
   '}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
