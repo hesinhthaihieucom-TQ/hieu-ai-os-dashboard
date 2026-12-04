@@ -136,6 +136,7 @@
   '#kit .kvkpis{grid-template-columns:repeat(4,1fr)}#kit .kvkpi .n{font-size:32px!important;white-space:nowrap}#kit td:first-child{min-width:190px}'+
   '#kit h2{font-size:22px}'+
   '}';
+  CSS += '.kvbuy{position:fixed;right:20px;bottom:22px;z-index:70;background:#EA580C;color:#fff!important;font-weight:800;font-size:16.5px;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:0 10px 26px rgba(234,88,12,.45)}@media(max-width:860px){.kvbuy{left:12px;right:12px;text-align:center;bottom:calc(76px + env(safe-area-inset-bottom));padding:13px 16px}}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -833,6 +834,8 @@
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
+    // Nút nổi luôn thấy khi cuộn (Quỳnh 04/12: trang xem thử phải có đường về ladipage để khách mua), trên điện thoại nằm trên thanh tab dưới
+    if(CTX.demo&&!document.getElementById('kvbuy')){ var by=el('a','kvbuy','Xem giá & đăng ký ›'); by.id='kvbuy'; by.href='https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/'; by.target='_top'; document.body.appendChild(by); }
     if(CTX.demo) host.appendChild(el('div','kvdemo','<div class="kvd-t">👀 <b>Trang thật đang chạy.</b> Chỉ xem, không sửa được.</div><div class="kvd-b"><a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/">Xem giá &amp; đăng ký</a><a class="g" href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener">Hỏi qua Zalo</a></div>'));
     if(!CTX.demo) host.appendChild(el('p','kvsub','Claude tự cập nhật các bảng này sau mỗi lần bạn chạy lệnh.'));
     // Gợi ý cài lên màn hình chính điện thoại (PWA, manifest.json + sw.js cùng thư mục). Ẩn nếu đã mở dạng app hoặc khách đã bấm Đã hiểu.
