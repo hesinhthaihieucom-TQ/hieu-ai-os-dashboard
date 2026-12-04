@@ -54,10 +54,10 @@ function clean(v, depth) {
 // Giữ thêm 3 lối cấp tay cho trường hợp đặc biệt (tặng, đóng bằng cách khác): admin, biến HIEUKENH_EMAILS, cột profiles.hieukenh_access.
 const PAID_RULES = [
   { flag: 'HL11', amounts: [5900000, 7900000, 8900000] },
-  { flag: 'KIT', amounts: [1490000, 1990000] }, // 1.990.000 = giá ladipage xay-kenh/he-thong-tu-dong (2026-12-04); giữ 1.490.000 cho khách đã thấy giá cũ
+  { flag: 'KIT', amounts: [1490000, 1990000, 2990000] }, // 1.990.000 = ưu đãi 24h từ lúc khách mở ladipage xay-kenh/he-thong-tu-dong, hết 24h thành 2.990.000 (Quỳnh chốt 2026-12-04); giữ 1.490.000 cho khách đã thấy giá cũ
 ];
 const KIT_PRICE = 1990000;
-const KIT_AMOUNTS = [1490000, 1990000];
+const KIT_AMOUNTS = [1490000, 1990000, 2990000];
 // trùng PAYMENT_BANK ở nhan-hieu/js/app-shell.js, nhớ đổi cả hai nếu đổi tài khoản
 const PAYMENT_BANK = { ngan_hang: 'VietinBank', so_tai_khoan: '199339288888', ten_tai_khoan: 'LE TU QUYNH' };
 

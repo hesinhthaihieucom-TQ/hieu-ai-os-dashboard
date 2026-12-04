@@ -35,7 +35,7 @@ Một ladipage xong khi **khách lạ vào → hiểu → tin → chuyển kho�
 Header → **Hero** (nỗi đau, H1 kết quả, CTA + dòng giá gạch/ưu đãi, nút phụ xem trang thật, mockup động) → **Người đồng hành** → "việc hệ thống làm thay bạn" (lưới 4–6 ô) → ✕/✓ → **"Chỉ có ở đây" so sánh có hiệu ứng** → **các bước có mockup** (mỗi bước: tên, hình, 1 dòng "Kết quả") → **Xem trang thật** → bằng chứng (ảnh thật) → hợp với ai (chip) → **Giá** (giá gốc gạch → giá ưu đãi to, −%, tiết kiệm, đồng hồ, 3–4 món nhận được) → FAQ ngắn (5 câu) → CTA cuối → footer → thanh CTA dính đáy → **form đăng ký + QR**.
 Class có sẵn: `lp-hero`, `lp-cta`, `lp-price-card`, `lp-countdown`, `lp-signup-card`, `lp-pay-*`, và `k-*` (xem file mẫu: `k-vsx` so sánh động, `k-live` khung xem trước, `k-auto` mockup tự đăng).
 Hiệu ứng: IntersectionObserver + CSS (trượt vào so le, `kPop`, glow, đếm số), luôn có `prefers-reduced-motion`.
-Đồng hồ: mẫu hiện tại dùng cửa sổ 3 ngày lăn, giá không tăng (như lp 1:1). Quy tắc cũ là 60 phút rồi lặng lẽ lên giá; hỏi Quỳnh dùng kiểu nào, đừng tự chọn.
+Đồng hồ (Hệ Thống Xây Kênh Tự Động, Quỳnh chốt 04/12): **ưu đãi 24 giờ tính từ lúc khách MỞ ladipage lần đầu** (mốc cất ở localStorage), hết 24h giá nhảy từ 1.990.000đ lên **2.990.000đ**, các dòng đồng hồ đổi thành "Ưu đãi 24 giờ đã hết", %/tiết kiệm tự tính lại, QR lấy giá tại lúc sinh. Mọi mức giá (cả giá cũ) phải nằm trong `amounts` của `PAID_RULES`/`KIT_AMOUNTS`. Không thêm cơ chế chống lách. Sản phẩm khác: hỏi Quỳnh dùng kiểu nào (24h từ lúc mở, 60 phút, hay đợt 3 ngày cuốn chiếu như lp 1:1).
 
 ## 4. Trang xem thử thật (khi sản phẩm có trang dùng thật)
 Ví dụ `/lotrinh90ngay/tu-quynh/`. Làm để **ai có link cũng xem, không đăng nhập, chỉ đọc**:

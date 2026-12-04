@@ -493,25 +493,44 @@
 
 <script>
 // Đăng ký + thanh toán ngay tại ladipage. Tạo tài khoản qua api/hl11-signup (dùng chung, chỉ tạo user + trả ref_code),
-// QR nội dung "SEVQR KIT <ref_code>" đúng 1.990.000đ — khớp cờ KIT ở api/hieukenh-publish.js (PAID_RULES) nên khách
+// QR nội dung "SEVQR KIT <ref_code>" đúng 1.990.000đ (24h đầu) hoặc 2.990.000đ — khớp cờ KIT ở api/hieukenh-publish.js (PAID_RULES) nên khách
 // tự có quyền vào trang Lộ trình ngay khi tiền về, và api/kit-lp-status.js dò sepay_transactions để hiện link tải.
 // Đường dẫn "../../api/..." vì trang nằm ở /xay-kenh/he-thong-tu-dong/ (vercel.json rewrite /xay-kenh/api/* → /api/*; giữ trong prefix
 // /xay-kenh để Cloudflare Worker proxy khớp route). Mọi ảnh dùng ../img/ cùng lý do.
 (function(){
-  const PROMO = 1990000;
+  const PROMO = 1990000, FULL = 2990000, LIST = 5900000;
   const fmt = n => n.toLocaleString('vi-VN') + 'đ';
-  // Đợt 3 ngày cuốn chiếu (cùng cách xay-nhan-hieu-1-1/lp): đồng hồ chỉ để kích cầu, giá không tự lên khi hết đợt.
-  const ANCHOR_MS = new Date('2026-12-04T00:00:00+07:00').getTime();
-  const CYCLE_MS = 3*24*60*60*1000;
+  // Ưu đãi 24 giờ TÍNH TỪ LÚC KHÁCH MỞ LADIPAGE lần đầu (Quỳnh chốt 04/12): hết 24h nhảy lên 2.990.000đ. Mốc bắt đầu cất trong localStorage
+  // của khách (xoá dữ liệu trình duyệt thì được 24h mới; chị Quỳnh chấp nhận, không thêm cơ chế chống lách). Không lưu được thì tính từ lúc mở trang.
+  const KEY = 'kit_offer_start_v1', DAY_MS = 24*60*60*1000;
+  let start = Date.now();
+  try { const v = Number(localStorage.getItem(KEY)); if (v > 0 && v <= Date.now()) start = v; else localStorage.setItem(KEY, String(start)); } catch(e){}
+  const DEADLINE = start + DAY_MS;
+  const offerOn = () => Date.now() < DEADLINE;
+  const curPrice = () => offerOn() ? PROMO : FULL;
+  function paintPrice(){
+    const p = curPrice();
+    document.querySelectorAll('.kit-price').forEach(el => el.textContent = fmt(p));
+    const pct = Math.round((1 - p/LIST)*100), save = LIST - p;
+    document.querySelectorAll('.lp-price-save').forEach(el => el.innerHTML = '💰 Giảm ' + pct + '%, tiết kiệm <b>' + fmt(save) + '</b>');
+    if (!offerOn()) {
+      document.querySelectorAll('.lp-price-badge').forEach(el => el.textContent = '⌛ Hết ưu đãi 24 giờ');
+      document.querySelectorAll('.lp-price-label-new').forEach(el => el.textContent = 'Giá hiện tại');
+      document.querySelectorAll('.lp-cta-note').forEach(el => { el.innerHTML = el.innerHTML.replace('Hôm nay', 'Hiện tại'); });
+    }
+  }
   function tick(){
-    const idx = Math.max(0, Math.floor((Date.now() - ANCHOR_MS) / CYCLE_MS));
-    const ms = ANCHOR_MS + (idx+1)*CYCLE_MS - Date.now();
-    const t = Math.max(0, Math.floor(ms/1000)), h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = t%60;
+    const left = DEADLINE - Date.now();
+    if (left <= 0) {
+      document.querySelectorAll('.kit-countdown').forEach(el => { const w = el.parentElement; if (w && !w.dataset.done) { w.dataset.done = '1'; w.innerHTML = '⌛ Ưu đãi 24 giờ đã hết. Giá hiện tại <b>' + fmt(FULL) + '</b>'; } });
+      paintPrice(); clearInterval(timer); return;
+    }
+    const t = Math.floor(left/1000), h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = t%60;
     const two = n => (n<10?'0':'')+n;
     document.querySelectorAll('.kit-countdown').forEach(el => el.textContent = two(h)+':'+two(m)+':'+two(s));
   }
-  document.querySelectorAll('.kit-price').forEach(el => el.textContent = fmt(PROMO));
-  tick(); setInterval(tick, 1000);
+  paintPrice();
+  const timer = setInterval(tick, 1000); tick();
 
   // trùng PAYMENT_BANK ở nhan-hieu/js/app-shell.js
   const PAYMENT_BANK = { code:'vietinbank', account:'199339288888', name:'LE TU QUYNH' };
@@ -547,7 +566,7 @@
   function renderPaymentCard(refCode){
     $('lp-signup-form-wrap').hidden = true;
     const wrap = $('lp-payment-wrap'); wrap.hidden = false;
-    const amount = PROMO; // giá tại lúc sinh QR
+    const amount = curPrice(); // giá tại lúc sinh QR (1.990.000đ trong 24h đầu, sau đó 2.990.000đ)
     const memo = 'SEVQR KIT ' + refCode;
     const qr = 'https://img.vietqr.io/image/'+PAYMENT_BANK.code+'-'+PAYMENT_BANK.account+'-compact2.png?amount='+amount+'&addInfo='+encodeURIComponent(memo)+'&accountName='+encodeURIComponent(PAYMENT_BANK.name);
     $('lp-payment-inner').innerHTML =
