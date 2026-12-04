@@ -6,17 +6,17 @@
     // Tên và thứ tự tab đổi 03/12 (Quỳnh): theo đúng thứ tự lệnh 1-7. Tab Bình luận tách khỏi Duyệt & đăng nhưng vẫn đọc
     // chung bảng duyet-dang (các mục tiêu đề "Bình luận: ..."), để khỏi thêm khoá bảng mới phải chạy lại SQL.
     // Tab Bắt đầu luôn có, không cần dữ liệu: hướng dẫn tự cài bộ kit cho người mới mua (Quỳnh 03/12, giống khoá Edit Video AI)
-    { key:'bat-dau',    ten:'🚀 Bắt đầu', tinh:true },
-    { key:'cong-cu',    ten:'🧰 Bộ công cụ', tinh:true },
-    { key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
-    { key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
-    { key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
-    { key:'hom-nay',    ten:'Bài hôm nay',    lenh:'/hieukenh-4-hom-nay' },
+    { ic:'🚀', nhom:'Bắt đầu', key:'bat-dau',    ten:'Bắt đầu', tinh:true },
+    { ic:'🧰', nhom:'Bắt đầu', key:'cong-cu',    ten:'Bộ công cụ', tinh:true },
+    { ic:'👤', nhom:'Làm 1 lần đầu', key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
+    { ic:'📅', nhom:'Làm 1 lần đầu', key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
+    { ic:'🔗', nhom:'Làm 1 lần đầu', key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
+    { ic:'📝', nhom:'Mỗi ngày', key:'hom-nay',    ten:'Bài hôm nay',    lenh:'/hieukenh-4-hom-nay' },
     // Đổi tên 04/12 (Quỳnh): "Đăng tự động", chia 4 mục Facebook cá nhân / Fanpage / TikTok / YouTube. Khoá bảng giữ 'duyet-dang'
     // để dữ liệu và lệnh 7 của học viên cũ không phải đổi.
-    { key:'duyet-dang', ten:'Đăng tự động',   lenh:'/hieukenh-5-dang-va-tuong-tac' },
-    { key:'binh-luan',  ten:'Bình luận', src:'duyet-dang', lenh:'/hieukenh-7-binh-luan' },
-    { key:'tuan',       ten:'Báo cáo tuần',   lenh:'/hieukenh-6-tuan' }
+    { ic:'📤', nhom:'Mỗi ngày', key:'duyet-dang', ten:'Đăng tự động',   lenh:'/hieukenh-5-dang-va-tuong-tac' },
+    { ic:'💬', nhom:'Mỗi ngày', key:'binh-luan',  ten:'Bình luận', src:'duyet-dang', lenh:'/hieukenh-7-binh-luan' },
+    { ic:'📊', nhom:'Mỗi tuần', key:'tuan',       ten:'Báo cáo tuần',   lenh:'/hieukenh-6-tuan' }
   ];
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
@@ -36,7 +36,24 @@
     return esc(v);
   }
 
-  var CSS = '#kit{max-width:1100px;margin:0 auto;padding:18px 14px 60px;color:var(--ink)}'+
+  var CSS = '#kit{max-width:1320px;margin:0 auto;padding:18px 14px 60px;color:var(--ink)}'+
+  /* Menu dọc như app Xây Nhân Hiệu (Quỳnh 04/12): nhóm theo lúc làm, số = số lệnh trong Claude. Điện thoại thành ngăn kéo bấm ☰ */
+  '#kit .kvlay{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start;margin-top:12px}'+
+  '#kit .kvside{position:sticky;top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 8px 12px;box-shadow:0 4px 18px rgba(17,24,39,.06);max-height:calc(100vh - 24px);overflow-y:auto}'+
+  '#kit .kvgr{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:14px 12px 4px}#kit .kvgr:first-child{margin-top:6px}'+
+  '#kit .kvit{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;font-size:15.5px;font-weight:600;color:var(--ink);background:none;border:0;border-radius:11px;padding:9px 10px;cursor:pointer;line-height:1.25}'+
+  '#kit .kvit:hover{background:rgba(234,88,12,.08)}#kit .kvit.on{background:var(--brand);color:#fff;font-weight:800}'+
+  '#kit .kvit .n{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#FFEDD5;font-size:15px}#kit .kvit.on .n{background:#fff}'+
+  '#kit .kvit .s{margin-left:auto;font-size:12px;font-weight:800;color:var(--mute);background:#F3F4F6;border-radius:6px;padding:1px 6px}#kit .kvit.on .s{background:rgba(255,255,255,.25);color:#fff}'+
+  '#kit .kvmenu{display:none;position:sticky;top:0;z-index:40;width:100%;margin:10px 0 0;font:inherit;font-size:16px;font-weight:800;color:#fff;background:var(--brand);border:0;border-radius:12px;padding:11px 14px;text-align:left;cursor:pointer;box-shadow:0 4px 14px rgba(234,88,12,.25)}'+
+  '#kit .kvov{display:none}'+
+  '@media(max-width:860px){#kit .kvlay{grid-template-columns:1fr;gap:0}#kit .kvmenu{display:block}'+
+  '#kit .kvside{position:fixed;top:0;left:0;bottom:0;width:282px;max-height:none;border-radius:0 16px 16px 0;z-index:61;transform:translateX(-105%);transition:transform .22s}#kit .kvside.mo{transform:none}'+
+  '#kit .kvov.mo{display:block;position:fixed;inset:0;background:rgba(17,24,39,.4);z-index:60}}'+
+  /* mục con trong 1 tab (4 nền tảng của Đăng tự động): kiểu nút gạt, khác hẳn menu chính cho khỏi lẫn */
+  '#kit .kvseg{display:flex;flex-wrap:wrap;gap:4px;background:#F3F4F6;border-radius:13px;padding:4px;margin:4px 0 12px}'+
+  '#kit .kvseg button{flex:1 1 140px;font:inherit;font-size:15px;font-weight:700;color:#4B5563;background:none;border:0;border-radius:10px;padding:9px 12px;cursor:pointer}'+
+  '#kit .kvseg button.on{background:#fff;color:var(--brand);box-shadow:0 1px 4px rgba(17,24,39,.14)}'+
   '#kit .kvh{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:space-between}'+
   '#kit .kvh h1{font-size:28px;line-height:1.15;font-weight:800}#kit .kvh h1 em{font-style:normal;color:var(--brand)}'+
   '#kit .kvx{font:inherit;font-weight:700;font-size:14px;background:#fff;border:1px solid var(--line);color:#9A3412;border-radius:999px;padding:5px 14px;cursor:pointer}'+
@@ -569,7 +586,7 @@
   function laBL(m){ return /^Bình luận/i.test(m.tieu||''); }
   // 4 mục con của tab Đăng tự động. Mục cũ chưa có `nen` là bài Facebook cá nhân (bảng của học viên đẩy trước 04/12).
   var NEN=[
-    {k:'fb',ten:'📘 Facebook cá nhân',noi:'Facebook',mo:'Bài ở tab Bài hôm nay. Bấm ✓ Duyệt hoặc ✗ Bỏ ở từng bài; Claude chỉ đăng bài Đã duyệt, kèm ảnh/video bạn tải lên ở tab Bài hôm nay. Trang cá nhân không hẹn giờ được nên Claude đăng theo đợt, tối đa 3 bài một đợt.'},
+    {k:'fb',ten:'📘 FB cá nhân',noi:'Facebook',mo:'Bài ở tab Bài hôm nay. Bấm ✓ Duyệt hoặc ✗ Bỏ ở từng bài; Claude chỉ đăng bài Đã duyệt, kèm ảnh/video bạn tải lên ở tab Bài hôm nay. Trang cá nhân không hẹn giờ được nên Claude đăng theo đợt, tối đa 3 bài một đợt.'},
     {k:'fanpage',ten:'🏳️ Fanpage',noi:'Fanpage',mo:'Claude hẹn giờ bài trên Fanpage bằng Meta Business Suite (Lên lịch), cả lô một lần. Bài lấy từ bài hôm nay hoặc đăng lại bài trang cá nhân đã chạy tốt, theo cài đặt dưới đây.'},
     {k:'tiktok',ten:'🎵 TikTok',noi:'TikTok',mo:'Claude đăng lại Reel đã lên Facebook sang TikTok: kiểm tra video đã có trên TikTok chưa, tải video, viết mô tả và hashtag riêng cho TikTok, rồi hẹn giờ trong TikTok Studio.'},
     {k:'youtube',ten:'▶️ YouTube',noi:'YouTube',mo:'Claude đăng lại Reel đã lên Facebook sang YouTube Shorts: kiểm tra trùng, tải video, viết tiêu đề hấp dẫn, mô tả chuẩn tìm kiếm, hashtag, chọn ảnh bìa, rồi hẹn giờ trong YouTube Studio. Video dài trên 3 phút không đăng Shorts, để riêng chờ dựng thành video ngang.'}
@@ -622,9 +639,9 @@
     root.appendChild(c); }
   function renderDuyet(bl){ return function(root, D){
     if(!bl){
-      var tat=(D.muc||[]).filter(function(m){ return !laBL(m); }), bar=el('div','kvtabs'); bar.style.margin='4px 0 10px';
+      var tat=(D.muc||[]).filter(function(m){ return !laBL(m); }), bar=el('div','kvseg');
       NEN.forEach(function(n){ var dem=tat.filter(function(m){ return nenCua(m)===n.k&&m.loai==='bang'; }).reduce(function(s,m){ return s+(m.hang||[]).filter(function(r){ return /Chờ duyệt/i.test(txt(r.tt)||''); }).length; },0);
-        var b=el('button','kvtab'+(n.k===nenCur?' on':''),esc(n.ten)+(dem?' <span class="kvb warn">'+dem+'</span>':'')); b.type='button'; b.style.fontSize='14px'; b.onclick=function(){ nenCur=n.k; if(CTX.go) CTX.go('duyet-dang'); }; bar.appendChild(b); });
+        var b=el('button',n.k===nenCur?'on':'',esc(n.ten)+(dem?' <span class="kvb warn">'+dem+'</span>':'')); b.type='button'; b.onclick=function(){ nenCur=n.k; if(CTX.go) CTX.go('duyet-dang'); }; bar.appendChild(b); });
       root.appendChild(bar);
       var n=NEN.filter(function(x){ return x.k===nenCur; })[0]||NEN[0], mn=tat.filter(function(m){ return nenCua(m)===n.k; });
       root.appendChild(el('p','kvmo',esc(n.mo)));
@@ -768,11 +785,19 @@
     var head=el('div','kvh','<h1>Xây Kênh Viral Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     var out=el('button','kvx','Thoát'); out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong bộ kit Hiểu để Xây Kênh cập nhật sau mỗi lần bạn chạy lệnh.'));
-    var tabsEl=el('div','kvtabs'), body=el('div'); host.appendChild(tabsEl); host.appendChild(body);
+    var menuBt=el('button','kvmenu'); menuBt.type='button'; host.appendChild(menuBt);
+    var lay=el('div','kvlay'), tabsEl=el('nav','kvside'), ov=el('div','kvov'), body=el('div'); body.style.minWidth='0'; lay.appendChild(tabsEl); lay.appendChild(body); host.appendChild(lay); host.appendChild(ov);
+    function dong(){ tabsEl.classList.remove('mo'); ov.classList.remove('mo'); }
+    menuBt.onclick=function(){ tabsEl.classList.add('mo'); ov.classList.add('mo'); }; ov.onclick=dong;
     var first=TABS.filter(function(t){return !t.tinh&&pages[t.src||t.key];})[0]||TABS[0]; var cur=(first||TABS[0]).key;
     try{ var h=(location.hash||'').replace('#',''); if(TABS.some(function(t){return t.key===h;})) cur=h; }catch(e){}
     function show(){
-      tabsEl.innerHTML=''; TABS.forEach(function(t){ var b=el('button','kvtab'+(t.key===cur?' on':''),esc(t.ten)); b.type='button'; b.onclick=function(){ cur=t.key; try{ history.replaceState(null,'','#'+cur); }catch(e){} show(); }; tabsEl.appendChild(b); });
+      tabsEl.innerHTML=''; var nhomTruoc='';
+      TABS.forEach(function(t){ if(t.nhom!==nhomTruoc){ tabsEl.appendChild(el('div','kvgr',esc(t.nhom))); nhomTruoc=t.nhom; }
+        var so=(String(t.lenh||'').match(/hieukenh-(\d)/)||[])[1];
+        var b=el('button','kvit'+(t.key===cur?' on':''),'<span class="n">'+t.ic+'</span><span>'+esc(t.ten)+'</span>'+(so?'<span class="s" title="Lệnh '+so+' trong Claude">'+so+'</span>':'')); b.type='button';
+        b.onclick=function(){ cur=t.key; try{ history.replaceState(null,'','#'+cur); }catch(e){} dong(); show(); try{ window.scrollTo(0,0); }catch(e){} }; tabsEl.appendChild(b); });
+      var tc=TABS.filter(function(x){return x.key===cur;})[0]; menuBt.innerHTML='☰ &nbsp;'+tc.ic+' '+esc(tc.ten)+'<span style="float:right;font-weight:600;opacity:.85">Menu</span>';
       body.innerHTML=''; var t=TABS.filter(function(x){return x.key===cur;})[0], p=pages[t.src||cur];
       if(t.tinh){ try{ RENDER[cur](body); }catch(e){ if(window.console) console.error(e); } return; }
       if(!p||!p.data){ body.appendChild(el('div','kvcard kvempty','<b>Chưa có dữ liệu cho mục này.</b><br>Trong Claude, chạy lệnh <code>'+esc(t.lenh)+'</code>, bảng sẽ tự cập nhật ở đây.')); return; }
