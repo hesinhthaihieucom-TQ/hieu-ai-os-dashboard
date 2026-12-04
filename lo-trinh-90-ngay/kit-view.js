@@ -137,6 +137,20 @@
   '#kit h2{font-size:22px}'+
   '}';
   CSS += '.kvbuy{position:fixed;right:20px;bottom:22px;z-index:70;background:#EA580C;color:#fff!important;font-weight:800;font-size:16.5px;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:0 10px 26px rgba(234,88,12,.45)}@media(max-width:860px){.kvbuy{left:12px;right:12px;text-align:center;bottom:calc(76px + env(safe-area-inset-bottom));padding:13px 16px}}';
+  // Thẻ tóm tắt Hôm nay, biểu đồ cột, chế độ tối (Quỳnh 04/12)
+  CSS += '#kit .kvhome{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 16px}#kit .kvh1{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}'+
+  '#kit .kvh1 span{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}#kit .kvh1 b{font-size:26px;line-height:1.15;color:var(--brand);font-weight:800}#kit .kvh1 small{font-size:13px;color:var(--mute);line-height:1.3}'+
+  '#kit .kvfire{background:linear-gradient(135deg,#FFEDD5,#FED7AA);border-color:#FDBA74}#kit .kvbar2{height:8px;border-radius:99px;background:#FFEDD5;margin-top:8px;overflow:hidden}#kit .kvbar2 i{display:block;height:100%;background:var(--brand);border-radius:99px}'+
+  '@media(max-width:700px){#kit .kvhome{grid-template-columns:1fr 1fr}#kit .kvh1 b{font-size:23px}}'+
+  '#kit .kvchart{padding:14px 16px;margin:0 0 14px}#kit .kvchart h3{margin:0 0 10px;font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}#kit .kvcr{margin:0 0 9px}#kit .kvct{font-size:14.5px;font-weight:600;line-height:1.3;margin-bottom:3px}'+
+  '#kit .kvcb{position:relative;height:22px;background:#FFF1E6;border-radius:8px;overflow:hidden}#kit .kvcb i{display:block;height:100%;background:#FB923C;border-radius:8px}#kit .kvcb i.ok{background:#22C55E}#kit .kvcb i.bad{background:#F87171}#kit .kvcb b{position:absolute;right:8px;top:0;line-height:22px;font-size:13px;color:#1F2937}'+
+  '#kit .kvdk{margin-left:auto;font:inherit;font-size:16px;background:#fff;border:1px solid var(--line);border-radius:999px;width:34px;height:34px;cursor:pointer;line-height:1}'+
+  'html.kvdk-on body{background:#111827!important;color:#E5E7EB}html.kvdk-on #kit{--ink:#E5E7EB;--mute:#9CA3AF;--line:#374151;--soft:#1F2937}'+
+  '#kit.kvdark .kvcard,#kit.kvdark .kvtw,#kit.kvdark details,#kit.kvdark .kvside,#kit.kvdark .kvh1,#kit.kvdark .lkls,#kit.kvdark .kvpwa,#kit.kvdark .kvdk,#kit.kvdark .kvx,#kit.kvdark .kvchip,#kit.kvdark .kvfil button{background:#1F2937!important;color:#E5E7EB;border-color:#374151!important}'+
+  '#kit.kvdark .kvfire{background:linear-gradient(135deg,#3B2412,#4A2C14)!important}#kit.kvdark th{background:#273244!important;color:#FDBA74}#kit.kvdark td{border-color:#2F3B4D!important}#kit.kvdark tr:hover td{background:#243041!important}'+
+  '#kit.kvdark .kvit{color:#D1D5DB}#kit.kvdark .kvit .n{background:#374151}#kit.kvdark .kvit.on{background:var(--brand);color:#fff}#kit.kvdark .kvmenu,#kit.kvdark .kvbar{background:#1F2937!important;color:#E5E7EB;border-color:#374151!important}#kit.kvdark .kvbar button{color:#9CA3AF}#kit.kvdark .kvbar button.on{background:#3B2412;color:#FDBA74}'+
+  '#kit.kvdark .kvcb,#kit.kvdark .kvbar2{background:#374151}#kit.kvdark .kvcb b{color:#fff}#kit.kvdark .kvseg{background:#1F2937}#kit.kvdark .kvseg button.on{background:#374151;color:#FDBA74}#kit.kvdark .kvcell,#kit.kvdark .kvg{filter:brightness(.92)}'+
+  '#kit.kvdark .kvnx{background:#2A1F14!important;color:#F3F4F6!important;border-color:#7C2D12!important}#kit.kvdark .kvh1 b,#kit.kvdark h2,#kit.kvdark .kvh h1{color:#F9FAFB}#kit.kvdark .kvh h1 em,#kit.kvdark .kvh1 b{color:#FDBA74}#kit.kvdark code{background:#374151;color:#FDE68A}#kit.kvdark .kvcard,#kit.kvdark .kvtw{box-shadow:none!important}#kit.kvdark .kvkpi .n.info{color:#7DD3FC}#kit.kvdark .kvkpi .n.ok{color:#4ADE80}#kit.kvdark .kvb{background:#374151;color:#FDE68A}';
   function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
@@ -155,6 +169,10 @@
         (m.the||[]).forEach(function(x){ c.appendChild(el('div','kvcard kvcc','<h4>'+esc(x.tieu)+'</h4>'+(x.tag?'<span class="kvb info">'+esc(x.tag)+'</span>':'')+'<ul>'+(x.dong||[]).map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>')); });
         root.appendChild(c);
       } else if(m.loai==='bang'){
+        // Biểu đồ cột lượt xem từng bài (Quỳnh 04/12 "làm hay hơn"): thấy bài nào thắng, bài nào chìm trong 1 giây
+        var cotX=(m.cot||[]).some(function(c){ return c.k==='xem'; })&&(m.hang||[]).length>1&&(m.hang||[]).some(function(r){ return r.kq; });
+        if(cotX){ var num=function(v){ return parseFloat(String(txt(v)||'').replace(/\./g,'').replace(',','.'))||0; }, hs=(m.hang||[]).filter(function(r){ return num(r.xem)>0; }).sort(function(a,b){ return num(b.xem)-num(a.xem); }).slice(0,8), mx=hs.length?num(hs[0].xem):1;
+          var ch=el('div','kvcard kvchart'); ch.innerHTML='<h3>Lượt xem từng bài</h3>'+hs.map(function(r){ var c=(r.kq&&r.kq.c)||'', w=Math.max(3,Math.round(100*num(r.xem)/mx)); return '<div class="kvcr"><div class="kvct">'+esc(r.bai)+'</div><div class="kvcb"><i class="'+cls(c)+'" style="width:'+w+'%"></i><b>'+esc(txt(r.xem))+'</b></div></div>'; }).join(''); root.appendChild(ch); }
         var wrap=el('div'), cur='Tất cả', sk=null, asc=true, fb=null;
         if(m.loc){ fb=el('div','kvfil'); wrap.appendChild(fb); }
         var tw=el('div','kvtw'); wrap.appendChild(tw); root.appendChild(wrap);
@@ -573,6 +591,23 @@
     else if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
     else root.appendChild(el('p','kvmo','Mỗi giờ một bài. Không ưng thì bấm Bỏ chọn, chọn bài khác ở Lịch.'));
     var key='kv_homnay_'+today, done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
+    // Thẻ tóm tắt đầu trang Hôm nay (Quỳnh 04/12): bài kế tiếp, đã đăng mấy bài, bình luận chờ, chuỗi ngày đăng liên tục.
+    // Chuỗi tính từ các ô "Đã đăng" lưu trên máy (kv_homnay_<ngày>), một ngày có ít nhất 1 ô tick là tính; chưa tick hôm nay thì vẫn giữ chuỗi của hôm qua.
+    var sum=null, sumKey=null;
+    if(chinh&&list.length&&!sapToi){
+      sum=el('div','kvhome'); root.appendChild(sum);
+      var tinhChuoi=function(){ var n=0, d=new Date(); var co=function(dt){ var v=null; try{ v=JSON.parse(localStorage.getItem('kv_homnay_'+isoL(dt))||'null'); }catch(e){} return !!v&&Object.keys(v).some(function(k){ return v[k]; }); };
+        if(!co(d)) d.setDate(d.getDate()-1); while(co(d)&&n<400){ n++; d.setDate(d.getDate()-1); } return n; };
+      var binhLuan=function(){ var P=CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data, n=0; ((P&&P.muc)||[]).forEach(function(m){ (m.the||[]).forEach(function(t){ if(/Bình luận.*chờ duyệt/i.test(t.nhan||'')) n+=parseInt(String(t.so).replace(/\D/g,''),10)||0; }); }); return n; };
+      sumKey=function(){ var xong=list.filter(function(g){ return done[g]; }).length, nowM=now.getHours()*60+now.getMinutes(), kt=null;
+        if(dn===isoL(new Date())||true){ var cho=list.filter(function(g){ return !done[g]; }); kt=cho.filter(function(g){ return gioSo(g)>=nowM; })[0]||cho[0]||null; }
+        var ch=tinhChuoi(), bl=binhLuan();
+        sum.innerHTML='<div class="kvh1"><span>Bài kế tiếp</span><b>'+(kt?esc(kt):'Xong hôm nay')+'</b><small>'+(kt?'bấm xuống đăng bài này':'đã tick hết bài hôm nay 🎉')+'</small></div>'+
+          '<div class="kvh1"><span>Đã đăng</span><b>'+xong+'/'+list.length+'</b><div class="kvbar2"><i style="width:'+Math.round(100*xong/list.length)+'%"></i></div></div>'+
+          '<div class="kvh1"><span>Bình luận chờ</span><b>'+bl+'</b><small>'+(bl?'vào mục Bình luận duyệt':'không có')+'</small></div>'+
+          '<div class="kvh1 kvfire"><span>Chuỗi ngày đăng</span><b>🔥 '+ch+'</b><small>'+(ch?'ngày liền':'tick bài đầu tiên để bắt đầu')+'</small></div>'; };
+      sumKey();
+    }
     list.forEach(function(g){
       var pk=DC.filter(function(x){ return x.ngay===today&&x.gio===g; })[0], b=baiHom.filter(function(x){ return x.gio===g; })[0], x=pk||b, m=(b&&typeof b.mau==='object'&&b.mau)||{}, ds=(b&&b.diem)||{};
       var lo=/^(kt|ch|bc|ban)$/.test(x.loai)?x.loai:'kt';
@@ -600,7 +635,7 @@
       tepBox(c, today, g);
       var bo=c.querySelector('.hnbo'); if(bo) bo.onclick=function(){ boChon(pk,bo); };
       var li=c.querySelector('.hnlich'); if(li) li.onclick=function(){ if(CTX.go){ CTX.go('lich'); try{ window.scrollTo(0,0); }catch(e){} } };
-      c.querySelector('input').onchange=function(e){ done[g]=e.target.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(z){} c.classList.toggle('hndone',done[g]); };
+      c.querySelector('input').onchange=function(e){ done[g]=e.target.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(z){} c.classList.toggle('hndone',done[g]); if(sumKey) sumKey(); };
       root.appendChild(c);
     });
     return list.length; }
@@ -830,7 +865,10 @@
     var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={demo:!!(d&&d.demo),pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
     // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Hiểu Kênh", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
     // Nhận diện thương hiệu luôn có mặt (Quỳnh 04/12): dải đầu trang + chân trang liên hệ ở mọi trang Lộ trình, cả bản xem thử
-    host.appendChild(el('div','kvbrand','<span class="kvb-dot"></span><b>HỆ SINH THÁI HIỂU</b> <span>·</span> <a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Tú Quỳnh</a>'));
+    host.appendChild(el('div','kvbrand','<span class="kvb-dot"></span><b>HỆ SINH THÁI HIỂU</b> <span>·</span> <a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Tú Quỳnh</a><button type="button" class="kvdk" title="Chế độ tối">🌙</button>'));
+    (function(){ var bt=host.querySelector('.kvdk'), ap=function(on){ host.classList.toggle('kvdark',on); document.documentElement.classList.toggle('kvdk-on',on); if(bt) bt.textContent=on?'☀️':'🌙'; };
+      var on=false; try{ on=localStorage.getItem('kv-dark')==='1'; }catch(e){} ap(on);
+      if(bt) bt.onclick=function(){ on=!on; try{ localStorage.setItem('kv-dark',on?'1':'0'); }catch(e){} ap(on); }; })();
     var head=el('div','kvh','<h1>'+(CTX.demo?'Kênh của':'Hiểu Kênh <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu'].indexOf(t.key)<0; });
