@@ -25,14 +25,15 @@ function kitEmailHtml(name, email, amount, esc) {
     <div style="border:2px solid #EA580C;border-radius:14px;padding:16px 18px;margin-top:22px;">
       <div style="font-size:13px;font-weight:700;letter-spacing:.06em;color:#EA580C;">NGẠI CÀI ĐẶT? MÌNH CÀI GIÚP</div>
       <p style="margin:6px 0 8px;">Bạn không rành máy tính, hoặc đơn giản là bận quá? Cứ để mình lo phần khó nhất. Mình sẽ hẹn một buổi, <b>cài giúp bạn từ xa</b>, cài xong là bạn có ngay hệ thống sẵn sàng chạy, không phải loay hoay một mình.</p>
-      <p style="margin:0 0 10px;font-size:20px;font-weight:700;color:#111;">Chỉ 499.000đ <span style="font-size:14px;font-weight:400;color:#6B7280;">· cài một lần, dùng mãi</span></p>
+      <p style="margin:0 0 10px;font-size:20px;font-weight:700;color:#111;">Chỉ 299.000đ <span style="font-size:14px;font-weight:400;color:#6B7280;">· cài một lần, dùng mãi</span></p>
       <a href="https://zalo.me/0866849193" style="${btn}">Nhắn Zalo “CÀI GIÚP” →</a>
     </div>
     <div style="background:#111827;color:#fff;border-radius:14px;padding:16px 18px;margin-top:16px;">
       <div style="font-size:13px;font-weight:700;letter-spacing:.06em;color:#FDBA74;">MUỐN ĐI NHANH HƠN, CÓ NGƯỜI ĐỒNG HÀNH?</div>
       <p style="margin:6px 0 8px;color:#fff;">Khoá <b>Huấn Luyện 1:1</b>: mình ngồi cùng bạn <b>3 buổi trực tiếp (6 tiếng)</b>, mở đúng kênh của bạn ra làm, đồng hành tới khi kênh viral. Trọn gói đã gồm:</p>
       <div style="line-height:1.8;color:#fff;">✅ Hệ Thống Xây Kênh Tự Động (món bạn vừa đăng ký)<br>🎁 <b>App Xây Nhân Hiệu</b> dùng 1 tháng<br>🎁 <b>Khoá Edit Video Bằng AI</b> kèm <b>10 template</b> dựng sẵn</div>
-      <p style="margin:12px 0 0;"><a href="https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/" style="color:#FDBA74;font-weight:700;">Xem chi tiết khoá 1:1 →</a></p>
+      <p style="margin:12px 0 0;color:#fff;">💡 Đăng ký khoá 1:1, mình <b>cài giúp bạn miễn phí</b>.</p>
+      <p style="margin:8px 0 0;"><a href="https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/" style="color:#FDBA74;font-weight:700;">Xem chi tiết khoá 1:1 →</a></p>
     </div>
     <p style="margin-top:18px;">Kẹt ở bước nào, bạn chụp màn hình rồi nhắn Zalo <a href="https://zalo.me/0866849193">0866 849 193</a>, mình hỗ trợ ngay.</p>
     <p style="color:#6B7280;font-size:14px;">Nếu bạn không thấy trang mở, kiểm tra thư mục Spam hoặc nhắn Zalo để mình mở tay cho bạn.</p>
