@@ -229,3 +229,21 @@ a{ color:var(--orange-dark); }
 .k-vsx-score{ margin-right:88px; padding:14px; }
 .k-sc{ font-size:14px; } .k-sc b{ font-size:22px; } .k-sc .bar{ height:12px; }
 .k-sc.y b{ color:#EA580C; }
+
+/* ---- Học viên nói gì: thẻ trích dẫn to + ảnh tin nhắn, vuốt ngang, bấm xem lớn (kiểu proeditor) ---- */
+.fb-stack{ display:grid; gap:16px; margin-top:22px; }
+.fb-card{ display:block; width:100%; text-align:left; font:inherit; cursor:pointer; background:#fff; border:1px solid #FDE68A; border-radius:20px; padding:18px 16px 16px; box-shadow:0 8px 24px rgba(17,24,39,.07); }
+.fb-q{ display:block; font-family:Georgia,serif; font-size:56px; line-height:.6; height:26px; color:#F59E0B; font-weight:900; }
+.fb-quote{ display:block; font-size:20px; line-height:1.45; font-weight:800; color:var(--ink); margin:6px 0 10px; }
+.fb-who{ display:block; font-size:15px; color:var(--gray2); line-height:1.5; margin-bottom:12px; }
+.fb-who b{ display:block; color:var(--ink); font-size:16px; }
+.fb-shot{ position:relative; display:block; background:#F3F4F6; border-radius:14px; overflow:hidden; max-height:340px; }
+.fb-shot img{ display:block; width:100%; height:auto; }
+.fb-zoom{ position:absolute; right:10px; bottom:10px; background:rgba(17,24,39,.85); color:#fff; font-size:13px; font-weight:700; padding:6px 12px; border-radius:999px; }
+.fb-keo{ text-align:center; font-size:15px; color:var(--gray); margin:22px 0 10px; } .fb-keo b{ background:#FFEDD5; color:var(--orange-dark); padding:2px 10px; border-radius:999px; margin-right:6px; }
+.fb-ngang{ display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 2px 14px; }
+.fb-ngang .fb-card{ flex:0 0 86%; scroll-snap-align:center; width:auto; }
+@media (min-width:700px){ .fb-stack{ grid-template-columns:repeat(3,1fr); } .fb-ngang .fb-card{ flex-basis:340px; } }
+.fb-lb{ position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.88); display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto; }
+.fb-lb[hidden]{ display:none; } .fb-lb img{ max-width:100%; max-height:92vh; border-radius:10px; }
+.fb-lb-x{ position:fixed; top:14px; right:14px; width:44px; height:44px; border-radius:50%; border:none; background:#fff; font-size:20px; font-weight:900; cursor:pointer; }
