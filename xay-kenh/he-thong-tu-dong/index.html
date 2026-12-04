@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="../theme-light.css?v=4">
 <style>
 
+.k-offer{ background:#DC2626; color:#fff; text-align:center; padding:10px 14px; font-size:15.5px; line-height:1.45; font-weight:600; }
+.k-offer b{ font-weight:800; } .k-offer .kit-countdown{ background:#fff; color:#DC2626; border-radius:8px; padding:1px 8px; font-variant-numeric:tabular-nums; }
+.k-offer-note{ background:#FEF2F2; border:1.5px solid #DC2626; color:#7F1D1D; border-radius:12px; padding:10px 14px; font-size:15px; line-height:1.5; margin:0 0 12px; text-align:left; }
 .k-live{ margin:6px 0 0; text-align:center; }
 .k-live-badge{ display:inline-block; background:#DC2626; color:#fff; font-size:13.5px; font-weight:800; letter-spacing:.05em; padding:5px 12px; border-radius:999px; animation:kBlink 1.4s ease-in-out infinite; }
 @keyframes kBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
@@ -173,6 +176,7 @@
   <div class="lp-brand"><span>Hiểu để<br>Xây Kênh</span></div>
   <a href="#dang-ky-gia">Đăng ký →</a>
 </header>
+<div class="k-offer"><span>⏰ <b>Thật đấy, không phải đùa:</b> giá <b class="k-p1">1.990.000đ</b> chỉ giữ <b>24 giờ kể từ lúc bạn mở trang này</b>. Hết giờ trang tự lên <b>2.990.000đ</b>. Còn <b class="kit-countdown">24:00:00</b></span></div>
 
 <!-- HERO: nỗi đau 1 câu → giải pháp → bảng "tự đăng mỗi sáng" (mockup) -->
 <section class="lp-hero wrap">
@@ -433,6 +437,7 @@
         <div class="lp-price-save">💰 Giảm 66%, tiết kiệm <b>3.910.000đ</b></div>
       </div>
       <div class="lp-countdown" style="margin:4px 0 12px;">⏰ Giữ giá trong <span class="kit-countdown">24:00:00</span></div>
+      <div class="k-offer-note kit-offer-only">📌 <b>Lưu ý:</b> ưu đãi tính từ <b>lúc bạn mở trang này</b>, không phải từ lúc bạn bấm đăng ký. Quá 24 giờ giá tự lên <b>2.990.000đ</b>, không giảm lại và không có ngoại lệ.</div>
       <div class="k-gets">
         <div class="k-get"><i>🤖</i>Hệ thống 9 tiện ích AI</div>
         <div class="k-get"><i>🖥️</i>Trang Lộ trình riêng của bạn</div>
@@ -514,6 +519,7 @@
     const pct = Math.round((1 - p/LIST)*100), save = LIST - p;
     document.querySelectorAll('.lp-price-save').forEach(el => el.innerHTML = '💰 Giảm ' + pct + '%, tiết kiệm <b>' + fmt(save) + '</b>');
     if (!offerOn()) {
+      document.querySelectorAll('.kit-offer-only').forEach(el => el.hidden = true);
       document.querySelectorAll('.lp-price-badge').forEach(el => el.textContent = '⌛ Hết ưu đãi 24 giờ');
       document.querySelectorAll('.lp-price-label-new').forEach(el => el.textContent = 'Giá hiện tại');
       document.querySelectorAll('.lp-cta-note').forEach(el => { el.innerHTML = el.innerHTML.replace('Hôm nay', 'Hiện tại'); });
@@ -578,6 +584,7 @@
       '<div class="lp-pay-row"><b>Số tiền:</b> '+fmt(amount)+' <span class="lp-pay-copy" data-copy="'+amount+'">Copy</span></div>'+
       '<div class="lp-pay-row"><b>Nội dung CK (giữ nguyên):</b> '+memo+' <span class="lp-pay-copy" data-copy="'+memo+'">Copy</span></div></div>'+
       '<div class="lp-shot-cap" style="margin-top:14px;">Chuyển đúng số tiền, giữ nguyên nội dung (bắt buộc có chữ SEVQR ở đầu). Hệ thống tự đối chiếu, không cần chờ ai xác nhận. Cứ giữ trang này mở.</div>'+
+      (offerOn() ? '<div class="k-offer-note" style="margin-top:14px">⏰ Giá ưu đãi <b>1.990.000đ</b> giữ cho bạn đến <b>'+new Date(DEADLINE).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})+'</b>. Quá giờ này trang sẽ lên 2.990.000đ.</div>' : '')+
       '<div class="lp-pay-status" id="lp-pay-status">⏳ Đang chờ chuyển khoản…</div>';
     wrap.querySelectorAll('[data-copy]').forEach(el => el.onclick = async () => {
       try { await navigator.clipboard.writeText(el.getAttribute('data-copy')); const o=el.textContent; el.textContent='Đã copy ✓'; setTimeout(()=>el.textContent=o,1500); } catch(e){}
