@@ -31,7 +31,7 @@ function kitEmailHtml(name, email, amount, esc) {
     <div style="background:#111827;color:#fff;border-radius:14px;padding:16px 18px;margin-top:16px;">
       <div style="font-size:13px;font-weight:700;letter-spacing:.06em;color:#FDBA74;">MUỐN ĐI NHANH HƠN, CÓ NGƯỜI ĐỒNG HÀNH?</div>
       <p style="margin:6px 0 8px;color:#fff;">Khoá <b>Huấn Luyện 1:1</b>: mình ngồi cùng bạn <b>3 buổi trực tiếp (6 tiếng)</b>, mở đúng kênh của bạn ra làm, đồng hành tới khi kênh viral. Trọn gói đã gồm:</p>
-      <div style="line-height:1.8;color:#fff;">✅ Hệ Thống Xây Kênh Tự Động (món bạn vừa đăng ký)<br>🎁 <b>App Xây Nhân Hiệu</b> dùng 1 tháng<br>🎁 <b>Khoá Edit Video Bằng AI</b> kèm <b>10 template</b> dựng sẵn</div>
+      <div style="line-height:1.8;color:#fff;">✅ Hệ Thống Xây Kênh Tự Động (món bạn vừa đăng ký)<br>🎁 <b>App Xây Nhân Hiệu</b> dùng 1 tháng<br>🎁 <b>Công cụ Edit Video Bằng AI</b> kèm <b>10 template</b> dựng sẵn</div>
       <p style="margin:12px 0 0;color:#fff;">💡 Đăng ký khoá 1:1, mình <b>cài giúp bạn miễn phí</b>.</p>
       <p style="margin:8px 0 0;"><a href="https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/" style="color:#FDBA74;font-weight:700;">Xem chi tiết khoá 1:1 →</a></p>
     </div>

@@ -19,7 +19,7 @@ function hl11EmailHtml(name, email, amount, esc) {
     <p style="margin:0 0 6px;"><a href="${ZALO}" style="${btn}">Nhắn Zalo hẹn buổi 1 →</a></p>
     <p style="font-weight:700;color:#111;margin:24px 0 0;">🎁 3 món đã mở sẵn cho bạn</p>
     ${card('QUÀ 1', 'App Xây Nhân Hiệu, dùng 1 tháng', 'Định vị, Sửa kênh, Viết content, Lịch đăng AI. Đăng nhập bằng đúng email <b>' + esc(email) + '</b> và mật khẩu bạn đã tạo lúc đăng ký.', `<a href="${APP_URL}" style="${btn}">Vào app →</a>`)}
-    ${card('QUÀ 2', 'Khoá Edit Video Bằng AI + 10 template', 'Tự dựng video chuẩn phong cách bằng AI, không cần thuê editor. Bạn vào nhóm Zalo lớp học để nhận bài học và <b>10 template</b> dựng sẵn.', `<a href="${GROUP_EDIT_VIDEO_AI}" style="${btn}">Vào nhóm Zalo lớp học →</a>`)}
+    ${card('QUÀ 2', 'Công cụ Edit Video Bằng AI + 10 template', 'Tự dựng video chuẩn phong cách bằng AI, không cần thuê editor. Bạn vào nhóm Zalo hỗ trợ để nhận bài học và <b>10 template</b> dựng sẵn.', `<a href="${GROUP_EDIT_VIDEO_AI}" style="${btn}">Vào nhóm Zalo hỗ trợ →</a>`)}
     ${card('TRONG GÓI', 'Hệ Thống Xây Kênh Tự Động', 'Hệ thống chọn ngách, tìm kênh viral, viết bài mỗi sáng, đăng bài và trả lời bình luận giúp bạn. Đăng nhập bằng cùng email, vào mục <b>Bắt đầu</b> để tải và cài. <b>Mình cài giúp bạn miễn phí</b>, bạn chỉ cần nhắn Zalo “CÀI GIÚP”.', `<a href="${KIT_URL}" style="${btn}">Vào trang hệ thống →</a>`)}
     <div style="background:#FFF7ED;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px;">
       <b>Lưu ý:</b> hệ thống chạy trên <b>máy tính</b> (Mac hoặc Windows) và cần <b>Claude gói Pro</b> (bạn đăng ký riêng với Claude). Bạn chưa có thì cứ báo mình, buổi 1 mình hướng dẫn luôn.
