@@ -175,7 +175,9 @@
   CSS += '#kit .kvso{padding:14px 16px;margin:0 0 14px}#kit .kvso h3{margin:0 0 10px;font-size:15px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}#kit .kvsot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}'+
   '#kit .kvsot span{display:block;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}#kit .kvsot b{display:block;font-size:26px;color:var(--brand);line-height:1.15}#kit .kvsot small{font-weight:800;font-size:13px}#kit .kvsot small.up{color:#16A34A}#kit .kvsot small.dn{color:#DC2626}'+
   '#kit .kvspark{display:flex;gap:6px;align-items:flex-end;height:90px;margin-top:14px}#kit .kvspark div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;min-width:0}#kit .kvspark i{display:block;width:100%;background:#FDBA74;border-radius:6px 6px 2px 2px}#kit .kvspark i.now{background:#EA580C}#kit .kvspark em{font-style:normal;font-size:11px;color:var(--mute);white-space:nowrap}';
-  function injectCss(){ if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
+  // Nền kem đào toàn trang như bản chị thích (Quỳnh 04/12 "vẫn như này, đã đổi đâu"): index.html đặt body xám trắng #F9FAFB cho cả app Lộ trình.
+  CSS += 'html.kv-on body{background:linear-gradient(180deg,#FFEEDD 0,#FFF7ED 320px,#FFF7ED 100%) fixed}';
+  function injectCss(){ document.documentElement.classList.add('kv-on'); if(document.getElementById('kvcss')) return; var s=el('style'); s.id='kvcss'; s.textContent=CSS; document.head.appendChild(s); }
 
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
   function renderBang(root, D, opt){
