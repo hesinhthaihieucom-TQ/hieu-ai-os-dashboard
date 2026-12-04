@@ -15,6 +15,8 @@ const crypto = require('crypto');
 const { currentCycleKey, paidCycleAnchor } = require('./_lib/quota-cycle');
 const { sendEmail, escHtml } = require('./_lib/send-email');
 const { BUOI, welcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
+const { kitEmailHtml } = require('./_lib/kit-email');
+const { KIT_AMOUNTS } = require('./hieukenh-publish');
 
 const SUPABASE_URL = 'https://ltcjlnvceuspnwldsbgi.supabase.co';
 
@@ -102,6 +104,9 @@ const TC_LIFETIME_AMOUNTS = new Set([TC_PRICE_TIER_1_AMOUNT, TC_PRICE_TIER_2_AMO
 // nhánh số tiền khác, và chỉ nhận đúng 2 mức này — tránh nhầm sang Sổ Dòng Tiền/Xây Nhân Hiệu và ngược lại.
 const GN_AMOUNTS = new Set([149000, 199000, 299000]); // 149k = giá ưu đãi hiện tại (2026-11-04); 199k giữ lại để khách đã thấy bản cũ vẫn kích hoạt được
 function isGnContent(content) { return /\bGN21\b/i.test(content || ''); }
+// Hệ Thống Xây Kênh Tự Động (xay-kenh/he-thong-tu-dong/, 2026-12-04): nội dung CK "SEVQR KIT <ref_code>". Quyền vào trang do api/hieukenh-publish.js
+// tự dò sepay_transactions nên webhook KHÔNG đổi quyền gì, chỉ ghi giao dịch 'matched' và gửi email xác nhận (best-effort).
+function isKitContent(content) { return /\bKIT\b/i.test(content || ''); }
 // Chương trình giới thiệu tai-chinh (2026-08-23, chị Quỳnh chốt "20% cho người giới thiệu") — MỘT
 // CHIỀU, referee vẫn trả nguyên giá đang bán lúc đó (khác nhan-hieu có giảm giá riêng cho referee).
 // Trả bằng TIỀN THẬT (không có hệ lượt AI như nhan-hieu để quy đổi) — ghi vào sổ tc_referrals, chị
@@ -540,8 +545,9 @@ module.exports = async (req, res) => {
 
       if (profile) {
         const isGn21 = isGnContent(content);
-        const days = isGn21 ? null : AMOUNT_TO_DAYS[transferAmount];
-        const topupLuot = isGn21 ? null : AMOUNT_TO_TOPUP_LUOT[transferAmount];
+        const isKit = !isGn21 && isKitContent(content) && KIT_AMOUNTS.includes(Number(transferAmount));
+        const days = (isGn21 || isKit) ? null : AMOUNT_TO_DAYS[transferAmount];
+        const topupLuot = (isGn21 || isKit) ? null : AMOUNT_TO_TOPUP_LUOT[transferAmount];
         if (isGn21) {
           if (GN_AMOUNTS.has(transferAmount)) {
             // Idempotent tự nhiên (chỉ set cờ boolean) — chuyển trùng/SePay gửi lại không có tác dụng phụ.
@@ -587,6 +593,20 @@ module.exports = async (req, res) => {
             }
           } else {
             status = 'unmatched_amount';
+          }
+        } else if (isKit) {
+          status = 'matched';
+          matchedProfileId = profile.id;
+          // sepay_id đã được chặn trùng ở đầu webhook nên SePay gửi lại không gửi email thứ hai
+          if (profile.email) {
+            try {
+              await sendEmail({
+                fromName: 'Hệ Thống Xây Kênh Tự Động - Hệ Sinh Thái HIỂU',
+                to: profile.email,
+                subject: '✅ Bạn đã đăng ký thành công Hệ Thống Xây Kênh Tự Động',
+                html: kitEmailHtml(profile.full_name, profile.email, transferAmount, escHtml),
+              });
+            } catch (e) { /* bỏ qua, xem log Vercel nếu cần điều tra */ }
           }
         } else if (days) {
           const bonusDays = (!EARLY_BIRD_EXCLUDED_AMOUNTS.has(transferAmount) && isWithinEarlyBirdWindow(profile.created_at) && EARLY_BIRD_BONUS_DAYS_BY_PLAN[days]) ? EARLY_BIRD_BONUS_DAYS_BY_PLAN[days] : 0;
