@@ -54,9 +54,10 @@ function clean(v, depth) {
 // Giữ thêm 3 lối cấp tay cho trường hợp đặc biệt (tặng, đóng bằng cách khác): admin, biến HIEUKENH_EMAILS, cột profiles.hieukenh_access.
 const PAID_RULES = [
   { flag: 'HL11', amounts: [5900000, 7900000, 8900000] },
-  { flag: 'KIT', amounts: [1490000] },
+  { flag: 'KIT', amounts: [1490000, 1990000] }, // 1.990.000 = giá ladipage xay-kenh/bo-kit (2026-12-04); giữ 1.490.000 cho khách đã thấy giá cũ
 ];
-const KIT_PRICE = 1490000;
+const KIT_PRICE = 1990000;
+const KIT_AMOUNTS = [1490000, 1990000];
 // trùng PAYMENT_BANK ở nhan-hieu/js/app-shell.js, nhớ đổi cả hai nếu đổi tài khoản
 const PAYMENT_BANK = { ngan_hang: 'VietinBank', so_tai_khoan: '199339288888', ten_tai_khoan: 'LE TU QUYNH' };
 
@@ -177,4 +178,5 @@ module.exports = handler;
 // dùng chung cho api/hieukenh-media.js (tải ảnh/video bài đăng), để quyền đọc ghi file khớp đúng quyền đẩy bảng
 module.exports.checkAccess = checkAccess;
 module.exports.KIT_PRICE = KIT_PRICE;
+module.exports.KIT_AMOUNTS = KIT_AMOUNTS;
 module.exports.PAYMENT_BANK = PAYMENT_BANK;

@@ -26,6 +26,11 @@ const FILES = ['data.js', 'frames.js', 'guides.js'];
 // Chỉ chủ trang và admin xem được. Admin ở đây = email chị Quỳnh hoặc profiles.role='admin'. KHÔNG dùng OWNER_EMAILS
 // ở trên làm admin, vì danh sách đó có cả email học viên 1:1 (Hạnh) và sẽ cho họ xem trang của người khác.
 const KIT_ADMIN_EMAILS = ['ruby.tuquynh911@gmail.com'];
+// Trang mẫu cho khách chưa mua xem thử (Quỳnh 04/12: "cho xem tự do, không sửa được thôi"): ai có link cũng xem được, KHÔNG cần đăng nhập.
+// Chỉ ĐỌC: máy chủ không gửi kèm link tải bộ kit, bộ công cụ, bảng "bo-link" (link aff riêng), và mọi API ghi
+// (hieukenh-publish / hieukenh-media) vẫn đòi đúng chủ trang nên người lạ không sửa được dù có mở devtools.
+const DEMO_SLUGS = ['tu-quynh'];
+const DEMO_HIDE_PAGES = ['bo-link'];
 // Link tải bộ kit đặt trong biến Vercel HIEUKENH_KIT_URL (kho mã công khai, bộ kit là sản phẩm trả phí). Chưa đặt thì trang
 // bảo học viên nhắn Zalo để nhận.
 const KIT_DL = process.env.HIEUKENH_KIT_URL || '';
@@ -44,6 +49,17 @@ async function kitLink() {
     const d = await r.json();
     return d && d.signedURL ? `${SUPABASE_URL}/storage/v1${d.signedURL}&download=Hieu_de_Xay_Kenh.zip` : '';
   } catch (e) { return ''; }
+}
+
+async function serveDemo(res, slug) {
+  const sr = await supabaseAdmin(`hieukenh_sites?slug=eq.${encodeURIComponent(slug)}&select=user_id,ten`);
+  const site = sr.ok ? (await sr.json())[0] : null;
+  if (!site) { res.status(200).json({ ok: true, access: false, reason: 'link' }); return; }
+  const pr = await supabaseAdmin(`hieukenh_pages?user_id=eq.${encodeURIComponent(site.user_id)}&select=page_key,data,updated_at`);
+  const rows = pr.ok ? await pr.json() : [];
+  const pages = {};
+  rows.forEach(r => { if (!DEMO_HIDE_PAGES.includes(r.page_key)) pages[r.page_key] = { data: r.data, updated_at: r.updated_at }; });
+  res.status(200).json({ ok: true, access: true, mode: 'kit', demo: true, name: site.ten, pages, kitUrl: '', zalo: KIT_ZALO, congcu: null });
 }
 
 async function serveKit(res, user, slug, req) {
@@ -80,7 +96,10 @@ async function serveKit(res, user, slug, req) {
   const sr = await supabaseAdmin(`hieukenh_sites?slug=eq.${encodeURIComponent(slug)}&select=user_id,ten`);
   const site = sr.ok ? (await sr.json())[0] : null;
   if (!site) { res.status(200).json({ ok: true, access: false, reason: 'link' }); return; }
-  if (site.user_id !== user.id && !isAdmin) { res.status(200).json({ ok: true, access: false, reason: 'khong-phai-cua-ban' }); return; }
+  if (site.user_id !== user.id && !isAdmin) {
+    if (DEMO_SLUGS.includes(slug)) { await serveDemo(res, slug); return; } // đăng nhập bằng tài khoản khác vẫn xem được bản mẫu, chỉ đọc
+    res.status(200).json({ ok: true, access: false, reason: 'khong-phai-cua-ban' }); return;
+  }
   const pr = await supabaseAdmin(`hieukenh_pages?user_id=eq.${encodeURIComponent(site.user_id)}&select=page_key,data,updated_at`);
   const rows = pr.ok ? await pr.json() : [];
   const pages = {};
@@ -92,6 +111,7 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const slug = String((req.method === 'GET' ? req.query.slug : (req.body || {}).slug) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const user = await requireUser(req);
+  if (!user && DEMO_SLUGS.includes(slug)) { await serveDemo(res, slug); return; }
   if (!user) { res.status(401).json({ error: 'Bạn cần đăng nhập.' }); return; }
 
   const name = STUDENTS[slug];

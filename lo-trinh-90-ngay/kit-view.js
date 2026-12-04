@@ -154,6 +154,7 @@
   // Học viên bấm "Chọn bài này" ở ô lịch: lưu thẳng vào bảng hom-nay (da_chon) qua API publish bằng phiên đăng nhập của chính họ,
   // để chọn ở máy nào cũng thấy và lệnh 5 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
   var CTX={pages:{},name:''};
+  var DEMO_MSG='Đây là bản xem thử, chỉ xem thôi nên không sửa được. Mua bộ kit để có trang riêng của bạn.';
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
   // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
   function anhMau(id){ var hs=CTX.pages&&CTX.pages['ho-so']&&CTX.pages['ho-so'].data; var v=id&&hs&&hs.anh_mau&&hs.anh_mau[id]; return Array.isArray(v)?v.join(''):(v||''); } // API cắt chuỗi quá 6000 ký tự nên ảnh lưu thành mảng nhiều đoạn
@@ -175,9 +176,9 @@
   var KENH_QUAY={t:'100 Ngày Học Quay Vlog',u:'https://www.facebook.com/profile.php?id=61590365654797&sk=reels_tab',ghi:'mỗi Reel dạy 1 góc quay: trên là thành quả, dưới là cách kê máy'};
   var KENH_HD={'vlog':KENH_QUAY,'chia-doi':KENH_QUAY};
   var TIM_HD={'video-ngoi-noi':'hướng dẫn quay video ngồi nói bằng điện thoại cho người mới','text-video-that':'cách làm video chữ chạy trên video bằng capcut','chu-nen-mau':'cách đăng bài chữ trên nền màu facebook','text-anh-that':'cách làm ảnh có chữ bằng canva trên điện thoại','vlog':'hướng dẫn quay vlog bằng điện thoại cho người mới bắt đầu','chia-doi':'cách làm video chia đôi màn hình thành quả và góc quay bằng capcut','video-giong-doc':'cách làm video giọng đọc AI trên nền video bằng capcut','anh-ai':'cách tạo ảnh minh hoạ bằng AI miễn phí'};
-  function sbToken(){ try{ var k=Object.keys(localStorage).filter(function(x){return /^sb-.*-auth-token$/.test(x);})[0]; var v=JSON.parse(localStorage.getItem(k)||'null'); return v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)); }catch(e){ return null; } }
+  function sbToken(){ if(CTX&&CTX.demo) return null; try{ var k=Object.keys(localStorage).filter(function(x){return /^sb-.*-auth-token$/.test(x);})[0]; var v=JSON.parse(localStorage.getItem(k)||'null'); return v&&(v.access_token||(v.currentSession&&v.currentSession.access_token)); }catch(e){ return null; } }
   function pushPick(entry, done){
-    var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi chọn lại.'); return; }
+    var tok=sbToken(); if(!tok){ done(''+(CTX&&CTX.demo?DEMO_MSG:'Phiên đăng nhập hết hạn, tải lại trang rồi chọn lại.')+''); return; }
     var cur=(CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]};
     var hn=JSON.parse(JSON.stringify(cur)); hn.da_chon=(hn.da_chon||[]).filter(function(x){ return !(x.ngay===entry.ngay&&x.gio===entry.gio); }); hn.da_chon.push(entry);
     hn.da_chon.sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); });
@@ -187,7 +188,7 @@
   }
   // Đổi bài ngay trên lịch (Quỳnh 03/12): học viên không ưng bài gợi ý thì bấm đổi, lấy bài dự phòng lệnh 2 viết sẵn
   function pushLich(nd, done){
-    var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
+    var tok=sbToken(); if(!tok){ done((CTX&&CTX.demo?DEMO_MSG:'Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.')); return; }
     fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'lich':nd}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['lich']={data:nd,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
@@ -433,18 +434,18 @@
   function gioSo(g){ var m=/(\d+)\s*[h:g]\s*(\d*)/i.exec(String(g||'')); return m?(+m[1])*60+(+(m[2]||0)):9999; }
   function isoL(x){ return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); }
   function savePicks(list, done){
-    var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
+    var tok=sbToken(); if(!tok){ done((CTX&&CTX.demo?DEMO_MSG:'Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.')); return; }
     var hn=JSON.parse(JSON.stringify((CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]})); hn.da_chon=list;
     fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'hom-nay':hn}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); });
   }
-  function saveHN(fn, done){ var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
+  function saveHN(fn, done){ var tok=sbToken(); if(!tok){ done((CTX&&CTX.demo?DEMO_MSG:'Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.')); return; }
     var hn=JSON.parse(JSON.stringify((CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{bai:[]})); fn(hn);
     fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'hom-nay':hn}})})
       .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
       .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['hom-nay']={data:hn,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); }); }
-  function media(body){ var tok=sbToken(); if(!tok) return Promise.reject(new Error('Phiên đăng nhập hết hạn, tải lại trang.'));
+  function media(body){ var tok=sbToken(); if(!tok) return Promise.reject(new Error((CTX&&CTX.demo?DEMO_MSG:'Phiên đăng nhập hết hạn, tải lại trang.')));
     return fetch((window.LT_BASE||'/lotrinh90ngay/')+'api/hieukenh-media',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify(body)}).then(function(r){ return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Lỗi tải file.'); return j; }); }); }
   function putFile(url, file, onP){ return new Promise(function(ok,no){ var x=new XMLHttpRequest(); x.open('PUT',url); x.setRequestHeader('content-type',file.type||'application/octet-stream'); x.upload.onprogress=function(e){ if(e.lengthComputable&&onP) onP(e.loaded/e.total); }; x.onload=function(){ x.status<300?ok():no(new Error('Tải lên lỗi, thử lại.')); }; x.onerror=function(){ no(new Error('Mất mạng khi tải lên.')); }; x.send(file); }); }
   // Ảnh/video đăng kèm (Quỳnh 03/12): học viên tải lên ở từng bài, lưu hom-nay.tep["ngày|giờ"]; lệnh 5 lấy file này để tự đăng.
@@ -573,7 +574,7 @@
   // Lệnh 5 và lệnh 7 chỉ đăng dòng có trạng thái "Đã duyệt".
   // Lấy bản mới nhất trên máy chủ rồi mới áp thay đổi (Quỳnh 03/12: lưu xong quay lại thấy như chưa lưu). Trang mở lâu,
   // mở 2 tab, hay lịch tự chạy của lệnh 7 vừa ghi thêm dòng mới thì lần bấm sau không đè mất dữ liệu của nhau.
-  function capNhatDuyet(apply, done){ var tok=sbToken(); if(!tok){ done('Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.'); return; }
+  function capNhatDuyet(apply, done){ var tok=sbToken(); if(!tok){ done((CTX&&CTX.demo?DEMO_MSG:'Phiên đăng nhập hết hạn, tải lại trang rồi bấm lại.')); return; }
     var base=window.LT_BASE||'/lotrinh90ngay/';
     fetch(base+'api/lo-trinh-content?slug='+encodeURIComponent(window.LT_SLUG||''),{headers:{Authorization:'Bearer '+tok},cache:'no-store'})
       .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
@@ -780,10 +781,13 @@
   /* d = { name, pages:{ key:{ data, updated_at } } } ; opts = { logout:fn } */
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
-    var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
+    var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={demo:!!(d&&d.demo),pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
     // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
     var head=el('div','kvh','<h1>Xây Kênh Viral Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
-    var out=el('button','kvx','Thoát'); out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
+    // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
+    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
+    var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
+    if(CTX.demo) host.appendChild(el('div','kvcard','<b>👀 Đây là trang thật của Tú Quỳnh, bạn xem tự do.</b> Chỉ xem được, không sửa được. Mua bộ kit là bạn có trang riêng như vậy cho kênh của mình, Claude tự cập nhật mỗi ngày. <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi mình qua Zalo ↗</a>'));
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong bộ kit Hiểu để Xây Kênh cập nhật sau mỗi lần bạn chạy lệnh.'));
     var menuBt=el('button','kvmenu'); menuBt.type='button'; host.appendChild(menuBt);
     var lay=el('div','kvlay'), tabsEl=el('nav','kvside'), ov=el('div','kvov'), body=el('div'); body.style.minWidth='0'; lay.appendChild(tabsEl); lay.appendChild(body); host.appendChild(lay); host.appendChild(ov);

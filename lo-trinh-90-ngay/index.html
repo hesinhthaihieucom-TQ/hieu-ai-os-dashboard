@@ -906,7 +906,7 @@ body{ background:#F9FAFB; }
     var host = $('kit'); host.classList.remove('hide');
     var go = function(){ window.KitView.render(host, d, { logout:function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); } }); };
     if(window.KitView){ go(); return; }
-    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261204b1'; sc.onload = go;
+    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261204c1'; sc.onload = go;
     sc.onerror = function(){ showLock('Chưa tải được', 'Không tải được trang bảng. Bạn tải lại trang giúp mình.'); };
     document.head.appendChild(sc);
   }
@@ -1020,7 +1020,13 @@ body{ background:#F9FAFB; }
   var isRecoveryLink = /type=recovery/.test(location.hash + location.search);
   if(sb){
     sb.auth.onAuthStateChange(function(ev){ if(ev === 'PASSWORD_RECOVERY') showRecovery(); });
-    sb.auth.getSession().then(function(r){ var s = r && r.data && r.data.session; if(isRecoveryLink || recovering){ if(s) showRecovery(); return; } if(s && s.user) enterApp(s.user); });
+    sb.auth.getSession().then(function(r){ var s = r && r.data && r.data.session; if(isRecoveryLink || recovering){ if(s) showRecovery(); return; } if(s && s.user) enterApp(s.user); else loadDemo(); });
+  } else loadDemo();
+  // Trang mẫu của Tú Quỳnh cho khách xem thử không cần đăng nhập (chỉ đọc, máy chủ quyết định slug nào được xem: DEMO_SLUGS ở api/lo-trinh-content.js)
+  function loadDemo(){
+    if(!window.LT_SLUG) return;
+    fetch(window.LT_BASE + 'api/lo-trinh-content?slug=' + encodeURIComponent(window.LT_SLUG)).then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){ if(d && d.access && d.demo && d.mode === 'kit') showKit(d); }).catch(function(){});
   }
 })();
 </script>

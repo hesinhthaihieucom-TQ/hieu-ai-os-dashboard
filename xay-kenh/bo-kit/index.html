@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Hệ Thống Xây Kênh Tự Động — AI viết bài, đăng và trả lời bình luận giúp bạn</title>
+<meta name="description" content="Hệ thống Hiểu để Xây Kênh: AI tự dò kênh viral, lập lịch, viết sẵn bài, đăng Facebook/TikTok/YouTube và trả lời bình luận. Ưu đãi 1.990.000đ (giá gốc 5.900.000đ), đóng 1 lần.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hệ Thống Xây Kênh Tự Động — mỗi sáng mở máy là có bài, AI đăng giúp bạn">
+<meta property="og:description" content="Ưu đãi 1.990.000đ (giá gốc 5.900.000đ). Đóng 1 lần, không thuê bao.">
+<meta property="og:image" content="https://hesinhthaihieu.com/xay-kenh/img/og-thumbnail.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FFF7ED">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Dùng chung style.css + theme-light.css + img/ của xay-kenh/ (cùng prefix /xay-kenh nên Cloudflare Worker và rewrite /xay-kenh/api/* chạy sẵn). Các khối k-* bên dưới là hình minh hoạ vẽ bằng HTML/CSS (Quỳnh 12/04: trang phải nhiều hình, ít chữ, giống proeditor.goskill.club). -->
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../theme-light.css?v=4">
+<style>
+.k-demo-link{ display:block; text-align:center; margin-top:12px; font-size:16px; font-weight:800; color:#EA580C; text-decoration:none; }
+.k-demo-link:hover{ text-decoration:underline; }
+.k-demo{ margin:16px 0 0; padding:18px 16px; text-align:center; background:#FFF7ED; border:2px dashed #FB923C; border-radius:18px; }
+.k-demo-t{ font-size:20px; font-weight:800; color:#111827; }
+.k-demo-s{ font-size:16px; line-height:1.5; color:#374151; margin:6px 0 12px; }
+.k-demo-btn{ display:inline-block; background:#111827; color:#fff; font-size:16.5px; font-weight:800; padding:13px 22px; border-radius:999px; text-decoration:none; }
+.k-sec{ padding:34px 0 6px; }
+.k-tag{ text-align:center; font-size:12.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#EA580C; margin-bottom:8px; }
+.k-h2{ text-align:center; font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#111827; margin:0 0 6px; }
+.k-h2 em{ font-style:normal; color:#EA580C; }
+.k-sub{ text-align:center; font-size:16px; color:#4B5563; margin:0 auto 18px; max-width:440px; }
+.k-card{ background:#fff; border:1px solid #E5E7EB; border-radius:18px; box-shadow:0 6px 22px rgba(17,24,39,.07); overflow:hidden; }
+.k-lbl{ display:inline-block; font-size:11.5px; font-weight:700; color:#9CA3AF; letter-spacing:1px; text-transform:uppercase; }
+
+/* Hero: bảng tự đăng mỗi sáng */
+.k-auto{ background:#111827; border-radius:18px; padding:16px 16px 14px; margin:22px 0 4px; text-align:left; color:#E5E7EB; }
+.k-auto-h{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:1.4px; color:#FDBA74; margin-bottom:12px; }
+.k-dot{ width:9px; height:9px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 4px rgba(34,197,94,.25); }
+.k-row{ display:flex; gap:12px; align-items:center; padding:9px 0; border-top:1px solid rgba(255,255,255,.08); font-size:15.5px; }
+.k-row b{ color:#FDBA74; font-variant-numeric:tabular-nums; min-width:46px; font-size:15px; }
+.k-row.last{ color:#fff; font-weight:700; flex-wrap:wrap; }
+.k-pills{ display:flex; flex-wrap:wrap; gap:6px; margin-top:6px; }
+.k-pill{ font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:99px; background:#FFEDD5; color:#C2410C; }
+.k-pill.ok{ background:#DCFCE7; color:#15803D; }
+.k-pill.dk{ background:rgba(255,255,255,.12); color:#fff; }
+
+/* Người đồng hành */
+.k-person{ display:flex; gap:14px; align-items:center; padding:14px; }
+.k-person img{ width:92px; height:92px; border-radius:50%; object-fit:cover; flex:none; border:3px solid #FED7AA; }
+.k-person h3{ font-size:20px; margin:0 0 4px; color:#111827; }
+.k-person p{ margin:0; font-size:15.5px; color:#4B5563; line-height:1.45; }
+.k-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+.k-stats div{ background:#FFF7ED; border-radius:14px; padding:12px 6px; text-align:center; font-size:13.5px; color:#6B7280; line-height:1.3; }
+.k-stats b{ display:block; font-size:22px; color:#EA580C; font-weight:900; }
+
+/* 4 thứ có sẵn */
+.k-grid4{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-mini{ padding:16px 12px; text-align:center; }
+.k-mini i{ font-style:normal; font-size:34px; display:block; margin-bottom:6px; }
+.k-mini b{ font-size:16px; color:#111827; display:block; line-height:1.3; }
+.k-mini span{ font-size:14px; color:#6B7280; }
+
+/* Từng bước + mockup */
+.k-step{ margin-bottom:18px; }
+.k-step-h{ display:flex; align-items:center; gap:10px; padding:14px 14px 0; }
+.k-num{ flex:none; width:34px; height:34px; border-radius:50%; background:#EA580C; color:#fff; font-weight:900; font-size:17px; display:grid; place-items:center; }
+.k-step-h h3{ font-size:20px; margin:0; color:#111827; line-height:1.25; }
+.k-mock{ margin:12px 14px 0; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px; }
+.k-ticks{ list-style:none; margin:12px 14px 0; padding:0; }
+.k-ticks li{ font-size:16px; color:#374151; padding:3px 0 3px 24px; position:relative; line-height:1.4; }
+.k-ticks li::before{ content:'✓'; position:absolute; left:0; color:#16A34A; font-weight:900; }
+.k-res{ margin:12px 0 0; padding:11px 14px; background:#FFF7ED; border-top:1px solid #FED7AA; font-size:15.5px; font-weight:700; color:#9A3412; }
+
+/* mock: kênh viral */
+.k-ch{ display:flex; align-items:center; gap:10px; padding:7px 0; font-size:15px; color:#111827; }
+.k-ch+ .k-ch{ border-top:1px dashed #E5E7EB; }
+.k-av{ flex:none; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#FDBA74,#EA580C); }
+.k-av.b{ background:linear-gradient(135deg,#93C5FD,#2563EB); } .k-av.g{ background:linear-gradient(135deg,#86EFAC,#16A34A); }
+.k-ch small{ display:block; color:#6B7280; font-size:13px; }
+.k-ch .k-pill{ margin-left:auto; }
+/* mock: lịch */
+.k-cal{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; text-align:center; font-size:11.5px; color:#9CA3AF; font-weight:700; }
+.k-cal span.c{ height:30px; border-radius:7px; display:grid; place-items:center; font-size:11px; font-weight:800; color:#fff; }
+.c1{ background:#EA580C; } .c2{ background:#2563EB; } .c3{ background:#16A34A; } .c4{ background:#9333EA; } .c0{ background:#E5E7EB; color:#9CA3AF !important; }
+.k-legend{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; font-size:13px; color:#4B5563; }
+.k-legend i{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+/* mock: bài viết */
+.k-post-top{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:#6B7280; font-weight:700; margin-bottom:8px; }
+.k-score{ background:#DCFCE7; color:#15803D; padding:3px 10px; border-radius:99px; font-weight:800; }
+.k-line{ height:9px; border-radius:6px; background:#E5E7EB; margin:7px 0; }
+.k-line.s{ width:68%; } .k-line.m{ width:86%; }
+.k-hook{ font-weight:800; font-size:16px; color:#111827; line-height:1.35; margin-bottom:4px; }
+.k-src{ font-size:13px; color:#2563EB; font-weight:700; margin-bottom:8px; }
+.k-btns{ display:flex; gap:8px; margin-top:10px; }
+.k-btn{ flex:1; text-align:center; padding:9px; border-radius:10px; font-size:14.5px; font-weight:800; background:#EA580C; color:#fff; }
+.k-btn.g{ background:#fff; color:#374151; border:1px solid #D1D5DB; }
+/* mock: đăng */
+.k-plat{ display:flex; align-items:center; gap:10px; padding:8px 0; font-size:15.5px; font-weight:700; color:#111827; }
+.k-plat+.k-plat{ border-top:1px dashed #E5E7EB; }
+.k-plat small{ margin-left:auto; color:#16A34A; font-weight:800; font-size:13.5px; }
+.k-ico{ flex:none; width:30px; height:30px; border-radius:9px; color:#fff; display:grid; place-items:center; font-size:13px; font-weight:900; }
+.k-tog{ display:flex; background:#E5E7EB; border-radius:99px; padding:3px; margin-top:10px; font-size:14px; font-weight:800; text-align:center; }
+.k-tog span{ flex:1; padding:7px 4px; border-radius:99px; color:#6B7280; } .k-tog span.on{ background:#fff; color:#EA580C; box-shadow:0 1px 4px rgba(0,0,0,.12); }
+/* mock: chat */
+.k-bub{ max-width:84%; padding:9px 12px; border-radius:16px; font-size:15px; line-height:1.4; margin:6px 0; }
+.k-bub.u{ background:#E5E7EB; color:#111827; border-bottom-left-radius:4px; }
+.k-bub.a{ background:#EA580C; color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+.k-tagrow{ display:flex; gap:6px; flex-wrap:wrap; margin-top:4px; }
+/* mock: báo cáo */
+.k-bars{ display:flex; align-items:flex-end; gap:10px; height:120px; padding:0 6px; border-bottom:2px solid #E5E7EB; }
+.k-bars div{ flex:1; border-radius:8px 8px 0 0; background:#FDBA74; position:relative; }
+.k-bars div.top{ background:#EA580C; }
+.k-bars div::after{ content:attr(data-v); position:absolute; top:-20px; left:0; right:0; text-align:center; font-size:12.5px; font-weight:800; color:#374151; }
+.k-xl{ display:flex; gap:10px; padding:6px 6px 0; font-size:12.5px; color:#6B7280; text-align:center; font-weight:600; }
+.k-xl span{ flex:1; }
+.k-next{ margin-top:10px; font-size:14.5px; font-weight:800; color:#15803D; background:#DCFCE7; border-radius:10px; padding:8px 10px; }
+/* so sánh */
+.k-vs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-vs>div{ border-radius:16px; padding:14px 12px; font-size:15.5px; line-height:1.4; }
+.k-vs .no{ background:#FEF2F2; color:#7F1D1D; } .k-vs .yes{ background:#F0FDF4; color:#14532D; }
+.k-vs h4{ margin:0 0 6px; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+.k-vs p{ margin:0 0 7px; }
+/* quà / giá */
+.k-gets{ display:grid; gap:8px; margin:14px 0; text-align:left; }
+.k-get{ display:flex; gap:10px; align-items:center; background:#fff; border:1px solid #FED7AA; border-radius:14px; padding:10px 12px; font-size:16px; color:#111827; font-weight:600; }
+.k-get i{ font-style:normal; font-size:24px; flex:none; }
+.k-chips{ display:grid; gap:8px; }
+.k-chip{ background:#fff; border:1px solid #E5E7EB; border-radius:14px; padding:11px 14px; font-size:16px; color:#111827; }
+.k-chip.x{ background:#F3F4F6; color:#6B7280; }
+/* So sánh có hiệu ứng: hàng trượt vào lần lượt khi cuộn tới, dấu ✓ nảy lên, cột "Hệ thống này" phát sáng, thanh điểm chạy 0→7/7 */
+.k-vsx{ position:relative; background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:14px 12px 16px; box-shadow:0 10px 30px rgba(17,24,39,.08); overflow:hidden; }
+.k-vsx-band{ position:absolute; top:0; bottom:0; right:12px; width:66px; border-radius:18px; background:linear-gradient(180deg,#FB923C,#EA580C); box-shadow:0 0 0 0 rgba(234,88,12,.5); opacity:.95; animation:kGlow 2.4s ease-in-out infinite; }
+@keyframes kGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(234,88,12,.35);} 50%{ box-shadow:0 0 26px 6px rgba(234,88,12,.45);} }
+.k-vsx-head,.k-vsx-row{ position:relative; display:grid; grid-template-columns:1fr 62px 66px; gap:4px; align-items:center; }
+.k-vsx-head{ font-size:12px; line-height:1.2; text-align:center; color:#9CA3AF; font-weight:800; padding-bottom:8px; }
+.k-vsx-head b.y{ color:#fff; }
+.k-vsx-row{ padding:11px 0; border-top:1px solid #F3F4F6; font-size:15.5px; color:#111827; font-weight:600; line-height:1.35; opacity:0; transform:translateX(-22px); transition:opacity .5s ease var(--d), transform .5s ease var(--d); }
+.k-vsx.in .k-vsx-row{ opacity:1; transform:none; }
+.k-vsx-row i{ font-style:normal; width:30px; height:30px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-weight:900; font-size:15px; }
+.k-vsx-row i.n{ background:#F3F4F6; color:#9CA3AF; }
+.k-vsx-row i.y{ background:#fff; color:#16A34A; font-size:18px; transform:scale(0); }
+.k-vsx.in .k-vsx-row i.y{ animation:kPop .55s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(var(--d) + .25s); }
+@keyframes kPop{ to{ transform:scale(1);} }
+.k-vsx-score{ position:relative; display:grid; gap:10px; margin-top:14px; padding:12px; background:#FFF7ED; border-radius:14px; margin-right:76px; }
+.k-sc{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font-size:13px; font-weight:800; color:#6B7280; }
+.k-sc.y{ color:#EA580C; } .k-sc b{ font-size:17px; font-weight:900; }
+.k-sc .bar{ grid-column:1/3; height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden; }
+.k-sc .bar u{ display:block; height:100%; width:0; background:#9CA3AF; border-radius:99px; transition:width 1.6s ease .6s; }
+.k-sc.y .bar u{ background:linear-gradient(90deg,#FB923C,#EA580C); }
+.k-vsx.in .k-sc .bar u{ width:var(--w); }
+@media (prefers-reduced-motion:reduce){ .k-vsx-row,.k-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .k-vsx-band{ animation:none; } .k-sc .bar u{ transition:none; width:var(--w); } }
+</style>
+</head>
+<body>
+
+<header class="lp-header">
+  <div class="lp-brand"><span>Hiểu để<br>Xây Kênh</span></div>
+  <a href="#dang-ky-gia">Đăng ký →</a>
+</header>
+
+<!-- HERO: nỗi đau 1 câu → giải pháp → bảng "tự đăng mỗi sáng" (mockup) -->
+<section class="lp-hero wrap">
+  <div class="eyebrow">🤖 Hệ Thống Xây Kênh Tự Động</div>
+  <div class="lp-hero-pain"><span>Tối nào cũng nghĩ "mai đăng gì".</span> <span>Viết xong không ai xem.</span> <span>Bình luận trả lời không xuể.</span></div>
+  <h1>Mỗi sáng mở máy là có bài. <span class="gold">AI đăng, AI trả lời bình luận</span></h1>
+  <p class="sub">Hệ thống chạy trên máy tính của bạn. Bạn chỉ việc duyệt.</p>
+  <div class="lp-cta-wrap">
+    <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn có hệ thống →</a>
+    <div class="lp-cta-note"><s>5.900.000đ</s> · Hôm nay <b class="kit-price">1.990.000đ</b> · Đóng 1 lần</div>
+    <a class="k-demo-link" href="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/" target="_blank" rel="noopener">👀 Xem thử trang thật của Tú Quỳnh</a>
+  </div>
+
+  <div class="k-auto">
+    <div class="k-auto-h"><span class="k-dot"></span> TỰ ĐĂNG MỖI SÁNG · ĐANG BẬT</div>
+    <div class="k-row"><b>06:00</b> Lấy bài hôm nay trong lịch</div>
+    <div class="k-row"><b>06:05</b> Viết bài theo công thức viral</div>
+    <div class="k-row"><b>06:10</b> Máy chấm điểm: đạt 92/100</div>
+    <div class="k-row last"><b>07:00</b> Đã đăng <span class="k-pills" style="margin:0;"><span class="k-pill ok">Facebook</span><span class="k-pill ok">TikTok</span><span class="k-pill ok">YouTube</span></span></div>
+  </div>
+  <div class="k-lbl" style="margin-top:6px;">Hình minh hoạ</div>
+
+  <div class="lp-chips" style="margin-top:14px;">
+    <span>✓ Không cần biết code</span><span>✓ Không cần quay cả ngày</span><span>✓ Đóng 1 lần</span>
+  </div>
+  <a class="lp-zalo-box" href="https://zalo.me/0866849193" target="_blank" rel="noopener">
+    <span class="lp-zalo-badge">Zalo</span>
+    <span><b>Tôi muốn hỏi trước</b><br>Nhắn mình, mình nói thẳng hệ thống có hợp không.</span>
+  </a>
+</section>
+
+<div class="wrap">
+
+  <!-- NGƯỜI ĐỒNG HÀNH -->
+  <section class="k-sec">
+    <div class="k-tag">Người đồng hành</div>
+    <h2 class="k-h2">Cách làm này đã chạy<br><em>trên chính kênh của mình</em></h2>
+    <div class="k-card" style="margin-top:16px;">
+      <div class="k-person">
+        <img src="../img/founder.jpg" alt="Lê Tú Quỳnh" width="184" height="184">
+        <div><h3>Lê Tú Quỳnh</h3><p>Người sáng lập Hệ Sinh Thái HIỂU. Tự tay đóng gói hệ thống và hỗ trợ bạn qua Zalo.</p></div>
+      </div>
+      <div class="k-stats" style="padding:0 14px 14px;margin-top:0;">
+        <div><b>25K→140K</b>người theo dõi</div><div><b>6 tháng</b>để đi từ 25K</div><div><b>9</b>tiện ích AI</div>
+      </div>
+    </div>
+    <figure class="lp-testi-card" style="margin:14px 0 0;">
+      <div class="lp-testi-shot"><img src="../img/fb-proof-140k-v2.jpg" alt="Profile Facebook thật của Tú Quỳnh, 140K người theo dõi" width="1280" height="886" loading="lazy"></div>
+    </figure>
+  </section>
+
+  <!-- CÀI XONG, BẠN CÓ -->
+  <section class="k-sec">
+    <div class="k-tag">Cài xong, máy bạn có</div>
+    <h2 class="k-h2">6 việc AI <em>làm thay bạn</em></h2>
+    <div class="k-grid4" style="margin-top:16px;">
+      <div class="k-card k-mini"><i>🎯</i><b>Tự chọn ngách</b><span>đọc Facebook của bạn rồi chọn</span></div>
+      <div class="k-card k-mini"><i>🔍</i><b>Tìm kênh &amp; bài viral</b><span>học công thức bài thắng</span></div>
+      <div class="k-card k-mini"><i>✍️</i><b>Viết sẵn mỗi sáng</b><span>theo công thức viral</span></div>
+      <div class="k-card k-mini"><i>🔗</i><b>Tự gắn link aff</b><span>bài nào cũng có link bán</span></div>
+      <div class="k-card k-mini"><i>📤</i><b>Tự đăng nhiều nơi</b><span>Facebook, TikTok, YouTube</span></div>
+      <div class="k-card k-mini"><i>💬</i><b>Trả lời bình luận</b><span>lọc người hỏi mua</span></div>
+    </div>
+  </section>
+
+  <!-- SO SÁNH -->
+  <section class="k-sec">
+    <div class="k-tag">Nghe có quen không?</div>
+    <h2 class="k-h2">Một mình làm kênh<br><em>cả tuần không xong</em></h2>
+    <div class="k-vs" style="margin-top:16px;">
+      <div class="no"><h4>✕ Tự làm</h4><p>Nghĩ "mai đăng gì" mỗi tối</p><p>Viết xong không biết hay hay dở</p><p>Trả lời bình luận đến khuya</p></div>
+      <div class="yes"><h4>✓ Có hệ thống</h4><p>Lịch 13 tuần có sẵn</p><p>Bài theo công thức viral, đã chấm điểm</p><p>AI soạn sẵn câu trả lời</p></div>
+    </div>
+  </section>
+
+  <!-- ĐIỂM KHÁC BIỆT -->
+  <section class="k-sec">
+    <div class="k-tag">Chỉ có ở đây</div>
+    <h2 class="k-h2">Những việc công cụ khác<br><em>không làm được</em></h2>
+    <p class="k-sub">Công cụ viết bài thông thường chỉ đưa bạn một đoạn chữ. Hệ thống này làm cả quy trình.</p>
+    <div class="k-vsx" id="k-vsx">
+      <div class="k-vsx-band"></div>
+      <div class="k-vsx-head"><span></span><b>Công cụ<br>thường</b><b class="y">Hệ thống<br>này</b></div>
+      <div class="k-vsx-row" style="--d:0.00s"><span>Tự chọn ngách từ Facebook của bạn</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.16s"><span>Tự tìm kênh viral và bài viral thật</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.32s"><span>Mổ xẻ công thức rồi viết theo giọng bạn</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.48s"><span>Tự tìm sản phẩm và gắn link aff vào bài</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.64s"><span>Tự đăng Facebook, Fanpage, TikTok, YouTube</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.80s"><span>Trả lời bình luận, lọc người hỏi mua</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.96s"><span>Báo cáo tuần rồi tự chỉnh lịch</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-score">
+        <div class="k-sc"><small>Công cụ thường</small><div class="bar"><u style="--w:0%"></u></div><b>0/7</b></div>
+        <div class="k-sc y"><small>Hệ thống này</small><div class="bar"><u style="--w:100%"></u></div><b><span id="k-cnt">7</span>/7</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HỆ THỐNG TỪNG KHÂU (mockup) -->
+  <section class="k-sec" id="bo-kit">
+    <div class="k-tag">Hệ thống làm gì cho bạn</div>
+    <h2 class="k-h2">Từ ý tưởng tới bài đã đăng,<br><em>từng khâu có AI</em></h2>
+    <p class="k-sub">Hình dưới là minh hoạ đúng thứ bạn sẽ thấy trên màn hình.</p>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">1</span><h3>AI tự chọn ngách cho bạn</h3></div>
+      <div class="k-mock">
+        <div class="k-ch"><span class="k-av"></span><div>Tài chính gia đình<small>Hợp với bạn 92% · tệp khách đang tìm</small></div><span class="k-pill ok">★ Chọn</span></div>
+        <div class="k-ch"><span class="k-av b"></span><div>Chăm da tuổi 40<small>Hợp 71% · nhiều đối thủ</small></div><span class="k-pill">Cân nhắc</span></div>
+        <div class="k-ch"><span class="k-av g"></span><div>Nuôi con tự lập<small>Hợp 64%</small></div><span class="k-pill">Cân nhắc</span></div>
+      </div>
+      <ul class="k-ticks"><li>Đọc Facebook của bạn, hỏi vài câu trắc nghiệm</li><li>Chốt ngách + câu định vị</li></ul>
+      <div class="k-res">Kết quả: không còn băn khoăn "làm ngách gì"</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">2</span><h3>Tìm kênh &amp; bài viral, học công thức</h3></div>
+      <div class="k-mock">
+        <div class="k-ch"><span class="k-av"></span><div>Kênh cùng ngách #1<small>182K theo dõi · 12 bài trên 100K view</small></div><span class="k-pill">🔥 Viral</span></div>
+        <div class="k-ch"><span class="k-av b"></span><div>Kênh cùng ngách #2<small>96K theo dõi · 8 bài trên 100K view</small></div><span class="k-pill">🔥 Viral</span></div>
+        <div class="k-ch"><span class="k-av g"></span><div>Kênh cùng ngách #3<small>64K theo dõi · 5 bài trên 100K view</small></div><span class="k-pill">Theo dõi</span></div>
+      </div>
+      <div class="k-mock" style="margin-top:8px;"><span class="k-lbl">Công thức bài viral đã mổ xẻ</span><div class="k-pills" style="margin-top:8px;"><span class="k-pill">① Mở bằng nghịch lý</span><span class="k-pill">② Chuyện thật</span><span class="k-pill">③ Mời nhẹ</span></div></div>
+      <ul class="k-ticks"><li>Kênh từ 50.000 người theo dõi</li><li>Mở bài viral thật, học công thức</li></ul>
+      <div class="k-res">Kết quả: bài của bạn đi theo bài đã thắng</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">3</span><h3>Lịch 13 tuần + giờ vàng</h3></div>
+      <div class="k-mock">
+        <div class="k-cal">
+          <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+          <span class="c c1">Chuyện</span><span class="c c2">Mẹo</span><span class="c c3">Reel</span><span class="c c1">Chuyện</span><span class="c c4">Mời</span><span class="c c2">Mẹo</span><span class="c c0">Nghỉ</span>
+          <span class="c c3">Reel</span><span class="c c1">Chuyện</span><span class="c c2">Mẹo</span><span class="c c3">Reel</span><span class="c c1">Chuyện</span><span class="c c4">Mời</span><span class="c c0">Nghỉ</span>
+        </div>
+        <div class="k-legend"><span><i class="c1"></i>Chuyện thật</span><span><i class="c2"></i>Mẹo</span><span><i class="c3"></i>Reel</span><span><i class="c4"></i>Mời nhẹ</span></div>
+      </div>
+      <ul class="k-ticks"><li>Giờ đăng riêng cho bạn</li><li>Không hợp bài nào, bấm đổi</li></ul>
+      <div class="k-res">Kết quả: hết cảnh nghĩ "mai đăng gì"</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">4</span><h3>Bài viết sẵn mỗi sáng</h3></div>
+      <div class="k-mock">
+        <div class="k-post-top"><span>BÀI HÔM NAY · 07:00</span><span class="k-score">Chấm 92/100</span></div>
+        <div class="k-src">🔗 Dựa trên bài viral cùng chủ đề</div>
+        <div class="k-hook">"Mình từng nghĩ đăng nhiều là đủ…"</div>
+        <div class="k-line m"></div><div class="k-line"></div><div class="k-line s"></div>
+        <div class="k-pills"><span class="k-pill">#hashtag</span><span class="k-pill">#hashtag</span></div>
+        <div class="k-btns"><span class="k-btn">Duyệt</span><span class="k-btn g">Sửa</span></div>
+      </div>
+      <ul class="k-ticks"><li>Học công thức, không chép chữ</li><li>Đúng giọng của bạn</li></ul>
+      <div class="k-res">Kết quả: thêm chuyện thật rồi đăng</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">5</span><h3>Tự gắn link aff vào bài</h3></div>
+      <div class="k-mock">
+        <div class="k-hook">"3 món mình dùng mỗi ngày, rẻ mà bền…"</div>
+        <div class="k-line m"></div><div class="k-line s"></div>
+        <div class="k-ch" style="background:#fff;border:1px solid #FED7AA;border-radius:12px;padding:8px 10px;margin-top:8px;"><span class="k-av" style="border-radius:10px;"></span><div>Sản phẩm hợp bài<small>🛒 Shopee · link aff đã gắn</small></div><span class="k-pill ok">✓ Đã gắn</span></div>
+        <div class="k-bub u" style="margin-top:8px;">💬 Link ở bình luận đầu tiên ạ</div>
+      </div>
+      <ul class="k-ticks"><li>Tự tìm sản phẩm hợp bài và hợp kênh</li><li>Tự gắn link và câu mời đúng chỗ</li></ul>
+      <div class="k-res">Kết quả: bài nào cũng có đường ra đơn</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">6</span><h3>Tự đăng lên nhiều nền tảng</h3></div>
+      <div class="k-mock">
+        <div class="k-plat"><span class="k-ico" style="background:#1877F2">f</span>Facebook cá nhân<small>✓ đã đăng</small></div>
+        <div class="k-plat"><span class="k-ico" style="background:#2563EB">P</span>Fanpage<small>✓ hẹn 18:00</small></div>
+        <div class="k-plat"><span class="k-ico" style="background:#111827">T</span>TikTok<small>✓ hẹn 18:05</small></div>
+        <div class="k-plat"><span class="k-ico" style="background:#DC2626">▶</span>YouTube Shorts<small>✓ hẹn 18:10</small></div>
+        <div class="k-tog"><span class="on">Duyệt rồi mới đăng</span><span>Tự đăng luôn</span></div>
+      </div>
+      <div class="k-res">Kết quả: kênh đều cả hôm bạn bận</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">7</span><h3>Trả lời bình luận</h3></div>
+      <div class="k-mock">
+        <div class="k-bub u">Chị ơi cái này mua ở đâu ạ?</div>
+        <div class="k-tagrow"><span class="k-pill">🛒 Người hỏi mua</span></div>
+        <div class="k-bub a">Dạ em gửi link ở đây ạ 😊</div>
+        <div class="k-bub u" style="opacity:.55">link link 💸💸 ib nhận quà</div>
+        <div class="k-tagrow"><span class="k-pill dk" style="background:#FEE2E2;color:#B91C1C;">🚫 Gợi ý ẩn (chờ bạn đồng ý)</span></div>
+      </div>
+      <ul class="k-ticks"><li>Lọc người hỏi mua</li><li>Chỉ ẩn khi bạn đồng ý</li></ul>
+      <div class="k-res">Kết quả: không bỏ sót khách</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">8</span><h3>Báo cáo tuần</h3></div>
+      <div class="k-mock">
+        <div class="k-bars" style="padding-top:24px;"><div style="height:92%" class="top" data-v="92K"></div><div style="height:48%" data-v="31K"></div><div style="height:66%" data-v="58K"></div><div style="height:22%" data-v="9K"></div></div>
+        <div class="k-xl"><span>Chuyện thật</span><span>Mẹo</span><span>Reel</span><span>Mời nhẹ</span></div>
+        <div class="k-next">→ Tuần sau: tăng "Chuyện thật", giảm "Mời nhẹ"</div>
+      </div>
+      <div class="k-res">Kết quả: biết bài nào thắng, bài nào chìm</div>
+    </div>
+    <div class="k-lbl" style="display:block;text-align:center;">Hình minh hoạ · số liệu là ví dụ</div>
+    <div class="k-demo">
+      <div class="k-demo-t">👀 Muốn xem tận mắt?</div>
+      <div class="k-demo-s">Đây là trang <b>thật</b> của Tú Quỳnh. Mở tự do, chỉ xem, không sửa được.</div>
+      <a class="k-demo-btn" href="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/" target="_blank" rel="noopener">Mở trang Lộ trình thật ↗</a>
+    </div>
+    <div class="lp-cta-wrap" style="margin-top:14px;"><a class="lp-cta" href="#dang-ky-gia">Đăng ký ngay →</a></div>
+  </section>
+
+  <!-- BẰNG CHỨNG -->
+  <section class="k-sec">
+    <div class="k-tag">Kết quả thật</div>
+    <h2 class="k-h2">Học viên áp dụng<br><em>cùng công thức</em></h2>
+    <div class="lp-testi-list" style="margin-top:16px;">
+      <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="../img/proof-earnings.jpg" alt="Thống kê Facebook của học viên Nga Tiến: 5,5 triệu lượt xem trong 28 ngày" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Nga Tiến · 5,5 triệu lượt xem / 28 ngày</div></div></div></figure>
+      <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="../img/proof-reels.jpg" alt="Feed Reels của học viên Nga Tiến, nhiều video đạt view cao" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Nhiều Reels đạt tới 981K lượt xem</div></div></div></figure>
+    </div>
+    <!-- TODO: thêm ảnh chụp tin nhắn học viên đã dùng hệ thống -->
+    <div class="lp-need" style="margin-top:14px;">Đây là case thật, không phải cam kết thu nhập hay tăng trưởng cho mọi người.</div>
+  </section>
+
+  <!-- DÀNH CHO AI -->
+  <section class="k-sec">
+    <div class="k-tag">Dành cho ai</div>
+    <h2 class="k-h2">Hệ thống hợp với bạn <em>nếu…</em></h2>
+    <div class="k-chips" style="margin-top:14px;">
+      <div class="k-chip">✓ Làm kênh một mình, mệt vì việc lặp lại</div>
+      <div class="k-chip">✓ Có máy tính Mac hoặc Windows</div>
+      <div class="k-chip">✓ Muốn duyệt, không muốn viết từ trang trắng</div>
+      <div class="k-chip x">⛔ Chỉ có điện thoại (chưa dùng được hệ thống)</div>
+    </div>
+  </section>
+
+  <!-- GIÁ -->
+  <section class="k-sec" id="dang-ky-gia">
+    <div class="k-tag">Ưu đãi</div>
+    <h2 class="k-h2">Hệ Thống Xây Kênh Tự Động</h2>
+    <div class="lp-price-card" style="margin-top:14px;">
+      <div class="lp-price-badge">🎁 Ưu đãi đang mở</div>
+      <div class="lp-price-stack">
+        <div class="lp-price-label">Giá gốc</div>
+        <div class="lp-price-old">5.900.000đ</div>
+        <div class="lp-price-arrow">⬇</div>
+        <div class="lp-price-label lp-price-label-new">Giá ưu đãi hôm nay</div>
+        <div class="lp-price-new kit-price">1.990.000đ</div>
+        <div class="lp-price-save">💰 Giảm 66%, tiết kiệm <b>3.910.000đ</b></div>
+      </div>
+      <div class="lp-countdown" style="margin:4px 0 12px;">⏰ Giữ giá trong <span class="kit-countdown">24:00:00</span></div>
+      <div class="k-gets">
+        <div class="k-get"><i>🤖</i>Hệ thống 9 tiện ích AI</div>
+        <div class="k-get"><i>🖥️</i>Trang Lộ trình riêng của bạn</div>
+        <div class="k-get"><i>📘</i>Hướng dẫn cài từng bước</div>
+        <div class="k-get"><i>💬</i>Hỗ trợ qua Zalo</div>
+      </div>
+      <div class="lp-need" style="font-size:15px;">Cần máy tính (Mac/Windows) và Claude gói Pro (đăng ký riêng với Claude, không nằm trong giá).</div>
+      <a class="lp-cta lp-cta-pulse" style="margin-top:16px;" href="#dang-ky">Đăng ký ngay <span class="kit-price">1.990.000đ</span> →</a>
+      <div class="lp-price-micro">🔒 Thanh toán QR · Tự xác nhận · Đóng 1 lần, không thuê bao</div>
+    </div>
+  </section>
+
+  <section class="lp-section" id="dang-ky">
+    <div class="lp-eyebrow-label" style="text-align:center;">Đăng ký &amp; thanh toán</div>
+    <h2 class="lp-h2 lp-h2-center">Điền thông tin,<br><span class="gold">lấy mã QR ngay</span></h2>
+    <div class="lp-h2-bar"></div>
+    <div class="lp-countdown">⏰ Giá <s class="lp-old-inline">5.900.000đ</s> <span class="kit-price">1.990.000đ</span> giữ trong <span class="kit-countdown">24:00:00</span></div>
+    <div class="lp-signup-card" id="lp-signup-form-wrap">
+      <label class="lp-signup-label">Họ và tên *</label>
+      <input class="lp-signup-input" id="lp-su-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name">
+      <label class="lp-signup-label">Email * <span style="font-weight:400;">(dùng để đăng nhập trang Lộ trình của hệ thống)</span></label>
+      <input class="lp-signup-input" id="lp-su-email" type="email" placeholder="email@gmail.com" autocomplete="email">
+      <label class="lp-signup-label">Mật khẩu (đăng nhập sau này) *</label>
+      <input class="lp-signup-input" id="lp-su-pass" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password">
+      <label class="lp-signup-label">Số điện thoại Zalo *</label>
+      <input class="lp-signup-input" id="lp-su-phone" type="tel" inputmode="numeric" placeholder="0912345678" autocomplete="tel">
+      <div id="lp-signup-error" class="lp-signup-error" hidden></div>
+      <button class="lp-cta" id="lp-su-submit" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Xác nhận thông tin, lấy mã QR →</button>
+    </div>
+    <div class="lp-signup-card" id="lp-payment-wrap" hidden><div id="lp-payment-inner"></div></div>
+  </section>
+
+  <section class="k-sec">
+    <div class="k-tag">Hỏi nhanh</div>
+    <h2 class="k-h2">Giải đáp <em>thắc mắc</em></h2>
+    <div class="lp-faq" style="margin-top:14px;">
+      <details class="lp-faq-item" open><summary>Chuyển khoản xong nhận hệ thống thế nào?</summary><div class="lp-faq-answer">Trang tự xác nhận trong 1 đến 2 phút và hiện link vào trang Lộ trình để tải hệ thống. Quá 15 phút chưa thấy, nhắn Zalo.</div></details>
+      <details class="lp-faq-item"><summary>Điện thoại dùng được không?</summary><div class="lp-faq-answer">Hệ thống chạy trên máy tính. Điện thoại chỉ xem được trang Lộ trình và các bảng kết quả.</div></details>
+      <details class="lp-faq-item"><summary>Mình không rành máy thì sao?</summary><div class="lp-faq-answer">Bạn gõ tiếng Việt, AI làm phần còn lại. Kẹt ở bước cài, nhắn Zalo mình hướng dẫn.</div></details>
+      <details class="lp-faq-item"><summary>AI có tự đăng bậy không?</summary><div class="lp-faq-answer">Chỉ đăng khi bạn bật chế độ đó. Bạn có thể chọn "duyệt rồi mới đăng". AI dừng ngay khi Facebook báo bất thường.</div></details>
+      <details class="lp-faq-item"><summary>Có tốn phí hằng tháng không?</summary><div class="lp-faq-answer">Hệ thống trả một lần. Chỉ có Claude gói Pro bạn đăng ký trực tiếp với Claude.</div></details>
+    </div>
+  </section>
+
+  <section class="lp-final">
+    <div class="lp-countdown">⏰ <s class="lp-old-inline">5.900.000đ</s> <span class="kit-price">1.990.000đ</span> giữ trong <span class="kit-countdown">24:00:00</span></div>
+    <h2 class="lp-h2 lp-h2-center" style="margin-bottom:14px;">Để AI lo phần lặp lại,<br><span class="gold">bạn lo làm kênh của mình</span></h2>
+    <a class="lp-cta" href="#dang-ky">Đăng ký ngay <span class="kit-price">1.990.000đ</span> →</a>
+    <div class="lp-cta-note">Đóng 1 lần · Không thuê bao</div>
+  </section>
+</div>
+
+<footer class="lp-footer">© 2026 Lê Tú Quỳnh · Hệ Sinh Thái HIỂU, Hiểu để Xây Kênh<br>Hỗ trợ qua Zalo: <a href="https://zalo.me/0866849193" target="_blank" rel="noopener">0866 849 193</a></footer>
+
+<div class="lp-sticky">
+  <a class="lp-cta" href="#dang-ky-gia">Xem ưu đãi &amp; đăng ký →</a>
+</div>
+
+<script>
+// Đăng ký + thanh toán ngay tại ladipage. Tạo tài khoản qua api/hl11-signup (dùng chung, chỉ tạo user + trả ref_code),
+// QR nội dung "SEVQR KIT <ref_code>" đúng 1.990.000đ — khớp cờ KIT ở api/hieukenh-publish.js (PAID_RULES) nên khách
+// tự có quyền vào trang Lộ trình ngay khi tiền về, và api/kit-lp-status.js dò sepay_transactions để hiện link tải.
+// Đường dẫn "../../api/..." vì trang nằm ở /xay-kenh/bo-kit/ (vercel.json rewrite /xay-kenh/api/* → /api/*; giữ trong prefix
+// /xay-kenh để Cloudflare Worker proxy khớp route). Mọi ảnh dùng ../img/ cùng lý do.
+(function(){
+  const PROMO = 1990000;
+  const fmt = n => n.toLocaleString('vi-VN') + 'đ';
+  // Đợt 3 ngày cuốn chiếu (cùng cách xay-nhan-hieu-1-1/lp): đồng hồ chỉ để kích cầu, giá không tự lên khi hết đợt.
+  const ANCHOR_MS = new Date('2026-12-04T00:00:00+07:00').getTime();
+  const CYCLE_MS = 3*24*60*60*1000;
+  function tick(){
+    const idx = Math.max(0, Math.floor((Date.now() - ANCHOR_MS) / CYCLE_MS));
+    const ms = ANCHOR_MS + (idx+1)*CYCLE_MS - Date.now();
+    const t = Math.max(0, Math.floor(ms/1000)), h = Math.floor(t/3600), m = Math.floor((t%3600)/60), s = t%60;
+    const two = n => (n<10?'0':'')+n;
+    document.querySelectorAll('.kit-countdown').forEach(el => el.textContent = two(h)+':'+two(m)+':'+two(s));
+  }
+  document.querySelectorAll('.kit-price').forEach(el => el.textContent = fmt(PROMO));
+  tick(); setInterval(tick, 1000);
+
+  // trùng PAYMENT_BANK ở nhan-hieu/js/app-shell.js
+  const PAYMENT_BANK = { code:'vietinbank', account:'199339288888', name:'LE TU QUYNH' };
+  const $ = id => document.getElementById(id);
+  const BTN_TEXT = 'Xác nhận thông tin, lấy mã QR →';
+  function showError(msg){ const el=$('lp-signup-error'); el.textContent=msg; el.hidden=false; }
+
+  let pollTimer = null;
+  $('lp-su-submit').onclick = async () => {
+    const name = $('lp-su-name').value.trim();
+    const email = $('lp-su-email').value.trim();
+    const pass = $('lp-su-pass').value;
+    const phone = $('lp-su-phone').value.replace(/[\s.\-]/g,'');
+    $('lp-signup-error').hidden = true;
+    if(!name){ showError('Vui lòng nhập họ tên.'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ showError('Email không hợp lệ.'); return; }
+    if(!pass || pass.length < 6){ showError('Mật khẩu cần ít nhất 6 ký tự.'); return; }
+    if(!/^0\d{9}$/.test(phone)){ showError('Số điện thoại cần đủ 10 số, bắt đầu bằng 0.'); return; }
+    const btn = $('lp-su-submit');
+    btn.disabled = true; btn.textContent = 'Đang xử lý…';
+    try{
+      const resp = await fetch('../api/hl11-signup', { method:'POST', headers:{ 'content-type':'application/json' }, body: JSON.stringify({ full_name:name, email, password:pass, phone }) });
+      const data = await resp.json();
+      if(!resp.ok || !data.ok){ showError(data.error || 'Không tạo được tài khoản, thử lại giúp mình.'); btn.disabled=false; btn.textContent=BTN_TEXT; return; }
+      if(!data.ref_code){ showError(data.warn || 'Tài khoản đã tạo, nhắn Zalo để lấy mã QR.'); btn.disabled=false; btn.textContent=BTN_TEXT; return; }
+      renderPaymentCard(data.ref_code);
+    } catch(e){
+      showError('Không kết nối được server, thử lại giúp mình.');
+      btn.disabled = false; btn.textContent = BTN_TEXT;
+    }
+  };
+
+  function renderPaymentCard(refCode){
+    $('lp-signup-form-wrap').hidden = true;
+    const wrap = $('lp-payment-wrap'); wrap.hidden = false;
+    const amount = PROMO; // giá tại lúc sinh QR
+    const memo = 'SEVQR KIT ' + refCode;
+    const qr = 'https://img.vietqr.io/image/'+PAYMENT_BANK.code+'-'+PAYMENT_BANK.account+'-compact2.png?amount='+amount+'&addInfo='+encodeURIComponent(memo)+'&accountName='+encodeURIComponent(PAYMENT_BANK.name);
+    $('lp-payment-inner').innerHTML =
+      '<div style="text-align:center;"><img src="'+qr+'" alt="Mã VietQR Vietinbank" style="max-width:260px;width:100%;border-radius:12px;border:1px solid var(--line);"></div>'+
+      '<div style="margin-top:16px;">'+
+      '<div class="lp-pay-row"><b>Ngân hàng:</b> Vietinbank</div>'+
+      '<div class="lp-pay-row"><b>Số tài khoản:</b> '+PAYMENT_BANK.account+' <span class="lp-pay-copy" data-copy="'+PAYMENT_BANK.account+'">Copy</span></div>'+
+      '<div class="lp-pay-row"><b>Chủ tài khoản:</b> '+PAYMENT_BANK.name+'</div>'+
+      '<div class="lp-pay-row"><b>Số tiền:</b> '+fmt(amount)+' <span class="lp-pay-copy" data-copy="'+amount+'">Copy</span></div>'+
+      '<div class="lp-pay-row"><b>Nội dung CK (giữ nguyên):</b> '+memo+' <span class="lp-pay-copy" data-copy="'+memo+'">Copy</span></div></div>'+
+      '<div class="lp-shot-cap" style="margin-top:14px;">Chuyển đúng số tiền, giữ nguyên nội dung (bắt buộc có chữ SEVQR ở đầu). Hệ thống tự đối chiếu, không cần chờ ai xác nhận. Cứ giữ trang này mở.</div>'+
+      '<div class="lp-pay-status" id="lp-pay-status">⏳ Đang chờ chuyển khoản…</div>';
+    wrap.querySelectorAll('[data-copy]').forEach(el => el.onclick = async () => {
+      try { await navigator.clipboard.writeText(el.getAttribute('data-copy')); const o=el.textContent; el.textContent='Đã copy ✓'; setTimeout(()=>el.textContent=o,1500); } catch(e){}
+    });
+    wrap.scrollIntoView({behavior:'smooth'});
+    startPolling(refCode);
+  }
+
+  function startPolling(refCode){
+    if(pollTimer) clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      try{
+        const r = await fetch('../api/kit-lp-status?ref_code='+encodeURIComponent(refCode));
+        const d = await r.json();
+        if(!(d.ok && d.paid)) return;
+        clearInterval(pollTimer);
+        const st = $('lp-pay-status');
+        st.className = 'lp-pay-status paid';
+        st.innerHTML = '✅ Đã nhận thanh toán!<br><br>👉 <a href="https://hesinhthaihieu.com/lotrinh90ngay" style="color:var(--gold);font-weight:700;">Vào trang Lộ trình, đăng nhập bằng email và mật khẩu vừa tạo, tải hệ thống →</a><br><br>Kẹt ở bước cài đặt, nhắn <a href="https://zalo.me/0866849193" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Zalo hỗ trợ</a> nhé.';
+      } catch(e){}
+    }, 4000);
+  }
+})();
+</script>
+<script>
+// Hiệu ứng so sánh: chạy 1 lần khi khối cuộn vào màn hình (IntersectionObserver); không hỗ trợ thì hiện luôn.
+(function(){
+  var el=document.getElementById('k-vsx'); if(!el) return;
+  function go(){ el.classList.add('in'); var c=document.getElementById('k-cnt'),n=0; c.textContent='0'; var t=setInterval(function(){ n++; c.textContent=n; if(n>=7) clearInterval(t); },230); }
+  if(!('IntersectionObserver' in window)){ go(); return; }
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); go(); } },{threshold:.25}); io.observe(el);
+})();
+</script>
+</body>
+</html>
