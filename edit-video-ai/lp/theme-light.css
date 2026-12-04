@@ -247,3 +247,5 @@ a{ color:var(--orange-dark); }
 .fb-lb{ position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.88); display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto; }
 .fb-lb[hidden]{ display:none; } .fb-lb img{ max-width:100%; max-height:92vh; border-radius:10px; }
 .fb-lb-x{ position:fixed; top:14px; right:14px; width:44px; height:44px; border-radius:50%; border:none; background:#fff; font-size:20px; font-weight:900; cursor:pointer; }
+/* Dải tối khối Cam kết: nâng độ ưu tiên để không bị nền xen kẽ (even) đè khi đổi thứ tự khối */
+.lp-section.lp-promise:nth-of-type(n)::before{ background:#111827; }
