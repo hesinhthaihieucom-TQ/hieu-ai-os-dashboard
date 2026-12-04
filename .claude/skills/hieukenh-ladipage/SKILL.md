@@ -76,6 +76,6 @@ Trang mẫu để học kiểu: `xay-kenh/he-thong-tu-dong/index.html` (so sánh
 Sai tên sản phẩm là lỗi hay gặp: bộ kit + app học KHÔNG phải "khoá học trực tiếp", đừng ghi "khai giảng" khi chưa có lớp.
 
 ## 8. Trang Lộ trình dùng như app + nhận diện thương hiệu (Quỳnh chốt 04/12)
-- Trang `lo-trinh-90-ngay/` là PWA: `manifest.json`, `sw.js` (service worker TRỐNG, không cache, cùng bài học `nhan-hieu/sw.js`), icon cam chữ "HỆ THỐNG XÂY KÊNH" (`assets/icon-*.png`, tạo bằng `@resvg/resvg-js` + font Be Vietnam Pro trong `api/_lib/fonts`). `start_url "./"` tự chuyển tới trang riêng của khách sau khi đăng nhập.
+- Trang `lo-trinh-90-ngay/` là PWA: `manifest.json`, `sw.js` (service worker TRỐNG, không cache, cùng bài học `nhan-hieu/sw.js`), icon nền trắng chữ cam "HỆ THỐNG XÂY KÊNH" (`assets/icon-*.png`, tạo bằng `@resvg/resvg-js` + font Be Vietnam Pro trong `api/_lib/fonts`). `start_url "./"` tự chuyển tới trang riêng của khách sau khi đăng nhập.
 - Có thẻ hướng dẫn "Thêm vào Màn hình chính" (iPhone Safari / Android Chrome) ở đầu trang, ẩn khi đã mở dạng app hoặc khách bấm "Đã hiểu"; cả 2 email xác nhận cũng có dòng mẹo này.
 - **Trang Lộ trình luôn có nhận diện HIỂU + Tú Quỳnh**: dải "HỆ SINH THÁI HIỂU · Tú Quỳnh" đầu trang và chân trang đen-cam có Zalo, Facebook, TikTok, Email (cả bản xem thử). Làm trang mới cho hệ sinh thái thì giữ đủ hai khối này.
