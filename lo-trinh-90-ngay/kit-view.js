@@ -783,11 +783,14 @@
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
     var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={demo:!!(d&&d.demo),pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
     // Tên sản phẩm đổi 03/12 (Quỳnh chọn): "Xây Kênh Viral Tự Động", link /lotrinh90ngay/ giữ nguyên để học viên cũ không mất link
-    var head=el('div','kvh','<h1>Xây Kênh Viral Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
+    var head=el('div','kvh','<h1>'+(CTX.demo?'Trang xem thử: kênh của':'Xây Kênh Viral Tự Động <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
-    if(CTX.demo) host.appendChild(el('div','kvcard','<b>👀 Đây là trang thật của Tú Quỳnh, bạn xem tự do.</b> Chỉ xem được, không sửa được. Mua Hệ Thống Xây Kênh Tự Động là bạn có trang riêng như vậy cho kênh của mình, Claude tự cập nhật mỗi ngày. <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi mình qua Zalo ↗</a>'));
+    if(CTX.demo) host.appendChild(el('div','kvcard','<div style="font-size:20px;font-weight:800;margin-bottom:6px">👀 Đây là trang gì?</div>'
+      +'<p style="margin:0 0 8px;font-size:16px;line-height:1.55">Đây là <b>trang quản lý kênh thật của Tú Quỳnh</b>, do <b>Hệ Thống Xây Kênh Tự Động</b> tự cập nhật mỗi ngày. Mua hệ thống là bạn có đúng một trang như vậy cho kênh của mình.</p>'
+      +'<div style="font-size:15.5px;line-height:1.65">👤 <b>Hồ sơ kênh</b>: AI phân tích kênh, chọn ngách, tìm kênh viral để học<br>📅 <b>Lịch đăng tuần</b>: chủ đề cả tuần xếp sẵn<br>📝 <b>Bài hôm nay</b>: bài viết sẵn, gắn link affiliate<br>📤 <b>Đăng tự động</b>: AI đăng lên các nền tảng<br>💬 <b>Bình luận</b>: AI trả lời giúp<br>📊 <b>Báo cáo tuần</b>: biết bài nào thắng</div>'
+      +'<p style="margin:10px 0 0;font-size:15px">👉 Bấm từng mục ở menu bên trái để xem. <b>Chỉ xem, không sửa được.</b> <a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/" style="font-weight:800">Xem giá & đăng ký ↗</a> · <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi qua Zalo ↗</a></p>'));
     host.appendChild(el('p','kvsub','Các bảng này do Claude trong Hệ Thống Xây Kênh Tự Động cập nhật sau mỗi lần bạn chạy lệnh.'));
     var menuBt=el('button','kvmenu'); menuBt.type='button'; host.appendChild(menuBt);
     var lay=el('div','kvlay'), tabsEl=el('nav','kvside'), ov=el('div','kvov'), body=el('div'); body.style.minWidth='0'; lay.appendChild(tabsEl); lay.appendChild(body); host.appendChild(lay); host.appendChild(ov);
