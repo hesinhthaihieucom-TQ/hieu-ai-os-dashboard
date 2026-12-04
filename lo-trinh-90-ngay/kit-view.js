@@ -12,7 +12,9 @@
     { key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
     { key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
     { key:'hom-nay',    ten:'Bài hôm nay',    lenh:'/hieukenh-4-hom-nay' },
-    { key:'duyet-dang', ten:'Duyệt & đăng',   lenh:'/hieukenh-5-dang-va-tuong-tac' },
+    // Đổi tên 04/12 (Quỳnh): "Đăng tự động", chia 4 mục Facebook cá nhân / Fanpage / TikTok / YouTube. Khoá bảng giữ 'duyet-dang'
+    // để dữ liệu và lệnh 7 của học viên cũ không phải đổi.
+    { key:'duyet-dang', ten:'Đăng tự động',   lenh:'/hieukenh-5-dang-va-tuong-tac' },
     { key:'binh-luan',  ten:'Bình luận', src:'duyet-dang', lenh:'/hieukenh-7-binh-luan' },
     { key:'tuan',       ten:'Báo cáo tuần',   lenh:'/hieukenh-6-tuan' }
   ];
@@ -118,7 +120,7 @@
           if(fb){ var vals=['Tất cả'].concat(hang.map(function(r){return txt(r[m.loc]);}).filter(function(v,i,a){return a.indexOf(v)===i;})); fb.innerHTML=''; vals.forEach(function(v){ var b=el('button',v===cur?'on':'',esc(v)); b.onclick=function(){ cur=v; draw(); }; fb.appendChild(b); }); }
           var h='<table><thead><tr>'+cot.map(function(c){return '<th data-k="'+esc(c.k)+'">'+esc(c.t)+(sk===c.k?(asc?' ▲':' ▼'):'')+'</th>';}).join('')+(coDuyet?'<th>Duyệt</th>':'')+'</tr></thead><tbody>';
           if(!rows.length) h+='<tr><td colspan="'+((cot.length||1)+(coDuyet?1:0))+'" class="kvmo">Chưa có dòng nào</td></tr>';
-          rows.forEach(function(r){ var i=hang.indexOf(r); h+='<tr>'+cot.map(function(c){return '<td>'+cell(r[c.k])+'</td>';}).join('')+(coDuyet&&/Đã đăng/i.test(txt(r.tt)||'')?'<td class="kvmo">Đã lên Facebook</td>':'')+(coDuyet&&!/Đã đăng/i.test(txt(r.tt)||'')?'<td style="white-space:nowrap"><button type="button" class="kvx kvdy" data-i="'+i+'" data-v="ok">✓ Duyệt</button> <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="bo">✗ Bỏ</button>'+(coSua?' <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="sua">✏️ Sửa</button>':'')+'</td>':'')+'</tr>'; });
+          rows.forEach(function(r){ var i=hang.indexOf(r); h+='<tr>'+cot.map(function(c){return '<td>'+cell(r[c.k])+'</td>';}).join('')+(coDuyet&&/Đã đăng/i.test(txt(r.tt)||'')?'<td class="kvmo">Đã lên '+esc((opt&&opt.noiDang)||'Facebook')+'</td>':'')+(coDuyet&&!/Đã đăng/i.test(txt(r.tt)||'')?'<td style="white-space:nowrap"><button type="button" class="kvx kvdy" data-i="'+i+'" data-v="ok">✓ Duyệt</button> <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="bo">✗ Bỏ</button>'+(coSua?' <button type="button" class="kvx kvdy" data-i="'+i+'" data-v="sua">✏️ Sửa</button>':'')+'</td>':'')+'</tr>'; });
           tw.innerHTML=h+'</tbody></table>';
           Array.prototype.forEach.call(tw.querySelectorAll('.kvdy'),function(b){ b.onclick=function(){ var r=hang[+b.getAttribute('data-i')], v=b.getAttribute('data-v');
             if(v==='sua'){ var n=window.prompt('Sửa câu trả lời:', r.tl||''); if(n==null||!n.trim()) return; r.tl=n.trim(); r.tt={t:'Đã duyệt',c:'ok'}; }
@@ -565,7 +567,72 @@
           .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['duyet-dang']={data:data,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); }); }); }
   function khoaDong(r){ var o={}; Object.keys(r).forEach(function(k){ if(k!=='tt'&&k!=='tl') o[k]=r[k]; }); return JSON.stringify(o); }
   function laBL(m){ return /^Bình luận/i.test(m.tieu||''); }
+  // 4 mục con của tab Đăng tự động. Mục cũ chưa có `nen` là bài Facebook cá nhân (bảng của học viên đẩy trước 04/12).
+  var NEN=[
+    {k:'fb',ten:'📘 Facebook cá nhân',noi:'Facebook',mo:'Bài ở tab Bài hôm nay. Bấm ✓ Duyệt hoặc ✗ Bỏ ở từng bài; Claude chỉ đăng bài Đã duyệt, kèm ảnh/video bạn tải lên ở tab Bài hôm nay. Trang cá nhân không hẹn giờ được nên Claude đăng theo đợt, tối đa 3 bài một đợt.'},
+    {k:'fanpage',ten:'🏳️ Fanpage',noi:'Fanpage',mo:'Claude hẹn giờ bài trên Fanpage bằng Meta Business Suite (Lên lịch), cả lô một lần. Bài lấy từ bài hôm nay hoặc đăng lại bài trang cá nhân đã chạy tốt, theo cài đặt dưới đây.'},
+    {k:'tiktok',ten:'🎵 TikTok',noi:'TikTok',mo:'Claude đăng lại Reel đã lên Facebook sang TikTok: kiểm tra video đã có trên TikTok chưa, tải video, viết mô tả và hashtag riêng cho TikTok, rồi hẹn giờ trong TikTok Studio.'},
+    {k:'youtube',ten:'▶️ YouTube',noi:'YouTube',mo:'Claude đăng lại Reel đã lên Facebook sang YouTube Shorts: kiểm tra trùng, tải video, viết tiêu đề hấp dẫn, mô tả chuẩn tìm kiếm, hashtag, chọn ảnh bìa, rồi hẹn giờ trong YouTube Studio. Video dài trên 3 phút không đăng Shorts, để riêng chờ dựng thành video ngang.'}
+  ];
+  var nenCur='fb';
+  function nenCua(m){ var n=String(m.nen||'fb'); return NEN.some(function(x){ return x.k===n; })?n:'fb'; }
+  // Cài đặt từng nền tảng (Quỳnh 04/12): lưu ở duyet-dang.cai_dat_dang[nen]. Lệnh 5 đọc ở đây, không hỏi lại học viên.
+  function caiDatDang(root, D, n){
+    var all=D.cai_dat_dang||{}, cd=all[n.k]||{}, c=el('div','kvcard'); c.style.cssText='padding:12px 14px;margin:0 0 10px';
+    var lai=n.k==='tiktok'||n.k==='youtube', GIO={fb:'theo giờ vàng trong lịch',fanpage:'theo giờ vàng trong lịch',tiktok:'12h, 20h',youtube:'7h30, 20h'};
+    var NGUON={hom_nay:'Bài hôm nay (giống trang cá nhân)',lai_tot:'Đăng lại bài trang cá nhân đã chạy tốt',ca_hai:'Cả hai'};
+    var ip='font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:3px 8px';
+    function tomTat(moiLuu){
+      var li=[];
+      li.push('<li><b>Trạng thái:</b> '+(cd.bat?'Đang bật':'Đang tắt, Claude không đăng gì lên '+esc(n.noi))+'</li>');
+      if(cd.bat){
+        if(n.k!=='fb') li.push('<li><b>Kênh:</b> '+(cd.link?'<a href="'+esc(safeUrl(cd.link))+'" target="_blank" rel="noopener noreferrer">'+esc(cd.link)+' ↗</a>':'chưa ghi link')+'</li>');
+        li.push('<li><b>Duyệt:</b> '+(cd.tu_dong?'Tự đăng luôn, không cần duyệt từng bài':'Soạn sẵn, mình bấm Duyệt rồi Claude mới đăng')+'</li>');
+        if(lai||n.k==='fanpage') li.push('<li><b>Số bài mỗi ngày:</b> '+esc(cd.so||'2')+' · <b>Giờ:</b> '+esc(cd.gio||GIO[n.k])+'</li>');
+        if(n.k==='fanpage') li.push('<li><b>Lấy bài từ:</b> '+esc(NGUON[cd.nguon||'hom_nay']||'')+'</li>');
+        if(lai) li.push('<li><b>Chọn video:</b> '+(cd.ngoi_noi?'Chỉ Reel có mình ngồi nói':'Mọi Reel đã đăng Facebook')+'</li>');
+        if(lai) li.push('<li><b>Dọn máy:</b> '+(cd.xoa===false?'Giữ file video':'Video đã lên cả TikTok và YouTube thì bỏ file vào Thùng rác')+'</li>');
+        if(cd.lan_cuoi) li.push('<li><b>Lần chạy gần nhất:</b> '+esc(cd.lan_cuoi)+(cd.lan_toi?' · lần tới khoảng '+esc(cd.lan_toi):'')+'</li>');
+      }
+      c.innerHTML='<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><div style="font-weight:800;color:var(--brand)">⚙️ Cài đặt đăng '+esc(n.noi)+'</div>'+(all[n.k]?'<span class="kvb '+(cd.bat?'ok':'warn')+'">'+(moiLuu?'✓ Đã lưu lúc '+moiLuu:(cd.bat?'Đang bật':'Đang tắt'))+'</span>':'')+'</div><ul style="margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.6">'+li.join('')+'</ul><button type="button" class="kvx" style="margin-top:8px">✏️ Sửa cài đặt</button>';
+      c.querySelector('button').onclick=form; }
+    function form(){
+      var h='<div style="font-weight:800;color:var(--brand);margin-bottom:6px">⚙️ Cài đặt đăng '+esc(n.noi)+'</div>'+
+        '<label style="display:block;margin:4px 0;font-weight:700"><input type="checkbox" class="cdbat"'+(cd.bat?' checked':'')+'> Cho Claude đăng lên '+esc(n.noi)+' của mình</label>';
+      if(n.k!=='fb') h+='<div style="margin:6px 0">Link '+esc(n.noi)+' của bạn: <input class="cdlink" value="'+esc(cd.link||'')+'" placeholder="https://..." style="'+ip+';width:min(100%,360px)"></div>';
+      h+='<label style="display:block;margin:4px 0"><input type="radio" name="cdtd'+n.k+'" value="duyet"'+(cd.tu_dong?'':' checked')+'> Soạn sẵn, mình duyệt rồi mới đăng</label>'+
+        '<label style="display:block;margin:4px 0"><input type="radio" name="cdtd'+n.k+'" value="tu"'+(cd.tu_dong?' checked':'')+'> Tự đăng luôn, không cần duyệt từng bài</label>';
+      if(lai||n.k==='fanpage') h+='<div style="margin:8px 0 4px">Số bài mỗi ngày: <select class="cdso" style="'+ip+'">'+['1','2','3'].map(function(v){ return '<option'+(String(cd.so||'2')===v?' selected':'')+'>'+v+'</option>'; }).join('')+'</select> · Giờ đăng: <input class="cdgio" value="'+esc(cd.gio||GIO[n.k])+'" style="'+ip+';width:170px"></div>';
+      if(n.k==='fanpage') h+='<div style="margin:8px 0 4px;font-weight:700">Lấy bài từ:</div>'+Object.keys(NGUON).map(function(v){ return '<label style="display:block;margin:3px 0"><input type="radio" name="cdng" value="'+v+'"'+((cd.nguon||'hom_nay')===v?' checked':'')+'> '+NGUON[v]+'</label>'; }).join('');
+      if(lai) h+='<label style="display:block;margin:6px 0 2px"><input type="checkbox" class="cdnn"'+(cd.ngoi_noi?' checked':'')+'> Chỉ chọn Reel có mình ngồi nói</label>'+
+        '<label style="display:block;margin:2px 0"><input type="checkbox" class="cdxoa"'+(cd.xoa===false?'':' checked')+'> Video đã lên cả TikTok và YouTube thì bỏ file trong máy vào Thùng rác cho nhẹ máy</label>';
+      h+='<div class="kvmo" style="margin:8px 0 0">'+(lai?'Mở '+esc(n.noi)+' trong Chrome có Claude và đăng nhập sẵn. ':'')+'Lịch tự đăng chạy khi máy tính bật và đang mở app Claude. Đổi cài đặt xong, gõ <code>/hieukenh-5-dang-va-tuong-tac đặt lịch</code> một lần để Claude cài lại lịch. Gặp đăng xuất, xác minh hay cảnh báo, Claude dừng và báo bạn.</div><button type="button" class="hnbtn" style="margin-top:8px">Lưu cài đặt</button> <span class="kvmo cds" style="display:inline"></span>';
+      c.innerHTML=h;
+      c.querySelector('.hnbtn').onclick=function(){ var bt=this, q=function(s){ return c.querySelector(s); };
+        var moi={bat:q('.cdbat').checked,tu_dong:q('input[name=cdtd'+n.k+']:checked').value==='tu',ngay:isoL(new Date())};
+        if(q('.cdlink')) moi.link=q('.cdlink').value.trim();
+        if(q('.cdso')){ moi.so=q('.cdso').value; moi.gio=q('.cdgio').value.trim(); }
+        if(q('input[name=cdng]:checked')) moi.nguon=q('input[name=cdng]:checked').value;
+        if(q('.cdnn')){ moi.ngoi_noi=q('.cdnn').checked; moi.xoa=q('.cdxoa').checked; }
+        var m=q('.cds'); m.textContent='Đang lưu...'; bt.disabled=true;
+        capNhatDuyet(function(data){ var a=data.cai_dat_dang||{}, cu=a[n.k]||{}; moi.lan_cuoi=cu.lan_cuoi||''; moi.lan_toi=cu.lan_toi||''; a[n.k]=moi; data.cai_dat_dang=a; },
+          function(err){ bt.disabled=false; if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } cd=moi; all[n.k]=moi; D.cai_dat_dang=all; var t=new Date(); tomTat(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)); }); };
+    }
+    if(all[n.k]) tomTat(); else form();
+    root.appendChild(c); }
   function renderDuyet(bl){ return function(root, D){
+    if(!bl){
+      var tat=(D.muc||[]).filter(function(m){ return !laBL(m); }), bar=el('div','kvtabs'); bar.style.margin='4px 0 10px';
+      NEN.forEach(function(n){ var dem=tat.filter(function(m){ return nenCua(m)===n.k&&m.loai==='bang'; }).reduce(function(s,m){ return s+(m.hang||[]).filter(function(r){ return /Chờ duyệt/i.test(txt(r.tt)||''); }).length; },0);
+        var b=el('button','kvtab'+(n.k===nenCur?' on':''),esc(n.ten)+(dem?' <span class="kvb warn">'+dem+'</span>':'')); b.type='button'; b.style.fontSize='14px'; b.onclick=function(){ nenCur=n.k; if(CTX.go) CTX.go('duyet-dang'); }; bar.appendChild(b); });
+      root.appendChild(bar);
+      var n=NEN.filter(function(x){ return x.k===nenCur; })[0]||NEN[0], mn=tat.filter(function(m){ return nenCua(m)===n.k; });
+      root.appendChild(el('p','kvmo',esc(n.mo)));
+      caiDatDang(root, D, n);
+      if(!mn.length){ root.appendChild(el('div','kvcard kvempty','<b>Chưa có bài '+esc(n.noi)+' nào.</b><br>'+(n.k==='fb'?'Trong Claude, chạy lệnh <code>/hieukenh-5-dang-va-tuong-tac</code>.':'Bật ở ô cài đặt trên, rồi trong Claude chạy <code>/hieukenh-5-dang-va-tuong-tac '+esc(n.noi)+'</code>.'))); return; }
+      renderBang(root, {phu:n.k==='fb'?D.phu:'', chips:n.k==='fb'?D.chips:[], muc:mn}, {duyet:true, tab:'duyet-dang', noiDang:n.noi});
+      return;
+    }
     var muc=(D.muc||[]).filter(function(m){ return bl?laBL(m):!laBL(m); });
     if(bl){ muc=muc.map(function(m){ var t=String(m.tieu||'').replace(/^Bình luận\s*:?\s*/i,''); return Object.assign({},m,{tieu:t.charAt(0).toUpperCase()+t.slice(1),goc:m.tieu}); }); }
     if(!muc.length){ root.appendChild(el('div','kvcard kvempty',bl?'<b>Chưa có bình luận nào cần trả lời.</b><br>Trong Claude, chạy lệnh <code>/hieukenh-7-binh-luan</code>.':'<b>Chưa có bài nào chờ duyệt.</b><br>Trong Claude, chạy lệnh <code>/hieukenh-5-dang-va-tuong-tac</code>.')); return; }
@@ -655,7 +722,7 @@
       ls.appendChild(r); });
     root.appendChild(ls);
     var L=[['Làm 1 lần đầu',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm ngách, 12 kênh nên theo dõi và giờ đăng riêng.','Hồ sơ kênh'],['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng theo tuần kèm giờ vàng.','Lịch đăng tuần'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời']]],
-      ['Mỗi ngày',[['/hieukenh-4-hom-nay','Bài cần đăng hôm nay, viết sẵn theo bài viral cùng chủ đề.','Bài hôm nay'],['/hieukenh-5-dang-va-tuong-tac','Bạn duyệt trên trang này, Claude đăng giúp.','Duyệt & đăng'],['/hieukenh-7-binh-luan','Soạn trả lời bình luận, lọc người hỏi mua.','Bình luận']]],
+      ['Mỗi ngày',[['/hieukenh-4-hom-nay','Bài cần đăng hôm nay, viết sẵn theo bài viral cùng chủ đề.','Bài hôm nay'],['/hieukenh-5-dang-va-tuong-tac','Claude đăng lên Facebook cá nhân, Fanpage, TikTok, YouTube theo cài đặt của bạn.','Đăng tự động'],['/hieukenh-7-binh-luan','Soạn trả lời bình luận, lọc người hỏi mua.','Bình luận']]],
       ['Mỗi tuần',[['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh lịch và giờ đăng.','Báo cáo tuần']]]];
     root.appendChild(el('h3','', 'Sau khi cài: gõ lệnh theo thứ tự này')); root.lastChild.style.cssText='margin:22px 0 4px;font-size:18px';
     root.appendChild(el('p','kvmo','Gõ <b>/hieukenh</b> trong Claude để thấy menu. Mỗi lệnh xong, kết quả tự hiện ở tab tương ứng trên trang này.'));
