@@ -114,3 +114,21 @@ a{ color:var(--gold); } b,strong{ color:var(--white); }
 .qs-ico{ flex:none; width:42px; height:42px; display:flex; align-items:center; justify-content:center; font-size:22px; background:rgba(240,194,75,.12); border-radius:50%; }
 .qs-list b{ color:var(--white); } .qs-list .meta{ margin:0; font-size:14px; }
 .qs-btn{ width:100%; font-size:16px; }
+
+/* Thẻ các kiểu video (bài "Chọn kiểu video"): ảnh mẫu dọc 9:16 bên trái, mô tả bên phải; điện thoại xếp dọc */
+.types{ display:grid; gap:12px; }
+.ty{ display:flex; gap:14px; background:var(--black); border:1px solid var(--line); border-radius:12px; padding:12px; }
+.ty-img{ flex:none; align-self:flex-start; width:118px; aspect-ratio:9/16; object-fit:cover; border-radius:10px; border:1px solid var(--line); }
+.ty-empty{ display:flex; align-items:center; justify-content:center; text-align:center; font-size:13px; color:var(--gray2); background:var(--black3); padding:8px; }
+.ty-body{ min-width:0; }
+.ty-body h4{ margin:0 0 6px; font:700 17px 'Be Vietnam Pro',sans-serif; color:var(--white); }
+.ty-cmd{ white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; border:1px solid rgba(240,194,75,.5); background:rgba(240,194,75,.1); color:var(--gold); border-radius:8px; padding:4px 10px; font:600 15px ui-monospace,Menlo,Consolas,monospace; cursor:pointer; }
+.ty-look{ margin:8px 0 6px !important; color:var(--gray); font-size:15px; }
+.ty-fit,.ty-no{ font-size:14px; color:var(--gray); margin-top:3px; }
+.ty-fit b{ color:var(--green); } .ty-no b{ color:#DC2626; }
+@media (max-width:520px){ .ty{ gap:10px; padding:10px; } .ty-img{ width:84px; } .ty-cmd{ font-size:14px; } }
+/* video mẫu trong thẻ kiểu video: bìa là ảnh, bấm để phát; dòng ghi chú nhỏ dưới video */
+.ty-media{ flex:none; align-self:flex-start; width:150px; }
+.ty-media .ty-img{ width:100%; display:block; background:#000; }
+.ty-vnote{ margin-top:4px; font-size:12px; line-height:1.35; color:var(--gray2); }
+@media (max-width:520px){ .ty-media{ width:110px; } }

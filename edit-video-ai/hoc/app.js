@@ -140,6 +140,34 @@
     return el('div', { class:'box' }, [ el('h3', { text:'📋 ' + c.label }), pre, b ]);
   }
 
+  // Thẻ các kiểu video (bài "Chọn kiểu video"): ảnh mẫu thật + trông thế nào + hợp/không hợp + lệnh có nút sao chép
+  function typeCards(types){
+    const grid = el('div', { class:'types' });
+    types.forEach(t => {
+      // Có video mẫu thật thì phát video (ảnh làm bìa, chỉ tải khi bấm); không có thì ảnh; không có cả hai thì ô trống
+      const pic = t.vid
+        ? el('video', { class:'ty-img ty-vid', src:'video/' + t.vid + '?v=3', poster: t.img ? 'img/' + t.img + '?v=3' : '', controls:'', playsinline:'', preload:'none', 'aria-label':'Video mẫu: ' + t.name })
+        : t.img
+          ? el('img', { class:'ty-img', src:'img/' + t.img + '?v=1', alt:'Ảnh mẫu: ' + t.name, loading:'lazy' })
+          : el('div', { class:'ty-img ty-empty', text:'Chưa có video mẫu' });
+      // phát video này thì dừng video khác đang phát
+      if (t.vid) pic.addEventListener('play', () => document.querySelectorAll('video.ty-vid').forEach(v => { if (v !== pic) v.pause(); }));
+      const media = el('div', { class:'ty-media' }, [ pic ].concat(t.vidNote ? [ el('div', { class:'ty-vnote', text:t.vidNote }) ] : []));
+      const cmd = el('button', { class:'ty-cmd', type:'button', title:'Bấm để sao chép lệnh', text:t.cmd + '  📋' });
+      cmd.onclick = async () => {
+        try { await navigator.clipboard.writeText(t.cmd); cmd.textContent = '✓ Đã chép ' + t.cmd; } catch(e){ cmd.textContent = t.cmd; }
+        setTimeout(() => { cmd.textContent = t.cmd + '  📋'; }, 2000);
+      };
+      grid.appendChild(el('div', { class:'ty' }, [ media, el('div', { class:'ty-body' }, [
+        el('h4', { text:t.name }), cmd,
+        el('p', { class:'ty-look', text:t.look }),
+        el('div', { class:'ty-fit' }, [ el('b', { text:'Hợp với: ' }), document.createTextNode(t.fit) ]),
+        el('div', { class:'ty-no' }, [ el('b', { text:'Không hợp: ' }), document.createTextNode(t.notFit) ])
+      ]) ]));
+    });
+    return el('div', { class:'box' }, [ el('h3', { text:'🖼️ Các kiểu video của bộ kit' }), grid ]);
+  }
+
   function kitBox(){
     const kit = data.kitUrl
       ? el('a', { class:'btn', href:data.kitUrl, target:'_blank', rel:'noopener', text:'📦 Tải bộ kit' })
@@ -180,6 +208,7 @@
       main.appendChild(el('figure', { class:'shot' }, [ wrap, el('figcaption', { text:sh.cap }) ]));
     });
     main.appendChild(el('div', { class:'box goal' }, [ el('h3', { text:'🎯 Sau bài này bạn có' }), el('p', { text:l.goal }) ]));
+    if (l.types) main.appendChild(typeCards(l.types));
     main.appendChild(el('div', { class:'box' }, [ el('details', {}, [ el('summary', { text:'💡 Vì sao quan trọng' }), el('p', { text:l.why }) ]) ]));
     if (l.sample) main.appendChild(el('div', { class:'box' }, [ el('h3', { text:'🖥️ ' + l.sample.title }), el('pre', { class:'term', text:l.sample.text }), l.sample.note ? el('p', { class:'meta', text:l.sample.note }) : el('span') ]));
     if (l.copy) main.appendChild(copyBox(l.copy));
