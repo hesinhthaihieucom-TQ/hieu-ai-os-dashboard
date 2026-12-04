@@ -189,3 +189,4 @@ a{ color:var(--orange-dark); }
 .lp-vs.in .lp-vs-row{ opacity:1; transform:none; }
 .lp-vs.in .lp-vs-row:nth-child(2){ transition-delay:.12s } .lp-vs.in .lp-vs-row:nth-child(3){ transition-delay:.24s } .lp-vs.in .lp-vs-row:nth-child(4){ transition-delay:.36s }
 @media (prefers-reduced-motion:reduce){ .lp-vs-row{ opacity:1; transform:none; } }
+@media (min-width:900px){ .lp-shot-gallery{ grid-template-columns:repeat(5,1fr); } }
