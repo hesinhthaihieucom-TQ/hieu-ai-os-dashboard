@@ -30,7 +30,16 @@ const KIT_ADMIN_EMAILS = ['ruby.tuquynh911@gmail.com'];
 // Chỉ ĐỌC: máy chủ không gửi kèm link tải bộ kit, bộ công cụ, bảng "bo-link" (link aff riêng), và mọi API ghi
 // (hieukenh-publish / hieukenh-media) vẫn đòi đúng chủ trang nên người lạ không sửa được dù có mở devtools.
 const DEMO_SLUGS = ['tu-quynh'];
-const DEMO_HIDE_PAGES = ['bo-link'];
+const DEMO_HIDE_PAGES = [];
+// Bảng bo-link hiện cho khách xem thử để thấy tính năng tự gắn link aff (Quỳnh 04/12), nhưng link thật bị cắt khỏi dữ liệu trước khi gửi:
+// khách thấy tên món, hoa hồng, câu mời; link riêng (kể cả link nằm trong câu mời) thay bằng chữ, đối thủ không chép được.
+const URL_RE = /https?:\/\/[^\s)\]]+/gi;
+function anLinkDemo(data) {
+  if (!data || !Array.isArray(data.sp)) return data;
+  const strip = (t) => typeof t === 'string' ? t.replace(URL_RE, '[link riêng của bạn]') : t;
+  const sp = data.sp.map(x => Object.assign({}, x, { an_link: !!(x.link || (x.links || []).length), link: '', links: [], moi: strip(x.moi), ghi: strip(x.ghi) }));
+  return Object.assign({}, data, { sp, mac_dinh: strip(data.mac_dinh) });
+}
 // Link tải bộ kit đặt trong biến Vercel HIEUKENH_KIT_URL (kho mã công khai, bộ kit là sản phẩm trả phí). Chưa đặt thì trang
 // bảo học viên nhắn Zalo để nhận.
 const KIT_DL = process.env.HIEUKENH_KIT_URL || '';
@@ -58,7 +67,7 @@ async function serveDemo(res, slug) {
   const pr = await supabaseAdmin(`hieukenh_pages?user_id=eq.${encodeURIComponent(site.user_id)}&select=page_key,data,updated_at`);
   const rows = pr.ok ? await pr.json() : [];
   const pages = {};
-  rows.forEach(r => { if (!DEMO_HIDE_PAGES.includes(r.page_key)) pages[r.page_key] = { data: r.data, updated_at: r.updated_at }; });
+  rows.forEach(r => { if (!DEMO_HIDE_PAGES.includes(r.page_key)) pages[r.page_key] = { data: r.page_key === 'bo-link' ? anLinkDemo(r.data) : r.data, updated_at: r.updated_at }; });
   res.status(200).json({ ok: true, access: true, mode: 'kit', demo: true, name: site.ten, pages, kitUrl: '', zalo: KIT_ZALO, congcu: null });
 }
 

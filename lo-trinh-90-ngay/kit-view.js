@@ -193,6 +193,7 @@
   var DEMO_NOTE={
     'ho-so':'<b>AI chọn ngách và tìm kênh viral</b> cùng ngách để học, bạn không phải tự mò.',
     'lich':'<b>Không chỉ xếp lịch.</b> AI tìm bài viral, rút công thức rồi xếp lịch từng tuần, mỗi tuần làm mới theo kết quả thật.',
+    'bo-link':'<b>Tự gắn link affiliate vào bài</b>: đúng món hợp chủ đề, bạn không phải tự dán.',
     'hom-nay':'<b>Bài viết sẵn mỗi sáng</b>, đúng giọng bạn, có link affiliate và cách làm từng dạng.',
     'duyet-dang':'<b>Duyệt xong AI đăng</b> lên Facebook, Fanpage, TikTok, YouTube, hẹn giờ.',
     'binh-luan':'<b>AI trả lời bình luận</b>, lọc người hỏi mua, chỉ ẩn khi bạn đồng ý.',
@@ -739,7 +740,7 @@
     function dong(x,k,n){ var r=el('div','lkr'), la=/^https?:\/\//.test(x.link||''), du=(x.links||[]).length>1;
       r.innerHTML='<div class="lkt">'+(n?(k+1)+'. ':'')+esc(x.ten)+(x.tu_them?'<span class="kvb warn">Claude tự thêm</span>':'')+(x.cua_minh===false||(!x.cua_minh&&x.loai==='cua-minh')?'<span class="kvb">câu mời Claude viết</span>':'')+
         (x.gia||x.hh?'<div class="kvmo" style="margin:2px 0 0;font-weight:600">'+esc([x.gia,x.hh?'hoa hồng '+x.hh:''].filter(Boolean).join(' · '))+'</div>':'')+'</div>'+
-        '<div class="lku">'+(la?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.link)+'">'+esc(rutGon(x.link))+'</a>'+(du?' · +'+(x.links.length-1)+' link dự phòng':''):'Không có link, mời nhắn tin')+'</div>'+
+        '<div class="lku">'+(la?'<a href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.link)+'">'+esc(rutGon(x.link))+'</a>'+(du?' · +'+(x.links.length-1)+' link dự phòng':''):(x.an_link?'🔒 Link affiliate riêng, ẩn ở bản xem thử':'Không có link, mời nhắn tin'))+'</div>'+
         '<div class="lkb"><button type="button" class="hnbtn lkm">📋 Chép câu mời</button>'+(la?'<button type="button" class="kvx lkl">🔗 Link</button>':'')+'<button type="button" class="kvx lkv" title="Xem câu mời">▾</button></div>'+
         '<div class="lkx"></div>';
       var tx=r.querySelector('.lkx'); tx.textContent=(x.moi||'')+(x.ghi?'\n\nGhi chú: '+x.ghi:'');
@@ -832,7 +833,7 @@
     host.appendChild(el('div','kvbrand','<span class="kvb-dot"></span><b>HỆ SINH THÁI HIỂU</b> <span>·</span> <a href="https://www.facebook.com/tuquynh911/" target="_blank" rel="noopener">Tú Quỳnh</a>'));
     var head=el('div','kvh','<h1>'+(CTX.demo?'Kênh của':'Hiểu Kênh <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
-    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
+    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     // Nút nổi luôn thấy khi cuộn (Quỳnh 04/12: trang xem thử phải có đường về ladipage để khách mua), trên điện thoại nằm trên thanh tab dưới
     if(CTX.demo&&!document.getElementById('kvbuy')){ var by=el('a','kvbuy','Xem giá & đăng ký ›'); by.id='kvbuy'; by.href='https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/'; by.target='_top'; document.body.appendChild(by); }
