@@ -4,7 +4,7 @@
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 const { MODULES } = require('./_lib/edit-ai-hoc-content');
 const { duocCapTay } = require('./_lib/edit-ai-cap-tay');
-// Link tải bộ kit đặt trong BIẾN MÔI TRƯỜNG Vercel EDITAI_KIT_URL (không để trong mã nguồn vì kho mã công khai — ai cũng đọc được; kit là sản phẩm trả phí).
+// Link tải công cụ đặt trong BIẾN MÔI TRƯỜNG Vercel EDITAI_KIT_URL (không để trong mã nguồn vì kho mã công khai — ai cũng đọc được; công cụ là sản phẩm trả phí).
 const KIT_URL = process.env.EDITAI_KIT_URL || '';
 
 const GROUP_URL = 'https://zalo.me/g/c9y7thxlocz9b9axgw1k';

@@ -101,8 +101,8 @@
 
   // Khung "Bắt đầu nhanh trong 10 phút": 5 bước nhìn là hiểu, bấm vào để xem bài chi tiết (Quỳnh 11/18: hướng dẫn đang khó quá)
   function quickStart(){
-    const steps = [ ['🖥️', 'Cài Claude TRÊN MÁY TÍNH và mua gói Pro', 'claude.com/download (bản máy tính, không phải điện thoại), đăng nhập, gói Pro khoảng 20 USD/tháng'], ['🌐', 'Cài Claude vào Chrome', 'Chrome Web Store, bấm Add to Chrome'], ['📦', 'Tải và giải nén bộ kit', 'Nút "Tải bộ kit" ngay bên dưới'],
-                    ['💬', 'Mở bộ kit trong Claude, dán 1 câu để cài hết', 'Claude tự cài mọi thứ còn lại, bạn chỉ bấm Cho phép'], ['🎬', 'Gõ /hieukenh kèm đường dẫn video', 'Kit tự chọn cách dựng đúng cho bạn'] ];
+    const steps = [ ['🖥️', 'Cài Claude TRÊN MÁY TÍNH và mua gói Pro', 'claude.com/download (bản máy tính, không phải điện thoại), đăng nhập, gói Pro khoảng 20 USD/tháng'], ['🌐', 'Cài Claude vào Chrome', 'Chrome Web Store, bấm Add to Chrome'], ['📦', 'Tải và giải nén công cụ', 'Nút "Tải công cụ" ngay bên dưới'],
+                    ['💬', 'Mở công cụ trong Claude, dán 1 câu để cài hết', 'Claude tự cài mọi thứ còn lại, bạn chỉ bấm Cho phép'], ['🎬', 'Gõ /hieukenh kèm đường dẫn video', 'Công cụ tự chọn cách dựng đúng cho bạn'] ];
     const list = el('ol', { class:'qs-list' });
     steps.forEach((s, i) => list.appendChild(el('li', {}, [ el('span', { class:'qs-ico', text:s[0] }), el('div', {}, [ el('b', { text:(i+1) + '. ' + s[1] }), el('div', { class:'meta', text:s[2] }) ]) ])));
     const b = el('button', { class:'btn qs-btn', type:'button', text:'Xem hướng dẫn chi tiết từng bước →' }); b.onclick = () => openLesson('m1-1');
@@ -165,15 +165,15 @@
         el('div', { class:'ty-no' }, [ el('b', { text:'Không hợp: ' }), document.createTextNode(t.notFit) ])
       ]) ]));
     });
-    return el('div', { class:'box' }, [ el('h3', { text:'🖼️ Các kiểu video của bộ kit' }), grid ]);
+    return el('div', { class:'box' }, [ el('h3', { text:'🖼️ Các kiểu video của công cụ' }), grid ]);
   }
 
   function kitBox(){
     const kit = data.kitUrl
-      ? el('a', { class:'btn', href:data.kitUrl, target:'_blank', rel:'noopener', text:'📦 Tải bộ kit' })
-      : el('span', { class:'meta', text:'Bộ kit được gửi trong nhóm Zalo lớp học.' });
-    const grp = el('a', { class:'ghost', href:data.group, target:'_blank', rel:'noopener', text:'💬 Vào nhóm Zalo lớp học' });
-    return el('div', { class:'box kit' }, [ el('p', { text:'Bộ kit Hiểu Kênh Edit Video AI và nhóm hỗ trợ của lớp.' }), kit, grp ]);
+      ? el('a', { class:'btn', href:data.kitUrl, target:'_blank', rel:'noopener', text:'📦 Tải công cụ' })
+      : el('span', { class:'meta', text:'Công cụ được gửi trong nhóm Zalo hỗ trợ.' });
+    const grp = el('a', { class:'ghost', href:data.group, target:'_blank', rel:'noopener', text:'💬 Vào nhóm Zalo hỗ trợ' });
+    return el('div', { class:'box kit' }, [ el('p', { text:'Công cụ Hiểu Kênh Edit Video AI và nhóm hỗ trợ.' }), kit, grp ]);
   }
 
   function openLesson(id){
