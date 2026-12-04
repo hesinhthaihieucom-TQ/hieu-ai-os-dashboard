@@ -134,3 +134,24 @@ a{ color:var(--orange-dark); }
 .lp-hero-pain span{ display:block; text-wrap:balance; }
 .lp-hero h1, .lp-hero .sub, .lp-ticks li, .lp-cta-note{ text-wrap:balance; }
 .lp-hero h1 .gold{ display:block; margin-top:6px; }
+
+/* ---- Thư viện 6 kiểu video (template mới của bộ kit): thẻ có video mẫu thật + lệnh + hợp/không hợp (Quỳnh 12/04) ---- */
+.lp-types{ display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin:24px 0 8px; }
+@media (max-width:640px){ .lp-types{ grid-template-columns:1fr; } }
+.lp-ty{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; box-shadow:0 6px 22px rgba(17,24,39,.06); }
+.lp-ty-media{ background:#111; position:relative; }
+.lp-ty-media video, .lp-ty-media .lp-ty-empty{ display:block; width:100%; max-width:320px; margin:0 auto; aspect-ratio:9/16; object-fit:cover; background:#111; }
+.lp-ty-empty{ display:flex; align-items:center; justify-content:center; text-align:center; color:#fff; font-size:44px; padding:20px; background:linear-gradient(160deg,#7c2d12,#EA580C) !important; }
+.lp-ty-empty span{ display:block; font-size:16px; font-weight:700; margin-top:10px; line-height:1.5; }
+.lp-ty-note{ font-size:13px; color:#fff; background:rgba(0,0,0,.72); position:absolute; left:8px; top:8px; right:8px; padding:6px 10px; border-radius:8px; pointer-events:none; line-height:1.4; }
+.lp-ty-body{ padding:16px 18px 20px; }
+.lp-ty-body h3{ font-size:19px; line-height:1.35; margin:0 0 8px; color:var(--ink); }
+.lp-ty-cmd{ display:inline-block; font-family:ui-monospace,Menlo,Consolas,monospace; font-weight:700; font-size:15px; background:#FFF7ED; color:var(--orange-dark); border:1px dashed var(--gold-light); border-radius:8px; padding:5px 10px; margin-bottom:10px; }
+.lp-ty-look{ font-size:15.5px; line-height:1.65; margin:0 0 10px; }
+.lp-ty-fit{ font-size:15px; line-height:1.6; }
+.lp-ty-fit b{ color:#15803D; }
+.lp-ty-badge{ display:inline-block; font-size:12px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; background:#FFEDD5; color:var(--orange-dark); border-radius:999px; padding:3px 10px; margin-bottom:8px; }
+.lp-more{ margin-top:18px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+.lp-more>summary{ cursor:pointer; padding:14px 18px; font-weight:700; font-size:16px; color:var(--ink); }
+.lp-more[open]>summary{ border-bottom:1px solid var(--line); }
+.lp-more .lp-shot-gallery{ padding:14px; margin:0; }
