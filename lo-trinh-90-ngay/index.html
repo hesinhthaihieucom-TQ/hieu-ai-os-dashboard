@@ -887,13 +887,13 @@ body{ background:#F9FAFB; }
     $('lockTitle').textContent = title; $('lockMsg').textContent = msg;
     $('lockOut').onclick = function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); };
   }
-  /* Người đã có tài khoản nhưng chưa mua bộ kit: hiện QR chuyển khoản đúng mã riêng, SePay nhận tiền là trang tự mở (Quỳnh 03/12) */
+  /* Người đã có tài khoản nhưng chưa mua hệ thống: hiện QR chuyển khoản đúng mã riêng, SePay nhận tiền là trang tự mở (Quỳnh 03/12) */
   function showMua(m, pre){
-    showLock('Mở bộ kit Xây Kênh Viral Tự Động', pre + 'tài khoản này chưa mở bộ kit. Chuyển khoản theo mã QR dưới đây, hệ thống nhận tiền là tự mở, không cần chờ ai duyệt.');
+    showLock('Mở Hệ Thống Xây Kênh Tự Động', pre + 'tài khoản này chưa mở hệ thống. Chuyển khoản theo mã QR dưới đây, hệ thống nhận tiền là tự mở, không cần chờ ai duyệt.');
     var box = document.getElementById('muaKit'); if(!box){ box = document.createElement('div'); box.id = 'muaKit'; $('lockMsg').parentNode.insertBefore(box, $('lockMsg').nextSibling); }
-    if(!m){ box.innerHTML = '<p>Nhắn Zalo 0866 849 193 để được hướng dẫn mua bộ kit.</p>'; return; }
+    if(!m){ box.innerHTML = '<p>Nhắn Zalo 0866 849 193 để được hướng dẫn mua hệ thống.</p>'; return; }
     var qr = 'https://img.vietqr.io/image/vietinbank-' + m.so_tai_khoan + '-compact2.png?amount=' + m.gia + '&addInfo=' + encodeURIComponent(m.noi_dung) + '&accountName=' + encodeURIComponent(m.ten_tai_khoan);
-    box.innerHTML = '<img src="' + esc(qr) + '" alt="Mã QR chuyển khoản mua bộ kit" style="width:100%;max-width:260px;display:block;margin:6px auto 10px;border-radius:12px">'
+    box.innerHTML = '<img src="' + esc(qr) + '" alt="Mã QR chuyển khoản mua hệ thống" style="width:100%;max-width:260px;display:block;margin:6px auto 10px;border-radius:12px">'
       + '<div style="text-align:left;font-size:15px;line-height:1.7;background:#FFF7ED;border-radius:12px;padding:10px 14px;margin-bottom:12px">'
       + 'Số tiền: <b>' + Number(m.gia).toLocaleString('vi-VN') + 'đ</b><br>Ngân hàng: <b>' + esc(m.ngan_hang) + '</b><br>Số tài khoản: <b>' + esc(m.so_tai_khoan) + '</b><br>Tên: <b>' + esc(m.ten_tai_khoan) + '</b><br>Nội dung: <b>' + esc(m.noi_dung) + '</b> (giữ đúng, đây là mã riêng của bạn)</div>'
       + '<button class="btn" type="button" id="muaCheck" style="width:100%;margin-bottom:10px">✓ Mình đã chuyển, kiểm tra lại</button>';
@@ -1025,8 +1025,10 @@ body{ background:#F9FAFB; }
   // Trang mẫu của Tú Quỳnh cho khách xem thử không cần đăng nhập (chỉ đọc, máy chủ quyết định slug nào được xem: DEMO_SLUGS ở api/lo-trinh-content.js)
   function loadDemo(){
     if(!window.LT_SLUG) return;
+    var maDemo = window.LT_SLUG === 'tu-quynh', aw = $('authwrap'); if(maDemo) aw.classList.add('hide'); /* khỏi nháy màn đăng nhập trong lúc tải */
+    var hien = function(){ if(maDemo) aw.classList.remove('hide'); };
     fetch(window.LT_BASE + 'api/lo-trinh-content?slug=' + encodeURIComponent(window.LT_SLUG)).then(function(r){ return r.ok ? r.json() : null; })
-      .then(function(d){ if(d && d.access && d.demo && d.mode === 'kit') showKit(d); }).catch(function(){});
+      .then(function(d){ if(d && d.access && d.demo && d.mode === 'kit') showKit(d); else hien(); }).catch(hien);
   }
 })();
 </script>

@@ -154,7 +154,7 @@
   // Học viên bấm "Chọn bài này" ở ô lịch: lưu thẳng vào bảng hom-nay (da_chon) qua API publish bằng phiên đăng nhập của chính họ,
   // để chọn ở máy nào cũng thấy và lệnh 5 đọc được bài đã chọn (Quỳnh 02/12: không bắt chọn bằng câu hỏi trong Claude).
   var CTX={pages:{},name:''};
-  var DEMO_MSG='Đây là bản xem thử, chỉ xem thôi nên không sửa được. Mua bộ kit để có trang riêng của bạn.';
+  var DEMO_MSG='Đây là bản xem thử, chỉ xem thôi nên không sửa được. Mua Hệ Thống Xây Kênh Tự Động để có trang riêng của bạn.';
   // Thẻ "Cách làm": dạng bài nên đăng + ảnh ví dụ (12 dạng content của app, như lộ trình chị Hạnh) + các bước + link công cụ (Quỳnh 02/12)
   // Ảnh ví dụ của thẻ Cách làm (Quỳnh 03/12): ưu tiên ảnh chụp CHÍNH bài viral mẫu (ho-so.anh_mau[mã mẫu]); ô nhân bản hoặc mẫu chưa có ảnh thì dùng ảnh dạng bài trong app
   function anhMau(id){ var hs=CTX.pages&&CTX.pages['ho-so']&&CTX.pages['ho-so'].data; var v=id&&hs&&hs.anh_mau&&hs.anh_mau[id]; return Array.isArray(v)?v.join(''):(v||''); } // API cắt chuỗi quá 6000 ký tự nên ảnh lưu thành mảng nhiều đoạn
@@ -722,16 +722,16 @@
   function renderBatDau(root){
     var LS='kv-batdau', tick={}; try{ tick=JSON.parse(localStorage.getItem(LS)||'{}')||{}; }catch(e){}
     var kit=CTX.kitUrl, zalo=CTX.zalo||'https://zalo.me/0866849193';
-    var CAU='Mình vừa mở bộ kit Xây Kênh Viral Tự Động. Bạn đọc CAI_DAT.md và CLAUDE.md, kiểm tra giúp mình Claude trong Chrome đã kết nối chưa, cài các công cụ máy mình còn thiếu (để chép lời video), rồi bắt đầu lệnh /hieukenh-1-phan-tich-kenh cho mình.';
+    var CAU='Mình vừa mở Hệ Thống Xây Kênh Tự Động. Bạn đọc CAI_DAT.md và CLAUDE.md, kiểm tra giúp mình Claude trong Chrome đã kết nối chưa, cài các công cụ máy mình còn thiếu (để chép lời video), rồi bắt đầu lệnh /hieukenh-1-phan-tich-kenh cho mình.';
     var B=[
       ['may','🖥️','Cài Claude trên MÁY TÍNH và dùng gói Pro','Vào <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>, tải bản cho máy tính (Mac hoặc Windows, không phải điện thoại), đăng nhập rồi nâng gói Pro (khoảng 20 USD/tháng).'],
       ['chrome','🌐','Cài Claude vào Chrome, đăng nhập Facebook','Mở <a href="https://chromewebstore.google.com/search/Claude" target="_blank" rel="noopener">Chrome Web Store</a>, tìm "Claude" của Anthropic, bấm <b>Add to Chrome</b>. Trong Chrome đó, đăng nhập Facebook của bạn và đăng nhập trang này. Claude chỉ đọc Facebook, không tự đăng gì khi bạn chưa duyệt.'],
-      ['kit','📦','Tải bộ kit và giải nén',(kit?'<a class="hnbtn" style="display:inline-block;margin:4px 0 6px;text-decoration:none" href="'+esc(safeUrl(kit))+'" target="_blank" rel="noopener">📦 Tải bộ kit</a><br>':'Nhắn <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a> để nhận file bộ kit.<br>')+'Giải nén ra một thư mục, ví dụ trong Documents, giữ tên <b>Hieu_de_Xay_Kenh</b>.'],
-      ['mo','📂','Mở bộ kit trong Claude','Mở app Claude, chọn <b>Code</b> (hoặc Cowork), bấm chọn thư mục, chọn đúng thư mục <b>Hieu_de_Xay_Kenh</b> vừa giải nén.'],
+      ['kit','📦','Tải hệ thống và giải nén',(kit?'<a class="hnbtn" style="display:inline-block;margin:4px 0 6px;text-decoration:none" href="'+esc(safeUrl(kit))+'" target="_blank" rel="noopener">📦 Tải hệ thống</a><br>':'Nhắn <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a> để nhận file hệ thống.<br>')+'Giải nén ra một thư mục, ví dụ trong Documents, giữ tên <b>Hieu_de_Xay_Kenh</b>.'],
+      ['mo','📂','Mở hệ thống trong Claude','Mở app Claude, chọn <b>Code</b> (hoặc Cowork), bấm chọn thư mục, chọn đúng thư mục <b>Hieu_de_Xay_Kenh</b> vừa giải nén.'],
       ['dan','💬','Dán 1 câu để Claude tự cài và bắt đầu','Bấm chép câu dưới đây, dán vào ô chat của Claude rồi gửi. Claude tự kiểm tra và cài phần còn lại, bạn chỉ cần bấm <b>Cho phép</b> khi được hỏi.<div class="kvbdcau"></div>']
     ];
     var done=B.filter(function(b){ return tick[b[0]]; }).length;
-    root.appendChild(el('div','kvcard','<h3 style="margin:0 0 4px;font-size:20px">Cài bộ kit (làm 1 lần, khoảng 15 phút)</h3><p class="kvmo" style="margin:0">Cần máy tính Mac hoặc Windows. Xong bước nào bấm ô tròn để đánh dấu. Đã làm <b class="kvbdn">'+done+'/'+B.length+'</b> bước.</p>'));
+    root.appendChild(el('div','kvcard','<h3 style="margin:0 0 4px;font-size:20px">Cài hệ thống (làm 1 lần, khoảng 15 phút)</h3><p class="kvmo" style="margin:0">Cần máy tính Mac hoặc Windows. Xong bước nào bấm ô tròn để đánh dấu. Đã làm <b class="kvbdn">'+done+'/'+B.length+'</b> bước.</p>'));
     var ls=el('div','lkls'); ls.style.marginTop='12px';
     B.forEach(function(b,i){ var r=el('div','kvbd'+(tick[b[0]]?' xong':''));
       r.innerHTML='<button type="button" class="kvbdt" title="Đánh dấu đã làm">'+(tick[b[0]]?'✓':(i+1))+'</button><div><div class="lkt">'+b[1]+' '+esc(b[2])+'</div><div style="font-size:15px;margin-top:4px;line-height:1.55">'+b[3]+'</div></div>';
@@ -787,8 +787,8 @@
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu','bo-link'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
-    if(CTX.demo) host.appendChild(el('div','kvcard','<b>👀 Đây là trang thật của Tú Quỳnh, bạn xem tự do.</b> Chỉ xem được, không sửa được. Mua bộ kit là bạn có trang riêng như vậy cho kênh của mình, Claude tự cập nhật mỗi ngày. <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi mình qua Zalo ↗</a>'));
-    host.appendChild(el('p','kvsub','Các bảng này do Claude trong bộ kit Hiểu để Xây Kênh cập nhật sau mỗi lần bạn chạy lệnh.'));
+    if(CTX.demo) host.appendChild(el('div','kvcard','<b>👀 Đây là trang thật của Tú Quỳnh, bạn xem tự do.</b> Chỉ xem được, không sửa được. Mua Hệ Thống Xây Kênh Tự Động là bạn có trang riêng như vậy cho kênh của mình, Claude tự cập nhật mỗi ngày. <a href="'+esc(CTX.zalo||'https://zalo.me/0866849193')+'" target="_blank" rel="noopener" style="font-weight:800">Hỏi mình qua Zalo ↗</a>'));
+    host.appendChild(el('p','kvsub','Các bảng này do Claude trong Hệ Thống Xây Kênh Tự Động cập nhật sau mỗi lần bạn chạy lệnh.'));
     var menuBt=el('button','kvmenu'); menuBt.type='button'; host.appendChild(menuBt);
     var lay=el('div','kvlay'), tabsEl=el('nav','kvside'), ov=el('div','kvov'), body=el('div'); body.style.minWidth='0'; lay.appendChild(tabsEl); lay.appendChild(body); host.appendChild(lay); host.appendChild(ov);
     function dong(){ tabsEl.classList.remove('mo'); ov.classList.remove('mo'); }
