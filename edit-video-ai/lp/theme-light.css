@@ -271,3 +271,13 @@ a{ color:var(--orange-dark); }
 .nq-yes .nq-tag{ background:#059669; }
 @media (min-width:760px){ .nq{ grid-template-columns:1fr 1fr; } }
 @media (prefers-reduced-motion:reduce){ .nq-pair{ opacity:1; transform:none; transition:none; } .nq-arrow{ animation:none; } }
+
+/* ---- Sửa cho dễ nhìn: bỏ gạch ngang, mỗi cặp 1 hàng ngang TRƯỚC → SAU trên máy tính, thẻ cao bằng nhau ---- */
+.nq-no p{ text-decoration:none; color:#7F1D1D; font-weight:700; }
+.nq-no,.nq-yes{ min-height:104px; }
+@media (min-width:760px){
+  .nq{ grid-template-columns:1fr; gap:26px; }
+  .nq-pair{ display:grid; grid-template-columns:1fr 44px 1fr; align-items:stretch; }
+  .nq-arrow{ align-self:center; transform:rotate(-90deg); margin:0; animation:none; font-size:28px; }
+  .nq-no,.nq-yes{ height:100%; }
+}
