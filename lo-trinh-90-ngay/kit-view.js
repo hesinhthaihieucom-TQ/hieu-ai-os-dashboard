@@ -192,7 +192,7 @@
   // Bản xem thử: mỗi mục nói rõ điểm đặc biệt, vì khách nhìn tên mục dễ tưởng chỉ là bảng thường (Quỳnh 04/12: "lịch đăng tuần không chỉ xếp lịch")
   var DEMO_NOTE={
     'ho-so':'<b>AI chọn ngách và tìm kênh viral</b> cùng ngách để học, bạn không phải tự mò.',
-    'lich':'<b>Không chỉ xếp lịch.</b> AI tìm bài viral, rút công thức rồi xếp lịch từng tuần, mỗi tuần làm mới theo kết quả thật.',
+    'lich':'<b>Không chỉ xếp lịch.</b> AI tìm bài viral, rút công thức rồi xếp lịch từng tuần. Giờ đăng cũng chỉnh mỗi tuần theo báo cáo số liệu thật.',
     'bo-link':'<b>Tự gắn link affiliate vào bài</b>: đúng món hợp chủ đề, bạn không phải tự dán.',
     'hom-nay':'<b>Bài viết sẵn mỗi sáng</b>, đúng giọng bạn, có link affiliate và cách làm từng dạng.',
     'duyet-dang':'<b>Duyệt xong AI đăng</b> lên Facebook, Fanpage, TikTok, YouTube, hẹn giờ.',
@@ -298,7 +298,7 @@
     var curW=weeks[wk-1]||{phase:1,daily:0,burst:0}, curP=curW.phase||1, dow=(today.getDay()+6)%7;
     root.appendChild(el('p','kvsub',esc((D.ngach||'')+(D.tuyen?' · '+D.tuyen:''))));
     var hero=el('div','kvhero');
-    var gold='<div class="kvcard"><h3>Giờ vàng để đăng</h3><div class="kvgold">'+(D.gio_vang||[]).map(function(x){return '<div class="kvg"><b>'+esc(x.gio)+'</b><span>'+esc(x.vi)+'</span></div>';}).join('')+'</div><div class="kvmo" style="margin-top:8px">'+(D.nguon&&D.nguon.chac?'Nguồn: '+esc(D.nguon.chac):'Giờ lấy từ số liệu bài đã nghiên cứu')+'</div></div>';
+    var gold='<div class="kvcard"><h3>Giờ vàng để đăng</h3><div class="kvm" style="font-size:13.5px;font-weight:700;color:#9A3412;margin:-4px 0 8px">Mỗi tuần chỉnh lại theo số liệu thật</div><div class="kvgold">'+(D.gio_vang||[]).map(function(x){return '<div class="kvg"><b>'+esc(x.gio)+'</b><span>'+esc(x.vi)+'</span></div>';}).join('')+'</div><div class="kvmo" style="margin-top:8px">'+(D.nguon&&D.nguon.chac?'Nguồn: '+esc(D.nguon.chac):'Giờ lấy từ số liệu bài đã nghiên cứu, sang tuần sẽ chỉnh theo báo cáo tuần của kênh bạn')+'</div></div>';
     var phName=function(i){ return (phases[i-1]&&phases[i-1].name)||''; };
     var soBai=D.so_bai_ngay||curW.daily;
     var now='<div class="kvcard"><h3>Bạn đang ở</h3><div>Tuần <b style="font-size:22px;color:var(--brand)">'+wkThat+'</b> · '+esc(wkThat>13?(phName(4)||'Chặng 2: giữ đà và bán đều'):phName(curP))+'<br>Hôm nay đăng <b style="font-size:22px;color:var(--brand)">'+esc(soBai)+'</b> bài'+(curW.burst?' · ngày bùng nổ <b style="font-size:22px;color:var(--brand)">'+esc(curW.burst)+'</b>':'')+'</div><div class="kvstrip">'+weeks.map(function(w){return '<div class="kvw p'+(w.phase||1)+(w.n===wk?' cur':'')+'">'+esc(w.n)+'<small>'+esc(w.daily)+' bài</small>'+(w.burst?'<i>★</i>':'')+'</div>';}).join('')+'</div><div class="kvph">'+[[4,1],[4,2],[5,3]].map(function(a){return '<div style="flex:'+a[0]+';background:'+['#EA580C','#0EA5E9','#16A34A'][a[1]-1]+'">'+esc(phName(a[1]))+'</div>';}).join('')+'</div></div>';
@@ -786,7 +786,7 @@
       ls.appendChild(r); });
     root.appendChild(ls);
     var L=[['Làm 1 lần đầu',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm ngách, 12 kênh nên theo dõi và giờ đăng riêng.','Hồ sơ kênh'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời']]],
-      ['Mỗi tuần',[['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng kèm giờ vàng. Làm lần đầu, sau đó mỗi tuần lệnh 6 làm lịch tuần tiếp theo.','Lịch đăng tuần'],['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh lịch và giờ đăng.','Báo cáo tuần']]],
+      ['Mỗi tuần',[['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng kèm giờ vàng. Làm lần đầu, sau đó mỗi tuần lệnh 6 chỉnh lại giờ đăng và làm lịch tuần tiếp theo.','Lịch đăng tuần'],['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh giờ đăng theo bài nào đang chạy tốt, làm lịch tuần sau.','Báo cáo tuần']]],
       ['Mỗi ngày',[['/hieukenh-4-hom-nay','Bài cần đăng hôm nay, viết sẵn theo bài viral cùng chủ đề.','Bài hôm nay'],['/hieukenh-5-dang-va-tuong-tac','Claude đăng lên Facebook cá nhân, Fanpage, TikTok, YouTube theo cài đặt của bạn.','Đăng tự động'],['/hieukenh-7-binh-luan','Soạn trả lời bình luận, lọc người hỏi mua.','Bình luận']]]];
     root.appendChild(el('h3','', 'Sau khi cài: gõ lệnh theo thứ tự này')); root.lastChild.style.cssText='margin:22px 0 4px;font-size:18px';
     root.appendChild(el('p','kvmo','Gõ <b>/hieukenh</b> trong Claude để thấy menu. Mỗi lệnh xong, kết quả tự hiện ở tab tương ứng trên trang này.'));
