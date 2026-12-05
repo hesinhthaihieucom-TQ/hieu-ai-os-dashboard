@@ -115,3 +115,6 @@ Có 2 skill cài thêm ở máy (viết cho thị trường nước ngoài, bằ
 - Sản phẩm B ở trang A chỉ giới thiệu (mockup, lợi ích, xem trang thật) và có nút dẫn sang trang riêng của B; giá nằm ở trang B.
 - **Ngoại lệ duy nhất:** nêu giá B để làm nổi bật rằng giá bán ra của A rẻ (ví dụ "bộ này trị giá X, hôm nay chỉ Y", giá trị quà tặng so với giá đang bán). Khi đó giá B chỉ là mốc so sánh, không kèm nút mua/đồng hồ riêng của B.
 - Khi sửa trang, grep các số tiền (`đ`) trong file và kiểm từng số có thuộc đúng sản phẩm của trang đó không.
+
+## 14. Quy chuẩn thiết kế chi tiết (màu, font, bố cục, chuyển động)
+Trước khi viết CSS cho trang mới, đọc `design-spec.md` cùng thư mục: bảng mã màu từng phần, font duy nhất Be Vietnam Pro và cỡ chữ từng cấp, cách nạp `style.css` + `theme-light.css`, bố cục 680px, hiệu ứng từng khối xuất hiện, và các khối chuẩn (`.al-flow`, `.al-tips`, `.k-vsx`). Sửa theme thật thì cập nhật cả file đó để skill luôn khớp với trang.
