@@ -23,6 +23,25 @@
 .xk-progress{ height:8px; background:#E5E7EB; border-radius:99px; overflow:hidden; margin-bottom:8px; }
 .xk-progress i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#FB923C,#EA580C); transition:width .3s; }
 .xk-step{ font-size:14.5px; color:var(--gray2); margin-bottom:12px; font-weight:600; }
+/* Sơ đồ thuật toán: dựng bằng HTML thay SVG để chữ luôn đúng cỡ trên điện thoại */
+.al-flow{ position:relative; margin-top:8px; }
+.al-step{ position:relative; display:grid; grid-template-columns:48px 1fr; gap:14px; align-items:start; padding-bottom:18px; }
+.al-step:not(.al-last)::before{ content:""; position:absolute; left:23px; top:48px; bottom:-2px; width:2px; background:linear-gradient(#EA580C,#FDBA74); border-radius:2px; }
+.al-num{ width:48px; height:48px; border-radius:50%; background:linear-gradient(145deg,#F97316,#DC5A12); color:#fff; font-weight:800; font-size:21px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(234,88,12,.28); z-index:1; }
+.al-body{ background:#fff; border:1px solid #F1E4D6; border-radius:16px; padding:13px 16px; box-shadow:0 4px 14px rgba(17,24,39,.05); }
+.al-body b{ display:block; font-size:17px; line-height:1.3; color:#111827; }
+.al-body span{ display:block; margin-top:4px; font-size:15px; line-height:1.45; color:#4B5563; }
+.al-out{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:2px; }
+.al-good,.al-bad{ border-radius:18px; padding:14px 14px 12px; display:flex; flex-direction:column; gap:6px; }
+.al-good{ background:linear-gradient(160deg,#ECFDF3,#DCFCE7); border:1.5px solid #86EFAC; }
+.al-bad{ background:linear-gradient(160deg,#FEF2F2,#FEE2E2); border:1.5px solid #FCA5A5; }
+.al-tag{ font-size:12px; letter-spacing:.08em; font-weight:800; }
+.al-good .al-tag{ color:#15803D; } .al-bad .al-tag{ color:#B91C1C; }
+.al-res{ font-size:16.5px; line-height:1.3; font-weight:800; color:#111827; min-height:43px; }
+.al-bars{ display:flex; align-items:flex-end; gap:5px; height:44px; margin-top:4px; }
+.al-bars i{ flex:1; border-radius:5px 5px 2px 2px; display:block; }
+.al-good .al-bars i{ background:linear-gradient(#22C55E,#16A34A); }
+.al-bad .al-bars i{ background:linear-gradient(#F87171,#DC2626); }
 .xk-q{ font-size:22px; line-height:1.35; font-weight:800; color:var(--ink); margin-bottom:16px; }
 .xk-opts{ display:grid; gap:10px; }
 .xk-opt{ text-align:left; background:#fff; border:2px solid #E5E7EB; border-radius:14px; padding:14px 16px; font:inherit; font-size:16.5px; font-weight:600; color:var(--ink); cursor:pointer; line-height:1.45; }
@@ -227,28 +246,16 @@
     <div class="lp-eyebrow-label" style="text-align:center;">Minh hoạ</div>
     <h2 class="lp-h2 lp-h2-center">Thuật toán Facebook<br><span class="gold">hoạt động thế nào?</span></h2>
     <div class="lp-h2-bar"></div>
-    <svg viewBox="0 0 360 340" role="img" aria-label="Sơ đồ: đăng bài, Facebook cho nhóm nhỏ xem thử, nếu tương tác tốt thì đẩy rộng, yếu thì phân phối chậm lại" style="width:100%;height:auto;display:block;font-family:'Be Vietnam Pro',sans-serif;">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EA580C"/></marker></defs>
-      <rect x="30" y="6" width="300" height="52" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
-      <text x="180" y="38" text-anchor="middle" font-size="16" font-weight="800" fill="#111827">1. Bạn đăng bài</text>
-      <line x1="180" y1="60" x2="180" y2="84" stroke="#EA580C" stroke-width="2.5" marker-end="url(#ar)"/>
-      <rect x="30" y="88" width="300" height="66" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
-      <text x="180" y="116" text-anchor="middle" font-size="16" font-weight="800" fill="#111827">2. Facebook cho một nhóm</text>
-      <text x="180" y="138" text-anchor="middle" font-size="16" font-weight="800" fill="#111827">nhỏ xem thử trước</text>
-      <line x1="180" y1="156" x2="180" y2="180" stroke="#EA580C" stroke-width="2.5" marker-end="url(#ar)"/>
-      <rect x="30" y="184" width="300" height="66" rx="14" fill="#FFF7ED" stroke="#FDBA74" stroke-width="2"/>
-      <text x="180" y="212" text-anchor="middle" font-size="16" font-weight="800" fill="#111827">3. Họ có xem hết, bình luận,</text>
-      <text x="180" y="234" text-anchor="middle" font-size="16" font-weight="800" fill="#111827">chia sẻ không?</text>
-      <line x1="120" y1="252" x2="90" y2="272" stroke="#16A34A" stroke-width="2.5" marker-end="url(#ar)"/>
-      <line x1="240" y1="252" x2="270" y2="272" stroke="#DC2626" stroke-width="2.5" marker-end="url(#ar)"/>
-      <rect x="8" y="276" width="168" height="58" rx="14" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/>
-      <text x="92" y="302" text-anchor="middle" font-size="15" font-weight="800" fill="#14532D">Có: đẩy cho</text>
-      <text x="92" y="322" text-anchor="middle" font-size="15" font-weight="800" fill="#14532D">nhiều người hơn</text>
-      <rect x="184" y="276" width="168" height="58" rx="14" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
-      <text x="268" y="302" text-anchor="middle" font-size="15" font-weight="800" fill="#7F1D1D">Ít: phân phối</text>
-      <text x="268" y="322" text-anchor="middle" font-size="15" font-weight="800" fill="#7F1D1D">chậm lại</text>
-    </svg>
-    <p class="lp-h2-sub center" style="font-size:14.5px;margin-top:8px;">Sơ đồ đơn giản hoá. Facebook không công bố chi tiết thuật toán.</p>
+<div class="al-flow" role="group" aria-label="Sơ đồ: đăng bài, Facebook cho nhóm nhỏ xem thử, tương tác tốt thì đẩy rộng, yếu thì phân phối chậm lại">
+      <div class="al-step"><div class="al-num">1</div><div class="al-body"><b>Bạn đăng bài</b><span>Reels, video hoặc bài viết lên kênh</span></div></div>
+      <div class="al-step"><div class="al-num">2</div><div class="al-body"><b>Facebook cho nhóm nhỏ xem thử</b><span>Vài trăm người đầu tiên thấy bài của bạn</span></div></div>
+      <div class="al-step al-last"><div class="al-num">3</div><div class="al-body"><b>Họ có phản ứng không?</b><span>Xem hết video, bình luận, chia sẻ, lưu bài</span></div></div>
+      <div class="al-out">
+        <div class="al-good"><div class="al-tag">TƯƠNG TÁC TỐT</div><div class="al-res">Đẩy cho nhiều người hơn</div><div class="al-bars" aria-hidden="true"><i style="height:30%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:100%"></i></div></div>
+        <div class="al-bad"><div class="al-tag">TƯƠNG TÁC YẾU</div><div class="al-res">Phân phối chậm lại</div><div class="al-bars" aria-hidden="true"><i style="height:100%"></i><i style="height:60%"></i><i style="height:34%"></i><i style="height:16%"></i></div></div>
+      </div>
+    </div>
+    <p class="lp-h2-sub center" style="font-size:14.5px;margin-top:12px;">Sơ đồ đơn giản hoá. Facebook không công bố chi tiết thuật toán.</p>
     <div class="lp-vs" style="margin-top:16px;">
       <div class="lp-vs-row"><div class="lp-vs-no"><i>✕</i><span>Video còn logo nền tảng khác</span></div><div class="lp-vs-yes"><i>✓</i><span>Video dọc sạch, rõ chữ</span></div></div>
       <div class="lp-vs-row"><div class="lp-vs-no"><i>✕</i><span>Dán link ngoài vào bài</span></div><div class="lp-vs-yes"><i>✓</i><span>Link ở bình luận của tác giả</span></div></div>
