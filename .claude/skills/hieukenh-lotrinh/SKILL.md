@@ -35,7 +35,7 @@ Trong `api/lo-trinh-content.js`: (1) slug phải nằm trong `STUDENTS` (thêm h
 - Màn đăng nhập luôn có 2 tab **Đăng nhập + Đăng ký**, có "Quên mật khẩu?", ô mật khẩu có nút Hiện/Ẩn. Màn khoá phải nói rõ vì sao khoá và có nút mua/Zalo.
 
 ## 4. Trang xem thử cho khách chưa mua (Quỳnh rất kỹ chỗ này)
-- Slug demo (`tu-quynh`, `DEMO_SLUGS`) mở không cần đăng nhập, **chỉ đọc**; mọi API ghi vẫn đòi đúng chủ trang, đừng nới.
+- Slug demo (`tu-quynh`) khai báo ở **2 chỗ**: `DEMO_SLUGS` trong `api/lo-trinh-content.js` và các chỗ so `LT_SLUG === 'tu-quynh'` trong `index.html` (ẩn màn đăng nhập, ẩn nút Hiện, `?xem-thu=1`). Muốn thêm trang xem thử thứ hai phải sửa cả hai, quên một là hỏng. Demo mở không cần đăng nhập, **chỉ đọc**; mọi API ghi vẫn đòi đúng chủ trang, đừng nới.
 - Máy chủ **cắt link riêng, link aff, link tải bộ kit** khỏi dữ liệu trước khi gửi (`anLinkDemo`), thay bằng chữ "[link riêng của bạn]".
 - **Không để lộ mật khẩu/email của chủ trang**: ô mật khẩu ẩn nút "Hiện", ô email/mật khẩu ở slug demo readonly và xoá giá trị. Từng bị phát hiện: khách bấm Hiện là thấy mật khẩu của Quỳnh. Làm trang demo mới phải thử đúng việc này.
 - Nút bị chặn khi xem thử hiện câu `DEMO_MSG` ("Đây là bản xem thử... Mua Hiểu Kênh để có trang riêng"), không im lặng.
