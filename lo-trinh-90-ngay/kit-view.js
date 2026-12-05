@@ -876,7 +876,7 @@
   function renderBatDau(root){
     // Hành trình của bạn (Quỳnh 04/12 "làm hết"): 4 bước tự tick theo dữ liệu thật, bấm là nhảy tới mục tương ứng.
     (function(){ var P=CTX.pages||{}, daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
-      var steps=[['Cài app lên điện thoại',!!daApp,null],['Chạy lệnh 1: phân tích kênh',!!P['ho-so'],'ho-so'],['Chạy lệnh 2: lập lịch đăng',!!P['lich'],'lich'],['Chạy lệnh 4: bài hôm nay',!!P['hom-nay'],'hom-nay']];
+      var steps=[['Cài app lên điện thoại',!!daApp||localStorage.getItem('kv-pwa-hint')==='1',null],['Chạy lệnh 1: phân tích kênh',!!P['ho-so'],'ho-so'],['Chạy lệnh 2: lập lịch đăng',!!P['lich'],'lich'],['Chạy lệnh 4: bài hôm nay',!!P['hom-nay'],'hom-nay']];
       var xong=steps.filter(function(x){return x[1];}).length, card=el('div','kvcard kvjour','<h3>Hành trình của bạn <span>'+xong+'/'+steps.length+'</span></h3><div class="kvbar2"><i style="width:'+Math.round(100*xong/steps.length)+'%"></i></div>');
       steps.forEach(function(x){ var r=el('div','kvjs'+(x[1]?' ok':''),'<i>'+(x[1]?'✓':'○')+'</i><span>'+esc(x[0])+'</span>'+(x[2]&&!x[1]?'<em>Chưa có ›</em>':'')); if(x[2]&&CTX.go) r.onclick=function(){ CTX.go(x[2]); }; card.appendChild(r); });
       root.appendChild(card); })();
@@ -958,10 +958,12 @@
     if(!CTX.demo) host.appendChild(el('p','kvsub','Claude tự cập nhật các bảng này sau mỗi lần bạn chạy lệnh.'));
     // Gợi ý cài lên màn hình chính điện thoại (PWA, manifest.json + sw.js cùng thư mục). Ẩn nếu đã mở dạng app hoặc khách đã bấm Đã hiểu.
     try{
-      var daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone, daDong=localStorage.getItem('kv-pwa-hint')==='1';
-      if(!CTX.demo&&!daApp&&!daDong){
+      var daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone, daDong=localStorage.getItem('kv-pwa-hint')==='1', mayTinh=!(window.matchMedia&&window.matchMedia('(max-width:860px)').matches);
+      // Đã mở dạng app thì nhớ luôn, mở lại bằng trình duyệt cũng không nhắc cài nữa; trên máy tính cũng không nhắc (Quỳnh 05/12)
+      if(daApp){ try{ localStorage.setItem('kv-pwa-hint','1'); }catch(e){} }
+      if(!CTX.demo&&!daApp&&!daDong&&!mayTinh){
         var pw=el('details','kvpwa','<summary>📱 <b>Cài lên điện thoại như app</b></summary><div class="kvpb"><b>iPhone:</b> Safari, nút Chia sẻ, “Thêm vào Màn hình chính”.<br><b>Android:</b> Chrome, dấu ⋮, “Cài đặt ứng dụng”.</div>');
-        var bt=el('button','kvx','Ẩn'); bt.type='button'; bt.onclick=function(){ try{ localStorage.setItem('kv-pwa-hint','1'); }catch(e){} pw.remove(); }; pw.lastChild.appendChild(bt); host.appendChild(pw);
+        var bt=el('button','kvx','Mình cài rồi, ẩn đi'); bt.type='button'; bt.onclick=function(){ try{ localStorage.setItem('kv-pwa-hint','1'); }catch(e){} pw.remove(); }; pw.lastChild.appendChild(bt); host.appendChild(pw);
       }
     }catch(e){}
     // Báo có bản mới (Quỳnh 04/12): app cài trên màn hình có thể giữ bản cũ. So số bản trong index.html với bản kit-view.js đang chạy mỗi lần mở lại app.
