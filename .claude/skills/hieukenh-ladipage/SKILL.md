@@ -109,3 +109,9 @@ Có 2 skill cài thêm ở máy (viết cho thị trường nước ngoài, bằ
 - `cro`: chọn thứ cần sửa trước, khi Quỳnh hỏi "sao trang chưa ra đơn".
 - Quy tắc: gợi ý của 2 skill này CHỈ để tham khảo. Nếu đụng quy tắc của HIỂU trong file này (khối giá 3 tầng + đồng hồ 60 phút, cỡ chữ 15–16.5px, hero mở bằng nỗi đau, tên hệ sinh thái hai màu, bảng so sánh) thì quy tắc của HIỂU luôn thắng. Gợi ý nào định sửa thì báo Quỳnh trước, không tự áp.
 - Không dùng 2 skill này để viết lại nội dung tiếng Việt hay đổi giọng văn.
+
+## 13. Không để giá sản phẩm khác trên ladipage chính (Quỳnh chốt 05/12)
+- Ladipage của sản phẩm/buổi A **không được hiện giá, giá gốc, đồng hồ ưu đãi của sản phẩm B** (ví dụ trang buổi Zoom `xay-kenh/` từng có khối giá Xây Kênh Tự Động 1.990.000đ, Quỳnh bắt bỏ: trang vừa bán 79K vừa bán 1.990.000đ, đồng hồ 24h cũng sai ngữ cảnh).
+- Sản phẩm B ở trang A chỉ giới thiệu (mockup, lợi ích, xem trang thật) và có nút dẫn sang trang riêng của B; giá nằm ở trang B.
+- **Ngoại lệ duy nhất:** nêu giá B để làm nổi bật rằng giá bán ra của A rẻ (ví dụ "bộ này trị giá X, hôm nay chỉ Y", giá trị quà tặng so với giá đang bán). Khi đó giá B chỉ là mốc so sánh, không kèm nút mua/đồng hồ riêng của B.
+- Khi sửa trang, grep các số tiền (`đ`) trong file và kiểm từng số có thuộc đúng sản phẩm của trang đó không.
