@@ -102,3 +102,10 @@ Trình bày là MỘT BẢNG, không phải hai khung hồng xanh rời nhau (nh
 - Mỗi hàng là một cặp ĐỐI XỨNG: vế trái là cái khó (chữ xám), vế phải là cái giải quyết đúng cái khó đó (chữ đen đậm, nền kem đào #FFF7ED, viền trái cam nhạt). Đúng 3 hàng.
 - Nội dung KHÔNG lặp nỗi đau đã nói ở đầu trang: hero đã nói nỗi đau rồi thì bảng này nói chi phí cụ thể (thời gian, đoán mò, không biết bài nào thắng) và cách hệ thống giải quyết.
 - Kiểm tra ở khổ điện thoại trước (chữ không bị bóp, mỗi ô không quá 3 dòng).
+
+## 12. Soát trang bằng skill ngoài (Quỳnh đồng ý 05/12)
+Có 2 skill cài thêm ở máy (viết cho thị trường nước ngoài, bằng tiếng Anh). Chỉ dùng làm BƯỚC KIỂM TRA sau khi làm xong trang, không dùng để thiết kế lại:
+- `landing-page-conversion-audit`: chấm trang đã làm, trả danh sách chỗ hao tỉ lệ chuyển đổi theo mức ảnh hưởng doanh thu.
+- `cro`: chọn thứ cần sửa trước, khi Quỳnh hỏi "sao trang chưa ra đơn".
+- Quy tắc: gợi ý của 2 skill này CHỈ để tham khảo. Nếu đụng quy tắc của HIỂU trong file này (khối giá 3 tầng + đồng hồ 60 phút, cỡ chữ 15–16.5px, hero mở bằng nỗi đau, tên hệ sinh thái hai màu, bảng so sánh) thì quy tắc của HIỂU luôn thắng. Gợi ý nào định sửa thì báo Quỳnh trước, không tự áp.
+- Không dùng 2 skill này để viết lại nội dung tiếng Việt hay đổi giọng văn.
