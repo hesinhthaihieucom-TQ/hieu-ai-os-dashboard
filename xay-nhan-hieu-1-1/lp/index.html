@@ -19,6 +19,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme-light.css?v=4">
+<style>
+/* Thang chữ + thẻ ảnh thống nhất theo design-spec.md (mục 2 và 7) */
+body{ font-size:16px; line-height:1.65; }
+.lp-hero-pain{ font-size:19px; } .lp-hero .sub{ font-size:17px; } .lp-h2-sub{ font-size:16.5px; }
+.lp-cta-note,.lp-mock-row,.lp-chips span,.lp-stats span,.lp-price-micro,.lp-pay-status,.lp-signup-label,.lp-gal-note,.lp-founder .role,.lp-letter .signed,.lp-signup-error,.lp-vs-crit,.lp-countdown-sm,.lp-price-badge,.lp-hero-trust,.lp-shot-gallery figcaption,.lp-demo-cap,.lp-teacher-shot figcaption{ font-size:15px; }
+.lp-eyebrow-label,.lp-program-num,.lp-shot-label,.lp-vs-head-label,.lp-cmp-col b.lp-cmp-tag,.lp-price-off,.lp-pay-copy,.lp-founder-tag,.lp-founder-stat .lbl,.lp-mock-vibe,.lp-compare-bar .val{ font-size:13px; }
+.lp-testi-role,.lp-compare-legend,.lp-footer{ font-size:14px; }
+.lp-testi-name,.lp-faq-item summary{ font-size:17px; }
+.lp-testi-shot,.lp-teacher-shot{ position:relative; }
+.lp-testi-shot img,.lp-teacher-shot img,.lp-shot-gallery img{ cursor:zoom-in; }
+.lp-testi-shot::after,.lp-teacher-shot::after{ content:"🔍 Bấm để xem lớn"; position:absolute; right:10px; bottom:10px; font-size:13px; font-weight:700; color:#fff; background:rgba(17,24,39,.78); padding:5px 11px; border-radius:99px; pointer-events:none; }
+.al-tall{ max-height:440px; overflow:hidden; }
+.al-tall::before{ content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(rgba(255,255,255,0),#fff); pointer-events:none; z-index:1; }
+.al-tall::after{ z-index:2; }
+.al-swipe{ display:flex !important; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 20px 10px; margin:16px -20px 0 !important; scrollbar-width:none; }
+.al-swipe::-webkit-scrollbar,.al-swipe-g::-webkit-scrollbar{ display:none; }
+.al-swipe .lp-testi-card{ flex:0 0 80%; max-width:340px; scroll-snap-align:center; margin:0 !important; }
+.al-swipe-g{ display:flex !important; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 20px 10px !important; margin-left:-20px !important; margin-right:-20px !important; max-width:none !important; scrollbar-width:none; }
+.al-swipe-g figure{ flex:0 0 62%; max-width:250px; scroll-snap-align:center; margin:0; }
+.al-swipe-cnt{ text-align:center; font-size:14px; font-weight:700; color:#C2410C; margin:6px 0 14px; }
+.al-lb{ position:fixed; inset:0; z-index:200; background:rgba(17,24,39,.92); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:56px 12px 24px; -webkit-overflow-scrolling:touch; }
+.al-lb img{ width:100%; max-width:720px; height:auto; border-radius:12px; background:#fff; }
+.al-lb-x{ position:fixed; top:12px; right:14px; width:42px; height:42px; border-radius:50%; border:none; background:#fff; color:#111827; font-size:22px; font-weight:800; cursor:pointer; z-index:201; }
+</style>
 </head>
 <body>
 
@@ -111,7 +135,7 @@
       <figure><img src="img/vd-cta.jpg" alt="Nhãn kêu gọi hành động" loading="lazy" width="540" height="960"><figcaption>Nhãn kêu gọi bình luận</figcaption></figure>
     </div>
     <p class="lp-h2-sub center" style="margin-top:22px;">Phản hồi thật từ học viên đang dùng công cụ Edit Video Bằng AI:</p>
-    <div class="lp-testi-list">
+    <div class="lp-testi-list al-swipe">
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-hocvien-1.jpg" alt="Học viên nhắn: từ 10h đến giờ AI đã làm xong 8 video, nghĩ 1 ngày làm hết video cho cả tháng" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-role" style="font-size:15px;color:var(--gray);">Học viên nhắn: từ 10h đến giờ AI đã làm xong 8 video, nghĩ 1 ngày làm hết video cho cả tháng</div></div></div></figure>
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-hocvien-2.jpg" alt="Thu Oanh: &quot;Video đầu tiên thấy ưng quá với cách chỉnh sửa của AI&quot;" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-role" style="font-size:15px;color:var(--gray);">Thu Oanh: "Video đầu tiên thấy ưng quá với cách chỉnh sửa của AI"</div></div></div></figure>
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-hocvien-3.jpg" alt="Nguyễn Việt Trang: video dựng bằng AI, cả nhóm khen &quot;Tuyệt zời quá&quot;" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-role" style="font-size:15px;color:var(--gray);">Nguyễn Việt Trang: video dựng bằng AI, cả nhóm khen "Tuyệt zời quá"</div></div></div></figure>
@@ -201,7 +225,7 @@
     <h2 class="lp-h2 lp-h2-center">Lộ trình 90 ngày<br><span class="gold">mỗi ngày biết rõ hôm nay làm gì</span></h2>
     <div class="lp-h2-bar"></div>
     <p class="lp-h2-sub center">Học viên 1:1 có <b>trang Lộ trình riêng</b> (link riêng, đăng nhập riêng). 90 ngày chia thành 13 tuần, mỗi ngày là một bài ngắn: <b>học gì, làm gì, quay gì, đăng bài gì</b>. Làm xong tick một cái, tiến độ tự lưu. Dưới đây là hình chụp thật của trang (bản mẫu).</p>
-    <div class="lp-shot-gallery" style="grid-template-columns:repeat(2,1fr);max-width:620px;margin-left:auto;margin-right:auto;">
+    <div class="lp-shot-gallery al-swipe-g">
       <figure><img src="img/lotrinh-demo-1.jpg" alt="Trang chào mừng Lộ trình 90 ngày: toàn cảnh 5 chặng" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Toàn cảnh 5 chặng, nhìn là biết mình đang ở đâu</figcaption></figure>
       <figure><img src="img/lotrinh-demo-2.jpg" alt="Danh sách bài theo tuần, tuần 1 có 7 ngày" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Danh sách 90 bài, chia theo từng tuần</figcaption></figure>
       <figure><img src="img/lotrinh-demo-3.jpg" alt="Bài ngày 4: Học, Làm, Đăng bài, Tick xong" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Mỗi ngày: Học → Làm → Đăng → Tick xong</figcaption></figure>
@@ -230,7 +254,7 @@
         <div class="lp-testi-meta"><div><div class="lp-testi-name">Dashboard kiếm tiền Facebook thật</div><div class="lp-testi-role">486 USD, 5,5 triệu lượt xem trong 28 ngày — học viên Nga Tiến</div></div></div>
       </figure>
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;">
-        <div class="lp-testi-shot"><img src="img/proof-kenh-ngatien-reels.jpg" alt="Feed Reels của học viên Nga Tiến, nhiều video đạt view cao" loading="lazy"></div>
+        <div class="lp-testi-shot al-tall"><img src="img/proof-kenh-ngatien-reels.jpg" alt="Feed Reels của học viên Nga Tiến, nhiều video đạt view cao" loading="lazy"></div>
         <div class="lp-testi-meta"><div><div class="lp-testi-name">Feed Reels thật — Nga Tiến</div><div class="lp-testi-role">Nhiều video đạt tới 981K lượt xem</div></div></div>
       </figure>
     </div>
@@ -268,7 +292,7 @@
     <h2 class="lp-h2 lp-h2-center">Tin nhắn thật<br><span class="gold">từ học viên</span></h2>
     <div class="lp-h2-bar"></div>
     <p class="lp-h2-sub center">Tin nhắn thật từ học viên đã học công thức xây nhân hiệu, nền tảng phương pháp sẽ dùng trong khoá 1:1.</p>
-    <div class="lp-testi-list">
+    <div class="lp-testi-list al-swipe">
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-linh-khuc.jpg" alt="Tin nhắn cảm nhận của học viên Linh Khúc" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Linh Khúc</div><div class="lp-testi-role">Tìm ra đúng ngách của mình sau khi học công thức định vị</div></div></div></figure>
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-quynh-nhu.jpg" alt="Tin nhắn cảm nhận của học viên Hà Thị Quỳnh Như" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Hà Thị Quỳnh Như</div><div class="lp-testi-role">Tin nhắn cảm ơn sau buổi học</div></div></div></figure>
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-ngoc-quyen.jpg" alt="Tin nhắn cảm nhận của học viên Đinh Ngọc Quyên" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Đinh Ngọc Quyên</div><div class="lp-testi-role">Tin nhắn cảm ơn sau buổi học</div></div></div></figure>
@@ -504,6 +528,27 @@
       } catch(e){}
     }, 4000);
   }
+})();
+</script>
+<script>
+// Bấm ảnh để xem lớn toàn màn hình; nhóm vuốt ngang có bộ đếm "n / N".
+(function(){
+  document.addEventListener('click',function(e){
+    var img=e.target.closest&&e.target.closest('.lp-testi-shot img,.lp-teacher-shot img,.lp-shot-gallery img'); if(!img) return;
+    var lb=document.createElement('div'); lb.className='al-lb';
+    lb.innerHTML='<button class="al-lb-x" aria-label="Đóng">✕</button><img alt="">'; lb.querySelector('img').src=img.currentSrc||img.src;
+    lb.addEventListener('click',function(){ lb.remove(); document.body.style.overflow=''; });
+    document.body.appendChild(lb); document.body.style.overflow='hidden';
+  });
+  document.querySelectorAll('.al-swipe,.al-swipe-g').forEach(function(sw){
+    var n=sw.children.length, cnt=document.createElement('div'); cnt.className='al-swipe-cnt'; cnt.textContent='1 / '+n+' · vuốt ngang để xem tiếp';
+    sw.parentNode.insertBefore(cnt,sw.nextSibling);
+    sw.addEventListener('scroll',function(){
+      var cs=sw.children, mid=sw.scrollLeft+sw.clientWidth/2, best=0, d=1e9;
+      for(var i=0;i<cs.length;i++){ var c=cs[i].offsetLeft+cs[i].offsetWidth/2, x=Math.abs(c-mid); if(x<d){ d=x; best=i; } }
+      cnt.textContent=(best+1)+' / '+n+(best===0?' · vuốt ngang để xem tiếp':'');
+    },{passive:true});
+  });
 })();
 </script>
 </body>

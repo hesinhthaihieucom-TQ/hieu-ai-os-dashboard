@@ -18,6 +18,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="theme-light.css?v=14">
+<style>
+/* Thang chữ + thẻ ảnh thống nhất theo design-spec.md (mục 2 và 7) */
+body{ font-size:16px; line-height:1.65; }
+.lp-hero-pain{ font-size:19px; } .lp-hero .sub{ font-size:17px; } .lp-h2-sub{ font-size:16.5px; }
+.lp-cta-note,.lp-mock-row,.lp-chips span,.lp-stats span,.lp-price-micro,.lp-pay-status,.lp-signup-label,.lp-gal-note,.lp-founder .role,.lp-letter .signed,.lp-signup-error,.lp-vs-crit,.lp-countdown-sm,.lp-price-badge,.lp-hero-trust,.lp-shot-gallery figcaption,.lp-demo-cap,.lp-teacher-shot figcaption{ font-size:15px; }
+.lp-eyebrow-label,.lp-program-num,.lp-shot-label,.lp-vs-head-label,.lp-cmp-col b.lp-cmp-tag,.lp-price-off,.lp-pay-copy,.lp-founder-tag,.lp-founder-stat .lbl,.lp-mock-vibe,.lp-compare-bar .val{ font-size:13px; }
+.lp-testi-role,.lp-compare-legend,.lp-footer{ font-size:14px; }
+.lp-testi-name,.lp-faq-item summary{ font-size:17px; }
+.lp-testi-shot,.lp-teacher-shot{ position:relative; }
+.lp-testi-shot img,.lp-teacher-shot img,.lp-shot-gallery img{ cursor:zoom-in; }
+.lp-testi-shot::after,.lp-teacher-shot::after{ content:"🔍 Bấm để xem lớn"; position:absolute; right:10px; bottom:10px; font-size:13px; font-weight:700; color:#fff; background:rgba(17,24,39,.78); padding:5px 11px; border-radius:99px; pointer-events:none; }
+.al-tall{ max-height:440px; overflow:hidden; }
+.al-tall::before{ content:""; position:absolute; left:0; right:0; bottom:0; height:90px; background:linear-gradient(rgba(255,255,255,0),#fff); pointer-events:none; z-index:1; }
+.al-tall::after{ z-index:2; }
+.al-swipe{ display:flex !important; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 20px 10px; margin:16px -20px 0 !important; scrollbar-width:none; }
+.al-swipe::-webkit-scrollbar,.al-swipe-g::-webkit-scrollbar{ display:none; }
+.al-swipe .lp-testi-card{ flex:0 0 80%; max-width:340px; scroll-snap-align:center; margin:0 !important; }
+.al-swipe-g{ display:flex !important; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding:4px 20px 10px !important; margin-left:-20px !important; margin-right:-20px !important; max-width:none !important; scrollbar-width:none; }
+.al-swipe-g figure{ flex:0 0 62%; max-width:250px; scroll-snap-align:center; margin:0; }
+.al-swipe-cnt{ text-align:center; font-size:14px; font-weight:700; color:#C2410C; margin:6px 0 14px; }
+.al-lb{ position:fixed; inset:0; z-index:200; background:rgba(17,24,39,.92); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:56px 12px 24px; -webkit-overflow-scrolling:touch; }
+.al-lb img{ width:100%; max-width:720px; height:auto; border-radius:12px; background:#fff; }
+.al-lb-x{ position:fixed; top:12px; right:14px; width:42px; height:42px; border-radius:50%; border:none; background:#fff; color:#111827; font-size:22px; font-weight:800; cursor:pointer; z-index:201; }
+</style>
 </head>
 <body>
 
@@ -99,7 +123,7 @@
     <h2 class="lp-h2 lp-h2-center">Video dựng bằng<br><span class="gold">chính quy trình này</span></h2>
     <div class="lp-h2-bar"></div>
     <p class="lp-h2-sub center">Đủ các hiệu ứng, đều dựng bằng AI từ video thô.</p>
-    <div class="lp-shot-gallery">
+    <div class="lp-shot-gallery al-swipe-g">
       <figure><img src="img/now-2.jpg" alt="Tiêu đề phụ đề nhấn ý chính" loading="lazy" width="540" height="960"><figcaption>Tiêu đề &amp; phụ đề nhấn ý chính</figcaption></figure>
       <figure><img src="img/vd-mau-vang.jpg" alt="Hình món ăn bật đúng lúc nói" loading="lazy" width="540" height="960"><figcaption>Hình minh họa bật đúng lúc nói</figcaption></figure>
       <figure><img src="img/vd-mach-mau.jpg" alt="Cảnh B-roll toàn khung" loading="lazy" width="540" height="960"><figcaption>Cảnh B-roll sinh động</figcaption></figure>
@@ -397,6 +421,27 @@
       } catch(e){}
     }, 5000);
   }
+})();
+</script>
+<script>
+// Bấm ảnh để xem lớn toàn màn hình; nhóm vuốt ngang có bộ đếm "n / N".
+(function(){
+  document.addEventListener('click',function(e){
+    var img=e.target.closest&&e.target.closest('.lp-testi-shot img,.lp-teacher-shot img,.lp-shot-gallery img'); if(!img) return;
+    var lb=document.createElement('div'); lb.className='al-lb';
+    lb.innerHTML='<button class="al-lb-x" aria-label="Đóng">✕</button><img alt="">'; lb.querySelector('img').src=img.currentSrc||img.src;
+    lb.addEventListener('click',function(){ lb.remove(); document.body.style.overflow=''; });
+    document.body.appendChild(lb); document.body.style.overflow='hidden';
+  });
+  document.querySelectorAll('.al-swipe,.al-swipe-g').forEach(function(sw){
+    var n=sw.children.length, cnt=document.createElement('div'); cnt.className='al-swipe-cnt'; cnt.textContent='1 / '+n+' · vuốt ngang để xem tiếp';
+    sw.parentNode.insertBefore(cnt,sw.nextSibling);
+    sw.addEventListener('scroll',function(){
+      var cs=sw.children, mid=sw.scrollLeft+sw.clientWidth/2, best=0, d=1e9;
+      for(var i=0;i<cs.length;i++){ var c=cs[i].offsetLeft+cs[i].offsetWidth/2, x=Math.abs(c-mid); if(x<d){ d=x; best=i; } }
+      cnt.textContent=(best+1)+' / '+n+(best===0?' · vuốt ngang để xem tiếp':'');
+    },{passive:true});
+  });
 })();
 </script>
 </body>
