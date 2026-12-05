@@ -94,3 +94,11 @@ Tên luôn viết kiểu nhấn mạnh, hai màu:
 - "Hiểu để" là chữ ĐEN; phần sau là chữ CAM #EA580C: **Hiểu để** <cam>Xây Kênh</cam>, **Hiểu để** <cam>Hạnh Phúc</cam>, **Hiểu để** <cam>Khỏe Mạnh</cam>.
 - "Hệ Sinh Thái HIỂU": "Hệ Sinh Thái" chữ ĐEN, "HIỂU" chữ CAM.
 - Áp dụng ở thanh đầu trang, chân trang, thumbnail và mọi chỗ tên hiện thành chữ to; ở meta/email thuần chữ thì viết đúng tên, không cần màu.
+
+## 11. Mục so sánh "Tự làm / Có hệ thống" (Quỳnh chốt 05/12)
+Trình bày là MỘT BẢNG, không phải hai khung hồng xanh rời nhau (nhìn rẻ, bị chê "không chuyên nghiệp"). Mẫu có sẵn trong `xay-kenh/he-thong-tu-dong/index.html`, class `.k-cmp`:
+- Một khung trắng viền đen 2px, bo 20px, đổ bóng cam nhạt; hai cột bằng nhau.
+- Hàng tiêu đề: cột trái "✕ TỰ LÀM" nền xám chữ xám; cột phải "✓ CÓ HỆ THỐNG" nền cam #EA580C chữ trắng.
+- Mỗi hàng là một cặp ĐỐI XỨNG: vế trái là cái khó (chữ xám), vế phải là cái giải quyết đúng cái khó đó (chữ đen đậm, nền kem đào #FFF7ED, viền trái cam nhạt). Đúng 3 hàng.
+- Nội dung KHÔNG lặp nỗi đau đã nói ở đầu trang: hero đã nói nỗi đau rồi thì bảng này nói chi phí cụ thể (thời gian, đoán mò, không biết bài nào thắng) và cách hệ thống giải quyết.
+- Kiểm tra ở khổ điện thoại trước (chữ không bị bóp, mỗi ô không quá 3 dòng).
