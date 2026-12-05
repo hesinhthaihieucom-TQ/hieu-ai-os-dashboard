@@ -24,6 +24,15 @@
 .xk-progress i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#FB923C,#EA580C); transition:width .3s; }
 .xk-step{ font-size:14.5px; color:var(--gray2); margin-bottom:12px; font-weight:600; }
 /* Sơ đồ thuật toán: dựng bằng HTML thay SVG để chữ luôn đúng cỡ trên điện thoại */
+/* Thang chữ thống nhất toàn trang (design-spec.md mục 2): chữ đọc ≥15px, nhãn/chip ≥13px, chân trang ≥14px. Đặt sau style.css và theme-light.css nên thắng, không đụng các trang khác dùng chung file đó. */
+body{ font-size:16px; line-height:1.65; }
+.lp-hero-pain{ font-size:19px; } .lp-hero .sub{ font-size:17px; }
+.lp-h2-sub{ font-size:16.5px; }
+.lp-cta-note,.xk-step,.xk-icard span.s,.xk-tl-card span.s,.xt-res,.lp-mock-row,.lp-chips span,.lp-stats span,.lp-price-micro,.lp-pay-status,.lp-signup-label,.lp-gal-note,.lp-founder .role,.lp-letter .signed,.lp-signup-error,.lp-vs-crit,.k-sc,.lp-countdown-sm,.xk-tag,.lp-price-badge,.lp-hero-trust{ font-size:15px; }
+.lp-eyebrow-label,.lp-program-num,.lp-shot-label,.lp-vs-head-label,.lp-cmp-col b.lp-cmp-tag,.k-auto-h,.al-tag,.al-tip-top em,.k-pill,.k-vsx-head,.lp-price-off,.lp-pay-copy,.lp-founder-tag,.lp-founder-stat .lbl,.lp-mock-vibe,.k-live-bar span,.lp-compare-bar .val{ font-size:13px; }
+.lp-testi-role,.lp-compare-legend,.lp-footer{ font-size:14px; }
+.lp-testi-name,.lp-faq-item summary{ font-size:17px; }
+.lp-hero-trust-item b{ font-size:18px; }
 .al-flow{ position:relative; margin-top:8px; }
 .al-step{ position:relative; display:grid; grid-template-columns:48px 1fr; gap:14px; align-items:start; padding-bottom:18px; }
 .al-step:not(.al-last)::before{ content:""; position:absolute; left:23px; top:48px; bottom:-2px; width:2px; background:linear-gradient(#EA580C,#FDBA74); border-radius:2px; }
@@ -283,7 +292,7 @@
         <div class="al-bad"><div class="al-tag">TƯƠNG TÁC YẾU</div><div class="al-res">Phân phối chậm lại</div><div class="al-bars" aria-hidden="true"><i style="height:100%"></i><i style="height:60%"></i><i style="height:34%"></i><i style="height:16%"></i></div></div>
       </div>
     </div>
-    <p class="lp-h2-sub center" style="font-size:14.5px;margin-top:12px;">Sơ đồ đơn giản hoá. Facebook không công bố chi tiết thuật toán.</p>
+    <p class="lp-h2-sub center" style="font-size:15px;margin-top:12px;">Sơ đồ đơn giản hoá. Facebook không công bố chi tiết thuật toán.</p>
     <div class="al-tip-head"><b>3 điều nhỏ</b> khiến Facebook <b>đẩy bài của bạn xa hơn</b></div>
     <div class="al-tips">
       <div class="al-tip" style="--d:0.00s"><div class="al-tip-top"><span class="al-ico">🎬</span><b>Video</b><em>Mẹo 1/3</em></div><div class="al-tip-no"><i>✕</i><span>Video còn logo nền tảng khác</span></div><div class="al-tip-arrow" aria-hidden="true">↓</div><div class="al-tip-yes"><i>✓</i><span>Video dọc sạch, rõ chữ</span></div></div>
@@ -328,7 +337,7 @@
       <div class="al-step" style="--d:0.24s"><div class="al-num">3</div><div class="al-body"><b>Viết content</b><span>bài và kịch bản đúng giọng bạn</span></div></div>
       <div class="al-step al-last" style="--d:0.36s"><div class="al-num">4</div><div class="al-body"><b>Lịch đăng bài</b><span>AI xếp lịch cả tuần</span></div></div>
     </div>
-    <p class="lp-h2-sub center" style="font-size:14.5px;margin-top:10px;">Bạn chỉ duyệt và đăng.</p>
+    <p class="lp-h2-sub center" style="font-size:15px;margin-top:10px;">Bạn chỉ duyệt và đăng.</p>
   </section>
 
   <section class="lp-section" id="xay-kenh-tu-dong">

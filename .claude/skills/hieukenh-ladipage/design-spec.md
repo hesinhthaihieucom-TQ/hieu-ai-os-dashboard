@@ -38,7 +38,7 @@ Quy tắc: nền luôn sáng; cam là màu duy nhất để nhấn (không xanh 
 - H1 hero: `clamp(27px,7vw,42px)`, 900, IN HOA, line-height 1.16, dòng nhấn `.gold` màu `#EA580C` xuống dòng riêng.
 - H2 section: `clamp(26px,6vw,34px)`, 900, IN HOA, line-height 1.18; nửa sau `<span class="gold">` cam, xuống dòng. Dưới H2 là thanh `.lp-h2-bar` 44×3px gradient cam, canh giữa.
 - Eyebrow nhãn nhỏ trên H2: 12.5px, đậm, `letter-spacing:2px`, IN HOA, `#C2410C`.
-- Nỗi đau hero: 18–20px/600; sub: 17.5px; thân: 15–16.5px; chú thích: ≥14px; input ≥16px; nút 16–18px đậm.
+- Thang chữ chốt (đã áp ở `xay-kenh/index.html`): body 16px; nỗi đau hero 19px/600; sub hero 17px; sub H2 16.5px; chữ đọc trong thẻ/ghi chú/chip/nhãn ô nhập ≥15px; tiêu đề thẻ & câu hỏi FAQ 17px; nhãn viết hoa/chip/badge ≥13px; chân trang & vai trò người nhận xét ≥14px; input ≥16px; nút 16–18px đậm. Không có chữ nào dưới 13px.
 - Giá mới: `clamp(40px,13vw,54px)` 900 `#EA580C`; giá cũ gạch ngang đỏ.
 - `text-wrap:balance` cho H1/H2/sub (không để chữ lẻ cuối dòng).
 
