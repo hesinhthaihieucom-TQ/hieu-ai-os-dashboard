@@ -52,6 +52,47 @@
 .xk-tl-card b{ display:block; color:var(--ink); font-size:16px; line-height:1.3; }
 .xk-tl-card span.s{ display:block; color:var(--gray2); font-size:14px; line-height:1.35; }
 .xk-hidden{ display:none !important; }
+
+/* Khối Xây Kênh Tự Động: mockup mỗi sáng, so sánh có hiệu ứng, khung xem trang thật (copy kiểu he-thong-tu-dong) */
+.k-auto{ background:#111827; border-radius:18px; padding:16px 16px 14px; margin:18px 0 4px; text-align:left; color:#E5E7EB; }
+.k-auto-h{ display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; letter-spacing:1.4px; color:#FDBA74; margin-bottom:12px; }
+.k-dot{ width:9px; height:9px; border-radius:50%; background:#22C55E; box-shadow:0 0 0 4px rgba(34,197,94,.25); }
+.k-row{ display:flex; gap:12px; align-items:center; padding:9px 0; border-top:1px solid rgba(255,255,255,.08); font-size:15.5px; flex-wrap:wrap; }
+.k-row b{ color:#FDBA74; font-variant-numeric:tabular-nums; min-width:46px; font-size:15px; }
+.k-row.last{ color:#fff; font-weight:700; }
+.k-pill{ font-size:12.5px; font-weight:700; padding:4px 10px; border-radius:99px; background:#DCFCE7; color:#15803D; margin-right:4px; }
+.xt-res{ display:block; margin-top:6px; font-size:13.5px; font-weight:700; color:#EA580C; line-height:1.3; }
+.k-vsx{ position:relative; background:#fff; border:1px solid #E5E7EB; border-radius:20px; padding:14px 12px 16px; box-shadow:0 10px 30px rgba(17,24,39,.08); overflow:hidden; margin-top:16px; }
+.k-vsx-band{ position:absolute; top:0; bottom:0; right:12px; width:66px; border-radius:18px; background:linear-gradient(180deg,#FB923C,#EA580C); animation:kGlow 2.4s ease-in-out infinite; }
+@keyframes kGlow{ 0%,100%{ box-shadow:0 0 0 0 rgba(234,88,12,.35);} 50%{ box-shadow:0 0 26px 6px rgba(234,88,12,.45);} }
+.k-vsx-head,.k-vsx-row{ position:relative; display:grid; grid-template-columns:1fr 62px 66px; gap:4px; align-items:center; }
+.k-vsx-head{ font-size:12px; line-height:1.2; text-align:center; color:#9CA3AF; font-weight:800; padding-bottom:8px; }
+.k-vsx-head b.y{ color:#fff; }
+.k-vsx-row{ padding:11px 0; border-top:1px solid #F3F4F6; font-size:15.5px; color:#111827; font-weight:600; line-height:1.35; opacity:0; transform:translateX(-22px); transition:opacity .5s ease var(--d), transform .5s ease var(--d); }
+.k-vsx.in .k-vsx-row{ opacity:1; transform:none; }
+.k-vsx-row i{ font-style:normal; width:30px; height:30px; border-radius:50%; margin:0 auto; display:grid; place-items:center; font-weight:900; font-size:15px; }
+.k-vsx-row i.n{ background:#F3F4F6; color:#9CA3AF; }
+.k-vsx-row i.y{ background:#fff; color:#16A34A; font-size:18px; transform:scale(0); }
+.k-vsx.in .k-vsx-row i.y{ animation:kPop .55s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(var(--d) + .25s); }
+@keyframes kPop{ to{ transform:scale(1);} }
+.k-vsx-score{ position:relative; display:grid; gap:10px; margin-top:14px; padding:12px; background:#FFF7ED; border-radius:14px; margin-right:76px; }
+.k-sc{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; align-items:center; font-size:13px; font-weight:800; color:#6B7280; }
+.k-sc.y{ color:#EA580C; } .k-sc b{ font-size:17px; font-weight:900; }
+.k-sc .bar{ grid-column:1/3; height:10px; background:#E5E7EB; border-radius:99px; overflow:hidden; }
+.k-sc .bar u{ display:block; height:100%; width:0; background:#9CA3AF; border-radius:99px; transition:width 1.6s ease .6s; }
+.k-sc.y .bar u{ background:linear-gradient(90deg,#FB923C,#EA580C); }
+.k-vsx.in .k-sc .bar u{ width:var(--w); }
+.k-live-frame{ position:relative; display:block; border-radius:16px; overflow:hidden; border:2px solid #111827; box-shadow:0 14px 34px rgba(234,88,12,.28); background:#fff; text-decoration:none; margin-top:14px; }
+.k-live-bar{ display:flex; align-items:center; gap:6px; background:#111827; padding:8px 12px; }
+.k-live-bar i{ width:10px; height:10px; border-radius:50%; background:#F87171; } .k-live-bar i:nth-child(2){ background:#FBBF24; } .k-live-bar i:nth-child(3){ background:#34D399; }
+.k-live-bar span{ flex:1; margin-left:8px; background:#374151; color:#E5E7EB; border-radius:999px; font-size:12.5px; padding:3px 10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.k-live-frame iframe{ display:block; width:100%; height:340px; border:0; pointer-events:none; background:#FFF7ED; }
+.k-live-tap{ position:absolute; left:50%; bottom:16px; transform:translateX(-50%); background:#EA580C; color:#fff; font-weight:800; font-size:16.5px; padding:12px 20px; border-radius:999px; box-shadow:0 8px 22px rgba(0,0,0,.35); white-space:nowrap; animation:xtBob 1.6s ease-in-out infinite; }
+@keyframes xtBob{ 0%,100%{ transform:translateX(-50%) translateY(0);} 50%{ transform:translateX(-50%) translateY(-5px);} }
+.xt-get{ background:#FFF7ED; border:2px solid #FDBA74; border-radius:16px; padding:14px 16px; margin-top:16px; }
+.xt-get b{ display:block; font-size:16.5px; color:#111827; margin-bottom:6px; }
+.xt-get div{ font-size:15.5px; line-height:1.5; color:#374151; padding:3px 0; }
+@media (prefers-reduced-motion:reduce){ .k-vsx-row,.k-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .k-vsx-band,.k-live-tap{ animation:none; } .k-sc .bar u{ transition:none; width:var(--w); } }
 </style>
 </head>
 <body>
@@ -284,23 +325,62 @@
     <h2 class="lp-h2 lp-h2-center">Xây Kênh Tự Động<br><span class="gold">AI viết bài, đăng và trả lời bình luận giúp bạn</span></h2>
     <div class="lp-h2-bar"></div>
     <p class="lp-h2-sub center" style="font-size:16px;">Tối nào cũng nghĩ "mai đăng gì", viết xong không ai xem, bình luận trả lời không xuể? Hệ thống chạy trên máy tính của bạn, mỗi sáng mở máy là có bài, bạn chỉ việc duyệt.</p>
-    <div class="xk-grid" style="margin-top:14px;">
-      <div class="xk-icard"><span class="ic">🎯</span><b>Tự chọn ngách</b><span class="s">đọc Facebook của bạn rồi chọn</span></div>
-      <div class="xk-icard"><span class="ic">🔍</span><b>Tìm kênh và bài viral</b><span class="s">học công thức bài thắng</span></div>
-      <div class="xk-icard"><span class="ic">✍️</span><b>Viết sẵn mỗi sáng</b><span class="s">theo công thức viral, đã chấm điểm</span></div>
-      <div class="xk-icard"><span class="ic">🔗</span><b>Tự gắn link affiliate</b><span class="s">bài nào cũng có đường ra đơn</span></div>
-      <div class="xk-icard"><span class="ic">📤</span><b>Tự đăng nhiều nơi</b><span class="s">Facebook, TikTok, YouTube</span></div>
-      <div class="xk-icard"><span class="ic">💬</span><b>Trả lời bình luận</b><span class="s">lọc người hỏi mua</span></div>
+
+    <div class="k-auto">
+      <div class="k-auto-h"><span class="k-dot"></span> MỘT BUỔI SÁNG VỚI HỆ THỐNG</div>
+      <div class="k-row"><b>06:00</b> Lấy bài hôm nay trong lịch tuần</div>
+      <div class="k-row"><b>06:05</b> Viết bài theo công thức của bài viral</div>
+      <div class="k-row"><b>06:10</b> Máy chấm điểm: đạt 92/100, gắn link sản phẩm</div>
+      <div class="k-row"><b>07:00</b> Đã đăng <span><span class="k-pill">Facebook</span><span class="k-pill">TikTok</span><span class="k-pill">YouTube</span></span></div>
+      <div class="k-row last"><b>09:30</b> Trả lời 12 bình luận, 3 người hỏi mua</div>
     </div>
+
+    <div class="xk-grid" style="margin-top:14px;">
+      <div class="xk-icard"><span class="ic">🎯</span><b>Tự chọn ngách</b><span class="s">đọc Facebook của bạn rồi chọn</span><span class="xt-res">Kết quả: bạn biết nên nói về gì</span></div>
+      <div class="xk-icard"><span class="ic">🔍</span><b>Tìm kênh và bài viral</b><span class="s">học công thức bài thắng</span><span class="xt-res">Kết quả: không phải đoán bài nào ăn</span></div>
+      <div class="xk-icard"><span class="ic">✍️</span><b>Viết sẵn mỗi sáng</b><span class="s">theo công thức viral, đã chấm điểm</span><span class="xt-res">Kết quả: mở máy là có bài</span></div>
+      <div class="xk-icard"><span class="ic">🔗</span><b>Tự gắn link affiliate</b><span class="s">bài nào cũng có đường ra đơn</span><span class="xt-res">Kết quả: bài có thể ra tiền</span></div>
+      <div class="xk-icard"><span class="ic">📤</span><b>Tự đăng nhiều nơi</b><span class="s">Facebook, TikTok, YouTube</span><span class="xt-res">Kết quả: 1 bài, 3 nơi</span></div>
+      <div class="xk-icard"><span class="ic">💬</span><b>Trả lời bình luận</b><span class="s">lọc người hỏi mua</span><span class="xt-res">Kết quả: không bỏ sót khách</span></div>
+    </div>
+
+    <div class="k-vsx" id="k-vsx">
+      <div class="k-vsx-band"></div>
+      <div class="k-vsx-head"><span></span><b>Tự làm<br>tay</b><b class="y">Xây Kênh<br>Tự Động</b></div>
+      <div class="k-vsx-row" style="--d:0.00s"><span>Có bài sẵn mỗi sáng</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.16s"><span>Biết bài viral để học công thức</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.32s"><span>Gắn link sản phẩm vào bài</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.48s"><span>Đăng Facebook, TikTok, YouTube</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.64s"><span>Trả lời bình luận, lọc người hỏi mua</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:0.80s"><span>Báo cáo tuần rồi chỉnh lịch</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-score">
+        <div class="k-sc"><small>Tự làm tay</small><div class="bar"><u style="--w:0%"></u></div><b>0/6</b></div>
+        <div class="k-sc y"><small>Xây Kênh Tự Động</small><div class="bar"><u style="--w:100%"></u></div><b><span id="k-cnt">6</span>/6</b></div>
+      </div>
+    </div>
+
+    <a class="k-live-frame" href="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/" target="_blank" rel="noopener" aria-label="Mở trang quản lý kênh thật của Tú Quỳnh">
+      <div class="k-live-bar"><i></i><i></i><i></i><span>hesinhthaihieu.com/lotrinh90ngay/tu-quynh</span></div>
+      <iframe src="https://hesinhthaihieu.com/lotrinh90ngay/tu-quynh/?xem-thu=1" loading="lazy" title="Trang quản lý kênh thật của Tú Quỳnh" tabindex="-1"></iframe>
+      <span class="k-live-tap">👆 Xem trang kênh thật của Tú Quỳnh</span>
+    </a>
+    <p class="lp-price-micro" style="text-align:center;">Mở tự do, không cần đăng nhập, chỉ xem không sửa được.</p>
+
     <div class="lp-price-card" style="margin-top:16px;">
       <div class="lp-price-stack">
         <div class="lp-price-label">Giá gốc <s class="lp-old-inline">5.900.000đ</s></div>
         <div class="lp-price-new">1.990.000đ</div>
         <div class="lp-price-save"><b>Ưu đãi 24 giờ từ lúc bạn mở trang chương trình</b>, sau đó giá lên 2.990.000đ. Đóng 1 lần, không thuê bao.</div>
       </div>
+      <div class="xt-get">
+        <b>Bạn nhận được</b>
+        <div>✓ Hệ thống chạy trên máy tính của bạn</div>
+        <div>✓ Trang quản lý kênh riêng, dùng như app</div>
+        <div>✓ Hướng dẫn cài đặt từng bước</div>
+        <div>✓ Hỗ trợ qua Zalo khi kẹt</div>
+      </div>
       <a class="lp-cta lp-cta-pulse" style="margin-top:16px;" href="he-thong-tu-dong/">Xem chương trình Xây Kênh Tự Động →</a>
       <div class="lp-price-micro">Cần máy tính Mac hoặc Windows và Claude gói Pro (đăng ký riêng với Claude, không nằm trong giá).</div>
-      <div class="lp-price-micro">Có thể xem trang quản lý kênh thật của Tú Quỳnh ngay trong trang chương trình, không cần đăng nhập.</div>
     </div>
   </section>
 
@@ -639,6 +719,15 @@
     var pw = document.getElementById('payWrap');
     if (pw && 'MutationObserver' in window) { new MutationObserver(function(){ if (!pw.hidden) t('qr_shown'); }).observe(pw, { attributes:true, attributeFilter:['hidden'] }); }
   } catch(e){}
+})();
+</script>
+<script>
+// Hiệu ứng so sánh chạy 1 lần khi cuộn tới; trình duyệt cũ không có IntersectionObserver thì hiện luôn.
+(function(){
+  var el=document.getElementById('k-vsx'); if(!el) return;
+  function go(){ el.classList.add('in'); var c=document.getElementById('k-cnt'),n=0; c.textContent='0'; var t=setInterval(function(){ n++; c.textContent=n; if(n>=6) clearInterval(t); },260); }
+  if(!('IntersectionObserver' in window)){ go(); return; }
+  var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); go(); } },{threshold:.25}); io.observe(el);
 })();
 </script>
 </body>
