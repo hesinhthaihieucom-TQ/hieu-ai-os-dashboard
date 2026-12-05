@@ -88,3 +88,9 @@ Mỗi ladipage phải có thumbnail riêng cho trang đó (đừng dùng lại �
 - Kích thước 1200x630, nền kem đào, cam #EA580C, khối nhấn đen/cam, font **Be Vietnam Pro** (`api/_lib/fonts`), vẽ bằng resvg. Chữ không được đè mặt người, không tràn khung: LUÔN mở ảnh ra xem lại trước khi đẩy.
 - Trong thẻ `<head>`: `og:image` (có `?v=N`, tăng N mỗi lần đổi ảnh), `og:image:width/height/type`, `og:title` khớp tiêu đề thumbnail.
 - Sau khi đổi: Facebook và Zalo giữ ảnh cũ trong bộ nhớ đệm. Nhắc Quỳnh quét lại bằng Sharing Debugger của Facebook, và đưa link có đuôi `?a=N` để gửi ngay.
+
+## 10. Viết tên hệ sinh thái trên ladipage (Quỳnh chốt 05/12)
+Tên luôn viết kiểu nhấn mạnh, hai màu:
+- "Hiểu để" là chữ ĐEN; phần sau là chữ CAM #EA580C: **Hiểu để** <cam>Xây Kênh</cam>, **Hiểu để** <cam>Hạnh Phúc</cam>, **Hiểu để** <cam>Khỏe Mạnh</cam>.
+- "Hệ Sinh Thái HIỂU": "Hệ Sinh Thái" chữ ĐEN, "HIỂU" chữ CAM.
+- Áp dụng ở thanh đầu trang, chân trang, thumbnail và mọi chỗ tên hiện thành chữ to; ở meta/email thuần chữ thì viết đúng tên, không cần màu.
