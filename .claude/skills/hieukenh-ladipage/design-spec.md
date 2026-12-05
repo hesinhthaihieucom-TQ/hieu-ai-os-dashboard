@@ -75,3 +75,13 @@ Không dùng: parallax, video nền tự phát, popup chặn trang, chữ chạy
 3. Chỉ Be Vietnam Pro; chỉ màu trong bảng mục 1.
 4. Hiệu ứng có `prefers-reduced-motion`.
 5. Không có giá sản phẩm khác trên trang chính (mục 13 SKILL.md).
+
+## 7. Cách sắp xếp thẻ ảnh (làm đúng như `xay-kenh/index.html`)
+| Loại ảnh | Cách sắp xếp |
+|---|---|
+| Bìa tài liệu / quà tặng (≥3 món) | **Vuốt ngang** (`.al-swipe`): thẻ rộng 80%, hé thẻ kế bên, `scroll-snap`, bộ đếm "1 / 3 · vuốt ngang để xem tiếp". Không xếp dọc 3 ảnh cao (kéo trang quá dài) |
+| Ảnh bằng chứng (bảng kiếm tiền, trang FB) | **Thẻ dọc full chiều rộng**: ảnh trên, dòng số liệu đậm + 1 dòng bối cảnh bên dưới |
+| Ảnh quá cao (tỉ lệ >1.5:1) | Cắt gọn cao tối đa 440px, mờ dần xuống nền trắng (`.al-tall`), bấm để xem đủ |
+| Ảnh chân dung người chia sẻ | Avatar tròn 84px viền cam cạnh tên + vai trò; câu trích; chip số; rồi ảnh bằng chứng full width có chú thích |
+| Mọi ảnh trong thẻ | Có nhãn "🔍 Bấm để xem lớn" góc phải dưới; bấm mở toàn màn hình (cuộn được, nút ✕ tròn trắng) |
+| Số lượng | 1–2 ảnh: xếp dọc. ≥3 ảnh: vuốt ngang. Không bao giờ lưới 2 cột cho ảnh có chữ (chữ thành nhỏ không đọc được) |
