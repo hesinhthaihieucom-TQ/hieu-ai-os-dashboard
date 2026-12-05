@@ -1,4 +1,4 @@
-// Cron (vercel.json, chạy mỗi 15 phút): gửi email NHẮC tham gia buổi Zoom xay-kenh/ cho người đã trả phí cam kết.
+// Cron (vercel.json, chạy mỗi 15 phút): gửi email NHẮC tham gia buổi Zoom xay-kenh/ cho mọi người đã đăng ký buổi (đăng ký miễn phí hoặc đã chuyển 79K).
 // Ba mốc: 8h sáng hôm buổi, 1 tiếng trước, 15 phút trước (xem reminderPlan() trong api/_lib/xay-kenh-buoi.js), mỗi mốc 1 lần/người.
 // Cần cột nhac_da_gui trong bảng xay_kenh_buoi_dang_ky (đã thêm vào supabase/schema_xay_kenh_leads.sql) — chưa chạy SQL thì
 // cron trả báo lỗi rõ ràng và KHÔNG gửi gì (tránh gửi trùng khi không đánh dấu được).
@@ -23,7 +23,7 @@ module.exports = async (req, res) => {
 
   try {
     const q = await supabaseAdmin(
-      `xay_kenh_buoi_dang_ky?status=eq.da_thanh_toan&email=not.is.null&created_at=gte.${encodeURIComponent(BUOI.registeredFromIso)}&select=id,name,email,created_at,nhac_da_gui`
+      `xay_kenh_buoi_dang_ky?status=in.(da_thanh_toan,mien_phi)&email=not.is.null&created_at=gte.${encodeURIComponent(BUOI.registeredFromIso)}&select=id,name,email,created_at,nhac_da_gui`
     );
     if (!q.ok) {
       const t = await q.text().catch(() => '');

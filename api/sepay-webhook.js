@@ -470,7 +470,7 @@ module.exports = async (req, res) => {
       if (!XAY_KENH_BUOI_AMOUNTS.has(Number(transferAmount))) {
         buoiStatus = 'unmatched_amount';
       } else {
-        const upd = await supabaseAdmin(`xay_kenh_buoi_dang_ky?ref=eq.${buoiRef}&status=eq.cho_thanh_toan`, {
+        const upd = await supabaseAdmin(`xay_kenh_buoi_dang_ky?ref=eq.${buoiRef}&status=in.(cho_thanh_toan,mien_phi)`, {
           method: 'PATCH',
           prefer: 'return=representation',
           body: JSON.stringify({ status: 'da_thanh_toan' }),

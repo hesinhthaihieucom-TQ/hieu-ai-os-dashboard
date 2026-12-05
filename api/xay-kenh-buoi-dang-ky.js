@@ -5,6 +5,7 @@
 const crypto = require('crypto');
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 const { sendEmail, escHtml } = require('./_lib/send-email');
+const { BUOI, freeWelcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
 
 const ALPHABET = 'ABCDEFGHJKMNPQRTUVWYZ23456789'; // bỏ S/X/I/L/O/0/1 cho khỏi đọc nhầm và khỏi dính tiền tố SPS/XNH
 const makeRef = () => Array.from(crypto.randomBytes(6), (b) => ALPHABET[b % ALPHABET.length]).join('');
@@ -15,6 +16,8 @@ module.exports = async (req, res) => {
   const name = String(b.name || '').trim().slice(0, 120);
   const zalo = String(b.zalo || '').replace(/[\s.\-]/g, '').slice(0, 20);
   const email = String(b.email || '').trim().slice(0, 160);
+  // free = đăng ký miễn phí (12/05 Quỳnh chốt: ai cũng vào được buổi, chỉ ai chuyển 79K mới nhận quà). Mặc định giữ hành vi cũ (chờ CK).
+  const free = b.mode === 'free';
   if (!name) { res.status(400).json({ error: 'Vui lòng nhập tên.' }); return; }
   if (!/^0\d{9}$/.test(zalo)) { res.status(400).json({ error: 'Số Zalo cần đủ 10 số, bắt đầu bằng 0.' }); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { res.status(400).json({ error: 'Vui lòng nhập email để nhận thư chào mừng.' }); return; }
@@ -26,7 +29,7 @@ module.exports = async (req, res) => {
     try {
       const r = await supabaseAdmin('xay_kenh_buoi_dang_ky', {
         method: 'POST',
-        body: JSON.stringify({ name, zalo, email, ref: candidate, amount: 79000 }),
+        body: JSON.stringify({ name, zalo, email, ref: candidate, amount: 79000, status: free ? 'mien_phi' : 'cho_thanh_toan' }),
         prefer: 'return=minimal',
       });
       if (r.ok) ref = candidate;
@@ -40,8 +43,16 @@ module.exports = async (req, res) => {
     await sendEmail({
       to,
       signature: false,
-      subject: `Đăng ký buổi 7/12: ${name} (chờ CK 79K)`,
+      subject: `Đăng ký buổi 7/12: ${name} (${free ? 'miễn phí' : 'chờ CK 79K'})`,
       html: `<p><b>${escHtml(name)}</b> — Zalo: ${escHtml(zalo)}${email ? ' — ' + escHtml(email) : ''}</p><p>Mã CK: <code>SEVQR BUOI29 ${ref}</code></p>`,
+    }).catch(() => {});
+  }
+  if (free) {
+    // Gửi ngay link Zoom + nhóm Zalo; hỏng thì thôi (trang vẫn hiện nút vào nhóm Zalo).
+    await sendEmail({
+      to: email, fromName: BUOI.brand,
+      subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`,
+      html: freeWelcomeEmailHtml(name, ref, escHtml),
     }).catch(() => {});
   }
   res.status(200).json({ ok: true, ref });
