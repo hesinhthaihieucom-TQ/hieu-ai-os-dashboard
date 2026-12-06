@@ -193,7 +193,7 @@
   '#kit .kvday .kvcell{flex:1;min-width:0;background:#fff;color:var(--ink);border:1px solid var(--line);border-left:6px solid #FB923C;border-radius:14px;padding:10px 12px;min-height:0;display:flex;flex-direction:column;gap:5px;box-shadow:0 2px 8px -4px rgba(234,88,12,.5)}'+
   '#kit .kvday .kvcell.ch{border-left-color:#38BDF8}#kit .kvday .kvcell.bc{border-left-color:#4ADE80}#kit .kvday .kvcell.ban{border-left-color:#EA580C;background:#FFF7ED}#kit .kvday .kvcell.kvempt{background:#FEF3C7;font-size:14px}'+
   '#kit .kvday .kvfm{font-size:13.5px}#kit .kvday .kvtt{font-size:16px;-webkit-line-clamp:4}#kit .kvday .kvft em{font-size:12px}#kit .kvday .kvcell.kvsel{outline:3px solid #1F2937}';
-  CSS += '#kit .kvtlg{font-size:17px;margin:14px 0 4px}#kit .kvtlm{font-size:14px;color:var(--mute);margin:0 0 8px}#kit .kvtlm b{color:var(--ink)}#kit .kvstv{display:inline-flex;gap:8px;align-items:baseline}#kit .kvstv em{font-style:normal;font-size:14.5px;border-radius:8px;padding:1px 8px}#kit .kvstv em.up,#kit .kvsb i.up{background:#DCFCE7;color:#15803D}#kit .kvstv em.dn,#kit .kvsb i.dn{background:#FEE2E2;color:#B91C1C}#kit .kvstv em.eq{background:#F3F4F6;color:#4B5563}#kit .kvsb i.eq{background:#9CA3AF;left:48%;width:4%}#kit .kvsb{position:relative;height:8px;background:#F3F4F6;border-radius:99px;margin:7px 0}#kit .kvsb:before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#9CA3AF}#kit .kvsb i{position:absolute;top:0;bottom:0;border-radius:99px}#kit .kvsb i.up{background:#22C55E}#kit .kvsb i.dn{background:#EF4444}';
+  CSS += '#kit .kvtlg{font-size:17px;margin:14px 0 6px}#kit .kvch{display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}#kit .kvchl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#kit .kvchr{flex:1;min-width:240px}';
   CSS += '#kit .kvtw.kvo{border:0;background:transparent;box-shadow:none;overflow:visible}#kit .kvtlh{margin:0 0 8px}'+
   '#kit .kvtl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 8px}#kit .kvtl1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}#kit .kvtl1 b{font-size:16px;line-height:1.35}#kit .kvtl1 span{font-weight:800;color:var(--brand);font-size:17px;white-space:nowrap}'+
   '#kit .kvtb{height:10px;background:#FFF1E6;border-radius:99px;overflow:hidden;margin:6px 0}#kit .kvtb i{display:block;height:100%;background:#FB923C;border-radius:99px}#kit .kvtb i.ok{background:#22C55E}#kit .kvtb i.bad{background:#EF4444}#kit .kvtb i.warn{background:#F59E0B}#kit .kvtb i.info{background:#60A5FA}'+
@@ -241,31 +241,27 @@
   function numV(v){ return parseFloat(String(txt(v)||'').replace(/\./g,'').replace(',','.'))||0; }
   function cotDo(cot){ var lb=cot[0].k, ok=cot.filter(function(c){ return c.k!==lb&&(c.k==='tv'||/lượt xem/i.test(c.t||'')); });
     return ok.filter(function(c){ return c.k==='tv'||/bình thường/i.test(c.t||''); })[0]||ok[0]||null; }
+  var PIEC=['#EA580C','#0EA5E9','#16A34A','#A855F7','#EAB308','#EC4899','#14B8A6','#64748B'];
   function lyTyLe(rows, cot){
     var lb=cot[0].k, ms=cotDo(cot), mk=ms.k;
-    // Quỳnh 06/12: chia % tổng không chuẩn (cộng các số trung vị lại là vô nghĩa) → kiểu bảng chứng khoán: so từng dòng với mức trung bình của nhóm, ▲ xanh cao hơn, ▼ đỏ thấp hơn
+    // Quỳnh 06/12: quay lại kiểu biểu đồ "Chủ đề đang thắng" (vòng tròn tỷ lệ bài cao nhất + thanh lượt xem). Vòng tròn chia theo số bài lọt top (hoặc số bài), KHÔNG chia theo tổng của số trung vị (vô nghĩa)
     // Dạng bài và khung giờ nằm chung 1 bảng nhưng là 2 thứ khác nhau → tách hai nhóm
     var isGio=function(r){ return /^(sáng|trưa|chiều|tối|đêm|khuya)\b|\d\s*h\b/i.test(txt(r[lb])||''); };
     var gio=rows.filter(isGio), khac=rows.filter(function(r){ return !isGio(r); });
     var nhom=(gio.length&&khac.length)?[['Dạng bài',khac],['Khung giờ',gio]]:[['',rows]];
-    var cb=cot.filter(function(c){ return c.k!==lb&&(/^số bài$/i.test(c.t||'')||c.k==='bai'||c.k==='n'); })[0];
-    var h='<div class="kvmo kvtlh">So với mức trung bình của cả nhóm: <b style="color:#15803D">▲ cao hơn</b>, <b style="color:#B91C1C">▼ thấp hơn</b> ('+esc((ms.t||'').toLowerCase())+')</div>';
-    nhom.forEach(function(g){ var rs=g[1], sw=0, st=0;
-      rs.forEach(function(r){ var w=cb?(numV(r[cb.k])||1):1; sw+=w; st+=w*numV(r[mk]); });
-      var tb=st/(sw||1)||1;
-      if(g[0]) h+='<h3 class="kvtlg">'+esc(g[0])+'</h3>';
-      h+='<div class="kvtlm">Mức trung bình: <b>'+Math.round(tb).toLocaleString('vi-VN')+'</b></div>';
-      rs.forEach(function(r){ var ch='', v0=numV(r[mk]), d=Math.round(100*(v0-tb)/tb), up=d>=0, eq=Math.abs(d)<5, bar=Math.min(50,Math.abs(d)/2);
-        cot.forEach(function(c){ if(c.k===lb||c.k===mk) return; var v=r[c.k]; if(v==null||v==='') return;
-          var t=String(c.t||'');
-          if(v&&typeof v==='object'&&v.c){ ch+='<span class="kvb '+cls(v.c)+'">'+esc(v.t)+'</span>'; }
-          else if(/^số bài$/i.test(t)||c.k==='bai'||c.k==='n') ch+='<span class="kvchip">'+esc(txt(v))+' bài</span>';
-          else if(/^%/.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.replace(/^%\s*/,'').toLowerCase())+'</span>';
-          else if(/lượt xem/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.toLowerCase())+'</span>';
-          else if(/^trong\s/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.charAt(0).toLowerCase()+t.slice(1))+'</span>';
-          else ch+='<span class="kvchip">'+esc(txt(v))+'</span>'; });
-        h+='<div class="kvtl kvst"><div class="kvtl1"><b>'+esc(txt(r[lb]))+'</b><span class="kvstv">'+esc(txt(r[mk]))+' <em class="'+(eq?'eq':up?'up':'dn')+'">'+(eq?'≈ ngang TB':(up?'▲ +':'▼ −')+Math.abs(d)+'%')+'</em></span></div>'+
-          '<div class="kvsb"><i class="'+(eq?'eq':up?'up':'dn')+'" style="'+(up?'left:50%':'right:50%')+';width:'+bar+'%"></i></div><div class="kvtl2">'+ch+'</div></div>'; }); });
+    var ctop=cot.filter(function(c){ return c.k!==lb&&/^trong\s/i.test(c.t||''); })[0];
+    var cbai=cot.filter(function(c){ return c.k!==lb&&(/^số bài$/i.test(c.t||'')||c.k==='bai'||c.k==='n'); })[0];
+    var cp=ctop||cbai, h='';
+    nhom.forEach(function(g){ var rs=g[1], tot=0, ang=0, R=54, C=2*Math.PI*R, arcs='';
+      rs.forEach(function(r){ tot+=cp?numV(r[cp.k]):1; }); tot=tot||1;
+      var mx=Math.max.apply(null,rs.map(function(r){ return numV(r[mk]); }))||1;
+      if(cp) rs.forEach(function(r,i){ var f=numV(r[cp.k])/tot; arcs+='<circle r="'+R+'" cx="70" cy="70" fill="none" stroke="'+PIEC[i%8]+'" stroke-width="26" stroke-dasharray="'+(f*C).toFixed(1)+' '+C.toFixed(1)+'" stroke-dashoffset="'+(-ang*C).toFixed(1)+'" transform="rotate(-90 70 70)"></circle>'; ang+=f; });
+      h+=(g[0]?'<h3 class="kvtlg">'+esc(g[0])+'</h3>':'')+'<div class="kvch">';
+      if(cp) h+='<div class="kvchl"><svg width="140" height="140" viewBox="0 0 140 140">'+arcs+'<text x="70" y="66" text-anchor="middle" style="font:800 22px Be Vietnam Pro,sans-serif;fill:#1F2937">'+tot+'</text><text x="70" y="84" text-anchor="middle" style="font:600 11px Be Vietnam Pro,sans-serif;fill:#6B7280">'+(ctop?'bài cao nhất':'bài')+'</text></svg><div>'+
+        rs.map(function(r,i){ return '<div style="margin:4px 0;font-size:15px"><i style="display:inline-block;width:12px;height:12px;border-radius:4px;background:'+PIEC[i%8]+';margin-right:6px"></i><b>'+esc(txt(r[lb]))+'</b> '+Math.round(numV(r[cp.k])*100/tot)+'% <span class="kvmo">('+esc(txt(r[cp.k]))+' bài)</span></div>'; }).join('')+'</div></div>';
+      h+='<div class="kvchr"><div style="font-weight:800;font-size:13px;color:var(--brand);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px">'+esc(ms.t||'Lượt xem')+'</div>'+
+        rs.map(function(r,i){ var bd=''; cot.forEach(function(c){ var v=r[c.k]; if(v&&typeof v==='object'&&v.c) bd+=' <span class="kvb '+cls(v.c)+'">'+esc(v.t)+'</span>'; });
+          return '<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:14.5px"><b>'+esc(txt(r[lb]))+'</b><span>'+esc(txt(r[mk]))+'</span></div><div style="height:12px;border-radius:999px;background:#F3EDE4;overflow:hidden"><div style="height:100%;width:'+Math.max(3,numV(r[mk])*100/mx)+'%;background:'+PIEC[i%8]+'"></div></div>'+(bd?'<div style="margin-top:4px">'+bd+'</div>':'')+'</div>'; }).join('')+'</div></div>'; });
     return h; }
   function lyKenh(rows, cot){
     var T=function(re){ return cot.filter(function(c){ return re.test(c.t||''); })[0]||null; };
@@ -312,11 +308,17 @@
       root.appendChild(so); }
     // Thứ tự mục ở Hồ sơ (Quỳnh 06/12): số tổng → người xem → ngách → chủ đề/dạng bài/giờ đăng → bio → kênh viral → từ khoá → việc còn lại. Sắp theo tiêu đề nên áp cho mọi học viên.
     var MUC=(D.muc||[]).slice();
-    if(opt&&opt.hoSo){ var rk=function(m){ var t=String(m.tieu||'').toLowerCase();
+    var rkHS=function(m){ var t=String(m.tieu||'').toLowerCase(); if(m.loai==='kpi'||/một nhìn/.test(t)) return 0; if(/người xem/.test(t)) return 1; if(/ngách/.test(t)) return 2; if(/viral/.test(t)) return 7; if(/chủ đề/.test(t)) return 3; if(/dạng bài/.test(t)) return 4; if(/giờ đăng|khung giờ/.test(t)) return 5; if(/bio/.test(t)) return 6; if(/từ khoá|từ khóa/.test(t)) return 8; if(/việc còn lại/.test(t)) return 9; return 5.5; };
+    if(opt&&opt.hoSo){ var rk=rkHS; var _unused=function(m){ var t=String(m.tieu||'').toLowerCase();
         if(m.loai==='kpi'||/một nhìn/.test(t)) return 0; if(/người xem/.test(t)) return 1; if(/ngách/.test(t)) return 2; if(/viral/.test(t)) return 7;
         if(/chủ đề/.test(t)) return 3; if(/dạng bài/.test(t)) return 4; if(/giờ đăng|khung giờ/.test(t)) return 5; if(/bio/.test(t)) return 6; if(/từ khoá|từ khóa/.test(t)) return 8; if(/việc còn lại/.test(t)) return 9; return 5.5; };
+      // Biểu đồ Chủ đề/Dạng bài đang thắng (winCards) đã có sẵn → bỏ bảng trùng cùng nội dung (Quỳnh 06/12 "bị trùng 2 cái")
+      var Lc=CTX.pages&&CTX.pages.lich&&CTX.pages.lich.data, coCD=!!(Lc&&Lc.chu_de_bieu_do&&(Lc.chu_de_bieu_do.nhom||[]).length), coDB=!!(Lc&&Lc.dang_bieu_do&&(Lc.dang_bieu_do.nhom||[]).length);
+      MUC=MUC.filter(function(m){ var t=String(m.tieu||'').toLowerCase(); return !((coCD&&/chủ đề/.test(t)&&!/viral/.test(t))||(coDB&&/^dạng bài/.test(t))); });
       MUC=MUC.map(function(m,i){ return {m:m,i:i,r:rk(m)}; }).sort(function(a,b){ return a.r-b.r||a.i-b.i; }).map(function(x){ return x.m; }); }
+    var daChen=!(opt&&opt.chen);
     MUC.forEach(function(m){
+      if(!daChen&&opt.hoSo&&rkHS(m)>=5){ daChen=true; opt.chen(root); }
       root.appendChild(el('h2','',esc(m.tieu)));
       if(m.mo) root.appendChild(String(m.mo).length>70?el('details','kvhelp','<summary>ⓘ Cách đọc phần này ▾</summary><p class="kvmo">'+esc(m.mo)+'</p>'):el('p','kvmo',esc(m.mo)));
       if(m.loai==='kpi'){
@@ -1073,7 +1075,7 @@
     nhom('🎒 Đồ nghề tối thiểu','Đèn, giá đỡ, mic, ứng dụng miễn phí. Có rồi thì bỏ qua', '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left">Món</th><th style="text-align:left">Giá</th><th style="text-align:left">Dùng để</th></tr>'+(C.do_nghe||[]).map(function(g){ return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0"><b>'+esc(g.n)+'</b>'+(g.must?' <span class="kvb warn">nên có</span>':'')+'</td><td style="padding:6px 8px">'+esc(g.p)+'</td><td style="padding:6px 0">'+esc(g.note||'')+(g.u?'<br><a href="'+esc(safeUrl(g.u))+'" target="_blank" rel="noopener sponsored">Mua ở Shopee ↗</a>':'')+'</td></tr>'; }).join('')+'</table></div><p class="kvmo">Link Shopee là link giới thiệu của Quỳnh: mua qua link Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>');
     nhom('📚 Học thêm (link)','Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva…', (C.hoc||[]).map(function(l){ return '<div style="border-top:1px solid var(--line);padding:8px 0"><a href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800">'+esc(l.n)+' ↗</a><div class="kvmo" style="margin:2px 0 0">'+esc(l.d||'')+'</div></div>'; }).join(''));
   }
-  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ renderBang(r,D,{hoSo:1}); winCards(r); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
+  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ var ch=0; renderBang(r,D,{hoSo:1,chen:function(x){ ch=1; winCards(x); }}); if(!ch) winCards(r); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
