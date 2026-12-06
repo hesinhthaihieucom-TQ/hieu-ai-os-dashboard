@@ -723,7 +723,10 @@ body{ font-size:16px; line-height:1.65; }
     startPoll(ref);
     w.scrollIntoView({ behavior:'smooth', block:'center' });
   }
-  try { var saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); if (saved && saved.ref) showPay(saved.ref); } catch(e){}
+  // Link trong email (?ma=<mã>) mở lại đúng mã QR 79K của người đó, khỏi điền lại form.
+  var maParam = (new URLSearchParams(location.search).get('ma') || '').toUpperCase();
+  if (/^[A-Z0-9]{6}$/.test(maParam)) { try { localStorage.setItem(REG_KEY, JSON.stringify({ ref:maParam })); } catch(e){} showPay(maParam); }
+  else { try { var saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); if (saved && saved.ref) showPay(saved.ref); } catch(e){} }
 
   $('regBtn').addEventListener('click', function(){
     var name = $('rName').value.trim(), zalo = $('rZalo').value.replace(/[\s.\-]/g,''), email = $('rEmail').value.trim();

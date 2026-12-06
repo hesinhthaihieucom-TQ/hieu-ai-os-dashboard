@@ -5,7 +5,7 @@
 const crypto = require('crypto');
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 const { sendEmail, escHtml } = require('./_lib/send-email');
-const { BUOI, freeWelcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
+const { BUOI, freeWelcomeEmailHtml, unpaidWelcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
 
 const ALPHABET = 'ABCDEFGHJKMNPQRTUVWYZ23456789'; // bỏ S/X/I/L/O/0/1 cho khỏi đọc nhầm và khỏi dính tiền tố SPS/XNH
 const makeRef = () => Array.from(crypto.randomBytes(6), (b) => ALPHABET[b % ALPHABET.length]).join('');
@@ -53,6 +53,14 @@ module.exports = async (req, res) => {
       to: email, fromName: BUOI.brand,
       subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`,
       html: freeWelcomeEmailHtml(name, ref, escHtml),
+    }).catch(() => {});
+  }
+  if (!free) {
+    // Người chưa chuyển khoản vẫn nhận email ngay: nhắc 1 bước còn lại + quyền lợi sau khi chuyển (kích chốt). Hỏng thì thôi.
+    await sendEmail({
+      to: email, fromName: BUOI.brand,
+      subject: `${name} ơi, còn 1 bước để giữ chỗ Zoom ${BUOI.timeLabel} ${BUOI.dateLabel}`,
+      html: unpaidWelcomeEmailHtml(name, ref, escHtml),
     }).catch(() => {});
   }
   res.status(200).json({ ok: true, ref });
