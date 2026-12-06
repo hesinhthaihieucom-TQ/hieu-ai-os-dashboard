@@ -56,6 +56,11 @@ Trong `api/lo-trinh-content.js`: (1) slug phải nằm trong `STUDENTS` (thêm h
 - Mục "chủ đề / dạng bài đang thắng" thuộc **Hồ sơ / Báo cáo tuần**, không để ở Lịch.
 - Gợi ý cài lên điện thoại: chỉ hiện khi **chưa cài và đang ở điện thoại**; đã chạy standalone hoặc ở máy tính thì không hiện, có nút "Mình cài rồi, ẩn đi" (`kv-pwa-hint`).
 
+## 5b. Quy tắc Quỳnh đã chốt (06/12)
+- **Tên sản phẩm trên trang học viên là "Xây Kênh Tự Động"**, không phải "Hiểu Kênh". Tiêu đề trang: `Xây Kênh Tự Động của <tên học viên>` (trang xem thử của Tú Quỳnh ghi `Kênh của …`). Chữ "Hiểu Kênh" còn sót ở tiêu đề tab, màn đăng nhập, manifest, og:title: hỏi Quỳnh trước khi đổi hàng loạt.
+- **Bảng tỷ lệ = biểu đồ tròn (bánh vòng)** kèm danh sách chấm màu + %, không dùng thanh ngang.
+- **Hai loại khác nhau không nằm chung một bảng/cột**: "Dạng bài" và "Khung giờ" tách thành 2 phần, mỗi phần 1 biểu đồ tròn riêng. Gặp bảng trộn 2 thứ thì tách.
+
 ## 6. Ảnh xem trước khi gửi link (Zalo/Facebook)
 og:title/description nói **lợi ích cho học viên**, không giá, không "ưu đãi". Ảnh 1200×630 `img/thumb-lotrinh-vN.jpg` có chân dung Quỳnh, tiêu đề lợi ích, font Be Vietnam Pro (`api/_lib/fonts`, vẽ bằng `@resvg/resvg-js`). **Đổi ảnh là đổi tên file (v7, v8…)**, vì Zalo/Facebook nhớ ảnh cũ; nhắc dùng Facebook Sharing Debugger quét lại. Tên hệ sinh thái viết hai màu theo `hieukenh-ladipage` mục 10.
 
