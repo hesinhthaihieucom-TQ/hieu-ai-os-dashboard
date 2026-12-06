@@ -55,6 +55,27 @@ body{ font-size:16px; line-height:1.65; }
 .al-lb{ position:fixed; inset:0; z-index:200; background:rgba(17,24,39,.92); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:56px 12px 24px; -webkit-overflow-scrolling:touch; }
 .al-lb img{ width:100%; max-width:720px; height:auto; border-radius:12px; background:#fff; }
 .al-lb-x{ position:fixed; top:12px; right:14px; width:42px; height:42px; border-radius:50%; border:none; background:#fff; color:#111827; font-size:22px; font-weight:800; cursor:pointer; z-index:201; }
+/* Khối chọn gói (kích sale quà tặng kèm): 2 phương án đặt cạnh nhau để thấy rõ mình được thêm gì */
+.al-offer{ margin-top:18px; }
+.al-offer-h{ text-align:center; font-size:clamp(23px,5.6vw,28px); font-weight:900; line-height:1.28; color:#111827; margin:6px 0 12px; }
+.al-offer-h span{ color:#EA580C; }
+.al-offer-pain{ text-align:center; font-size:16.5px; line-height:1.6; color:#4B5563; margin:0 0 18px; }
+.al-opt{ border-radius:20px; padding:16px 16px 14px; margin-bottom:14px; position:relative; }
+.al-opt-a{ background:#F3F4F6; border:1px solid #E5E7EB; }
+.al-opt-b{ background:linear-gradient(160deg,#FFF7ED,#FFEDD5); border:3px solid #EA580C; box-shadow:0 18px 40px -16px rgba(234,88,12,.55); padding-top:24px; }
+.al-opt-name{ font-size:18px; font-weight:800; color:#111827; margin-bottom:10px; display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+.al-opt-a .al-opt-name b{ color:#6B7280; font-size:20px; }
+.al-opt-badge{ position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:#EA580C; color:#fff; font-weight:900; font-size:13px; letter-spacing:.08em; padding:5px 16px; border-radius:99px; }
+.al-opt-price{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:-4px 0 12px; }
+.al-opt-price b{ font-size:clamp(40px,12vw,52px); font-weight:900; color:#EA580C; line-height:1; }
+.al-opt-price span{ font-size:15px; font-weight:700; color:#9A3412; }
+.al-li{ display:grid; grid-template-columns:26px 1fr; gap:8px; align-items:start; font-size:16px; line-height:1.45; color:#111827; padding:6px 0; }
+.al-li::before{ width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px; }
+.al-li.y::before{ content:"✓"; background:#22C55E; color:#fff; }
+.al-li.n{ color:#6B7280; } .al-li.n::before{ content:"✕"; background:#E5E7EB; color:#9CA3AF; }
+.al-offer-cta{ display:block; text-align:center; margin-top:14px; }
+.al-offer-cd{ text-align:center; font-size:15px; font-weight:700; color:#B91C1C; margin-top:10px; }
+.al-offer-skip{ display:block; text-align:center; font-size:15px; font-weight:600; color:#6B7280; text-decoration:underline; margin:2px 0 10px; }
 .al-flow{ position:relative; margin-top:8px; }
 .al-step{ position:relative; display:grid; grid-template-columns:48px 1fr; gap:14px; align-items:start; padding-bottom:18px; }
 .al-step:not(.al-last)::before{ content:""; position:absolute; left:23px; top:48px; bottom:-2px; width:2px; background:linear-gradient(#EA580C,#FDBA74); border-radius:2px; }
@@ -275,15 +296,31 @@ body{ font-size:16px; line-height:1.65; }
       <div class="al-swipe-cnt" id="giftCnt">1 / 3 · vuốt ngang để xem tiếp</div>
       <div class="lp-need" style="margin-top:12px;">📲 Link các tài liệu gửi qua email và nhóm Zalo ngay sau khi bạn chuyển khoản.</div>
     </div>
-    <div class="lp-price-card" style="margin-top:16px;">
-      <div class="lp-price-stack">
-        <div class="lp-price-label">Gói quà tặng kèm (không bắt buộc)</div>
-        <div class="lp-price-new">79K</div>
-        <div class="lp-price-save"><b>Ai đăng ký cũng được vào Zoom.</b> Nếu bạn muốn nhận thêm <b>3 tài liệu xây kênh và 7 ngày dùng app Xây Nhân Hiệu</b>, chọn gói quà 79K.</div>
+    <div class="al-offer" id="chon-goi">
+      <div class="lp-eyebrow-label" style="text-align:center;">Chọn cách tham gia</div>
+      <h3 class="al-offer-h">Cùng một buổi Zoom.<br>Khác nhau ở chỗ <span>bạn mang được gì về</span></h3>
+      <p class="al-offer-pain">Buổi nào cũng vậy: nghe xong thì hứng khởi, sáng hôm sau mọi thứ quay về như cũ. Bộ quà này để bạn <b>làm ngay trong tối đó</b>, khi ý tưởng còn nóng.</p>
+      <div class="al-opt al-opt-a">
+        <div class="al-opt-name">Chỉ vào Zoom <b>0đ</b></div>
+        <div class="al-li y">Link Zoom gửi qua email</div>
+        <div class="al-li y">Nghe trực tiếp cả buổi tối</div>
+        <div class="al-li n">Không có tài liệu để làm theo</div>
+        <div class="al-li n">Không có app để thực hành ngay</div>
       </div>
-      <a class="lp-cta lp-cta-pulse" style="margin-top:16px;" href="#dang-ky">Đăng ký giữ chỗ →</a>
-      <div class="lp-price-micro">⏰ Đăng ký trước buổi 7/12 · Link Zoom gửi qua email ngay khi đăng ký</div>
-      <div class="lp-price-micro">Không tham gia được? Nhắn Zalo trước buổi để Quỳnh hỗ trợ.</div>
+      <div class="al-opt al-opt-b">
+        <div class="al-opt-badge">NÊN CHỌN</div>
+        <div class="al-opt-name">Zoom + Bộ quà làm theo ngay</div>
+        <div class="al-opt-price"><b>79K</b><span>chưa tới 12K mỗi ngày dùng app</span></div>
+        <div class="al-li y">Tất cả những gì có ở gói 0đ</div>
+        <div class="al-li y"><b>Bộ công cụ 7 bước</b> lập kênh, làm đúng thứ tự</div>
+        <div class="al-li y"><b>Checklist 3 tháng</b>, 12 tuần có ô tick</div>
+        <div class="al-li y"><b>Bộ 100 câu hỏi đáp</b> xây kênh, có ví dụ cụ thể</div>
+        <div class="al-li y"><b>7 ngày dùng app Xây Nhân Hiệu</b> để viết bài, sửa kênh, lên lịch ngay sau buổi</div>
+        <a class="lp-cta lp-cta-pulse al-offer-cta" href="#dang-ky">Đăng ký + nhận quà 79K →</a>
+        <div class="al-offer-cd">⏰ Buổi bắt đầu sau <b class="tc-lp-countdown-time" id="alCd">--:--:--</b></div>
+      </div>
+      <a class="al-offer-skip" href="#dang-ky">Chỉ đăng ký vào Zoom, không nhận quà</a>
+      <div class="lp-price-micro">Chuyển khoản xong 1 đến 2 phút, hệ thống tự gửi email tài liệu và mở app cho bạn. Kẹt gì nhắn Zalo Quỳnh.</div>
     </div>
   </section>
 
@@ -798,6 +835,13 @@ body{ font-size:16px; line-height:1.65; }
     cnt.textContent=(best+1)+' / '+n+(best===0?' · vuốt ngang để xem tiếp':'');
   },{passive:true}); }
 })();
+
+// Đồng hồ đếm ngược tới giờ bắt đầu buổi Zoom (mốc thật, không phải đồng hồ giả).
+(function(){ var el=document.getElementById('alCd'); if(!el) return; var T=new Date('2026-12-07T19:30:00+07:00').getTime();
+  function p(n){ return (n<10?'0':'')+n; }
+  function tick(){ var d=T-Date.now(); if(d<=0){ el.textContent='đang diễn ra'; return; } var h=Math.floor(d/3600000), m=Math.floor(d%3600000/60000), sec=Math.floor(d%60000/1000);
+    el.textContent=(h>=24? Math.floor(h/24)+' ngày ' : '')+p(h%24)+':'+p(m)+':'+p(sec); }
+  tick(); setInterval(tick,1000); })();
 </script>
 </body>
 </html>
