@@ -212,16 +212,18 @@
   function xuongDong(t){ var x=String(t==null?'':t).replace(/\s*(Bình luận(?: ghim)?(?: của tác giả)?\s*\d*\s*:)/g,'\n$1').replace(/([.!?…]["”]?)\s+(?=["“(]?[A-ZÀ-ỸĐ0-9])/g,'$1\n');
     return x.split(/\n+/).map(function(l){ return l.trim(); }).filter(Boolean).map(function(l){ return '<div style="margin:0 0 6px">'+esc(l)+'</div>'; }).join(''); }
   function numV(v){ return parseFloat(String(txt(v)||'').replace(/\./g,'').replace(',','.'))||0; }
+  function cotDo(cot){ var lb=cot[0].k; return cot.filter(function(c){ return c.k!==lb&&(c.k==='tv'||/lượt xem/i.test(c.t||'')); })[0]||null; }
   function lyTyLe(rows, cot){
-    var lb=cot[0].k, mx=Math.max.apply(null,rows.map(function(r){ return numV(r.tv); }))||1, tv=cot.filter(function(c){ return c.k==='tv'; })[0];
-    var h='<div class="kvmo kvtlh">Thanh dài hơn = '+esc((tv&&tv.t||'').toLowerCase())+' cao hơn</div>';
+    var lb=cot[0].k, ms=cotDo(cot), mk=ms.k, mx=Math.max.apply(null,rows.map(function(r){ return numV(r[mk]); }))||1;
+    var h='<div class="kvmo kvtlh">Thanh dài hơn = '+esc((ms.t||'').toLowerCase())+' cao hơn</div>';
     rows.forEach(function(r){ var bc='', ch='';
-      cot.forEach(function(c){ if(c.k===lb||c.k==='tv') return; var v=r[c.k]; if(v==null||v==='') return;
+      cot.forEach(function(c){ if(c.k===lb||c.k===mk) return; var v=r[c.k]; if(v==null||v==='') return;
+        var t=String(c.t||'');
         if(v&&typeof v==='object'&&v.c){ bc=v.c; ch+='<span class="kvb '+cls(v.c)+'">'+esc(v.t)+'</span>'; }
-        else if(c.k==='bai'||c.k==='n') ch+='<span class="kvchip">'+esc(v)+' bài</span>';
-        else if(c.k==='ty') ch+='<span class="kvchip">'+esc(v)+' lọt top 40</span>';
+        else if(/^số bài$/i.test(t)||c.k==='bai'||c.k==='n') ch+='<span class="kvchip">'+esc(txt(v))+' bài</span>';
+        else if(/^trong\s/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.charAt(0).toLowerCase()+t.slice(1))+'</span>';
         else ch+='<span class="kvchip">'+esc(txt(v))+'</span>'; });
-      h+='<div class="kvtl"><div class="kvtl1"><b>'+esc(txt(r[lb]))+'</b><span>'+esc(txt(r.tv))+'</span></div><div class="kvtb"><i class="'+cls(bc)+'" style="width:'+Math.max(3,Math.round(100*numV(r.tv)/mx))+'%"></i></div><div class="kvtl2">'+ch+'</div></div>'; });
+      h+='<div class="kvtl"><div class="kvtl1"><b>'+esc(txt(r[lb]))+'</b><span>'+esc(txt(r[mk]))+'</span></div><div class="kvtb"><i class="'+cls(bc)+'" style="width:'+Math.max(3,Math.round(100*numV(r[mk])/mx))+'%"></i></div><div class="kvtl2">'+ch+'</div></div>'; });
     return h; }
   function lyKenh(rows){
     return '<div class="kvkn">'+rows.map(function(r){ var u=r.theo&&r.theo.u||r.kenh&&r.kenh.u||'';
@@ -243,7 +245,7 @@
     var k=cot.map(function(c){ return c.k; }), j=k.join(',');
     if(j==='bai,bl,nhom,tl,tt') return lyBL;
     if(duyet) return null;
-    if(k.indexOf('tv')>=0&&cot.length>=3) return lyTyLe;
+    if(k.indexOf('kq')<0&&k.indexOf('kenh')<0&&cot.length>=3&&cotDo(cot)) return lyTyLe;
     if(k.indexOf('kenh')>=0&&k.indexOf('theo')>=0) return lyKenh;
     if(j==='n,t') return lyTuKhoa;
     if(j==='vai,nganh,bc') return lyVai;
