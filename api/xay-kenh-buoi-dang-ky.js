@@ -56,11 +56,14 @@ module.exports = async (req, res) => {
     }).catch(() => {});
   }
   if (!free) {
-    // Người chưa chuyển khoản vẫn nhận email ngay: nhắc 1 bước còn lại + quyền lợi sau khi chuyển (kích chốt). Hỏng thì thôi.
+    // Chưa chuyển 79K vẫn vào được Zoom: gửi ngay link Zoom + nhóm Zalo, kèm lời mời mua gói quà tặng kèm. Hỏng thì thôi.
     await sendEmail({
       to: email, fromName: BUOI.brand,
-      subject: `${name} ơi, còn 1 bước để giữ chỗ Zoom ${BUOI.timeLabel} ${BUOI.dateLabel}`,
+      subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`,
       html: unpaidWelcomeEmailHtml(name, ref, escHtml),
+    }).then(async (out) => {
+      // Đánh dấu đã gửi thư chào để cron bù thư không gửi trùng. Cột chưa có thì PATCH lỗi, bỏ qua (cron cũng cần cột này).
+      if (out && out.ok) await supabaseAdmin(`xay_kenh_buoi_dang_ky?ref=eq.${ref}`, { method: 'PATCH', body: JSON.stringify({ nhac_da_gui: 'moi' }) }).catch(() => {});
     }).catch(() => {});
   }
   res.status(200).json({ ok: true, ref });

@@ -64,31 +64,14 @@ function freeWelcomeEmailHtml(name, ref, escHtml) {
   return `<p>Chào ${escHtml(name)},</p><p>Bạn đã giữ chỗ thành công buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> của ${BUOI.brand}, diễn ra lúc <b>${BUOI.timeLabel} ${BUOI.dateLabel}</b>. Bạn tham gia <b>miễn phí</b>.</p>${zoomBlock()}<p><b>👉 Vào nhóm Zalo</b> để nhận thông báo và thông tin buổi:<br><a href="${BUOI.zaloGroup}" style="display:inline-block;margin-top:6px;background:#EA580C;color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:bold">Vào nhóm Zalo buổi ${BUOI.dateLabel}</a></p><p>Mình sẽ nhắn nhắc bạn trước giờ học qua email.</p><div style="margin:18px 0;padding:14px 16px;border:2px solid #EA580C;border-radius:12px;background:#FFF7ED"><b style="font-size:16px;color:#C2410C">🎁 Muốn nhận thêm quà tặng? (không bắt buộc)</b><br>Chuyển <b>79.000đ</b> để nhận: Bộ công cụ 7 bước, Checklist 3 tháng, Bộ 100 câu hỏi đáp xây kênh và 7 ngày dùng app Xây Nhân Hiệu.<br><a href="https://hesinhthaihieu.com/xay-kenh/?qua=${ref}#dang-ky" style="${BTN}">Nhận quà tặng 79K</a></div><p><b>Chuẩn bị cho buổi:</b> mở sẵn trang Facebook hoặc kênh bạn đang làm để mình chỉ thẳng vào đó.</p><p>Hẹn gặp bạn,</p>`;
 }
 
-// ===== Email cho người ĐÃ ĐĂNG KÝ nhưng CHƯA chuyển 79K (Quỳnh 06/12: để kích chốt) =====
-// Chỉ nói đúng sự thật: chưa chuyển thì chưa có link Zoom, tài liệu, app. Link ?ma=<ref> mở lại đúng mã QR của người đó.
+// ===== Người đăng ký CHƯA chuyển 79K (Quỳnh 06/12): VẪN được vào Zoom, email chỉ kích sale gói quà tặng kèm =====
+// Link ?ma=<ref> mở lại đúng mã QR 79K của người đó trên trang đăng ký.
 const payUrl = (ref) => `https://hesinhthaihieu.com/xay-kenh/?ma=${encodeURIComponent(ref)}#dang-ky`;
-function payBlock(ref) {
-  return `<div style="margin:16px 0;padding:14px 16px;border:2px solid #EA580C;border-radius:12px;background:#FFF7ED"><b style="color:#C2410C">Còn 1 bước để giữ chỗ: chuyển 79.000đ</b><br>Nội dung chuyển khoản (copy đúng, không sửa): <b>SEVQR BUOI29 ${ref}</b><br>VietinBank · 199339288888 · LE TU QUYNH<br><a href="${payUrl(ref)}" style="${BTN}">Mở mã QR 79K của bạn</a></div>`;
-}
-function perksBlock() {
-  return `<p><b>Chuyển xong, hệ thống tự gửi email cho bạn:</b></p><ul><li>🔗 Link vào Zoom ${BUOI.timeLabel} ${BUOI.dateLabel} và nhóm Zalo của buổi</li><li>📚 3 tài liệu: Bộ công cụ 7 bước, Checklist 3 tháng, Bộ 100 câu hỏi đáp xây kênh</li><li>🎁 7 ngày dùng app Xây Nhân Hiệu miễn phí</li><li>⏰ 3 email nhắc giờ để bạn không lỡ buổi</li></ul>`;
+function giftUpsellBlock(ref) {
+  return `<div style="margin:18px 0;padding:14px 16px;border:2px solid #EA580C;border-radius:12px;background:#FFF7ED"><b style="font-size:16px;color:#C2410C">🎁 Muốn nhận thêm quà tặng kèm? Chỉ 79.000đ</b><ul style="margin:8px 0 8px;padding-left:20px"><li>📚 3 tài liệu: Bộ công cụ 7 bước, Checklist 3 tháng, Bộ 100 câu hỏi đáp xây kênh</li><li>📲 7 ngày dùng app Xây Nhân Hiệu miễn phí (viết bài, sửa kênh, lên lịch bằng AI)</li></ul>Chuyển khoản xong, hệ thống tự gửi email tài liệu và mở app cho bạn trong 1 đến 2 phút. Nội dung chuyển khoản (copy đúng, không sửa): <b>SEVQR BUOI29 ${ref}</b><br><a href="${payUrl(ref)}" style="${BTN}">Mở mã QR 79K của bạn</a></div>`;
 }
 function unpaidWelcomeEmailHtml(name, ref, escHtml) {
-  return `<p>Chào ${escHtml(name)},</p><p>Mình đã nhận đăng ký của bạn cho buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> (${BUOI.timeLabel} ${BUOI.dateLabel}) của ${BUOI.brand}.</p><p>79K là phí cam kết để mình giữ chỗ cho những bạn thật sự muốn thay đổi kênh của mình. Bạn chuyển khoản là xong.</p>${payBlock(ref)}${perksBlock()}<p>Chuyển rồi mà chưa thấy email, nhắn Zalo <a href="https://zalo.me/0866849193">0866 849 193</a> kèm ảnh biên lai, mình xác nhận tay cho bạn.</p><p>Hẹn gặp bạn,</p>`;
-}
-// Mốc nhắc người chưa chuyển khoản: tối trước buổi, sáng hôm buổi, 3 tiếng trước. Mỗi mốc 1 lần/người (cột nhac_da_gui).
-function unpaidPlan() {
-  const start = new Date(BUOI.startIso).getTime();
-  const day = BUOI.startIso.slice(0, 10);
-  const prev = new Date(new Date(`${day}T00:00:00+07:00`).getTime() - 4 * 3600000).toISOString().slice(0, 10); // 20h tối hôm trước
-  return [
-    { key: 'ck_toi', at: new Date(`${prev}T20:00:00+07:00`).getTime(), subject: `Mai là buổi Zoom ${BUOI.title}: bạn chưa giữ chỗ`, lead: `Ngày mai (${BUOI.dateLabel}) là buổi chia sẻ qua Zoom mà bạn đã đăng ký, nhưng mình chưa nhận được 79K giữ chỗ nên chưa gửi link Zoom cho bạn.` },
-    { key: 'ck_sang', at: new Date(`${day}T08:00:00+07:00`).getTime(), subject: `Tối nay ${BUOI.timeLabel}: chuyển 79K để nhận link Zoom`, lead: `Tối nay <b>${BUOI.timeLabel}</b> là buổi chia sẻ qua Zoom bạn đã đăng ký. Bạn chuyển 79K trước buổi là hệ thống tự gửi link Zoom, nhóm Zalo và bộ tài liệu cho bạn.` },
-    { key: 'ck_t3h', at: start - 3 * 3600000, subject: `Còn 3 tiếng: bạn vẫn chưa giữ chỗ buổi Zoom tối nay`, lead: `Còn khoảng <b>3 tiếng</b> nữa là tới buổi Zoom (${BUOI.timeLabel} ${BUOI.dateLabel}). Chuyển 79K bây giờ, link Zoom và tài liệu sẽ về email của bạn trong 1 đến 2 phút.` },
-  ];
-}
-function unpaidReminderEmail(step, name, ref, escHtml) {
-  return { subject: step.subject, html: `<p>Chào ${escHtml(name)},</p><p>${step.lead}</p>${payBlock(ref)}${perksBlock()}<p>Cần hỗ trợ thì nhắn Zalo <a href="https://zalo.me/0866849193">0866 849 193</a>.</p><p>Hẹn gặp bạn,</p>` };
+  return `<p>Chào ${escHtml(name)},</p><p>Bạn đã giữ chỗ thành công buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> của ${BUOI.brand}, diễn ra lúc <b>${BUOI.timeLabel} ${BUOI.dateLabel}</b>.</p>${zoomBlock()}<p><b>👉 Vào nhóm Zalo</b> để nhận thông báo và thông tin buổi:<br><a href="${BUOI.zaloGroup}" style="${BTN}">Vào nhóm Zalo buổi ${BUOI.dateLabel}</a></p>${giftUpsellBlock(ref)}<p><b>Chuẩn bị cho buổi:</b> mở sẵn trang Facebook hoặc kênh bạn đang làm để mình chỉ thẳng vào đó.</p><p>Hẹn gặp bạn,</p>`;
 }
 
-module.exports = { unpaidWelcomeEmailHtml, unpaidPlan, unpaidReminderEmail, BUOI, reminderPlan, zoomBlock, docsBlock, reminderEmail, welcomeEmailHtml, freeWelcomeEmailHtml };
+module.exports = { unpaidWelcomeEmailHtml, giftUpsellBlock, BUOI, reminderPlan, zoomBlock, docsBlock, reminderEmail, welcomeEmailHtml, freeWelcomeEmailHtml };

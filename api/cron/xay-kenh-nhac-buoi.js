@@ -1,10 +1,10 @@
-// Cron (vercel.json, chạy mỗi 15 phút): (1) gửi email NHẮC tham gia buổi Zoom xay-kenh/ cho mọi người đã đăng ký buổi (đăng ký miễn phí hoặc đã chuyển 79K).
+// Cron (vercel.json, chạy mỗi 15 phút): (1) gửi email NHẮC tham gia buổi Zoom xay-kenh/ cho mọi người đã đăng ký buổi (đã chuyển 79K, đăng ký miễn phí, hoặc chưa chuyển nhưng vẫn vào Zoom; người chưa chuyển nhận thêm lời mời gói quà).
 // Ba mốc: 8h sáng hôm buổi, 1 tiếng trước, 15 phút trước (xem reminderPlan() trong api/_lib/xay-kenh-buoi.js), mỗi mốc 1 lần/người.
 // Cần cột nhac_da_gui trong bảng xay_kenh_buoi_dang_ky (đã thêm vào supabase/schema_xay_kenh_leads.sql) — chưa chạy SQL thì
 // cron trả báo lỗi rõ ràng và KHÔNG gửi gì (tránh gửi trùng khi không đánh dấu được).
 const { supabaseAdmin } = require('../_lib/supabase-admin');
 const { sendEmail, escHtml } = require('../_lib/send-email');
-const { BUOI, reminderPlan, reminderEmail, unpaidPlan, unpaidReminderEmail } = require('../_lib/xay-kenh-buoi');
+const { BUOI, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml } = require('../_lib/xay-kenh-buoi');
 
 module.exports = async (req, res) => {
   const secret = process.env.CRON_SECRET;
@@ -17,14 +17,34 @@ module.exports = async (req, res) => {
   const now = Date.now();
   const start = new Date(BUOI.startIso).getTime();
   if (now >= start) { res.status(200).json({ ok: true, sent: 0, reason: 'buổi đã bắt đầu' }); return; }
+  // Bù thư chào cho người đã đăng ký mà CHƯA chuyển 79K và chưa nhận email nào (đăng ký trước khi có thư này, Quỳnh 06/12).
+  // Mỗi người 1 lần (đánh dấu 'moi' trong nhac_da_gui; đăng ký mới được đánh dấu sẵn lúc tạo nên không bị gửi trùng).
+  // Tối đa 25 thư mỗi lần chạy để không quá thời gian của hàm; lần chạy 15 phút sau gửi tiếp phần còn lại.
+  let sentMoi = 0;
+  try {
+    const qm = await supabaseAdmin(
+      `xay_kenh_buoi_dang_ky?status=eq.cho_thanh_toan&email=not.is.null&created_at=gte.${encodeURIComponent(BUOI.registeredFromIso)}&select=id,name,email,ref,nhac_da_gui&order=created_at.asc&limit=200`
+    );
+    if (qm.ok) {
+      for (const r of await qm.json()) {
+        if (sentMoi >= 25) break;
+        const done = String(r.nhac_da_gui || '').split(',').filter(Boolean);
+        if (done.includes('moi') || !r.ref) continue;
+        const out = await sendEmail({ to: r.email, fromName: BUOI.brand, subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`, html: unpaidWelcomeEmailHtml(r.name, r.ref, escHtml) });
+        if (out && out.ok) {
+          done.push('moi'); sentMoi++;
+          await supabaseAdmin(`xay_kenh_buoi_dang_ky?id=eq.${r.id}`, { method: 'PATCH', body: JSON.stringify({ nhac_da_gui: done.join(',') }) });
+        }
+      }
+    }
+  } catch (e) { console.error('gui thu chao chua ck loi', e.message); }
   // Chỉ chạy trong ngày buổi (sớm hơn thì chưa tới mốc nào; tiết kiệm 1 truy vấn).
   const steps = reminderPlan().filter(s => now >= s.at && now < s.at + 90 * 60000 && now < start);
-  const ckSteps = unpaidPlan().filter(s => now >= s.at && now < s.at + 90 * 60000 && now < start);
-  if (!steps.length && !ckSteps.length) { res.status(200).json({ ok: true, sent: 0, reason: 'chưa tới mốc nhắc nào' }); return; }
+  if (!steps.length) { res.status(200).json({ ok: true, sent: 0, welcomeSent: sentMoi, reason: 'chưa tới mốc nhắc nào' }); return; }
 
   try {
     const q = await supabaseAdmin(
-      `xay_kenh_buoi_dang_ky?status=in.(da_thanh_toan,mien_phi)&email=not.is.null&created_at=gte.${encodeURIComponent(BUOI.registeredFromIso)}&select=id,name,email,created_at,nhac_da_gui`
+      `xay_kenh_buoi_dang_ky?status=in.(da_thanh_toan,mien_phi,cho_thanh_toan)&email=not.is.null&created_at=gte.${encodeURIComponent(BUOI.registeredFromIso)}&select=id,name,email,ref,status,created_at,nhac_da_gui`
     );
     if (!q.ok) {
       const t = await q.text().catch(() => '');
@@ -40,32 +60,13 @@ module.exports = async (req, res) => {
         // Không nhắc mốc đã qua TRƯỚC khi người này đăng ký (họ vừa nhận email chào mừng kèm link Zoom rồi).
         if (done.includes(step.key) || created > step.at) continue;
         const mail = reminderEmail(step, r.name, escHtml);
+        // Chưa chuyển 79K vẫn được nhắc giờ vào Zoom; email chèn thêm lời mời gói quà tặng kèm (kích sale).
+        if (r.status === 'cho_thanh_toan' && r.ref) mail.html = mail.html.replace(/<p>Hẹn gặp bạn,<\/p>\s*$/, giftUpsellBlock(r.ref) + '<p>Hẹn gặp bạn,</p>');
         const out = await sendEmail({ to: r.email, subject: mail.subject, html: mail.html, fromName: BUOI.brand });
         if (out && out.ok) {
           done.push(step.key); sent++;
           await supabaseAdmin(`xay_kenh_buoi_dang_ky?id=eq.${r.id}`, { method: 'PATCH', body: JSON.stringify({ nhac_da_gui: done.join(',') }) });
         } else { failed++; }
-      }
-    }
-    // Người đăng ký mà CHƯA chuyển 79K: nhắc chuyển khoản (kích chốt), mỗi mốc 1 lần/người.
-    if (ckSteps.length) {
-      const qu = await supabaseAdmin(
-        `xay_kenh_buoi_dang_ky?status=eq.cho_thanh_toan&email=not.is.null&created_at=gte.${encodeURIComponent(BUOI.registeredFromIso)}&select=id,name,email,ref,created_at,nhac_da_gui`
-      );
-      if (qu.ok) {
-        for (const r of await qu.json()) {
-          const done = String(r.nhac_da_gui || '').split(',').filter(Boolean);
-          const created = new Date(r.created_at).getTime();
-          for (const step of ckSteps) {
-            if (done.includes(step.key) || created > step.at) continue;
-            const mail = unpaidReminderEmail(step, r.name, r.ref, escHtml);
-            const out = await sendEmail({ to: r.email, subject: mail.subject, html: mail.html, fromName: BUOI.brand });
-            if (out && out.ok) {
-              done.push(step.key); sent++;
-              await supabaseAdmin(`xay_kenh_buoi_dang_ky?id=eq.${r.id}`, { method: 'PATCH', body: JSON.stringify({ nhac_da_gui: done.join(',') }) });
-            } else { failed++; }
-          }
-        }
       }
     }
     res.status(200).json({ ok: true, sent, failed, registrants: rows.length });
