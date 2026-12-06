@@ -342,13 +342,15 @@ function render(container, ctx){
         <input type="text" id="gc-desc" placeholder="${isIncome?'VD: Lương tháng 8':isTichLuy?'VD: Mua vàng tích lũy':'VD: Ăn trưa, đổ xăng...'}" value="${esc(state.form.description)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">Số tiền (đồng)</label>
-        <input type="text" inputmode="numeric" id="gc-amount" placeholder="0" value="${esc(formatThousands(state.form.amount))}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
+        <input type="text" inputmode="numeric" id="gc-amount" placeholder="0" value="${esc(formatThousands(state.form.amount))}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:34px;font-weight:800;text-align:center;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
+        <div id="gc-keypad" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;">
+          ${['1','2','3','4','5','6','7','8','9','000','0','⌫'].map(k=>`<div data-key-pad="${k}" style="cursor:pointer;user-select:none;text-align:center;padding:12px 0;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:22px;font-weight:700;">${k}</div>`).join('')}
+        </div>
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">${glossaryWrap('Bạn đang cảm nhận gì lúc này?', 'dong_tien_xanh', 'dong_tien_do')}</label>
-        <div class="chips" id="gc-vibe-chips">
-          <div class="chip ${state.form.vibe==='green'?'selected':''}" data-vibe="green">${VIBE_INFO.green.label}</div>
-          <div class="chip ${state.form.vibe==='red'?'selected':''}" data-vibe="red">${VIBE_INFO.red.label}</div>
-          <div class="chip ${state.form.vibe==='gray'?'selected':''}" data-vibe="gray">${VIBE_INFO.gray.label}</div>
+        <div id="gc-vibe-chips" style="display:flex;justify-content:center;gap:16px;margin:10px 0 4px;">
+          ${[['green','😊'],['red','😰'],['gray','😶']].map(([k,face])=>`<div data-vibe="${k}" title="${esc(VIBE_INFO[k].label.replace(/^\S+\s/,''))}" style="cursor:pointer;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;
+            background:${state.form.vibe===k?(k==='green'?'var(--accent-soft)':k==='red'?'var(--danger-soft)':'var(--line)'):'var(--panel)'};border:3px solid ${state.form.vibe===k?(k==='green'?'var(--accent)':k==='red'?'var(--danger)':'var(--ink-mute)'):'var(--line)'};${state.form.vibe&&state.form.vibe!==k?'opacity:.5;':''}">${face}</div>`).join('')}
         </div>
         <div class="hint-box" id="gc-vibe-explain" style="margin-top:10px;">${state.form.vibe ? esc(VIBE_INFO[state.form.vibe].explain) : '👆 Chọn 1 cảm nhận — bước quan trọng nhất.'}</div>
 
@@ -520,6 +522,17 @@ function render(container, ctx){
     const customInput = container.querySelector('#gc-category-label-custom');
     if(customInput) customInput.oninput = (e)=>{ state.form.category_label = e.target.value; persistDraft(); };
     container.querySelector('#gc-desc').oninput = (e)=>{ state.form.description = e.target.value; persistDraft(); };
+    container.querySelectorAll('[data-key-pad]').forEach(el=>{
+      el.onclick = ()=>{
+        const k = el.getAttribute('data-key-pad');
+        const inp = container.querySelector('#gc-amount');
+        let cur = state.form.amount || '';
+        cur = k==='⌫' ? cur.slice(0,-1) : (cur + k).replace(/^0+(?=\d)/,'');
+        if(cur.length > 12) return;
+        inp.value = formatThousands(cur);
+        inp.dispatchEvent(new Event('input'));
+      };
+    });
     container.querySelector('#gc-amount').oninput = (e)=>{
       state.form.amount = onlyDigits(e.target.value);
       e.target.value = formatThousands(state.form.amount);

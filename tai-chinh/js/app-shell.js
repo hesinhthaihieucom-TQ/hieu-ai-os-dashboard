@@ -724,6 +724,12 @@ function renderApp(){
       </div>
       <div class="main"><div class="main-inner" id="main-content"></div></div>
     </div>
+    <div class="bottom-nav" id="bottom-nav">
+      ${[['trang-chu','🏠'],['tong-ket-tuan','📅'],['ghi-chep','+'],['tong-ket-thang','📊'],['__menu','☰']].map(([k,ic])=>
+        k==='ghi-chep'
+          ? `<div class="bn-plus" data-bn="${k}" aria-label="Ghi chép">${ic}</div>`
+          : `<div class="bn-item ${AppState.route===k?'active':''}" data-bn="${k}">${ic}</div>`).join('')}
+    </div>
   `;
 
   const isAdmin = AppState.profile && AppState.profile.role === 'admin';
@@ -743,6 +749,15 @@ function renderApp(){
   const closeDrawer = ()=>{ sidebar.classList.remove('open'); overlay.classList.remove('open'); };
   const menuBtn = root.querySelector('#menu-toggle-btn');
   if(menuBtn) menuBtn.onclick = ()=>{ sidebar.classList.add('open'); overlay.classList.add('open'); };
+  // Thanh menu dưới (chỉ hiện trên điện thoại, xem .bottom-nav ở style.css): nút "+" mở thẳng Ghi Chép,
+  // nút ☰ mở ngăn kéo để vào các mục còn lại.
+  root.querySelectorAll('[data-bn]').forEach(el=>{
+    el.onclick = ()=>{
+      const k = el.getAttribute('data-bn');
+      if(k==='__menu'){ sidebar.classList.add('open'); overlay.classList.add('open'); }
+      else location.hash = k;
+    };
+  });
   overlay.onclick = closeDrawer;
   root.querySelector('#sidebar-brand-home').onclick = ()=>{ location.hash = 'trang-chu'; closeDrawer(); };
 

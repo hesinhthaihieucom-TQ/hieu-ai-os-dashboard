@@ -116,13 +116,23 @@ function render(container, ctx){
 
   async function boot(){
     const month = new Date().toISOString().slice(0,7);
-    const [setup, monthRefl, entry, weekly] = await Promise.all([
+    const monthStart = month + '-01';
+    const sixtyAgo = new Date(Date.now() - 60*86400000).toISOString().slice(0,10);
+    const [setup, monthRefl, entry, weekly, snaps, monthEntries, recent, karma] = await Promise.all([
       ctx.supabase.from('tc_networth_snapshots').select('estimated_income')
         .eq('user_id', ctx.user.id).not('estimated_income', 'is', null).limit(1).maybeSingle(),
       ctx.supabase.from('tc_monthly_reflections').select('*')
         .eq('user_id', ctx.user.id).order('month', { ascending:false }).limit(1).maybeSingle(),
       ctx.supabase.from('tc_finance_entries').select('id').eq('user_id', ctx.user.id).limit(1).maybeSingle(),
       ctx.supabase.from('tc_weekly_reflections').select('id').eq('user_id', ctx.user.id).limit(1).maybeSingle(),
+      ctx.supabase.from('tc_networth_snapshots').select('*')
+        .eq('user_id', ctx.user.id).order('snapshot_month', { ascending:false }).limit(2),
+      ctx.supabase.from('tc_finance_entries').select('type, amount, category_label')
+        .eq('user_id', ctx.user.id).gte('entry_date', monthStart),
+      ctx.supabase.from('tc_finance_entries').select('entry_date')
+        .eq('user_id', ctx.user.id).gte('entry_date', sixtyAgo),
+      ctx.supabase.from('tc_karma_history').select('vibe_score')
+        .eq('user_id', ctx.user.id).order('taken_at', { ascending:false }).limit(1).maybeSingle(),
     ]);
     const r = monthRefl.data;
     const hasGoal = !!(r && (Number(r.goal_income)||Number(r.goal_savings)||Number(r.goal_debt_reduction)||Number(r.goal_new_asset)||(r.goal_new_asset_type||'').trim()));
@@ -134,61 +144,106 @@ function render(container, ctx){
       'tong-ket-tuan': !!weekly.data,
       'tong-ket-thang': hasMonthReflection,
     };
+    // Tài sản ròng = tổng tài sản − tổng nợ của bản chốt mới nhất; delta so với bản chốt liền trước.
+    const netOf = x => ['asset_cash','asset_savings','asset_gold_fx','asset_stocks','asset_realestate','asset_other'].reduce((t,k)=>t+Number(x[k]||0),0)
+      - ['debt_credit_card','debt_installment','debt_bank_loan','debt_other'].reduce((t,k)=>t+Number(x[k]||0),0);
+    const sn = snaps.data || [];
+    state.netWorth = sn[0] ? netOf(sn[0]) : null;
+    state.netDelta = sn[1] ? netOf(sn[0]) - netOf(sn[1]) : null;
+    const me = monthEntries.data || [];
+    state.income = me.filter(e=>e.type==='income').reduce((t,e)=>t+Number(e.amount),0);
+    state.expense = me.filter(e=>e.type==='expense' && e.category_label !== TICH_LUY_CATEGORY_LABEL).reduce((t,e)=>t+Number(e.amount),0);
+    state.tichLuy = me.filter(e=>e.type==='tich_luy').reduce((t,e)=>t+Number(e.amount),0);
+    const by = {};
+    me.filter(e=>e.type==='expense' && e.category_label !== TICH_LUY_CATEGORY_LABEL).forEach(e=>{ const k = e.category_label || 'Khác'; by[k] = (by[k]||0) + Number(e.amount); });
+    state.topCats = Object.entries(by).map(([label,amount])=>({label,amount})).sort((a,b)=>b.amount-a.amount).slice(0,5);
+    // Chuỗi ngày liên tiếp có ghi chép, tính lùi từ hôm nay (hôm nay chưa ghi thì tính từ hôm qua — chưa mất chuỗi).
+    const days = new Set((recent.data||[]).map(x=>x.entry_date));
+    const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+    let cur = new Date(); if(!days.has(iso(cur))) cur = new Date(cur.getTime() - 86400000);
+    let streak = 0; while(days.has(iso(cur))){ streak++; cur = new Date(cur.getTime() - 86400000); }
+    state.streak = streak;
+    state.karma = karma.data && karma.data.vibe_score != null ? Number(karma.data.vibe_score) : null;
     state.loading = false;
     draw();
     loadReviews();
   }
 
+  // Số tiền rút gọn (triệu) — 2026-12-06: bản "ít chữ nhiều hình", số to thay cho câu giải thích.
+  function fmtShort(n){
+    const abs = Math.abs(n);
+    if(abs >= 1e9) return (n/1e9).toFixed(1).replace('.',',').replace(',0','') + ' tỷ';
+    if(abs >= 1e6) return (n/1e6).toFixed(1).replace('.',',').replace(',0','') + 'tr';
+    if(abs >= 1e3) return Math.round(n/1e3) + 'k';
+    return String(Math.round(n));
+  }
+  function treeFor(score){
+    if(score==null) return '🌱';
+    return score >= 80 ? '🌳' : score >= 60 ? '🌿' : score >= 30 ? '🌱' : '🌰';
+  }
   function html(){
     const name = (ctx.profile && ctx.profile.full_name) ? ctx.profile.full_name.split(' ').slice(-1)[0] : '';
     const nextIdx = STEPS.findIndex(s => !state.done[s.key]);
-    const doneCount = STEPS.filter(s=>state.done[s.key]).length;
-    const pct = Math.round(doneCount/STEPS.length*100);
+    const next = nextIdx>=0 ? STEPS[nextIdx] : null;
+    if(state.loading) return `<div class="loading"><div class="spinner"></div></div>`;
+    const net = state.netWorth;
+    const total = state.topCats.reduce((t,c)=>t+c.amount,0);
+    const barColors = ['#E0875F','#D9A441','#4C9585','#6E9A55','#C26B4A'];
     return `
-      <div class="page-head">
-        <h1>Chào${name?` ${esc(name)}`:''} 👋</h1>
-        <p>“Số dư là Quả, rung động là Nhân.”</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-size:24px;font-weight:800;">${esc(name||'Bạn')} 👋</div>
+        ${state.streak>0?`<div style="background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--gold-dark);">🔥 ${state.streak}</div>`:''}
       </div>
 
-      <div class="section dark" style="margin-bottom:16px;">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div style="font-size:40px;line-height:1;">${doneCount===STEPS.length?'🏆':'🌱'}</div>
-          <div style="flex:1;">
-            <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;">${state.loading?'Đang tải…':`${doneCount}/${STEPS.length} bước hoàn thành`}</div>
-            <div style="height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;"><div style="height:100%;width:${state.loading?0:pct}%;background:linear-gradient(90deg,var(--gold),var(--accent-light));border-radius:999px;transition:width .4s ease;"></div></div>
+      <div class="section dark" data-key="${net==null?'thiet-lap-nhanh':'tong-ket-thang'}" style="text-align:center;cursor:pointer;padding:22px 20px;">
+        <div style="font-size:72px;line-height:1.1;">${treeFor(state.karma)}</div>
+        ${state.karma!=null?`
+          <div style="display:flex;align-items:center;gap:10px;margin:10px 6px 14px;">
+            <div style="flex:1;height:12px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;"><div style="width:${Math.max(4,Math.min(100,state.karma))}%;height:100%;background:linear-gradient(90deg,var(--gold),#D9A441);border-radius:999px;"></div></div>
+            <b style="color:#fff;font-size:16px;">${Math.round(state.karma)}</b>
+          </div>`:`<div style="height:10px;"></div>`}
+        ${net==null
+          ? `<div style="font-size:34px;color:#fff;font-weight:800;">💰 ?</div><div class="btn btn-sm" style="display:inline-block;margin-top:10px;">🎯</div>`
+          : `<div style="font-size:38px;font-weight:900;color:#fff;line-height:1.1;">${fmtShort(net)}</div>
+             ${state.netDelta!=null?`<div style="display:inline-block;margin-top:8px;background:${state.netDelta>=0?'var(--accent)':'var(--danger)'};color:#fff;border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700;">${state.netDelta>=0?'▲':'▼'} ${fmtShort(Math.abs(state.netDelta))}</div>`:''}`}
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+        <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--accent-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">💰</div><div style="font-size:18px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtShort(state.income)}</div></div>
+        <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--danger-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">💸</div><div style="font-size:18px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtShort(state.expense)}</div></div>
+        <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--gold-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">🏦</div><div style="font-size:18px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${fmtShort(state.tichLuy)}</div></div>
+      </div>
+
+      <div class="section" data-key="${total>0?'tong-ket-thang':'ghi-chep'}" style="cursor:pointer;">
+        ${total>0 ? `
+          <div style="display:flex;height:16px;border-radius:999px;overflow:hidden;margin-bottom:16px;">
+            ${state.topCats.map((c,i)=>`<div style="width:${c.amount/total*100}%;background:${barColors[i%barColors.length]};"></div>`).join('')}
           </div>
-        </div>
+          <div style="display:flex;justify-content:space-around;gap:6px;text-align:center;">
+            ${state.topCats.slice(0,4).map((c,i)=>`
+              <div style="min-width:0;">
+                <div style="width:52px;height:52px;border-radius:16px;background:${barColors[i%barColors.length]}26;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto;">${categoryIcon(c.label,'expense')}</div>
+                <div style="font-size:15px;font-weight:700;margin-top:5px;">${Math.round(c.amount/total*100)}%</div>
+              </div>`).join('')}
+          </div>`
+        : `<div style="text-align:center;padding:10px 0;"><div style="font-size:52px;line-height:1;">🧾</div><div class="btn btn-sm" style="display:inline-block;margin-top:12px;">➕</div></div>`}
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
-        ${state.loading ? '' : STEPS.map((s,i)=>{
-          const isDone = state.done[s.key];
-          const isNext = i===nextIdx;
-          return `
-          <div data-key="${s.key}" style="position:relative;cursor:pointer;border-radius:20px;padding:18px 14px 16px;text-align:center;
-            background:${isNext?'var(--accent-soft)':'var(--panel)'};border:2px solid ${isNext?'var(--accent)':'var(--line)'};box-shadow:var(--shadow-card);">
-            ${isDone?`<div style="position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;">✓</div>`:''}
-            <div style="font-size:44px;line-height:1;margin-bottom:10px;">${s.icon}</div>
-            <div style="font-size:16px;font-weight:800;line-height:1.3;color:var(--ink);margin-bottom:4px;">${esc(s.label)}</div>
-            <div style="font-size:14px;color:var(--ink-soft);line-height:1.4;">${esc(s.hint)}</div>
-            ${isNext?`<div class="btn btn-sm" style="margin-top:12px;display:inline-block;">Bắt đầu →</div>`:''}
-          </div>`;
-        }).join('')}
+      <div style="display:flex;justify-content:center;gap:10px;margin:4px 0 18px;">
+        ${STEPS.map((st,i)=>`<div data-key="${st.key}" title="${esc(st.label)}" style="cursor:pointer;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;
+          background:${state.done[st.key]?'var(--accent-soft)':'var(--panel)'};border:2px solid ${i===nextIdx?'var(--accent)':state.done[st.key]?'var(--accent-line)':'var(--line)'};${state.done[st.key]||i===nextIdx?'':'opacity:.55;'}">${st.icon}</div>`).join('')}
       </div>
+      ${next?`<div style="text-align:center;margin-bottom:6px;"><button class="btn" data-key="${next.key}" style="padding:15px 30px;font-size:19px;">${next.icon} ${esc(next.label)} →</button></div>`:''}
 
-      <div class="chips" style="margin-top:20px;">
-        ${EXPLORE.map(e=>`<div class="chip" data-key="${e.key}">${e.icon} ${esc(e.label)}</div>`).join('')}
+      <div class="chips" style="justify-content:center;margin-top:20px;">
+        ${EXPLORE.map(e=>`<div class="chip" data-key="${e.key}" title="${esc(e.label)}" style="font-size:22px;padding:10px 18px;">${e.icon}</div>`).join('')}
       </div>
 
       <details style="margin-top:22px;">
-        <summary style="cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink-soft);">▾ Lưu ý nhỏ</summary>
+        <summary style="cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink-soft);">❓ Lưu ý &amp; đánh giá</summary>
         <div style="margin-top:10px;">
           ${IMPORTANT_NOTES.map(n=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15.5px;"><span style="font-size:22px;">${n.icon}</span><span>${n.text}</span></div>`).join('')}
         </div>
-      </details>
-
-      <details style="margin-top:14px;">
-        <summary style="cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink-soft);">▾ ⭐ Xem & gửi đánh giá</summary>
         ${reviewSectionHtml()}
       </details>
     `;
