@@ -1,6 +1,6 @@
 (function(){
 const TOUR_STEPS = [
-  { selector: '.source-grid', title: 'Tổng quan tuần', text: 'Tổng thu, tổng chi, và tỷ lệ tích lũy của tuần đang xem — bấm "← Tuần trước"/"Tuần sau →" ở trên, hoặc mục "Xem lại các tuần đã qua" bên dưới, để xem lại tuần khác.' },
+  { selector: '#tt-tiles', title: 'Tổng quan tuần', text: 'Tổng thu, tổng chi, và tỷ lệ tích lũy của tuần đang xem — bấm "← Tuần trước"/"Tuần sau →" ở trên, hoặc mục "Xem lại các tuần đã qua" bên dưới, để xem lại tuần khác.' },
   { selector: '#tt-feeling-chips', title: 'Nhận xét & đánh giá tuần', text: 'Chấm điểm cảm giác chi tiêu và trả lời vài câu ngắn — 5 câu chấm điểm bên dưới tương ứng đúng 5 Trụ Cột ở Điểm Nghiệp.' },
   { selector: '#tt-save', title: 'Lưu nhận xét tuần', text: 'Lưu lại để Trang chủ và Điểm Nghiệp cập nhật theo đúng cảm nhận thật của bạn tuần này.' },
 ];
@@ -31,14 +31,19 @@ function scoreLevelExplain(field, value){
   const levels = SELF_RATING_LEVELS[field];
   return levels && value ? levels[value-1] : 'Chọn 1 mức thật nhất theo cảm nhận tuần này.';
 }
+const SCORE_ICONS = { relationship_score:'❤️', health_score:'💪', purpose_score:'🎯', parents_connection_score:'👨‍👩‍👧', finance_mindset_score:'💭' };
+// Bản "ít chữ nhiều hình" (2026-12-06): mỗi trụ cột = 1 icon + 5 mặt tròn, câu hỏi nằm ở title (chạm giữ/di chuột
+// là thấy), chỉ hiện 1 dòng mô tả ngắn SAU khi đã chọn mức.
 function scoreChipGroupHtml(field, question, idSuffix, value, extraHint){
+  const plainQ = String(question).replace(/<[^>]+>/g,'');
   return `
-    <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;">${question}</label>
-    <div class="chips" id="tt-${idSuffix}-chips">
-      ${[1,2,3,4,5].map(v=>`<div class="chip ${value===v?'selected':''}" data-score-field="${field}" data-score-value="${v}" style="font-size:19px;padding:8px 14px;">${SELF_RATING_EMOJI[v-1]}</div>`).join('')}
+    <div id="tt-${idSuffix}-chips" title="${esc(plainQ)}" style="display:flex;align-items:center;gap:8px;margin-top:12px;">
+      <div style="width:44px;height:44px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">${SCORE_ICONS[field]||'⭐'}</div>
+      <div style="display:flex;flex:1;justify-content:space-between;gap:4px;">
+        ${[1,2,3,4,5].map(v=>`<div data-score-field="${field}" data-score-value="${v}" style="cursor:pointer;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;background:${value===v?'var(--accent-soft)':'var(--panel)'};border:2px solid ${value===v?'var(--accent)':'var(--line)'};${value&&value!==v?'opacity:.45;':''}">${SELF_RATING_EMOJI[v-1]}</div>`).join('')}
+      </div>
     </div>
-    <div class="hint-box" id="tt-${idSuffix}-explain" style="margin-top:8px;">${esc(scoreLevelExplain(field, value))}</div>
-    ${extraHint || ''}
+    ${value ? `<div id="tt-${idSuffix}-explain" style="font-size:13.5px;color:var(--ink-soft);margin:4px 0 0 52px;">${esc(scoreLevelExplain(field, value))}</div>` : ''}
   `;
 }
 
@@ -252,7 +257,7 @@ function render(container, ctx){
       if(tichLuyThisWeek > 0) spentThisWeekByCategory[TICH_LUY_CATEGORY_LABEL] = (spentThisWeekByCategory[TICH_LUY_CATEGORY_LABEL]||0) + tichLuyThisWeek;
 
       return `
-        <div class="hint-box" style="margin-bottom:14px;">Hạn mức tháng ${bm.split('-')[1]}/${bm.split('-')[0]} chia cho ${weeksRemaining} tuần còn lại (kể cả tuần này) — tuần nào tiêu ít/nhiều hơn gợi ý, phần chênh lệch tự dồn/bớt cho các tuần sau.</div>
+        <div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;" title="Hạn mức tháng chia cho các tuần còn lại, tuần nào chi ít/nhiều hơn gợi ý thì phần chênh tự dồn/bớt cho các tuần sau.">🗓️ ${bm.split('-')[1]}/${bm.split('-')[0]} · ${weeksRemaining} tuần còn lại</div>
         ${categories.map(key=>{
           const monthlyLimit = state.budgets[key];
           const spentBefore = state.spentBeforeThisWeek[key] || 0;
@@ -261,142 +266,131 @@ function render(container, ctx){
           const spentThisWeek = spentThisWeekByCategory[key] || 0;
           const remainingThisWeek = suggestedThisWeek - spentThisWeek;
           const overspentMonth = remainingBudget < 0;
+          const isSave = key === TICH_LUY_CATEGORY_LABEL;
           // Tích Lũy là MỤC TIÊU phải chuyển vào, không phải hạn mức chi — vượt là điều tốt nên không
-          // được hiện "Vượt" đỏ như chi tiêu (chị Quỳnh 2026-10-04).
-          if(key === TICH_LUY_CATEGORY_LABEL){
-            const needMore = suggestedThisWeek - spentThisWeek;
-            const monthDone = remainingBudget <= 0;
-            return `
-            <div style="padding:10px 0;border-bottom:1px solid var(--line);">
-              <div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;">
-                <span>${esc(key)} <span style="font-weight:400;color:var(--ink-soft);">(mục tiêu chuyển vào)</span></span>
-                <span style="color:var(--accent);">${monthDone || needMore<=0 ? '✓ Đã đạt' : 'Cần chuyển thêm ' + Math.round(needMore).toLocaleString('vi-VN') + 'đ'}</span>
-              </div>
-              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:3px;">
-                ${monthDone
-                  ? `Đã chuyển đủ mục tiêu tích lũy cả tháng (${Math.round(monthlyLimit).toLocaleString('vi-VN')}đ) — tuyệt vời 🎉`
-                  : `Mục tiêu tuần này: ${Math.round(suggestedThisWeek).toLocaleString('vi-VN')}đ (còn ${Math.round(remainingBudget).toLocaleString('vi-VN')}đ cả tháng ÷ ${weeksRemaining} tuần) — đã chuyển ${Math.round(spentThisWeek).toLocaleString('vi-VN')}đ tuần này.${needMore<0 ? ' Chuyển vượt mục tiêu tuần, phần dư giúp các tuần sau nhẹ hơn.' : ''}`}
-              </div>
-            </div>`;
-          }
+          // hiện cảnh báo đỏ như chi tiêu (chị Quỳnh 2026-10-04).
+          const pct = suggestedThisWeek > 0 ? Math.min(100, Math.round(spentThisWeek/suggestedThisWeek*100)) : (spentThisWeek>0?100:0);
+          const bad = !isSave && (remainingThisWeek < 0 || overspentMonth);
+          const color = isSave ? 'var(--gold)' : bad ? 'var(--danger)' : 'var(--accent)';
+          const right = isSave
+            ? ((remainingBudget<=0 || suggestedThisWeek-spentThisWeek<=0) ? '✓' : '+' + fmtMoneyShort(suggestedThisWeek-spentThisWeek))
+            : (bad ? '⚠️ ' + fmtMoneyShort(Math.abs(remainingThisWeek)) : fmtMoneyShort(remainingThisWeek));
+          const tip = isSave
+            ? `Mục tiêu tuần này ${Math.round(suggestedThisWeek).toLocaleString('vi-VN')}đ (còn ${Math.round(remainingBudget).toLocaleString('vi-VN')}đ cả tháng ÷ ${weeksRemaining} tuần).`
+            : (overspentMonth ? `Đã vượt hạn mức cả tháng ${Math.abs(Math.round(remainingBudget)).toLocaleString('vi-VN')}đ — nên tạm dừng mục này tới hết tháng.`
+               : `Gợi ý tuần này ${Math.round(suggestedThisWeek).toLocaleString('vi-VN')}đ (ngân sách tháng còn ${Math.round(remainingBudget).toLocaleString('vi-VN')}đ ÷ ${weeksRemaining} tuần).`);
           return `
-            <div style="padding:10px 0;border-bottom:1px solid var(--line);">
-              <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600;">
-                <span>${esc(key)}</span>
-                <span style="color:${remainingThisWeek<0?'var(--danger)':'var(--accent)'};">${remainingThisWeek<0?'Vượt ':'Còn '}${Math.abs(Math.round(remainingThisWeek)).toLocaleString('vi-VN')}đ</span>
+            <div class="rw-budget" title="${esc(tip)}" style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+              <div style="width:40px;height:40px;border-radius:12px;background:${bad?'var(--danger-soft)':'var(--accent-soft)'};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${categoryIcon(key, isSave?'tich_luy':'expense')}</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:14px;font-weight:600;margin-bottom:4px;">${esc(key)}</div>
+                <div style="height:10px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${pct}%;background:${color};border-radius:999px;"></div></div>
               </div>
-              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:3px;">
-                ${overspentMonth
-                  ? `Đã vượt hạn mức cả tháng ${Math.abs(Math.round(remainingBudget)).toLocaleString('vi-VN')}đ trước tuần này — nên tạm dừng chi mục này tới hết tháng.`
-                  : `Gợi ý tuần này: ${Math.round(suggestedThisWeek).toLocaleString('vi-VN')}đ (ngân sách tháng còn ${Math.round(remainingBudget).toLocaleString('vi-VN')}đ ÷ ${weeksRemaining} tuần) — đã chi ${Math.round(spentThisWeek).toLocaleString('vi-VN')}đ.`}
-              </div>
-            </div>
-          `;
+              <b style="font-size:14.5px;color:${color};min-width:54px;text-align:right;">${right}</b>
+            </div>`;
         }).join('')}
       `;
     }
 
+    const maxDay = Math.max(1, ...expenseByDay.map(d=>d.amount));
+    const hasData = totalIncome>0 || totalExpense>0;
+    const navBtn = 'width:40px;height:40px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;';
     return `
-      <span class="tour-trigger" id="tt-start-tour">❓ Hướng dẫn</span>
-      <div class="page-head">
-        <h1>Tổng Kết Tuần</h1>
-        <p>Nhận diện xu hướng chi tiêu theo từng tuần — cuối mỗi tuần cộng dồn lại và tìm ra 3 khoản chi lớn nhất.</p>
-      </div>
+      <span class="tour-trigger" id="tt-start-tour">❓</span>
 
-      <div class="btn-row" style="justify-content:space-between;margin-top:0;margin-bottom:16px;">
-        <span class="btn-ghost btn btn-sm" id="tt-prev">← Tuần trước</span>
-        <span style="font-weight:600;align-self:center;">${weekLabel()}</span>
-        <span class="btn-ghost btn btn-sm" id="tt-next">Tuần sau →</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span id="tt-prev" style="${navBtn}">◀</span>
+        <span style="font-size:18px;font-weight:800;">📅 ${weekLabel()}</span>
+        <span id="tt-next" style="${navBtn}">▶</span>
       </div>
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
-        <div class="source-grid" style="margin-bottom:16px;">
-          <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💰</div><div class="ic" style="font-size:17px;color:var(--accent);">${totalIncome.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu nhập</div></div>
-          <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💸</div><div class="ic" style="font-size:17px;color:var(--danger);">${totalExpense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi tiêu</div></div>
-          <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">🏦</div><div class="ic" style="font-size:17px;color:${savingsRate>=20?'var(--accent)':'var(--ink)'};">${savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
+        <div class="section dark" style="text-align:center;padding:20px 16px;">
+          <div style="font-size:30px;line-height:1;">💸</div>
+          <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.15;">${fmtMoneyShort(totalExpense)}</div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:6px;height:70px;margin:14px 4px 4px;">
+            ${expenseByDay.map(d=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;"><div style="height:${Math.max(4, Math.round(d.amount/maxDay*100))}%;background:${d.amount===maxDay&&d.amount>0?'#D9A441':'#4C9585'};border-radius:6px;"></div></div>`).join('')}
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#9CA396;">${expenseByDay.map(d=>`<span style="flex:1;">${d.label}</span>`).join('')}</div>
         </div>
 
+        <div id="tt-tiles" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
+          <div style="background:var(--accent-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">💰</div><div style="font-size:17px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtMoneyShort(totalIncome)}</div></div>
+          <div style="background:var(--danger-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">💸</div><div style="font-size:17px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtMoneyShort(totalExpense)}</div></div>
+          <div style="background:var(--gold-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">🏦</div><div style="font-size:17px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${savingsRate}%</div></div>
+        </div>
+
+        ${hasData ? `
         <div class="section">
-          <h3>Chi tiêu</h3>
+          <h3>💸</h3>
           ${breakdownToggleHtml('expense', state.breakdownTab.expense, expenseByCategory, expenseByDay, 'var(--danger)')}
         </div>
 
         <div class="section">
-          <h3>Thu nhập</h3>
+          <h3>💰</h3>
           ${breakdownToggleHtml('income', state.breakdownTab.income, incomeByCategory, incomeByDay, 'var(--accent)')}
         </div>
 
         <div class="section">
-          <h3>Top 3 khoản chi lớn nhất</h3>
-          ${top3.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có khoản chi nào.</div>` : top3.map((e,i)=>`
-            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;">
-              <span style="display:flex;align-items:center;gap:10px;"><span style="font-size:24px;">${categoryIcon(e.category_label, 'expense')}</span><span>${esc(e.description||e.category_label||'(không ghi chú)')}</span></span>
-              <b style="color:var(--danger);">${Number(e.amount).toLocaleString('vi-VN')}đ</b>
-            </div>
-          `).join('')}
-        </div>
+          <h3>🥇🥈🥉</h3>
+          ${top3.map((e,i)=>`
+            <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;">
+              <span style="font-size:22px;">${['🥇','🥈','🥉'][i]}</span>
+              <span style="font-size:26px;">${categoryIcon(e.category_label, 'expense')}</span>
+              <span style="flex:1;min-width:0;">${esc(e.description||e.category_label||'')}</span>
+              <b style="color:var(--danger);">${fmtMoneyShort(Number(e.amount))}</b>
+            </div>`).join('')}
+        </div>` : `
+        <div class="section" style="text-align:center;padding:28px 16px;"><div style="font-size:56px;line-height:1;">🧾</div><a href="#ghi-chep" class="btn btn-sm" style="display:inline-block;margin-top:14px;text-decoration:none;">➕</a></div>`}
 
         <div class="section">
-          <h3>📚 Xem lại các tuần đã qua</h3>
-          <details>
-            <summary style="cursor:pointer;font-size:15px;color:var(--ink-soft);">▾ 8 tuần gần nhất trước tuần này — bấm vào 1 tuần để mở</summary>
-            <div style="margin-top:10px;">
-              ${state.history.map(h=>`
-                <div data-goto-week="${h.iso}" style="padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;">
-                  <div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;">
-                    <span>${h.label}</span>
-                    <span style="color:var(--accent);font-size:14px;">Xem →</span>
-                  </div>
-                  <div style="font-size:14px;color:var(--ink-soft);margin-top:3px;line-height:1.5;">
-                    ${h.income===0 && h.expense===0 ? 'Chưa ghi gì' : `Thu ${h.income.toLocaleString('vi-VN')}đ · Chi ${h.expense.toLocaleString('vi-VN')}đ${h.rate!=null?` · Tích lũy ${h.rate}%`:''}`}${h.feeling?` · ${esc(h.feeling)}`:''}
-                  </div>
-                </div>`).join('')}
-            </div>
-          </details>
-        </div>
-
-        <div class="section">
-          <h3>Ngân sách tuần này</h3>
+          <h3>🎯</h3>
           ${weeklyBudgetHtml()}
         </div>
 
         <div class="section">
-          <h3>Nhận xét & đánh giá tuần</h3>
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">Cảm giác về chi tiêu tuần này</label>
-          <div class="chips" id="tt-feeling-chips" style="margin-bottom:14px;">
-            ${FEELING_OPTIONS.map(f=>`<div class="chip ${state.reflection.spending_feeling===f?'selected':''}" data-feeling="${esc(f)}">${esc(f)}</div>`).join('')}
+          <h3>💭 ✍️</h3>
+          <div id="tt-feeling-chips" style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            ${FEELING_OPTIONS.map((f,i)=>{ const on = state.reflection.spending_feeling===f; return `<div data-feeling="${esc(f)}" title="${esc(f)}" style="cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:16px;font-size:30px;background:${on?'var(--accent-soft)':'var(--panel)'};border:2px solid ${on?'var(--accent)':'var(--line)'};${state.reflection.spending_feeling&&!on?'opacity:.45;':''}">${['😊','🙂','😟','😰'][i]}</div>`; }).join('')}
           </div>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Khoản chi HỐI TIẾC nhất tuần này</label>
-          <textarea id="tt-regret" placeholder="Khoản chi nào bạn ước gì đã không tiêu?">${esc(state.reflection.regret_expense)}</textarea>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Khoản chi BẤT NGỜ tuần này</label>
-          <textarea id="tt-unexpected" placeholder="Có khoản chi phát sinh ngoài dự tính không?">${esc(state.reflection.unexpected_expense)}</textarea>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Điều làm ĐƯỢC tốt tuần này</label>
-          <textarea id="tt-went-well" placeholder="Bạn đã làm tốt điều gì về chi tiêu/tích lũy?">${esc(state.reflection.went_well)}</textarea>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Điều cần THAY ĐỔI tuần tới</label>
-          <textarea id="tt-to-change" placeholder="Tuần tới bạn muốn thay đổi điều gì?">${esc(state.reflection.to_change)}</textarea>
-
-          <div class="hint-box" style="margin:16px 0 10px;">5 câu chấm điểm dưới đây tương ứng đúng 5 Trụ Cột ở <a href="#thiet-lap-nhanh" style="color:var(--accent);font-weight:600;">Điểm Nghiệp ở Chấm Điểm Nghiệp Tiền →</a> — chấm thật theo cảm nhận tuần này, không cần nghĩ nhiều.</div>
+          ${state.reflection.spending_feeling ? `<div style="text-align:center;font-size:14px;color:var(--ink-soft);">${esc(state.reflection.spending_feeling)}</div>` : ''}
 
           ${scoreChipGroupHtml('relationship_score', 'Mối quan hệ tuần này thế nào?', 'relationship', state.reflection.relationship_score)}
           ${scoreChipGroupHtml('health_score', 'Sức khoẻ tuần này thế nào?', 'health', state.reflection.health_score)}
           ${scoreChipGroupHtml('purpose_score', 'Cảm giác về mục đích sống tuần này?', 'purpose', state.reflection.purpose_score)}
           ${scoreChipGroupHtml('parents_connection_score', 'Kết nối với bố mẹ/cội nguồn tuần này thế nào?', 'parents', state.reflection.parents_connection_score)}
-          ${scoreChipGroupHtml('finance_mindset_score', glossaryWrap('Tâm thức về tiền của bạn tuần này thế nào?', 'karma_score'), 'finance-mindset', state.reflection.finance_mindset_score,
-            `<div class="hint-box" style="margin-top:6px;">Câu này CHECK trực tiếp Trụ Tài Chính Tâm Thức — vì tài chính bất ổn kéo theo mọi mặt khác, điểm này còn ảnh hưởng nhẹ tới cả 4 trụ còn lại ở <a href="#thiet-lap-nhanh" style="color:var(--accent);font-weight:600;">Điểm Nghiệp ở Chấm Điểm Nghiệp Tiền →</a>.</div>`)}
+          ${scoreChipGroupHtml('finance_mindset_score', 'Tâm thức về tiền của bạn tuần này thế nào?', 'finance-mindset', state.reflection.finance_mindset_score)}
 
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;">Tuần này khi thấy người khác (đồng nghiệp, bạn bè) nhận tin vui về tiền, bạn cảm thấy thế nào?</label>
-          <div class="chips" id="tt-reaction-chips">
-            ${REACTION_OPTIONS.map(o=>`<div class="chip ${state.reflection.reaction_to_others_success===o.key?'selected':''}" data-reaction="${o.key}">${o.label}</div>`).join('')}
+          <div style="margin-top:16px;font-size:13.5px;color:var(--ink-soft);">👀 Thấy người khác được tin vui về tiền, bạn thấy…</div>
+          <div id="tt-reaction-chips" style="display:flex;justify-content:space-between;gap:8px;margin-top:6px;">
+            ${REACTION_OPTIONS.map(o=>{ const on = state.reflection.reaction_to_others_success===o.key; return `<div data-reaction="${o.key}" title="${esc(o.label.replace(/^\S+\s/,''))}" style="cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:16px;font-size:30px;background:${on?'var(--accent-soft)':'var(--panel)'};border:2px solid ${on?'var(--accent)':'var(--line)'};${state.reflection.reaction_to_others_success&&!on?'opacity:.45;':''}">${o.label.split(' ')[0]}</div>`; }).join('')}
           </div>
-          <div class="hint-box" id="tt-reaction-explain" style="margin-top:10px;">${state.reflection.reaction_to_others_success ? esc(reactionExplain(state.reflection.reaction_to_others_success)) : 'Chọn 1 cảm nhận thật nhất — không có lựa chọn nào sai.'}</div>
+          ${state.reflection.reaction_to_others_success ? `<div id="tt-reaction-explain" style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;text-align:center;">${esc(reactionExplain(state.reflection.reaction_to_others_success))}</div>` : ''}
 
-          <button class="btn" style="margin-top:16px;" id="tt-save" ${state.saving?'disabled':''}>${state.saving?'Đang lưu…':'Lưu nhận xét tuần'}</button>
-          <span id="tt-saved-msg" style="margin-left:10px;color:var(--accent);font-weight:600;">${state.savedMsg}</span>
+          <details style="margin-top:16px;" ${(state.reflection.regret_expense||state.reflection.unexpected_expense||state.reflection.went_well||state.reflection.to_change)?'open':''}>
+            <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);text-align:center;list-style:none;">⋯ ✍️</summary>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <textarea id="tt-regret" placeholder="😣 Khoản chi hối tiếc nhất?">${esc(state.reflection.regret_expense)}</textarea>
+              <textarea id="tt-unexpected" placeholder="😮 Khoản chi bất ngờ?">${esc(state.reflection.unexpected_expense)}</textarea>
+              <textarea id="tt-went-well" placeholder="👍 Điều làm tốt?">${esc(state.reflection.went_well)}</textarea>
+              <textarea id="tt-to-change" placeholder="🔄 Tuần tới đổi gì?">${esc(state.reflection.to_change)}</textarea>
+            </div>
+          </details>
+
+          <button class="btn btn-full" style="font-size:24px;padding:12px;" id="tt-save" ${state.saving?'disabled':''}>${state.saving?'…':'✓'}</button>
+          <div id="tt-saved-msg" style="text-align:center;margin-top:8px;color:var(--accent);font-weight:700;">${state.savedMsg}</div>
         </div>
+
+        <details class="section" style="padding:16px 20px;">
+          <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);list-style:none;">📚 ◀ ◀ ◀</summary>
+          <div style="margin-top:10px;">
+            ${state.history.map(h=>`
+              <div data-goto-week="${h.iso}" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;">
+                <span style="flex:1;font-weight:600;font-size:15px;">${h.label}</span>
+                <span style="font-size:14px;">${h.income===0 && h.expense===0 ? '—' : `💰 ${fmtMoneyShort(h.income)} · 💸 ${fmtMoneyShort(h.expense)}${h.rate!=null?` · 🏦 ${h.rate}%`:''}`}</span>
+              </div>`).join('')}
+          </div>
+        </details>
       `}
     `;
   }

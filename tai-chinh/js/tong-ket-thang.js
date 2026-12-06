@@ -1,6 +1,6 @@
 (function(){
 const TOUR_STEPS = [
-  { selector: '.source-grid', title: 'Dòng tiền tháng', text: 'Tổng thu, tổng chi, tỷ lệ tích lũy, và DTI (tỷ lệ nợ/thu nhập nếu có khai ở Quản Lý Nợ) của tháng đang xem.' },
+  { selector: '#tk-tiles', title: 'Dòng tiền tháng', text: 'Tổng thu, tổng chi, tỷ lệ tích lũy, và DTI (tỷ lệ nợ/thu nhập nếu có khai ở Quản Lý Nợ) của tháng đang xem.' },
   { selector: '#tk-goal-compare', title: 'Mục tiêu vs thực tế', text: 'So Lời Cam Kết đã đặt đầu tháng với số thật đạt được: thu nhập, tích lũy, giảm nợ (tự tính), còn tài sản mới thì bạn tự đánh dấu đã đạt hay chưa.' },
   { selector: '#tk-save-networth', title: 'Cân đối Tài Sản Ròng', text: 'Điền tài sản/tiêu sản-nợ để ra Tài Sản Ròng — con số QUAN TRỌNG NHẤT của trang này. Bấm lưu để cộng điểm cho Trụ Thân Tâm Bản Thể ở Điểm Nghiệp.' },
   { selector: '#tk-save-reflection', title: 'Bài học nhìn lại tháng qua', text: 'Trả lời vài câu ngắn về khoản chi hối tiếc/xứng đáng, thói quen tốt/xấu, rồi lưu lại — muốn đặt mục tiêu tháng tới thì sang Mục Tiêu & Cam Kết.' },
@@ -255,128 +255,104 @@ function render(container, ctx){
     const expenseByCategory = Object.entries(state.budgetActuals).map(([label,amount])=>({label,amount})).sort((a,b)=>b.amount-a.amount);
     const expenseByDayRange = groupByDayRange(state.expenseEntries, state.month);
 
-    return `
-      <span class="tour-trigger" id="tk-start-tour">❓ Hướng dẫn</span>
-      <div class="page-head">
-        <h1>Tổng Kết Tháng</h1>
-        <p>Cuối tháng, tính Tài Sản Ròng = Tổng Tài Sản − Tổng Tiêu Sản/Nợ. Đây là con số QUAN TRỌNG NHẤT.</p>
-      </div>
+    const prevRow = historyRows.filter(r=>r.month < state.month).pop();
+    const netDelta = prevRow ? netWorth - prevRow.net : null;
+    const assetPct = (totalAssets+totalDebts)>0 ? Math.round(totalAssets/(totalAssets+totalDebts)*100) : 50;
+    const navBtn = 'width:40px;height:40px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;';
+    const ring = (pct, color, track, icon)=>`
+      <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:12px 6px;text-align:center;box-shadow:var(--shadow-card);">
+        <svg viewBox="0 0 64 64" style="width:70px;height:70px;"><circle cx="32" cy="32" r="26" fill="none" stroke="${track}" stroke-width="9"/><circle cx="32" cy="32" r="26" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(Math.max(0,Math.min(100,pct))/100*163.4).toFixed(1)} 163.4" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="${color}" font-family="'Be Vietnam Pro',sans-serif">${pct}%</text></svg>
+        <div style="font-size:24px;line-height:1;">${icon}</div>
+      </div>`;
+    const SHORT = { asset_cash:['💵','Tiền mặt / TK'], asset_savings:['🏦','Tiết kiệm'], asset_gold_fx:['🥇','Vàng / ngoại tệ'], asset_stocks:['📈','Cổ phiếu / quỹ'], asset_realestate:['🏠','Bất động sản'], asset_other:['📦','Khác'],
+      debt_credit_card:['💳','Thẻ tín dụng'], debt_installment:['🏍️','Trả góp'], debt_bank_loan:['🏛️','Vay ngân hàng'], debt_other:['🤝','Nợ khác'] };
+    const fieldRow = f => `
+      <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+        <div style="width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;" title="${esc(f.label)}">${SHORT[f.key][0]}</div>
+        <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="${esc(SHORT[f.key][1])}" title="${esc(f.label)}" style="flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:17px;font-weight:600;background:var(--input-bg);color:var(--ink);">
+      </div>`;
 
-      <div class="btn-row" style="justify-content:space-between;margin-top:0;margin-bottom:16px;">
-        <span class="btn-ghost btn btn-sm no-print" id="tk-prev">← Tháng trước</span>
-        <span style="font-weight:600;align-self:center;">${esc(monthLabel(state.month))}</span>
-        <span class="btn-ghost btn btn-sm no-print" id="tk-next">Tháng sau →</span>
-      </div>
-      <div class="btn-row no-print" style="justify-content:flex-end;margin-top:-4px;margin-bottom:16px;">
-        <span class="btn-ghost btn btn-sm" id="tk-print">🖨️ In trang này</span>
+    return `
+      <span class="tour-trigger" id="tk-start-tour">❓</span>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span class="no-print" id="tk-prev" style="${navBtn}">◀</span>
+        <span style="font-size:18px;font-weight:800;">📊 ${esc(monthLabel(state.month))}</span>
+        <span class="no-print" id="tk-next" style="${navBtn}">▶</span>
       </div>
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
-        <div class="section">
-          <h3>A. Dòng tiền tháng</h3>
-          <div class="source-grid">
-            <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💰</div><div class="ic" style="font-size:17px;color:var(--accent);">${state.cashFlow.income.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu</div></div>
-            <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💸</div><div class="ic" style="font-size:17px;color:var(--danger);">${state.cashFlow.expense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi</div></div>
-            <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">🏦</div><div class="ic" style="font-size:17px;">${savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
-            ${dti!=null ? `<div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">⚖️</div><div class="ic" style="font-size:17px;color:${dtiColor};">${dti}%</div><div class="label">Tỷ lệ nợ/thu nhập (DTI)</div></div>` : ''}
-          </div>
-          ${dti!=null && dti>=36 ? `<div class="hint-box" style="margin-top:12px;">DTI ${dti}% ${dti>=43?'ở mức đáng lo (≥43%)':'ở mức cần chú ý (36-43%)'} — ngân hàng thường coi trên 43% là rủi ro cao. Cân nhắc ưu tiên trả bớt nợ trước khi vay/mua thêm.</div>` : ''}
+        <div class="section dark" style="text-align:center;padding:22px 16px;">
+          <div style="font-size:44px;line-height:1;">${netWorth>=0?'🌳':'🌰'}</div>
+          <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.15;margin-top:6px;">${fmtMoneyShort(netWorth)}</div>
+          ${netDelta!=null?`<div style="display:inline-block;margin-top:8px;background:${netDelta>=0?'var(--accent)':'var(--danger)'};color:#fff;border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700;">${netDelta>=0?'▲':'▼'} ${fmtMoneyShort(Math.abs(netDelta))}</div>`:''}
+          <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;margin:16px 4px 6px;"><div style="width:${assetPct}%;background:#4C9585;"></div><div style="width:${100-assetPct}%;background:#E0875F;"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:17px;color:#fff;padding:0 4px;"><span>🏦 ${fmtMoneyShort(totalAssets)}</span><span>💳 ${fmtMoneyShort(totalDebts)}</span></div>
+        </div>
+
+        <div id="tk-tiles" style="display:grid;grid-template-columns:repeat(${dti!=null?4:3},1fr);gap:8px;margin-bottom:16px;">
+          <div style="background:var(--accent-soft);border-radius:18px;padding:12px 2px;text-align:center;"><div style="font-size:26px;line-height:1;">💰</div><div style="font-size:15px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtMoneyShort(state.cashFlow.income)}</div></div>
+          <div style="background:var(--danger-soft);border-radius:18px;padding:12px 2px;text-align:center;"><div style="font-size:26px;line-height:1;">💸</div><div style="font-size:15px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtMoneyShort(state.cashFlow.expense)}</div></div>
+          <div style="background:var(--gold-soft);border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ tích lũy"><div style="font-size:26px;line-height:1;">🏦</div><div style="font-size:15px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${savingsRate}%</div></div>
+          ${dti!=null ? `<div style="background:${dti>=43?'var(--danger-soft)':dti>=36?'var(--gold-soft)':'var(--accent-soft)'};border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ nợ/thu nhập (DTI)"><div style="font-size:26px;line-height:1;">⚖️</div><div style="font-size:15px;font-weight:800;color:${dtiColor};margin-top:4px;">${dti}%</div></div>` : ''}
         </div>
 
         <div class="section">
-          <h3>A1. Chi tiêu theo danh mục</h3>
-          ${breakdownToggleHtml('expense', state.breakdownTab, expenseByCategory, expenseByDayRange, 'var(--danger)')}
+          <h3>💸</h3>
+          ${expenseByCategory.length ? breakdownToggleHtml('expense', state.breakdownTab, expenseByCategory, expenseByDayRange, 'var(--danger)') : `<div style="text-align:center;padding:14px 0;"><div style="font-size:52px;line-height:1;">🧾</div><a href="#ghi-chep" class="btn btn-sm" style="display:inline-block;margin-top:12px;text-decoration:none;">➕</a></div>`}
         </div>
 
         <div class="section" id="tk-goal-compare">
-          <h3>A2. Mục tiêu vs thực tế đạt được</h3>
+          <h3>🚩</h3>
           ${goalVsActualHtml()}
         </div>
 
         <div class="section">
-          <h3>📚 Xem lại các tháng đã qua</h3>
-          <details>
-            <summary style="cursor:pointer;font-size:15px;color:var(--ink-soft);">▾ 6 tháng gần nhất trước tháng này — bấm vào 1 tháng để mở</summary>
-            <div style="margin-top:10px;">
-              ${state.monthHistory.map(h=>{
-                const snap = historyRows.find(r=>r.month===h.month);
-                return `
-                <div data-goto-month="${h.month}" style="padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;">
-                  <div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:600;">
-                    <span>${esc(monthLabel(h.month))}</span>
-                    <span style="color:var(--accent);font-size:14px;">Xem →</span>
-                  </div>
-                  <div style="font-size:14px;color:var(--ink-soft);margin-top:3px;line-height:1.5;">
-                    ${h.income===0 && h.expense===0 ? 'Chưa ghi gì' : `Thu ${h.income.toLocaleString('vi-VN')}đ · Chi ${h.expense.toLocaleString('vi-VN')}đ${h.rate!=null?` · Tích lũy ${h.rate}%`:''}`}${snap ? ` · Tài sản ròng ${snap.net.toLocaleString('vi-VN')}đ` : ''}
-                  </div>
-                </div>`;
-              }).join('')}
+          <h3>🏦 💳</h3>
+          ${state.networthCarriedForward ? `<div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;">🔄 Số tháng trước — chỉnh lại rồi bấm ✓.</div>` : ''}
+          <div style="font-weight:800;color:var(--accent-dark);">🏦</div>
+          ${ASSET_FIELDS.map(fieldRow).join('')}
+          <div style="font-weight:800;color:var(--danger);margin-top:18px;">💳</div>
+          ${DEBT_FIELDS.map(fieldRow).join('')}
+
+          <div id="tk-networth-preview" style="margin-top:16px;">${networthPreviewHtml(totalAssets, totalDebts, netWorth)}</div>
+
+          <button class="btn btn-full no-print" style="font-size:24px;padding:12px;" id="tk-save-networth" ${state.savingNetworth?'disabled':''}>${state.savingNetworth?'…':'✓'}</button>
+          <div class="no-print" id="tk-networth-saved" style="text-align:center;margin-top:8px;color:var(--accent);font-weight:700;">${state.savedNetworthMsg}</div>
+
+          ${historyRows.length>1 ? `<div style="margin-top:16px;">${networthChartHtml(historyRows)}</div>` : ''}
+        </div>
+
+        <div class="section">
+          <h3>💭 ✍️</h3>
+          <details ${(state.reflection.reflection_regret||state.reflection.reflection_worth||state.reflection.reflection_blocker||state.reflection.reflection_good_habit||state.reflection.reflection_bad_habit)?'open':''}>
+            <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);text-align:center;list-style:none;">⋯ ✍️</summary>
+            <div style="display:flex;flex-direction:column;gap:2px;">
+              <textarea data-reflection="reflection_regret" placeholder="😣 Khoản chi hối tiếc nhất? Lần sau xử lý thế nào?">${esc(state.reflection.reflection_regret)}</textarea>
+              <textarea data-reflection="reflection_worth" placeholder="💎 Khoản chi/đầu tư xứng đáng nhất?">${esc(state.reflection.reflection_worth)}</textarea>
+              <textarea data-reflection="reflection_blocker" placeholder="🧱 Điều gì ngăn bạn tích lũy nhiều hơn?">${esc(state.reflection.reflection_blocker)}</textarea>
+              <textarea data-reflection="reflection_good_habit" placeholder="👍 Thói quen tốt đã xây được?">${esc(state.reflection.reflection_good_habit)}</textarea>
+              <textarea data-reflection="reflection_bad_habit" placeholder="👎 Thói quen xấu cần bỏ?">${esc(state.reflection.reflection_bad_habit)}</textarea>
             </div>
           </details>
+          <button class="btn btn-full no-print" style="font-size:24px;padding:12px;" id="tk-save-reflection" ${state.savingReflection?'disabled':''}>${state.savingReflection?'…':'✓'}</button>
+          <div class="no-print" id="tk-reflection-saved" style="text-align:center;margin-top:8px;color:var(--accent);font-weight:700;">${state.savedReflectionMsg}</div>
         </div>
 
-        <div class="section">
-          <h3>B. Cân đối tài sản & tiêu sản</h3>
-          ${state.networthCarriedForward ? `<div class="hint-box" style="margin-bottom:14px;">Số liệu dưới đây tự lấy từ tháng trước — chỉnh lại đúng số thật của tháng này rồi bấm "Lưu cân đối tháng này".</div>` : ''}
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
-            <div>
-              <div style="font-weight:600;font-size:14.5px;color:var(--accent);margin-bottom:8px;">🏦 Tài sản sinh lợi</div>
-              ${ASSET_FIELDS.map(f=>`
-                <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">${esc(f.label)}</label>
-                <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="0" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-              `).join('')}
-            </div>
-            <div>
-              <div style="font-weight:600;font-size:14.5px;color:var(--danger);margin-bottom:8px;">🔴 Tiêu sản / Nợ</div>
-              ${DEBT_FIELDS.map(f=>`
-                <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">${esc(f.label)}</label>
-                <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="0" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-              `).join('')}
-            </div>
+        <details class="section" style="padding:16px 20px;">
+          <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);list-style:none;">📚 ◀ ◀ ◀</summary>
+          <div style="margin-top:10px;">
+            ${state.monthHistory.map(h=>{
+              const snap = historyRows.find(r=>r.month===h.month);
+              return `
+              <div data-goto-month="${h.month}" style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;flex-wrap:wrap;">
+                <span style="flex:1;font-weight:600;font-size:15px;">${esc(monthLabel(h.month))}</span>
+                <span style="font-size:14px;">${h.income===0 && h.expense===0 ? '—' : `💰 ${fmtMoneyShort(h.income)} · 💸 ${fmtMoneyShort(h.expense)}${h.rate!=null?` · 🏦 ${h.rate}%`:''}`}${snap ? ` · 🌳 ${fmtMoneyShort(snap.net)}` : ''}</span>
+              </div>`;
+            }).join('')}
           </div>
-
-          <div class="hint-box" id="tk-networth-preview" style="margin-top:16px;">${networthPreviewHtml(totalAssets, totalDebts, netWorth)}</div>
-
-          <button class="btn no-print" style="margin-top:14px;" id="tk-save-networth" ${state.savingNetworth?'disabled':''}>${state.savingNetworth?'Đang lưu…':'Lưu cân đối tháng này'}</button>
-          <span class="no-print" id="tk-networth-saved" style="margin-left:10px;color:var(--accent);font-weight:600;">${state.savedNetworthMsg}</span>
-          <div class="hint-box" style="margin-top:12px;">Lưu cân đối tháng này giúp cộng thêm điểm cho Trụ Thân Tâm Bản Thể ở <a href="#thiet-lap-nhanh" style="color:var(--accent);font-weight:600;">Điểm Nghiệp →</a> — bỏ trống tháng nào, Điểm Nghiệp tháng đó cũng bị kéo nhẹ xuống theo. Xem xu hướng riêng phần tích lũy (gửi tiết kiệm/vàng/cổ phiếu) ở <a href="#danh-muc" style="color:var(--accent);font-weight:600;">Tích Lũy →</a>, hoặc cả năm ở <a href="#tong-ket-nam" style="color:var(--accent);font-weight:600;">Tổng Kết Năm →</a>.</div>
-
-          ${historyRows.length>1 ? `
-            <div style="margin-top:20px;">
-              <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">Lịch sử Tài Sản Ròng</div>
-              ${networthChartHtml(historyRows)}
-              ${historyRows.slice().reverse().map(r=>`
-                <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px;">
-                  <span>${esc(r.month)}</span>
-                  <b style="color:${r.net>=0?'var(--accent)':'var(--danger)'};">${r.net.toLocaleString('vi-VN')}đ</b>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
-
-        <div class="section">
-          <h3>C. Bài học nhìn lại tháng qua</h3>
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Khoản chi khiến bạn HỐI TIẾC nhất? Lần sau xử lý thế nào?</label>
-          <textarea data-reflection="reflection_regret">${esc(state.reflection.reflection_regret)}</textarea>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Khoản chi/đầu tư XỨNG ĐÁNG nhất? Tại sao?</label>
-          <textarea data-reflection="reflection_worth">${esc(state.reflection.reflection_worth)}</textarea>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Điều gì đã ngăn cản bạn tích lũy được nhiều hơn?</label>
-          <textarea data-reflection="reflection_blocker">${esc(state.reflection.reflection_blocker)}</textarea>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Thói quen tài chính TỐT đã xây dựng được tháng này?</label>
-          <textarea data-reflection="reflection_good_habit">${esc(state.reflection.reflection_good_habit)}</textarea>
-
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Thói quen tài chính XẤU cần loại bỏ?</label>
-          <textarea data-reflection="reflection_bad_habit">${esc(state.reflection.reflection_bad_habit)}</textarea>
-
-          <div class="hint-box" style="margin-top:16px;">Muốn đặt mục tiêu cho tháng tới? Sang <a href="#muc-tieu" style="color:var(--accent);font-weight:600;">Mục Tiêu & Cam Kết →</a> — đặt mục tiêu là một nghi thức riêng, nên làm TRƯỚC khi bắt đầu ghi chép tháng mới, không gộp chung với việc nhìn lại ở đây.</div>
-
-          <button class="btn no-print" style="margin-top:16px;" id="tk-save-reflection" ${state.savingReflection?'disabled':''}>${state.savingReflection?'Đang lưu…':'Lưu bài học nhìn lại'}</button>
-          <span class="no-print" id="tk-reflection-saved" style="margin-left:10px;color:var(--accent);font-weight:600;">${state.savedReflectionMsg}</span>
-        </div>
+        </details>
+        <div class="btn-row no-print" style="margin-top:6px;"><span class="btn-ghost btn btn-sm" id="tk-print">🖨️</span></div>
       `}
     `;
   }
@@ -388,16 +364,16 @@ function render(container, ctx){
   // tự động nào để đối chiếu) nên để người dùng tự đánh dấu đã đạt hay chưa.
   function goalVsActualHtml(){
     const g = state.goalRow;
-    const fmt = n => Number(n).toLocaleString('vi-VN') + 'đ';
+    const fmt = n => fmtMoneyShort(n);
     const hasAssetGoal = g && (Number(g.goal_new_asset) || (g.goal_new_asset_type||'').trim());
     const hasAnyGoal = g && (Number(g.goal_income) || Number(g.goal_savings) || Number(g.goal_debt_reduction) || hasAssetGoal);
     if(!hasAnyGoal){
-      return `<div class="hint-box">Tháng này chưa đặt mục tiêu — đặt ở <a href="#muc-tieu" style="color:var(--accent);font-weight:600;">Mục Tiêu & Cam Kết →</a> để cuối tháng có cái để so sánh.</div>`;
+      return `<div style="text-align:center;padding:10px 0;"><div style="font-size:48px;line-height:1;">🚩</div><a href="#muc-tieu" class="btn btn-sm" style="display:inline-block;margin-top:12px;text-decoration:none;">➕</a></div>`;
     }
     const items = [
-      { label:'Thu nhập', goal:Number(g.goal_income)||0, actual:state.cashFlow.income },
-      { label:'Tích lũy (thu − chi)', goal:Number(g.goal_savings)||0, actual:state.cashFlow.income - state.cashFlow.expense },
-      { label:'Giảm nợ (Trả nợ + Trả góp trong tháng)', goal:Number(g.goal_debt_reduction)||0, actual:state.debtPaid },
+      { icon:'💰', label:'Thu nhập', goal:Number(g.goal_income)||0, actual:state.cashFlow.income },
+      { icon:'🏦', label:'Tích lũy (thu − chi)', goal:Number(g.goal_savings)||0, actual:state.cashFlow.income - state.cashFlow.expense },
+      { icon:'💳', label:'Giảm nợ (Trả nợ + Trả góp trong tháng)', goal:Number(g.goal_debt_reduction)||0, actual:state.debtPaid },
     ].filter(i=>i.goal > 0);
     let achieved = 0;
     const rows = items.map(i=>{
@@ -405,15 +381,13 @@ function render(container, ctx){
       if(pct >= 100) achieved++;
       const color = pct >= 100 ? 'var(--accent)' : pct >= 60 ? 'var(--gold)' : 'var(--danger)';
       return `
-        <div style="margin-bottom:16px;">
-          <div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:4px;">
-            <span>${esc(i.label)}</span>
-            <span><b style="color:${i.actual<0?'var(--danger)':'inherit'};">${fmt(i.actual)}</b> / ${fmt(i.goal)}</span>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;" title="${esc(i.label)}">
+          <div style="width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">${i.icon}</div>
+          <div style="flex:1;min-width:0;">
+            <div style="height:12px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${Math.min(100,Math.max(0,pct))}%;background:${color};border-radius:999px;"></div></div>
+            <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px;">${fmt(i.actual)} / ${fmt(i.goal)}</div>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div style="flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${Math.min(100,Math.max(0,pct))}%;background:${color};border-radius:999px;"></div></div>
-            <b style="min-width:46px;text-align:right;font-size:14.5px;color:${color};">${pct}%</b>
-          </div>
+          <b style="min-width:46px;text-align:right;font-size:15px;color:${color};">${pct>=100?'✅':pct+'%'}</b>
         </div>`;
     }).join('');
     let total = items.length;
@@ -423,26 +397,25 @@ function render(container, ctx){
       const done = !!g.goal_new_asset_achieved;
       if(done) achieved++;
       assetRow = `
-        <div style="margin-bottom:8px;">
-          <div style="display:flex;justify-content:space-between;gap:10px;font-size:15px;margin-bottom:6px;">
-            <span>Tài sản mới${(g.goal_new_asset_type||'').trim()?` (${esc(g.goal_new_asset_type)})`:''}</span>
-            <span>${Number(g.goal_new_asset)?`mục tiêu ${fmt(g.goal_new_asset)}`:''}</span>
-          </div>
-          <label style="display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer;">
-            <input type="checkbox" id="tk-goal-asset-achieved" ${done?'checked':''} style="width:20px;height:20px;"> Tôi đã đạt mục tiêu này
-          </label>
-          ${state.goalAssetError ? `<div style="font-size:13.5px;color:var(--danger);margin-top:4px;">${esc(state.goalAssetError)}</div>` : ''}
-        </div>`;
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;" title="Tài sản mới${(g.goal_new_asset_type||'').trim()?` (${esc(g.goal_new_asset_type)})`:''} — tick khi đã đạt">
+          <div style="width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🏠</div>
+          <span style="flex:1;font-size:14.5px;">${(g.goal_new_asset_type||'').trim()?esc(g.goal_new_asset_type):''}${Number(g.goal_new_asset)?` · ${fmt(g.goal_new_asset)}`:''}</span>
+          <input type="checkbox" id="tk-goal-asset-achieved" ${done?'checked':''} style="width:26px;height:26px;">
+        </label>
+        ${state.goalAssetError ? `<div style="font-size:13.5px;color:var(--danger);margin-top:4px;">${esc(state.goalAssetError)}</div>` : ''}`;
     }
     const allDone = achieved === total;
     return `
-      <div style="font-size:15.5px;font-weight:600;margin-bottom:14px;color:${allDone?'var(--accent)':'var(--ink)'};">${allDone?'🎉 ':''}Đạt ${achieved}/${total} mục tiêu tháng này</div>
-      ${rows}${assetRow}
-      <div style="font-size:13.5px;color:var(--ink-soft);margin-top:10px;">Muốn xem lại hoặc sửa Lời Cam Kết: <a href="#muc-tieu" style="color:var(--accent);font-weight:600;">Mục Tiêu & Cam Kết →</a></div>`;
+      <div style="text-align:center;font-size:22px;font-weight:800;margin-bottom:14px;color:${allDone?'var(--accent)':'var(--ink)'};">${allDone?'🎉 ':''}${achieved}/${total}</div>
+      ${rows}${assetRow}`;
   }
 
   function networthPreviewHtml(totalAssets, totalDebts, netWorth){
-    return `Tổng tài sản: <b>${totalAssets.toLocaleString('vi-VN')}đ</b> · Tổng tiêu sản: <b>${totalDebts.toLocaleString('vi-VN')}đ</b> · TÀI SẢN RÒNG: <b style="color:${netWorth>=0?'var(--accent)':'var(--danger)'};font-size:16.5px;">${netWorth.toLocaleString('vi-VN')}đ</b>`;
+    return `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+      <div style="background:var(--accent-soft);border-radius:16px;padding:10px 2px;"><div style="font-size:22px;">🏦</div><div style="font-weight:800;color:var(--accent-dark);font-size:15px;">${fmtMoneyShort(totalAssets)}</div></div>
+      <div style="background:var(--danger-soft);border-radius:16px;padding:10px 2px;"><div style="font-size:22px;">💳</div><div style="font-weight:800;color:var(--danger);font-size:15px;">${fmtMoneyShort(totalDebts)}</div></div>
+      <div style="background:${netWorth>=0?'var(--black)':'var(--danger)'};border-radius:16px;padding:10px 2px;"><div style="font-size:22px;">${netWorth>=0?'🌳':'🌰'}</div><div style="font-weight:800;color:#fff;font-size:15px;">${fmtMoneyShort(netWorth)}</div></div>
+    </div>`;
   }
 
   function recomputeNetworthPreview(){

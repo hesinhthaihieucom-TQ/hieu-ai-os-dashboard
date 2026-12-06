@@ -30,6 +30,7 @@ function render(container, ctx){
     beliefsResolved: [], beliefsActive: [],
     reflectionSummary: '', nextYearGoals: {}, saving: false, savedMsg: '',
     months: [],   // thu/chi từng tháng trong năm (12 dòng) để xem lại
+    nwSeries: [], // tài sản ròng từng tháng đã lưu (vẽ đường)
   };
 
   function draw(){ container.innerHTML = html(); bind(); }
@@ -65,6 +66,7 @@ function render(container, ctx){
     });
 
     const snapshots = snapshotsRes.data || [];
+    state.nwSeries = snapshots.map(r=>({ m:Number(String(r.snapshot_month).slice(5,7)), v:netWorthOf(r) }));
     state.netWorthStart = snapshots.length ? netWorthOf(snapshots[0]) : null;
     state.netWorthEnd = snapshots.length ? netWorthOf(snapshots[snapshots.length-1]) : null;
     state.tichLuyStart = snapshots.length ? tichLuyStockOf(snapshots[0]) : null;
@@ -108,101 +110,112 @@ function render(container, ctx){
     setTimeout(()=>{ state.savedMsg=''; const el = container.querySelector('#tn-saved'); if(el) el.textContent=''; }, 1800);
   }
 
+  function nwLineHtml(){
+    const pts = state.nwSeries;
+    if(pts.length < 2) return '';
+    const W=320,H=110,pad=14;
+    const vs = pts.map(p=>p.v), mn=Math.min(...vs), mx=Math.max(...vs), span=(mx-mn)||1;
+    const x = m => pad + (m-1)/11*(W-2*pad);
+    const y = v => H-pad - (v-mn)/span*(H-2*pad);
+    const path = pts.map((p,i)=>`${i?'L':'M'}${x(p.m).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+      <path d="${path}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      ${pts.map(p=>`<circle cx="${x(p.m).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="var(--gold)"/>`).join('')}
+    </svg>`;
+  }
+
   function html(){
     const savingsRate = state.totalIncome>0 ? Math.round((state.totalIncome-state.totalExpense)/state.totalIncome*1000)/10 : 0;
     const netWorthChange = (state.netWorthStart!=null && state.netWorthEnd!=null) ? state.netWorthEnd - state.netWorthStart : null;
     const tichLuyChange = (state.tichLuyStart!=null && state.tichLuyEnd!=null) ? state.tichLuyEnd - state.tichLuyStart : null;
+    const navBtn = 'width:40px;height:40px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;';
+    const grew = netWorthChange!=null && netWorthChange>0;
+    const tree = netWorthChange==null ? '🌱' : (netWorthChange>0 ? '🌳' : netWorthChange===0 ? '🌿' : '🌰');
+    const tile = (icon, val, color, bg, title)=>`<div style="background:${bg};border-radius:18px;padding:12px 2px;text-align:center;" title="${esc(title)}"><div style="font-size:26px;line-height:1;">${icon}</div><div style="font-size:15px;font-weight:800;color:${color};margin-top:4px;">${val}</div></div>`;
+    const signed = n => n==null ? '—' : (n>=0?'+':'−')+fmtMoneyShort(Math.abs(n));
+    const maxM = Math.max(1, ...state.months.map(m=>Math.max(m.income,m.expense)));
 
     return `
-      <div class="page-head">
-        <h1>Tổng Kết Năm</h1>
-        <p>Bản phóng to của Tổng Kết Tháng — nhìn lại cả năm ${state.year}, kèm Điểm Nghiệp trung bình cả năm (từ lịch sử đã lưu ở Chấm Điểm Nghiệp Tiền) và hành trình Hạt Giống Phước - Nghiệp.</p>
-      </div>
-
-      <div class="chips" style="margin-bottom:18px;">
-        <div class="chip" data-year-nav="-1">← ${state.year-1}</div>
-        <div class="chip selected">${state.year}</div>
-        <div class="chip" data-year-nav="1">${state.year+1} →</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span data-year-nav="-1" style="${navBtn}">◀</span>
+        <span style="font-size:18px;font-weight:800;">🏆 ${state.year}</span>
+        <span data-year-nav="1" style="${navBtn}">▶</span>
       </div>
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
-        <div class="section">
-          <h3>🧭 Số liệu cả năm</h3>
-          <div class="source-grid">
-            <div class="source-card"><div class="ic" style="font-size:17px;color:var(--accent);">${state.totalIncome.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu cả năm</div></div>
-            <div class="source-card"><div class="ic" style="font-size:17px;color:var(--danger);">${state.totalExpense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi cả năm</div></div>
-            <div class="source-card"><div class="ic" style="font-size:17px;">${savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
-            <div class="source-card"><div class="ic" style="font-size:17px;${netWorthChange==null?'':`color:${netWorthChange>=0?'var(--accent)':'var(--danger)'};`}">${netWorthChange==null?'Chưa đủ dữ liệu':(netWorthChange>=0?'+':'')+netWorthChange.toLocaleString('vi-VN')+'đ'}</div><div class="label">Tài sản ròng thay đổi</div></div>
-            <div class="source-card"><div class="ic" style="font-size:17px;${tichLuyChange==null?'':`color:${tichLuyChange>=0?'var(--accent)':'var(--danger)'};`}">${tichLuyChange==null?'Chưa đủ dữ liệu':(tichLuyChange>=0?'+':'')+tichLuyChange.toLocaleString('vi-VN')+'đ'}</div><div class="label">Tích lũy thay đổi</div></div>
-          </div>
-          <div class="hint-box" style="margin-top:10px;">Dựa vào cân đối tài sản đã lưu ở <a href="#tong-ket-thang" style="color:var(--accent);font-weight:600;">Tổng Kết Tháng →</a> đầu năm và tháng gần nhất trong năm ${state.year}. Xem xu hướng chi tiết hơn ở <a href="#danh-muc" style="color:var(--accent);font-weight:600;">Tích Lũy →</a>.</div>
+        <div class="section dark" style="text-align:center;padding:22px 16px;">
+          <div style="font-size:52px;line-height:1;">${tree}</div>
+          <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.15;margin-top:6px;">${signed(netWorthChange)}</div>
+          <div style="font-size:15px;color:rgba(255,255,255,.75);margin-top:2px;" title="Tài sản ròng đầu năm → cuối năm">🌳 ${state.netWorthStart==null?'—':fmtMoneyShort(state.netWorthStart)} → ${state.netWorthEnd==null?'—':fmtMoneyShort(state.netWorthEnd)}</div>
+          ${state.nwSeries.length>1 ? `<div style="margin-top:12px;">${nwLineHtml()}</div>` : ''}
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
+          ${tile('💰', fmtMoneyShort(state.totalIncome), 'var(--accent-dark)', 'var(--accent-soft)', 'Tổng thu cả năm')}
+          ${tile('💸', fmtMoneyShort(state.totalExpense), 'var(--danger)', 'var(--danger-soft)', 'Tổng chi cả năm')}
+          ${tile('🏦', savingsRate+'%', 'var(--gold-dark)', 'var(--gold-soft)', 'Tỷ lệ tích lũy')}
         </div>
 
         <div class="section">
-          <h3>📚 Xem lại từng tháng trong năm ${state.year}</h3>
-          <details>
-            <summary style="cursor:pointer;font-size:15px;color:var(--ink-soft);">▾ Thu — chi — tích lũy của 12 tháng</summary>
-            <div style="margin-top:10px;">
-              ${state.months.map(m=>`
-                <div style="padding:9px 0;border-bottom:1px solid var(--line);">
-                  <div style="font-size:15px;font-weight:600;">Tháng ${m.n}</div>
-                  <div style="font-size:14px;color:var(--ink-soft);margin-top:3px;line-height:1.5;">
-                    ${m.income===0 && m.expense===0 ? 'Chưa ghi gì' : `Thu ${m.income.toLocaleString('vi-VN')}đ · Chi ${m.expense.toLocaleString('vi-VN')}đ${m.rate!=null?` · Tích lũy ${m.rate}%`:''}`}
-                  </div>
-                </div>`).join('')}
+          <h3>📅 💰 💸</h3>
+          <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:120px;">
+            ${state.months.map(m=>`<div title="Tháng ${m.n}" style="display:flex;gap:1px;align-items:end;height:100%;"><div style="flex:1;background:var(--accent);border-radius:3px 3px 0 0;height:${Math.round(m.income/maxM*100)}%;min-height:${m.income?2:0}px;"></div><div style="flex:1;background:var(--danger);opacity:.8;border-radius:3px 3px 0 0;height:${Math.round(m.expense/maxM*100)}%;min-height:${m.expense?2:0}px;"></div></div>`).join('')}
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:11px;color:var(--ink-soft);text-align:center;margin-top:4px;">${state.months.map(m=>`<span>${m.n}</span>`).join('')}</div>
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;font-size:15px;color:var(--ink-soft);text-align:center;list-style:none;">⋯</summary>
+            <div style="margin-top:8px;">
+              ${state.months.map(m=>`<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;"><b style="width:34px;">T${m.n}</b><span style="flex:1;">${m.income===0 && m.expense===0 ? '—' : `💰 ${fmtMoneyShort(m.income)} · 💸 ${fmtMoneyShort(m.expense)}${m.rate!=null?` · 🏦 ${m.rate}%`:''}`}</span></div>`).join('')}
             </div>
-            <div style="margin-top:8px;font-size:14px;color:var(--ink-soft);">Muốn xem chi tiết 1 tháng (danh mục, mục tiêu, tài sản): sang <a href="#tong-ket-thang" style="color:var(--accent);font-weight:600;">Tổng Kết Tháng →</a> rồi chọn tháng.</div>
           </details>
         </div>
 
         <div class="section">
-          <h3>🔥 Điểm Nghiệp trung bình cả năm</h3>
+          <h3>🔥 ${state.karmaAvg===null?'':`<span style="font-size:14px;color:var(--ink-soft);font-weight:600;">×${state.karmaCount}</span>`}</h3>
           ${state.karmaAvg === null
-            ? `<div class="hint-box">Chưa có lần nào bấm "💾 Lưu kết quả này" trong năm ${state.year} — sang <a href="#thiet-lap-nhanh" style="color:var(--accent);font-weight:600;">Chấm Điểm Nghiệp Tiền →</a> làm bài rồi lưu lại vài lần trong năm để có số liệu ở đây.</div>`
-            : `
-            <p style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Trung bình ${state.karmaCount} lần đã lưu trong năm ${state.year}.</p>
-            <div style="display:flex;flex-direction:column;gap:8px;">
+            ? `<div style="text-align:center;padding:8px 0;"><div style="font-size:48px;line-height:1;">🔥</div><a href="#thiet-lap-nhanh" class="btn btn-sm" style="display:inline-block;margin-top:12px;text-decoration:none;">➕</a></div>`
+            : `<div style="display:flex;flex-direction:column;gap:10px;">
               ${HOUSES.map(h=>{
                 const v = state.karmaAvg[h.key];
-                return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);">
-                  <span style="font-size:15px;">${esc(h.label)}</span>
-                  <b style="font-family:'Be Vietnam Pro',sans-serif;color:var(--accent);">${v==null?'—':v+'/100'}</b>
+                const pct = v==null?0:Math.max(0,Math.min(100,v));
+                const color = pct>=70?'var(--accent)':pct>=40?'var(--gold)':'var(--danger)';
+                return `<div style="display:flex;align-items:center;gap:10px;" title="${esc(h.label)}">
+                  <div style="width:100px;font-size:13.5px;line-height:1.25;flex-shrink:0;">${esc(h.label)}</div>
+                  <div style="flex:1;height:12px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${pct}%;background:${color};border-radius:999px;"></div></div>
+                  <b style="min-width:30px;text-align:right;font-size:15px;color:${color};">${v==null?'—':v}</b>
                 </div>`;
               }).join('')}
-            </div>
-            <div class="hint-box" style="margin-top:10px;">Xem lại từng lần chấm điểm trong năm ở tab <a href="#thiet-lap-nhanh" style="color:var(--accent);font-weight:600;">📈 Theo Dõi Kết Quả →</a>.</div>
-          `}
+            </div>`}
         </div>
 
         <div class="section">
-          <h3>🌱 Hạt Giống trong năm</h3>
+          <h3>🌱</h3>
           ${(state.beliefsResolved.length + state.beliefsActive.length) === 0
-            ? `<div class="hint-box">Chưa ghi hạt giống nào trong năm ${state.year} — sang <a href="#tang-thuc" style="color:var(--accent);font-weight:600;">Hạt Giống Phước - Nghiệp →</a> khi thấy 1 Nút Chặn Dòng Tiền lặp lại.</div>`
-            : `
-            <div class="source-grid" style="margin-bottom:10px;">
-              <div class="source-card"><div class="ic" style="font-size:18px;color:var(--accent);">${state.beliefsResolved.length}</div><div class="label">Đã chuyển hoá</div></div>
-              <div class="source-card"><div class="ic" style="font-size:18px;color:var(--gold);">${state.beliefsActive.length}</div><div class="label">Còn đang active</div></div>
-            </div>
-            ${state.beliefsActive.length > 0 ? `<div class="hint-box">Còn <b>${state.beliefsActive.length}</b> hạt giống chưa chuyển hoá — xem lại ở <a href="#tang-thuc" style="color:var(--accent);font-weight:600;">Hạt Giống Phước - Nghiệp →</a>.</div>` : ''}
-          `}
+            ? `<div style="text-align:center;padding:8px 0;"><div style="font-size:48px;line-height:1;">🌰</div><a href="#tang-thuc" class="btn btn-sm" style="display:inline-block;margin-top:12px;text-decoration:none;">➕</a></div>`
+            : `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+                ${tile('🌳', state.beliefsResolved.length, 'var(--accent-dark)', 'var(--accent-soft)', 'Đã chuyển hoá')}
+                ${tile('🌱', state.beliefsActive.length, 'var(--gold-dark)', 'var(--gold-soft)', 'Còn đang active')}
+              </div>`}
         </div>
 
         <div class="section">
-          <h3>✍️ Nhìn lại năm ${state.year}</h3>
-          <textarea id="tn-summary" rows="4" placeholder="Năm nay dòng tiền của bạn thay đổi thế nào? Điều gì đáng nhớ nhất về hành trình tâm thức tiền của bạn?">${esc(state.reflectionSummary)}</textarea>
+          <h3>✍️ ${state.year}</h3>
+          <textarea id="tn-summary" rows="3" placeholder="Năm nay dòng tiền của bạn thay đổi thế nào? Điều đáng nhớ nhất?">${esc(state.reflectionSummary)}</textarea>
         </div>
 
         <div class="section">
-          <h3>🎯 Lời cam kết cho năm ${state.year+1}</h3>
-          <p style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Không bắt buộc — viết cho trụ nào bạn muốn tập trung năm tới.</p>
-          ${HOUSES.map(h=>`
-            <div style="margin-top:10px;">
-              <label style="display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;">${esc(h.label)}</label>
-              <textarea data-nextyear-goal="${h.key}" placeholder="${esc(HOUSE_GOAL_ANCHOR[h.key])}">${esc(state.nextYearGoals[h.key] || '')}</textarea>
-            </div>
-          `).join('')}
-          <button class="btn btn-full" style="margin-top:16px;" id="tn-save" ${state.saving?'disabled':''}>${state.saving?'Đang lưu…':(state.savedMsg||'Lưu Tổng Kết Năm')}</button>
+          <h3>🎯 ${state.year+1}</h3>
+          <details ${Object.keys(state.nextYearGoals).some(k=>(state.nextYearGoals[k]||'').trim())?'open':''}>
+            <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);text-align:center;list-style:none;">⋯ ✍️</summary>
+            ${HOUSES.map(h=>`
+              <div style="margin-top:10px;">
+                <label style="display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;">${esc(h.label)}</label>
+                <textarea data-nextyear-goal="${h.key}" placeholder="${esc(HOUSE_GOAL_ANCHOR[h.key])}">${esc(state.nextYearGoals[h.key] || '')}</textarea>
+              </div>
+            `).join('')}
+          </details>
         </div>
+        <button class="btn btn-full" style="font-size:24px;padding:12px;" id="tn-save" ${state.saving?'disabled':''}>${state.saving?'…':(state.savedMsg||'✓')}</button>
       `}
     `;
   }

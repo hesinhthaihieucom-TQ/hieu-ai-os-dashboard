@@ -432,6 +432,15 @@ const CATEGORY_ICON_RULES = [
   [/cha me|bo me|gia dinh|phung duong/, '👨‍👩‍👧'],
   [/tu tam|thien|tam linh|chua|le chua/, '🪷'],
 ];
+// Số tiền rút gọn cho thẻ/thanh (tỷ / tr / k) — dùng ở các màn "ít chữ nhiều hình" (2026-12-06).
+function fmtMoneyShort(n){
+  n = Number(n)||0;
+  const abs = Math.abs(n);
+  if(abs >= 1e9) return (n/1e9).toFixed(1).replace('.',',').replace(',0','') + ' tỷ';
+  if(abs >= 1e6) return (n/1e6).toFixed(1).replace('.',',').replace(',0','') + 'tr';
+  if(abs >= 1e3) return Math.round(n/1e3) + 'k';
+  return String(Math.round(n));
+}
 function categoryIcon(label, type){
   const s = String(label||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
   if(label === TICH_LUY_CATEGORY_LABEL) return '🏦';
