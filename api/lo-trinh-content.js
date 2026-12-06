@@ -159,3 +159,6 @@ module.exports = async (req, res) => {
   const js = FILES.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n');
   res.status(200).json({ ok: true, access: true, name, js });
 };
+
+// Cho api/lo-trinh-admin.js đọc danh sách học viên 1:1 (chị Quỳnh mở lộ trình từng người ở /lotrinh90ngay/quan-tri.html), không phải chép lại danh sách ở 2 chỗ.
+module.exports.STUDENTS = STUDENTS;

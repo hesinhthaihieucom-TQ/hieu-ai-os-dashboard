@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF7ED">
+<title>Quản trị lộ trình học viên</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#FFF7ED; --card:#fff; --ink:#1F2937; --mute:#6B7280; --line:#FED7AA; --brand:#EA580C; --soft:#FFEDD5; --ok:#16A34A; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+body{ font-family:'Be Vietnam Pro',system-ui,sans-serif; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.55; }
+.wrap{ max-width:760px; margin:0 auto; padding:20px 16px 60px; }
+.eyebrow{ font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); }
+h1{ font-size:26px; line-height:1.2; font-weight:800; margin:4px 0 4px; } h1 em{ font-style:normal; color:var(--brand); }
+.sub{ color:var(--mute); font-size:15px; margin-bottom:14px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px; box-shadow:0 12px 28px -24px rgba(234,88,12,.8); }
+h2{ font-size:19px; font-weight:800; margin:22px 0 8px; } h2 small{ font-weight:600; color:var(--mute); font-size:14px; }
+.row{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:12px 0; border-top:1px solid #FFEBD6; } .row:first-child{ border-top:0; }
+.who{ flex:1 1 180px; min-width:0; } .who b{ font-size:17px; display:block; overflow-wrap:anywhere; } .who span{ color:var(--mute); font-size:14px; }
+.btn{ font:inherit; font-weight:800; font-size:15px; border-radius:999px; padding:9px 18px; cursor:pointer; text-decoration:none; display:inline-block; border:2px solid var(--brand); }
+.btn.go{ background:var(--brand); color:#fff; } .btn.cp{ background:#fff; color:var(--brand); }
+input[type=text],input[type=email],input[type=password]{ width:100%; font:inherit; font-size:16px; padding:11px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; margin:6px 0; }
+.search{ margin:10px 0 0; }
+.msg{ padding:12px 14px; border-radius:12px; background:var(--soft); color:#9A3412; font-size:15px; margin:10px 0; } .msg.err{ background:#FEE2E2; color:#991B1B; }
+.empty{ color:var(--mute); padding:8px 0; font-size:15px; }
+.hide{ display:none!important; }
+.tag{ display:inline-block; font-size:12.5px; font-weight:800; border-radius:999px; padding:2px 10px; background:var(--soft); color:#9A3412; margin-left:6px; vertical-align:2px; }
+.tag.ok{ background:#DCFCE7; color:#166534; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Hiểu để Xây Kênh</div>
+  <h1>Lộ trình của <em>học viên</em></h1>
+  <p class="sub">Bấm "Mở lộ trình" để xem đúng trang học viên đang thấy. Chỉ chị mở được trang này.</p>
+
+  <div id="msg"></div>
+  <div id="login" class="card hide">
+    <b>Đăng nhập bằng tài khoản của chị</b>
+    <input id="em" type="email" placeholder="Email" autocomplete="username">
+    <input id="pw" type="password" placeholder="Mật khẩu" autocomplete="current-password">
+    <button id="go" class="btn go" style="width:100%;margin-top:6px">Vào xem</button>
+    <div id="lmsg"></div>
+  </div>
+
+  <div id="main" class="hide">
+    <input id="q" class="search" type="text" placeholder="Tìm học viên theo tên…">
+    <h2>Học viên chương trình 1:1 <small id="n1"></small></h2>
+    <div class="card" id="l1"></div>
+    <h2>Học viên bộ kit Hiểu để Xây Kênh <small id="n2"></small></h2>
+    <div class="card" id="l2"></div>
+    <p class="sub" style="margin-top:14px">Học viên bộ kit tự hiện ở đây khi họ chạy lệnh đầu tiên và đẩy trang lên, chị không phải thêm tay.</p>
+    <p class="sub"><a href="#" id="out" style="color:var(--brand);font-weight:700">Thoát</a></p>
+  </div>
+</div>
+<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var URL_SB = 'https://ltcjlnvceuspnwldsbgi.supabase.co', KEY = 'sb_publishable_j0ohsTIc7Df5_dz5vDiniA_nB5jPYWy';
+  var m = location.pathname.match(/^(.*?\/(?:lotrinh90ngay|lo-trinh-90-ngay)\/)/), BASE = m ? m[1] : '/';
+  var sb = window.supabase ? window.supabase.createClient(URL_SB, KEY) : null;
+  var data = null;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function safeHref(u){ return /^https:\/\/hesinhthaihieu\.com\/lotrinh90ngay\//.test(u || '') ? u : '#'; }
+  function ago(iso){
+    if(!iso) return 'chưa có';
+    var d = new Date(iso); if(isNaN(d)) return '';
+    var s = Math.round((Date.now() - d.getTime()) / 1000);
+    if(s < 90) return 'vừa xong'; if(s < 3600) return Math.round(s/60) + ' phút trước';
+    if(s < 86400) return Math.round(s/3600) + ' giờ trước'; return Math.round(s/86400) + ' ngày trước';
+  }
+  function norm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase(); }
+  function row(x, extra){
+    return '<div class="row"><div class="who"><b>' + esc(x.ten || x.slug) + extra.tag + '</b><span>' + esc(extra.sub) + '</span></div>' +
+      '<a class="btn go" target="_blank" rel="noopener" href="' + esc(safeHref(x.link)) + '">Mở lộ trình</a>' +
+      '<button class="btn cp" type="button" data-link="' + esc(safeHref(x.link)) + '">Chép link</button></div>';
+  }
+  function draw(){
+    var q = norm($('q').value);
+    var a = (data.mot11 || []).filter(function(x){ return !q || norm(x.ten + ' ' + x.slug).indexOf(q) >= 0; });
+    var b = (data.boKit || []).filter(function(x){ return !q || norm(x.ten + ' ' + x.slug).indexOf(q) >= 0; });
+    $('n1').textContent = '(' + a.length + ')'; $('n2').textContent = '(' + b.length + ')';
+    $('l1').innerHTML = a.length ? a.map(function(x){ return row(x, { tag: '', sub: 'Lộ trình riêng theo ngày' + (x.linkNgan ? ' · có link ngắn' : '') }); }).join('') : '<div class="empty">Không có học viên nào khớp.</div>';
+    $('l2').innerHTML = b.length ? b.map(function(x){ return row(x, { tag: '<span class="tag ' + (x.soBang >= 5 ? 'ok' : '') + '">' + x.soBang + '/5 bảng</span>', sub: 'Cập nhật ' + ago(x.capNhat) }); }).join('') : '<div class="empty">' + (data.chuaCoBang ? 'Hệ thống bộ kit chưa có bảng lưu trữ (cần chạy supabase/schema_hieukenh.sql).' : 'Chưa có học viên bộ kit nào đẩy trang lên.') + '</div>';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-link]'), function(bt){
+      bt.onclick = function(){ var l = bt.getAttribute('data-link'); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function(){ bt.textContent = 'Đã chép'; setTimeout(function(){ bt.textContent = 'Chép link'; }, 1500); }, function(){ window.prompt('Chép link này:', l); }); };
+    });
+  }
+  function msg(t, err){ $('msg').innerHTML = t ? '<div class="msg ' + (err ? 'err' : '') + '">' + esc(t) + '</div>' : ''; }
+  function load(){
+    sb.auth.getSession().then(function(r){
+      var s = r && r.data && r.data.session;
+      if(!s){ $('login').classList.remove('hide'); $('main').classList.add('hide'); return; }
+      $('login').classList.add('hide'); $('main').classList.remove('hide'); msg('Đang tải danh sách…');
+      return fetch(BASE + 'api/lo-trinh-admin', { headers: { Authorization: 'Bearer ' + s.access_token } }).then(function(x){ return x.json().then(function(j){ return { st: x.status, j: j }; }); }).then(function(o){
+        if(o.st === 403){ msg('Tài khoản này không phải chủ hệ thống nên không xem được danh sách.', true); $('l1').innerHTML = ''; $('l2').innerHTML = ''; return; }
+        if(o.st !== 200 || !o.j || !o.j.ok){ msg('Chưa tải được danh sách, tải lại trang giúp mình.', true); return; }
+        data = o.j; msg(''); draw();
+      });
+    }).catch(function(){ msg('Không kết nối được máy chủ, tải lại trang giúp mình.', true); });
+  }
+  $('q').addEventListener('input', function(){ if(data) draw(); });
+  $('go').onclick = function(){
+    var em = $('em').value.trim(), pw = $('pw').value; if(!em || !pw){ $('lmsg').innerHTML = '<div class="msg err">Nhập đủ email và mật khẩu.</div>'; return; }
+    $('lmsg').innerHTML = '<div class="msg">Đang đăng nhập…</div>';
+    sb.auth.signInWithPassword({ email: em, password: pw }).then(function(r){
+      if(r.error){ $('lmsg').innerHTML = '<div class="msg err">Sai email hoặc mật khẩu.</div>'; return; }
+      $('lmsg').innerHTML = ''; load();
+    });
+  };
+  $('pw').addEventListener('keydown', function(e){ if(e.key === 'Enter') $('go').click(); });
+  $('out').onclick = function(e){ e.preventDefault(); sb.auth.signOut().then(function(){ location.reload(); }); };
+  if(sb) load(); else msg('Không tải được thư viện đăng nhập, tải lại trang giúp mình.', true);
+})();
+</script>
+</body>
+</html>
