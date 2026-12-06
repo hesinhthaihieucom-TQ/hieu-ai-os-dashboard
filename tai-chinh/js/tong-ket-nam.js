@@ -161,17 +161,17 @@ function render(container, ctx){
           <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:120px;">
             ${state.months.map(m=>`<div title="Tháng ${m.n}" style="display:flex;gap:1px;align-items:end;height:100%;"><div style="flex:1;background:var(--accent);border-radius:3px 3px 0 0;height:${Math.round(m.income/maxM*100)}%;min-height:${m.income?2:0}px;"></div><div style="flex:1;background:var(--danger);opacity:.8;border-radius:3px 3px 0 0;height:${Math.round(m.expense/maxM*100)}%;min-height:${m.expense?2:0}px;"></div></div>`).join('')}
           </div>
-          <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:11px;color:var(--ink-soft);text-align:center;margin-top:4px;">${state.months.map(m=>`<span>${m.n}</span>`).join('')}</div>
+          <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:13px;color:var(--ink-soft);text-align:center;margin-top:4px;">${state.months.map(m=>`<span>${m.n}</span>`).join('')}</div>
           <details style="margin-top:10px;">
             <summary style="cursor:pointer;font-size:15px;color:var(--ink-soft);text-align:center;list-style:none;">⋯</summary>
             <div style="margin-top:8px;">
-              ${state.months.map(m=>`<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;"><b style="width:34px;">T${m.n}</b><span style="flex:1;">${m.income===0 && m.expense===0 ? '—' : `💰 ${fmtMoneyShort(m.income)} · 💸 ${fmtMoneyShort(m.expense)}${m.rate!=null?` · 🏦 ${m.rate}%`:''}`}</span></div>`).join('')}
+              ${state.months.map(m=>`<div style="display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px;"><b style="width:34px;">T${m.n}</b><span style="flex:1;">${m.income===0 && m.expense===0 ? '—' : `💰 ${fmtMoneyShort(m.income)} · 💸 ${fmtMoneyShort(m.expense)}${m.rate!=null?` · 🏦 ${m.rate}%`:''}`}</span></div>`).join('')}
             </div>
           </details>
         </div>
 
         <div class="section">
-          <h3>🔥 ${state.karmaAvg===null?'':`<span style="font-size:14px;color:var(--ink-soft);font-weight:600;">×${state.karmaCount}</span>`}</h3>
+          <h3>🔥 ${state.karmaAvg===null?'':`<span style="font-size:16px;color:var(--ink-soft);font-weight:600;">×${state.karmaCount}</span>`}</h3>
           ${state.karmaAvg === null
             ? `<div style="text-align:center;padding:8px 0;"><div style="font-size:48px;line-height:1;">🔥</div><a href="#thiet-lap-nhanh" class="btn btn-sm" style="display:inline-block;margin-top:12px;text-decoration:none;">➕</a></div>`
             : `<div style="display:flex;flex-direction:column;gap:10px;">
@@ -180,7 +180,7 @@ function render(container, ctx){
                 const pct = v==null?0:Math.max(0,Math.min(100,v));
                 const color = pct>=70?'var(--accent)':pct>=40?'var(--gold)':'var(--danger)';
                 return `<div style="display:flex;align-items:center;gap:10px;" title="${esc(h.label)}">
-                  <div style="width:100px;font-size:13.5px;line-height:1.25;flex-shrink:0;">${esc(h.label)}</div>
+                  <div style="width:100px;font-size:16px;line-height:1.25;flex-shrink:0;">${esc(h.label)}</div>
                   <div style="flex:1;height:12px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${pct}%;background:${color};border-radius:999px;"></div></div>
                   <b style="min-width:30px;text-align:right;font-size:15px;color:${color};">${v==null?'—':v}</b>
                 </div>`;
@@ -209,7 +209,7 @@ function render(container, ctx){
             <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);text-align:center;list-style:none;">⋯ ✍️</summary>
             ${HOUSES.map(h=>`
               <div style="margin-top:10px;">
-                <label style="display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;">${esc(h.label)}</label>
+                <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;">${esc(h.label)}</label>
                 <textarea data-nextyear-goal="${h.key}" placeholder="${esc(HOUSE_GOAL_ANCHOR[h.key])}">${esc(state.nextYearGoals[h.key] || '')}</textarea>
               </div>
             `).join('')}

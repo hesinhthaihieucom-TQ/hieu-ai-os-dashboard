@@ -35,7 +35,7 @@ function maybeShowInstallPrompt(){
       ` : `
         <div style="font-size:15px;color:var(--ink-soft);line-height:1.7;margin-bottom:18px;">Mở nhanh như 1 app riêng, không cần mở trình duyệt trước — cài mất vài giây.</div>
         <button id="ip-install" style="width:100%;background:var(--accent,#2F6F62);color:#fff;border:none;border-radius:999px;padding:13px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px;">Cài đặt ngay</button>
-        <span id="ip-later" style="display:inline-block;font-size:14.5px;color:var(--ink-soft);cursor:pointer;">Để sau</span>
+        <span id="ip-later" style="display:inline-block;font-size:16px;color:var(--ink-soft);cursor:pointer;">Để sau</span>
       `}
     </div>
   `;
@@ -98,7 +98,7 @@ function maybeShowInAppBrowserBanner(){
 
   const banner = document.createElement('div');
   banner.id = 'iab-banner';
-  banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:10000;background:#1E2420;color:#fff;padding:14px 16px;font-size:14.5px;line-height:1.6;box-shadow:0 2px 12px rgba(0,0,0,.3);';
+  banner.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:10000;background:#1E2420;color:#fff;padding:14px 16px;font-size:16px;line-height:1.6;box-shadow:0 2px 12px rgba(0,0,0,.3);';
   banner.innerHTML = `
     <div style="max-width:480px;margin:0 auto;">
       ⚠️ Bạn đang mở trong <b>${iab.label}</b> — trình duyệt này không lưu được app lên máy và không gửi được thông báo nhắc ghi chép.<br>

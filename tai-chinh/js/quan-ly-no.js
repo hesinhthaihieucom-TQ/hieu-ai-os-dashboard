@@ -1,8 +1,9 @@
 (function(){
-const TOUR_STEPS = [
-  { selector: '#ef-target', title: 'Quỹ Khẩn Cấp trước', text: 'Đặt mục tiêu Quỹ Khẩn Cấp (thường 10-20 triệu để bắt đầu, không cần đủ 3-6 tháng chi phí ngay khi đang nợ) — có quỹ nhỏ trước để 1 sự cố bất ngờ không đẻ ra khoản nợ mới.' },
-  { selector: '#add-debt', title: 'Khai chi tiết từng khoản nợ', text: 'Thêm từng khoản nợ với lãi suất, hạn trả — càng chi tiết, chiến lược trả nợ bên dưới càng chính xác.' },
-  { selector: '#extra-payment', title: 'Chiến lược trả nợ', text: 'Nhập số tiền dư ra có thể trả thêm mỗi tháng — hệ thống tự tính thứ tự nên trả khoản nào trước để hết nợ nhanh nhất, ít lãi nhất.' },
+const TOUR_STEPS_HUB = [
+  { selector: '.seg', title: '3 phần', text: '🛟 Quỹ khẩn cấp (đặt trước) · 💳 Các khoản nợ · ⚔️ Chiến lược trả nợ (tự tính thứ tự và số tháng).' },
+];
+const TOUR_STEPS_FLOW = [
+  { selector: '.step-prog', title: 'Từng bước một', text: 'Mỗi bước 1 câu hỏi, nhập xong bấm ✓ để sang bước tiếp. Nút ◀ để quay lại.' },
 ];
 
 const MAX_MONTHS = 600; // trần mô phỏng (50 năm) — vượt mốc này coi như "chưa xác định" (trả tối
@@ -68,6 +69,7 @@ function render(container, ctx){
     savingEmergency: false,
     savingDebt: false,
     error: null,
+    tab: 'debts', view: null, wiz: null, efField: null, openId: null,
   };
   const DRAFT_KEY = 'quan-ly-no-new-debt';
   function persistDraft(){ saveModuleDraft(ctx, DRAFT_KEY, { newDebt: state.newDebt }); }
@@ -194,342 +196,287 @@ function render(container, ctx){
       : Number(d.current_balance) * (Number(d.interest_rate)/100) / 12;
   }
   function monthlyInterestCost(){ return state.debts.reduce((s,d)=>s + debtMonthlyCost(d), 0); }
+  const isGreen = d => !!(d.crit_legit_source && d.crit_real_value && d.crit_clear_plan);
 
-  // Gợi ý xử lý trước — góp ý Quỳnh 2026-08-26: "AI cũng cần gợi ý cho người dùng cái nào nên xử lý
-  // trước". Không có AI thật trong app này (xem CLAUDE.md) nên đây là gợi ý DỰA TRÊN QUY TẮC rõ ràng,
-  // không phải suy luận mờ ảo: Nợ Hoảng Loạn LUÔN ưu tiên xử lý trước — không phải vì lãi cao/thấp,
-  // mà vì bản chất nó đang rút cạn bạn theo cách khác (nguồn không lành mạnh/không có kế hoạch) —
-  // rồi trong các khoản còn lại (Nợ Kiến Tạo) mới áp chiến lược Đà Thắng Nhỏ/Diệt Lãi Cao như cũ.
-  function priorityHtml(){
-    const panicDebts = state.debts.filter(d => !(d.crit_legit_source && d.crit_real_value && d.crit_clear_plan));
-    if(panicDebts.length === 0) return `<div class="hint-box">Tất cả khoản nợ hiện tại đều là 🟢 Nợ Kiến Tạo — cứ áp dụng 1 trong 2 chiến lược bên dưới theo tính cách của bạn, không có khoản nào cần xử lý gấp trước.</div>`;
-    return `
-      <div class="hint-box" style="border-color:var(--danger);background:#FBE5E5;">
-        <b>💡 Nên xử lý trước:</b> ${panicDebts.map(d=>`<b>${esc(d.creditor_name)}</b>`).join(', ')} — đây là 🔴 Nợ Hoảng Loạn, nên dồn lực xử lý TRƯỚC cả 2 chiến lược bên dưới, bất kể lãi suất cao hay thấp. Nợ Hoảng Loạn thường đi kèm nguồn không lành mạnh hoặc không có kế hoạch rõ ràng — để càng lâu, rủi ro (bị siết nợ, lãi phạt, vòng xoáy nợ chồng nợ) tăng nhanh hơn con số lãi suất thể hiện.
-      </div>
-    `;
+  // Nợ Hoảng Loạn LUÔN xếp trước (không vì lãi cao/thấp mà vì nguồn không lành mạnh/không có kế hoạch),
+  // rồi trong Nợ Kiến Tạo xếp theo số dư nhỏ → lớn. Quy tắc rõ ràng, không phải AI.
+  function sortedDebts(){
+    return state.debts.slice().sort((a,b)=> (isGreen(a)-isGreen(b)) || (Number(a.current_balance)-Number(b.current_balance)));
   }
 
-  function strategyResultsHtml(){
-    if(state.debts.length === 0) return '';
-    const extra = Number(state.extraPerMonth) || 0;
-    const snowball = simulateStrategy(state.debts, extra, 'snowball');
-    const avalanche = simulateStrategy(state.debts, extra, 'avalanche');
-    function fmtOrder(r){
-      if(!r.converged || r.payoffOrder.length === 0) return '';
-      return `<div style="margin-top:8px;font-size:14px;color:var(--ink-soft);">Thứ tự hết nợ: ${r.payoffOrder.map((p,i)=>`${i+1}) <b>${esc(p.name)}</b> (tháng ${p.month})`).join(' → ')}</div>`;
+  // ---- Các màn "1 bước 1 màn hình" (ví dụ thêm nợ, quỹ khẩn cấp, ghi trả nợ) ----
+  const BLANK_DEBT = ()=>({ creditor_name:'', current_balance:'', cost_type:'percent', interest_rate:'', flat_fee_amount:'', minimum_payment:'', due_day:'', crit_legit_source:false, crit_real_value:false, crit_clear_plan:false });
+  const DEBT_NAMES = [['💳','Thẻ tín dụng'],['🏛️','Vay ngân hàng'],['🏍️','Trả góp'],['🤝','Vay người quen']];
+  function wizSteps(f){ return ['name','balance','costType','cost','minimum','dueDay','crit']; }
+  function openWizard(mode, debt){
+    state.error = null;
+    if(mode === 'edit'){
+      state.wiz = { mode, id:debt.id, i:0, form:{
+        creditor_name:debt.creditor_name, current_balance:String(debt.current_balance),
+        cost_type: debt.cost_type || 'percent', interest_rate:String(debt.interest_rate||''),
+        flat_fee_amount: debt.flat_fee_amount!=null ? String(debt.flat_fee_amount) : '',
+        minimum_payment:String(debt.minimum_payment||''), due_day: debt.due_day?String(debt.due_day):'',
+        crit_legit_source: !!debt.crit_legit_source, crit_real_value: !!debt.crit_real_value, crit_clear_plan: !!debt.crit_clear_plan,
+      } };
+    } else {
+      state.wiz = { mode:'add', id:null, i:0, form: Object.assign(BLANK_DEBT(), state.newDebt) };
     }
-    function fmtResult(r){
-      if(!r.converged) return `<span style="color:var(--danger);">Chưa xác định — số tiền trả thêm chưa đủ bù lãi, nợ sẽ không giảm.</span>`;
-      const years = Math.floor(r.months/12), rem = r.months%12;
-      const timeLabel = years>0 ? `${years} năm ${rem} tháng` : `${rem} tháng`;
-      return `Hết nợ sau <b>${timeLabel}</b> · Tổng lãi & phí phải trả: <b style="color:var(--danger);">${Math.round(r.totalInterest).toLocaleString('vi-VN')}đ</b>${fmtOrder(r)}`;
+    draw();
+  }
+  function wizPersist(){ if(state.wiz && state.wiz.mode==='add'){ state.newDebt = state.wiz.form; persistDraft(); } }
+  function wizNext(){ state.wiz.i++; draw(); }
+
+  function wizardHtml(){
+    const w = state.wiz, f = w.form, steps = wizSteps(f);
+    if(w.i >= steps.length) w.i = steps.length - 1;
+    const kind = steps[w.i];
+    const base = { id:'qln-wiz', index:w.i, total:steps.length, onBack:true };
+    const err = state.error ? `<div class="gc-toast" style="position:static;margin-bottom:8px;">${esc(state.error)}</div>` : '';
+    if(kind === 'name'){
+      return err + stepShellHtml({ ...base,
+        body: `<div class="step-ico sm">🏦</div><div class="step-q">Khoản nợ này của ai?</div>
+          <div class="step-tiles two">${DEBT_NAMES.map(([ic,t])=>`<div class="step-tile v" data-name-chip="${t}"><i>${ic}</i><span>${t}</span></div>`).join('')}</div>
+          <input type="text" class="step-text" id="qln-name" value="${esc(f.creditor_name)}" placeholder="Hoặc gõ tên (VD: Thẻ Vietcombank)" style="text-align:center;font-weight:700;">`,
+        footer: `<button class="btn" id="qln-next">Tiếp ▶</button>` });
     }
-    const interestDiff = (snowball.converged && avalanche.converged) ? Math.round(snowball.totalInterest - avalanche.totalInterest) : null;
-    return `
-      ${priorityHtml()}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
-        <div class="source-card" style="text-align:left;padding:16px;">
-          <div style="font-weight:700;color:var(--ink);margin-bottom:6px;">❄️ Đà Thắng Nhỏ (nợ nhỏ nhất trước)</div>
-          <div style="font-size:14.5px;line-height:1.6;">${fmtResult(snowball)}</div>
-        </div>
-        <div class="source-card" style="text-align:left;padding:16px;">
-          <div style="font-weight:700;color:var(--ink);margin-bottom:6px;">🏔️ Diệt Lãi Cao (lãi cao nhất trước)</div>
-          <div style="font-size:14.5px;line-height:1.6;">${fmtResult(avalanche)}</div>
-        </div>
-      </div>
-      <div class="hint-box" style="margin-top:12px;">${interestDiff!=null && interestDiff>0
-        ? `Diệt Lãi Cao tiết kiệm thêm <b>${interestDiff.toLocaleString('vi-VN')}đ</b> tiền lãi so với Đà Thắng Nhỏ trong trường hợp của bạn — nhưng Đà Thắng Nhỏ tạo cảm giác chiến thắng nhanh (trả hết 1 khoản nhỏ sớm) nên nhiều người kiên trì hơn.`
-        : `2 chiến lược cho kết quả tương đương trong trường hợp của bạn.`} Chọn theo tính cách của bạn, không có cách nào "sai".</div>
-    `;
-  }
-
-  function debtFormFields(d, prefix){
-    const costType = d.cost_type || 'percent';
-    return `
-      <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Tên Ân Nhân Hỗ Trợ Vốn (chủ nợ / khoản vay)</label>
-      <input type="text" data-${prefix}="creditor_name" value="${esc(d.creditor_name)}" placeholder="VD: Thẻ tín dụng Vietcombank" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-        <div>
-          <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Nguồn Lực Đã Đón Nhận — số dư hiện tại (đ)</label>
-          <input type="text" inputmode="numeric" data-${prefix}="current_balance" data-money value="${esc(formatThousands(d.current_balance))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        </div>
-        <div>
-          <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Trả tối thiểu/tháng (đ)</label>
-          <input type="text" inputmode="numeric" data-${prefix}="minimum_payment" data-money value="${esc(formatThousands(d.minimum_payment))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        </div>
-        <div>
-          <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Ngày Cam Kết Tri Ân (ngày trong tháng)</label>
-          <input type="number" min="1" max="31" data-${prefix}="due_day" value="${esc(d.due_day)}" placeholder="VD: 15" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        </div>
-      </div>
-
-      <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Cách tính chi phí — không phải khoản nào cũng có lãi %/năm (thẻ trả góp/đáo hạn thường tính phí cố định)</label>
-      <div class="chips" data-${prefix}-costtype-group>
-        <div class="chip ${costType==='percent'?'selected':''}" data-${prefix}-costtype="percent">Lãi suất %/năm</div>
-        <div class="chip ${costType==='flat_fee'?'selected':''}" data-${prefix}-costtype="flat_fee">Phí cố định (trả góp/đáo thẻ)</div>
-      </div>
-      ${costType==='percent' ? `
-        <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Lãi suất (%/năm)</label>
-        <input type="number" min="0" data-${prefix}="interest_rate" value="${esc(d.interest_rate)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-      ` : `
-        <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Phí cố định MỖI THÁNG (đ) — vd phí đáo hạn thẻ tín dụng/phí trả góp</label>
-        <input type="text" inputmode="numeric" data-${prefix}="flat_fee_amount" data-money value="${esc(formatThousands(d.flat_fee_amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-      `}
-
-      <label style="display:block;font-size:14px;color:var(--ink-soft);margin:14px 0 6px;">${glossaryWrap('Khoản nợ này có phải Nợ Kiến Tạo?', 'no_xanh', 'no_do')} — tích cả 3 ý dưới đây thì mới là Nợ Kiến Tạo, thiếu 1 ý là Nợ Hoảng Loạn:</label>
-      <div style="display:flex;flex-direction:column;gap:6px;">
-        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px;cursor:pointer;">
-          <input type="checkbox" data-${prefix}="crit_legit_source" ${d.crit_legit_source?'checked':''} style="margin-top:3px;">
-          <span>Vay từ nguồn chính thống (ngân hàng, tổ chức tín dụng hợp pháp) — không phải vay nóng/tín dụng đen</span>
-        </label>
-        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px;cursor:pointer;">
-          <input type="checkbox" data-${prefix}="crit_real_value" ${d.crit_real_value?'checked':''} style="margin-top:3px;">
-          <span>Dùng để tạo giá trị/tài sản tăng trưởng thật (mua nhà, học tập, kinh doanh) — không phải tiêu xài mất giá ngay</span>
-        </label>
-        <label style="display:flex;gap:8px;align-items:flex-start;font-size:14.5px;cursor:pointer;">
-          <input type="checkbox" data-${prefix}="crit_clear_plan" ${d.crit_clear_plan?'checked':''} style="margin-top:3px;">
-          <span>Có kế hoạch trả rõ ràng, nằm trong khả năng chi trả — không vay trong lúc hoảng loạn</span>
-        </label>
-      </div>
-    `;
-  }
-
-  function debtCardHtml(d){
-    if(state.editingId === d.id){
-      return `
-        <div class="card" style="margin-bottom:12px;">
-          ${debtFormFields(state.editForm, 'edit')}
-          <div class="btn-row" style="justify-content:flex-start;margin-top:14px;">
-            <button class="btn btn-sm" data-save-edit="${d.id}">Lưu</button>
-            <span class="btn-ghost btn btn-sm" data-cancel-edit="1">Huỷ</span>
-          </div>
-        </div>
-      `;
+    if(kind === 'balance'){
+      return stepShellHtml({ ...base, footClass:'kp',
+        body: `<div class="step-ico sm">💳</div><div class="step-q">Còn nợ bao nhiêu?</div>${moneyEntryHtml(f.current_balance)}`, footer: keypadHtml() });
     }
-    const monthlyInterest = debtMonthlyCost(d);
-    const isGreenDebt = !!(d.crit_legit_source && d.crit_real_value && d.crit_clear_plan);
-    const costLabel = d.cost_type === 'flat_fee'
-      ? `Phí cố định ${Number(d.flat_fee_amount||0).toLocaleString('vi-VN')}đ/tháng`
-      : `Lãi ${esc(d.interest_rate)}%/năm`;
-    return `
-      <div class="card" style="margin-bottom:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-          <div style="flex:1;min-width:0;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span style="font-weight:700;font-size:17px;">${esc(d.creditor_name)}</span>
-              <span style="font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:99px;${isGreenDebt?'background:var(--accent-soft);color:var(--accent);':'background:#FBE5E5;color:var(--danger);'}">${isGreenDebt?'🟢 Nợ Kiến Tạo':'🔴 Nợ Hoảng Loạn'}</span>
-            </div>
-          </div>
-          <div style="font-size:20px;font-weight:700;color:var(--danger);white-space:nowrap;flex-shrink:0;">${Number(d.current_balance).toLocaleString('vi-VN')}đ</div>
-        </div>
-        <!-- Chi tiết lãi/phí để NGOÀI hàng flex trên: trước đây nằm trong cột trái cùng số dư nên bị bóp còn nửa thẻ, xuống dòng vụn -->
-        <div style="font-size:14.5px;color:var(--ink-soft);margin-top:6px;line-height:1.55;">${costLabel} · Tối thiểu ${Number(d.minimum_payment).toLocaleString('vi-VN')}đ/tháng${d.due_day?` · Cam kết tri ân ngày ${esc(d.due_day)}`:''}</div>
-        <div style="font-size:14px;color:var(--ink-soft);margin-top:2px;">≈ ${Math.round(monthlyInterest).toLocaleString('vi-VN')}đ ${d.cost_type === 'flat_fee' ? 'tiền phí' : 'tiền lãi'}/tháng</div>
-        ${d.gratitude_note ? `<div class="hint-box" style="margin-top:12px;">💛 ${esc(d.gratitude_note)}</div>` : ''}
-        <div class="btn-row" style="justify-content:flex-start;margin-top:14px;">
-          <span class="btn btn-sm" data-toggle-payment="${d.id}">💰 Ghi nhận thanh toán</span>
-          <span class="btn-ghost btn btn-sm" data-toggle-gratitude="${d.id}">💛 Gửi lời tri ân ngầm</span>
-          <span class="btn-ghost btn btn-sm" data-edit="${d.id}">Sửa</span>
-          <span class="btn-ghost btn btn-sm" data-paidoff="${d.id}">Đã trả hết</span>
-          <span class="btn-ghost btn btn-sm" data-delete="${d.id}" style="color:var(--danger);">Xoá</span>
-        </div>
-        ${state.gratitudeOpenId === d.id ? `
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);">
-            <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Lời cảm ơn ngầm gửi tới ${esc(d.creditor_name)} vì đã tin tưởng giao nguồn lực cho bạn</label>
-            <textarea id="gratitude-text" placeholder="VD: Cảm ơn vì đã tin tưởng và đồng hành cùng mình lúc khó khăn...">${esc(state.gratitudeForm)}</textarea>
-            <button class="btn btn-sm" style="margin-top:10px;" data-submit-gratitude="${d.id}">Lưu lời tri ân</button>
-          </div>
-        ` : ''}
-        ${state.paymentOpenId === d.id ? `
-          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line);">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-              <div>
-                <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Số tiền trả (đ)</label>
-                <input type="text" inputmode="numeric" id="pay-amount" value="${esc(formatThousands(state.paymentForm.amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-              </div>
-              <div>
-                <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Ngày trả</label>
-                <input type="date" id="pay-date" value="${esc(state.paymentForm.date)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-              </div>
-            </div>
-            ${state.error ? `<div class="error-box">${esc(state.error)}</div>` : ''}
-            <button class="btn btn-sm" style="margin-top:12px;" data-submit-payment="${d.id}">Xác nhận đã trả</button>
-          </div>
-        ` : ''}
-      </div>
-    `;
+    if(kind === 'costType'){
+      return stepShellHtml({ ...base,
+        body: `<div class="step-ico sm">🧮</div><div class="step-q">Chi phí tính thế nào?</div>
+          <div class="step-tiles"><div class="step-tile v ${f.cost_type==='percent'?'selected':''}" data-cost-type="percent"><i>📈</i><span>Lãi %/năm</span></div><div class="step-tile v ${f.cost_type==='flat_fee'?'selected':''}" data-cost-type="flat_fee"><i>🧾</i><span>Phí cố định/tháng</span></div></div>
+          <div class="step-sub">Thẻ trả góp/đáo hạn thường tính phí cố định</div>`,
+        footer: `<button class="btn" id="qln-next">Tiếp ▶</button>` });
+    }
+    if(kind === 'cost'){
+      const isPct = f.cost_type === 'percent';
+      const key = isPct ? 'interest_rate' : 'flat_fee_amount';
+      return stepShellHtml({ ...base, footClass:'kp',
+        body: `<div class="step-ico sm">${isPct?'📈':'🧾'}</div><div class="step-q">${isPct?'Lãi bao nhiêu %/năm?':'Phí mỗi tháng bao nhiêu?'}</div>${moneyEntryHtml(f[key])}
+          ${isPct ? `<div class="step-chips">${[8,10,12,15,18,24,36].map(n=>`<div class="chip" data-chip="${n}">${n}%</div>`).join('')}</div>` : ''}`,
+        footer: keypadHtml() });
+    }
+    if(kind === 'minimum'){
+      return stepShellHtml({ ...base, footClass:'kp',
+        body: `<div class="step-ico sm">📅</div><div class="step-q">Trả tối thiểu mỗi tháng?</div>${moneyEntryHtml(f.minimum_payment)}`, footer: keypadHtml() });
+    }
+    if(kind === 'dueDay'){
+      return stepShellHtml({ ...base,
+        body: `<div class="step-ico sm">⏰</div><div class="step-q">Hạn trả vào ngày mấy?</div>
+          <div class="step-chips">${[1,5,10,15,20,25,30].map(n=>`<div class="chip ${String(f.due_day)===String(n)?'selected':''}" data-due="${n}">${n}</div>`).join('')}</div>`,
+        footer: `<button class="btn" id="qln-next">${f.due_day?'Tiếp ▶':'Bỏ qua ▶'}</button>` });
+    }
+    // crit
+    const crit = [['crit_legit_source','🏦','Vay từ nguồn chính thống'],['crit_real_value','📈','Tạo giá trị thật, không tiêu xài'],['crit_clear_plan','📋','Có kế hoạch trả rõ ràng']];
+    const green = f.crit_legit_source && f.crit_real_value && f.crit_clear_plan;
+    return stepShellHtml({ ...base,
+      body: `<div class="step-ico sm">${green?'🟢':'🔴'}</div><div class="step-q">Tích những ý đúng</div>
+        <div style="width:100%;display:flex;flex-direction:column;gap:10px;">${crit.map(([k,ic,t])=>`<div class="step-tile ${f[k]?'selected':''}" data-crit="${k}" style="justify-content:flex-start;gap:12px;font-size:16px;"><span style="font-size:26px;">${ic}</span><span style="flex:1;text-align:left;">${t}</span><span style="font-size:22px;">${f[k]?'✅':'⬜'}</span></div>`).join('')}</div>
+        <div class="step-sub">${green?'🟢 Nợ Kiến Tạo':'🔴 Nợ Hoảng Loạn — thiếu 1 ý là Hoảng Loạn'}</div>`,
+      footer: `<button class="btn" id="qln-save" ${state.savingDebt?'disabled':''}>${state.savingDebt?'…':'✓ Lưu'}</button>` });
   }
 
-  function html(){
+  function simpleKeypadScreen(icon, q, value, sub){
+    return stepShellHtml({ id:'qln-simple', index:0, total:1, onBack:true, footClass:'kp',
+      body: `<div class="step-ico sm">${icon}</div><div class="step-q">${q}</div>${sub?`<div class="step-sub">${sub}</div>`:''}${moneyEntryHtml(value)}`, footer: keypadHtml() });
+  }
+
+  function viewHtml(){
+    if(state.view === 'wiz') return wizardHtml();
+    if(state.view === 'ef'){
+      const t = state.efField === 'target';
+      return simpleKeypadScreen(t?'🎯':'🛟', t?'Mục tiêu quỹ khẩn cấp?':'Hiện có bao nhiêu?', state.emergencyFund[t?'target_amount':'current_amount'], t?'Thường 10-20 triệu để bắt đầu':'');
+    }
+    if(state.view === 'extra'){
+      return simpleKeypadScreen('💵', 'Trả THÊM mỗi tháng?', state.extraPerMonth, 'Ngoài mức tối thiểu');
+    }
+    if(state.view === 'pay'){
+      const d = state.debts.find(x=>x.id===state.paymentOpenId);
+      return simpleKeypadScreen('💰', `Trả ${esc(d?d.creditor_name:'')}?`, state.paymentForm.amount, state.error?`<span style="color:var(--danger);">${esc(state.error)}</span>`:'Ghi vào Chi tiêu hôm nay');
+    }
+    if(state.view === 'thanks'){
+      const d = state.debts.find(x=>x.id===state.gratitudeOpenId);
+      return stepShellHtml({ id:'qln-simple', index:0, total:1, onBack:true,
+        body: `<div class="step-ico sm">💛</div><div class="step-q">Lời tri ân gửi ${esc(d?d.creditor_name:'')}</div>
+          <textarea class="step-text" id="gratitude-text" rows="4" placeholder="VD: Cảm ơn vì đã tin tưởng và đồng hành cùng mình lúc khó khăn...">${esc(state.gratitudeForm)}</textarea>`,
+        footer: `<button class="btn" id="qln-thanks-save">✓ Lưu</button>` });
+    }
+    return null;
+  }
+
+  // ---- Hub: 3 tab (🛟 quỹ khẩn cấp · 💳 các khoản nợ · ⚔️ chiến lược) ----
+  function efTabHtml(){
     const ef = state.emergencyFund;
     const efTarget = Number(ef.target_amount)||0, efCurrent = Number(ef.current_amount)||0;
     const efPct = efTarget>0 ? Math.min(100, Math.round(efCurrent/efTarget*100)) : 0;
-
+    const R = 52, C = 2*Math.PI*R;
     return `
-      <span class="tour-trigger" id="qln-start-tour">❓ Hướng dẫn</span>
-      <div class="page-head">
-        <h1>Quản Lý Nợ</h1>
-        <p>Có quỹ khẩn cấp nhỏ trước, rồi dồn lực trả nợ theo đúng thứ tự — tránh 1 sự cố bất ngờ lại đẻ ra khoản nợ mới.</p>
+      <div style="text-align:center;margin:6px 0 16px;">
+        <svg viewBox="0 0 140 140" style="width:170px;height:170px;"><circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--line)" stroke-width="16"/><circle cx="70" cy="70" r="${R}" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${(efPct/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 70 70)"/><text x="70" y="64" text-anchor="middle" font-size="36">🛟</text><text x="70" y="94" text-anchor="middle" font-size="22" font-weight="900" fill="var(--accent-dark)" font-family="'Be Vietnam Pro',sans-serif">${efPct}%</text></svg>
       </div>
-
-      ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
-        <div class="section">
-          <h3>A. Quỹ Khẩn Cấp</h3>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div>
-              <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Mục tiêu (đ)</label>
-              <input type="text" inputmode="numeric" id="ef-target" value="${esc(formatThousands(ef.target_amount))}" placeholder="VD: 15.000.000" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-            </div>
-            <div>
-              <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Hiện có (đ)</label>
-              <input type="text" inputmode="numeric" id="ef-current" value="${esc(formatThousands(ef.current_amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-            </div>
-          </div>
-          <div style="margin-top:14px;height:10px;border-radius:999px;background:var(--line);overflow:hidden;">
-            <div style="height:100%;width:${efPct}%;background:var(--accent);border-radius:999px;"></div>
-          </div>
-          <div style="margin-top:6px;font-size:14px;color:var(--ink-soft);">${efPct}% mục tiêu${efTarget===0?' — đặt mục tiêu trước (thường 10-20 triệu để bắt đầu, không cần đủ 3-6 tháng chi phí ngay khi đang nợ).':''}</div>
-          <button class="btn btn-sm" style="margin-top:14px;" id="ef-save" ${state.savingEmergency?'disabled':''}>${state.savingEmergency?'Đang lưu…':'Lưu quỹ khẩn cấp'}</button>
-        </div>
-
-        <div class="section">
-          <h3>${glossaryWrap('B. Các khoản nợ', 'danh_xung_tri_an', 'no_xanh', 'no_do')}</h3>
-          ${state.debts.length>0 ? `
-            <div class="source-grid" style="margin-bottom:16px;">
-              <div class="source-card"><div class="ic" style="font-size:18px;color:var(--danger);">${totalDebt().toLocaleString('vi-VN')}đ</div><div class="label">Tổng nợ hiện tại</div></div>
-              <div class="source-card"><div class="ic" style="font-size:18px;color:var(--danger);">${Math.round(monthlyInterestCost()).toLocaleString('vi-VN')}đ</div><div class="label">Ước tính lãi & phí mất mỗi tháng</div></div>
-            </div>
-          ` : `<div style="color:var(--ink-soft);font-size:15.5px;margin-bottom:16px;">Chưa có khoản nợ nào được ghi nhận 🎉</div>`}
-
-          ${state.debts.map(debtCardHtml).join('')}
-
-          <div class="card" style="background:var(--accent-soft);">
-            <div style="font-weight:600;font-size:14.5px;color:var(--ink-soft);margin-bottom:4px;">+ Thêm khoản nợ mới</div>
-            ${debtFormFields(state.newDebt, 'new')}
-            ${state.error ? `<div class="error-box">${esc(state.error)}</div>` : ''}
-            <button class="btn btn-sm" style="margin-top:14px;" id="add-debt" ${state.savingDebt?'disabled':''}>${state.savingDebt?'Đang lưu…':'+ Thêm khoản nợ'}</button>
-          </div>
-        </div>
-
-        ${state.debts.length>0 ? `
-          <div class="section">
-            <h3>C. Chiến lược trả nợ</h3>
-            <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Số tiền dư ra có thể trả THÊM mỗi tháng (ngoài mức tối thiểu)</label>
-            <input type="text" inputmode="numeric" id="extra-payment" value="${esc(formatThousands(state.extraPerMonth))}" placeholder="0" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);color:var(--ink);">
-            <div id="strategy-results">${strategyResultsHtml()}</div>
-          </div>
-        ` : ''}
-      `}
-    `;
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div data-ef="current" style="cursor:pointer;background:var(--accent-soft);border-radius:20px;padding:16px 6px;text-align:center;"><div style="font-size:28px;">🛟</div><div style="font-size:20px;font-weight:900;color:var(--accent-dark);">${efCurrent?fmtMoneyShort(efCurrent):'—'}</div><div style="font-size:16px;color:var(--ink-soft);">✏️</div></div>
+        <div data-ef="target" style="cursor:pointer;background:var(--gold-soft);border-radius:20px;padding:16px 6px;text-align:center;"><div style="font-size:28px;">🎯</div><div style="font-size:20px;font-weight:900;color:var(--gold-dark);">${efTarget?fmtMoneyShort(efTarget):'—'}</div><div style="font-size:16px;color:var(--ink-soft);">✏️</div></div>
+      </div>`;
   }
 
-  function readDebtForm(prefix, target){
-    container.querySelectorAll(`[data-${prefix}]`).forEach(el=>{
-      target[el.getAttribute(`data-${prefix}`)] = el.type === 'checkbox' ? el.checked : (el.hasAttribute('data-money') ? onlyDigits(el.value) : el.value);
-    });
+  function debtsTabHtml(){
+    const list = sortedDebts();
+    const medals = ['🥇','🥈','🥉'];
+    return `
+      <div class="section dark" style="text-align:center;padding:18px 14px;">
+        <div style="font-size:34px;line-height:1;">${state.debts.length?'💳':'🎉'}</div>
+        <div style="font-size:34px;font-weight:900;color:#fff;line-height:1.2;">${state.debts.length?fmtMoneyShort(totalDebt()):'0'}</div>
+        ${state.debts.length?`<div style="font-size:16px;color:rgba(255,255,255,.8);margin-top:2px;" title="Lãi & phí mất mỗi tháng">🔥 ${fmtMoneyShort(monthlyInterestCost())}/tháng</div>`:''}
+      </div>
+      ${list.map((d,i)=>{
+        const open = state.openId === d.id;
+        const green = isGreen(d);
+        const cost = d.cost_type==='flat_fee' ? `🧾 ${fmtMoneyShort(d.flat_fee_amount||0)}` : `📈 ${esc(d.interest_rate)}%`;
+        return `
+        <div class="card" style="margin-bottom:10px;padding:14px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div style="font-size:30px;flex-shrink:0;">${medals[i]||'🔹'}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(d.creditor_name)}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                <span class="chip selected" style="margin:0;padding:3px 10px;font-size:15px;background:${green?'var(--accent)':'var(--danger)'};border-color:transparent;">${green?'🟢':'🔴'}</span>
+                <span class="chip" style="margin:0;padding:3px 10px;font-size:15px;">${cost}</span>
+                ${d.due_day?`<span class="chip" style="margin:0;padding:3px 10px;font-size:15px;">⏰ ${esc(d.due_day)}</span>`:''}
+              </div>
+            </div>
+            <div style="font-size:20px;font-weight:900;color:var(--danger);flex-shrink:0;">${fmtMoneyShort(d.current_balance)}</div>
+          </div>
+          ${d.gratitude_note ? `<div class="hint-box" style="margin-top:10px;">💛 ${esc(d.gratitude_note)}</div>` : ''}
+          <div style="text-align:center;margin-top:8px;"><span style="color:var(--accent);font-size:16px;font-weight:700;cursor:pointer;" data-open-debt="${d.id}">${open?'▾':'▸'} Tuỳ chọn</span></div>
+          ${open?`<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px;">
+            ${[['pay','💰'],['thanks','💛'],['edit','✏️'],['paidoff','✅'],['del','🗑️']].map(([a,ic])=>`<div class="btn-ghost btn" data-act="${a}" data-id="${d.id}" style="padding:10px 0;font-size:22px;text-align:center;">${ic}</div>`).join('')}
+          </div>`:''}
+        </div>`;
+      }).join('')}
+      <button class="btn btn-full" id="add-debt" style="font-size:20px;">➕ Thêm khoản nợ</button>`;
   }
+
+  function planTabHtml(){
+    if(state.debts.length === 0) return `<div style="text-align:center;padding:30px 0;"><div style="font-size:64px;">🎉</div></div>`;
+    const extra = Number(state.extraPerMonth) || 0;
+    const snow = simulateStrategy(state.debts, extra, 'snowball');
+    const aval = simulateStrategy(state.debts, extra, 'avalanche');
+    const panic = state.debts.filter(d=>!isGreen(d));
+    const timeOf = r => { if(!r.converged) return '∞'; const y = Math.floor(r.months/12), m = r.months%12; return y>0 ? `${y}n ${m}th` : `${m} tháng`; };
+    const card = (ic, name, r)=>`
+      <div style="background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px 6px;text-align:center;box-shadow:var(--shadow-card);min-width:0;" title="${name}">
+        <div style="font-size:34px;line-height:1;">${ic}</div>
+        <div style="font-size:15px;font-weight:700;color:var(--ink-soft);margin-top:4px;">${name}</div>
+        <div style="font-size:20px;font-weight:900;margin-top:6px;">⏱ ${timeOf(r)}</div>
+        <div style="font-size:16px;font-weight:700;color:var(--danger);margin-top:2px;">🔥 ${r.converged?fmtMoneyShort(r.totalInterest):'—'}</div>
+      </div>`;
+    const diff = (snow.converged && aval.converged) ? Math.round(snow.totalInterest - aval.totalInterest) : null;
+    return `
+      <div data-extra="1" style="cursor:pointer;background:var(--accent-soft);border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <div style="font-size:34px;">💵</div><div style="flex:1;font-size:16px;color:var(--ink-soft);">Trả thêm / tháng</div><div style="font-size:22px;font-weight:900;color:var(--accent-dark);">${extra?fmtMoneyShort(extra):'0'} ✏️</div>
+      </div>
+      ${panic.length ? `<div style="background:var(--danger-soft);border-radius:16px;padding:12px 14px;font-size:16px;font-weight:700;margin-bottom:12px;">🔴 Xử lý trước: ${panic.map(d=>esc(d.creditor_name)).join(', ')}</div>` : `<div style="background:var(--accent-soft);border-radius:16px;padding:12px 14px;font-size:16px;font-weight:700;margin-bottom:12px;">🟢 Mọi khoản đều là Nợ Kiến Tạo</div>`}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">${card('❄️','Nợ nhỏ trước',snow)}${card('🏔️','Lãi cao trước',aval)}</div>
+      ${diff!=null && diff>0 ? `<div style="text-align:center;font-size:16px;margin-top:12px;">🏔️ tiết kiệm thêm <b style="color:var(--accent);">${fmtMoneyShort(diff)}</b> tiền lãi</div>` : ''}
+      ${aval.converged && aval.payoffOrder.length ? `<details style="margin-top:10px;"><summary style="cursor:pointer;text-align:center;font-size:16px;font-weight:700;color:var(--ink-soft);list-style:none;">⋯ 🏔️ thứ tự</summary><div style="font-size:16px;margin-top:6px;line-height:1.7;">${aval.payoffOrder.map((p,i)=>`${i+1}) <b>${esc(p.name)}</b> · T${p.month}`).join('<br>')}</div></details>` : ''}`;
+  }
+
+  function html(){
+    const tour = `<span class="tour-trigger" id="qln-start-tour">❓</span>`;
+    if(state.loading) return tour + `<div class="loading"><div class="spinner"></div></div>`;
+    const v = viewHtml();
+    if(v) return tour + v;
+    return `${tour}
+      ${state.error ? `<div class="gc-toast" style="position:static;margin-bottom:10px;">${esc(state.error)}</div>` : ''}
+      <div class="seg">${[['ef','🛟'],['debts','💳'],['plan','⚔️']].map(([k,ic])=>`<div class="${state.tab===k?'on':''}" data-qln-tab="${k}">${ic}</div>`).join('')}</div>
+      ${state.tab==='ef' ? efTabHtml() : state.tab==='debts' ? debtsTabHtml() : planTabHtml()}`;
+  }
+
+  function closeView(){ state.view = null; state.wiz = null; state.error = null; draw(); }
 
   function bind(){
     const tourBtn = container.querySelector('#qln-start-tour');
-    if(tourBtn) tourBtn.onclick = ()=>window.startPageTour(TOUR_STEPS);
+    if(tourBtn) tourBtn.onclick = ()=>window.startPageTour(state.view ? TOUR_STEPS_FLOW : TOUR_STEPS_HUB);
 
-    const efTargetEl = container.querySelector('#ef-target');
-    if(efTargetEl) efTargetEl.oninput = (e)=>{ e.target.value = formatThousands(e.target.value); state.emergencyFund.target_amount = onlyDigits(e.target.value); };
-    const efCurrentEl = container.querySelector('#ef-current');
-    if(efCurrentEl) efCurrentEl.oninput = (e)=>{ e.target.value = formatThousands(e.target.value); state.emergencyFund.current_amount = onlyDigits(e.target.value); };
-    // Các ô trong form thêm/sửa khoản nợ (current_balance/minimum_payment/flat_fee_amount) chỉ cần
-    // format HIỂN THỊ ngay lúc gõ — giá trị thật được đọc lại (bỏ dấu chấm) ở readDebtForm() lúc bấm
-    // Lưu, không cần đồng bộ vào state mỗi phím gõ như các ô có state riêng.
-    container.querySelectorAll('input[data-money]').forEach(el=>{
-      el.oninput = ()=>{ el.value = formatThousands(el.value); };
-    });
-    const efSaveEl = container.querySelector('#ef-save');
-    if(efSaveEl) efSaveEl.onclick = saveEmergencyFund;
-
-    container.querySelectorAll('[data-new]').forEach(el=>{
-      el.oninput = ()=>{
-        if(el.hasAttribute('data-money')){ el.value = formatThousands(el.value); state.newDebt[el.getAttribute('data-new')] = onlyDigits(el.value); }
-        else state.newDebt[el.getAttribute('data-new')] = el.type==='checkbox' ? el.checked : el.value;
-        persistDraft();
-      };
-    });
-    container.querySelectorAll('[data-new-costtype]').forEach(el=>{
-      el.onclick = ()=>{ state.newDebt.cost_type = el.getAttribute('data-new-costtype'); persistDraft(); draw(); };
-    });
-    const addBtn = container.querySelector('#add-debt');
-    if(addBtn) addBtn.onclick = addDebt;
-
-    container.querySelectorAll('[data-edit]').forEach(el=>{
-      el.onclick = ()=>{
-        const d = state.debts.find(x=>x.id===el.getAttribute('data-edit'));
-        state.editingId = d.id;
-        state.editForm = {
-          creditor_name:d.creditor_name, current_balance:String(d.current_balance),
-          cost_type: d.cost_type || 'percent', interest_rate:String(d.interest_rate),
-          flat_fee_amount: d.flat_fee_amount!=null ? String(d.flat_fee_amount) : '',
-          minimum_payment:String(d.minimum_payment), due_day: d.due_day?String(d.due_day):'',
-          crit_legit_source: !!d.crit_legit_source, crit_real_value: !!d.crit_real_value, crit_clear_plan: !!d.crit_clear_plan,
-        };
-        draw();
-      };
-    });
-    const cancelEditEl = container.querySelector('[data-cancel-edit]');
-    if(cancelEditEl) cancelEditEl.onclick = ()=>{ state.editingId = null; draw(); };
-    container.querySelectorAll('[data-edit-costtype]').forEach(el=>{
-      el.onclick = ()=>{ state.editForm.cost_type = el.getAttribute('data-edit-costtype'); draw(); };
-    });
-    container.querySelectorAll('[data-save-edit]').forEach(el=>{
-      el.onclick = ()=>{ readDebtForm('edit', state.editForm); saveEdit(el.getAttribute('data-save-edit')); };
-    });
-
-    container.querySelectorAll('[data-delete]').forEach(el=>{
-      el.onclick = ()=>{ deleteDebt(el.getAttribute('data-delete')); };
-    });
-    container.querySelectorAll('[data-paidoff]').forEach(el=>{
-      el.onclick = ()=>{ markPaidOff(el.getAttribute('data-paidoff')); };
-    });
-    container.querySelectorAll('[data-toggle-payment]').forEach(el=>{
-      el.onclick = ()=>{
-        const id = el.getAttribute('data-toggle-payment');
-        state.paymentOpenId = state.paymentOpenId === id ? null : id;
-        state.paymentForm = { amount:'', date: isoDate(new Date()) };
-        state.error = null;
-        draw();
-      };
-    });
-    container.querySelectorAll('[data-toggle-gratitude]').forEach(el=>{
-      el.onclick = ()=>{
-        const id = el.getAttribute('data-toggle-gratitude');
-        const d = state.debts.find(x=>x.id===id);
-        state.gratitudeOpenId = state.gratitudeOpenId === id ? null : id;
-        state.gratitudeForm = (d && d.gratitude_note) || '';
-        draw();
-      };
-    });
-    const gratitudeTextEl = container.querySelector('#gratitude-text');
-    if(gratitudeTextEl) gratitudeTextEl.oninput = (e)=>{ state.gratitudeForm = e.target.value; };
-    container.querySelectorAll('[data-submit-gratitude]').forEach(el=>{
-      el.onclick = ()=>{ submitGratitude(el.getAttribute('data-submit-gratitude')); };
-    });
-    const payAmountEl = container.querySelector('#pay-amount');
-    if(payAmountEl) payAmountEl.oninput = (e)=>{ e.target.value = formatThousands(e.target.value); state.paymentForm.amount = onlyDigits(e.target.value); };
-    const payDateEl = container.querySelector('#pay-date');
-    if(payDateEl) payDateEl.oninput = (e)=>{ state.paymentForm.date = e.target.value; };
-    container.querySelectorAll('[data-submit-payment]').forEach(el=>{
-      el.onclick = ()=>{
-        const d = state.debts.find(x=>x.id===el.getAttribute('data-submit-payment'));
-        submitPayment(d);
-      };
-    });
-
-    const extraEl = container.querySelector('#extra-payment');
-    if(extraEl) extraEl.oninput = (e)=>{
-      e.target.value = formatThousands(e.target.value);
-      state.extraPerMonth = onlyDigits(e.target.value);
-      const resultsEl = container.querySelector('#strategy-results');
-      if(resultsEl) resultsEl.innerHTML = strategyResultsHtml();
+    const back = container.querySelector('#st-back');
+    if(back) back.onclick = ()=>{
+      if(state.view === 'wiz' && state.wiz.i > 0){ state.wiz.i--; draw(); return; }
+      state.paymentOpenId = null; state.gratitudeOpenId = null; closeView();
     };
+    container.querySelectorAll('[data-qln-tab]').forEach(el=>{ el.onclick = ()=>{ state.tab = el.getAttribute('data-qln-tab'); state.error = null; draw(); }; });
+
+    // --- hub ---
+    container.querySelectorAll('[data-ef]').forEach(el=>{ el.onclick = ()=>{ state.efField = el.getAttribute('data-ef'); state.view = 'ef'; draw(); }; });
+    const addBtn = container.querySelector('#add-debt');
+    if(addBtn) addBtn.onclick = ()=>{ state.view = 'wiz'; openWizard('add'); };
+    container.querySelectorAll('[data-open-debt]').forEach(el=>{
+      el.onclick = ()=>{ const id = el.getAttribute('data-open-debt'); state.openId = state.openId === id ? null : id; draw(); };
+    });
+    container.querySelectorAll('[data-act]').forEach(el=>{
+      el.onclick = ()=>{
+        const id = el.getAttribute('data-id'), a = el.getAttribute('data-act');
+        const d = state.debts.find(x=>x.id===id);
+        if(a === 'pay'){ state.paymentOpenId = id; state.paymentForm = { amount:'', date: isoDate(new Date()) }; state.error = null; state.view = 'pay'; draw(); }
+        else if(a === 'thanks'){ state.gratitudeOpenId = id; state.gratitudeForm = (d && d.gratitude_note) || ''; state.view = 'thanks'; draw(); }
+        else if(a === 'edit'){ state.view = 'wiz'; openWizard('edit', d); }
+        else if(a === 'paidoff') markPaidOff(id);
+        else if(a === 'del') deleteDebt(id);
+      };
+    });
+    const extraEl = container.querySelector('[data-extra]');
+    if(extraEl) extraEl.onclick = ()=>{ state.view = 'extra'; draw(); };
+
+    // --- màn nhập tiền chung (quỹ khẩn cấp / trả thêm / ghi trả nợ / các bước của wizard) ---
+    if(container.querySelector('[data-kp]')){
+      if(state.view === 'ef'){
+        const key = state.efField === 'target' ? 'target_amount' : 'current_amount';
+        bindMoneyEntry(container, ()=>state.emergencyFund[key], v=>{ state.emergencyFund[key] = v; }, async ()=>{ await saveEmergencyFund(); closeView(); });
+      } else if(state.view === 'extra'){
+        bindMoneyEntry(container, ()=>state.extraPerMonth, v=>{ state.extraPerMonth = v; }, closeView);
+      } else if(state.view === 'pay'){
+        bindMoneyEntry(container, ()=>state.paymentForm.amount, v=>{ state.paymentForm.amount = v; }, ()=>{
+          const d = state.debts.find(x=>x.id===state.paymentOpenId);
+          state.view = null; submitPayment(d);
+        });
+      } else if(state.view === 'wiz'){
+        const f = state.wiz.form;
+        const kind = wizSteps(f)[state.wiz.i];
+        const key = kind==='balance' ? 'current_balance' : kind==='minimum' ? 'minimum_payment' : (f.cost_type==='percent' ? 'interest_rate' : 'flat_fee_amount');
+        bindMoneyEntry(container, ()=>f[key], v=>{ f[key] = v; wizPersist(); }, wizNext);
+        container.querySelectorAll('[data-chip]').forEach(el=>{ el.onclick = ()=>{ f.interest_rate = el.getAttribute('data-chip'); wizPersist(); wizNext(); }; });
+      }
+    }
+    if(state.view === 'wiz'){
+      const f = state.wiz.form;
+      const nameEl = container.querySelector('#qln-name');
+      if(nameEl) nameEl.oninput = ()=>{ f.creditor_name = nameEl.value; wizPersist(); };
+      container.querySelectorAll('[data-name-chip]').forEach(el=>{ el.onclick = ()=>{ f.creditor_name = el.getAttribute('data-name-chip'); wizPersist(); wizNext(); }; });
+      container.querySelectorAll('[data-cost-type]').forEach(el=>{ el.onclick = ()=>{ f.cost_type = el.getAttribute('data-cost-type'); wizPersist(); wizNext(); }; });
+      container.querySelectorAll('[data-due]').forEach(el=>{ el.onclick = ()=>{ f.due_day = el.getAttribute('data-due'); wizPersist(); wizNext(); }; });
+      container.querySelectorAll('[data-crit]').forEach(el=>{ el.onclick = ()=>{ const k = el.getAttribute('data-crit'); f[k] = !f[k]; wizPersist(); draw(); }; });
+      const nextBtn = container.querySelector('#qln-next');
+      if(nextBtn) nextBtn.onclick = ()=>{
+        if(wizSteps(f)[state.wiz.i] === 'name' && !f.creditor_name.trim()){ state.error = 'Nhập tên khoản nợ nhé'; draw(); state.error = null; return; }
+        wizNext();
+      };
+      const saveBtn = container.querySelector('#qln-save');
+      if(saveBtn) saveBtn.onclick = async ()=>{
+        if(state.wiz.mode === 'edit'){ state.editForm = { ...f }; const id = state.wiz.id; state.view = null; state.wiz = null; await saveEdit(id); }
+        else {
+          state.newDebt = { ...f };
+          await addDebt();
+          if(!state.error){ state.view = null; state.wiz = null; state.tab = 'debts'; draw(); }
+          else { state.view = null; state.wiz = null; draw(); }
+        }
+      };
+    }
+    const gText = container.querySelector('#gratitude-text');
+    if(gText) gText.oninput = (e)=>{ state.gratitudeForm = e.target.value; };
+    const gSave = container.querySelector('#qln-thanks-save');
+    if(gSave) gSave.onclick = ()=>{ state.view = null; submitGratitude(state.gratitudeOpenId); };
   }
 
   load();

@@ -14,11 +14,12 @@ const REFRAME_MESSAGES = [
 
 // Chỉ trỏ vào bước 'goal' (state.step mặc định) — 'reaction'/'summary' chỉ hiện SAU khi đã lưu mục
 // tiêu lần đầu, không phải màn hình mọi người luôn thấy khi mới vào trang.
-const TOUR_STEPS = [
-  { selector: '[data-goal="goal_income"]', title: 'Đặt mục tiêu tháng này', text: 'Điền mục tiêu thu nhập/tích lũy/giảm nợ/tài sản mới — đặt TRƯỚC khi ghi chép, không phải chuyện cuối tháng mới nghĩ tới.' },
-  { selector: '#mt-house-chips', title: 'Gắn vào Trụ Cột', text: 'Chọn mục tiêu này phục vụ Trụ Cột nào — giúp mục tiêu có ý nghĩa cảm xúc thật, không chỉ là con số khô khan.' },
-  { selector: '#mt-save-goal', title: 'Lưu Lời Cam Kết', text: 'Sau khi lưu, bạn sẽ được hỏi Tiếng Lòng — cảm xúc thật ngay lúc vừa đặt mục tiêu, dù đó là hoài nghi hay sợ hãi.' },
-  { selector: '#mt-obstacle-input', title: 'Nhật Ký Rắc Rối', text: 'Có chuyện gì vừa cản trở bạn trên đường tới mục tiêu? Ghi lại ngay lúc vừa xảy ra, app sẽ phản chiếu lại 1 góc nhìn khác ngay bên dưới.' },
+const TOUR_STEPS_WIZARD = [
+  { selector: '.step-prog', title: 'Từng bước một', text: 'Mỗi bước chỉ 1 câu hỏi — nhập xong bấm ✓ là tự sang bước tiếp. Để trống rồi bấm ✓ nếu muốn bỏ qua.' },
+  { selector: '.step-foot', title: 'Bàn phím số', text: 'Bấm số rồi ✓. Phím ⌫ xoá từng số.' },
+];
+const TOUR_STEPS_HUB = [
+  { selector: '.seg', title: '3 phần', text: '🚩 Mục tiêu tháng này · 💸 Ngân sách từng danh mục · 📝 Nhật ký rắc rối.' },
 ];
 
 function hasAnyGoal(g){ return !!(Number(g.goal_income) || Number(g.goal_savings) || Number(g.goal_debt_reduction) || Number(g.goal_new_asset) || (g.goal_new_asset_type||'').trim()); }
@@ -27,7 +28,8 @@ function render(container, ctx){
   const month = new Date().toISOString().slice(0,7);
   const state = {
     loading: true,
-    step: 'goal', // 'goal' | 'reaction' | 'summary'
+    step: 'goal', // 'goal' (các bước hỏi lần lượt, sub = bước hiện tại) | 'summary' (3 tab)
+    sub: 0, tab: 'goal', bi: 0,
     goal: { goal_income:'', goal_savings:'', goal_debt_reduction:'', goal_new_asset:'', goal_new_asset_type:'', goal_houses:[], goal_house_reasons:{} },
     goal_first_reaction: '',
     selectedResistance: null,
@@ -91,37 +93,23 @@ function render(container, ctx){
   }
   function budgetSummaryInnerHtml(){
     const t = budgetTotals();
-    const fmt = n => n.toLocaleString('vi-VN') + 'đ';
-    const row = (label, value, color)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:15px;"><span>${label}</span><b${color?` style="color:${color};"`:''}>${value}</b></div>`;
-    let verdict;
+    const fmt = n => fmtMoneyShort(n);
     const hasGoals = t.savingsGoal > 0 || t.debtGoal > 0;
-    if(t.incomeRef <= 0){
-      verdict = 'Chưa có thu nhập để cân đối — đặt Mục tiêu thu nhập ở trên, hoặc ghi khoản thu ở Ghi Chép Hàng Ngày.';
-    } else if(t.remaining < 0){
-      verdict = `⚠️ Ngân sách đang VƯỢT thu nhập ${fmt(-t.remaining)} — cần cắt giảm bớt ở 1-2 danh mục.`;
-    } else if(t.unallocated < 0){
-      verdict = `⚠️ Hạn mức Tích Lũy ${fmt(t.savingsBudget)} lớn hơn số tiền còn lại sau chi tiêu (${fmt(t.remaining)}) — thiếu ${fmt(-t.unallocated)}.`;
-    } else if(hasGoals && t.unallocated < t.needExtra){
-      verdict = `⚠️ Mục tiêu tích lũy + giảm nợ còn thiếu ${fmt(t.needExtra)} so với hạn mức đã đặt, nhưng chỉ còn ${fmt(t.unallocated)} chưa phân bổ — đang thiếu ${fmt(t.needExtra - t.unallocated)}.`;
-    } else if(hasGoals){
-      verdict = `✅ Đủ để thực hiện mục tiêu tích lũy + giảm nợ, còn dư ${fmt(t.unallocated - t.needExtra)} chưa phân bổ.`;
-    } else {
-      verdict = `Còn ${fmt(t.unallocated)} chưa phân bổ — có thể dành cho tích lũy hoặc giảm nợ.`;
-    }
+    let verdict, vcolor = 'var(--ink)';
+    if(t.incomeRef <= 0){ verdict = '💡 Chưa có thu nhập để cân đối'; }
+    else if(t.remaining < 0){ verdict = `⚠️ Vượt thu nhập ${fmt(-t.remaining)}`; vcolor = 'var(--danger)'; }
+    else if(t.unallocated < 0){ verdict = `⚠️ Tích lũy đặt quá tay, thiếu ${fmt(-t.unallocated)}`; vcolor = 'var(--danger)'; }
+    else if(hasGoals && t.unallocated < t.needExtra){ verdict = `⚠️ Chưa đủ cho mục tiêu, thiếu ${fmt(t.needExtra - t.unallocated)}`; vcolor = 'var(--gold-dark)'; }
+    else if(hasGoals){ verdict = `✅ Đủ cho mục tiêu, dư ${fmt(t.unallocated - t.needExtra)}`; vcolor = 'var(--accent)'; }
+    else { verdict = `💡 Còn ${fmt(t.unallocated)} chưa phân bổ`; }
+    const tile = (ic,val,col,bg)=>`<div style="background:${bg};border-radius:18px;padding:12px 2px;text-align:center;"><div style="font-size:26px;line-height:1;">${ic}</div><div style="font-size:16px;font-weight:800;color:${col};margin-top:4px;">${val}</div></div>`;
     return `
-      ${row('Tổng ngân sách chi tiêu đã đặt', fmt(t.totalLimit))}
-      ${t.incomeRef > 0 ? row(esc(t.incomeRefLabel), fmt(t.incomeRef)) : ''}
-      ${t.incomeRef > 0 ? row('Còn lại sau chi tiêu', fmt(t.remaining), t.remaining >= 0 ? 'var(--accent)' : 'var(--danger)') : ''}
-      ${t.savingsBudget > 0 ? row('Hạn mức Tích Lũy đã đặt', fmt(t.savingsBudget)) : ''}
-      ${t.savingsGoal > 0 ? row('Mục tiêu tích lũy', `${fmt(t.savingsBudget)} / ${fmt(t.savingsGoal)}`, t.savingsGap > 0 ? 'var(--gold)' : 'var(--accent)') : ''}
-      ${t.debtGoal > 0 ? row('Mục tiêu giảm nợ (Trả nợ + Trả góp)', `${fmt(t.debtBudget)} / ${fmt(t.debtGoal)}`, t.debtGap > 0 ? 'var(--gold)' : 'var(--accent)') : ''}
-      ${t.totalLimit > 0 ? row('Đã tiêu / ngân sách', `${fmt(t.totalSpent)} / ${fmt(t.totalLimit)}`, t.totalSpent > t.totalLimit ? 'var(--danger)' : '') : ''}
-      <div style="margin-top:8px;font-size:15px;line-height:1.55;font-weight:600;">${verdict}</div>
-      <div style="margin-top:6px;font-size:13.5px;color:var(--ink-soft);">Danh mục Tích Lũy không tính là chi tiêu (đó là tiền để dành). Trả nợ + Trả góp tính là chi tiêu bắt buộc và cũng được đếm vào mục tiêu giảm nợ.</div>
-    `;
-  }
-  function budgetSummaryBlockHtml(){
-    return `<div class="hint-box mt-budget-summary" style="text-align:left;margin:12px 0;">${budgetSummaryInnerHtml()}</div>`;
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;">
+        ${tile('💸', fmt(t.totalLimit), 'var(--danger)', 'var(--danger-soft)')}
+        ${tile('💰', t.incomeRef>0?fmt(t.incomeRef):'—', 'var(--accent-dark)', 'var(--accent-soft)')}
+        ${tile('🧮', t.incomeRef>0?fmt(t.remaining):'—', t.remaining>=0?'var(--gold-dark)':'var(--danger)', 'var(--gold-soft)')}
+      </div>
+      <div style="font-size:18px;font-weight:800;color:${vcolor};line-height:1.35;">${verdict}</div>`;
   }
   // Trạng thái lưu ngân sách hiện BỀN (không tự biến mất sau vài giây) và đổi sang "chưa lưu" ngay khi
   // gõ lại — chị Quỳnh 2026-10-04: lưu xong phải thấy "đã lưu", để khỏi bấm lưu đi lưu lại vì không chắc.
@@ -153,28 +141,11 @@ function render(container, ctx){
     const keys = Object.keys(state.savedBudget).filter(k=>Number(state.savedBudget[k]) > 0 && k !== TICH_LUY_CATEGORY_LABEL);
     if(dirty || !keys.length) return '';
     const weeks = weeksInMonth();
-    const fmt = n => Math.round(n).toLocaleString('vi-VN') + 'đ';
     const total = keys.reduce((a,k)=> a + Number(state.savedBudget[k]), 0);
-    return `
-      <div class="hint-box" style="text-align:left;margin:12px 0;">
-        <div style="font-size:15px;font-weight:700;margin-bottom:6px;">📅 Ngân sách đã tự chia theo tuần — tháng này có ${weeks} tuần</div>
-        <div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0;"><span>Tổng mỗi tuần</span><b style="color:var(--accent);">≈ ${fmt(total/weeks)}</b></div>
-        <details style="margin-top:4px;">
-          <summary style="cursor:pointer;font-size:14.5px;color:var(--ink-soft);">▾ Xem từng danh mục</summary>
-          ${keys.map(k=>`<div style="display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0;"><span>${esc(k)}</span><span>≈ ${fmt(Number(state.savedBudget[k])/weeks)} / tuần</span></div>`).join('')}
-        </details>
-        <div style="margin-top:8px;font-size:14px;color:var(--ink-soft);line-height:1.5;">Con số chia đều để xem trước. Sang <a href="#tong-ket-tuan" style="color:var(--accent);font-weight:600;">Tổng Kết Tuần →</a> app tự tính lại mỗi tuần theo thực tế đã tiêu (tuần nào tiêu dư/thiếu thì dồn sang các tuần sau).</div>
-      </div>`;
-  }
-  function updateBudgetSummary(){
-    const wk = container.querySelector('#mt-budget-weekly');
-    if(wk) wk.innerHTML = budgetWeeklyHtml();
-    container.querySelectorAll('.mt-budget-summary').forEach(el=>{ el.innerHTML = budgetSummaryInnerHtml(); });
-    const st = container.querySelector('#mt-budget-saved');
-    if(st) st.innerHTML = budgetStatusHtml();
+    return `<div style="font-size:16px;color:var(--ink-soft);">📅 ≈ <b style="color:var(--accent);">${fmtMoneyShort(total/weeks)}</b> / tuần</div>`;
   }
   const DRAFT_KEY = 'muc-tieu-' + month;
-  function persistDraft(){ saveModuleDraft(ctx, DRAFT_KEY, { goal: state.goal, goal_first_reaction: state.goal_first_reaction, selectedResistance: state.selectedResistance, obstacleInput: state.obstacleInput, step: state.step, budgetForm: state.budgetForm }); }
+  function persistDraft(){ saveModuleDraft(ctx, DRAFT_KEY, { goal: state.goal, goal_first_reaction: state.goal_first_reaction, selectedResistance: state.selectedResistance, obstacleInput: state.obstacleInput, step: state.step, sub: state.sub, tab: state.tab, bi: state.bi, budgetForm: state.budgetForm }); }
 
   function draw(){ container.innerHTML = html(); bind(); }
   draw();
@@ -234,7 +205,10 @@ function render(container, ctx){
       if(draft.goal_first_reaction) state.goal_first_reaction = draft.goal_first_reaction;
       if(draft.selectedResistance) state.selectedResistance = draft.selectedResistance;
       if(draft.obstacleInput) state.obstacleInput = draft.obstacleInput;
-      if(draft.step) state.step = draft.step;
+      if(draft.step) state.step = draft.step === 'reaction' ? 'goal' : draft.step;
+      if(draft.sub != null && state.step === 'goal') state.sub = draft.sub;
+      if(draft.tab) state.tab = draft.tab;
+      if(draft.bi != null) state.bi = draft.bi;
       if(draft.budgetForm) Object.assign(state.budgetForm, draft.budgetForm);
     }
     state.obstacles = obstaclesRes.data || [];
@@ -273,7 +247,7 @@ function render(container, ctx){
       updated_at: new Date().toISOString(),
     }, { onConflict:'user_id,month' });
     state.saving = false;
-    state.step = 'reaction';
+    state.sub++;
     draw();
     persistDraft();
   }
@@ -287,7 +261,7 @@ function render(container, ctx){
     // Cả Lời Cam Kết lẫn Tiếng Lòng đều đã lưu xong — draft không còn ý nghĩa cho tháng này nữa.
     await clearModuleDraft(ctx, DRAFT_KEY);
     state.saving = false;
-    state.step = 'summary';
+    state.step = 'summary'; state.tab = 'goal';
     draw();
   }
 
@@ -310,266 +284,222 @@ function render(container, ctx){
     await load();
   }
 
-  function goalFormHtml(){
-    return `
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-        <div>
-          <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Mục tiêu thu nhập (đ)</label>
-          <input type="text" inputmode="numeric" data-goal="goal_income" data-money value="${esc(formatThousands(state.goal.goal_income))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        </div>
-        <div>
-          <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Mục tiêu tích lũy (đ)</label>
-          <input type="text" inputmode="numeric" data-goal="goal_savings" data-money value="${esc(formatThousands(state.goal.goal_savings))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        </div>
-        <div>
-          <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Mục tiêu giảm nợ (đ)</label>
-          <input type="text" inputmode="numeric" data-goal="goal_debt_reduction" data-money value="${esc(formatThousands(state.goal.goal_debt_reduction))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        </div>
-        <div>
-          <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Mục tiêu tài sản mới (đ)</label>
-          <input type="text" inputmode="numeric" data-goal="goal_new_asset" data-money value="${esc(formatThousands(state.goal.goal_new_asset))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        </div>
-      </div>
-      <label style="display:block;font-size:14px;color:var(--ink-soft);margin:12px 0 4px;">Loại tài sản sẽ mua/đầu tư</label>
-      <input type="text" data-goal="goal_new_asset_type" value="${esc(state.goal.goal_new_asset_type)}" placeholder="VD: vàng, cổ phiếu, gửi tiết kiệm..." style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-
-      <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">${glossaryWrap('Mục tiêu này phục vụ Trụ Cột nào?', 'ngoi_nha')} <span style="font-weight:400;">(không bắt buộc, chọn được nhiều trụ)</span></label>
-      <div class="chips" id="mt-house-chips">
-        ${HOUSES.map(h=>`<div class="chip ${state.goal.goal_houses.includes(h.key)?'selected':''}" data-house="${h.key}">${h.label}</div>`).join('')}
-      </div>
-      <div class="hint-box" id="mt-house-anchor" style="margin-top:10px;">${state.goal.goal_houses.length ? state.goal.goal_houses.map(k=>esc(HOUSE_GOAL_ANCHOR[k])).join('<br><br>') : 'Chọn 1 hoặc nhiều Trụ Cột để xem mục tiêu này thật sự phục vụ điều gì.'}</div>
-
-      ${state.goal.goal_houses.length ? `
-        <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:20px 0 6px;">Vì sao trụ này quan trọng với bạn? <span style="font-weight:400;">(không bắt buộc, nhưng viết ra giúp mục tiêu có cảm xúc thật, không chỉ là con số)</span></label>
-        ${state.goal.goal_houses.map(key=>{
-          const h = HOUSES.find(x=>x.key===key);
-          return `
-            <div style="margin-top:10px;">
-              <label style="display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-bottom:4px;">${esc(h.label)}</label>
-              <textarea data-house-reason="${h.key}" placeholder="${esc(HOUSE_REASON_SUGGESTION[h.key] || '')}">${esc((state.goal.goal_house_reasons||{})[h.key] || '')}</textarea>
-            </div>
-          `;
-        }).join('')}
-      ` : ''}
-
-      <button class="btn btn-full" style="margin-top:18px;" id="mt-save-goal" ${state.saving?'disabled':''}>${state.saving?'Đang lưu…':'Lưu Lời Cam Kết →'}</button>
-    `;
+  // ---- Phần "Lời Cam Kết": hỏi lần lượt từng câu, mỗi câu vừa 1 màn hình (quy tắc 06/12/2026) ----
+  const MONEY_STEPS = {
+    income: { key:'goal_income', icon:'💰', q:'Tháng này muốn thu bao nhiêu?', chips:[10e6,20e6,30e6,50e6] },
+    savings: { key:'goal_savings', icon:'🏦', q:'Muốn để dành bao nhiêu?', chips:[1e6,3e6,5e6,10e6] },
+    debt: { key:'goal_debt_reduction', icon:'💳', q:'Muốn trả bớt nợ bao nhiêu?', chips:[1e6,3e6,5e6,10e6] },
+    asset: { key:'goal_new_asset', icon:'🏠', q:'Muốn thêm tài sản trị giá?', chips:[5e6,10e6,20e6,50e6] },
+  };
+  const ASSET_TYPES = [['🥇','Vàng'],['📈','Cổ phiếu'],['🏦','Tiết kiệm'],['🏠','Bất động sản'],['📦','Khác']];
+  function goalStepList(){
+    const l = ['income','savings','debt','asset'];
+    if(Number(state.goal.goal_new_asset) > 0) l.push('assetType');
+    l.push('houses','reaction');
+    return l;
+  }
+  function goToNext(){ state.sub++; draw(); persistDraft(); }
+  function chipsRow(list, attr){
+    return `<div class="step-chips">${list.map(n=>`<div class="chip" ${attr}="${n}">${fmtMoneyShort(n)}</div>`).join('')}</div>`;
+  }
+  function goalStepHtml(){
+    const list = goalStepList();
+    if(state.sub >= list.length) state.sub = list.length - 1;
+    if(state.sub < 0) state.sub = 0;
+    const kind = list[state.sub];
+    const base = { id:'mt-step', index:state.sub, total:list.length, onBack: state.sub>0 };
+    if(MONEY_STEPS[kind]){
+      const m = MONEY_STEPS[kind];
+      return stepShellHtml({ ...base, footClass:'kp',
+        body: `<div class="step-ico sm">${m.icon}</div><div class="step-q">${m.q}</div>${moneyEntryHtml(state.goal[m.key])}${chipsRow(m.chips,'data-chip')}`,
+        footer: keypadHtml() });
+    }
+    if(kind === 'assetType'){
+      return stepShellHtml({ ...base,
+        body: `<div class="step-ico sm">🏠</div><div class="step-q">Loại tài sản nào?</div>
+          <div class="step-tiles">${ASSET_TYPES.map(([ic,t])=>`<div class="step-tile ${state.goal.goal_new_asset_type===t?'selected':''}" data-asset-type="${t}">${ic} ${t}</div>`).join('')}</div>`,
+        footer: `<button class="btn" id="mt-next">Tiếp ▶</button>` });
+    }
+    if(kind === 'houses'){
+      return stepShellHtml({ ...base,
+        body: `<div class="step-ico sm">🏛️</div><div class="step-q">Phục vụ Trụ Cột nào?</div>
+          <div class="step-tiles" id="mt-house-chips">${HOUSES.map(h=>{ const m = h.label.match(/^(\S+)\s(.*)$/); return `<div class="step-tile v wrap ${state.goal.goal_houses.includes(h.key)?'selected':''}" data-house="${h.key}"><i>${m?m[1]:''}</i><span>${esc(m?m[2]:h.label)}</span></div>`; }).join('')}</div>`,
+        footer: `<button class="btn" id="mt-next" ${state.saving?'disabled':''}>${state.saving?'…':(state.goal.goal_houses.length?'Tiếp ▶':'Bỏ qua ▶')}</button>` });
+    }
+    // reaction
+    return stepShellHtml({ ...base,
+      body: `<div class="step-ico sm">💛</div><div class="step-q">Tiếng Lòng đang nói gì?</div>
+        <div class="step-tiles two" id="mt-resistance-chips">${RESISTANCE_PATTERNS.map(p=>{ const m = p.t.match(/^(\S+)\s(.*)$/); return `<div class="step-tile v ${state.selectedResistance===p.key?'selected':''}" data-resistance="${p.key}"><i>${m?m[1]:''}</i><span>${esc(m?m[2]:p.t)}</span></div>`; }).join('')}</div>
+        <textarea class="step-text" id="mt-reaction" rows="3" placeholder="VD: Nghe hay đấy nhưng không biết có làm được không...">${esc(state.goal_first_reaction)}</textarea>`,
+      footer: `<button class="btn" id="mt-save-reaction" ${state.saving?'disabled':''}>${state.saving?'…':'✓ Xong'}</button>` });
   }
 
-  function summaryCardHtml(){
-    const rows = [
-      state.goal.goal_income && ['Mục tiêu thu nhập', Number(state.goal.goal_income).toLocaleString('vi-VN')+'đ'],
-      state.goal.goal_savings && ['Mục tiêu tích lũy', Number(state.goal.goal_savings).toLocaleString('vi-VN')+'đ'],
-      state.goal.goal_debt_reduction && ['Mục tiêu giảm nợ', Number(state.goal.goal_debt_reduction).toLocaleString('vi-VN')+'đ'],
-      state.goal.goal_new_asset && ['Mục tiêu tài sản mới', Number(state.goal.goal_new_asset).toLocaleString('vi-VN')+'đ' + (state.goal.goal_new_asset_type?` (${esc(state.goal.goal_new_asset_type)})`:'')],
-    ].filter(Boolean);
-    return `
-      <div class="card">
-        <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Lời Cam Kết tháng ${month.slice(5)}/${month.slice(0,4)}</div>
-        ${rows.map(([label,val])=>`
-          <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px;">
-            <span>${esc(label)}</span><b>${val}</b>
-          </div>
-        `).join('')}
-        ${state.goal.goal_houses.length?`<div style="margin-top:10px;font-size:14.5px;color:var(--ink-soft);">Phục vụ: ${state.goal.goal_houses.map(k=>houseLabel(k)).join(', ')}</div>`:''}
-        ${Object.entries(state.goal.goal_house_reasons||{}).filter(([,v])=>v && v.trim()).map(([key,val])=>`
-          <div class="hint-box" style="margin-top:10px;"><b>${esc(houseLabel(key))}</b>: "${esc(val)}"</div>
-        `).join('')}
-        ${state.goal_first_reaction?`<div class="hint-box" style="margin-top:14px;">💛 Tiếng Lòng lúc đặt mục tiêu: "${esc(state.goal_first_reaction)}"</div>`:''}
-        <button class="btn-ghost btn btn-sm" style="margin-top:14px;" id="mt-edit-goal">Sửa lại</button>
-      </div>
-    `;
+  function goalTilesHtml(){
+    const g = state.goal;
+    const tile = (ic, val, bg, col)=>`<div style="background:${bg};border-radius:20px;padding:16px 6px;text-align:center;min-width:0;"><div style="font-size:32px;line-height:1;">${ic}</div><div style="font-size:19px;font-weight:900;color:${col};margin-top:6px;">${val}</div></div>`;
+    const dash = '<span style="opacity:.4;">—</span>';
+    return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      ${tile('💰', Number(g.goal_income)?fmtMoneyShort(g.goal_income):dash, 'var(--accent-soft)', 'var(--accent-dark)')}
+      ${tile('🏦', Number(g.goal_savings)?fmtMoneyShort(g.goal_savings):dash, 'var(--gold-soft)', 'var(--gold-dark)')}
+      ${tile('💳', Number(g.goal_debt_reduction)?fmtMoneyShort(g.goal_debt_reduction):dash, 'var(--danger-soft)', 'var(--danger)')}
+      ${tile('🏠', Number(g.goal_new_asset)?fmtMoneyShort(g.goal_new_asset)+(g.goal_new_asset_type?`<div style="font-size:16px;font-weight:600;">${esc(g.goal_new_asset_type)}</div>`:''):dash, 'var(--accent-soft)', 'var(--accent-dark)')}
+    </div>`;
   }
 
-  // Mục tiêu các tháng trước — chỉ ĐỌC, gập sẵn (quy tắc nội dung dài gập mặc định). Việc so sánh
-  // mục tiêu với kết quả thực tế đạt được nằm ở Tổng Kết Tháng (chị Quỳnh chốt 2026-10-04), trang
-  // này chỉ để xem lại mình đã từng cam kết điều gì.
+  // Mục tiêu các tháng trước — chỉ ĐỌC, gập sẵn. Việc so sánh với thực tế nằm ở Tổng Kết Tháng.
   function pastGoalsHtml(){
     if(!state.pastGoals.length) return '';
-    const fmt = n => Number(n).toLocaleString('vi-VN') + 'đ';
     return `
-      <details style="margin-top:16px;">
-        <summary style="cursor:pointer;font-weight:600;font-size:15px;color:var(--ink-soft);">Mục tiêu các tháng trước (${state.pastGoals.length})</summary>
-        <div style="margin-top:10px;">
-          ${state.pastGoals.map(g=>{
-            const parts = [
-              Number(g.goal_income) && `Thu nhập ${fmt(g.goal_income)}`,
-              Number(g.goal_savings) && `Tích lũy ${fmt(g.goal_savings)}`,
-              Number(g.goal_debt_reduction) && `Giảm nợ ${fmt(g.goal_debt_reduction)}`,
-              (Number(g.goal_new_asset) || (g.goal_new_asset_type||'').trim()) && `Tài sản mới${Number(g.goal_new_asset)?' '+fmt(g.goal_new_asset):''}${(g.goal_new_asset_type||'').trim()?' ('+esc(g.goal_new_asset_type)+')':''}`,
-            ].filter(Boolean);
-            return `<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.55;"><b>Tháng ${esc(g.month.slice(5))}/${esc(g.month.slice(0,4))}</b><br>${parts.join(' · ')}</div>`;
-          }).join('')}
-          <div style="margin-top:10px;font-size:14.5px;"><a href="#tong-ket-thang" style="color:var(--accent);font-weight:600;">So sánh với thực tế ở Tổng Kết Tháng →</a></div>
+      <details style="margin-top:14px;">
+        <summary style="cursor:pointer;font-weight:700;font-size:16px;color:var(--ink-soft);list-style:none;text-align:center;">📚 ${state.pastGoals.length} ⋯</summary>
+        <div style="margin-top:8px;">
+          ${state.pastGoals.map(g=>`<div style="display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px;"><b style="width:44px;">T${esc(g.month.slice(5))}</b><span style="flex:1;">${[Number(g.goal_income)&&'💰 '+fmtMoneyShort(g.goal_income),Number(g.goal_savings)&&'🏦 '+fmtMoneyShort(g.goal_savings),Number(g.goal_debt_reduction)&&'💳 '+fmtMoneyShort(g.goal_debt_reduction),Number(g.goal_new_asset)&&'🏠 '+fmtMoneyShort(g.goal_new_asset)].filter(Boolean).join(' · ')}</span></div>`).join('')}
+          <div style="margin-top:8px;font-size:16px;text-align:center;"><a href="#tong-ket-thang" style="color:var(--accent);font-weight:700;">📊 Tổng Kết Tháng →</a></div>
         </div>
-      </details>
-    `;
+      </details>`;
+  }
+
+  function goalTabHtml(){
+    const g = state.goal;
+    return `
+      ${goalTilesHtml()}
+      ${g.goal_houses.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;">${g.goal_houses.map(k=>`<span class="chip selected" style="margin:0;">${esc(houseLabel(k))}</span>`).join('')}</div>` : ''}
+      ${state.goal_first_reaction ? `<div class="hint-box" style="margin-top:14px;">💛 “${esc(state.goal_first_reaction)}”</div>` : ''}
+      <button class="btn-ghost btn btn-full" id="mt-edit-goal" style="font-size:20px;">✏️</button>
+      ${pastGoalsHtml()}`;
+  }
+
+  // ---- Ngân sách: mỗi danh mục 1 màn, ✓ là sang danh mục kế; cuối cùng là màn tổng + lưu ----
+  function budgetTabHtml(){
+    const keys = budgetCategoryKeys();
+    const n = keys.length;
+    const total = n + 2;
+    if(state.bi > n+1) state.bi = n+1;
+    if(state.bi < 0) state.bi = 0;
+    const base = { id:'mt-bstep', index:state.bi, total, onBack: state.bi>0 };
+    if(state.bi < n){
+      const key = keys[state.bi];
+      const actual = state.budgetActuals[key]||0;
+      const col = categoryColor(key);
+      const ic = categoryIcon(key, 'expense');
+      return stepShellHtml({ ...base, footClass:'kp',
+        body: `<div class="step-bubble" style="background:${col}26;">${ic}</div><div class="step-q" style="font-size:19px;">${esc(key)}</div>
+          <div class="step-sub">${actual>0?`Đã tiêu ${fmtMoneyShort(actual)}`:'Chưa tiêu'}</div>${moneyEntryHtml(state.budgetForm[key])}`,
+        footer: keypadHtml() });
+    }
+    if(state.bi === n){
+      return stepShellHtml({ ...base,
+        body: `<div class="step-bubble" style="background:var(--line);">➕</div>
+          <input type="text" id="mt-new-budget-category" list="mt-budget-category-datalist" placeholder="Tên danh mục mới" class="step-text" style="text-align:center;font-weight:700;">
+          <datalist id="mt-budget-category-datalist">${state.expenseCategories.map(c=>`<option value="${esc(c.label)}">`).join('')}</datalist>`,
+        footer: `<button class="btn" id="mt-add-budget-category">➕ Thêm</button><button class="btn btn-ghost" id="mt-bnext" style="flex:0 0 auto;padding:14px 20px;">Bỏ qua ▶</button>` });
+    }
+    return stepShellHtml({ ...base,
+      body: `${budgetSummaryInnerHtml()}<div id="mt-budget-weekly">${budgetWeeklyHtml()}</div><div id="mt-budget-saved" style="font-size:16px;font-weight:700;color:var(--accent);">${budgetStatusHtml()}</div>`,
+      footer: `<button class="btn" id="mt-save-budget" ${state.savingBudget?'disabled':''}>${state.savingBudget?'…':'💾 Lưu'}</button>` });
+  }
+
+  function obstacleTabHtml(){
+    return `
+      <div style="text-align:center;font-size:48px;line-height:1;">📝</div>
+      <input type="text" id="mt-obstacle-input" value="${esc(state.obstacleInput)}" placeholder="Vừa có chuyện gì cản trở bạn?" class="step-text" style="margin-top:14px;">
+      <button class="btn btn-full" id="mt-submit-obstacle" style="font-size:20px;" ${state.savingObstacle?'disabled':''}>${state.savingObstacle?'…':'✓ Ghi lại'}</button>
+      ${state.lastReframe ? `<div class="hint-box" style="margin-top:14px;">💛 ${esc(state.lastReframe)}</div>` : ''}
+      ${state.obstacles.length>0 ? `
+        <div style="margin-top:14px;">
+          ${state.obstacles.slice(0,3).map(o=>`
+            <div class="list-item">
+              <div class="txt"><div class="meta">${new Date(o.created_at).toLocaleDateString('vi-VN')}</div>${esc(o.description)}</div>
+              <span class="btn-ghost btn btn-sm" data-delete-obstacle="${o.id}" style="padding:6px 12px;">✕</span>
+            </div>`).join('')}
+        </div>` : ''}`;
   }
 
   function html(){
+    if(state.loading) return `<span class="tour-trigger" id="mt-start-tour">❓</span><div class="loading"><div class="spinner"></div></div>`;
+    if(state.step === 'goal') return `<span class="tour-trigger" id="mt-start-tour">❓</span>${goalStepHtml()}`;
     return `
-      <span class="tour-trigger" id="mt-start-tour">❓ Hướng dẫn</span>
-      <div class="page-head">
-        <h1>Mục Tiêu & Cam Kết</h1>
-        <p>Đặt mục tiêu TRƯỚC khi ghi chép — đây là nghi thức mở đầu, không phải 1 ô nhập số cuối tháng. Chưa rõ các khái niệm dưới đây? Xem <a href="#kien-thuc" style="color:var(--accent);font-weight:600;">Kiến Thức Nền Tảng →</a> trước.</p>
-      </div>
-
-      ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
-        <div class="section">
-          <h3>Lời Cam Kết tháng này</h3>
-          ${state.step === 'goal' ? goalFormHtml() : ''}
-          ${state.step === 'reaction' ? `
-            ${summaryCardHtml()}
-            <div style="margin-top:16px;">
-              <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Ngay lúc này, Tiếng Lòng bạn đang nói gì?</label>
-              <div class="hint-box" style="margin-bottom:10px;">Đừng cố viết cho hay hay tích cực — viết đúng cảm xúc thật đang có, dù đó là hoài nghi, mệt mỏi hay sợ hãi. Nhận diện được nó là bước quan trọng nhất.</div>
-
-              <div style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">Không biết diễn tả sao? Xem thử cảm xúc của bạn có giống 1 trong 4 dạng thường gặp này không (chỉ để tham khảo):</div>
-              <div class="chips" id="mt-resistance-chips" style="margin-bottom:10px;">
-                ${RESISTANCE_PATTERNS.map(p=>`<div class="chip ${state.selectedResistance===p.key?'selected':''}" data-resistance="${p.key}">${p.t}</div>`).join('')}
-              </div>
-              ${state.selectedResistance ? `<div class="hint-box" style="margin-bottom:10px;">${esc((RESISTANCE_PATTERNS.find(p=>p.key===state.selectedResistance)||{}).d)}</div>` : ''}
-
-              <textarea id="mt-reaction" placeholder="VD: Nghe hay đấy nhưng không biết có làm được không...">${esc(state.goal_first_reaction)}</textarea>
-              <button class="btn btn-full" style="margin-top:14px;" id="mt-save-reaction" ${state.saving?'disabled':''}>${state.saving?'Đang lưu…':'Lưu Tiếng Lòng'}</button>
-            </div>
-          ` : ''}
-          ${state.step === 'summary' ? summaryCardHtml() : ''}
-          ${pastGoalsHtml()}
-        </div>
-
-        <div class="section">
-          <h3>Ngân sách chi tiêu tháng này</h3>
-          <p style="color:var(--ink-soft);font-size:15px;margin-bottom:12px;">Đặt hạn mức từng danh mục TRƯỚC khi tiêu — cùng tinh thần với Lời Cam Kết ở trên. Danh sách dưới đây đúng theo <a href="#danh-muc" style="color:var(--accent);font-weight:600;">danh mục đã thiết lập →</a>. Xem chi tiêu thật đã tiêu vào đâu ở <a href="#tong-ket-thang" style="color:var(--accent);font-weight:600;">Tổng Kết Tháng →</a>.</p>
-          ${budgetCategoryKeys().length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có danh mục chi tiêu nào — <a href="#danh-muc" style="color:var(--accent);font-weight:600;">thiết lập ngay →</a></div>` : budgetCategoryKeys().map(key=>{
-            const actual = state.budgetActuals[key]||0;
-            const limit = Number(state.budgetForm[key])||0;
-            const pct = limit>0 ? Math.min(100, Math.round(actual/limit*100)) : 0;
-            const over = limit>0 && actual>limit;
-            return `
-              <div style="margin-bottom:14px;">
-                <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;">
-                  <span>${esc(key)}</span>
-                  <span>${actual.toLocaleString('vi-VN')}đ${limit>0?` / ${limit.toLocaleString('vi-VN')}đ`:''}</span>
-                </div>
-                <div style="display:flex;align-items:center;gap:10px;">
-                  <div style="flex:1;height:8px;border-radius:999px;background:var(--line);overflow:hidden;">
-                    <div style="height:100%;width:${limit>0?pct:0}%;background:${over?'var(--danger)':'var(--accent)'};border-radius:999px;"></div>
-                  </div>
-                  <input type="text" inputmode="numeric" data-budget="${esc(key)}" data-money value="${esc(formatThousands(state.budgetForm[key]||''))}" placeholder="Hạn mức" style="width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--input-bg);color:var(--ink);">
-                </div>
-                ${over?`<div style="font-size:13px;color:var(--danger);margin-top:2px;">Đã vượt hạn mức ${(actual-limit).toLocaleString('vi-VN')}đ</div>`:''}
-              </div>
-            `;
-          }).join('')}
-          <div style="display:flex;gap:8px;align-items:center;margin-top:10px;">
-            <input type="text" id="mt-new-budget-category" list="mt-budget-category-datalist" placeholder="+ Thêm danh mục ngân sách..." style="flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;background:var(--input-bg);color:var(--ink);">
-            <datalist id="mt-budget-category-datalist">
-              ${state.expenseCategories.map(c=>`<option value="${esc(c.label)}">`).join('')}
-            </datalist>
-            <input type="text" inputmode="numeric" id="mt-new-budget-amount" data-money placeholder="Hạn mức" style="width:110px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;background:var(--input-bg);color:var(--ink);">
-            <span class="btn-ghost btn btn-sm" id="mt-add-budget-category">+ Thêm</span>
-          </div>
-          ${budgetSummaryBlockHtml()}
-          <div id="mt-budget-weekly">${budgetWeeklyHtml()}</div>
-          <button class="btn btn-sm" style="margin-top:14px;" id="mt-save-budget" ${state.savingBudget?'disabled':''}>${state.savingBudget?'Đang lưu…':'Lưu ngân sách'}</button>
-          <span id="mt-budget-saved" style="margin-left:10px;color:var(--accent);font-weight:600;font-size:15px;">${budgetStatusHtml()}</span>
-        </div>
-
-        <div class="section">
-          <h3>Nhật Ký Rắc Rối</h3>
-          <p style="color:var(--ink-soft);font-size:15px;margin-bottom:12px;">Có chuyện gì vừa cản trở bạn trên đường tới mục tiêu? Ghi lại ngay lúc vừa xảy ra — app sẽ phản chiếu lại 1 góc nhìn khác ngay bên dưới, để chuyện này không âm thầm khiến bạn bỏ cuộc. Chỉ để bạn tự nhìn lại, không tính vào Điểm Nghiệp hay điểm số nào.</p>
-          <input type="text" id="mt-obstacle-input" value="${esc(state.obstacleInput)}" placeholder="Vừa có chuyện gì cản trở bạn?" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);color:var(--ink);">
-          <button class="btn btn-sm" style="margin-top:10px;" id="mt-submit-obstacle" ${state.savingObstacle?'disabled':''}>${state.savingObstacle?'Đang lưu…':'Ghi lại'}</button>
-
-          ${state.lastReframe ? `<div class="hint-box" style="margin-top:14px;">💛 ${esc(state.lastReframe)}</div>` : ''}
-
-          ${state.obstacles.length>0 ? `
-            <div style="margin-top:20px;">
-              ${state.obstacles.map(o=>`
-                <div class="list-item">
-                  <div class="txt">
-                    <div class="meta">${new Date(o.created_at).toLocaleDateString('vi-VN')}</div>
-                    ${esc(o.description)}
-                  </div>
-                  <span class="btn-ghost btn btn-sm" data-delete-obstacle="${o.id}" style="padding:5px 10px;font-size:13.5px;">Xoá</span>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
-      `}
-    `;
+      <span class="tour-trigger" id="mt-start-tour">❓</span>
+      <div class="seg">${[['goal','🚩'],['budget','💸'],['obstacle','📝']].map(([k,ic])=>`<div class="${state.tab===k?'on':''}" data-mt-tab="${k}">${ic}</div>`).join('')}</div>
+      ${state.tab==='goal' ? goalTabHtml() : state.tab==='budget' ? budgetTabHtml() : obstacleTabHtml()}`;
   }
+
+  function nextBudget(){ state.bi++; draw(); persistDraft(); }
 
   function bind(){
     const tourBtn = container.querySelector('#mt-start-tour');
-    if(tourBtn) tourBtn.onclick = ()=>{ if(state.step!=='goal'){ state.step='goal'; draw(); } window.startPageTour(TOUR_STEPS); };
+    if(tourBtn) tourBtn.onclick = ()=>window.startPageTour(state.step==='goal' ? TOUR_STEPS_WIZARD : TOUR_STEPS_HUB);
 
-    const houseChips = container.querySelector('#mt-house-chips');
-    if(houseChips) houseChips.querySelectorAll('[data-house]').forEach(el=>{
-      el.onclick = ()=>{
-        const key = el.getAttribute('data-house');
-        const idx = state.goal.goal_houses.indexOf(key);
-        if(idx>=0) state.goal.goal_houses.splice(idx,1); else state.goal.goal_houses.push(key);
-        draw(); persistDraft();
-      };
+    const back = container.querySelector('#st-back');
+    if(back) back.onclick = ()=>{
+      if(state.step==='goal') state.sub--; else state.bi--;
+      draw(); persistDraft();
+    };
+    container.querySelectorAll('[data-mt-tab]').forEach(el=>{
+      el.onclick = ()=>{ state.tab = el.getAttribute('data-mt-tab'); draw(); persistDraft(); };
     });
-    container.querySelectorAll('[data-house-reason]').forEach(el=>{
-      el.oninput = ()=>{
-        state.goal.goal_house_reasons = state.goal.goal_house_reasons || {};
-        state.goal.goal_house_reasons[el.getAttribute('data-house-reason')] = el.value;
-        persistDraft();
-      };
-    });
-    const resistanceChips = container.querySelector('#mt-resistance-chips');
-    if(resistanceChips) resistanceChips.querySelectorAll('[data-resistance]').forEach(el=>{
-      el.onclick = ()=>{ state.selectedResistance = el.getAttribute('data-resistance'); draw(); persistDraft(); };
-    });
-    container.querySelectorAll('[data-goal]').forEach(el=>{
-      el.oninput = ()=>{
-        if(el.hasAttribute('data-money')){ el.value = formatThousands(el.value); state.goal[el.getAttribute('data-goal')] = onlyDigits(el.value); }
-        else state.goal[el.getAttribute('data-goal')] = el.value;
-        updateBudgetSummary(); // mục tiêu thu nhập/tích lũy/giảm nợ là mốc cân đối của ngân sách ở dưới
-        persistDraft();
-      };
-    });
-    const saveGoalBtn = container.querySelector('#mt-save-goal');
-    if(saveGoalBtn) saveGoalBtn.onclick = saveGoal;
 
-    const reactionEl = container.querySelector('#mt-reaction');
-    if(reactionEl) reactionEl.oninput = (e)=>{ state.goal_first_reaction = e.target.value; persistDraft(); };
-    const saveReactionBtn = container.querySelector('#mt-save-reaction');
-    if(saveReactionBtn) saveReactionBtn.onclick = saveReaction;
+    if(state.step === 'goal' && !state.loading){
+      const kind = goalStepList()[state.sub];
+      if(MONEY_STEPS[kind]){
+        const m = MONEY_STEPS[kind];
+        bindMoneyEntry(container, ()=>state.goal[m.key], v=>{ state.goal[m.key] = v; persistDraft(); }, goToNext);
+        container.querySelectorAll('[data-chip]').forEach(el=>{
+          el.onclick = ()=>{ state.goal[m.key] = el.getAttribute('data-chip'); goToNext(); };
+        });
+      }
+      container.querySelectorAll('[data-asset-type]').forEach(el=>{
+        el.onclick = ()=>{ state.goal.goal_new_asset_type = el.getAttribute('data-asset-type'); goToNext(); };
+      });
+      const nextBtn = container.querySelector('#mt-next');
+      if(nextBtn) nextBtn.onclick = ()=>{ if(kind==='houses') saveGoal(); else goToNext(); };
+      container.querySelectorAll('[data-house]').forEach(el=>{
+        el.onclick = ()=>{
+          const key = el.getAttribute('data-house');
+          const idx = state.goal.goal_houses.indexOf(key);
+          if(idx>=0) state.goal.goal_houses.splice(idx,1); else state.goal.goal_houses.push(key);
+          draw(); persistDraft();
+        };
+      });
+      container.querySelectorAll('[data-resistance]').forEach(el=>{
+        el.onclick = ()=>{ state.selectedResistance = el.getAttribute('data-resistance'); draw(); persistDraft(); };
+      });
+      const reactionEl = container.querySelector('#mt-reaction');
+      if(reactionEl) reactionEl.oninput = (e)=>{ state.goal_first_reaction = e.target.value; persistDraft(); };
+      const saveReactionBtn = container.querySelector('#mt-save-reaction');
+      if(saveReactionBtn) saveReactionBtn.onclick = saveReaction;
+    }
 
     const editBtn = container.querySelector('#mt-edit-goal');
-    if(editBtn) editBtn.onclick = ()=>{ state.step = 'goal'; draw(); persistDraft(); };
+    if(editBtn) editBtn.onclick = ()=>{ state.step = 'goal'; state.sub = 0; draw(); persistDraft(); };
 
-    container.querySelectorAll('[data-budget]').forEach(el=>{
-      el.oninput = ()=>{ el.value = formatThousands(el.value); state.budgetForm[el.getAttribute('data-budget')] = onlyDigits(el.value); updateBudgetSummary(); persistDraft(); };
-    });
-    const newBudgetAmountEl = container.querySelector('#mt-new-budget-amount');
-    if(newBudgetAmountEl) newBudgetAmountEl.oninput = ()=>{ newBudgetAmountEl.value = formatThousands(newBudgetAmountEl.value); };
-    const addBudgetCategoryBtn = container.querySelector('#mt-add-budget-category');
-    if(addBudgetCategoryBtn) addBudgetCategoryBtn.onclick = async ()=>{
-      const nameEl = container.querySelector('#mt-new-budget-category');
-      const amountEl = container.querySelector('#mt-new-budget-amount');
-      const name = nameEl.value.trim();
-      const amountDigits = onlyDigits(amountEl.value);
-      if(!name || !Number(amountDigits)) return;
-      state.budgetActuals[name] = state.budgetActuals[name] || 0;
-      state.budgetForm[name] = amountDigits;
-      // Gõ danh mục mới ngay đây (chưa có trong Quản Lý Danh Mục) — lưu luôn vào tc_categories để
-      // Ghi Chép Hàng Ngày/Quản Lý Danh Mục cũng thấy đúng 1 danh sách, không lệch nhau.
-      if(!state.expenseCategories.some(c=>c.label===name)){
-        await ctx.supabase.from('tc_categories').insert({ user_id: ctx.user.id, type:'expense', label:name, default_classification:'cp_bien_doi' });
-        state.expenseCategories.push({ label:name, type:'expense', default_classification:'cp_bien_doi' });
+    if(state.step === 'summary' && state.tab === 'budget'){
+      const keys = budgetCategoryKeys();
+      if(state.bi < keys.length){
+        const key = keys[state.bi];
+        bindMoneyEntry(container, ()=>state.budgetForm[key], v=>{ state.budgetForm[key] = v; persistDraft(); }, nextBudget);
       }
-      draw();
-      persistDraft();
-    };
-    const saveBudgetBtn = container.querySelector('#mt-save-budget');
-    if(saveBudgetBtn) saveBudgetBtn.onclick = saveBudget;
+      const addBtn = container.querySelector('#mt-add-budget-category');
+      if(addBtn) addBtn.onclick = async ()=>{
+        const name = (container.querySelector('#mt-new-budget-category').value||'').trim();
+        if(!name) return;
+        state.budgetActuals[name] = state.budgetActuals[name] || 0;
+        if(state.budgetForm[name] == null) state.budgetForm[name] = '';
+        // Gõ danh mục mới ngay đây (chưa có trong Quản Lý Danh Mục) — lưu luôn vào tc_categories để
+        // Ghi Chép Hàng Ngày/Quản Lý Danh Mục cũng thấy đúng 1 danh sách, không lệch nhau.
+        if(!state.expenseCategories.some(c=>c.label===name)){
+          await ctx.supabase.from('tc_categories').insert({ user_id: ctx.user.id, type:'expense', label:name, default_classification:'cp_bien_doi' });
+          state.expenseCategories.push({ label:name, type:'expense', default_classification:'cp_bien_doi' });
+        }
+        // Nhảy thẳng tới danh mục vừa thêm để nhập hạn mức.
+        state.bi = Math.max(0, budgetCategoryKeys().indexOf(name));
+        draw(); persistDraft();
+      };
+      const bnext = container.querySelector('#mt-bnext');
+      if(bnext) bnext.onclick = nextBudget;
+      const saveBudgetBtn = container.querySelector('#mt-save-budget');
+      if(saveBudgetBtn) saveBudgetBtn.onclick = saveBudget;
+    }
 
     const obstacleInput = container.querySelector('#mt-obstacle-input');
     if(obstacleInput) obstacleInput.oninput = (e)=>{ state.obstacleInput = e.target.value; persistDraft(); };

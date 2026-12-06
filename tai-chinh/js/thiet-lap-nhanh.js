@@ -175,7 +175,7 @@ const PILLAR_ANALYSIS = {
 function pillarTier(score){ return score >= 80 ? 'cao' : score >= 40 ? 'trungBinh' : 'thap'; }
 function tierBadgeHtml(tier){
   const info = { cao:['🟢 Đang vững','var(--accent)'], trungBinh:['🟡 Đang dao động','var(--gold)'], thap:['🔴 Cần chú ý','var(--danger)'] }[tier];
-  return `<span style="font-size:12.5px;font-weight:600;color:${info[1]};margin-left:6px;white-space:nowrap;">${info[0]}</span>`;
+  return `<span style="font-size:14.5px;font-weight:600;color:${info[1]};margin-left:6px;white-space:nowrap;">${info[0]}</span>`;
 }
 // Cách nâng điểm — góp ý Quỳnh 2026-08-25: "Soi theo 5 Trụ Cột" cần nói rõ cách nâng điểm lên, không
 // chỉ mô tả hiện trạng. 1 gợi ý/trụ, LUÔN gắn với 1 tính năng THẬT đã có trong app (không bịa hành
@@ -268,7 +268,7 @@ function deepAnalysisHtml(houseKey, houseLabel){
   const d = PILLAR_DEEP_ANALYSIS[houseKey];
   function stepHead(num, icon, title, tint){
     return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-      <span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:${tint};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14.5px;">${num}</span>
+      <span style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:${tint};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;">${num}</span>
       <span style="font-weight:700;font-size:16.5px;">${icon} ${esc(title)}</span>
     </div>`;
   }
@@ -279,7 +279,7 @@ function deepAnalysisHtml(houseKey, houseLabel){
         <div style="font-size:15.5px;opacity:.95;">${esc(houseLabel)} — trụ đang thấp điểm nhất của bạn hôm nay</div>
       </div>
       <div style="padding:20px;">
-        <div style="font-size:14px;color:var(--ink-soft);margin-bottom:18px;font-style:italic;">Đọc chậm rãi — chỗ nào khiến bạn nhói lên hoặc nghẹn lại, chỗ đó chính là sự thật cần nhìn thẳng, không phải để phán xét bản thân.</div>
+        <div style="font-size:16px;color:var(--ink-soft);margin-bottom:18px;font-style:italic;">Đọc chậm rãi — chỗ nào khiến bạn nhói lên hoặc nghẹn lại, chỗ đó chính là sự thật cần nhìn thẳng, không phải để phán xét bản thân.</div>
 
         <div style="margin-bottom:20px;">
           ${stepHead(1, '💔', 'Vết thương gốc bắt nguồn từ đâu?', 'var(--ink-soft)')}
@@ -291,8 +291,8 @@ function deepAnalysisHtml(houseKey, houseLabel){
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
             ${d.drains.map((x,i)=>`
               <div style="background:var(--panel);border-radius:8px;padding:10px 12px;">
-                <div style="font-weight:700;font-size:14.5px;margin-bottom:3px;">${DRAIN_ICONS[i]||'▸'} ${esc(x.label)}</div>
-                <div style="font-size:14.5px;line-height:1.55;">${x.text}</div>
+                <div style="font-weight:700;font-size:16px;margin-bottom:3px;">${DRAIN_ICONS[i]||'▸'} ${esc(x.label)}</div>
+                <div style="font-size:16px;line-height:1.55;">${x.text}</div>
               </div>
             `).join('')}
           </div>
@@ -736,11 +736,11 @@ function render(container, ctx){
 
   function fieldHtml(dataKey, label, hint, unit){
     return `
-      <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 4px;">${esc(label)}</label>
-      ${hint?`<div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;">${esc(hint)}</div>`:''}
+      <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin:14px 0 4px;">${esc(label)}</label>
+      ${hint?`<div style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;">${esc(hint)}</div>`:''}
       <div style="display:flex;align-items:center;gap:8px;">
         <input type="number" min="0" data-field="${dataKey}" value="${esc(state.form[dataKey])}" placeholder="0" style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
-        <span style="font-size:14.5px;color:var(--ink-soft);white-space:nowrap;">${esc(unit)}</span>
+        <span style="font-size:16px;color:var(--ink-soft);white-space:nowrap;">${esc(unit)}</span>
       </div>
     `;
   }
@@ -750,7 +750,7 @@ function render(container, ctx){
     const selected = state.vibe[key];
     return `
       <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);">
-        <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">${esc(q.q)}</label>
+        <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">${esc(q.q)}</label>
         <div class="chips" data-vibe-group="${key}">
           ${q.options.map(o=>`<div class="chip ${selected===o.k?'selected':''}" data-vibe-key="${key}" data-vibe-val="${o.k}">${esc(o.label)}</div>`).join('')}
         </div>
@@ -800,7 +800,7 @@ function render(container, ctx){
 
         <div class="section">
           <h3>🌿 Soi theo 5 Trụ Cột Năng Lượng</h3>
-          <p style="font-size:14px;color:var(--ink-soft);margin-bottom:12px;">Không chỉ 1 điểm số — đây là cách câu trả lời của bạn đang tác động tới TỪNG trụ trong 5 Trụ Cột Năng Lượng Bản Thể ở Điểm Nghiệp phía trên ↑.</p>
+          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:12px;">Không chỉ 1 điểm số — đây là cách câu trả lời của bạn đang tác động tới TỪNG trụ trong 5 Trụ Cột Năng Lượng Bản Thể ở Điểm Nghiệp phía trên ↑.</p>
           <div style="display:flex;flex-direction:column;gap:10px;">
             ${HOUSES.map(h=>{
               // Điểm ở đây LUÔN lấy từ state.karmaAxes — đúng số đang hiện trên radar Điểm Nghiệp phía
@@ -813,12 +813,12 @@ function render(container, ctx){
               return `
                 <div class="hint-box" style="text-align:left;">
                   <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px;">
-                    <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:19px;color:var(--accent);">${score}<span style="font-size:12.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
+                    <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:19px;color:var(--accent);">${score}<span style="font-size:14.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
                     <span style="font-weight:700;font-size:15px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
                   </div>
                   ${canSeeFullAnalysis ? `
-                    <div style="font-size:14.5px;line-height:1.65;">${esc(PILLAR_ANALYSIS[h.key][tier])}</div>
-                    <div style="font-size:14px;line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);"><b>💡 Cách nâng điểm:</b> ${esc(PILLAR_IMPROVE_TIPS[h.key])}</div>
+                    <div style="font-size:16px;line-height:1.65;">${esc(PILLAR_ANALYSIS[h.key][tier])}</div>
+                    <div style="font-size:16px;line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);"><b>💡 Cách nâng điểm:</b> ${esc(PILLAR_IMPROVE_TIPS[h.key])}</div>
                   ` : ''}
                 </div>
               `;
@@ -869,7 +869,7 @@ function render(container, ctx){
   function dashboardHtml(){
     return `
       <div class="card" style="margin-bottom:20px;">
-        <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;text-align:center;">${glossaryWrap('Điểm Nghiệp', 'karma_score')}</h3>
+        <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:16px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;text-align:center;">${glossaryWrap('Điểm Nghiệp', 'karma_score')}</h3>
         ${radarChartHtml(state.karmaAxes)}
         <div class="hint-box" id="tc-pillar-explain" style="margin-top:6px;">${
           state.selectedPillarKey
@@ -892,7 +892,7 @@ function render(container, ctx){
 
       ${state.upcomingDebts.length>0 ? `
         <div class="card" style="margin-bottom:20px;border-color:var(--gold);">
-          <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">💛 Cơ hội thanh khoản tri ân sắp tới</h3>
+          <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:16px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">💛 Cơ hội thanh khoản tri ân sắp tới</h3>
           ${state.upcomingDebts.map(d=>{
             const timeLabel = d.daysUntil===0 ? 'Hôm nay' : d.daysUntil===1 ? 'Ngày mai' : `Còn ${d.daysUntil} ngày`;
             return `
@@ -960,8 +960,8 @@ function render(container, ctx){
             return `
               <div class="hint-box" style="text-align:left;">
                 <div style="display:flex;align-items:baseline;gap:8px;">
-                  <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
-                  <span style="font-weight:700;font-size:14.5px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
+                  <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:13.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
+                  <span style="font-weight:700;font-size:16px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
                 </div>
               </div>
             `;
@@ -977,10 +977,10 @@ function render(container, ctx){
           return `
             <div class="hint-box" style="text-align:left;">
               <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px;">
-                <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
-                <span style="font-weight:700;font-size:14.5px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
+                <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:13.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
+                <span style="font-weight:700;font-size:16px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
               </div>
-              <div style="font-size:14px;line-height:1.6;">${esc(PILLAR_ANALYSIS[h.key][tier])}</div>
+              <div style="font-size:16px;line-height:1.6;">${esc(PILLAR_ANALYSIS[h.key][tier])}</div>
             </div>
           `;
         }).join('')}
@@ -994,15 +994,15 @@ function render(container, ctx){
     if(state.karmaHistory.length === 0) return `<div class="hint-box">Chưa có lần chấm điểm nào được lưu — sang tab "📝 Làm Bài & Kết Quả" và bấm "Xem Kết Quả" để bắt đầu theo dõi.</div>`;
     return `
       <div class="section">
-        <p style="font-size:14px;color:var(--ink-soft);margin-bottom:12px;">${state.karmaHistory.length>=50?'50 lần gần nhất — ':''}Mới nhất ở trên cùng. Bấm vào 1 dòng để đọc lại toàn bộ phân tích lúc đó.</p>
+        <p style="font-size:16px;color:var(--ink-soft);margin-bottom:12px;">${state.karmaHistory.length>=50?'50 lần gần nhất — ':''}Mới nhất ở trên cùng. Bấm vào 1 dòng để đọc lại toàn bộ phân tích lúc đó.</p>
         ${karmaHistoryChartHtml(state.karmaHistory)}
         <div style="overflow-x:auto;">
-          <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
+          <table style="width:100%;border-collapse:collapse;font-size:16px;">
             <thead><tr>
-              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Ngày</th>
-              <th style="text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Điểm Nghiệp Tiền</th>
-              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Khâu yếu nhất</th>
-              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">5 Trụ Cột</th>
+              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;">Ngày</th>
+              <th style="text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;">Điểm Nghiệp Tiền</th>
+              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;">Khâu yếu nhất</th>
+              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;">5 Trụ Cột</th>
             </tr></thead>
             <tbody>
               ${state.karmaHistory.map(row=>`
@@ -1010,7 +1010,7 @@ function render(container, ctx){
                   <td style="padding:8px;border-bottom:1px solid var(--line-soft);white-space:nowrap;vertical-align:top;">${esc(new Date(row.taken_at).toLocaleDateString('vi-VN'))} ${state.expandedHistoryId===row.id?'▲':'▼'}</td>
                   <td style="text-align:right;padding:8px;border-bottom:1px solid var(--line-soft);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;color:var(--accent);vertical-align:top;">${row.vibe_score==null?'—':row.vibe_score+'/100'}</td>
                   <td style="padding:8px;border-bottom:1px solid var(--line-soft);vertical-align:top;">${row.weakest_area && WEAKEST_AREA_INFO[row.weakest_area] ? esc(WEAKEST_AREA_INFO[row.weakest_area].label) : '—'}</td>
-                  <td style="padding:8px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-soft);vertical-align:top;">
+                  <td style="padding:8px;border-bottom:1px solid var(--line-soft);font-size:15px;color:var(--ink-soft);vertical-align:top;">
                     ${HOUSES.map(h=>`${esc(h.label.replace(/^\S+\s/,''))}: <b>${row[h.key]==null?'—':row[h.key]}</b>`).join(' · ')}
                   </td>
                 </tr>
@@ -1083,7 +1083,7 @@ function render(container, ctx){
 
         <div class="section">
           <h3>Bước 6-7 · Thu nhập tự động & Số nguồn thu</h3>
-          <p style="font-size:14px;color:var(--ink-soft);margin-bottom:0;">2 câu số này chỉ để tham khảo trong kết quả, chưa có chỗ lưu theo thời gian trong app.</p>
+          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:0;">2 câu số này chỉ để tham khảo trong kết quả, chưa có chỗ lưu theo thời gian trong app.</p>
           ${fieldHtml('passive_income', 'Thu nhập tự động/tháng', 'Tiền đến từ tài sản/hệ thống, không cần trực tiếp làm việc trong tháng đó.', 'triệu đ')}
           ${fieldHtml('income_sources', 'Số nguồn thu đang hoạt động', 'VD: lương + bán hàng online + cho thuê nhà = 3 nguồn.', 'nguồn')}
           ${vibeQuestionHtml('passive')}
@@ -1091,9 +1091,9 @@ function render(container, ctx){
 
         <div class="section">
           <h3>Bước 8 · Cội Nguồn, Mối Quan Hệ & Cho Đi</h3>
-          <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">4 câu này không liên quan số liệu.</p>
-          <p style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;"><b>2 câu đầu</b> giúp Điểm Nghiệp có dữ liệu thật ngay từ đầu ở cả 5 Trụ Cột.</p>
-          <p style="font-size:14px;color:var(--ink-soft);margin-bottom:0;"><b>2 câu sau</b> giúp chẩn đoán đủ hơn khâu đang yếu nhất (kể cả khi thấy người khác nhận tiền), và soi thêm phần <b>"cho đi"</b> — gốc rễ thật của phước phần, không chỉ riêng chuyện tích lũy.</p>
+          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;">4 câu này không liên quan số liệu.</p>
+          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;"><b>2 câu đầu</b> giúp Điểm Nghiệp có dữ liệu thật ngay từ đầu ở cả 5 Trụ Cột.</p>
+          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:0;"><b>2 câu sau</b> giúp chẩn đoán đủ hơn khâu đang yếu nhất (kể cả khi thấy người khác nhận tiền), và soi thêm phần <b>"cho đi"</b> — gốc rễ thật của phước phần, không chỉ riêng chuyện tích lũy.</p>
           ${vibeQuestionHtml('parents')}
           ${vibeQuestionHtml('partner')}
           ${vibeQuestionHtml('witness_receive')}

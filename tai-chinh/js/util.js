@@ -209,7 +209,7 @@ function progressBarHtml(percent){
   return `<div style="width:100%;max-width:280px;margin:0 auto;height:8px;border-radius:999px;background:var(--line);overflow:hidden;">
     <div style="height:100%;width:${pct}%;background:var(--accent);border-radius:999px;"></div>
   </div>
-  <div style="margin-top:8px;font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--accent);font-weight:600;">${Math.round(pct)}%</div>`;
+  <div style="margin-top:8px;font-family:'Be Vietnam Pro',sans-serif;font-size:16px;color:var(--accent);font-weight:600;">${Math.round(pct)}%</div>`;
 }
 function animateProgressBar(el, estimatedSeconds){
   if(!el) return ()=>{};
@@ -433,6 +433,41 @@ const CATEGORY_ICON_RULES = [
   [/tu tam|thien|tam linh|chua|le chua/, '🪷'],
 ];
 // Số tiền rút gọn cho thẻ/thanh (tỷ / tr / k) — dùng ở các màn "ít chữ nhiều hình" (2026-12-06).
+// Khung 1 bước vừa 1 màn hình (CSS .step-screen ở style.css): thanh tiến độ trên, nội dung giữa, nút đáy.
+// onBack = true thì hiện nút ◀ cạnh nút chính. Quy tắc 06/12/2026: màn nhập liệu không bắt cuộn để điền.
+function stepShellHtml(o){
+  const pct = Math.round(((o.index+1)/o.total)*100);
+  return `<div class="step-screen" id="${o.id||'st-screen'}">
+    <div class="step-prog">${o.onBack?'<span class="step-prev" id="st-back">◀</span>':''}<div class="bar"><i style="width:${pct}%"></i></div><span class="n">${o.index+1}/${o.total}</span></div>
+    <div class="step-body">${o.body}</div>
+    <div class="step-foot ${o.footClass||''}">${o.footer}</div>
+  </div>`;
+}
+
+// Ô số tiền + bàn phím số trong app (không bật bàn phím điện thoại → không che nút, vừa 1 màn hình).
+// Dùng chung cho mọi màn nhập tiền (Ghi chép, Mục tiêu, Nợ...). Phím ✓ gọi onOk; ⌫ xoá 1 số.
+function moneyEntryHtml(value){
+  const v = String(value||'');
+  return `<div class="gc-amount-row" style="width:100%;"><div class="kp-amount ${v?'':'empty'}" id="kp-amount">${v?formatThousands(v):'0'}</div><span class="gc-del" data-kp="⌫">⌫</span></div>`;
+}
+function keypadHtml(){
+  return `<div class="gc-pad kp-pad">${['1','2','3','4','5','6','7','8','9','000','0','✓'].map(k=>`<div data-kp="${k}" ${k==='✓'?'class="ok"':''}>${k}</div>`).join('')}</div>`;
+}
+function bindMoneyEntry(root, get, set, onOk){
+  const disp = root.querySelector('#kp-amount');
+  root.querySelectorAll('[data-kp]').forEach(el=>{
+    el.onclick = ()=>{
+      const k = el.getAttribute('data-kp');
+      if(k === '✓'){ onOk(); return; }
+      let cur = String(get()||'');
+      cur = k==='⌫' ? cur.slice(0,-1) : (cur + k).replace(/^0+(?=\d)/,'');
+      if(cur.length > 12) return;
+      set(cur);
+      if(disp){ disp.textContent = cur ? formatThousands(cur) : '0'; disp.classList.toggle('empty', !cur); }
+    };
+  });
+}
+
 function fmtMoneyShort(n){
   n = Number(n)||0;
   const abs = Math.abs(n);
@@ -478,9 +513,9 @@ function donutChartHtml(rows){
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
         <div style="width:38px;height:38px;border-radius:12px;background:${color}22;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;">${categoryIcon(r.label)}</div>
         <div style="flex:1;min-width:0;">
-          <div style="display:flex;justify-content:space-between;gap:8px;font-size:14.5px;margin-bottom:4px;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.label)}</span><b>${pct}%</b></div>
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:16px;margin-bottom:4px;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.label)}</span><b>${pct}%</b></div>
           <div style="height:9px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${Math.max(3, Math.round(r.amount/maxAmount*100))}%;background:${color};border-radius:999px;"></div></div>
-          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px;">${r.amount.toLocaleString('vi-VN')}đ</div>
+          <div style="font-size:14.5px;color:var(--ink-soft);margin-top:3px;">${r.amount.toLocaleString('vi-VN')}đ</div>
         </div>
       </div>`;
   }).join('');
@@ -490,7 +525,7 @@ function donutChartHtml(rows){
         <svg viewBox="0 0 ${size} ${size}" style="width:150px;height:150px;">${circles}</svg>
         <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
           <div style="font-size:30px;line-height:1;">${topIcon}</div>
-          <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;">${Math.round(top.amount/total*100)}%</div>
+          <div style="font-size:15px;color:var(--ink-soft);margin-top:4px;">${Math.round(top.amount/total*100)}%</div>
         </div>
       </div>
     </div>
@@ -502,7 +537,7 @@ function donutChartHtml(rows){
 // ngày trong tháng) — kiểu Money Lover (2026-08-24, góp ý Quỳnh: "cần biểu đồ như money lover ý").
 // buckets: [{label, amount}], amount có thể = 0 (vẫn vẽ cột rỗng để thấy đủ mốc thời gian).
 function trendBarChartHtml(buckets, color){
-  if(buckets.every(b=>b.amount<=0)) return `<div style="color:var(--ink-soft);font-size:14.5px;">Chưa có dữ liệu.</div>`;
+  if(buckets.every(b=>b.amount<=0)) return `<div style="color:var(--ink-soft);font-size:16px;">Chưa có dữ liệu.</div>`;
   const w = 320, h = 170, padTop = 10, padBottom = 26, padSide = 8;
   const innerW = w - padSide*2, innerH = h - padTop - padBottom;
   const maxVal = Math.max(1, ...buckets.map(b=>b.amount));
@@ -530,7 +565,7 @@ function breakdownToggleHtml(id, tab, groupRows, trendBuckets, color){
     </div>
     ${tab==='xu-huong'
       ? trendBarChartHtml(trendBuckets, color)
-      : (groupRows.length===0 ? `<div style="color:var(--ink-soft);font-size:14.5px;">Chưa có dữ liệu.</div>` : donutChartHtml(groupRows))}
+      : (groupRows.length===0 ? `<div style="color:var(--ink-soft);font-size:16px;">Chưa có dữ liệu.</div>` : donutChartHtml(groupRows))}
   `;
 }
 

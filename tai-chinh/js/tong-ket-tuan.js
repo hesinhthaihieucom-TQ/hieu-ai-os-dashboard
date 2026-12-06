@@ -43,7 +43,7 @@ function scoreChipGroupHtml(field, question, idSuffix, value, extraHint){
         ${[1,2,3,4,5].map(v=>`<div data-score-field="${field}" data-score-value="${v}" style="cursor:pointer;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;background:${value===v?'var(--accent-soft)':'var(--panel)'};border:2px solid ${value===v?'var(--accent)':'var(--line)'};${value&&value!==v?'opacity:.45;':''}">${SELF_RATING_EMOJI[v-1]}</div>`).join('')}
       </div>
     </div>
-    ${value ? `<div id="tt-${idSuffix}-explain" style="font-size:13.5px;color:var(--ink-soft);margin:4px 0 0 52px;">${esc(scoreLevelExplain(field, value))}</div>` : ''}
+    ${value ? `<div id="tt-${idSuffix}-explain" style="font-size:16px;color:var(--ink-soft);margin:4px 0 0 52px;">${esc(scoreLevelExplain(field, value))}</div>` : ''}
   `;
 }
 
@@ -257,7 +257,7 @@ function render(container, ctx){
       if(tichLuyThisWeek > 0) spentThisWeekByCategory[TICH_LUY_CATEGORY_LABEL] = (spentThisWeekByCategory[TICH_LUY_CATEGORY_LABEL]||0) + tichLuyThisWeek;
 
       return `
-        <div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;" title="Hạn mức tháng chia cho các tuần còn lại, tuần nào chi ít/nhiều hơn gợi ý thì phần chênh tự dồn/bớt cho các tuần sau.">🗓️ ${bm.split('-')[1]}/${bm.split('-')[0]} · ${weeksRemaining} tuần còn lại</div>
+        <div style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;" title="Hạn mức tháng chia cho các tuần còn lại, tuần nào chi ít/nhiều hơn gợi ý thì phần chênh tự dồn/bớt cho các tuần sau.">🗓️ ${bm.split('-')[1]}/${bm.split('-')[0]} · ${weeksRemaining} tuần còn lại</div>
         ${categories.map(key=>{
           const monthlyLimit = state.budgets[key];
           const spentBefore = state.spentBeforeThisWeek[key] || 0;
@@ -283,10 +283,10 @@ function render(container, ctx){
             <div class="rw-budget" title="${esc(tip)}" style="display:flex;align-items:center;gap:10px;margin-top:10px;">
               <div style="width:40px;height:40px;border-radius:12px;background:${bad?'var(--danger-soft)':'var(--accent-soft)'};display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${categoryIcon(key, isSave?'tich_luy':'expense')}</div>
               <div style="flex:1;min-width:0;">
-                <div style="font-size:14px;font-weight:600;margin-bottom:4px;">${esc(key)}</div>
+                <div style="font-size:16px;font-weight:600;margin-bottom:4px;">${esc(key)}</div>
                 <div style="height:10px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${pct}%;background:${color};border-radius:999px;"></div></div>
               </div>
-              <b style="font-size:14.5px;color:${color};min-width:54px;text-align:right;">${right}</b>
+              <b style="font-size:16px;color:${color};min-width:54px;text-align:right;">${right}</b>
             </div>`;
         }).join('')}
       `;
@@ -311,7 +311,7 @@ function render(container, ctx){
           <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:6px;height:70px;margin:14px 4px 4px;">
             ${expenseByDay.map(d=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;"><div style="height:${Math.max(4, Math.round(d.amount/maxDay*100))}%;background:${d.amount===maxDay&&d.amount>0?'#D9A441':'#4C9585'};border-radius:6px;"></div></div>`).join('')}
           </div>
-          <div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;color:#9CA396;">${expenseByDay.map(d=>`<span style="flex:1;">${d.label}</span>`).join('')}</div>
+          <div style="display:flex;justify-content:space-between;gap:6px;font-size:14px;color:#9CA396;">${expenseByDay.map(d=>`<span style="flex:1;">${d.label}</span>`).join('')}</div>
         </div>
 
         <div id="tt-tiles" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
@@ -353,7 +353,7 @@ function render(container, ctx){
           <div id="tt-feeling-chips" style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
             ${FEELING_OPTIONS.map((f,i)=>{ const on = state.reflection.spending_feeling===f; return `<div data-feeling="${esc(f)}" title="${esc(f)}" style="cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:16px;font-size:30px;background:${on?'var(--accent-soft)':'var(--panel)'};border:2px solid ${on?'var(--accent)':'var(--line)'};${state.reflection.spending_feeling&&!on?'opacity:.45;':''}">${['😊','🙂','😟','😰'][i]}</div>`; }).join('')}
           </div>
-          ${state.reflection.spending_feeling ? `<div style="text-align:center;font-size:14px;color:var(--ink-soft);">${esc(state.reflection.spending_feeling)}</div>` : ''}
+          ${state.reflection.spending_feeling ? `<div style="text-align:center;font-size:16px;color:var(--ink-soft);">${esc(state.reflection.spending_feeling)}</div>` : ''}
 
           ${scoreChipGroupHtml('relationship_score', 'Mối quan hệ tuần này thế nào?', 'relationship', state.reflection.relationship_score)}
           ${scoreChipGroupHtml('health_score', 'Sức khoẻ tuần này thế nào?', 'health', state.reflection.health_score)}
@@ -361,11 +361,11 @@ function render(container, ctx){
           ${scoreChipGroupHtml('parents_connection_score', 'Kết nối với bố mẹ/cội nguồn tuần này thế nào?', 'parents', state.reflection.parents_connection_score)}
           ${scoreChipGroupHtml('finance_mindset_score', 'Tâm thức về tiền của bạn tuần này thế nào?', 'finance-mindset', state.reflection.finance_mindset_score)}
 
-          <div style="margin-top:16px;font-size:13.5px;color:var(--ink-soft);">👀 Thấy người khác được tin vui về tiền, bạn thấy…</div>
+          <div style="margin-top:16px;font-size:16px;color:var(--ink-soft);">👀 Thấy người khác được tin vui về tiền, bạn thấy…</div>
           <div id="tt-reaction-chips" style="display:flex;justify-content:space-between;gap:8px;margin-top:6px;">
             ${REACTION_OPTIONS.map(o=>{ const on = state.reflection.reaction_to_others_success===o.key; return `<div data-reaction="${o.key}" title="${esc(o.label.replace(/^\S+\s/,''))}" style="cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:16px;font-size:30px;background:${on?'var(--accent-soft)':'var(--panel)'};border:2px solid ${on?'var(--accent)':'var(--line)'};${state.reflection.reaction_to_others_success&&!on?'opacity:.45;':''}">${o.label.split(' ')[0]}</div>`; }).join('')}
           </div>
-          ${state.reflection.reaction_to_others_success ? `<div id="tt-reaction-explain" style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;text-align:center;">${esc(reactionExplain(state.reflection.reaction_to_others_success))}</div>` : ''}
+          ${state.reflection.reaction_to_others_success ? `<div id="tt-reaction-explain" style="font-size:16px;color:var(--ink-soft);margin-top:6px;text-align:center;">${esc(reactionExplain(state.reflection.reaction_to_others_success))}</div>` : ''}
 
           <details style="margin-top:16px;" ${(state.reflection.regret_expense||state.reflection.unexpected_expense||state.reflection.went_well||state.reflection.to_change)?'open':''}>
             <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);text-align:center;list-style:none;">⋯ ✍️</summary>
@@ -387,7 +387,7 @@ function render(container, ctx){
             ${state.history.map(h=>`
               <div data-goto-week="${h.iso}" style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;">
                 <span style="flex:1;font-weight:600;font-size:15px;">${h.label}</span>
-                <span style="font-size:14px;">${h.income===0 && h.expense===0 ? '—' : `💰 ${fmtMoneyShort(h.income)} · 💸 ${fmtMoneyShort(h.expense)}${h.rate!=null?` · 🏦 ${h.rate}%`:''}`}</span>
+                <span style="font-size:16px;">${h.income===0 && h.expense===0 ? '—' : `💰 ${fmtMoneyShort(h.income)} · 💸 ${fmtMoneyShort(h.expense)}${h.rate!=null?` · 🏦 ${h.rate}%`:''}`}</span>
               </div>`).join('')}
           </div>
         </details>

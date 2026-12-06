@@ -137,7 +137,7 @@ function renderThongBao(container, ctx){
           <div>
             <div style="font-weight:600;font-size:16px;margin-bottom:4px;">${esc(a.emoji || '🎉')} ${esc(a.title)}</div>
             <div style="font-size:15px;color:var(--ink-soft);white-space:pre-wrap;">${esc(a.body)}</div>
-            <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">
+            <div style="font-size:16px;color:var(--ink-soft);margin-top:6px;">
               ${esc(new Date(a.created_at).toLocaleString('vi-VN'))}${a.steps && a.steps.length ? ` — ${a.steps.length} bước hướng dẫn` : ''}
             </div>
           </div>
@@ -211,12 +211,12 @@ function renderThanhVien(container, ctx){
   }
 
   function statusBadge(row){
-    if(row.role === 'admin') return `<span style="font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:#E5F0E5;color:#2E7D32;">Admin</span>`;
-    if(row.tc_has_paid) return `<span style="font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:#E5F0E5;color:#2E7D32;">Đã trả phí</span>`;
+    if(row.role === 'admin') return `<span style="font-size:15px;font-weight:600;padding:3px 9px;border-radius:99px;background:#E5F0E5;color:#2E7D32;">Admin</span>`;
+    if(row.tc_has_paid) return `<span style="font-size:15px;font-weight:600;padding:3px 9px;border-radius:99px;background:#E5F0E5;color:#2E7D32;">Đã trả phí</span>`;
     const left = trialDaysLeft(row);
     return left > 0
-      ? `<span style="font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:#FDF0E0;color:#B5691A;">Còn ${left} ngày dùng thử</span>`
-      : `<span style="font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:#FBE5E5;color:#B5271A;">Hết dùng thử</span>`;
+      ? `<span style="font-size:15px;font-weight:600;padding:3px 9px;border-radius:99px;background:#FDF0E0;color:#B5691A;">Còn ${left} ngày dùng thử</span>`
+      : `<span style="font-size:15px;font-weight:600;padding:3px 9px;border-radius:99px;background:#FBE5E5;color:#B5271A;">Hết dùng thử</span>`;
   }
 
   async function markPaid(id, value){
@@ -249,8 +249,8 @@ function renderThanhVien(container, ctx){
         <div class="section" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
             <div style="font-weight:600;font-size:15.5px;">${esc(r.full_name||'(chưa đặt tên)')} ${statusBadge(r)}</div>
-            <div style="font-size:14px;color:var(--ink-soft);margin-top:2px;">${esc(r.email||'')}</div>
-            <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;">
+            <div style="font-size:16px;color:var(--ink-soft);margin-top:2px;">${esc(r.email||'')}</div>
+            <div style="font-size:15px;color:var(--ink-soft);margin-top:4px;">
               Vào tai-chinh: ${r.tc_trial_started_at ? esc(new Date(r.tc_trial_started_at).toLocaleDateString('vi-VN')) : 'chưa vào'}
               ${r.tc_paid_at ? ` · Trả phí: ${esc(new Date(r.tc_paid_at).toLocaleDateString('vi-VN'))}` : ''}
             </div>
@@ -357,10 +357,10 @@ function renderHoaHong(container, ctx){
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
             <div>
               <div style="font-weight:600;font-size:16px;">${esc(nameOf(g.referrerId))}${(state.profileById[g.referrerId]&&state.profileById[g.referrerId].is_vip_partner)?' <span style="color:var(--gold,var(--accent));">👑 VIP Partner</span>':''}</div>
-              <div style="font-size:14px;color:var(--ink-soft);margin-top:4px;">Đã giới thiệu: ${g.rows.map(r=>esc(nameOf(r.referee_id))).join(', ')}</div>
+              <div style="font-size:16px;color:var(--ink-soft);margin-top:4px;">Đã giới thiệu: ${g.rows.map(r=>esc(nameOf(r.referee_id))).join(', ')}</div>
             </div>
             <div style="text-align:right;">
-              <div style="font-size:13.5px;color:var(--ink-soft);">Đã trả: ${g.totalPaid.toLocaleString('vi-VN')}đ</div>
+              <div style="font-size:16px;color:var(--ink-soft);">Đã trả: ${g.totalPaid.toLocaleString('vi-VN')}đ</div>
               <div style="font-size:16.5px;font-weight:700;color:${g.totalPending>0?'var(--danger)':'var(--ink)'};">Đang nợ: ${g.totalPending.toLocaleString('vi-VN')}đ</div>
             </div>
           </div>
@@ -430,7 +430,7 @@ function renderTaiChinh(container, ctx){
         <div class="source-card"><div class="ic" style="font-size:19px;">${state.rows.length}</div><div class="label">Số giao dịch đã khớp</div></div>
       </div>
 
-      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo mức giá</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo mức giá</div>
       <div class="card" style="overflow-x:auto;padding:0;margin-bottom:24px;">
         <table style="width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;">
           <thead><tr style="text-align:left;border-bottom:1px solid var(--line);">
@@ -447,7 +447,7 @@ function renderTaiChinh(container, ctx){
         </table>
       </div>
 
-      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo từng tháng</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo từng tháng</div>
       ${monthlyRows.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;margin-bottom:24px;">Chưa có dữ liệu.</div>` : `
       <div class="card" style="overflow-x:auto;padding:0;margin-bottom:24px;">
         <table style="width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;">
@@ -467,10 +467,10 @@ function renderTaiChinh(container, ctx){
       </div>
       `}
 
-      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Giao dịch gần nhất</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Giao dịch gần nhất</div>
       ${state.rows.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có giao dịch nào.</div>` : state.rows.slice(0,50).map(r=>`
         <div class="section" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span style="font-size:14.5px;">${esc(new Date(r.created_at).toLocaleString('vi-VN'))} · <span style="font-family:'Be Vietnam Pro',sans-serif;">${esc(r.ref_code_found||'—')}</span></span>
+          <span style="font-size:16px;">${esc(new Date(r.created_at).toLocaleString('vi-VN'))} · <span style="font-family:'Be Vietnam Pro',sans-serif;">${esc(r.ref_code_found||'—')}</span></span>
           <b style="color:var(--accent);">${Number(r.transfer_amount).toLocaleString('vi-VN')}đ</b>
         </div>
       `).join('')}
@@ -511,8 +511,8 @@ function renderDanhGia(container, ctx){
       ${list.map(r=>`
         <div class="section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-            <div style="font-size:14.5px;color:var(--ink-soft);">${esc(r.display_name||'Ẩn danh')} · ${esc(new Date(r.created_at).toLocaleString('vi-VN'))}</div>
-            <span style="font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;padding:3px 10px;border-radius:999px;
+            <div style="font-size:16px;color:var(--ink-soft);">${esc(r.display_name||'Ẩn danh')} · ${esc(new Date(r.created_at).toLocaleString('vi-VN'))}</div>
+            <span style="font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;padding:3px 10px;border-radius:999px;
               background:${r.approved?'var(--accent-soft)':'#FBF6E9'};color:${r.approved?'var(--accent)':'var(--gold)'};">${r.approved?'Đã duyệt':'Chờ duyệt'}</span>
           </div>
           <div class="body" style="margin-top:10px;white-space:pre-wrap;">${esc(r.comment)}</div>

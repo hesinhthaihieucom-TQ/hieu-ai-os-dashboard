@@ -70,12 +70,12 @@ function render(container, ctx){
         <div class="txt">${esc(c.label)}</div>
         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
           ${c.type==='expense' ? `
-            <select data-classification="${c.id}" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--input-bg);color:var(--ink);">
+            <select data-classification="${c.id}" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:var(--input-bg);color:var(--ink);">
               <option value="" ${!c.default_classification?'selected':''}>— Chưa gắn —</option>
               ${CLASSIFICATION_OPTIONS.map(o=>`<option value="${o.key}" ${c.default_classification===o.key?'selected':''}>${o.label}</option>`).join('')}
             </select>
           ` : ''}
-          <span class="btn-ghost btn btn-sm" data-delete-category="${c.id}" data-category-label="${esc(c.label)}" style="padding:5px 10px;font-size:13.5px;">Xoá</span>
+          <span class="btn-ghost btn btn-sm" data-delete-category="${c.id}" data-category-label="${esc(c.label)}" style="padding:5px 10px;font-size:16px;">Xoá</span>
         </div>
       </div>
     `;

@@ -309,7 +309,7 @@ function render(container, ctx){
 
         <div class="section">
           <h3>🏦 💳</h3>
-          ${state.networthCarriedForward ? `<div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;">🔄 Số tháng trước — chỉnh lại rồi bấm ✓.</div>` : ''}
+          ${state.networthCarriedForward ? `<div style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;">🔄 Số tháng trước — chỉnh lại rồi bấm ✓.</div>` : ''}
           <div style="font-weight:800;color:var(--accent-dark);">🏦</div>
           ${ASSET_FIELDS.map(fieldRow).join('')}
           <div style="font-weight:800;color:var(--danger);margin-top:18px;">💳</div>
@@ -347,7 +347,7 @@ function render(container, ctx){
               return `
               <div data-goto-month="${h.month}" style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer;flex-wrap:wrap;">
                 <span style="flex:1;font-weight:600;font-size:15px;">${esc(monthLabel(h.month))}</span>
-                <span style="font-size:14px;">${h.income===0 && h.expense===0 ? '—' : `💰 ${fmtMoneyShort(h.income)} · 💸 ${fmtMoneyShort(h.expense)}${h.rate!=null?` · 🏦 ${h.rate}%`:''}`}${snap ? ` · 🌳 ${fmtMoneyShort(snap.net)}` : ''}</span>
+                <span style="font-size:16px;">${h.income===0 && h.expense===0 ? '—' : `💰 ${fmtMoneyShort(h.income)} · 💸 ${fmtMoneyShort(h.expense)}${h.rate!=null?` · 🏦 ${h.rate}%`:''}`}${snap ? ` · 🌳 ${fmtMoneyShort(snap.net)}` : ''}</span>
               </div>`;
             }).join('')}
           </div>
@@ -385,7 +385,7 @@ function render(container, ctx){
           <div style="width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">${i.icon}</div>
           <div style="flex:1;min-width:0;">
             <div style="height:12px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${Math.min(100,Math.max(0,pct))}%;background:${color};border-radius:999px;"></div></div>
-            <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px;">${fmt(i.actual)} / ${fmt(i.goal)}</div>
+            <div style="font-size:14.5px;color:var(--ink-soft);margin-top:3px;">${fmt(i.actual)} / ${fmt(i.goal)}</div>
           </div>
           <b style="min-width:46px;text-align:right;font-size:15px;color:${color};">${pct>=100?'✅':pct+'%'}</b>
         </div>`;
@@ -399,10 +399,10 @@ function render(container, ctx){
       assetRow = `
         <label style="display:flex;align-items:center;gap:10px;cursor:pointer;" title="Tài sản mới${(g.goal_new_asset_type||'').trim()?` (${esc(g.goal_new_asset_type)})`:''} — tick khi đã đạt">
           <div style="width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;">🏠</div>
-          <span style="flex:1;font-size:14.5px;">${(g.goal_new_asset_type||'').trim()?esc(g.goal_new_asset_type):''}${Number(g.goal_new_asset)?` · ${fmt(g.goal_new_asset)}`:''}</span>
+          <span style="flex:1;font-size:16px;">${(g.goal_new_asset_type||'').trim()?esc(g.goal_new_asset_type):''}${Number(g.goal_new_asset)?` · ${fmt(g.goal_new_asset)}`:''}</span>
           <input type="checkbox" id="tk-goal-asset-achieved" ${done?'checked':''} style="width:26px;height:26px;">
         </label>
-        ${state.goalAssetError ? `<div style="font-size:13.5px;color:var(--danger);margin-top:4px;">${esc(state.goalAssetError)}</div>` : ''}`;
+        ${state.goalAssetError ? `<div style="font-size:16px;color:var(--danger);margin-top:4px;">${esc(state.goalAssetError)}</div>` : ''}`;
     }
     const allDone = achieved === total;
     return `
