@@ -83,7 +83,7 @@ function networthChartHtml(historyRows){
     const barH = Math.max(1, Math.abs(valueY - zeroY));
     const color = r.net >= 0 ? 'var(--accent)' : 'var(--danger)';
     const [yy, mm] = r.month.split('-');
-    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${color}" rx="2"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">${mm}/${yy.slice(2)}</text>`;
+    return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${color}" rx="2"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="'Be Vietnam Pro',sans-serif">${mm}/${yy.slice(2)}</text>`;
   }).join('');
 
   return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;margin-top:10px;">
@@ -275,10 +275,10 @@ function render(container, ctx){
         <div class="section">
           <h3>A. Dòng tiền tháng</h3>
           <div class="source-grid">
-            <div class="source-card"><div class="ic" style="font-size:17px;color:var(--accent);">${state.cashFlow.income.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu</div></div>
-            <div class="source-card"><div class="ic" style="font-size:17px;color:var(--danger);">${state.cashFlow.expense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi</div></div>
-            <div class="source-card"><div class="ic" style="font-size:17px;">${savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
-            ${dti!=null ? `<div class="source-card"><div class="ic" style="font-size:17px;color:${dtiColor};">${dti}%</div><div class="label">Tỷ lệ nợ/thu nhập (DTI)</div></div>` : ''}
+            <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💰</div><div class="ic" style="font-size:17px;color:var(--accent);">${state.cashFlow.income.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu</div></div>
+            <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💸</div><div class="ic" style="font-size:17px;color:var(--danger);">${state.cashFlow.expense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi</div></div>
+            <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">🏦</div><div class="ic" style="font-size:17px;">${savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
+            ${dti!=null ? `<div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">⚖️</div><div class="ic" style="font-size:17px;color:${dtiColor};">${dti}%</div><div class="label">Tỷ lệ nợ/thu nhập (DTI)</div></div>` : ''}
           </div>
           ${dti!=null && dti>=36 ? `<div class="hint-box" style="margin-top:12px;">DTI ${dti}% ${dti>=43?'ở mức đáng lo (≥43%)':'ở mức cần chú ý (36-43%)'} — ngân hàng thường coi trên 43% là rủi ro cao. Cân nhắc ưu tiên trả bớt nợ trước khi vay/mua thêm.</div>` : ''}
         </div>
@@ -323,14 +323,14 @@ function render(container, ctx){
               <div style="font-weight:600;font-size:14.5px;color:var(--accent);margin-bottom:8px;">🏦 Tài sản sinh lợi</div>
               ${ASSET_FIELDS.map(f=>`
                 <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">${esc(f.label)}</label>
-                <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="0" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+                <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="0" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
               `).join('')}
             </div>
             <div>
               <div style="font-weight:600;font-size:14.5px;color:var(--danger);margin-bottom:8px;">🔴 Tiêu sản / Nợ</div>
               ${DEBT_FIELDS.map(f=>`
                 <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">${esc(f.label)}</label>
-                <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="0" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+                <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="0" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
               `).join('')}
             </div>
           </div>
@@ -343,7 +343,7 @@ function render(container, ctx){
 
           ${historyRows.length>1 ? `
             <div style="margin-top:20px;">
-              <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">Lịch sử Tài Sản Ròng</div>
+              <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;">Lịch sử Tài Sản Ròng</div>
               ${networthChartHtml(historyRows)}
               ${historyRows.slice().reverse().map(r=>`
                 <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px;">

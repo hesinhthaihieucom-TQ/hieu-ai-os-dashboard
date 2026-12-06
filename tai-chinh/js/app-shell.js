@@ -87,6 +87,8 @@ const NAV = [
   { key:'tai-khoan', title:'Tài khoản', hidden:true }, // vào qua bấm email ở cuối sidebar, không hiện trong danh sách
   { key:'quan-tri', title:'Quản Trị', adminOnly:true }, // chỉ hiện khi profiles.role==='admin', xem renderApp()
 ];
+// Hình minh họa cho từng mục menu thay số thứ tự (2026-12-06, chị Quỳnh: ít chữ nhiều hình để người dùng thấy hứng thú).
+const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket-tuan':'📅', 'tong-ket-thang':'📊', 'tong-ket-nam':'🏆', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
 const PREMIUM_ROUTES = new Set(NAV.filter(n=>n.premium).map(n=>n.key));
 // Route khách (chưa đăng nhập) được vào thẳng — 2026-08-26, góp ý Quỳnh: "gửi link cho người ta làm
 // bài Chấm Điểm Nghiệp, người ta ko phải đăng ký, làm xong muốn lưu thì mới hiện popup đăng ký".
@@ -185,7 +187,7 @@ function tcPriceAnchorHtml(profile){
     const active = i === currentStep;
     return `
       <div style="flex:1;text-align:center;padding:7px 4px;border-radius:8px;${active ? 'background:var(--accent-soft);border:1.5px solid var(--accent);' : 'border:1.5px dashed var(--line);opacity:.55;'}">
-        <div style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:${active?'13px':'11.5px'};color:${active?'var(--accent)':'var(--ink-soft)'};">${s.price.toLocaleString('vi-VN')}đ</div>
+        <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:${active?'13px':'11.5px'};color:${active?'var(--accent)':'var(--ink-soft)'};">${s.price.toLocaleString('vi-VN')}đ</div>
         <div style="font-size:11.5px;color:var(--ink-soft);margin-top:2px;">${s.label}</div>
       </div>
     `;
@@ -352,12 +354,12 @@ function maybeShowTcReviewPrompt(){
   overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,24,20,.78);display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
     <div style="max-width:420px;width:100%;background:#fff;border-radius:14px;padding:26px 24px;box-shadow:0 12px 36px rgba(0,0,0,.3);">
-      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#1E2420;margin-bottom:8px;">Khoe trải nghiệm của bạn với Sổ Dòng Tiền Tâm Thức 🌱</div>
-      <div style="font-size:15px;line-height:1.6;color:#5B5F55;margin-bottom:14px;">Kể thoải mái điều bạn thấy thay đổi rõ nhất — dòng tiền bớt hoảng loạn hơn, thấy rõ tiền đi đâu, hay đơn giản là thói quen ghi chép đều hơn trước. Cảm nhận thật của bạn sẽ giúp rất nhiều người khác quyết định bắt đầu.</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:20px;color:var(--ink);margin-bottom:8px;">Khoe trải nghiệm của bạn với Sổ Dòng Tiền Tâm Thức 🌱</div>
+      <div style="font-size:15px;line-height:1.6;color:var(--ink-soft);margin-bottom:14px;">Kể thoải mái điều bạn thấy thay đổi rõ nhất — dòng tiền bớt hoảng loạn hơn, thấy rõ tiền đi đâu, hay đơn giản là thói quen ghi chép đều hơn trước. Cảm nhận thật của bạn sẽ giúp rất nhiều người khác quyết định bắt đầu.</div>
       <textarea id="tcrp-comment" placeholder="Ví dụ: Trước đây mình không biết tiền đi đâu hết, giờ nhìn Tổng Kết Tháng là biết ngay..." style="width:100%;min-height:100px;padding:10px 12px;border:1px solid var(--line,#E4DFCF);border-radius:8px;font-family:inherit;font-size:15.5px;resize:vertical;"></textarea>
       <div id="tcrp-error" style="display:none;color:var(--danger,#A6462E);font-size:14px;margin-top:8px;"></div>
       <div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:16px;">
-        <span id="tcrp-skip" style="font-size:14.5px;color:#5B5F55;cursor:pointer;">Để sau</span>
+        <span id="tcrp-skip" style="font-size:14.5px;color:var(--ink-soft);cursor:pointer;">Để sau</span>
         <button id="tcrp-submit" style="background:var(--accent, #2F6F62);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;">Gửi đánh giá</button>
       </div>
     </div>
@@ -427,11 +429,11 @@ async function maybeShowTcPushPrompt(){
   overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,24,20,.78);display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
     <div style="max-width:420px;width:100%;background:#fff;border-radius:14px;padding:26px 24px;box-shadow:0 12px 36px rgba(0,0,0,.3);">
-      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#1E2420;margin-bottom:8px;">🔔 Bật thông báo để không lỡ giá ưu đãi</div>
-      <div style="font-size:15px;line-height:1.6;color:#5B5F55;margin-bottom:14px;">Giá mở khoá TRỌN ĐỜI tăng dần theo thời gian dùng thử — 299.000đ trong 15 ngày đầu, sau đó tự động lên 599.000đ rồi 999.000đ. Bật thông báo để được nhắc trước 3 ngày mỗi lần giá sắp tăng, không cần tự nhớ ngày.</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:20px;color:var(--ink);margin-bottom:8px;">🔔 Bật thông báo để không lỡ giá ưu đãi</div>
+      <div style="font-size:15px;line-height:1.6;color:var(--ink-soft);margin-bottom:14px;">Giá mở khoá TRỌN ĐỜI tăng dần theo thời gian dùng thử — 299.000đ trong 15 ngày đầu, sau đó tự động lên 599.000đ rồi 999.000đ. Bật thông báo để được nhắc trước 3 ngày mỗi lần giá sắp tăng, không cần tự nhớ ngày.</div>
       <div id="tcpp-error" style="display:none;color:var(--danger,#A6462E);font-size:14px;margin-bottom:10px;"></div>
       <div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;">
-        <span id="tcpp-skip" style="font-size:14.5px;color:#5B5F55;cursor:pointer;">Để sau</span>
+        <span id="tcpp-skip" style="font-size:14.5px;color:var(--ink-soft);cursor:pointer;">Để sau</span>
         <button id="tcpp-enable" style="background:var(--accent, #2F6F62);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;">Bật thông báo</button>
       </div>
     </div>
@@ -732,7 +734,7 @@ function renderApp(){
     const locked = n.premium && !canAccess;
     return `
     <div class="sidebar-item ${AppState.route===n.key?'active':''}" data-key="${n.key}">
-      <span class="num">${i+1}</span><span>${esc(n.title)}</span>${locked?' <span title="Cần nâng cấp">🔒</span>':''}
+      <span class="num">${NAV_ICONS[n.key]||'•'}</span><span>${esc(n.title)}</span>${locked?' <span title="Cần nâng cấp">🔒</span>':''}
     </div>
   `;}).join('');
 
@@ -866,7 +868,7 @@ function tcPaymentCardHtml(){
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b>Số tài khoản:</b> ${esc(PAYMENT_BANK.account)} <span class="btn-ghost btn btn-sm" style="padding:3px 10px;font-size:13px;" data-copy-value="${esc(PAYMENT_BANK.account)}">Copy</span></div>
         <div><b>Chủ tài khoản:</b> ${esc(PAYMENT_BANK.accountName)}</div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b>Số tiền:</b> ${price.toLocaleString('vi-VN')}đ <span class="btn-ghost btn btn-sm" style="padding:3px 10px;font-size:13px;" data-copy-value="${price}">Copy</span></div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b>Nội dung CK (bắt buộc giữ nguyên):</b> <span style="font-family:'IBM Plex Mono',monospace;background:var(--accent-soft);padding:2px 8px;border-radius:6px;">${esc(transferContent)}</span> <span class="btn-ghost btn btn-sm" style="padding:3px 10px;font-size:13px;" data-copy-value="${esc(transferContent)}">Copy</span></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><b>Nội dung CK (bắt buộc giữ nguyên):</b> <span style="font-family:'Be Vietnam Pro',sans-serif;background:var(--accent-soft);padding:2px 8px;border-radius:6px;">${esc(transferContent)}</span> <span class="btn-ghost btn btn-sm" style="padding:3px 10px;font-size:13px;" data-copy-value="${esc(transferContent)}">Copy</span></div>
       </div>
       <div class="hint-box" style="margin-top:14px;">Quét mã hoặc chuyển khoản đúng số tiền + giữ nguyên nội dung <b>${esc(transferContent)}</b> (bắt buộc có chữ SEVQR ở đầu) — hệ thống tự đối chiếu và mở khoá, không cần chờ ai xác nhận. Chuyển xong đợi 1-2 phút rồi bấm nút bên dưới.</div>
     ` : `
@@ -938,7 +940,7 @@ function renderLockOverlay(content){
   overlay.innerHTML = `
     <div class="card" style="max-width:400px;text-align:center;pointer-events:auto;">
       <div style="font-size:30px;margin-bottom:6px;">🔒</div>
-      <div style="font-family:'Playfair Display',serif;font-size:19px;color:#1E2420;margin-bottom:8px;">Tính năng trả phí</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:19px;color:var(--ink);margin-bottom:8px;">Tính năng trả phí</div>
       ${weakest ? `<p style="font-size:15px;color:var(--ink-soft);line-height:1.5;margin-bottom:14px;">Bạn đang yếu nhất ở khâu <b>${esc(weakest.label)}</b> — mở khoá để đi sâu vào đúng chỗ này.</p>` : `<p style="font-size:15px;color:var(--ink-soft);line-height:1.5;margin-bottom:14px;">Đây là bản xem trước trang này — mở khoá trọn đời để dùng đầy đủ, lưu được dữ liệu.</p>`}
       <button id="tc-lock-cta" class="btn" style="width:100%;">Mở khoá ngay — ${tcActivePrice().toLocaleString('vi-VN')}đ</button>
     </div>

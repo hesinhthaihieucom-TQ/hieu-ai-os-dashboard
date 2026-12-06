@@ -311,9 +311,9 @@ function render(container, ctx){
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
         <div class="source-grid" style="margin-bottom:16px;">
-          <div class="source-card"><div class="ic" style="font-size:17px;color:var(--accent);">${totalIncome.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu nhập</div></div>
-          <div class="source-card"><div class="ic" style="font-size:17px;color:var(--danger);">${totalExpense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi tiêu</div></div>
-          <div class="source-card"><div class="ic" style="font-size:17px;color:${savingsRate>=20?'var(--accent)':'var(--ink)'};">${savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
+          <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💰</div><div class="ic" style="font-size:17px;color:var(--accent);">${totalIncome.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu nhập</div></div>
+          <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💸</div><div class="ic" style="font-size:17px;color:var(--danger);">${totalExpense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi tiêu</div></div>
+          <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">🏦</div><div class="ic" style="font-size:17px;color:${savingsRate>=20?'var(--accent)':'var(--ink)'};">${savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
         </div>
 
         <div class="section">
@@ -330,7 +330,7 @@ function render(container, ctx){
           <h3>Top 3 khoản chi lớn nhất</h3>
           ${top3.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có khoản chi nào.</div>` : top3.map((e,i)=>`
             <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;">
-              <span>${i+1}. ${esc(e.description||'(không ghi chú)')}</span>
+              <span style="display:flex;align-items:center;gap:10px;"><span style="font-size:24px;">${categoryIcon(e.category_label, 'expense')}</span><span>${esc(e.description||e.category_label||'(không ghi chú)')}</span></span>
               <b style="color:var(--danger);">${Number(e.amount).toLocaleString('vi-VN')}đ</b>
             </div>
           `).join('')}

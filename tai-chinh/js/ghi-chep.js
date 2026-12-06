@@ -322,14 +322,14 @@ function render(container, ctx){
       <span class="tour-trigger" id="gc-start-tour">❓ Hướng dẫn</span>
       <div class="page-head">
         <h1>Ghi Chép Hàng Ngày</h1>
-        <p>Ghi chân thật, dù những khoản nhỏ nhất — cách duy nhất để hiểu rõ tiền của bạn đi đâu.</p>
+        <p>Ghi thật, dù khoản nhỏ nhất ✍️</p>
       </div>
 
       <div class="card" id="gc-form-card" style="margin-bottom:20px;${state.editingId?'border-color:var(--accent);':''}">
         ${state.editingId ? `<div class="hint-box" style="margin-bottom:14px;">✏️ Đang <b>sửa</b> 1 giao dịch đã ghi — chỉnh xong bấm "Lưu thay đổi". Đổi ngày ở ô dưới sẽ chuyển giao dịch này sang ngày mới.</div>` : ''}
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">Ngày</label>
-        <input type="date" id="gc-date" value="${esc(state.date)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:#FDFCF8;color:var(--ink);">
-        <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">Chỉ ghi được 1 lần/tuần cũng không sao — chọn lại đúng ngày ở đây cho từng khoản, ghi bù cả tuần vẫn ra đúng dữ liệu.</div>
+        <input type="date" id="gc-date" value="${esc(state.date)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
+        <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">Ghi bù được — chọn lại đúng ngày.</div>
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">Loại giao dịch</label>
         <div class="chips" id="gc-type-chips">
@@ -339,10 +339,10 @@ function render(container, ctx){
         </div>
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">${isIncome?'Nguồn thu (Lương, thưởng, thu nhập phụ...)':isTichLuy?'Chuyển vào đâu?':'Nội dung chi (Mua gì? Ở đâu?)'}</label>
-        <input type="text" id="gc-desc" placeholder="${isIncome?'VD: Lương tháng 8':isTichLuy?'VD: Mua vàng tích lũy':'VD: Ăn trưa, đổ xăng...'}" value="${esc(state.form.description)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:#FDFCF8;color:var(--ink);">
+        <input type="text" id="gc-desc" placeholder="${isIncome?'VD: Lương tháng 8':isTichLuy?'VD: Mua vàng tích lũy':'VD: Ăn trưa, đổ xăng...'}" value="${esc(state.form.description)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">Số tiền (đồng)</label>
-        <input type="text" inputmode="numeric" id="gc-amount" placeholder="0" value="${esc(formatThousands(state.form.amount))}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:#FDFCF8;color:var(--ink);">
+        <input type="text" inputmode="numeric" id="gc-amount" placeholder="0" value="${esc(formatThousands(state.form.amount))}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">${glossaryWrap('Bạn đang cảm nhận gì lúc này?', 'dong_tien_xanh', 'dong_tien_do')}</label>
         <div class="chips" id="gc-vibe-chips">
@@ -350,7 +350,7 @@ function render(container, ctx){
           <div class="chip ${state.form.vibe==='red'?'selected':''}" data-vibe="red">${VIBE_INFO.red.label}</div>
           <div class="chip ${state.form.vibe==='gray'?'selected':''}" data-vibe="gray">${VIBE_INFO.gray.label}</div>
         </div>
-        <div class="hint-box" id="gc-vibe-explain" style="margin-top:10px;">${state.form.vibe ? esc(VIBE_INFO[state.form.vibe].explain) : 'Chọn 1 cảm nhận để hiểu gốc rễ tâm thức phía sau — đây là bước quan trọng nhất của cuốn sổ này.'}</div>
+        <div class="hint-box" id="gc-vibe-explain" style="margin-top:10px;">${state.form.vibe ? esc(VIBE_INFO[state.form.vibe].explain) : '👆 Chọn 1 cảm nhận — bước quan trọng nhất.'}</div>
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Vì sao bạn cảm thấy vậy? <span style="font-weight:400;">(viết ra giúp bạn hiểu chính mình hơn, không bắt buộc)</span></label>
         <textarea id="gc-vibe-reason" placeholder="VD: Vì đây là tiền dành dụm bao lâu mới có...">${esc(state.form.vibe_reason)}</textarea>
@@ -365,13 +365,21 @@ function render(container, ctx){
         ` : ''}
 
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 8px;">${isIncome?'Danh mục nguồn thu':isTichLuy?'Tích Lũy vào đâu':'Danh mục chi tiêu'} <span style="font-weight:400;">(<a href="#danh-muc" style="color:var(--accent);font-weight:600;">quản lý danh mục →</a>)</span></label>
-        <select id="gc-category-label-select" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:#FDFCF8;color:var(--ink);">
-          <option value="" ${!state.form.category_label && !state.showCustomCategory?'selected':''}>— Chọn danh mục —</option>
-          ${state.categories.filter(c=>c.type===state.form.type).map(c=>`<option value="${esc(c.label)}" ${state.form.category_label===c.label && !state.showCustomCategory?'selected':''}>${esc(c.label)}</option>`).join('')}
-          <option value="__custom__" ${state.showCustomCategory?'selected':''}>+ Khác (thêm mới)...</option>
-        </select>
+        <div id="gc-cat-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;">
+          ${state.categories.filter(c=>c.type===state.form.type).map(c=>{
+            const sel = state.form.category_label===c.label && !state.showCustomCategory;
+            return `<div data-cat-tile="${esc(c.label)}" style="cursor:pointer;text-align:center;padding:12px 6px 10px;border-radius:16px;border:2px solid ${sel?'var(--accent)':'var(--line)'};background:${sel?'var(--accent-soft)':'var(--panel)'};">
+              <div style="font-size:30px;line-height:1;margin-bottom:6px;">${categoryIcon(c.label, state.form.type)}</div>
+              <div style="font-size:13.5px;font-weight:${sel?800:600};line-height:1.25;color:var(--ink);word-break:break-word;">${esc(c.label)}</div>
+            </div>`;
+          }).join('')}
+          <div data-cat-tile="__custom__" style="cursor:pointer;text-align:center;padding:12px 6px 10px;border-radius:16px;border:2px dashed ${state.showCustomCategory?'var(--accent)':'var(--line)'};background:${state.showCustomCategory?'var(--accent-soft)':'transparent'};">
+            <div style="font-size:30px;line-height:1;margin-bottom:6px;">➕</div>
+            <div style="font-size:13.5px;font-weight:600;color:var(--ink-soft);">Khác</div>
+          </div>
+        </div>
         ${state.showCustomCategory ? `
-          <input type="text" id="gc-category-label-custom" value="${esc(state.form.category_label)}" placeholder="${isIncome?'VD: Cho thuê nhà...':isTichLuy?'VD: Vàng, Cổ phiếu...':'VD: Tiền điện nước...'}" style="width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:#FDFCF8;color:var(--ink);">
+          <input type="text" id="gc-category-label-custom" value="${esc(state.form.category_label)}" placeholder="${isIncome?'VD: Cho thuê nhà...':isTichLuy?'VD: Vàng, Cổ phiếu...':'VD: Tiền điện nước...'}" style="width:100%;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
         ` : ''}
 
         ${state.error ? `<div class="error-box">${esc(state.error)}</div>` : ''}
@@ -380,9 +388,9 @@ function render(container, ctx){
       </div>
 
       <div class="source-grid" style="margin-bottom:16px;">
-        <div class="source-card"><div class="ic" style="font-size:18px;color:var(--accent);">${totalIncome.toLocaleString('vi-VN')}đ</div><div class="label">Tổng thu ngày này</div></div>
-        <div class="source-card"><div class="ic" style="font-size:18px;color:var(--danger);">${totalExpense.toLocaleString('vi-VN')}đ</div><div class="label">Tổng chi ngày này</div></div>
-        <div class="source-card"><div class="ic" style="font-size:18px;color:var(--gold);">${totalTichLuy.toLocaleString('vi-VN')}đ</div><div class="label">Tổng tích lũy ngày này</div></div>
+        <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💰</div><div class="ic" style="font-size:18px;color:var(--accent);margin-bottom:2px;">${totalIncome.toLocaleString('vi-VN')}đ</div><div class="label">Thu</div></div>
+        <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💸</div><div class="ic" style="font-size:18px;color:var(--danger);margin-bottom:2px;">${totalExpense.toLocaleString('vi-VN')}đ</div><div class="label">Chi</div></div>
+        <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">🏦</div><div class="ic" style="font-size:18px;color:var(--gold-dark);margin-bottom:2px;">${totalTichLuy.toLocaleString('vi-VN')}đ</div><div class="label">Tích lũy</div></div>
       </div>
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : (state.entries.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có giao dịch nào cho ngày này.</div>` : state.entries.map(e=>{
@@ -393,6 +401,7 @@ function render(container, ctx){
         const optionsOpen = state.expandedOptionsIds.has(e.id);
         return `
         <div class="list-item" ${state.editingId===e.id?'style="border-color:var(--accent);"':''}>
+          <div style="width:46px;height:46px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;">${categoryIcon(e.category_label, e.type)}</div>
           <div class="txt">
             <div class="meta">${vibeIcon(e.vibe)} ${typeLabel}${catLabel?` · ${esc(catLabel)}`:''}${spendLabel?` · ${esc(spendLabel)}`:''}${e.tich_luy_category?` · ${esc(e.tich_luy_category)}`:''}</div>
             ${esc(e.description||'(không ghi chú)')}
@@ -437,7 +446,7 @@ function render(container, ctx){
             <div style="margin-top:16px;">
               <label for="gc-reminder-time" style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">Giờ nhắc (giờ Việt Nam)</label>
               <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                <input type="time" id="gc-reminder-time" value="${esc(effectiveReminderTime())}" ${state.savingTime?'disabled':''} style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:#FDFCF8;color:var(--ink);">
+                <input type="time" id="gc-reminder-time" value="${esc(effectiveReminderTime())}" ${state.savingTime?'disabled':''} style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
                 <span id="gc-time-msg" style="font-size:14.5px;font-weight:600;color:${state.timeMsg && !state.timeMsg.ok ? 'var(--danger)' : 'var(--accent)'};">${state.savingTime ? 'Đang lưu…' : (state.timeMsg ? esc(state.timeMsg.text) : '')}</span>
               </div>
               <div style="font-size:13.5px;color:var(--ink-soft);margin-top:6px;">Thông báo sẽ tới trong vòng khoảng 15 phút kể từ giờ bạn chọn.</div>
@@ -492,21 +501,22 @@ function render(container, ctx){
       el.onclick = ()=>{ state.form.vibe = el.getAttribute('data-vibe'); state.error = null; draw(); persistDraft(); };
     });
     container.querySelector('#gc-vibe-reason').oninput = (e)=>{ state.form.vibe_reason = e.target.value; persistDraft(); };
-    const categorySelect = container.querySelector('#gc-category-label-select');
-    if(categorySelect) categorySelect.onchange = (e)=>{
-      const val = e.target.value;
-      if(val === '__custom__'){
-        state.showCustomCategory = true;
-      } else {
-        state.form.category_label = val;
-        state.showCustomCategory = false;
-        // KHÔNG tự điền Tài sản/Tiêu sản từ default_classification của danh mục nữa — 2 trục khác
-        // nhau (xem comment ở EXPENSE_CATEGORIES). default_classification giờ chỉ còn ý nghĩa cho
-        // CP cố định/biến đổi (dùng ở Ngân sách, muc-tieu-cam-ket.js), không liên quan Tài sản/Tiêu sản.
-      }
-      draw();
-      persistDraft();
-    };
+    container.querySelectorAll('[data-cat-tile]').forEach(el=>{
+      el.onclick = ()=>{
+        const val = el.getAttribute('data-cat-tile');
+        if(val === '__custom__'){
+          state.showCustomCategory = true;
+          state.form.category_label = '';
+        } else {
+          state.form.category_label = val;
+          state.showCustomCategory = false;
+          // KHÔNG tự điền Tài sản/Tiêu sản từ default_classification của danh mục — 2 trục khác nhau
+          // (xem comment ở EXPENSE_CATEGORIES).
+        }
+        draw();
+        persistDraft();
+      };
+    });
     const customInput = container.querySelector('#gc-category-label-custom');
     if(customInput) customInput.oninput = (e)=>{ state.form.category_label = e.target.value; persistDraft(); };
     container.querySelector('#gc-desc').oninput = (e)=>{ state.form.description = e.target.value; persistDraft(); };

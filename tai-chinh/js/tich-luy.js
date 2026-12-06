@@ -38,7 +38,7 @@ function trendChartHtml(buckets, barColor){
     const barH = Math.max(1, innerH * (b.value/maxVal));
     const y = padTop + (innerH - barH);
     const [yy, mm] = b.month.split('-');
-    return `<text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">${(b.value/1000000).toFixed(b.value>=1000000?0:1)}tr</text><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${barColor}" rx="2"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">${mm}/${yy.slice(2)}</text>`;
+    return `<text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="'Be Vietnam Pro',sans-serif">${(b.value/1000000).toFixed(b.value>=1000000?0:1)}tr</text><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${barColor}" rx="2"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="'Be Vietnam Pro',sans-serif">${mm}/${yy.slice(2)}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;">${parts}</svg>`;
 }

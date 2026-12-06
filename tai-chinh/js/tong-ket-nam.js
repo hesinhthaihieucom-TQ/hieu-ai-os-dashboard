@@ -166,7 +166,7 @@ function render(container, ctx){
                 const v = state.karmaAvg[h.key];
                 return `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);">
                   <span style="font-size:15px;">${esc(h.label)}</span>
-                  <b style="font-family:'IBM Plex Mono',monospace;color:var(--accent);">${v==null?'—':v+'/100'}</b>
+                  <b style="font-family:'Be Vietnam Pro',sans-serif;color:var(--accent);">${v==null?'—':v+'/100'}</b>
                 </div>`;
               }).join('')}
             </div>

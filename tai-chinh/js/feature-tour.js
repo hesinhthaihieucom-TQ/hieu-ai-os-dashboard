@@ -41,11 +41,11 @@ function startFeatureAnnouncement(ann, onDone){
       <div style="position:fixed;inset:0;background:rgba(20,24,20,.78);display:flex;align-items:center;justify-content:center;padding:20px;">
         <div style="max-width:400px;width:100%;background:#fff;border-radius:14px;padding:26px 24px;text-align:center;box-shadow:0 12px 36px rgba(0,0,0,.3);">
           <div style="font-size:34px;margin-bottom:10px;">${esc(ann.emoji || '🎉')}</div>
-          <div style="font-family:'Playfair Display',serif;font-size:20px;color:#1E2420;margin-bottom:10px;">${esc(ann.title)}</div>
-          <div style="font-size:15.5px;line-height:1.6;color:#1E2420;margin-bottom:22px;white-space:pre-wrap;">${esc(ann.body)}</div>
+          <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:20px;color:var(--ink);margin-bottom:10px;">${esc(ann.title)}</div>
+          <div style="font-size:15.5px;line-height:1.6;color:var(--ink);margin-bottom:22px;white-space:pre-wrap;">${esc(ann.body)}</div>
           <div style="display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;">
             ${steps.length ? `
-              <span id="fa-skip" style="font-size:14px;color:#5B5F55;cursor:pointer;">Bỏ qua</span>
+              <span id="fa-skip" style="font-size:14px;color:var(--ink-soft);cursor:pointer;">Bỏ qua</span>
               <button id="fa-tour" style="background:var(--accent, #2F6F62);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer;">Xem hướng dẫn →</button>
             ` : `
               <button id="fa-close" style="background:var(--accent, #2F6F62);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-size:15px;font-weight:600;cursor:pointer;">Đã hiểu</button>
@@ -84,10 +84,10 @@ function startFeatureAnnouncement(ann, onDone){
         border-radius:10px;box-shadow:0 0 0 9999px rgba(20,24,20,.78);pointer-events:none;transition:all .2s ease;"></div>
       <div style="position:fixed;top:${Math.min(r.top, window.innerHeight-220)}px;left:${Math.min(r.left+r.width+16, window.innerWidth-320)}px;
         width:280px;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 8px 28px rgba(0,0,0,.25);pointer-events:auto;">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft, #5B5F55);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">Bước ${idx+1}/${steps.length}</div>
-        <div style="font-size:15.5px;line-height:1.6;color:#1E2420;margin-bottom:14px;">${esc(step.text)}</div>
+        <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft, var(--ink-soft));text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">Bước ${idx+1}/${steps.length}</div>
+        <div style="font-size:15.5px;line-height:1.6;color:var(--ink);margin-bottom:14px;">${esc(step.text)}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span id="fa-skip2" style="font-size:14px;color:#5B5F55;cursor:pointer;">Bỏ qua</span>
+          <span id="fa-skip2" style="font-size:14px;color:var(--ink-soft);cursor:pointer;">Bỏ qua</span>
           <button id="fa-next" style="background:var(--accent, #2F6F62);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:14.5px;font-weight:600;cursor:pointer;">${idx===steps.length-1?'Xong':'Tiếp theo →'}</button>
         </div>
       </div>

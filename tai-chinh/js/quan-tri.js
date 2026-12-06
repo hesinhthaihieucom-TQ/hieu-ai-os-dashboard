@@ -86,12 +86,12 @@ function renderThongBao(container, ctx){
   function stepRowHtml(step, i){
     return `
       <div class="section" data-step-row="${i}" style="display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;">
-        <select data-step-key="${i}" style="flex:0 0 200px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#FDFCF8;">
+        <select data-step-key="${i}" style="flex:0 0 200px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--input-bg);">
           <option value="">— Chọn mục trong app —</option>
           ${navOptions.map(n => `<option value="${esc(n.key)}" ${step.key===n.key?'selected':''}>${esc(n.title)}</option>`).join('')}
         </select>
         <input data-step-text="${i}" type="text" placeholder="Nói gì ở bước này..." value="${esc(step.text)}"
-          style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#FDFCF8;">
+          style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--input-bg);">
         <span data-step-remove="${i}" class="btn-ghost btn btn-sm" style="color:var(--danger);white-space:nowrap;">Xoá</span>
       </div>
     `;
@@ -104,18 +104,18 @@ function renderThongBao(container, ctx){
         <div class="field" style="margin-bottom:14px;">
           <label>Tiêu đề</label>
           <input id="tb-title" type="text" placeholder="VD: Mới: Hạt Giống Phước - Nghiệp" value="${esc(state.title)}"
-            style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
+            style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);">
         </div>
         <div class="field" style="margin-bottom:18px;">
           <label>Nội dung</label>
           <textarea id="tb-body" rows="4" placeholder="Mô tả ngắn tính năng mới..."
-            style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;resize:vertical;">${esc(state.body)}</textarea>
+            style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);resize:vertical;">${esc(state.body)}</textarea>
         </div>
         <div class="field" style="margin-bottom:18px;">
           <label>Sticker</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             ${EMOJI_OPTIONS.map(e => `
-              <span data-emoji="${e}" style="font-size:22px;padding:6px 10px;border-radius:8px;cursor:pointer;border:2px solid ${state.emoji===e?'var(--accent)':'transparent'};background:${state.emoji===e?'var(--accent-soft)':'#FDFCF8'};">${e}</span>
+              <span data-emoji="${e}" style="font-size:22px;padding:6px 10px;border-radius:8px;cursor:pointer;border:2px solid ${state.emoji===e?'var(--accent)':'transparent'};background:${state.emoji===e?'var(--accent-soft)':'var(--input-bg)'};">${e}</span>
             `).join('')}
           </div>
         </div>
@@ -244,7 +244,7 @@ function renderThanhVien(container, ctx){
       : state.rows;
     return `
       <input type="text" id="tv-search" placeholder="Tìm theo email hoặc tên..." value="${esc(state.search)}"
-        style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#FDFCF8;margin-bottom:16px;">
+        style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--input-bg);margin-bottom:16px;">
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : filtered.map(r=>`
         <div class="section" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
@@ -430,7 +430,7 @@ function renderTaiChinh(container, ctx){
         <div class="source-card"><div class="ic" style="font-size:19px;">${state.rows.length}</div><div class="label">Số giao dịch đã khớp</div></div>
       </div>
 
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo mức giá</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo mức giá</div>
       <div class="card" style="overflow-x:auto;padding:0;margin-bottom:24px;">
         <table style="width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;">
           <thead><tr style="text-align:left;border-bottom:1px solid var(--line);">
@@ -447,7 +447,7 @@ function renderTaiChinh(container, ctx){
         </table>
       </div>
 
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo từng tháng</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Theo từng tháng</div>
       ${monthlyRows.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;margin-bottom:24px;">Chưa có dữ liệu.</div>` : `
       <div class="card" style="overflow-x:auto;padding:0;margin-bottom:24px;">
         <table style="width:100%;border-collapse:collapse;font-size:15px;white-space:nowrap;">
@@ -467,10 +467,10 @@ function renderTaiChinh(container, ctx){
       </div>
       `}
 
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Giao dịch gần nhất</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Giao dịch gần nhất</div>
       ${state.rows.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có giao dịch nào.</div>` : state.rows.slice(0,50).map(r=>`
         <div class="section" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span style="font-size:14.5px;">${esc(new Date(r.created_at).toLocaleString('vi-VN'))} · <span style="font-family:'IBM Plex Mono',monospace;">${esc(r.ref_code_found||'—')}</span></span>
+          <span style="font-size:14.5px;">${esc(new Date(r.created_at).toLocaleString('vi-VN'))} · <span style="font-family:'Be Vietnam Pro',sans-serif;">${esc(r.ref_code_found||'—')}</span></span>
           <b style="color:var(--accent);">${Number(r.transfer_amount).toLocaleString('vi-VN')}đ</b>
         </div>
       `).join('')}
@@ -505,14 +505,14 @@ function renderDanhGia(container, ctx){
       <div class="page-head"><h1>Đánh giá app</h1><p>${pendingCount} đánh giá đang chờ duyệt. Duyệt xong mới hiện công khai ở Trang chủ.</p></div>
       <div class="card" style="margin-bottom:20px;">
         <input id="dg-search" type="text" placeholder="Tìm theo nội dung hoặc tên..." value="${esc(state.q)}"
-          style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
+          style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);">
       </div>
       ${list.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có đánh giá nào.</div>` : ''}
       ${list.map(r=>`
         <div class="section">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
             <div style="font-size:14.5px;color:var(--ink-soft);">${esc(r.display_name||'Ẩn danh')} · ${esc(new Date(r.created_at).toLocaleString('vi-VN'))}</div>
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;padding:3px 10px;border-radius:999px;
+            <span style="font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;padding:3px 10px;border-radius:999px;
               background:${r.approved?'var(--accent-soft)':'#FBF6E9'};color:${r.approved?'var(--accent)':'var(--gold)'};">${r.approved?'Đã duyệt':'Chờ duyệt'}</span>
           </div>
           <div class="body" style="margin-top:10px;white-space:pre-wrap;">${esc(r.comment)}</div>

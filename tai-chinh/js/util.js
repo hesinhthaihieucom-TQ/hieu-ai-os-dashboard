@@ -209,7 +209,7 @@ function progressBarHtml(percent){
   return `<div style="width:100%;max-width:280px;margin:0 auto;height:8px;border-radius:999px;background:var(--line);overflow:hidden;">
     <div style="height:100%;width:${pct}%;background:var(--accent);border-radius:999px;"></div>
   </div>
-  <div style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--accent);font-weight:600;">${Math.round(pct)}%</div>`;
+  <div style="margin-top:8px;font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--accent);font-weight:600;">${Math.round(pct)}%</div>`;
 }
 function animateProgressBar(el, estimatedSeconds){
   if(!el) return ()=>{};
@@ -395,7 +395,7 @@ async function ensureCategoriesSeeded(ctx){
 
 // Gán 1 màu cố định cho mỗi tên danh mục (hash chuỗi) — cùng 1 tên luôn ra cùng 1 màu giữa các lần
 // render, dù danh mục giờ là text tự do không còn key cố định.
-const CATEGORY_COLOR_PALETTE = ['#3B82F6','#10B981','#F59E0B','#EF4444','#8B5CF6','#14B8A6','#EC4899','#EAB308','#6366F1','#F97316','#06B6D4','#84CC16'];
+const CATEGORY_COLOR_PALETTE = ['#2F6F62','#B8862E','#A6462E','#4C9585','#D9A441','#6E9A55','#C26B4A','#1F4F44','#8A5F12','#E0875F','#5E8F82','#9C7A3C'];
 function categoryColor(name){
   const s = String(name||'Khác');
   let hash = 0;
@@ -403,6 +403,46 @@ function categoryColor(name){
   return CATEGORY_COLOR_PALETTE[hash % CATEGORY_COLOR_PALETTE.length];
 }
 
+// Hình minh họa cho từng khoản thu/chi (2026-12-06, chị Quỳnh: "ít chữ nhiều hình, có hình minh họa
+// cho các khoản chi tiêu"). Danh mục là text tự do của từng người (tc_categories chưa có cột icon —
+// cố ý KHÔNG đổi schema) nên đoán emoji theo từ khoá trong tên (bỏ dấu, chữ thường); không khớp từ nào
+// thì rơi về emoji mặc định theo loại. Cùng 1 tên luôn ra cùng 1 hình giữa mọi màn hình.
+const CATEGORY_ICON_RULES = [
+  [/an uong|an sang|an trua|an toi|an vat|nha hang|quan an|thuc pham|di cho|cho bua|do an|com\b|cafe|ca phe|tra sua|nuoc uong/, '🍜'],
+  [/xang|di chuyen|xe\b|grab|taxi|bus|gui xe|giao thong|ve may bay|tau xe|bao duong xe/, '🛵'],
+  [/tra no|tra gop|vay|the tin dung|no\b/, '💳'],
+  [/tich luy|tiet kiem|gui tk|gui ngan hang/, '🏦'],
+  [/vang|bac\b|kim cuong/, '🥇'],
+  [/co phieu|chung khoan|dau tu|quy mo|crypto|bitcoin/, '📈'],
+  [/bao hiem/, '🛡️'],
+  [/dien|nuoc|internet|wifi|gas|tien nha|thue nha|nha tro|phi chung cu|dien thoai|4g|truyen hinh/, '🏠'],
+  [/hoc|khoa hoc|sach|giao duc|hoc phi|dao tao/, '📚'],
+  [/suc khoe|thuoc|kham|benh vien|y te|gym|yoga|thuc pham chuc nang|tpcn/, '💊'],
+  [/lam dep|my pham|spa|toc|nail|cham soc da/, '💄'],
+  [/quan ao|thoi trang|giay dep|tui xach|phu kien|mua sam|shopee|lazada|tiktok shop/, '🛍️'],
+  [/con cai|tre em|sua bot|ta bim|do choi|con\b|be\b|truong con/, '🧸'],
+  [/bieu|hieu hi|dam cuoi|dam ma|qua tang|tu thien|cung duong|tu thien|ung ho|bo thi/, '🎁'],
+  [/du lich|nghi duong|khach san|resort|tour/, '✈️'],
+  [/giai tri|phim|game|ca nhac|karaoke|xem phim|nhau|bar\b/, '🎬'],
+  [/thu cung|cho meo|cho\b|meo\b/, '🐶'],
+  [/luong|thuong|tien cong|salary|thu nhap chinh|viec chinh/, '💼'],
+  [/ban hang|kinh doanh|doanh thu|khach hang|shop/, '🏪'],
+  [/cho thue|lai suat|co tuc|loi nhuan|thu dong/, '🌱'],
+  [/lam them|freelance|nhan cong|hoa hong|aff/, '🧑‍💻'],
+  [/cha me|bo me|gia dinh|phung duong/, '👨‍👩‍👧'],
+  [/tu tam|thien|tam linh|chua|le chua/, '🪷'],
+];
+function categoryIcon(label, type){
+  const s = String(label||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
+  if(label === TICH_LUY_CATEGORY_LABEL) return '🏦';
+  if(s){
+    for(const [re, icon] of CATEGORY_ICON_RULES){ if(re.test(s)) return icon; }
+  }
+  return type==='income' ? '💰' : type==='tich_luy' ? '🏦' : '🧾';
+}
+
+// Donut + danh sách "hình – tên – thanh tỷ lệ – %" (kiểu Money Lover, 2026-12-06 bỏ chú thích chữ
+// dài dòng, thay bằng hình + thanh màu để liếc 1 giây là thấy tiền đi đâu nhiều nhất).
 // Donut chart SVG thuần (kỹ thuật stroke-dasharray trên nhiều <circle> cùng tâm — không cần tính
 // path cung phức tạp, không cần thư viện). rows: [{label, amount}], amount đã > 0.
 function donutChartHtml(rows){
@@ -419,15 +459,33 @@ function donutChartHtml(rows){
     acc += r.amount;
     return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="${categoryColor(r.label)}" stroke-width="${stroke}" stroke-dasharray="${dash.toFixed(1)} ${gap.toFixed(1)}" transform="rotate(${rotation.toFixed(1)} ${cx} ${cy})"/>`;
   }).join('');
-  const legend = rows.map(r=>{
+  const top = rows[0];
+  const topIcon = categoryIcon(top.label);
+  const maxAmount = Math.max(...rows.map(r=>r.amount));
+  const list = rows.map(r=>{
     const pct = Math.round(r.amount/total*100);
-    return `<div style="display:flex;align-items:center;gap:6px;font-size:13.5px;margin-bottom:5px;"><span style="width:10px;height:10px;border-radius:50%;background:${categoryColor(r.label)};flex-shrink:0;"></span><span style="flex:1;">${esc(r.label)}</span><b>${pct}%</b><span style="color:var(--ink-soft);margin-left:6px;">${r.amount.toLocaleString('vi-VN')}đ</span></div>`;
+    const color = categoryColor(r.label);
+    return `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div style="width:38px;height:38px;border-radius:12px;background:${color}22;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0;">${categoryIcon(r.label)}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;justify-content:space-between;gap:8px;font-size:14.5px;margin-bottom:4px;"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.label)}</span><b>${pct}%</b></div>
+          <div style="height:9px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${Math.max(3, Math.round(r.amount/maxAmount*100))}%;background:${color};border-radius:999px;"></div></div>
+          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:3px;">${r.amount.toLocaleString('vi-VN')}đ</div>
+        </div>
+      </div>`;
   }).join('');
   return `
-    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;">
-      <svg viewBox="0 0 ${size} ${size}" style="width:130px;height:130px;flex-shrink:0;">${circles}</svg>
-      <div style="flex:1;min-width:160px;">${legend}</div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:16px;">
+      <div style="position:relative;width:150px;height:150px;">
+        <svg viewBox="0 0 ${size} ${size}" style="width:150px;height:150px;">${circles}</svg>
+        <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="font-size:30px;line-height:1;">${topIcon}</div>
+          <div style="font-size:13px;color:var(--ink-soft);margin-top:4px;">${Math.round(top.amount/total*100)}%</div>
+        </div>
+      </div>
     </div>
+    <div>${list}</div>
   `;
 }
 
@@ -446,8 +504,8 @@ function trendBarChartHtml(buckets, color){
     const x = padSide + slot*i + (slot-barW)/2;
     const barH = Math.max(1, innerH * (b.amount/maxVal));
     const y = padTop + (innerH - barH);
-    const valueLabel = b.amount>0 ? `<text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">${Math.round(b.amount/1000)}k</text>` : '';
-    return `${valueLabel}<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${color}" rx="3"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">${esc(b.label)}</text>`;
+    const valueLabel = b.amount>0 ? `<text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="'Be Vietnam Pro',sans-serif">${Math.round(b.amount/1000)}k</text>` : '';
+    return `${valueLabel}<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="${color}" rx="3"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="10" fill="var(--ink-soft)" font-family="'Be Vietnam Pro',sans-serif">${esc(b.label)}</text>`;
   }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:360px;height:${h}px;display:block;">${bars}</svg>`;
 }
@@ -531,7 +589,7 @@ function radarChartHtml(axes){
     const pillCy = yStart + (lines.length-1)*lineHeight + lineHeight + 5;
     const pill = `
       <rect x="${(lx-pillW/2).toFixed(1)}" y="${(pillCy-pillH/2).toFixed(1)}" width="${pillW}" height="${pillH}" rx="9.5" fill="${scoreBg}"/>
-      <text x="${lx.toFixed(1)}" y="${(pillCy+4.2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="'IBM Plex Mono',monospace">${Math.round(ax.value)}</text>
+      <text x="${lx.toFixed(1)}" y="${(pillCy+4.2).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="'Be Vietnam Pro',sans-serif">${Math.round(ax.value)}</text>
     `;
     return labelText + pill;
   }).join('');

@@ -26,16 +26,16 @@ function maybeShowInstallPrompt(){
   overlay.innerHTML = `
     <div style="max-width:360px;width:100%;background:#fff;border-radius:16px;padding:26px 24px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);">
       <img src="assets/logo-hieu-hanh.png" alt="" style="width:56px;height:56px;border-radius:14px;margin-bottom:14px;">
-      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#1E2420;margin-bottom:8px;">Cài Sổ Dòng Tiền Tâm Thức lên màn hình chính?</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:20px;color:#1E2420;margin-bottom:8px;">Cài Sổ Dòng Tiền Tâm Thức lên màn hình chính?</div>
       ${ios ? `
-        <div style="font-size:15px;color:#5B5F55;line-height:1.7;margin-bottom:18px;">Mở nhanh như 1 app riêng, không cần mở trình duyệt trước:<br>
+        <div style="font-size:15px;color:var(--ink-soft);line-height:1.7;margin-bottom:18px;">Mở nhanh như 1 app riêng, không cần mở trình duyệt trước:<br>
           Bấm nút <b>Chia sẻ</b> (hình vuông có mũi tên đi lên) ở thanh dưới Safari → chọn <b>"Thêm vào MH chính"</b>.
         </div>
         <button id="ip-dismiss" style="width:100%;background:var(--accent,#2F6F62);color:#fff;border:none;border-radius:999px;padding:13px;font-size:16px;font-weight:600;cursor:pointer;">Đã hiểu</button>
       ` : `
-        <div style="font-size:15px;color:#5B5F55;line-height:1.7;margin-bottom:18px;">Mở nhanh như 1 app riêng, không cần mở trình duyệt trước — cài mất vài giây.</div>
+        <div style="font-size:15px;color:var(--ink-soft);line-height:1.7;margin-bottom:18px;">Mở nhanh như 1 app riêng, không cần mở trình duyệt trước — cài mất vài giây.</div>
         <button id="ip-install" style="width:100%;background:var(--accent,#2F6F62);color:#fff;border:none;border-radius:999px;padding:13px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px;">Cài đặt ngay</button>
-        <span id="ip-later" style="display:inline-block;font-size:14.5px;color:#5B5F55;cursor:pointer;">Để sau</span>
+        <span id="ip-later" style="display:inline-block;font-size:14.5px;color:var(--ink-soft);cursor:pointer;">Để sau</span>
       `}
     </div>
   `;

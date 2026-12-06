@@ -739,7 +739,7 @@ function render(container, ctx){
       <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 4px;">${esc(label)}</label>
       ${hint?`<div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:6px;">${esc(hint)}</div>`:''}
       <div style="display:flex;align-items:center;gap:8px;">
-        <input type="number" min="0" data-field="${dataKey}" value="${esc(state.form[dataKey])}" placeholder="0" style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+        <input type="number" min="0" data-field="${dataKey}" value="${esc(state.form[dataKey])}" placeholder="0" style="flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
         <span style="font-size:14.5px;color:var(--ink-soft);white-space:nowrap;">${esc(unit)}</span>
       </div>
     `;
@@ -785,7 +785,7 @@ function render(container, ctx){
         <div class="section">
           <h3>🔥 Điểm Nghiệp Tiền của bạn</h3>
           <div style="text-align:center;padding:12px 0;">
-            <div style="font-family:'IBM Plex Mono',monospace;font-size:40px;font-weight:700;color:var(--accent);">${r.vibeScore}<span style="font-size:19px;color:var(--ink-soft);">/100</span></div>
+            <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:40px;font-weight:700;color:var(--accent);">${r.vibeScore}<span style="font-size:19px;color:var(--ink-soft);">/100</span></div>
           </div>
           ${r.weakestArea ? `
             <div class="hint-box">Khâu đang yếu nhất hiện tại: <b>${esc(WEAKEST_AREA_INFO[r.weakestArea].label)}</b> — ${esc(WEAKEST_AREA_INFO[r.weakestArea].explain)}</div>
@@ -813,7 +813,7 @@ function render(container, ctx){
               return `
                 <div class="hint-box" style="text-align:left;">
                   <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px;">
-                    <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:19px;color:var(--accent);">${score}<span style="font-size:12.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
+                    <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:19px;color:var(--accent);">${score}<span style="font-size:12.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
                     <span style="font-weight:700;font-size:15px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
                   </div>
                   ${canSeeFullAnalysis ? `
@@ -869,7 +869,7 @@ function render(container, ctx){
   function dashboardHtml(){
     return `
       <div class="card" style="margin-bottom:20px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;text-align:center;">${glossaryWrap('Điểm Nghiệp', 'karma_score')}</h3>
+        <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;text-align:center;">${glossaryWrap('Điểm Nghiệp', 'karma_score')}</h3>
         ${radarChartHtml(state.karmaAxes)}
         <div class="hint-box" id="tc-pillar-explain" style="margin-top:6px;">${
           state.selectedPillarKey
@@ -892,7 +892,7 @@ function render(container, ctx){
 
       ${state.upcomingDebts.length>0 ? `
         <div class="card" style="margin-bottom:20px;border-color:var(--gold);">
-          <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">💛 Cơ hội thanh khoản tri ân sắp tới</h3>
+          <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">💛 Cơ hội thanh khoản tri ân sắp tới</h3>
           ${state.upcomingDebts.map(d=>{
             const timeLabel = d.daysUntil===0 ? 'Hôm nay' : d.daysUntil===1 ? 'Ngày mai' : `Còn ${d.daysUntil} ngày`;
             return `
@@ -937,7 +937,7 @@ function render(container, ctx){
       const barH = Math.max(1, innerH * (b.avg/100));
       const y = padTop + (innerH - barH);
       const [yy, mm] = b.month.split('-');
-      return `<text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">${b.avg}</text><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="var(--accent)" rx="2"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">${mm}/${yy.slice(2)}</text>`;
+      return `<text x="${(x+barW/2).toFixed(1)}" y="${(y-4).toFixed(1)}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="'Be Vietnam Pro',sans-serif">${b.avg}</text><rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" fill="var(--accent)" rx="2"/><text x="${(x+barW/2).toFixed(1)}" y="${h-8}" text-anchor="middle" font-size="9" fill="var(--ink-soft)" font-family="'Be Vietnam Pro',sans-serif">${mm}/${yy.slice(2)}</text>`;
     }).join('');
     return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px;margin-bottom:16px;">${parts}</svg>`;
   }
@@ -960,7 +960,7 @@ function render(container, ctx){
             return `
               <div class="hint-box" style="text-align:left;">
                 <div style="display:flex;align-items:baseline;gap:8px;">
-                  <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
+                  <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
                   <span style="font-weight:700;font-size:14.5px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
                 </div>
               </div>
@@ -977,7 +977,7 @@ function render(container, ctx){
           return `
             <div class="hint-box" style="text-align:left;">
               <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px;">
-                <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
+                <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:17px;color:var(--accent);">${score}<span style="font-size:11.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
                 <span style="font-weight:700;font-size:14.5px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
               </div>
               <div style="font-size:14px;line-height:1.6;">${esc(PILLAR_ANALYSIS[h.key][tier])}</div>
@@ -999,16 +999,16 @@ function render(container, ctx){
         <div style="overflow-x:auto;">
           <table style="width:100%;border-collapse:collapse;font-size:14.5px;">
             <thead><tr>
-              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Ngày</th>
-              <th style="text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Điểm Nghiệp Tiền</th>
-              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Khâu yếu nhất</th>
-              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">5 Trụ Cột</th>
+              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Ngày</th>
+              <th style="text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Điểm Nghiệp Tiền</th>
+              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">Khâu yếu nhất</th>
+              <th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-family:'Be Vietnam Pro',sans-serif;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;">5 Trụ Cột</th>
             </tr></thead>
             <tbody>
               ${state.karmaHistory.map(row=>`
                 <tr data-history-row="${row.id}" style="cursor:pointer;">
                   <td style="padding:8px;border-bottom:1px solid var(--line-soft);white-space:nowrap;vertical-align:top;">${esc(new Date(row.taken_at).toLocaleDateString('vi-VN'))} ${state.expandedHistoryId===row.id?'▲':'▼'}</td>
-                  <td style="text-align:right;padding:8px;border-bottom:1px solid var(--line-soft);font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--accent);vertical-align:top;">${row.vibe_score==null?'—':row.vibe_score+'/100'}</td>
+                  <td style="text-align:right;padding:8px;border-bottom:1px solid var(--line-soft);font-family:'Be Vietnam Pro',sans-serif;font-weight:700;color:var(--accent);vertical-align:top;">${row.vibe_score==null?'—':row.vibe_score+'/100'}</td>
                   <td style="padding:8px;border-bottom:1px solid var(--line-soft);vertical-align:top;">${row.weakest_area && WEAKEST_AREA_INFO[row.weakest_area] ? esc(WEAKEST_AREA_INFO[row.weakest_area].label) : '—'}</td>
                   <td style="padding:8px;border-bottom:1px solid var(--line-soft);font-size:13px;color:var(--ink-soft);vertical-align:top;">
                     ${HOUSES.map(h=>`${esc(h.label.replace(/^\S+\s/,''))}: <b>${row[h.key]==null?'—':row[h.key]}</b>`).join(' · ')}

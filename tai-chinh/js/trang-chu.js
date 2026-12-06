@@ -9,26 +9,27 @@
 // Nghiệp Tiền (thiết lập ban đầu) → Mục Tiêu & Cam Kết (đặt mục tiêu TRƯỚC khi ghi chép, đúng như
 // muc-tieu-cam-ket.js tự nói) → Ghi Chép Hàng Ngày (thói quen lặp lại) → Tổng Kết Tuần → Tổng Kết
 // Tháng. Mỗi bước có 1 câu "why" + tick hoàn thành, boot() query đúng bảng module đó ghi vào.
+// 2026-12-06 (chị Quỳnh: "tối giản, ít chữ nhiều hình"): mỗi bước chỉ còn HÌNH + tên + gợi ý ≤6 chữ,
+// bỏ đoạn giải thích dài — giải thích nằm sẵn trong từng trang + nút ❓ Hướng dẫn của trang đó.
 const STEPS = [
-  { key:'thiet-lap-nhanh', label:'Chấm Điểm Nghiệp Tiền', why:'Điền sẵn Quỹ Khẩn Cấp/Nợ/Tài Sản ban đầu, đồng thời ra luôn Điểm Nghiệp 5 Trụ Cột và soi khâu tâm thức tiền đang yếu nhất — làm trước tiên để có điểm khởi đầu.' },
-  { key:'muc-tieu', label:'Mục Tiêu & Cam Kết', why:'Đặt mục tiêu tháng này TRƯỚC khi ghi chép — đây là nghi thức mở đầu, không phải chuyện nghĩ tới cuối tháng.' },
-  { key:'ghi-chep', label:'Ghi Chép Hàng Ngày', why:'Ghi thu chi + chọn Vibe Check mỗi ngày — dữ liệu gốc nuôi mọi tính năng khác, kể cả Điểm Nghiệp.' },
-  { key:'tong-ket-tuan', label:'Tổng Kết Tuần', why:'Cuối tuần xem tiền đi đâu nhiều nhất, tự đánh giá thêm vài trục ngoài tài chính.' },
-  { key:'tong-ket-thang', label:'Tổng Kết Tháng', why:'Cập nhật tài sản/tiêu sản mỗi tháng — Tài Sản Ròng là con số quan trọng nhất của cuốn sổ này.' },
+  { key:'thiet-lap-nhanh', icon:'🎯', label:'Chấm Điểm Nghiệp Tiền', hint:'Biết mình đang ở đâu' },
+  { key:'muc-tieu', icon:'🚩', label:'Mục Tiêu & Cam Kết', hint:'Đặt đích cho tháng này' },
+  { key:'ghi-chep', icon:'✍️', label:'Ghi Chép Hàng Ngày', hint:'Thu chi + cảm xúc mỗi ngày' },
+  { key:'tong-ket-tuan', icon:'📅', label:'Tổng Kết Tuần', hint:'Tiền đi đâu nhiều nhất' },
+  { key:'tong-ket-thang', icon:'📊', label:'Tổng Kết Tháng', hint:'Tài Sản Ròng tăng hay giảm' },
 ];
 
 const IMPORTANT_NOTES = [
-  { icon:'📈', text:'<b>Điểm Nghiệp không lưu số cố định</b> — luôn tính lại từ đúng dữ liệu bạn vừa ghi, xem ở <a href="#thiet-lap-nhanh" style="color:var(--accent);font-weight:600;">Chấm Điểm Nghiệp Tiền →</a>.' },
-  { icon:'💾', text:'<b>Không lo mất dữ liệu khi chuyển trang</b> — mọi tiến trình đang làm dở (số đang gõ, câu vừa chọn...) tự động lưu lại, quay lại vẫn còn nguyên.' },
-  { icon:'🌱', text:'<b>Niềm tin cũ chưa chuyển hoá sẽ kéo điểm xuống</b> — ghi lại ở <a href="#tang-thuc" style="color:var(--accent);font-weight:600;">Hạt Giống Phước - Nghiệp →</a> khi thấy 1 Nút Chặn Dòng Tiền lặp lại mãi.' },
-  { icon:'💛', text:`<b>${glossaryWrap('Vibe Check', 'vibe_check')} mỗi lần ghi chép là bước quan trọng nhất</b> — không phải ô điền cho có, đây là chỗ tâm thức tiền thật sự được nhìn thấy.` },
-  { icon:'🔓', text:'<b>Dùng thử miễn phí, mở khoá trọn đời chỉ 1 lần</b> — xem chi tiết ở <a href="#nang-cap" style="color:var(--accent);font-weight:600;">Nâng Cấp →</a>.' },
+  { icon:'📈', text:'Điểm Nghiệp luôn tính lại từ dữ liệu bạn ghi' },
+  { icon:'💾', text:'Chuyển trang không mất gì — app tự lưu nháp' },
+  { icon:'💛', text:'Vibe Check mỗi lần ghi là bước quan trọng nhất' },
+  { icon:'🔓', text:'Mở khoá trọn đời chỉ 1 lần — xem ở Nâng Cấp' },
 ];
 
 const EXPLORE = [
-  { key:'kien-thuc', label:'Kiến Thức Nền Tảng' },
-  { key:'tang-thuc', label:'Hạt Giống Phước - Nghiệp' },
-  { key:'quan-ly-no', label:'Quản Lý Nợ' },
+  { key:'kien-thuc', icon:'📖', label:'Kiến Thức Nền Tảng' },
+  { key:'tang-thuc', icon:'🌱', label:'Hạt Giống Phước - Nghiệp' },
+  { key:'quan-ly-no', icon:'💳', label:'Quản Lý Nợ' },
 ];
 
 // Khách chưa đăng nhập (2026-08-26, góp ý Quỳnh: "trang này không có màn đăng nhập, mà là trang chủ
@@ -39,10 +40,11 @@ const EXPLORE = [
 // renderGuestShell() ở app-shell.js) — trang này chỉ cần đúng 1 CTA rõ ràng.
 function guestWelcomeHtml(){
   return `
-    <div style="max-width:640px;margin:40px auto;text-align:center;padding:0 16px;">
-      <div style="font-family:'Playfair Display',serif;font-size:30px;color:var(--ink);margin-bottom:14px;">Sổ Dòng Tiền Tâm Thức</div>
-      <p style="font-size:16.5px;line-height:1.7;color:var(--ink-soft);margin-bottom:28px;">"Số dư là Quả, rung động là Nhân." Làm bài <b>Chấm Điểm Nghiệp Tiền</b> miễn phí ngay bên dưới để biết Điểm Nghiệp theo 5 Trụ Cột Năng Lượng Bản Thể của bạn đang ở đâu — không cần đăng ký trước, làm xong muốn lưu lại mới cần tạo tài khoản.</p>
-      <button class="btn" style="padding:16px 32px;font-size:17px;" data-key="thiet-lap-nhanh">Làm bài Chấm Điểm Nghiệp Tiền →</button>
+    <div style="max-width:560px;margin:36px auto;text-align:center;padding:0 16px;">
+      <div style="font-size:64px;line-height:1;margin-bottom:14px;">💰🌿</div>
+      <h1 style="font-size:clamp(27px,7vw,40px);line-height:1.16;text-transform:uppercase;margin-bottom:14px;">Sổ Dòng Tiền <span style="color:var(--accent);display:block;">Tâm Thức</span></h1>
+      <p style="font-size:17px;line-height:1.6;color:var(--ink-soft);margin-bottom:26px;">Làm bài <b>Chấm Điểm Nghiệp Tiền</b> miễn phí — 5 phút, không cần đăng ký.</p>
+      <button class="btn" style="padding:16px 32px;font-size:18px;" data-key="thiet-lap-nhanh">🎯 Làm bài ngay →</button>
     </div>
   `;
 }
@@ -86,7 +88,7 @@ function render(container, ctx){
   function reviewSectionHtml(){
     return `
       <div style="margin-top:28px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;">⭐ Đánh giá từ mọi người</h3>
+        <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;">⭐ Đánh giá từ mọi người</h3>
         <div class="card" style="margin-bottom:16px;background:var(--accent-soft);border:1px solid var(--accent);">
           ${state.reviewJustSubmitted
             ? `<div style="color:var(--accent);font-weight:600;font-size:15.5px;">✓ Cảm ơn bạn đã gửi đánh giá!</div>`
@@ -140,50 +142,55 @@ function render(container, ctx){
   function html(){
     const name = (ctx.profile && ctx.profile.full_name) ? ctx.profile.full_name.split(' ').slice(-1)[0] : '';
     const nextIdx = STEPS.findIndex(s => !state.done[s.key]);
+    const doneCount = STEPS.filter(s=>state.done[s.key]).length;
+    const pct = Math.round(doneCount/STEPS.length*100);
     return `
       <div class="page-head">
         <h1>Chào${name?` ${esc(name)}`:''} 👋</h1>
-        <p>"Số dư là Quả, rung động là Nhân." Đi lần lượt theo checklist bên dưới nếu chưa biết bắt đầu từ đâu — ghi chép mỗi ngày, tổng kết mỗi tuần/tháng, để nhìn rõ tâm thức nào đang dẫn dắt dòng tiền của bạn.</p>
+        <p>“Số dư là Quả, rung động là Nhân.”</p>
       </div>
 
-      <div class="card">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">📋 Quy trình dùng app hiệu quả nhất</h3>
-        ${state.loading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div>` : STEPS.map((s,i)=>{
-          const isDone = state.done[s.key];
-          const isNext = i===nextIdx;
-          return `
-          <div class="list-item">
-            <div style="display:flex;align-items:flex-start;gap:12px;">
-              <div style="flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14.5px;font-weight:700;
-                background:${isDone?'var(--accent)':'var(--accent-soft)'};color:${isDone?'#fff':'var(--accent)'};">${isDone?'✓':i+1}</div>
-              <div class="txt">
-                <b>${esc(s.label)}</b><br>
-                <span style="color:var(--ink-soft);font-size:14.5px;">${esc(s.why)}</span>
-              </div>
-            </div>
-            <button class="${isNext?'btn':'btn-ghost btn'} btn-sm" data-key="${s.key}">${isDone?'Xem lại →':(isNext?'Bắt đầu →':'→')}</button>
+      <div class="section dark" style="margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="font-size:40px;line-height:1;">${doneCount===STEPS.length?'🏆':'🌱'}</div>
+          <div style="flex:1;">
+            <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;">${state.loading?'Đang tải…':`${doneCount}/${STEPS.length} bước hoàn thành`}</div>
+            <div style="height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;"><div style="height:100%;width:${state.loading?0:pct}%;background:linear-gradient(90deg,var(--gold),var(--accent-light));border-radius:999px;transition:width .4s ease;"></div></div>
           </div>
-        `;}).join('')}
-      </div>
-
-      <div class="card" style="margin-top:20px;background:var(--accent-soft);">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">Lưu ý quan trọng</h3>
-        ${IMPORTANT_NOTES.map(n=>`
-          <div style="display:flex;gap:10px;padding:8px 0;font-size:15px;line-height:1.55;">
-            <span style="flex-shrink:0;">${n.icon}</span>
-            <span>${n.text}</span>
-          </div>
-        `).join('')}
-      </div>
-
-      <div style="margin-top:24px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;">Khám phá thêm</h3>
-        <div class="chips">
-          ${EXPLORE.map(e=>`<div class="chip" data-key="${e.key}">${esc(e.label)}</div>`).join('')}
         </div>
       </div>
 
-      ${reviewSectionHtml()}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
+        ${state.loading ? '' : STEPS.map((s,i)=>{
+          const isDone = state.done[s.key];
+          const isNext = i===nextIdx;
+          return `
+          <div data-key="${s.key}" style="position:relative;cursor:pointer;border-radius:20px;padding:18px 14px 16px;text-align:center;
+            background:${isNext?'var(--accent-soft)':'var(--panel)'};border:2px solid ${isNext?'var(--accent)':'var(--line)'};box-shadow:var(--shadow-card);">
+            ${isDone?`<div style="position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;">✓</div>`:''}
+            <div style="font-size:44px;line-height:1;margin-bottom:10px;">${s.icon}</div>
+            <div style="font-size:16px;font-weight:800;line-height:1.3;color:var(--ink);margin-bottom:4px;">${esc(s.label)}</div>
+            <div style="font-size:14px;color:var(--ink-soft);line-height:1.4;">${esc(s.hint)}</div>
+            ${isNext?`<div class="btn btn-sm" style="margin-top:12px;display:inline-block;">Bắt đầu →</div>`:''}
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="chips" style="margin-top:20px;">
+        ${EXPLORE.map(e=>`<div class="chip" data-key="${e.key}">${e.icon} ${esc(e.label)}</div>`).join('')}
+      </div>
+
+      <details style="margin-top:22px;">
+        <summary style="cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink-soft);">▾ Lưu ý nhỏ</summary>
+        <div style="margin-top:10px;">
+          ${IMPORTANT_NOTES.map(n=>`<div style="display:flex;gap:10px;align-items:center;padding:8px 0;font-size:15.5px;"><span style="font-size:22px;">${n.icon}</span><span>${n.text}</span></div>`).join('')}
+        </div>
+      </details>
+
+      <details style="margin-top:14px;">
+        <summary style="cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink-soft);">▾ ⭐ Xem & gửi đánh giá</summary>
+        ${reviewSectionHtml()}
+      </details>
     `;
   }
 

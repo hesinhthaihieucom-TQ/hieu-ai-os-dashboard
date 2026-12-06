@@ -248,19 +248,19 @@ function render(container, ctx){
     const costType = d.cost_type || 'percent';
     return `
       <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Tên Ân Nhân Hỗ Trợ Vốn (chủ nợ / khoản vay)</label>
-      <input type="text" data-${prefix}="creditor_name" value="${esc(d.creditor_name)}" placeholder="VD: Thẻ tín dụng Vietcombank" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+      <input type="text" data-${prefix}="creditor_name" value="${esc(d.creditor_name)}" placeholder="VD: Thẻ tín dụng Vietcombank" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
         <div>
           <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Nguồn Lực Đã Đón Nhận — số dư hiện tại (đ)</label>
-          <input type="text" inputmode="numeric" data-${prefix}="current_balance" data-money value="${esc(formatThousands(d.current_balance))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+          <input type="text" inputmode="numeric" data-${prefix}="current_balance" data-money value="${esc(formatThousands(d.current_balance))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
         </div>
         <div>
           <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Trả tối thiểu/tháng (đ)</label>
-          <input type="text" inputmode="numeric" data-${prefix}="minimum_payment" data-money value="${esc(formatThousands(d.minimum_payment))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+          <input type="text" inputmode="numeric" data-${prefix}="minimum_payment" data-money value="${esc(formatThousands(d.minimum_payment))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
         </div>
         <div>
           <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Ngày Cam Kết Tri Ân (ngày trong tháng)</label>
-          <input type="number" min="1" max="31" data-${prefix}="due_day" value="${esc(d.due_day)}" placeholder="VD: 15" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+          <input type="number" min="1" max="31" data-${prefix}="due_day" value="${esc(d.due_day)}" placeholder="VD: 15" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
         </div>
       </div>
 
@@ -271,10 +271,10 @@ function render(container, ctx){
       </div>
       ${costType==='percent' ? `
         <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Lãi suất (%/năm)</label>
-        <input type="number" min="0" data-${prefix}="interest_rate" value="${esc(d.interest_rate)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+        <input type="number" min="0" data-${prefix}="interest_rate" value="${esc(d.interest_rate)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
       ` : `
         <label style="display:block;font-size:14px;color:var(--ink-soft);margin:10px 0 4px;">Phí cố định MỖI THÁNG (đ) — vd phí đáo hạn thẻ tín dụng/phí trả góp</label>
-        <input type="text" inputmode="numeric" data-${prefix}="flat_fee_amount" data-money value="${esc(formatThousands(d.flat_fee_amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+        <input type="text" inputmode="numeric" data-${prefix}="flat_fee_amount" data-money value="${esc(formatThousands(d.flat_fee_amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
       `}
 
       <label style="display:block;font-size:14px;color:var(--ink-soft);margin:14px 0 6px;">${glossaryWrap('Khoản nợ này có phải Nợ Kiến Tạo?', 'no_xanh', 'no_do')} — tích cả 3 ý dưới đây thì mới là Nợ Kiến Tạo, thiếu 1 ý là Nợ Hoảng Loạn:</label>
@@ -346,11 +346,11 @@ function render(container, ctx){
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
               <div>
                 <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Số tiền trả (đ)</label>
-                <input type="text" inputmode="numeric" id="pay-amount" value="${esc(formatThousands(state.paymentForm.amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+                <input type="text" inputmode="numeric" id="pay-amount" value="${esc(formatThousands(state.paymentForm.amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
               </div>
               <div>
                 <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Ngày trả</label>
-                <input type="date" id="pay-date" value="${esc(state.paymentForm.date)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+                <input type="date" id="pay-date" value="${esc(state.paymentForm.date)}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
               </div>
             </div>
             ${state.error ? `<div class="error-box">${esc(state.error)}</div>` : ''}
@@ -379,11 +379,11 @@ function render(container, ctx){
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
             <div>
               <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Mục tiêu (đ)</label>
-              <input type="text" inputmode="numeric" id="ef-target" value="${esc(formatThousands(ef.target_amount))}" placeholder="VD: 15.000.000" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+              <input type="text" inputmode="numeric" id="ef-target" value="${esc(formatThousands(ef.target_amount))}" placeholder="VD: 15.000.000" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
             </div>
             <div>
               <label style="display:block;font-size:14px;color:var(--ink-soft);margin-bottom:4px;">Hiện có (đ)</label>
-              <input type="text" inputmode="numeric" id="ef-current" value="${esc(formatThousands(ef.current_amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:#FDFCF8;color:var(--ink);">
+              <input type="text" inputmode="numeric" id="ef-current" value="${esc(formatThousands(ef.current_amount))}" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;background:var(--input-bg);color:var(--ink);">
             </div>
           </div>
           <div style="margin-top:14px;height:10px;border-radius:999px;background:var(--line);overflow:hidden;">
@@ -416,7 +416,7 @@ function render(container, ctx){
           <div class="section">
             <h3>C. Chiến lược trả nợ</h3>
             <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Số tiền dư ra có thể trả THÊM mỗi tháng (ngoài mức tối thiểu)</label>
-            <input type="text" inputmode="numeric" id="extra-payment" value="${esc(formatThousands(state.extraPerMonth))}" placeholder="0" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;color:var(--ink);">
+            <input type="text" inputmode="numeric" id="extra-payment" value="${esc(formatThousands(state.extraPerMonth))}" placeholder="0" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);color:var(--ink);">
             <div id="strategy-results">${strategyResultsHtml()}</div>
           </div>
         ` : ''}
