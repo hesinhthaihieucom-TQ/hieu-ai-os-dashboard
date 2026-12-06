@@ -382,6 +382,7 @@ function render(container, ctx){
         <div class="gc-sheet-in">
           <div class="gc-sheet-head"><b>⋯ 📅 📝</b><span class="gc-x" data-close-sheet="1">✕</span></div>
           <div style="display:flex;flex-direction:column;gap:10px;">
+            <a href="#nhap-sao-ke" style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--accent-soft);border-radius:14px;font-size:17px;font-weight:800;color:var(--accent-dark);text-decoration:none;">🏦📥 Nhập sao kê ngân hàng</a>
             <input type="date" id="gc-date" value="${esc(state.date)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--input-bg);color:var(--ink);">
             <input type="text" id="gc-desc" placeholder="📝" value="${esc(state.form.description)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--input-bg);color:var(--ink);">
             <textarea id="gc-vibe-reason" placeholder="💭" rows="2">${esc(state.form.vibe_reason)}</textarea>
