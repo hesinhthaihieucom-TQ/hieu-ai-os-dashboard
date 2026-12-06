@@ -310,7 +310,13 @@
       var so=el('div','kvcard kvso','<h3>So với tuần trước</h3><div class="kvsot">'+[['xem','Lượt xem'],['tuong_tac','Tương tác'],['bai','Bài đã đăng'],['theo_doi','Người theo dõi mới']].filter(function(q){ return cu[q[0]]!=null; }).map(function(q){ return '<div><span>'+q[1]+'</span><b>'+vn(cu[q[0]])+'</b>'+dl(q[0])+'</div>'; }).join('')+'</div>'+
         '<div class="kvspark">'+LS.map(function(x,i){ return '<div title="'+esc(x.tuan)+': '+vn(x.xem)+' lượt xem"><i class="'+(i===LS.length-1?'now':'')+'" style="height:'+Math.max(6,Math.round(100*(+x.xem||0)/mxx))+'%"></i><em>'+esc(String(x.tuan).split(' ')[0])+'</em></div>'; }).join('')+'</div><div class="kvmo" style="margin:6px 0 0">Cột là lượt xem từng tuần, cột cam đậm là tuần này.</div>');
       root.appendChild(so); }
-    (D.muc||[]).forEach(function(m){
+    // Thứ tự mục ở Hồ sơ (Quỳnh 06/12): số tổng → người xem → ngách → chủ đề/dạng bài/giờ đăng → bio → kênh viral → từ khoá → việc còn lại. Sắp theo tiêu đề nên áp cho mọi học viên.
+    var MUC=(D.muc||[]).slice();
+    if(opt&&opt.hoSo){ var rk=function(m){ var t=String(m.tieu||'').toLowerCase();
+        if(m.loai==='kpi'||/một nhìn/.test(t)) return 0; if(/người xem/.test(t)) return 1; if(/ngách/.test(t)) return 2; if(/viral/.test(t)) return 7;
+        if(/chủ đề/.test(t)) return 3; if(/dạng bài/.test(t)) return 4; if(/giờ đăng|khung giờ/.test(t)) return 5; if(/bio/.test(t)) return 6; if(/từ khoá|từ khóa/.test(t)) return 8; if(/việc còn lại/.test(t)) return 9; return 5.5; };
+      MUC=MUC.map(function(m,i){ return {m:m,i:i,r:rk(m)}; }).sort(function(a,b){ return a.r-b.r||a.i-b.i; }).map(function(x){ return x.m; }); }
+    MUC.forEach(function(m){
       root.appendChild(el('h2','',esc(m.tieu)));
       if(m.mo) root.appendChild(String(m.mo).length>70?el('details','kvhelp','<summary>ⓘ Cách đọc phần này ▾</summary><p class="kvmo">'+esc(m.mo)+'</p>'):el('p','kvmo',esc(m.mo)));
       if(m.loai==='kpi'){
@@ -1067,7 +1073,7 @@
     nhom('🎒 Đồ nghề tối thiểu','Đèn, giá đỡ, mic, ứng dụng miễn phí. Có rồi thì bỏ qua', '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left">Món</th><th style="text-align:left">Giá</th><th style="text-align:left">Dùng để</th></tr>'+(C.do_nghe||[]).map(function(g){ return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0"><b>'+esc(g.n)+'</b>'+(g.must?' <span class="kvb warn">nên có</span>':'')+'</td><td style="padding:6px 8px">'+esc(g.p)+'</td><td style="padding:6px 0">'+esc(g.note||'')+(g.u?'<br><a href="'+esc(safeUrl(g.u))+'" target="_blank" rel="noopener sponsored">Mua ở Shopee ↗</a>':'')+'</td></tr>'; }).join('')+'</table></div><p class="kvmo">Link Shopee là link giới thiệu của Quỳnh: mua qua link Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>');
     nhom('📚 Học thêm (link)','Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva…', (C.hoc||[]).map(function(l){ return '<div style="border-top:1px solid var(--line);padding:8px 0"><a href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800">'+esc(l.n)+' ↗</a><div class="kvmo" style="margin:2px 0 0">'+esc(l.d||'')+'</div></div>'; }).join(''));
   }
-  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ renderBang(r,D); winCards(r); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
+  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ renderBang(r,D,{hoSo:1}); winCards(r); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':renderBang };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
