@@ -118,8 +118,7 @@ const VIBE_QUESTIONS = {
 // Check ĐẦU TIÊN, luôn render dù isGuest hay không) — không trỏ vào tabsHtml()/dashboardHtml() vì 2
 // khối đó chỉ hiện với người đã đăng nhập.
 const TOUR_STEPS = [
-  { selector: '[data-vibe-group="income"]', title: 'Vibe Check sau mỗi câu số liệu', text: 'Sau mỗi nhóm câu hỏi số liệu (thu nhập, chi tiêu, nợ...) đều có 1 câu Vibe Check — chọn đúng cảm nhận thật để ra Điểm Nghiệp Tiền và soi khâu nào đang bị tâm thức sợ hãi chi phối.' },
-  { selector: '#setup-submit', title: 'Xem kết quả', text: 'Điền đủ 7 câu số liệu + 10 câu Vibe Check rồi bấm đây — làm lại bất cứ lúc nào để cập nhật, không giới hạn số lần.' },
+  { selector: '#tln-start-quiz', title: 'Làm bài', text: 'Bấm để làm từng câu: 7 câu số liệu + 10 câu cảm xúc, mỗi màn 1 câu. Làm lại bất cứ lúc nào để cập nhật.' },
 ];
 
 // Ánh xạ mỗi câu Vibe Check sang đúng cột tc_weekly_reflections mà trang-chu.js dùng để tính Điểm
@@ -386,6 +385,28 @@ function computeUpcomingDebts(debts){
   }).filter(x=>x.daysUntil <= 7).sort((a,b)=>a.daysUntil-b.daysUntil);
 }
 
+const QUIZ = [
+  { t:'money', key:'income', icon:'💰', q:'Thu nhập trung bình mỗi tháng?', unit:'triệu đ' },
+  { t:'vibe', key:'income', icon:'💰' },
+  { t:'money', key:'expense', icon:'💸', q:'Chi tiêu trung bình mỗi tháng?', unit:'triệu đ' },
+  { t:'vibe', key:'expense', icon:'💸' },
+  { t:'money', key:'ef_current', icon:'🛟', q:'Tiền dự phòng dùng được ngay?', unit:'triệu đ' },
+  { t:'money', key:'ef_monthly_min', icon:'🏠', q:'Chi phí tối thiểu mỗi tháng?', unit:'triệu đ' },
+  { t:'vibe', key:'ef', icon:'🛟' },
+  { t:'money', key:'debt_total', icon:'💳', q:'Tổng dư nợ hiện tại? (không nợ = 0)', unit:'triệu đ' },
+  { t:'money', key:'debt_monthly', icon:'🗓️', q:'Mỗi tháng trả nợ bao nhiêu?', unit:'triệu đ' },
+  { t:'vibe', key:'debt', icon:'💳' },
+  { t:'money', key:'assets_total', icon:'🏦', q:'Tổng tài sản đang có?', unit:'triệu đ' },
+  { t:'vibe', key:'asset', icon:'🏦' },
+  { t:'money', key:'passive_income', icon:'🌱', q:'Thu nhập tự động mỗi tháng?', unit:'triệu đ' },
+  { t:'money', key:'income_sources', icon:'🧩', q:'Đang có mấy nguồn thu?', unit:'nguồn', int:true },
+  { t:'vibe', key:'passive', icon:'🌱' },
+  { t:'vibe', key:'parents', icon:'👪' },
+  { t:'vibe', key:'partner', icon:'💞' },
+  { t:'vibe', key:'witness_receive', icon:'👀' },
+  { t:'vibe', key:'giving', icon:'🎁' },
+];
+
 function render(container, ctx){
   const month = new Date().toISOString().slice(0,7);
   const DRAFT_KEY = 'thiet-lap-nhanh';
@@ -413,6 +434,8 @@ function render(container, ctx){
     // chưa có nút ấn lưu kết quả") — reset về false mỗi khi có 1 kết quả MỚI (submit lại hoặc tự
     // khôi phục từ draft) để nút "💾 Lưu kết quả" luôn xuất hiện đúng lúc cần bấm lại.
     historySaved: false, savingHistory: false, expandedHistoryId: null,
+    // Làm bài từng câu 1 màn hình (06/12/2026): quizIndex = câu đang hỏi, null = không đang làm bài.
+    quizIndex: isGuest ? 0 : null,
   };
   function persistDraft(){
     if(isGuest){
@@ -1027,19 +1050,48 @@ function render(container, ctx){
     `;
   }
 
-  function html(){
-    return `
-      <span class="tour-trigger" id="tln-start-tour">❓ Hướng dẫn</span>
-      <div class="page-head">
-        <h1>Chấm Điểm Nghiệp Tiền</h1>
-        ${isGuest ? `
-          <p>Làm bài <b>miễn phí, không cần đăng ký</b> — chỉ khi muốn lưu lại kết quả mới cần tạo tài khoản (30 giây).</p>
-        ` : `
-          <p><b>Điểm Nghiệp theo 5 Trụ Cột</b> + số liệu tháng này ngay dưới đây — tự cập nhật mỗi khi bạn ghi chép/tổng kết.</p>
-        `}
-        <p><b>7 câu hỏi số liệu + 10 câu Vibe Check</b> bên dưới vừa điền sẵn Quỹ Khẩn Cấp, Nợ, Cân Đối Tài Sản ban đầu, vừa soi ra <b>khâu nào đang bị tâm thức sợ hãi chi phối</b> — kể cả khi thấy người khác nhận tiền, không chỉ riêng chuyện tiền của bạn. Làm lại bất cứ lúc nào để cập nhật.</p>
-      </div>
 
+  // ---- Làm bài: mỗi câu 1 màn hình, chọn/nhập xong tự sang câu kế (quy tắc 06/12/2026) ----
+  function quizHtml(){
+    const i = Math.max(0, Math.min(QUIZ.length-1, state.quizIndex));
+    const st = QUIZ[i];
+    const base = { id:'tln-quiz', index:i, total:QUIZ.length, onBack: i>0 || !isGuest };
+    if(st.t === 'money'){
+      const dec = !st.int;
+      return stepShellHtml({ ...base, footClass:'kp',
+        body: `<div class="step-ico sm">${st.icon}</div><div class="step-q">${st.q}</div>${moneyEntryHtml(state.form[st.key], dec)}<div class="step-sub">${st.unit}</div>`,
+        footer: keypadHtml(dec) });
+    }
+    const q = VIBE_QUESTIONS[st.key];
+    const sel = state.vibe[st.key];
+    return stepShellHtml({ ...base,
+      body: `<div class="step-ico sm">${st.icon}</div><div class="step-q" style="font-size:18px;">${esc(q.q)}</div>
+        <div style="width:100%;display:flex;flex-direction:column;gap:10px;">${q.options.map(o=>`<div class="step-tile ${sel===o.k?'selected':''}" data-quiz-opt="${o.k}" title="${esc(o.d)}" style="font-size:17px;min-height:58px;">${esc(o.label)}</div>`).join('')}</div>`,
+      footer: `<button class="btn" id="tln-quiz-skip" style="background:var(--panel);color:var(--ink-soft);border:1px solid var(--line);box-shadow:none;">Bỏ qua ▶</button>` });
+  }
+  function quizNext(){
+    if(state.quizIndex >= QUIZ.length - 1){ state.quizIndex = null; persistDraft(); submit(); return; }
+    state.quizIndex++; draw(); persistDraft();
+  }
+  function bindQuiz(){
+    const back = container.querySelector('#st-back');
+    if(back) back.onclick = ()=>{ if(state.quizIndex > 0){ state.quizIndex--; draw(); } else { state.quizIndex = null; draw(); } };
+    const st = QUIZ[Math.max(0, Math.min(QUIZ.length-1, state.quizIndex))];
+    if(st.t === 'money'){
+      bindMoneyEntry(container, ()=>state.form[st.key], v=>{ state.form[st.key] = v; persistDraft(); }, quizNext, !st.int);
+    } else {
+      container.querySelectorAll('[data-quiz-opt]').forEach(el=>{
+        el.onclick = ()=>{ state.vibe[st.key] = el.getAttribute('data-quiz-opt'); persistDraft(); quizNext(); };
+      });
+      const skip = container.querySelector('#tln-quiz-skip');
+      if(skip) skip.onclick = quizNext;
+    }
+  }
+
+  function html(){
+    if(state.quizIndex != null) return `<span class="tour-trigger" id="tln-start-tour">❓</span>${quizHtml()}`;
+    return `
+      <span class="tour-trigger" id="tln-start-tour">❓</span>
       ${!isGuest ? tabsHtml() : ''}
 
       ${(!isGuest && state.activeTab === 'theo-doi') ? historyTabHtml() : `
@@ -1048,60 +1100,7 @@ function render(container, ctx){
       ${!isGuest ? dashboardHtml() : ''}
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
-        <div class="section">
-          <h3>Bước 1 · Thu nhập</h3>
-          ${fieldHtml('income', 'Thu nhập trung bình/tháng', 'Trung bình 3 tháng gần nhất, tổng thu nhập thực nhận.', 'triệu đ')}
-          ${vibeQuestionHtml('income')}
-        </div>
-
-        <div class="section">
-          <h3>Bước 2 · Chi tiêu</h3>
-          ${fieldHtml('expense', 'Chi tiêu trung bình/tháng', 'Tính hết mọi khoản: sinh hoạt, nợ, mua sắm, giải trí...', 'triệu đ')}
-          ${vibeQuestionHtml('expense')}
-        </div>
-
-        <div class="section">
-          <h3>Bước 3 · Quỹ Khẩn Cấp</h3>
-          ${fieldHtml('ef_current', 'Tiền dự phòng có thể dùng nhanh', 'Nếu ngày mai thu nhập chính dừng lại, bạn có bao nhiêu để xoay xở ngay?', 'triệu đ')}
-          ${fieldHtml('ef_monthly_min', 'Chi phí tối thiểu cần mỗi tháng', 'Để duy trì cuộc sống cơ bản.', 'triệu đ')}
-          ${vibeQuestionHtml('ef')}
-        </div>
-
-        <div class="section">
-          <h3>Bước 4 · Nợ</h3>
-          ${fieldHtml('debt_total', 'Tổng dư nợ hiện tại', 'Không có nợ thì để 0.', 'triệu đ')}
-          ${fieldHtml('debt_monthly', 'Số tiền trả nợ mỗi tháng', '', 'triệu đ')}
-          <div class="hint-box" style="margin-top:10px;">Đây là số gộp để có điểm khởi đầu nhanh. Sang <a href="#quan-ly-no" style="color:var(--accent);font-weight:600;">Quản Lý Nợ →</a> để khai chi tiết từng khoản (lãi suất, hạn trả) khi có thời gian.</div>
-          ${vibeQuestionHtml('debt')}
-        </div>
-
-        <div class="section">
-          <h3>Bước 5 · Tài sản</h3>
-          ${fieldHtml('assets_total', 'Tổng tài sản hiện có', 'Tiền mặt, tiết kiệm, vàng, chứng khoán, bất động sản, xe... — ước tính tổng.', 'triệu đ')}
-          ${vibeQuestionHtml('asset')}
-        </div>
-
-        <div class="section">
-          <h3>Bước 6-7 · Thu nhập tự động & Số nguồn thu</h3>
-          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:0;">2 câu số này chỉ để tham khảo trong kết quả, chưa có chỗ lưu theo thời gian trong app.</p>
-          ${fieldHtml('passive_income', 'Thu nhập tự động/tháng', 'Tiền đến từ tài sản/hệ thống, không cần trực tiếp làm việc trong tháng đó.', 'triệu đ')}
-          ${fieldHtml('income_sources', 'Số nguồn thu đang hoạt động', 'VD: lương + bán hàng online + cho thuê nhà = 3 nguồn.', 'nguồn')}
-          ${vibeQuestionHtml('passive')}
-        </div>
-
-        <div class="section">
-          <h3>Bước 8 · Cội Nguồn, Mối Quan Hệ & Cho Đi</h3>
-          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;">4 câu này không liên quan số liệu.</p>
-          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;"><b>2 câu đầu</b> giúp Điểm Nghiệp có dữ liệu thật ngay từ đầu ở cả 5 Trụ Cột.</p>
-          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:0;"><b>2 câu sau</b> giúp chẩn đoán đủ hơn khâu đang yếu nhất (kể cả khi thấy người khác nhận tiền), và soi thêm phần <b>"cho đi"</b> — gốc rễ thật của phước phần, không chỉ riêng chuyện tích lũy.</p>
-          ${vibeQuestionHtml('parents')}
-          ${vibeQuestionHtml('partner')}
-          ${vibeQuestionHtml('witness_receive')}
-          ${vibeQuestionHtml('giving')}
-
-          <button class="btn btn-full" style="margin-top:18px;" id="setup-submit" ${state.saving?'disabled':''}>${state.saving?'Đang lưu…':'Xem Kết Quả →'}</button>
-        </div>
-
+        <button class="btn btn-full" id="tln-start-quiz" style="font-size:20px;">${state.result ? '🔁 Làm lại' : '🎯 Làm bài'}</button>
         ${state.result ? resultHtml() : ''}
       `}
       `}
@@ -1110,8 +1109,11 @@ function render(container, ctx){
 
   function bind(){
     const tourBtn = container.querySelector('#tln-start-tour');
-    if(tourBtn) tourBtn.onclick = ()=>{ if(state.activeTab!=='lam-bai'){ state.activeTab='lam-bai'; draw(); } window.startPageTour(TOUR_STEPS); };
+    if(tourBtn) tourBtn.onclick = ()=>{ if(state.activeTab!=='lam-bai'){ state.activeTab='lam-bai'; draw(); } window.startPageTour(state.quizIndex != null ? [{ selector:'.step-prog', title:'Từng câu một', text:'Mỗi màn 1 câu — chạm đáp án hoặc nhập số rồi bấm ✓ là tự sang câu tiếp.' }] : TOUR_STEPS); };
 
+    if(state.quizIndex != null){ bindQuiz(); return; }
+    const startQuiz = container.querySelector('#tln-start-quiz');
+    if(startQuiz) startQuiz.onclick = ()=>{ state.quizIndex = 0; draw(); };
     container.querySelectorAll('[data-tc-tab]').forEach(el=>{
       el.onclick = ()=>{
         state.activeTab = el.getAttribute('data-tc-tab');
@@ -1200,7 +1202,7 @@ function render(container, ctx){
         const saved = JSON.parse(raw);
         if(saved.form) Object.assign(state.form, saved.form);
         if(saved.vibe) Object.assign(state.vibe, saved.vibe);
-        if(Object.values(state.vibe).some(v=>v!=null)){ state.result = computeResult(); state.karmaAxes = computeGuestKarmaAxes(state.vibe); }
+        if(Object.values(state.vibe).some(v=>v!=null)){ state.result = computeResult(); state.karmaAxes = computeGuestKarmaAxes(state.vibe); state.quizIndex = null; }
       }
     }catch(e){}
     draw();

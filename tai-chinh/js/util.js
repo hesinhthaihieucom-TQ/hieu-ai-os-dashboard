@@ -446,24 +446,25 @@ function stepShellHtml(o){
 
 // Ô số tiền + bàn phím số trong app (không bật bàn phím điện thoại → không che nút, vừa 1 màn hình).
 // Dùng chung cho mọi màn nhập tiền (Ghi chép, Mục tiêu, Nợ...). Phím ✓ gọi onOk; ⌫ xoá 1 số.
-function moneyEntryHtml(value){
+function moneyEntryHtml(value, dec){
   const v = String(value||'');
-  return `<div class="gc-amount-row" style="width:100%;"><div class="kp-amount ${v?'':'empty'}" id="kp-amount">${v?formatThousands(v):'0'}</div><span class="gc-del" data-kp="⌫">⌫</span></div>`;
+  return `<div class="gc-amount-row" style="width:100%;"><div class="kp-amount ${v?'':'empty'}" id="kp-amount">${v?(dec?v:formatThousands(v)):'0'}</div><span class="gc-del" data-kp="⌫">⌫</span></div>`;
 }
-function keypadHtml(){
-  return `<div class="gc-pad kp-pad">${['1','2','3','4','5','6','7','8','9','000','0','✓'].map(k=>`<div data-kp="${k}" ${k==='✓'?'class="ok"':''}>${k}</div>`).join('')}</div>`;
+function keypadHtml(dec){
+  return `<div class="gc-pad kp-pad">${['1','2','3','4','5','6','7','8','9',dec?'.':'000','0','✓'].map(k=>`<div data-kp="${k}" ${k==='✓'?'class="ok"':''}>${k}</div>`).join('')}</div>`;
 }
-function bindMoneyEntry(root, get, set, onOk){
+function bindMoneyEntry(root, get, set, onOk, dec){
   const disp = root.querySelector('#kp-amount');
   root.querySelectorAll('[data-kp]').forEach(el=>{
     el.onclick = ()=>{
       const k = el.getAttribute('data-kp');
       if(k === '✓'){ onOk(); return; }
       let cur = String(get()||'');
+      if(k === '.' && (cur.includes('.') || !cur)) cur = k === '.' && !cur ? '0.' : cur; else
       cur = k==='⌫' ? cur.slice(0,-1) : (cur + k).replace(/^0+(?=\d)/,'');
       if(cur.length > 12) return;
       set(cur);
-      if(disp){ disp.textContent = cur ? formatThousands(cur) : '0'; disp.classList.toggle('empty', !cur); }
+      if(disp){ disp.textContent = cur ? (dec ? cur : formatThousands(cur)) : '0'; disp.classList.toggle('empty', !cur); }
     };
   });
 }
