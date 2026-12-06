@@ -14,7 +14,7 @@ const TOUR_STEPS = [
 const SOURCE_MAP = {
   ca_nhan: 'Câu chuyện cá nhân', case_hoc_vien: 'Case học viên', cau_hoi_kh: 'Câu hỏi khách hàng',
   xu_huong: 'Xu hướng thị trường', quan_diem_nguoc_dong: 'Quan điểm ngược dòng', bai_mau: 'Bài mẫu tham khảo',
-  kien_thuc_nganh: 'Kiến thức ngành', chuyen_gia_viet: 'Bài mẫu tham khảo', tai_che_viral: 'Tái chế từ bài viral',
+  kien_thuc_nganh: 'Kiến thức ngành', cau_quote: 'Câu quote', chuyen_gia_viet: 'Bài mẫu tham khảo', tai_che_viral: 'Tái chế từ bài viral',
 };
 // kien_thuc_nganh (2026-08-21, theo yêu cầu chị Quỳnh): kiến thức chuyên môn/ngành người dùng tự
 // gõ vào — Viết Content cho chọn 1 mục cụ thể để lồng vào bài, tạo cảm giác content có chuyên môn
@@ -60,7 +60,7 @@ function render(container, ctx){
     addingPersonal:false, addPersonalError:null, sharePromptFor:null, shareSubmitting:false, shareDoneFor:null,
     writeFor:null, writeLoading:false, writeIdeas:null, writeError:null, writeQuickContext:'',
     positioningId:null, applyingVoice:null, applyVoiceError:null, applyVoiceErrorFor:null, voiceAppliedFor:null,
-    chungPillar:'all', daVietPillar:'all', khoToiPillar:'all', expandedIds:new Set(), expandedOptionsIds:new Set(), expandedDayBaiIds:new Set(),
+    chungPillar:'all', chungKind:'bai', daVietPillar:'all', khoToiPillar:'all', expandedIds:new Set(), expandedOptionsIds:new Set(), expandedDayBaiIds:new Set(),
     daVietStatus:'all', daVietSearch:'', khoToiSearch:'', chungSearch:'', scheduledPostIds:new Set(),
     editingPostId:null, editDraft:null, editSaving:false, editSaveError:null,
     // "cho e quyền được chọn nhiều ở mỗi kho để... thao tác 1 lượt cho nhanh ví dụ như xóa" (chị
@@ -801,13 +801,22 @@ function render(container, ctx){
     // Gộp lại 1 danh sách (2026-08-31, chị Quỳnh: "gộp hết kiến thức ngành vào kho content" — bỏ lại
     // việc tách riêng "Bài mẫu"/"Kiến thức ngành" mới thêm trước đó) — source_type vẫn hiện ở dòng
     // nhãn nhỏ trên mỗi mục như trước đây, chỉ không tách thành 2 tab riêng nữa.
-    let items = filterByPillar(state.sharedBank, state.chungPillar);
+    // Câu quote (2026-12-06, chị Quỳnh) — mục riêng trong kho, tách khỏi bài mẫu dài: quote ngắn
+    // đăng ảnh chữ/làm caption, khác hẳn bài mẫu để lấy khung sườn viết lại.
+    const isQuote = b=>b.source_type==='cau_quote';
+    const quoteCount = state.sharedBank.filter(isQuote).length;
+    const kindBank = state.sharedBank.filter(b=>state.chungKind==='quote' ? isQuote(b) : !isQuote(b));
+    const kindChips = quoteCount ? `<div class="chips" style="margin-bottom:10px;">
+      <div class="chip ${state.chungKind==='bai'?'selected':''}" data-chung-kind="bai">Bài mẫu (${state.sharedBank.length-quoteCount})</div>
+      <div class="chip ${state.chungKind==='quote'?'selected':''}" data-chung-kind="quote">Câu quote (${quoteCount})</div>
+    </div>` : '';
+    let items = filterByPillar(kindBank, state.chungPillar);
     const q = state.chungSearch.trim().toLowerCase();
     if(q) items = items.filter(b=>(b.title||'').toLowerCase().includes(q));
     items = sortUnusedFirst(items, 'shared');
     const searchHtml = `<input type="text" data-chung-search value="${esc(state.chungSearch)}" placeholder="Tìm theo tiêu đề..." style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin-bottom:12px;">`;
-    if(items.length===0) return hint + pillarChipsHtml(state.sharedBank, state.chungPillar, 'chung-pillar') + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
-    return hint + pillarChipsHtml(state.sharedBank, state.chungPillar, 'chung-pillar') + searchHtml + items.map(b=>`
+    if(items.length===0) return hint + kindChips + pillarChipsHtml(kindBank, state.chungPillar, 'chung-pillar') + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
+    return hint + kindChips + pillarChipsHtml(kindBank, state.chungPillar, 'chung-pillar') + searchHtml + items.map(b=>`
       <div class="section">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${esc(SOURCE_MAP[b.source_type]||b.source_type||'')}${(Array.isArray(b.tags)&&b.tags.length)?' · '+b.tags.map(esc).join(', '):''}</div>
@@ -974,6 +983,9 @@ function render(container, ctx){
         await ctx.supabase.from('personal_photos').delete().eq('id', id);
         await loadPersonalPhotos(); draw();
       };
+    });
+    container.querySelectorAll('[data-chung-kind]').forEach(el=>{
+      el.onclick = ()=>{ state.chungKind = el.getAttribute('data-chung-kind'); state.chungPillar = 'all'; draw(); };
     });
     container.querySelectorAll('[data-chung-pillar]').forEach(el=>{
       el.onclick = ()=>{ state.chungPillar = el.getAttribute('data-chung-pillar'); draw(); };
