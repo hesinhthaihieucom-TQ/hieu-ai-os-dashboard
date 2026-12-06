@@ -765,7 +765,7 @@ body{ background:#F9FAFB; }
     $('t-ch').innerHTML = h;
   }
   /* Bộ link aff: chỉ email Quỳnh thấy (học viên không cần, và đây là link hoa hồng riêng của chị).
-     Dữ liệu AFF nằm ở api/_lib/lotrinh/data.js, chỉ gửi cho tài khoản đủ quyền. */
+     Dữ liệu AFF nằm ở api/_lib/lotrinh/hoc-vien/<học viên>/data.js, chỉ gửi cho tài khoản đủ quyền. */
   var AFF_OWNER = 'ruby.tuquynh911@gmail.com';
   function affOn(){ return typeof AFF !== 'undefined' && state.user && String(state.user.email||'').toLowerCase() === AFF_OWNER; }
   function renderAff(){

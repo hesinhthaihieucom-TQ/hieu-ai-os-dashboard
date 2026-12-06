@@ -8,15 +8,18 @@
 //     cùng cách api/hl11-status.js kiểm tra),
 //   - được cấp tay: profiles.hl11_access = true (cần chạy supabase/schema_lo_trinh_kenh.sql để có cột này),
 //   - email nằm trong biến môi trường Vercel LOTRINH_EMAILS (cách nhau dấu phẩy).
-// Thêm học viên mới = thêm 1 dòng vào STUDENTS (slug không dấu, chữ thường, nối bằng dấu gạch ngang).
+// MỖI HỌC VIÊN CÓ BỘ NỘI DUNG RIÊNG (Quỳnh 06/12: "từ giờ mọi học viên đều tách riêng"): api/_lib/lotrinh/hoc-vien/<thư mục>/{data,frames,guides}.js.
+// Sửa lộ trình của ai thì chỉ sửa trong thư mục người đó, không ảnh hưởng người khác.
+// Thêm học viên mới = copy thư mục của 1 học viên có sẵn sang tên mới + thêm 1 dòng vào STUDENTS (slug không dấu, chữ thường, nối bằng dấu gạch ngang).
 const fs = require('fs');
 const path = require('path');
 const { requireUser } = require('./_lib/auth');
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 
+// slug -> [tên hiển thị, thư mục nội dung riêng trong api/_lib/lotrinh/hoc-vien/]
 const STUDENTS = {
-  'kim-hanh': 'Kim Hạnh',
-  'hanh': 'Kim Hạnh', // link ngắn, đường dẫn mới để Zalo/Facebook đọc lại ảnh xem trước
+  'kim-hanh': ['Kim Hạnh', 'kim-hanh'],
+  'hanh': ['Kim Hạnh', 'kim-hanh'], // link ngắn, đường dẫn mới để Zalo/Facebook đọc lại ảnh xem trước
 };
 const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com', 'hackhoai061@gmail.com']; // email Quỳnh + email học viên Kim Hạnh (được vào Lộ trình 90 ngày)
 const AMOUNTS = [5900000, 7900000, 8900000];
@@ -125,8 +128,9 @@ module.exports = async (req, res) => {
   if (!user && DEMO_SLUGS.includes(slug)) { await serveDemo(res, slug); return; }
   if (!user) { res.status(401).json({ error: 'Bạn cần đăng nhập.' }); return; }
 
-  const name = STUDENTS[slug];
-  if (!name) { await serveKit(res, user, slug, req); return; }
+  const stu = STUDENTS[slug];
+  const name = stu && stu[0];
+  if (!stu) { await serveKit(res, user, slug, req); return; }
 
   const email = String(user.email || '').toLowerCase();
   let access = OWNER_EMAILS.includes(email) || String(process.env.LOTRINH_EMAILS || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean).includes(email);
@@ -151,7 +155,7 @@ module.exports = async (req, res) => {
 
   if (!access) { res.status(200).json({ ok: true, access: false, reason: 'chua-dang-ky', name }); return; }
 
-  const dir = path.join(__dirname, '_lib', 'lotrinh');
+  const dir = path.join(__dirname, '_lib', 'lotrinh', 'hoc-vien', stu[1]);
   const js = FILES.map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n;\n');
   res.status(200).json({ ok: true, access: true, name, js });
 };
