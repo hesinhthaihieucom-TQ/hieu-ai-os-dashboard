@@ -186,6 +186,7 @@
   CSS += '#kit .kvhome .kvh1:first-child{border:2px solid #111827;background:#FFF1E3}#kit .kvhome .kvh1:first-child span{background:#111827;color:#FDE68A;align-self:flex-start;border-radius:6px;padding:2px 8px;letter-spacing:.04em}';
   CSS += '#kit td.kvtd{min-width:170px}#kit td.kvnum,#kit th.kvnum{width:1%;white-space:nowrap}@media(max-width:700px){#kit td.kvtd,#kit td.kvnum{min-width:0;width:auto}}';
 
+  CSS += '#kit .kvtlg{font-size:17px;margin:14px 0 8px}#kit .kvpie{display:flex;gap:16px;align-items:flex-start}#kit .kvpc{flex:0 0 150px;height:150px;border-radius:50%;position:sticky;top:12px;-webkit-mask:radial-gradient(circle,transparent 38%,#000 39%);mask:radial-gradient(circle,transparent 38%,#000 39%)}#kit .kvpl{flex:1;min-width:0}#kit .kvdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}@media(max-width:700px){#kit .kvpie{flex-direction:column;align-items:center}#kit .kvpc{position:static;width:170px;height:170px;flex:none}#kit .kvpl{width:100%}}';
   CSS += '#kit .kvtw.kvo{border:0;background:transparent;box-shadow:none;overflow:visible}#kit .kvtlh{margin:0 0 8px}'+
   '#kit .kvtl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 8px}#kit .kvtl1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}#kit .kvtl1 b{font-size:16px;line-height:1.35}#kit .kvtl1 span{font-weight:800;color:var(--brand);font-size:17px;white-space:nowrap}'+
   '#kit .kvtb{height:10px;background:#FFF1E6;border-radius:99px;overflow:hidden;margin:6px 0}#kit .kvtb i{display:block;height:100%;background:#FB923C;border-radius:99px}#kit .kvtb i.ok{background:#22C55E}#kit .kvtb i.bad{background:#EF4444}#kit .kvtb i.warn{background:#F59E0B}#kit .kvtb i.info{background:#60A5FA}'+
@@ -233,19 +234,29 @@
   function numV(v){ return parseFloat(String(txt(v)||'').replace(/\./g,'').replace(',','.'))||0; }
   function cotDo(cot){ var lb=cot[0].k, ok=cot.filter(function(c){ return c.k!==lb&&(c.k==='tv'||/lượt xem/i.test(c.t||'')); });
     return ok.filter(function(c){ return c.k==='tv'||/bình thường/i.test(c.t||''); })[0]||ok[0]||null; }
+  var PIE=['#22C55E','#FB923C','#60A5FA','#A78BFA','#F472B6','#FACC15','#2DD4BF','#EF4444'];
   function lyTyLe(rows, cot){
-    var lb=cot[0].k, ms=cotDo(cot), mk=ms.k, mx=Math.max.apply(null,rows.map(function(r){ return numV(r[mk]); }))||1;
-    var h='<div class="kvmo kvtlh">Thanh dài hơn = '+esc((ms.t||'').toLowerCase())+' cao hơn</div>';
-    rows.forEach(function(r){ var bc='', ch='';
-      cot.forEach(function(c){ if(c.k===lb||c.k===mk) return; var v=r[c.k]; if(v==null||v==='') return;
-        var t=String(c.t||'');
-        if(v&&typeof v==='object'&&v.c){ bc=v.c; ch+='<span class="kvb '+cls(v.c)+'">'+esc(v.t)+'</span>'; }
-        else if(/^số bài$/i.test(t)||c.k==='bai'||c.k==='n') ch+='<span class="kvchip">'+esc(txt(v))+' bài</span>';
-        else if(/^%/.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.replace(/^%\s*/,'').toLowerCase())+'</span>';
-        else if(/lượt xem/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.toLowerCase())+'</span>';
-        else if(/^trong\s/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.charAt(0).toLowerCase()+t.slice(1))+'</span>';
-        else ch+='<span class="kvchip">'+esc(txt(v))+'</span>'; });
-      h+='<div class="kvtl"><div class="kvtl1"><b>'+esc(txt(r[lb]))+'</b><span>'+esc(txt(r[mk]))+'</span></div><div class="kvtb"><i class="'+cls(bc)+'" style="width:'+Math.max(3,Math.round(100*numV(r[mk])/mx))+'%"></i></div><div class="kvtl2">'+ch+'</div></div>'; });
+    var lb=cot[0].k, ms=cotDo(cot), mk=ms.k;
+    // Dạng bài và khung giờ nằm chung 1 bảng nhưng là 2 thứ khác nhau → tách hai nhóm, mỗi nhóm 1 biểu đồ tròn riêng (Quỳnh 06/12)
+    var isGio=function(r){ return /^(sáng|trưa|chiều|tối|đêm|khuya)\b|\d\s*h\b/i.test(txt(r[lb])||''); };
+    var gio=rows.filter(isGio), khac=rows.filter(function(r){ return !isGio(r); });
+    var nhom=(gio.length&&khac.length)?[['Dạng bài',khac],['Khung giờ',gio]]:[['',rows]];
+    var h='<div class="kvmo kvtlh">Hình tròn: phần nào to hơn = '+esc((ms.t||'').toLowerCase())+' cao hơn</div>';
+    nhom.forEach(function(g){ var rs=g[1], tot=rs.reduce(function(a,r){ return a+numV(r[mk]); },0)||1, acc=0, seg=[];
+      rs.forEach(function(r,i){ var f=100*numV(r[mk])/tot, c=PIE[i%PIE.length]; seg.push(c+' '+acc.toFixed(2)+'% '+(acc+f).toFixed(2)+'%'); acc+=f; });
+      if(g[0]) h+='<h3 class="kvtlg">'+esc(g[0])+'</h3>';
+      h+='<div class="kvpie"><div class="kvpc" style="background:conic-gradient('+seg.join(',')+')"></div><div class="kvpl">';
+      rs.forEach(function(r,i){ var ch='';
+        cot.forEach(function(c){ if(c.k===lb||c.k===mk) return; var v=r[c.k]; if(v==null||v==='') return;
+          var t=String(c.t||'');
+          if(v&&typeof v==='object'&&v.c){ ch+='<span class="kvb '+cls(v.c)+'">'+esc(v.t)+'</span>'; }
+          else if(/^số bài$/i.test(t)||c.k==='bai'||c.k==='n') ch+='<span class="kvchip">'+esc(txt(v))+' bài</span>';
+          else if(/^%/.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.replace(/^%\s*/,'').toLowerCase())+'</span>';
+          else if(/lượt xem/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.toLowerCase())+'</span>';
+          else if(/^trong\s/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.charAt(0).toLowerCase()+t.slice(1))+'</span>';
+          else ch+='<span class="kvchip">'+esc(txt(v))+'</span>'; });
+        h+='<div class="kvtl"><div class="kvtl1"><b><i class="kvdot" style="background:'+PIE[i%PIE.length]+'"></i>'+esc(txt(r[lb]))+'</b><span>'+esc(txt(r[mk]))+' · '+Math.round(100*numV(r[mk])/tot)+'%</span></div><div class="kvtl2">'+ch+'</div></div>'; });
+      h+='</div></div>'; });
     return h; }
   function lyKenh(rows, cot){
     var T=function(re){ return cot.filter(function(c){ return re.test(c.t||''); })[0]||null; };
@@ -1052,7 +1063,7 @@
     (function(){ var bt=host.querySelector('.kvdk'), ap=function(on){ host.classList.toggle('kvdark',on); document.documentElement.classList.toggle('kvdk-on',on); if(bt) bt.textContent=on?'☀️':'🌙'; };
       var on=false; try{ on=localStorage.getItem('kv-dark')==='1'; }catch(e){} ap(on);
       if(bt) bt.onclick=function(){ on=!on; try{ localStorage.setItem('kv-dark',on?'1':'0'); }catch(e){} ap(on); }; })();
-    var head=el('div','kvh','<h1>'+(CTX.demo?'Kênh của':'Hiểu Kênh <span style="font-weight:600">của</span>')+' <em>'+esc(name)+'</em></h1>');
+    var head=el('div','kvh','<h1>Kênh của <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
