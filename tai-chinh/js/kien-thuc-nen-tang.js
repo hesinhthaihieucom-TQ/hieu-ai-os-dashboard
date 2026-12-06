@@ -122,8 +122,98 @@ function legacyHtml(){
   `;
 }
 
+// Bản ĐỌC NHANH của từng mục (cùng thứ tự với SECTIONS): hình + thẻ ngắn + câu chốt; chữ đầy đủ gốc vẫn còn,
+// gập trong "Đọc thêm" (06/12/2026, Quỳnh: "trình bày kiến thức dễ hiểu, đẹp mắt hơn" — bản cũ là 1 khối chữ dài).
+// tone: bad = đỏ, mid = xám, fake = vàng, good = xanh (dùng cho thang cảm xúc Nút Chặn và các thẻ đối lập).
+function buildView(){
+  const split = (label)=>{ const m = String(label).match(/^(\S+)\s+(.*)$/); return m ? [m[1], m[2]] : ['•', label]; };
+  const scale = (gist, rows, tip)=>({ ico:'🚦', gist, tip, cards: rows.map(([ico,head,text,tone])=>({ ico, head, text, tone })) });
+  const nutChan = [
+    scale('Khi thấy NGƯỜI KHÁC nhận được tiền, bạn thấy gì?', [
+      ['😣','Ganh tị','"Sao họ có, mình không?" — tự khoá tâm thức tiền của mình.','bad'],
+      ['😐','Thờ ơ','"Tiền của họ, kệ họ" — bỏ lỡ cơ hội ngay trước mắt.','mid'],
+      ['🙂','Vui giả','Miệng chúc mừng, lòng chạnh lòng — tâm thức chỉ ghi phần chạnh lòng.','fake'],
+      ['😊','Vui thật','Hân hoan như tiền của chính mình — dòng tiền được mở thông.','good'],
+    ], 'Tiền nằm trong túi họ, nhưng cơ hội thịnh vượng bạn vừa thấy là dành cho bạn. Vui thật = đón nhận nó.'),
+    scale('Khi chính MÌNH nhận được tiền, bạn thấy gì?', [
+      ['😣','Bất an','Tiền vừa về đã lo "hết nhanh", hoặc chê ít.','bad'],
+      ['😐','Thờ ơ','"Trao đổi sòng phẳng thôi" — không chút biết ơn.','mid'],
+      ['🙂','Vui giả','Khoe bên ngoài, bên trong tham hoặc mua sắm để lấp trống.','fake'],
+      ['😊','Vui thật','Biết ơn, khiêm nhường — mình là "trạm trung chuyển" của tiền.','good'],
+    ], 'Thái độ lúc tiền VỀ (không phải số tiền) quyết định nó ở lại nuôi bạn hay lặng lẽ ra đi.'),
+    scale('Khi chính MÌNH chi tiền ra, bạn thấy gì?', [
+      ['😣','Bủn xỉn','Tính chi li, khó chịu với cả người phục vụ mình.','bad'],
+      ['😐','Thờ ơ','"Tiền trao cháo múc" — chi vô cảm, bỏ lỡ lòng biết ơn.','mid'],
+      ['🙂','Hào phóng giả','Cho đi để thoả cái tôi hoặc vì thương hại.','fake'],
+      ['😊','Hào phóng thật','Chi vô tư, trân trọng người nhận như người lao động chân chính.','good'],
+    ], 'Tiền chi ra không biến mất — nó đang đi nuôi người khác. Xót ruột lúc trả tiền = tự đóng van thu nhập của mình.'),
+    scale('Khi thấy NGƯỜI KHÁC chi tiền, bạn thấy gì?', [
+      ['😣','Phán xét','"Bày đặt khoe", "phung phí quá".','bad'],
+      ['😐','Thờ ơ','"Tiền của họ, mặc họ" — tự cắt kết nối với sự thịnh vượng.','mid'],
+      ['🙂','Khen giả','Miệng khen "đẳng cấp", lòng tủi thân so sánh.','fake'],
+      ['😊','Vui thật','Thấy dòng tiền đang nuôi sống bao nhiêu người.','good'],
+    ], 'Chỉ cần thật lòng vui khi thấy tiền luân chuyển — bạn thành "nam châm" hút thêm Dòng Tiền Bình An.'),
+  ];
+  const anchors = {
+    than_tam_ban_the:'Chuộc lại sự tự do: ngủ ngon, hết ám ảnh con số.',
+    coi_nguon_sinh_thanh:'Để bố mẹ an tâm, ngủ ngon — đừng đợi "đủ giàu" mới báo hiếu.',
+    ban_doi_moi_quan_he:'Cả nhà cùng nhìn một hướng — không đổ lỗi, không phán xét.',
+    tai_chinh_tam_thuc:'Biết ơn người cho vay, giữ đúng cam kết dù chưa đủ tiền.',
+    thuan_phap_nhan_qua:'Nợ chỉ là điểm trũng tạm thời, không phải bản án.',
+  };
+  const resShort = {
+    hoai_nghi:'Đầu tính "lấy đâu ra?" — dễ bỏ cuộc trước khi thử.',
+    co_the:'Buồn ngủ, mệt, ốm vặt — cơ thể đang hoảng, không phải bạn yếu.',
+    tui_than:'"Sao đời mình khổ vậy" — cảm xúc thật, chỉ cần nhận ra nó.',
+    so_hai:'Hiện hình chủ nợ, cảm giác nhục — đang chạy trốn, chưa hướng tới.',
+  };
+  return [
+    { ico:'💚', gist:'Tiền mang theo cảm xúc của bạn.', cards:[
+      { ico:'💚', head:'Dòng Tiền Bình An', text:'Kiếm hoặc chi trong biết ơn, hoan hỷ → sinh sôi.', tone:'good' },
+      { ico:'😰', head:'Dòng Tiền Sợ Hãi', text:'Kiếm hoặc chi trong lo âu, xót xa → tạo thêm Nút Chặn.', tone:'bad' },
+      { ico:'🪞', head:'Tiền tự nó trung tính', text:'Nó chỉ phản chiếu cảm xúc của bạn lúc nó đi qua.', tone:'mid' },
+    ], tip:'Vì vậy mỗi lần ghi chép, app hỏi: "Bạn đang cảm nhận gì?"' },
+    { ico:'🧘', gist:'5 phần đời mà tiền chạm tới.', cards: HOUSES.map(h=>{ const [ico,head] = split(h.label); return { ico, head, text:h.desc.split(' — ')[0]+'.', tone:'mid' }; }),
+      tip:'Gắn mục tiêu vào 1 trụ → mục tiêu có ý nghĩa thật, không chỉ là con số khô khan.' },
+    { ico:'🎯', gist:'Trả nợ để chuộc lại điều quan trọng với bạn.', cards: HOUSES.map(h=>{ const [ico,head] = split(h.label); return { ico, head, text:anchors[h.key]||'', tone:'mid' }; }), tip:'' },
+    { ico:'☢️', gist:'Cùng là nợ, nhưng bên trong khác hẳn.', cards:[
+      { ico:'🔴', head:'Nợ Hoảng Loạn', text:'Vay vì sợ, vì sĩ diện, tín dụng đen → mất ngủ, nợ chồng nợ.', tone:'bad' },
+      { ico:'🟢', head:'Nợ Kiến Tạo', text:'Vay chính thống, để tạo giá trị, có kế hoạch trả → bình an.', tone:'good' },
+      { ico:'✅', head:'Nợ Kiến Tạo cần đủ CẢ 3', text:'① Nguồn chính thống\n② Tạo giá trị thật\n③ Có kế hoạch trả\nThiếu 1 là rơi về Hoảng Loạn.', tone:'mid' },
+    ], tip:'Nợ Hoảng Loạn xử lý TRƯỚC, bất kể lãi cao hay thấp.' },
+    ...nutChan,
+    { ico:'🌪️', gist:'Vừa đặt mục tiêu xong, trong lòng có tiếng gì?', cards: RESISTANCE_PATTERNS.map(r=>{ const [ico,head] = split(r.t); return { ico, head, text:resShort[r.key]||'', tone:'mid' }; }),
+      tip:'Nhận ra Tiếng Lòng KHÔNG có nghĩa là thất bại. Rắc rối xảy ra sau khi đặt mục tiêu chỉ là bài thử quyết tâm — ghi vào Nhật Ký Rắc Rối.' },
+  ];
+}
+const TONE = {
+  bad:  'background:var(--danger-soft);border-left:6px solid var(--danger);',
+  mid:  'background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--line);',
+  fake: 'background:var(--gold-soft);border-left:6px solid var(--gold);',
+  good: 'background:var(--accent-soft);border-left:6px solid var(--accent);',
+};
+function readingHtml(sec, v, name){
+  return `
+    <div style="background:linear-gradient(135deg,var(--accent),#1f4f45);color:#fff;border-radius:24px;padding:22px 18px;text-align:center;margin-bottom:14px;">
+      <div style="font-size:60px;line-height:1;">${v.ico}</div>
+      <div style="font-size:21px;font-weight:900;line-height:1.35;margin-top:12px;">${esc(v.gist)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      ${v.cards.map(c=>`<div style="${TONE[c.tone]||TONE.mid}border-radius:18px;padding:14px 14px;display:flex;gap:12px;align-items:flex-start;">
+        <div style="font-size:34px;line-height:1;flex-shrink:0;">${c.ico}</div>
+        <div style="min-width:0;"><div style="font-size:17px;font-weight:800;line-height:1.3;">${esc(c.head)}${c.tone==='good'&&v.ico==='🚦'?' <span style="color:var(--accent);">✓ mở thông</span>':''}</div>
+        <div style="font-size:16px;line-height:1.5;margin-top:3px;color:var(--ink);white-space:pre-line;">${esc(c.text)}</div></div>
+      </div>`).join('')}
+    </div>
+    ${v.tip?`<div style="background:#16201c;color:#fff;border-radius:20px;padding:16px;margin-top:14px;font-size:17px;line-height:1.5;font-weight:600;">💡 ${esc(v.tip)}</div>`:''}
+    <details style="margin-top:14px;"><summary style="cursor:pointer;font-size:16px;font-weight:800;color:var(--accent);padding:10px 0;">📖 Đọc thêm</summary>
+      <div class="section" style="font-size:16px;line-height:1.7;margin-top:6px;">${sec.bodyHtml}</div>
+    </details>`;
+}
+
 function render(container, ctx){
   if(SECTIONS.length === 0) legacyHtml();
+  const VIEW = buildView();
   let open = null;
   function draw(){
     if(open == null){
@@ -140,10 +230,10 @@ function render(container, ctx){
       container.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
           <span class="step-prev" id="kt-back">◀</span>
-          <div style="font-size:19px;font-weight:900;line-height:1.3;">${esc(sec.title)}</div>
+          <div style="font-size:19px;font-weight:900;line-height:1.3;">${esc((TILE_META[open]||[])[1]||sec.title)}</div>
         </div>
-        <div class="section" style="font-size:16px;line-height:1.7;">${sec.bodyHtml}</div>
-        <div style="display:flex;gap:10px;margin-top:6px;">
+        ${readingHtml(sec, VIEW[open] || { ico:'📖', gist:sec.title, cards:[], tip:'' }, (TILE_META[open]||[])[1])}
+        <div style="display:flex;gap:10px;margin-top:14px;">
           ${open>0?`<span class="btn btn-ghost" id="kt-prev" style="flex:1;text-align:center;margin:0;">◀</span>`:''}
           ${open<SECTIONS.length-1?`<span class="btn" id="kt-next" style="flex:1;text-align:center;margin:0;">▶</span>`:''}
         </div>`;
