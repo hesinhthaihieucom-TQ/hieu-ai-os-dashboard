@@ -2,7 +2,7 @@
 const TOUR_STEPS = [
   { selector: '#tk-tiles', title: 'Dòng tiền tháng', text: 'Tổng thu, tổng chi, tỷ lệ tích lũy, và DTI (tỷ lệ nợ/thu nhập nếu có khai ở Quản Lý Nợ) của tháng đang xem.' },
   { selector: '#tk-goal-compare', title: 'Mục tiêu vs thực tế', text: 'So Lời Cam Kết đã đặt đầu tháng với số thật đạt được: thu nhập, tích lũy, giảm nợ (tự tính), còn tài sản mới thì bạn tự đánh dấu đã đạt hay chưa.' },
-  { selector: '#tk-save-networth', title: 'Cân đối Tài Sản Ròng', text: 'Điền tài sản/tiêu sản-nợ để ra Tài Sản Ròng — con số QUAN TRỌNG NHẤT của trang này. Bấm lưu để cộng điểm cho Trụ Thân Tâm Bản Thể ở Điểm Nghiệp.' },
+  { selector: '#tk-edit-networth', title: 'Cân đối Tài Sản Ròng', text: 'Điền tài sản/tiêu sản-nợ để ra Tài Sản Ròng — con số QUAN TRỌNG NHẤT của trang này. Bấm lưu để cộng điểm cho Trụ Thân Tâm Bản Thể ở Điểm Nghiệp.' },
   { selector: '#tk-save-reflection', title: 'Bài học nhìn lại tháng qua', text: 'Trả lời vài câu ngắn về khoản chi hối tiếc/xứng đáng, thói quen tốt/xấu, rồi lưu lại — muốn đặt mục tiêu tháng tới thì sang Mục Tiêu & Cam Kết.' },
 ];
 
@@ -108,6 +108,7 @@ function render(container, ctx){
     goalAssetError: '',
     monthHistory: [],   // 6 tháng ngay trước tháng đang xem (để xem lại nhanh)
     savingNetworth: false,
+    nwStep: null, // đang nhập tài sản/nợ từng ô (1 ô 1 màn hình), null = không nhập
     savingReflection: false,
     savedNetworthMsg: '',
     savedReflectionMsg: '',
@@ -238,7 +239,32 @@ function render(container, ctx){
     setTimeout(()=>{ state.savedReflectionMsg=''; const el = container.querySelector('#tk-reflection-saved'); if(el) el.textContent=''; }, 1800);
   }
 
+  const NW_META = { asset_cash:['💵','Tiền mặt / TK'], asset_savings:['🏦','Tiết kiệm'], asset_gold_fx:['🥇','Vàng / ngoại tệ'], asset_stocks:['📈','Cổ phiếu / quỹ'], asset_realestate:['🏠','Bất động sản'], asset_other:['📦','Tài sản khác'],
+    debt_credit_card:['💳','Thẻ tín dụng'], debt_installment:['🏍️','Trả góp'], debt_bank_loan:['🏛️','Vay ngân hàng'], debt_other:['🤝','Nợ khác'] };
+  function nwFields(){ return [...ASSET_FIELDS, ...DEBT_FIELDS]; }
+  function nwStepHtml(){
+    const list = nwFields();
+    const i = Math.max(0, Math.min(list.length-1, state.nwStep));
+    const f = list[i];
+    const isDebt = f.key.startsWith('debt_');
+    return stepShellHtml({ id:'tk-nw-step', index:i, total:list.length, onBack:true, footClass:'kp',
+      body: `<div class="step-ico sm">${NW_META[f.key][0]}</div><div class="step-q">${esc(NW_META[f.key][1])}</div><div class="step-sub">${isDebt?'💳 Nợ':'🏦 Tài sản'}</div>${moneyEntryHtml(state.networth[f.key])}`,
+      footer: keypadHtml() });
+  }
+  function bindNwStep(){
+    const list = nwFields();
+    const i = Math.max(0, Math.min(list.length-1, state.nwStep));
+    const f = list[i];
+    const back = container.querySelector('#st-back');
+    if(back) back.onclick = ()=>{ if(state.nwStep > 0) state.nwStep--; else state.nwStep = null; draw(); };
+    bindMoneyEntry(container, ()=>state.networth[f.key], v=>{ state.networth[f.key] = v; persistDraft(); }, async ()=>{
+      if(i >= list.length - 1){ state.nwStep = null; await saveNetworth(); }
+      else { state.nwStep++; draw(); }
+    });
+  }
+
   function html(){
+    if(state.nwStep != null) return nwStepHtml();
     const totalAssets = sumFields(state.networth, ASSET_FIELDS);
     const totalDebts = sumFields(state.networth, DEBT_FIELDS);
     const netWorth = totalAssets - totalDebts;
@@ -264,14 +290,6 @@ function render(container, ctx){
         <svg viewBox="0 0 64 64" style="width:70px;height:70px;"><circle cx="32" cy="32" r="26" fill="none" stroke="${track}" stroke-width="9"/><circle cx="32" cy="32" r="26" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(Math.max(0,Math.min(100,pct))/100*163.4).toFixed(1)} 163.4" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="800" fill="${color}" font-family="'Be Vietnam Pro',sans-serif">${pct}%</text></svg>
         <div style="font-size:24px;line-height:1;">${icon}</div>
       </div>`;
-    const SHORT = { asset_cash:['💵','Tiền mặt / TK'], asset_savings:['🏦','Tiết kiệm'], asset_gold_fx:['🥇','Vàng / ngoại tệ'], asset_stocks:['📈','Cổ phiếu / quỹ'], asset_realestate:['🏠','Bất động sản'], asset_other:['📦','Khác'],
-      debt_credit_card:['💳','Thẻ tín dụng'], debt_installment:['🏍️','Trả góp'], debt_bank_loan:['🏛️','Vay ngân hàng'], debt_other:['🤝','Nợ khác'] };
-    const fieldRow = f => `
-      <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
-        <div style="width:42px;height:42px;border-radius:13px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:23px;flex-shrink:0;" title="${esc(f.label)}">${SHORT[f.key][0]}</div>
-        <input type="text" inputmode="numeric" data-networth="${f.key}" value="${esc(formatThousands(state.networth[f.key]))}" placeholder="${esc(SHORT[f.key][1])}" title="${esc(f.label)}" style="flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-size:17px;font-weight:600;background:var(--input-bg);color:var(--ink);">
-      </div>`;
-
     return `
       <span class="tour-trigger" id="tk-start-tour">❓</span>
 
@@ -309,15 +327,10 @@ function render(container, ctx){
 
         <div class="section">
           <h3>🏦 💳</h3>
-          ${state.networthCarriedForward ? `<div style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;">🔄 Số tháng trước — chỉnh lại rồi bấm ✓.</div>` : ''}
-          <div style="font-weight:800;color:var(--accent-dark);">🏦</div>
-          ${ASSET_FIELDS.map(fieldRow).join('')}
-          <div style="font-weight:800;color:var(--danger);margin-top:18px;">💳</div>
-          ${DEBT_FIELDS.map(fieldRow).join('')}
-
+          ${state.networthCarriedForward ? `<div style="font-size:16px;color:var(--ink-soft);margin-bottom:6px;">🔄 Số tháng trước — bấm ✏️ để chỉnh lại.</div>` : ''}
           <div id="tk-networth-preview" style="margin-top:16px;">${networthPreviewHtml(totalAssets, totalDebts, netWorth)}</div>
 
-          <button class="btn btn-full no-print" style="font-size:24px;padding:12px;" id="tk-save-networth" ${state.savingNetworth?'disabled':''}>${state.savingNetworth?'…':'✓'}</button>
+          <button class="btn btn-full no-print" style="font-size:22px;padding:12px;" id="tk-edit-networth" ${state.savingNetworth?'disabled':''}>${state.savingNetworth?'…':'✏️ Nhập tài sản · nợ'}</button>
           <div class="no-print" id="tk-networth-saved" style="text-align:center;margin-top:8px;color:var(--accent);font-weight:700;">${state.savedNetworthMsg}</div>
 
           ${historyRows.length>1 ? `<div style="margin-top:16px;">${networthChartHtml(historyRows)}</div>` : ''}
@@ -426,6 +439,7 @@ function render(container, ctx){
   }
 
   function bind(){
+    if(state.nwStep != null){ bindNwStep(); return; }
     const tourBtn = container.querySelector('#tk-start-tour');
     if(tourBtn) tourBtn.onclick = ()=>window.startPageTour(TOUR_STEPS);
 
@@ -458,8 +472,8 @@ function render(container, ctx){
         recomputeNetworthPreview(); persistDraft();
       };
     });
-    const saveNetworthBtn = container.querySelector('#tk-save-networth');
-    if(saveNetworthBtn) saveNetworthBtn.onclick = saveNetworth;
+    const editNwBtn = container.querySelector('#tk-edit-networth');
+    if(editNwBtn) editNwBtn.onclick = ()=>{ state.nwStep = 0; draw(); };
 
     container.querySelectorAll('[data-reflection]').forEach(el=>{
       el.oninput = ()=>{ state.reflection[el.getAttribute('data-reflection')] = el.value; persistDraft(); };
