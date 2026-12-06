@@ -277,12 +277,12 @@ body{ font-size:16px; line-height:1.65; }
     </div>
     <div class="lp-price-card" style="margin-top:16px;">
       <div class="lp-price-stack">
-        <div class="lp-price-label">Phí cam kết năng lượng</div>
+        <div class="lp-price-label">Gói quà tặng kèm (không bắt buộc)</div>
         <div class="lp-price-new">79K</div>
-        <div class="lp-price-save"><b>79K là phí cam kết, để bạn nghiêm túc.</b> Đã bỏ tiền ra là bạn sẽ có mặt, nghe hết và làm theo. Mình muốn buổi này chỉ có những người thật sự muốn thay đổi kênh của mình.</div>
+        <div class="lp-price-save"><b>Ai đăng ký cũng được vào Zoom.</b> Nếu bạn muốn nhận thêm <b>3 tài liệu xây kênh và 7 ngày dùng app Xây Nhân Hiệu</b>, chọn gói quà 79K.</div>
       </div>
-      <a class="lp-cta lp-cta-pulse" style="margin-top:16px;" href="#dang-ky">Đăng ký giữ chỗ 79K →</a>
-      <div class="lp-price-micro">⏰ Đăng ký trước buổi 7/12 · Link Zoom gửi qua Zalo sau khi xác nhận</div>
+      <a class="lp-cta lp-cta-pulse" style="margin-top:16px;" href="#dang-ky">Đăng ký giữ chỗ →</a>
+      <div class="lp-price-micro">⏰ Đăng ký trước buổi 7/12 · Link Zoom gửi qua email ngay khi đăng ký</div>
       <div class="lp-price-micro">Không tham gia được? Nhắn Zalo trước buổi để Quỳnh hỗ trợ.</div>
     </div>
   </section>
@@ -427,7 +427,7 @@ body{ font-size:16px; line-height:1.65; }
 
 
   <section class="lp-section" id="dang-ky">
-    <h2 class="lp-h2 lp-h2-center">Đăng ký giữ chỗ<br><span class="gold">nhận bộ tài liệu quà tặng + app</span></h2>
+    <h2 class="lp-h2 lp-h2-center">Đăng ký giữ chỗ<br><span class="gold">vào Zoom, nhận quà nếu muốn</span></h2>
     <div class="lp-h2-bar"></div>
     <div class="lp-signup-card" id="regWrap">
       <label class="lp-signup-label" for="rName">Tên *</label>
@@ -438,8 +438,8 @@ body{ font-size:16px; line-height:1.65; }
       <input class="lp-signup-input" type="email" id="rEmail" autocomplete="email" placeholder="email@gmail.com">
       <div class="lp-need" style="margin-top:8px;">⚠️ <b>Nhớ dùng đúng email này</b> để đăng ký app Xây Nhân Hiệu sau đó, mới được tặng 7 ngày. Dùng email khác sẽ không được tặng tự động. Thư chào mừng cũng gửi về email này.</div>
       <div class="lp-signup-error" id="regErr" hidden></div>
-      <div class="lp-need" style="margin-top:14px;">💪 <b>79K là phí cam kết năng lượng</b>, để bạn nghiêm túc với chính mình và với buổi này.</div>
-      <button class="lp-cta" id="regBtn" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Lấy mã QR 79K →</button>
+      <div class="lp-need" style="margin-top:14px;">🎁 Đăng ký xong là bạn vào được Zoom. <b>79K chỉ dành cho gói quà tặng kèm</b> (3 tài liệu + 7 ngày app), không bắt buộc.</div>
+      <button class="lp-cta" id="regBtn" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Đăng ký giữ chỗ →</button>
     </div>
     <div class="lp-signup-card" id="payWrap" hidden></div>
   </section>
@@ -698,7 +698,7 @@ body{ font-size:16px; line-height:1.65; }
     var w = $('payWrap'); w.hidden = false; w.innerHTML = '';
     // Có người sửa/xoá nội dung CK nên ngân hàng không báo về hệ thống → không hiện link Zalo, không có email quà tặng. Nhắc to ngay đầu khối.
     var warn = document.createElement('div'); warn.className = 'lp-need'; warn.style.cssText = 'margin-bottom:14px;font-weight:700;border:2px solid #e8590c;';
-    warn.innerHTML = '⚠️ QUAN TRỌNG: Bạn phải <u>copy đúng nội dung chuyển khoản</u> bên dưới (<span style="white-space:nowrap">' + content + '</span>), không sửa, không xoá. Sai nội dung thì hệ thống không nhận được, bạn sẽ <u>không thấy link nhóm Zalo và không nhận được email quà tặng</u>.';
+    warn.innerHTML = '✅ Bạn đã giữ chỗ buổi Zoom, link Zoom đã gửi qua email. <br>🎁 <b>Muốn nhận thêm quà tặng kèm (3 tài liệu + 7 ngày app)?</b> Chuyển 79K và <u>copy đúng nội dung chuyển khoản</u> bên dưới (<span style="white-space:nowrap">' + content + '</span>), không sửa, không xoá. Sai nội dung thì hệ thống không nhận được và bạn sẽ <u>không nhận được email quà tặng</u>.';
     w.appendChild(warn);
     var c = document.createElement('div'); c.style.textAlign = 'center';
     var img = document.createElement('img'); img.src = qr; img.alt = 'Mã VietQR VietinBank'; img.style.cssText = 'max-width:260px;width:100%;border-radius:12px;border:1px solid var(--line)';
@@ -735,7 +735,7 @@ body{ font-size:16px; line-height:1.65; }
     if (!name) { fail('Bạn nhập giúp mình tên nhé.'); return; }
     if (!/^0\d{9}$/.test(zalo)) { fail('Số Zalo cần đủ 10 số, bắt đầu bằng 0.'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Bạn nhập email giúp mình để nhận thư chào mừng nhé.'); return; }
-    var btn = $('regBtn'), label = 'Lấy mã QR 79K →'; btn.disabled = true; btn.textContent = 'Đang xử lý…';
+    var btn = $('regBtn'), label = 'Đăng ký giữ chỗ →'; btn.disabled = true; btn.textContent = 'Đang xử lý…';
     fetch('api/xay-kenh-buoi-dang-ky', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ name:name, zalo:zalo, email:email }) })
       .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
       .then(function(res){
