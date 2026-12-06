@@ -1063,7 +1063,7 @@
     (function(){ var bt=host.querySelector('.kvdk'), ap=function(on){ host.classList.toggle('kvdark',on); document.documentElement.classList.toggle('kvdk-on',on); if(bt) bt.textContent=on?'☀️':'🌙'; };
       var on=false; try{ on=localStorage.getItem('kv-dark')==='1'; }catch(e){} ap(on);
       if(bt) bt.onclick=function(){ on=!on; try{ localStorage.setItem('kv-dark',on?'1':'0'); }catch(e){} ap(on); }; })();
-    var head=el('div','kvh','<h1>Kênh của <em>'+esc(name)+'</em></h1>');
+    var head=el('div','kvh','<h1>Xây Kênh Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
     if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
