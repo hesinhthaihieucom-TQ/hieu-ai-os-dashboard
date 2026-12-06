@@ -127,63 +127,76 @@ function legacyHtml(){
 // tone: bad = đỏ, mid = xám, fake = vàng, good = xanh (dùng cho thang cảm xúc Nút Chặn và các thẻ đối lập).
 function buildView(){
   const split = (label)=>{ const m = String(label).match(/^(\S+)\s+(.*)$/); return m ? [m[1], m[2]] : ['•', label]; };
-  const scale = (gist, rows, tip)=>({ ico:'🚦', gist, tip, cards: rows.map(([ico,head,text,tone])=>({ ico, head, text, tone })) });
+  // Mỗi dòng thang: [icon, tên, ý ngắn, tone, VÍ DỤ đời thường] — ví dụ thêm 06/12/2026 (Quỳnh: "kiến thức nền cần có ví dụ cụ thể").
+  const scale = (gist, rows, tip)=>({ ico:'🚦', gist, tip, cards: rows.map(([ico,head,text,tone,ex])=>({ ico, head, text, tone, ex })) });
   const nutChan = [
     scale('Khi thấy NGƯỜI KHÁC nhận được tiền, bạn thấy gì?', [
-      ['😣','Ganh tị','"Sao họ có, mình không?" — tự khoá tâm thức tiền của mình.','bad'],
-      ['😐','Thờ ơ','"Tiền của họ, kệ họ" — bỏ lỡ cơ hội ngay trước mắt.','mid'],
-      ['🙂','Vui giả','Miệng chúc mừng, lòng chạnh lòng — tâm thức chỉ ghi phần chạnh lòng.','fake'],
-      ['😊','Vui thật','Hân hoan như tiền của chính mình — dòng tiền được mở thông.','good'],
+      ['😣','Ganh tị','"Sao họ có, mình không?" — tự khoá tâm thức tiền của mình.','bad','Bạn thân khoe được thưởng 20 triệu, bạn nghĩ: "Sao nó may thế".'],
+      ['😐','Thờ ơ','"Tiền của họ, kệ họ" — bỏ lỡ cơ hội ngay trước mắt.','mid','Nghe đồng nghiệp được tăng lương, bạn "ừ" một tiếng rồi lướt điện thoại.'],
+      ['🙂','Vui giả','Miệng chúc mừng, lòng chạnh lòng — tâm thức chỉ ghi phần chạnh lòng.','fake','Nhắn "Chúc mừng nha!!" nhưng cả tối bực bội khó chịu.'],
+      ['😊','Vui thật','Hân hoan như tiền của chính mình — dòng tiền được mở thông.','good','Nhắn "Mừng quá! Kể mình nghe với" và thấy phấn khởi thật sự.'],
     ], 'Tiền nằm trong túi họ, nhưng cơ hội thịnh vượng bạn vừa thấy là dành cho bạn. Vui thật = đón nhận nó.'),
     scale('Khi chính MÌNH nhận được tiền, bạn thấy gì?', [
-      ['😣','Bất an','Tiền vừa về đã lo "hết nhanh", hoặc chê ít.','bad'],
-      ['😐','Thờ ơ','"Trao đổi sòng phẳng thôi" — không chút biết ơn.','mid'],
-      ['🙂','Vui giả','Khoe bên ngoài, bên trong tham hoặc mua sắm để lấp trống.','fake'],
-      ['😊','Vui thật','Biết ơn, khiêm nhường — mình là "trạm trung chuyển" của tiền.','good'],
+      ['😣','Bất an','Tiền vừa về đã lo "hết nhanh", hoặc chê ít.','bad','Lương về, mở app liền nghĩ: "Trả tiền nhà xong còn bao nhiêu đâu".'],
+      ['😐','Thờ ơ','"Trao đổi sòng phẳng thôi" — không chút biết ơn.','mid','Khách chuyển khoản, bạn chỉ "ờ nhận rồi", không cảm ơn.'],
+      ['🙂','Vui giả','Khoe bên ngoài, bên trong tham hoặc mua sắm để lấp trống.','fake','Có tiền là khoe story, rồi mua ngay một món cho "đã".'],
+      ['😊','Vui thật','Biết ơn, khiêm nhường — mình là "trạm trung chuyển" của tiền.','good','Nhận tiền, thầm nói "Cảm ơn", rồi chia ra: chi tiêu, để dành, biếu mẹ.'],
     ], 'Thái độ lúc tiền VỀ (không phải số tiền) quyết định nó ở lại nuôi bạn hay lặng lẽ ra đi.'),
     scale('Khi chính MÌNH chi tiền ra, bạn thấy gì?', [
-      ['😣','Bủn xỉn','Tính chi li, khó chịu với cả người phục vụ mình.','bad'],
-      ['😐','Thờ ơ','"Tiền trao cháo múc" — chi vô cảm, bỏ lỡ lòng biết ơn.','mid'],
-      ['🙂','Hào phóng giả','Cho đi để thoả cái tôi hoặc vì thương hại.','fake'],
-      ['😊','Hào phóng thật','Chi vô tư, trân trọng người nhận như người lao động chân chính.','good'],
+      ['😣','Bủn xỉn','Tính chi li, khó chịu với cả người phục vụ mình.','bad','Trả tiền ship, càu nhàu "mắc thế", mặc cả từng nghìn.'],
+      ['😐','Thờ ơ','"Tiền trao cháo múc" — chi vô cảm, bỏ lỡ lòng biết ơn.','mid','Quẹt thẻ không nhìn người bán, không nói một lời.'],
+      ['🙂','Hào phóng giả','Cho đi để thoả cái tôi hoặc vì thương hại.','fake','Boa thật to để người ta thấy mình "sang", hoặc cho tiền vì thấy tội.'],
+      ['😊','Hào phóng thật','Chi vô tư, trân trọng người nhận như người lao động chân chính.','good','Trả tiền bác xe ôm, nói "Cảm ơn bác" và mỉm cười, không tiếc.'],
     ], 'Tiền chi ra không biến mất — nó đang đi nuôi người khác. Xót ruột lúc trả tiền = tự đóng van thu nhập của mình.'),
     scale('Khi thấy NGƯỜI KHÁC chi tiền, bạn thấy gì?', [
-      ['😣','Phán xét','"Bày đặt khoe", "phung phí quá".','bad'],
-      ['😐','Thờ ơ','"Tiền của họ, mặc họ" — tự cắt kết nối với sự thịnh vượng.','mid'],
-      ['🙂','Khen giả','Miệng khen "đẳng cấp", lòng tủi thân so sánh.','fake'],
-      ['😊','Vui thật','Thấy dòng tiền đang nuôi sống bao nhiêu người.','good'],
+      ['😣','Phán xét','"Bày đặt khoe", "phung phí quá".','bad','Thấy bạn mua túi 20 triệu: "Điên à, phí tiền".'],
+      ['😐','Thờ ơ','"Tiền của họ, mặc họ" — tự cắt kết nối với sự thịnh vượng.','mid','Thấy bạn đi du lịch sang chảnh: "Kệ họ" rồi lướt qua.'],
+      ['🙂','Khen giả','Miệng khen "đẳng cấp", lòng tủi thân so sánh.','fake','Comment "Đẳng cấp quá!" rồi thở dài, nhìn lại ví mình.'],
+      ['😊','Vui thật','Thấy dòng tiền đang nuôi sống bao nhiêu người.','good','Thấy bạn mua túi, nghĩ: "Tiền này nuôi cả người bán, người may, người giao hàng".'],
     ], 'Chỉ cần thật lòng vui khi thấy tiền luân chuyển — bạn thành "nam châm" hút thêm Dòng Tiền Bình An.'),
   ];
   const anchors = {
-    than_tam_ban_the:'Chuộc lại sự tự do: ngủ ngon, hết ám ảnh con số.',
-    coi_nguon_sinh_thanh:'Để bố mẹ an tâm, ngủ ngon — đừng đợi "đủ giàu" mới báo hiếu.',
-    ban_doi_moi_quan_he:'Cả nhà cùng nhìn một hướng — không đổ lỗi, không phán xét.',
-    tai_chinh_tam_thuc:'Biết ơn người cho vay, giữ đúng cam kết dù chưa đủ tiền.',
-    thuan_phap_nhan_qua:'Nợ chỉ là điểm trũng tạm thời, không phải bản án.',
+    than_tam_ban_the:['Chuộc lại sự tự do: ngủ ngon, hết ám ảnh con số.','"Trả hết thẻ 30 triệu để hết giật mình lúc nửa đêm."'],
+    coi_nguon_sinh_thanh:['Để bố mẹ an tâm, ngủ ngon — đừng đợi "đủ giàu" mới báo hiếu.','"Dành 50 triệu để bố mẹ không còn phải lo cho mình."'],
+    ban_doi_moi_quan_he:['Cả nhà cùng nhìn một hướng — không đổ lỗi, không phán xét.','"Hai vợ chồng cùng trả nốt 100 triệu nợ trong 1 năm."'],
+    tai_chinh_tam_thuc:['Biết ơn người cho vay, giữ đúng cam kết dù chưa đủ tiền.','"Trả ngân hàng đúng hạn 12 tháng liền."'],
+    thuan_phap_nhan_qua:['Nợ chỉ là điểm trũng tạm thời, không phải bản án.','"Vẫn để dành 500k/tháng dù đang khó — vì biết rồi sẽ qua."'],
+  };
+  const pillarEx = {
+    than_tam_ban_the:'Mất ngủ vì lo tiền → sáng mệt, làm việc kém, càng khó kiếm tiền.',
+    coi_nguon_sinh_thanh:'Gửi bố mẹ 1 triệu mỗi tháng hoặc gọi hỏi thăm — dù chưa giàu.',
+    ban_doi_moi_quan_he:'Vợ chồng ngồi lại bàn chi tiêu thay vì cãi nhau mỗi khi nhắc tới tiền.',
+    tai_chinh_tam_thuc:'Đều đặn để dành, trả nợ đúng hẹn, không né tin nhắn nhắc nợ.',
+    thuan_phap_nhan_qua:'Tháng này hụt tiền: nghĩ "rồi sẽ qua" thay vì "mình thất bại".',
   };
   const resShort = {
-    hoai_nghi:'Đầu tính "lấy đâu ra?" — dễ bỏ cuộc trước khi thử.',
-    co_the:'Buồn ngủ, mệt, ốm vặt — cơ thể đang hoảng, không phải bạn yếu.',
-    tui_than:'"Sao đời mình khổ vậy" — cảm xúc thật, chỉ cần nhận ra nó.',
-    so_hai:'Hiện hình chủ nợ, cảm giác nhục — đang chạy trốn, chưa hướng tới.',
+    hoai_nghi:['Đầu tính "lấy đâu ra?" — dễ bỏ cuộc trước khi thử.','Viết "Để dành 10 triệu/tháng", đầu nghĩ ngay: lương 12 triệu, lấy đâu ra?'],
+    co_the:['Buồn ngủ, mệt, ốm vặt — cơ thể đang hoảng, không phải bạn yếu.','Viết mục tiêu xong tự nhiên buồn ngủ, đau đầu.'],
+    tui_than:['"Sao đời mình khổ vậy" — cảm xúc thật, chỉ cần nhận ra nó.','"Người ta 30 tuổi đã có nhà, còn mình thì…"'],
+    so_hai:['Hiện hình chủ nợ, cảm giác nhục — đang chạy trốn, chưa hướng tới.','Nghĩ tới trả nợ là hiện mặt chủ nợ, chỉ muốn tắt app.'],
   };
   return [
     { ico:'💚', gist:'Tiền mang theo cảm xúc của bạn.', cards:[
-      { ico:'💚', head:'Dòng Tiền Bình An', text:'Kiếm hoặc chi trong biết ơn, hoan hỷ → sinh sôi.', tone:'good' },
-      { ico:'😰', head:'Dòng Tiền Sợ Hãi', text:'Kiếm hoặc chi trong lo âu, xót xa → tạo thêm Nút Chặn.', tone:'bad' },
-      { ico:'🪞', head:'Tiền tự nó trung tính', text:'Nó chỉ phản chiếu cảm xúc của bạn lúc nó đi qua.', tone:'mid' },
+      { ico:'💚', head:'Dòng Tiền Bình An', text:'Kiếm hoặc chi trong biết ơn, hoan hỷ → sinh sôi.', tone:'good', ex:'Bán được hàng, bạn vui và gửi thêm quà cảm ơn khách.' },
+      { ico:'😰', head:'Dòng Tiền Sợ Hãi', text:'Kiếm hoặc chi trong lo âu, xót xa → tạo thêm Nút Chặn.', tone:'bad', ex:'Vay nóng trả gấp: tay run lúc nhận tiền, tiêu cũng xót.' },
+      { ico:'🪞', head:'Tiền tự nó trung tính', text:'Nó chỉ phản chiếu cảm xúc của bạn lúc nó đi qua.', tone:'mid', ex:'Cùng 10 triệu lương: người biết ơn thấy "đủ dùng", người lo âu thấy "thiếu".' },
     ], tip:'Vì vậy mỗi lần ghi chép, app hỏi: "Bạn đang cảm nhận gì?"' },
-    { ico:'🧘', gist:'5 phần đời mà tiền chạm tới.', cards: HOUSES.map(h=>{ const [ico,head] = split(h.label); return { ico, head, text:h.desc.split(' — ')[0]+'.', tone:'mid' }; }),
+    { ico:'🧘', gist:'5 phần đời mà tiền chạm tới.', cards: HOUSES.map(h=>{ const [ico,head] = split(h.label); return { ico, head, text:h.desc.split(' — ')[0]+'.', tone:'mid', ex:pillarEx[h.key] }; }),
       tip:'Gắn mục tiêu vào 1 trụ → mục tiêu có ý nghĩa thật, không chỉ là con số khô khan.' },
-    { ico:'🎯', gist:'Trả nợ để chuộc lại điều quan trọng với bạn.', cards: HOUSES.map(h=>{ const [ico,head] = split(h.label); return { ico, head, text:anchors[h.key]||'', tone:'mid' }; }), tip:'' },
+    { ico:'🎯', gist:'Trả nợ để chuộc lại điều quan trọng với bạn.', cards: HOUSES.map(h=>{ const [ico,head] = split(h.label); const a = anchors[h.key]||['','']; return { ico, head, text:a[0], tone:'mid', ex:'Mục tiêu mẫu: '+a[1] }; }), tip:'' },
     { ico:'☢️', gist:'Cùng là nợ, nhưng bên trong khác hẳn.', cards:[
-      { ico:'🔴', head:'Nợ Hoảng Loạn', text:'Vay vì sợ, vì sĩ diện, tín dụng đen → mất ngủ, nợ chồng nợ.', tone:'bad' },
-      { ico:'🟢', head:'Nợ Kiến Tạo', text:'Vay chính thống, để tạo giá trị, có kế hoạch trả → bình an.', tone:'good' },
-      { ico:'✅', head:'Nợ Kiến Tạo cần đủ CẢ 3', text:'① Nguồn chính thống\n② Tạo giá trị thật\n③ Có kế hoạch trả\nThiếu 1 là rơi về Hoảng Loạn.', tone:'mid' },
+      { ico:'🔴', head:'Nợ Hoảng Loạn', text:'Vay vì sợ, vì sĩ diện, tín dụng đen → mất ngủ, nợ chồng nợ.', tone:'bad', ex:'Vay app nóng 10 triệu lãi 20%/tháng để trả thẻ tín dụng.' },
+      { ico:'🟢', head:'Nợ Kiến Tạo', text:'Vay chính thống, để tạo giá trị, có kế hoạch trả → bình an.', tone:'good', ex:'Vay ngân hàng mua nhà, đã tính trước thu nhập để trả dần mỗi tháng.' },
+      { ico:'✅', head:'Nợ Kiến Tạo cần đủ CẢ 3', text:'① Nguồn chính thống\n② Tạo giá trị thật\n③ Có kế hoạch trả\nThiếu 1 là rơi về Hoảng Loạn.', tone:'mid', ex:'Vay ngân hàng (①) học nghề nâng thu nhập (②), trả 2 triệu/tháng (③).' },
     ], tip:'Nợ Hoảng Loạn xử lý TRƯỚC, bất kể lãi cao hay thấp.' },
     ...nutChan,
-    { ico:'🌪️', gist:'Vừa đặt mục tiêu xong, trong lòng có tiếng gì?', cards: RESISTANCE_PATTERNS.map(r=>{ const [ico,head] = split(r.t); return { ico, head, text:resShort[r.key]||'', tone:'mid' }; }),
-      tip:'Nhận ra Tiếng Lòng KHÔNG có nghĩa là thất bại. Rắc rối xảy ra sau khi đặt mục tiêu chỉ là bài thử quyết tâm — ghi vào Nhật Ký Rắc Rối.' },
+    { ico:'🌪️', gist:'Vừa đặt mục tiêu xong, trong lòng có tiếng gì?', cards: [
+      ...RESISTANCE_PATTERNS.map(r=>{ const [ico,head] = split(r.t); const x = resShort[r.key]||['','']; return { ico, head, text:x[0], tone:'mid', ex:x[1] }; }),
+      { ico:'🤩', head:'Hào hứng', text:'Năng lượng tốt — chốt luôn việc đầu tiên để giữ lửa.', tone:'good', ex:'"Tuyệt! Tuần này mình bắt đầu ghi chép đầy đủ."' },
+      { ico:'😌', head:'Nhẹ nhõm', text:'Viết ra rồi thấy có hướng đi, bớt mông lung.', tone:'good', ex:'"Có con số rõ ràng rồi, đỡ lo hơn hẳn."' },
+      { ico:'💪', head:'Tự tin', text:'Tin mình làm được — vẫn nên chia nhỏ để chắc ăn.', tone:'good', ex:'"Mình làm được, chia ra từng tuần là xong."' },
+      { ico:'🙏', head:'Biết ơn', text:'Biết ơn vì có cơ hội và người đồng hành.', tone:'good', ex:'"Cảm ơn vì mình còn đủ sức để cố gắng."' },
+    ], tip:'Tiếng Lòng nặng hay nhẹ đều được ghi nhận. Rắc rối xảy ra sau khi đặt mục tiêu chỉ là bài thử quyết tâm — ghi vào Nhật Ký Rắc Rối.' },
   ];
 }
 const TONE = {
@@ -202,7 +215,8 @@ function readingHtml(sec, v, name){
       ${v.cards.map(c=>`<div style="${TONE[c.tone]||TONE.mid}border-radius:18px;padding:14px 14px;display:flex;gap:12px;align-items:flex-start;">
         <div style="font-size:34px;line-height:1;flex-shrink:0;">${c.ico}</div>
         <div style="min-width:0;"><div style="font-size:17px;font-weight:800;line-height:1.3;">${esc(c.head)}${c.tone==='good'&&v.ico==='🚦'?' <span style="color:var(--accent);">✓ mở thông</span>':''}</div>
-        <div style="font-size:16px;line-height:1.5;margin-top:3px;color:var(--ink);white-space:pre-line;">${esc(c.text)}</div></div>
+        <div style="font-size:16px;line-height:1.5;margin-top:3px;color:var(--ink);white-space:pre-line;">${esc(c.text)}</div>
+        ${c.ex?`<div style="font-size:15.5px;line-height:1.45;margin-top:8px;padding:8px 10px;background:rgba(255,255,255,.7);border-radius:12px;color:var(--ink-soft);">📌 <b>Ví dụ:</b> ${esc(c.ex)}</div>`:''}</div>
       </div>`).join('')}
     </div>
     ${v.tip?`<div style="background:#16201c;color:#fff;border-radius:20px;padding:16px;margin-top:14px;font-size:17px;line-height:1.5;font-weight:600;">💡 ${esc(v.tip)}</div>`:''}

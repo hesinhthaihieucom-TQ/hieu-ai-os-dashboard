@@ -154,7 +154,7 @@ function render(container, ctx){
       state.pushSubscribed = true;
       state.pushChecked = true;
     } catch(e){
-      state.pushError = e.message || 'Không bật được thông báo — thử lại giúp mình.';
+      state.pushError = pushErrorMessage(e);
     }
     state.pushBusy = false; draw();
   }

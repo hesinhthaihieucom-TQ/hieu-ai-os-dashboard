@@ -425,7 +425,7 @@ function render(container, ctx){
     // không có lịch sử gì để tính (bootDashboard() không chạy) nên tắt sẵn loading, khỏi treo spinner.
     dashboardLoading: !isGuest,
     monthIncome: 0, monthExpense: 0, netWorth: null, netWorthMonth: null, tichLuy: null, totalDebt: 0,
-    upcomingDebts: [], karmaAxes: [], activeBeliefsCount: 0, selectedPillarKey: null,
+    upcomingDebts: [], karmaAxes: [], activeBeliefsCount: 0, selectedPillarKey: null, openPillar: null,
     // Tab "Theo Dõi Kết Quả" — 1 TAB của trang này, KHÔNG phải route riêng (2026-08-25, góp ý Quỳnh:
     // "là 1 mục của chấm điểm nghiệp chứ không phải trang mới ẩn trong sidebar"). Load lười (chỉ query
     // khi bấm sang tab lần đầu) để không tốn query nếu người dùng không bao giờ xem lịch sử.
@@ -782,159 +782,149 @@ function render(container, ctx){
     `;
   }
 
+  // Tên ngắn + màu của 5 Trụ (màn kết quả/trang chính chỉ cần 1-2 chữ, tên đầy đủ nằm trong HOUSES.label)
+  const PILLAR_SHORT = { than_tam_ban_the:['🧘','Thân Tâm'], coi_nguon_sinh_thanh:['🙏','Cội Nguồn'], ban_doi_moi_quan_he:['💞','Bạn Đời'], tai_chinh_tam_thuc:['💰','Tài Chính'], thuan_phap_nhan_qua:['☯️','Thuận Pháp'] };
+  const TIER_COLOR = { cao:'var(--accent)', trungBinh:'var(--gold)', thap:'var(--danger)' };
+  function tileHtml(ic, val, label, color){
+    return `<div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 4px;text-align:center;box-shadow:var(--shadow-card);min-width:0;">
+      <div style="font-size:26px;line-height:1;">${ic}</div>
+      <div style="font-size:18px;font-weight:900;margin-top:6px;${color?`color:${color};`:''}white-space:nowrap;">${val}</div>
+      <div style="font-size:15px;color:var(--ink-soft);margin-top:2px;line-height:1.2;">${label}</div>
+    </div>`;
+  }
+  function pillarBarsHtml(canSeeFullAnalysis){
+    return `<div style="display:flex;flex-direction:column;gap:8px;">
+      ${HOUSES.map(h=>{
+        // Điểm LUÔN lấy từ state.karmaAxes — cùng số với radar (đăng nhập) hoặc computeGuestKarmaAxes() (khách).
+        const axis = state.karmaAxes.find(a=>a.key===h.key);
+        const score = axis ? axis.value : 50;
+        const tier = pillarTier(score);
+        const [ic, nm] = PILLAR_SHORT[h.key] || ['•', h.label];
+        const open = state.openPillar === h.key;
+        return `<div style="background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--shadow-card);">
+          <div data-pillar-open="${h.key}" style="display:flex;align-items:center;gap:10px;cursor:pointer;">
+            <span style="font-size:28px;">${ic}</span>
+            <div style="flex:1;min-width:0;">
+              <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;"><span>${nm}</span><span style="color:${TIER_COLOR[tier]};">${score}</span></div>
+              <div style="height:10px;border-radius:5px;background:var(--line);margin-top:6px;overflow:hidden;"><div style="width:${score}%;height:100%;background:${TIER_COLOR[tier]};border-radius:5px;"></div></div>
+            </div>
+            <span style="color:var(--ink-soft);font-size:16px;">${open?'▴':'▾'}</span>
+          </div>
+          ${open ? `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:16px;line-height:1.6;">
+            <div style="color:var(--ink-soft);margin-bottom:6px;">${esc(h.label)} ${tierBadgeHtml(tier)}</div>
+            ${canSeeFullAnalysis
+              ? `${esc(PILLAR_ANALYSIS[h.key][tier])}<div style="margin-top:8px;"><b>💡 Cách nâng điểm:</b> ${esc(PILLAR_IMPROVE_TIPS[h.key])}</div>`
+              : `<div>🔒 Nâng cấp để xem vì sao trụ này ở mức ${score} và cách nâng lên.</div>`}
+          </div>` : ''}
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
   function resultHtml(){
     const r = state.result;
     // Chỉ TRẢ PHÍ mới xem được phần giải thích Ý NGHĨA từng Trụ + "Cách nâng điểm" + Bản Giải Phẫu
-    // Chi Tiết (2026-09-01, góp ý Quỳnh: "cho xem 1 ít thông tin xong có câu bảo xem chi tiết/hiểu
-    // phương thức chuyển hoá thì phải nâng cấp" — vì bản trước hiện ĐỦ hết miễn phí nên không ai thấy
-    // cần nâng cấp). Điểm số từng Trụ (không kèm giải thích) vẫn hiện FREE cho tất cả — đủ để tạo tò
-    // mò/thấy vấn đề, đúng nguyên tắc "cho xem vấn đề, bán giải pháp".
+    // Chi Tiết (2026-09-01, góp ý Quỳnh: bản trước hiện ĐỦ hết miễn phí nên không ai thấy cần nâng
+    // cấp). Điểm số từng Trụ vẫn hiện FREE cho tất cả — đủ để tạo tò mò, đúng nguyên tắc "cho xem
+    // vấn đề, bán giải pháp". Từ 06/12/2026 màn này dựng lại ít chữ nhiều hình (góp ý Quỳnh: dài dòng, bố cục chưa ổn).
     const canSeeFullAnalysis = !isGuest && hasActiveAccess();
+    const verdict = r.vibeScore==null ? '' : r.vibeScore>=80 ? '🌟 Dòng tiền đang mở thông' : r.vibeScore>=50 ? '🌗 Đang ở giữa — còn vài nút chặn cần gỡ' : '🔒 Nhiều nút chặn đang giữ dòng tiền';
     return `
-      <div class="section">
-        <h3>🧭 Bức tranh tài chính của bạn</h3>
-        <div class="source-grid">
-          <div class="source-card"><div class="ic" style="font-size:17px;color:${r.cashFlow>=0?'var(--accent)':'var(--danger)'};">${r.cashFlow>=0?'+':''}${r.cashFlow.toLocaleString('vi-VN')}tr</div><div class="label">Dòng tiền/tháng</div></div>
-          <div class="source-card"><div class="ic" style="font-size:17px;">${r.savingsRate}%</div><div class="label">Tỷ lệ tích lũy</div></div>
-          <div class="source-card"><div class="ic" style="font-size:17px;">${r.efMonths==null?'—':r.efMonths+' tháng'}</div><div class="label">Dự phòng</div></div>
-          <div class="source-card"><div class="ic" style="font-size:17px;color:${r.netWorth>=0?'var(--accent)':'var(--danger)'};">${r.netWorth.toLocaleString('vi-VN')}tr</div><div class="label">Tài sản ròng</div></div>
-          <div class="source-card"><div class="ic" style="font-size:17px;color:${r.dti>=36?'var(--danger)':'var(--ink)'};">${r.dti}%</div><div class="label">Áp lực trả nợ</div></div>
-          <div class="source-card"><div class="ic" style="font-size:17px;">${r.passivePct}%</div><div class="label">Thu nhập tự động</div></div>
-        </div>
-        <div class="hint-box" style="margin-top:14px;">${esc(r.note)}</div>
+      ${r.vibeScore!=null ? `
+        <div style="background:linear-gradient(135deg,var(--accent),#1f4f45);color:#fff;border-radius:24px;padding:22px 16px;text-align:center;margin-bottom:14px;">
+          <div style="font-size:16px;font-weight:700;opacity:.85;">🔥 Điểm Nghiệp Tiền</div>
+          <div style="font-size:64px;font-weight:900;line-height:1.1;margin-top:4px;">${r.vibeScore}<span style="font-size:22px;opacity:.7;">/100</span></div>
+          <div style="font-size:17px;font-weight:700;margin-top:6px;line-height:1.4;">${verdict}</div>
+        </div>` : ''}
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+        ${tileHtml('💵', (r.cashFlow>=0?'+':'')+r.cashFlow.toLocaleString('vi-VN')+'tr', 'Dòng tiền', r.cashFlow>=0?'var(--accent)':'var(--danger)')}
+        ${tileHtml('🏦', r.savingsRate+'%', 'Tích lũy')}
+        ${tileHtml('🛟', r.efMonths==null?'—':r.efMonths+' th', 'Dự phòng')}
+        ${tileHtml('💎', r.netWorth.toLocaleString('vi-VN')+'tr', 'Tài sản ròng', r.netWorth>=0?'var(--accent)':'var(--danger)')}
+        ${tileHtml('⚖️', r.dti+'%', 'Áp lực nợ', r.dti>=36?'var(--danger)':'')}
+        ${tileHtml('🌱', r.passivePct+'%', 'Thu tự động')}
       </div>
+      <details style="margin-bottom:14px;"><summary style="cursor:pointer;font-size:16px;font-weight:800;color:var(--accent);padding:6px 0;">💬 Nhận xét</summary><div class="hint-box" style="margin-top:6px;">${esc(r.note)}</div></details>
 
       ${r.vibeScore!=null ? `
-        <div class="section">
-          <h3>🔥 Điểm Nghiệp Tiền của bạn</h3>
-          <div style="text-align:center;padding:12px 0;">
-            <div style="font-family:'Be Vietnam Pro',sans-serif;font-size:40px;font-weight:700;color:var(--accent);">${r.vibeScore}<span style="font-size:19px;color:var(--ink-soft);">/100</span></div>
-          </div>
-          ${r.weakestArea ? `
-            <div class="hint-box">Khâu đang yếu nhất hiện tại: <b>${esc(WEAKEST_AREA_INFO[r.weakestArea].label)}</b> — ${esc(WEAKEST_AREA_INFO[r.weakestArea].explain)}</div>
-            ${!isGuest ? `
-              <div class="btn-row" style="justify-content:flex-start;margin-top:10px;">
-                <span class="btn-ghost btn btn-sm" data-tangthuc-area="${r.weakestArea}">🌱 Lưu hạt giống này vào Hạt Giống Phước - Nghiệp →</span>
-              </div>
-            ` : ''}
-          ` : ''}
-          ${!isGuest ? `<div class="hint-box" style="margin-top:10px;">🌀 Đã dùng câu trả lời ở trên để điền sẵn 1 số tự đánh giá tuần này ở <a href="#tong-ket-tuan" style="color:var(--accent);font-weight:600;">Tổng Kết Tuần →</a> (chỗ nào bạn chưa tự chấm) — nhờ vậy Điểm Nghiệp ngay phía trên ↑ có dữ liệu thật ở cả 5 Trụ Cột ngay từ bây giờ.</div>` : ''}
-        </div>
+        ${r.weakestArea ? `
+          <div style="background:var(--danger-soft);border-left:6px solid var(--danger);border-radius:18px;padding:14px;margin-bottom:14px;">
+            <div style="font-size:17px;font-weight:800;">⚠️ Khâu yếu nhất: ${esc(WEAKEST_AREA_INFO[r.weakestArea].label)}</div>
+            <details style="margin-top:6px;"><summary style="cursor:pointer;font-size:16px;color:var(--accent);font-weight:700;">Vì sao?</summary><div style="font-size:16px;line-height:1.6;margin-top:6px;">${esc(WEAKEST_AREA_INFO[r.weakestArea].explain)}</div></details>
+            ${!isGuest ? `<button class="btn btn-full" style="margin:10px 0 0;" data-tangthuc-area="${r.weakestArea}">🌱 Lưu vào Hạt Giống</button>` : ''}
+          </div>` : ''}
 
-        <div class="section">
-          <h3>🌿 Soi theo 5 Trụ Cột Năng Lượng</h3>
-          <p style="font-size:16px;color:var(--ink-soft);margin-bottom:12px;">Không chỉ 1 điểm số — đây là cách câu trả lời của bạn đang tác động tới TỪNG trụ trong 5 Trụ Cột Năng Lượng Bản Thể ở Điểm Nghiệp phía trên ↑.</p>
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            ${HOUSES.map(h=>{
-              // Điểm ở đây LUÔN lấy từ state.karmaAxes — đúng số đang hiện trên radar Điểm Nghiệp phía
-              // trên ↑ khi đã đăng nhập (từ bootDashboard(), có lịch sử thật); còn KHÁCH thì lấy từ
-              // computeGuestKarmaAxes() — chỉ dựa 10 câu Vibe Check vừa trả lời, không cần lịch sử gì
-              // (2026-08-26, góp ý Quỳnh: "bài kiểm tra chưa hiện bản phân tích cho người ta").
-              const axis = state.karmaAxes.find(a=>a.key===h.key);
-              const score = axis ? axis.value : 50;
-              const tier = pillarTier(score);
-              return `
-                <div class="hint-box" style="text-align:left;">
-                  <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:5px;">
-                    <span style="font-family:'Be Vietnam Pro',sans-serif;font-weight:700;font-size:19px;color:var(--accent);">${score}<span style="font-size:14.5px;font-weight:600;color:var(--ink-soft);">/100</span></span>
-                    <span style="font-weight:700;font-size:15px;">${esc(h.label)}${tierBadgeHtml(tier)}</span>
-                  </div>
-                  ${canSeeFullAnalysis ? `
-                    <div style="font-size:16px;line-height:1.65;">${esc(PILLAR_ANALYSIS[h.key][tier])}</div>
-                    <div style="font-size:16px;line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);"><b>💡 Cách nâng điểm:</b> ${esc(PILLAR_IMPROVE_TIPS[h.key])}</div>
-                  ` : ''}
-                </div>
-              `;
-            }).join('')}
-          </div>
-          ${canSeeFullAnalysis ? (()=>{
-            // Bản giải phẫu đầy đủ CHỈ hiện cho ĐÚNG 1 trụ thấp điểm nhất theo state.karmaAxes (cùng
-            // nguồn số liệu với khối ở trên và với radar) — xem comment ở PILLAR_DEEP_ANALYSIS phía
-            // trên vì sao chỉ chọn 1 trụ (khớp hành vi tài liệu gốc, tránh dàn trải 5 bài dài như nhau).
-            if(state.karmaAxes.length === 0) return '';
-            const weakest = state.karmaAxes.reduce((worst,cur)=> cur.value < worst.value ? cur : worst);
-            const weakestHouse = HOUSES.find(h=>h.key===weakest.key);
-            return deepAnalysisHtml(weakest.key, weakestHouse.label);
-          })() : ''}
-        </div>
+        <div style="font-size:19px;font-weight:900;margin:6px 0 10px;">🌿 5 Trụ Cột <span style="font-size:15px;font-weight:600;color:var(--ink-soft);">· chạm để mở</span></div>
+        ${pillarBarsHtml(canSeeFullAnalysis)}
+
+        ${canSeeFullAnalysis && state.karmaAxes.length>0 ? (()=>{
+          // Bản giải phẫu đầy đủ CHỈ cho ĐÚNG 1 trụ thấp điểm nhất theo state.karmaAxes (tránh dàn trải 5 bài dài như nhau).
+          const weakest = state.karmaAxes.reduce((worst,cur)=> cur.value < worst.value ? cur : worst);
+          const weakestHouse = HOUSES.find(h=>h.key===weakest.key);
+          return `<details style="margin-top:14px;"><summary style="cursor:pointer;font-size:17px;font-weight:800;color:var(--accent);padding:8px 0;">🔬 Giải phẫu trụ yếu nhất</summary>${deepAnalysisHtml(weakest.key, weakestHouse.label)}</details>`;
+        })() : ''}
 
         ${!canSeeFullAnalysis ? `
-        <div class="card" style="margin-bottom:20px;background:var(--accent-soft);border-color:var(--accent);">
-          <div style="font-weight:700;font-size:17px;margin-bottom:8px;">🔒 Hiểu rõ vì sao và cách chuyển hoá</div>
-          <div style="font-size:15px;line-height:1.6;margin-bottom:14px;">Bạn vừa thấy ĐIỂM — nhưng chưa thấy VÌ SAO mỗi Trụ Cột lại ở mức đó và cách nâng lên thế nào.${isGuest?' Đăng ký miễn phí (30 giây) để lưu lại kết quả này':' Mở khoá TRỌN ĐỜI'} để xem đủ ý nghĩa từng Trụ, Bản Giải Phẫu Chi Tiết cho khâu yếu nhất, cùng Hạt Giống Phước - Nghiệp, Mục Tiêu & Cam Kết, Tổng Kết Tuần/Tháng, Quản Lý Nợ để bắt đầu chuyển hoá thật.</div>
-          ${isGuest
-            ? `<button class="btn btn-full" id="tc-guest-save-cta">Lưu kết quả — Đăng ký miễn phí →</button>`
-            : `${tcPriceAnchorHtml(ctx.profile)}<button class="btn btn-full" style="margin-top:14px;" data-goto="nang-cap">Nâng Cấp Ngay →</button>`}
-        </div>
-        ` : `
-        <div class="section">
-          <div class="btn-row" style="justify-content:flex-start;">
-            ${state.historySaved
-              ? `<span class="btn-ghost btn btn-sm" data-tc-tab="theo-doi" style="cursor:pointer;">✅ Đã lưu — xem 📈 Theo Dõi Kết Quả →</span>`
-              : `<span class="btn btn-sm" data-save-karma="1">${state.savingHistory?'Đang lưu…':'💾 Lưu kết quả này'}</span>`}
+          <div class="card" style="margin:14px 0;background:var(--accent-soft);border-color:var(--accent);text-align:center;">
+            <div style="font-size:32px;">🔒</div>
+            <div style="font-weight:800;font-size:18px;margin:4px 0 12px;">Xem VÌ SAO & cách nâng điểm</div>
+            ${isGuest
+              ? `<button class="btn btn-full" id="tc-guest-save-cta">Lưu kết quả — Đăng ký miễn phí →</button>`
+              : `${tcPriceAnchorHtml(ctx.profile)}<button class="btn btn-full" style="margin-top:14px;" data-goto="nang-cap">Nâng Cấp Ngay →</button>`}
           </div>
-          <div class="hint-box" style="margin-top:10px;">Bấm "💾 Lưu kết quả này" để ghi lại đúng bức tranh + toàn bộ phân tích 5 Trụ Cột ở trên ↑ thành 1 mốc — xem lại theo thời gian ở tab <span data-tc-tab="theo-doi" style="color:var(--accent);font-weight:600;cursor:pointer;">📈 Theo Dõi Kết Quả →</span>.</div>
-        </div>
+        ` : `
+          <div style="margin-top:14px;">
+            ${state.historySaved
+              ? `<span class="btn-ghost btn btn-full" data-tc-tab="theo-doi" style="text-align:center;">✅ Đã lưu — xem 📈 Theo Dõi →</span>`
+              : `<span class="btn btn-full" data-save-karma="1" style="text-align:center;">${state.savingHistory?'Đang lưu…':'💾 Lưu kết quả này'}</span>`}
+          </div>
         `}
       ` : ''}
 
-      <div class="section">
-        <div class="btn-row" style="justify-content:flex-start;">
-          ${!isGuest ? `
-            <span class="btn btn-sm" data-goto="trang-chu">Về Trang chủ →</span>
-            <span class="btn-ghost btn btn-sm" data-goto="quan-ly-no">Xem Quản Lý Nợ →</span>
-          ` : ''}
-        </div>
-      </div>
+      ${!isGuest ? `
+        <div class="step-tiles two" style="margin-top:14px;">
+          <div class="step-tile v" data-goto="trang-chu"><i>🏠</i><span>Trang chủ</span></div>
+          <div class="step-tile v" data-goto="quan-ly-no"><i>💳</i><span>Quản Lý Nợ</span></div>
+        </div>` : ''}
     `;
   }
 
   function dashboardHtml(){
+    const selHouse = HOUSES.find(h=>h.key===state.selectedPillarKey);
+    const selAxis = state.karmaAxes.find(a=>a.key===state.selectedPillarKey);
     return `
-      <div class="card" style="margin-bottom:20px;">
-        <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:16px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;text-align:center;">${glossaryWrap('Điểm Nghiệp', 'karma_score')}</h3>
+      <div class="card" style="margin-bottom:14px;">
+        <h3 style="font-size:16px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;text-align:center;">${glossaryWrap('Điểm Nghiệp', 'karma_score')}</h3>
         ${radarChartHtml(state.karmaAxes)}
-        <div class="hint-box" id="tc-pillar-explain" style="margin-top:6px;">${
-          state.selectedPillarKey
-            ? `<b>${esc((HOUSES.find(h=>h.key===state.selectedPillarKey)||{}).label||'')}: ${(state.karmaAxes.find(a=>a.key===state.selectedPillarKey)||{}).value ?? '—'}/100</b> — ${esc((HOUSES.find(h=>h.key===state.selectedPillarKey)||{}).desc||'')}`
-            : 'Điểm từng trụ đã hiện ngay dưới tên ở trên — bấm vào tên 1 Trụ Cột để xem trụ đó là gì.'
+        <div class="hint-box" id="tc-pillar-explain" style="margin-top:6px;font-size:16px;">${
+          selHouse ? `<b>${esc(selHouse.label)}: ${selAxis ? selAxis.value : '—'}/100</b> — ${esc(selHouse.desc)}` : '👆 Chạm tên một trụ để xem trụ đó là gì.'
         }</div>
-        ${state.activeBeliefsCount>0 ? `<div class="hint-box" style="margin-top:6px;">🌱 Bạn còn <b>${state.activeBeliefsCount}</b> hạt giống cũ chưa chuyển hoá — đang kéo nhẹ Trụ Tài Chính Tâm Thức (và lan sang cả 4 trụ còn lại) xuống. <a href="#tang-thuc" style="color:var(--accent);font-weight:600;">Xem Hạt Giống Phước - Nghiệp →</a></div>` : ''}
+        ${state.activeBeliefsCount>0 ? `<div style="margin-top:8px;font-size:16px;">🌱 <b>${state.activeBeliefsCount}</b> hạt giống cũ chưa chuyển hoá — <a href="#tang-thuc" style="color:var(--accent);font-weight:700;">xem →</a></div>` : ''}
       </div>
 
-      <div class="source-grid" style="margin-bottom:20px;">
-        <div class="source-card"><div class="ic" style="font-size:18px;color:var(--accent);">${state.monthIncome.toLocaleString('vi-VN')}đ</div><div class="label">Thu tháng này</div></div>
-        <div class="source-card"><div class="ic" style="font-size:18px;color:var(--danger);">${state.monthExpense.toLocaleString('vi-VN')}đ</div><div class="label">Chi tháng này</div></div>
-        <div class="source-card">
-          <div class="ic" style="font-size:18px;${state.netWorth==null?'':`color:${state.netWorth>=0?'var(--accent)':'var(--danger)'};`}">${state.netWorth==null?'Chưa có':state.netWorth.toLocaleString('vi-VN')+'đ'}</div>
-          <div class="label">Tài sản ròng${state.netWorthMonth?` (${esc(state.netWorthMonth)})`:''}</div>
-        </div>
-        <div class="source-card"><div class="ic" style="font-size:18px;${state.totalDebt>0?'color:var(--danger);':''}">${state.totalDebt.toLocaleString('vi-VN')}đ</div><div class="label">Tổng nợ hiện tại</div></div>
-        <div class="source-card"><div class="ic" style="font-size:18px;">${state.tichLuy==null?'Chưa có':state.tichLuy.toLocaleString('vi-VN')+'đ'}</div><div class="label">Tích lũy (<a href="#danh-muc" style="color:var(--accent);">xem →</a>)</div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;">
+        ${tileHtml('💰', fmtMoneyShort(state.monthIncome), 'Thu tháng này', 'var(--accent)')}
+        ${tileHtml('💸', fmtMoneyShort(state.monthExpense), 'Chi tháng này', 'var(--danger)')}
+        ${tileHtml('💎', state.netWorth==null?'—':fmtMoneyShort(state.netWorth), 'Tài sản ròng', state.netWorth==null?'':(state.netWorth>=0?'var(--accent)':'var(--danger)'))}
+        ${tileHtml('💳', fmtMoneyShort(state.totalDebt), 'Tổng nợ', state.totalDebt>0?'var(--danger)':'')}
+        ${tileHtml('🏦', state.tichLuy==null?'—':fmtMoneyShort(state.tichLuy), 'Tích lũy')}
       </div>
 
       ${state.upcomingDebts.length>0 ? `
-        <div class="card" style="margin-bottom:20px;border-color:var(--gold);">
-          <h3 style="font-family:'Be Vietnam Pro',sans-serif;font-size:16px;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">💛 Cơ hội thanh khoản tri ân sắp tới</h3>
+        <div style="background:var(--gold-soft);border-left:6px solid var(--gold);border-radius:18px;padding:14px;margin-bottom:14px;">
+          <div style="font-size:17px;font-weight:800;margin-bottom:6px;">💛 Sắp tới: thanh khoản tri ân</div>
           ${state.upcomingDebts.map(d=>{
             const timeLabel = d.daysUntil===0 ? 'Hôm nay' : d.daysUntil===1 ? 'Ngày mai' : `Còn ${d.daysUntil} ngày`;
-            return `
-            <div style="padding:6px 0;font-size:15px;line-height:1.6;">
-              <b>${timeLabel}</b> là cơ hội để bạn thanh khoản tri ân cho <b>${esc(d.creditor_name)}</b> — hãy gửi năng lượng biết ơn đến dòng chảy tài chính đang nâng đỡ bạn nhé.
-            </div>
-          `;}).join('')}
+            return `<div style="font-size:16px;line-height:1.5;padding:3px 0;"><b>${timeLabel}</b> · ${esc(d.creditor_name)}</div>`;
+          }).join('')}
         </div>
       ` : ''}
     `;
   }
 
   function tabsHtml(){
-    return `
-      <div class="chips" style="margin-bottom:18px;">
-        <div class="chip ${state.activeTab==='lam-bai'?'selected':''}" data-tc-tab="lam-bai">📝 Làm Bài & Kết Quả</div>
-        <div class="chip ${state.activeTab==='theo-doi'?'selected':''}" data-tc-tab="theo-doi">📈 Theo Dõi Kết Quả</div>
-      </div>
-    `;
+    return `<div class="seg"><div class="${state.activeTab==='lam-bai'?'on':''}" data-tc-tab="lam-bai">📝</div><div class="${state.activeTab==='theo-doi'?'on':''}" data-tc-tab="theo-doi">📈</div></div>`;
   }
 
   // Biểu đồ Điểm Nghiệp Tiền theo tháng — góp ý Quỳnh 2026-08-26: "sẽ có cái bảng tỷ lệ theo tháng
@@ -1120,6 +1110,9 @@ function render(container, ctx){
         if(state.activeTab === 'theo-doi') loadKarmaHistory();
         draw();
       };
+    });
+    container.querySelectorAll('[data-pillar-open]').forEach(el=>{
+      el.onclick = ()=>{ const k = el.getAttribute('data-pillar-open'); state.openPillar = state.openPillar===k ? null : k; draw(); };
     });
     const saveKarmaBtn = container.querySelector('[data-save-karma]');
     if(saveKarmaBtn) saveKarmaBtn.onclick = saveKarmaHistory;

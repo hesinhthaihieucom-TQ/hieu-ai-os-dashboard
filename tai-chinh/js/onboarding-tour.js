@@ -12,8 +12,7 @@ const STEPS = [
   { key:'thiet-lap-nhanh', text:'Làm bài này để điền sẵn Quỹ Khẩn Cấp/Nợ/Tài Sản ban đầu, đồng thời ra luôn Điểm Nghiệp Tiền và soi khâu tâm thức tiền đang yếu nhất.' },
   { key:'tang-thuc', text:'Ghi lại niềm tin cũ về tiền hình thành từ ký ức/tuổi thơ — gốc rễ sâu nhất đang nuôi các Nút Chặn Dòng Tiền bạn hay gặp.' },
   { key:'muc-tieu', text:'Đặt mục tiêu tháng này TRƯỚC khi ghi chép — không phải chuyện cuối tháng mới nghĩ tới.' },
-  { key:'tong-ket-tuan', text:'Cuối tuần quay lại đây xem tiền đi đâu nhiều nhất, tự đánh giá vài trục ngoài tài chính.' },
-  { key:'tong-ket-thang', text:'Cập nhật tài sản/tiêu sản mỗi tháng — Tài Sản Ròng là con số quan trọng nhất của cuốn sổ này.' },
+  { key:'tong-ket', text:'3 tab Tuần · Tháng · Năm: cuối tuần xem tiền đi đâu, mỗi tháng cập nhật Tài Sản Ròng, cuối năm nhìn lại cả hành trình.' },
   { key:'quan-ly-no', text:'Nhập từng khoản nợ để xem chiến lược Đà Thắng Nhỏ hay Diệt Lãi Cao nhanh hơn, tiết kiệm lãi hơn cho bạn.' },
 ];
 

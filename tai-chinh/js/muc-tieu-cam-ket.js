@@ -24,6 +24,15 @@ const TOUR_STEPS_HUB = [
 
 function hasAnyGoal(g){ return !!(Number(g.goal_income) || Number(g.goal_savings) || Number(g.goal_debt_reduction) || Number(g.goal_new_asset) || (g.goal_new_asset_type||'').trim()); }
 
+// Câu hỏi "Tiếng Lòng" (06/12/2026, Quỳnh: "nghe chưa hiểu, câu hỏi rõ hơn, thêm cả tiếng lòng vui vẻ"): hỏi cảm giác
+// NGAY SAU khi viết mục tiêu, mỗi lựa chọn là 1 câu người ta thật sự nghĩ trong đầu; 4 nặng lòng + 4 nhẹ lòng.
+const FEELINGS = [
+  ['hoai_nghi','🤔','Lấy đâu ra tiền?','heavy'], ['co_the','😴','Thấy mệt, buồn ngủ','heavy'],
+  ['tui_than','😔','Tủi thân, thấy khổ','heavy'], ['so_hai','😰','Sợ, muốn né tránh','heavy'],
+  ['hao_hung','🤩','Hào hứng, làm ngay!','light'], ['nhe_nhom','😌','Nhẹ nhõm','light'],
+  ['tu_tin','💪','Tin mình làm được','light'], ['biet_on','🙏','Biết ơn cơ hội này','light'],
+];
+
 function render(container, ctx){
   const month = new Date().toISOString().slice(0,7);
   const state = {
@@ -328,9 +337,9 @@ function render(container, ctx){
     }
     // reaction
     return stepShellHtml({ ...base,
-      body: `<div class="step-ico sm">💛</div><div class="step-q">Tiếng Lòng đang nói gì?</div>
-        <div class="step-tiles two" id="mt-resistance-chips">${RESISTANCE_PATTERNS.map(p=>{ const m = p.t.match(/^(\S+)\s(.*)$/); return `<div class="step-tile v ${state.selectedResistance===p.key?'selected':''}" data-resistance="${p.key}"><i>${m?m[1]:''}</i><span>${esc(m?m[2]:p.t)}</span></div>`; }).join('')}</div>
-        <textarea class="step-text" id="mt-reaction" rows="3" placeholder="VD: Nghe hay đấy nhưng không biết có làm được không...">${esc(state.goal_first_reaction)}</textarea>`,
+      body: `<div class="step-q" style="margin-top:0;">Vừa đặt mục tiêu xong, trong lòng bạn thấy sao?</div>
+        <div class="step-sub">Chạm 1 câu giống bạn nhất</div>
+        <div class="step-tiles two" id="mt-resistance-chips">${FEELINGS.map(([k,ic,t,tone])=>`<div class="step-tile v wrap ${state.selectedResistance===k?'selected':''}" data-resistance="${k}" style="${state.selectedResistance===k?'':`background:var(${tone==='light'?'--accent-soft':'--danger-soft'});`}padding:10px 6px;"><i>${ic}</i><span>${esc(t)}</span></div>`).join('')}</div>`,
       footer: `<button class="btn" id="mt-save-reaction" ${state.saving?'disabled':''}>${state.saving?'…':'✓ Xong'}</button>` });
   }
 
@@ -462,7 +471,11 @@ function render(container, ctx){
         };
       });
       container.querySelectorAll('[data-resistance]').forEach(el=>{
-        el.onclick = ()=>{ state.selectedResistance = el.getAttribute('data-resistance'); draw(); persistDraft(); };
+        el.onclick = ()=>{
+          const k = el.getAttribute('data-resistance'); state.selectedResistance = k;
+          const f = FEELINGS.find(x=>x[0]===k); if(f) state.goal_first_reaction = f[2]; // lưu đúng câu người dùng chọn (cột goal_first_reaction là text)
+          draw(); persistDraft();
+        };
       });
       const reactionEl = container.querySelector('#mt-reaction');
       if(reactionEl) reactionEl.oninput = (e)=>{ state.goal_first_reaction = e.target.value; persistDraft(); };

@@ -139,6 +139,17 @@ function urlBase64ToUint8Array(base64String){
   return outputArray;
 }
 
+// Lỗi "Registration failed - could not retrieve the public key" (Quỳnh gặp 06/12/2026 trên Chrome máy tính) KHÔNG phải lỗi
+// key VAPID (key đúng chuẩn 65 byte) — là Chrome không nối được dịch vụ đẩy thông báo của Google (FCM): mạng/VPN/tường lửa,
+// hoặc Chrome cần khởi động lại. Đổi sang câu tiếng Việt dặn cách thử thay vì hiện nguyên câu tiếng Anh khó hiểu.
+function pushErrorMessage(e){
+  const m = String((e && e.message) || '');
+  if(/public key|Registration failed|push service|AbortError/i.test(m + ' ' + ((e && e.name) || ''))){
+    return 'Chrome trên máy này chưa nối được dịch vụ thông báo của Google. Thử: tắt VPN/tiện ích chặn quảng cáo, đóng hẳn Chrome rồi mở lại — hoặc bật trên điện thoại (thêm app vào Màn hình chính rồi bật thông báo).';
+  }
+  return m || 'Không bật được thông báo — thử lại giúp mình.';
+}
+
 function fmtDate(d){
   const dt = (d instanceof Date) ? d : new Date(d);
   return dt.toLocaleDateString('vi-VN', { weekday:'short', day:'2-digit', month:'2-digit' });
@@ -667,6 +678,8 @@ const HOUSE_GOAL_ANCHOR = {
   tai_chinh_tam_thuc: 'Đây là trụ thịnh vượng bền vững — khai thông tắc nghẽn năng lượng thịnh vượng từ sâu bên trong. Người cho bạn vay chính là nguồn lực họ đã tin tưởng trao cho bạn lúc cần. Biết ơn thay vì né tránh, giữ đúng cam kết dù chưa đủ tiền — đó là cách bảo vệ uy tín và mở lại dòng chảy hỗ trợ.',
   thuan_phap_nhan_qua: 'Đây là sự bình an toàn vẹn — đón nhận cuộc sống, kiến tạo vận mệnh thong dong. Khoản nợ chỉ là một điểm trũng tạm thời trong quy luật lên-xuống tự nhiên, không phải bản án. Đón nhận (thay vì chỉ cắn răng chịu đựng) giúp bạn đứng cao hơn vấn đề, đủ bình tĩnh để chủ động tìm giải pháp.',
 };
+// Tên NGẮN + icon của 5 Trụ cho chỗ hẹp (thanh điểm, thẻ) — HOUSES.label quá dài ("Giá Trị Cống Hiến & Tài Chính Tâm Thức") nên xuống 3-4 dòng.
+const HOUSE_SHORT = { than_tam_ban_the:['🧘','Thân Tâm'], coi_nguon_sinh_thanh:['🙏','Cội Nguồn'], ban_doi_moi_quan_he:['💞','Bạn Đời'], tai_chinh_tam_thuc:['💰','Tài Chính'], thuan_phap_nhan_qua:['☯️','Thuận Pháp'] };
 function houseLabel(key){ const f = HOUSES.find(h=>h.key===key); return f ? f.label : ''; }
 
 // Gợi ý mẫu (không phải định nghĩa trụ — HOUSE_GOAL_ANCHOR ở trên đã giải thích trụ là gì, hiện

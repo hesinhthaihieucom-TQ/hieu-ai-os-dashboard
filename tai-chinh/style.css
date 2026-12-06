@@ -387,7 +387,9 @@ details.kt-section[open] summary.kt-summary::before{ content:'▾ '; }
 .step-tile.v span{ font-size:15px; font-weight:700; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
 .step-tile.v.wrap span{ white-space:normal; line-height:1.25; }
 /* Khi nằm dưới thanh 3 tab (.seg) thì khung thấp hơn để vẫn vừa 1 màn hình */
-.seg + .step-screen{ height:calc(100vh - 262px); height:calc(100dvh - 262px); min-height:400px; }
+.seg + #tk-sub .step-screen, .seg + .step-screen{ height:calc(100vh - 262px); height:calc(100dvh - 262px); min-height:400px; }
 .seg + .step-screen .step-bubble{ width:64px; height:64px; font-size:34px; }
 .step-foot.kp .gc-pad{ height:clamp(150px, 26dvh, 196px); }
 @media (min-width:821px){ .seg + .step-screen{ height:calc(100dvh - 210px); } }
+
+.step-tile{ min-width:0; }

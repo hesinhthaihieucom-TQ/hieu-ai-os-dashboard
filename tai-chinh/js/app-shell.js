@@ -79,16 +79,14 @@ const NAV = [
   { key:'muc-tieu', title:'Mục Tiêu & Cam Kết', premium:true },
   { key:'ghi-chep', title:'Ghi Chép Hàng Ngày' },
   { key:'danh-muc', title:'Danh Mục', hidden:true }, // không hiện trong sidebar — vào qua link "Quản lý danh mục →" ở Ghi Chép Hàng Ngày/Ngân sách. KHÔNG premium (dù Ngân sách premium) vì Ghi Chép Hàng Ngày free cần danh mục hoạt động được ngay.
-  { key:'tong-ket-tuan', title:'Tổng Kết Tuần', premium:true },
-  { key:'tong-ket-thang', title:'Tổng Kết Tháng', premium:true },
-  { key:'tong-ket-nam', title:'Tổng Kết Năm', premium:true }, // 2026-08-26, góp ý Quỳnh — gộp 12 tháng + chấm điểm nghiệp cuối năm (từ tc_karma_history) + ôn lại Hạt Giống trong năm + lời cam kết năm tới
+  { key:'tong-ket', title:'Tổng Kết', premium:true }, // gom Tuần/Tháng/Năm thành 3 tab (tong-ket.js), 06/12/2026 — link cũ #tong-ket-* được đổi sang route này ở currentRouteFromHash()
   { key:'quan-ly-no', title:'Quản Lý Nợ', premium:true },
   { key:'nang-cap', title:'Nâng Cấp' }, // luôn vào được, kể cả đang còn hạn dùng thử — không phải premium
   { key:'tai-khoan', title:'Tài khoản', hidden:true }, // vào qua bấm email ở cuối sidebar, không hiện trong danh sách
   { key:'quan-tri', title:'Quản Trị', adminOnly:true }, // chỉ hiện khi profiles.role==='admin', xem renderApp()
 ];
 // Hình minh họa cho từng mục menu thay số thứ tự (2026-12-06, chị Quỳnh: ít chữ nhiều hình để người dùng thấy hứng thú).
-const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket-tuan':'📅', 'tong-ket-thang':'📊', 'tong-ket-nam':'🏆', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
+const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket':'📊', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
 const PREMIUM_ROUTES = new Set(NAV.filter(n=>n.premium).map(n=>n.key));
 // Route khách (chưa đăng nhập) được vào thẳng — 2026-08-26, góp ý Quỳnh: "gửi link cho người ta làm
 // bài Chấm Điểm Nghiệp, người ta ko phải đăng ký, làm xong muốn lưu thì mới hiện popup đăng ký".
@@ -230,6 +228,9 @@ function sidebarFootHtml(){
 
 function currentRouteFromHash(){
   const h = (location.hash || '').replace('#','');
+  // Link cũ tới 3 màn tổng kết riêng → mở đúng tab trong màn gộp "Tổng Kết" (xem tong-ket.js).
+  const LEGACY_TONG_KET = { 'tong-ket-tuan':'tuan', 'tong-ket-thang':'thang', 'tong-ket-nam':'nam' };
+  if(LEGACY_TONG_KET[h]){ window.PendingTongKetTab = LEGACY_TONG_KET[h]; return 'tong-ket'; }
   return NAV.some(n=>n.key===h) ? h : 'trang-chu';
 }
 
@@ -457,7 +458,7 @@ async function maybeShowTcPushPrompt(){
       await callApi('/api/push-subscribe', { ...newSub.toJSON(), app: 'tai-chinh' });
       close(); markTcPushPromptSeen();
     } catch(e){
-      errorEl.textContent = e.message || 'Không bật được thông báo — thử lại giúp mình.';
+      errorEl.textContent = pushErrorMessage(e);
       errorEl.style.display = 'block';
       btn.disabled = false; btn.textContent = 'Bật thông báo';
     }
@@ -725,7 +726,7 @@ function renderApp(){
       <div class="main"><div class="main-inner" id="main-content"></div></div>
     </div>
     <div class="bottom-nav" id="bottom-nav">
-      ${[['trang-chu','🏠'],['tong-ket-tuan','📅'],['ghi-chep','+'],['tong-ket-thang','📊'],['__menu','☰']].map(([k,ic])=>
+      ${[['trang-chu','🏠'],['tong-ket','📊'],['ghi-chep','+'],['muc-tieu','🚩'],['__menu','☰']].map(([k,ic])=>
         k==='ghi-chep'
           ? `<div class="bn-plus" data-bn="${k}" aria-label="Ghi chép">${ic}</div>`
           : `<div class="bn-item ${AppState.route===k?'active':''}" data-bn="${k}">${ic}</div>`).join('')}
@@ -737,7 +738,7 @@ function renderApp(){
   // Điện thoại: ☰ mở bảng lưới icon 3 cột (xem .sidebar ở @media style.css) — Danh Mục + Tài khoản vốn
   // ẩn khỏi danh sách desktop nên thêm vào lưới (class nav-extra, desktop vẫn ẩn) cho đủ 12 ô gọn 1 màn.
   const NAV_EXTRA_MOBILE = new Set(['danh-muc','tai-khoan']);
-  const NAV_SHORT = { 'thiet-lap-nhanh':'Chấm điểm', 'kien-thuc':'Kiến thức', 'tang-thuc':'Hạt giống', 'muc-tieu':'Mục tiêu', 'ghi-chep':'Ghi chép', 'danh-muc':'Danh mục', 'tong-ket-tuan':'Tuần', 'tong-ket-thang':'Tháng', 'tong-ket-nam':'Năm', 'quan-ly-no':'Nợ', 'nang-cap':'Nâng cấp', 'tai-khoan':'Tài khoản', 'quan-tri':'Quản trị' };
+  const NAV_SHORT = { 'thiet-lap-nhanh':'Chấm điểm', 'kien-thuc':'Kiến thức', 'tang-thuc':'Hạt giống', 'muc-tieu':'Mục tiêu', 'ghi-chep':'Ghi chép', 'danh-muc':'Danh mục', 'tong-ket':'Tổng kết', 'quan-ly-no':'Nợ', 'nang-cap':'Nâng cấp', 'tai-khoan':'Tài khoản', 'quan-tri':'Quản trị' };
   const visibleNav = NAV.filter(n=> (!n.hidden || NAV_EXTRA_MOBILE.has(n.key)) && (!n.adminOnly || isAdmin));
   const nav = root.querySelector('#sidebar-nav');
   nav.innerHTML = visibleNav.map((n,i)=>{

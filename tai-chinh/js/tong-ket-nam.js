@@ -180,7 +180,7 @@ function render(container, ctx){
                 const pct = v==null?0:Math.max(0,Math.min(100,v));
                 const color = pct>=70?'var(--accent)':pct>=40?'var(--gold)':'var(--danger)';
                 return `<div style="display:flex;align-items:center;gap:10px;" title="${esc(h.label)}">
-                  <div style="width:100px;font-size:16px;line-height:1.25;flex-shrink:0;">${esc(h.label)}</div>
+                  <div style="width:112px;font-size:16px;font-weight:700;line-height:1.25;flex-shrink:0;white-space:nowrap;">${(HOUSE_SHORT[h.key]||['',h.label]).join(' ')}</div>
                   <div style="flex:1;height:12px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${pct}%;background:${color};border-radius:999px;"></div></div>
                   <b style="min-width:30px;text-align:right;font-size:15px;color:${color};">${v==null?'—':v}</b>
                 </div>`;
