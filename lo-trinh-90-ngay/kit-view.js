@@ -231,7 +231,8 @@
     else out='<div class="kvgm0">'+xuongDong(t)+'</div>';
     return '<div class="kvghim"><div class="kvgh0">📌 Bình luận ghim</div>'+out+'</div>'; }
   function numV(v){ return parseFloat(String(txt(v)||'').replace(/\./g,'').replace(',','.'))||0; }
-  function cotDo(cot){ var lb=cot[0].k; return cot.filter(function(c){ return c.k!==lb&&(c.k==='tv'||/lượt xem/i.test(c.t||'')); })[0]||null; }
+  function cotDo(cot){ var lb=cot[0].k, ok=cot.filter(function(c){ return c.k!==lb&&(c.k==='tv'||/lượt xem/i.test(c.t||'')); });
+    return ok.filter(function(c){ return c.k==='tv'||/bình thường/i.test(c.t||''); })[0]||ok[0]||null; }
   function lyTyLe(rows, cot){
     var lb=cot[0].k, ms=cotDo(cot), mk=ms.k, mx=Math.max.apply(null,rows.map(function(r){ return numV(r[mk]); }))||1;
     var h='<div class="kvmo kvtlh">Thanh dài hơn = '+esc((ms.t||'').toLowerCase())+' cao hơn</div>';
@@ -240,6 +241,8 @@
         var t=String(c.t||'');
         if(v&&typeof v==='object'&&v.c){ bc=v.c; ch+='<span class="kvb '+cls(v.c)+'">'+esc(v.t)+'</span>'; }
         else if(/^số bài$/i.test(t)||c.k==='bai'||c.k==='n') ch+='<span class="kvchip">'+esc(txt(v))+' bài</span>';
+        else if(/^%/.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.replace(/^%\s*/,'').toLowerCase())+'</span>';
+        else if(/lượt xem/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.toLowerCase())+'</span>';
         else if(/^trong\s/i.test(t)) ch+='<span class="kvchip">'+esc(txt(v))+' '+esc(t.charAt(0).toLowerCase()+t.slice(1))+'</span>';
         else ch+='<span class="kvchip">'+esc(txt(v))+'</span>'; });
       h+='<div class="kvtl"><div class="kvtl1"><b>'+esc(txt(r[lb]))+'</b><span>'+esc(txt(r[mk]))+'</span></div><div class="kvtb"><i class="'+cls(bc)+'" style="width:'+Math.max(3,Math.round(100*numV(r[mk])/mx))+'%"></i></div><div class="kvtl2">'+ch+'</div></div>'; });
