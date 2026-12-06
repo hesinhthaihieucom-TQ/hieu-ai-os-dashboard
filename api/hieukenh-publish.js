@@ -15,7 +15,7 @@ const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com'];
 const PAGE_KEYS = ['ho-so', 'lich', 'hom-nay', 'duyet-dang', 'tuan', 'bo-link'];
 const MAX_PAGE_BYTES = 300 * 1024;   // 1 trang
 const MAX_TOTAL_BYTES = 1000 * 1024; // cả lần gửi
-const RESERVED = ['kim-hanh', 'hanh', 'index', 'index-html', 'api', 'img', 'hoc-vien'];
+const RESERVED = ['kim-hanh', 'hanh', 'index', 'index-html', 'api', 'img', 'hoc-vien', 'quan-tri'];  // 'quan-tri' = trang quản trị lộ trình của chị Quỳnh (lo-trinh-90-ngay/quan-tri.html), file tĩnh thắng rewrite nên tên này mà thành slug học viên thì trang của họ không mở được
 const SITE_ORIGIN = 'https://hesinhthaihieu.com/lotrinh90ngay/';
 
 function slugify(ten) {

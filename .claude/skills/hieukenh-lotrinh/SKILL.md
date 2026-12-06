@@ -34,6 +34,10 @@ Trong `api/lo-trinh-content.js`: (1) slug phải nằm trong `STUDENTS` (thêm h
 - Admin = email Quỳnh hoặc `role='admin'`. **Đừng** dùng danh sách email học viên làm admin (sẽ cho họ xem trang người khác).
 - Màn đăng nhập luôn có 2 tab **Đăng nhập + Đăng ký**, có "Quên mật khẩu?", ô mật khẩu có nút Hiện/Ẩn. Màn khoá phải nói rõ vì sao khoá và có nút mua/Zalo.
 
+## 3b. Trang quản trị: chị Quỳnh tự mở lộ trình của mọi học viên
+`/lotrinh90ngay/quan-tri` (file `lo-trinh-90-ngay/quan-tri.html` + `api/lo-trinh-admin.js`): danh sách học viên 1:1 (đọc từ `STUDENTS`, export ở `lo-trinh-content.js`) và học viên bộ kit (bảng `hieukenh_sites`, tự hiện khi họ đẩy trang lần đầu), mỗi người có nút "Mở lộ trình" + "Chép link". Chỉ admin (email chị Quỳnh / `role='admin'`) xem được, **không** dùng `OWNER_EMAILS` làm admin. Thêm học viên 1:1 mới thì chỉ cần thêm vào `STUDENTS`, trang này tự có. **Dùng địa chỉ KHÔNG có `.html`**: Vercel bật `cleanUrls` nên `quan-tri.html` bị chuyển hướng sang địa chỉ không đi qua cổng `/lotrinh90ngay` và domain báo 404. Tên `quan-tri` nằm trong `RESERVED` của `hieukenh-publish.js` để không học viên nào mang slug này.
+**Khi tự kiểm trang trên domain bằng Chrome của chị:** chỉ mở MỘT thẻ cùng lúc trên domain, nhiều thẻ cùng làm mới mã đăng nhập sẽ làm phiên hết hiệu lực (API trả 401, trang hiện "Đã khoá"), chị phải đăng nhập lại.
+
 ## 4. Trang xem thử cho khách chưa mua (Quỳnh rất kỹ chỗ này)
 - Slug demo (`tu-quynh`) khai báo ở **2 chỗ**: `DEMO_SLUGS` trong `api/lo-trinh-content.js` và các chỗ so `LT_SLUG === 'tu-quynh'` trong `index.html` (ẩn màn đăng nhập, ẩn nút Hiện, `?xem-thu=1`). Muốn thêm trang xem thử thứ hai phải sửa cả hai, quên một là hỏng. Demo mở không cần đăng nhập, **chỉ đọc**; mọi API ghi vẫn đòi đúng chủ trang, đừng nới.
 - Máy chủ **cắt link riêng, link aff, link tải bộ kit** khỏi dữ liệu trước khi gửi (`anLinkDemo`), thay bằng chữ "[link riêng của bạn]".
