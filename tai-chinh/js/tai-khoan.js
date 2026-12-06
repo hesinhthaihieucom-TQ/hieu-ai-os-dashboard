@@ -20,6 +20,7 @@ function render(container, ctx){
     referrals: [],
     otherProductReferralCount: 0,
     referralLinkCopied: false,
+    sheet: null,
   };
 
   function draw(){ container.innerHTML = html(); bind(); }
@@ -78,37 +79,31 @@ function render(container, ctx){
 
   function html(){
     return `
-      <div class="page-head">
-        <h1>Tài khoản</h1>
-        <p>Thông tin đăng nhập và cài đặt cá nhân.</p>
+      <div style="text-align:center;margin-bottom:16px;">
+        <div style="width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">${esc((state.fullName||(ctx.user&&ctx.user.email)||'?').trim().charAt(0).toUpperCase())}</div>
+        <div style="font-size:21px;font-weight:800;">${esc(state.fullName||'Bạn')}</div>
+        <div style="font-size:16px;color:var(--ink-soft);overflow-wrap:anywhere;">${esc((ctx.user && ctx.user.email) || '')}</div>
+      </div>
+      <div class="step-tiles two" style="margin-bottom:16px;">
+        <div class="step-tile v" id="tk-open-name"><i>✏️</i><span>Tên</span></div>
+        <div class="step-tile v" id="tk-open-pass"><i>🔑</i><span>Mật khẩu</span></div>
       </div>
 
-      <div class="section">
-        <h3>Thông tin cơ bản</h3>
-        <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Email</label>
-        <input type="text" value="${esc((ctx.user && ctx.user.email) || '')}" disabled style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--bg);color:var(--ink-soft);">
+      <div class="gc-sheet ${state.sheet==='name'?'open':''}"><div class="gc-sheet-in">
+        <div class="gc-sheet-head"><b>✏️ Tên</b><span class="gc-x" data-close="1">✕</span></div>
+        <input type="text" id="tk-name" value="${esc(state.fullName)}" placeholder="Tên của bạn" class="step-text" style="margin-bottom:12px;font-weight:700;">
+        <button class="btn btn-full" style="margin:0;" id="tk-save-name" ${state.savingName?'disabled':''}>${state.savingName?'…':'✓ Lưu'}</button>
+        <div id="tk-name-saved" style="text-align:center;margin-top:8px;color:var(--accent);font-weight:700;font-size:16px;">${state.savedNameMsg}</div>
+      </div></div>
 
-        <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;">Họ tên</label>
-        <input type="text" id="tk-name" value="${esc(state.fullName)}" placeholder="Tên của bạn" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);color:var(--ink);">
-
-        <button class="btn" style="margin-top:14px;" id="tk-save-name" ${state.savingName?'disabled':''}>${state.savingName?'Đang lưu…':'Lưu tên'}</button>
-        <span id="tk-name-saved" style="margin-left:10px;color:var(--accent);font-weight:600;">${state.savedNameMsg}</span>
-      </div>
-
-      <div class="section">
-        <h3>Đổi mật khẩu</h3>
-        <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Mật khẩu mới</label>
-        <input type="password" id="tk-new-pass" value="${esc(state.newPass)}" placeholder="Ít nhất 6 ký tự" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);color:var(--ink);">
-
-        <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Xác nhận mật khẩu mới</label>
-        <input type="password" id="tk-confirm-pass" value="${esc(state.confirmPass)}" placeholder="Nhập lại mật khẩu mới" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--input-bg);color:var(--ink);">
-
-        ${state.passError ? `<div class="error-box">${esc(state.passError)}</div>` : ''}
-        ${state.passMsg ? `<div class="hint-box">${esc(state.passMsg)}</div>` : ''}
-        <button class="btn" style="margin-top:14px;" id="tk-save-pass" ${state.savingPass?'disabled':''}>${state.savingPass?'Đang xử lý…':'Đổi mật khẩu'}</button>
-      </div>
-
-      <div class="hint-box" style="margin-top:8px;">Cài đặt "Nhắc ghi chép" (bật thông báo đẩy, chọn tần suất) giờ ở ngay <a href="#ghi-chep" style="color:var(--accent);font-weight:600;">Ghi Chép Hàng Ngày →</a>.</div>
+      <div class="gc-sheet ${state.sheet==='pass'?'open':''}"><div class="gc-sheet-in">
+        <div class="gc-sheet-head"><b>🔑 Mật khẩu mới</b><span class="gc-x" data-close="1">✕</span></div>
+        <input type="password" id="tk-new-pass" value="${esc(state.newPass)}" placeholder="Ít nhất 6 ký tự" class="step-text" style="margin-bottom:10px;">
+        <input type="password" id="tk-confirm-pass" value="${esc(state.confirmPass)}" placeholder="Nhập lại" class="step-text" style="margin-bottom:12px;">
+        ${state.passError ? `<div class="error-box" style="margin:0 0 10px;">${esc(state.passError)}</div>` : ''}
+        ${state.passMsg ? `<div class="hint-box" style="margin:0 0 10px;">${esc(state.passMsg)}</div>` : ''}
+        <button class="btn btn-full" style="margin:0;" id="tk-save-pass" ${state.savingPass?'disabled':''}>${state.savingPass?'…':'✓ Đổi mật khẩu'}</button>
+      </div></div>
 
       ${(()=>{
         // Chỉ người ĐÃ mua TRỌN ĐỜI mới được giới thiệu (2026-09-03, góp ý Quỳnh: "phải đăng ký bản
@@ -132,8 +127,8 @@ function render(container, ctx){
         const isVip = ctx.profile && ctx.profile.is_vip_partner;
         const effectivePercent = TC_REFERRAL_REWARD_PERCENT + (isVip ? 10 : 0);
         return `
-          <div class="section">
-            <h3 style="margin-bottom:6px;">Giới thiệu bạn bè</h3>
+          <details class="section" ${state.referralLinkCopied?'open':''}>
+            <summary style="font-size:19px;font-weight:800;cursor:pointer;list-style:none;">🎁 Giới thiệu bạn bè <span style="color:var(--ink-soft);">▾</span></summary><div style="margin-top:12px;"></div>
             <div class="hint-box" style="margin-bottom:14px;">Chia sẻ link dưới đây — khi bạn bè bấm vào đăng ký rồi mua trọn đời, bạn được thưởng <b>${effectivePercent}%</b> giá trị đơn hàng của họ${isVip?' (VIP Partner: +10 điểm %)':''} (~${Math.round(tcCurrentPrice()*effectivePercent/100).toLocaleString('vi-VN')}đ mỗi người ở giá hiện tại). Trả bằng chuyển khoản tay, không tự động — bên dưới là số bạn đang được ghi nợ.</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
               <input readonly value="${esc(referralLink())}" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:var(--bg);color:var(--ink);" onclick="this.select()">
@@ -150,7 +145,7 @@ function render(container, ctx){
             ${isVip
               ? `<div style="margin-top:10px;padding:10px 14px;background:var(--gold-soft,var(--accent-soft));border-radius:8px;font-size:16px;color:var(--gold,var(--accent));font-weight:600;">👑 Bạn là VIP Partner — hoa hồng +10 điểm % trên mọi sản phẩm.</div>`
               : `<div style="margin-top:10px;font-size:16px;color:var(--ink-soft);">Mua gói VIP Partner (55tr) để được +10 điểm % hoa hồng trên mọi sản phẩm — liên hệ Zalo để tìm hiểu.</div>`}
-          </div>
+          </details>
         `;
       })()}
 
@@ -161,12 +156,15 @@ function render(container, ctx){
   }
 
   function bind(){
-    container.querySelector('#tk-name').oninput = (e)=>{ state.fullName = e.target.value; };
-    container.querySelector('#tk-save-name').onclick = saveName;
-
-    container.querySelector('#tk-new-pass').oninput = (e)=>{ state.newPass = e.target.value; };
-    container.querySelector('#tk-confirm-pass').oninput = (e)=>{ state.confirmPass = e.target.value; };
-    container.querySelector('#tk-save-pass').onclick = changePassword;
+    const on = (sel, fn)=>{ const el = container.querySelector(sel); if(el) fn(el); };
+    on('#tk-open-name', el=>{ el.onclick = ()=>{ state.sheet='name'; draw(); }; });
+    on('#tk-open-pass', el=>{ el.onclick = ()=>{ state.sheet='pass'; state.passError=''; state.passMsg=''; draw(); }; });
+    container.querySelectorAll('[data-close]').forEach(el=>{ el.onclick = ()=>{ state.sheet=null; draw(); }; });
+    on('#tk-name', el=>{ el.oninput = (e)=>{ state.fullName = e.target.value; }; });
+    on('#tk-save-name', el=>{ el.onclick = async ()=>{ await saveName(); state.sheet = null; draw(); }; });
+    on('#tk-new-pass', el=>{ el.oninput = (e)=>{ state.newPass = e.target.value; }; });
+    on('#tk-confirm-pass', el=>{ el.oninput = (e)=>{ state.confirmPass = e.target.value; }; });
+    on('#tk-save-pass', el=>{ el.onclick = changePassword; });
 
     container.querySelector('#tk-signout-btn').onclick = async ()=>{ await ctx.supabase.auth.signOut(); };
 

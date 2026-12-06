@@ -20,6 +20,7 @@ function render(container, ctx){
     newClassification: 'cp_bien_doi',
     saving: false,
     error: null,
+    sheetId: null, adding: false,
   };
 
   function draw(){ container.innerHTML = html(); bind(); }
@@ -64,57 +65,40 @@ function render(container, ctx){
     await load();
   }
 
-  function categoryRowHtml(c){
-    return `
-      <div class="list-item">
-        <div class="txt">${esc(c.label)}</div>
-        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-          ${c.type==='expense' ? `
-            <select data-classification="${c.id}" style="padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:16px;background:var(--input-bg);color:var(--ink);">
-              <option value="" ${!c.default_classification?'selected':''}>— Chưa gắn —</option>
-              ${CLASSIFICATION_OPTIONS.map(o=>`<option value="${o.key}" ${c.default_classification===o.key?'selected':''}>${o.label}</option>`).join('')}
-            </select>
-          ` : ''}
-          <span class="btn-ghost btn btn-sm" data-delete-category="${c.id}" data-category-label="${esc(c.label)}" style="padding:5px 10px;font-size:16px;">Xoá</span>
-        </div>
-      </div>
-    `;
+  function bubbleHtml(c){
+    const col = categoryColor(c.label);
+    const ic = categoryIcon(c.label, c.type);
+    const inner = ic==='🧾' ? `<span style="color:#fff;font-weight:900;font-size:26px;">${esc(String(c.label).trim().charAt(0).toUpperCase())}</span>` : ic;
+    const badge = c.type==='expense' ? (c.default_classification==='cp_co_dinh' ? '🔒' : c.default_classification==='cp_bien_doi' ? '🔄' : '') : '';
+    return `<div class="gc-bub" data-cat="${c.id}" style="flex:none;position:relative;"><i style="background:${ic==='🧾'?col:col+'26'};">${inner}</i>${badge?`<span style="position:absolute;top:-2px;right:6px;font-size:16px;">${badge}</span>`:''}<b>${esc(c.label)}</b></div>`;
   }
 
   function html(){
     const list = state.categories.filter(c=>c.type===state.tab);
+    const sel = state.categories.find(c=>c.id===state.sheetId);
     return `
-      <div class="page-head">
-        <h1>Quản Lý Danh Mục</h1>
-        <p>Thiết lập <b>1 lần</b> danh sách danh mục thu/chi của riêng bạn — Ghi Chép Hàng Ngày và Ngân sách sẽ luôn dùng đúng danh sách này, thay vì mỗi lần ghi lại phải gõ/chọn khác nhau.</p>
-      </div>
-
-      <div class="chips" style="margin-bottom:16px;">
-        <div class="chip ${state.tab==='expense'?'selected':''}" data-tab="expense">Danh mục chi tiêu</div>
-        <div class="chip ${state.tab==='income'?'selected':''}" data-tab="income">Danh mục thu nhập</div>
-        <div class="chip ${state.tab==='tich_luy'?'selected':''}" data-tab="tich_luy">Tích Lũy</div>
-      </div>
-
-      ${state.tab==='tich_luy' ? `<div id="dm-tich-luy-sub" style="margin-bottom:20px;"></div>` : ''}
-      ${state.tab==='expense' ? `<div class="hint-box" style="margin-bottom:14px;">Chọn sẵn ${glossaryWrap('CP cố định', 'cp_co_dinh')} hoặc ${glossaryWrap('CP biến đổi', 'cp_bien_doi')} cho từng danh mục — Ghi Chép Hàng Ngày sẽ tự điền sẵn đúng loại này, không phải chọn lại mỗi lần.</div>` : ''}
-      ${state.tab==='tich_luy' ? `<div class="hint-box" style="margin-bottom:14px;">Danh mục con để phân loại RÕ mỗi lần chuyển tiền vào Tích Lũy là đi vào đâu (VD: Tiết kiệm ngân hàng, Vàng, Cổ phiếu, Quỹ đầu tư...) — chọn được ngay ở Ghi Chép Hàng Ngày khi ghi 1 khoản Tích Lũy.</div>` : ''}
-
-      ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
-        <div class="section">
-          ${list.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có danh mục nào.</div>` : list.map(categoryRowHtml).join('')}
-
-          <div style="display:flex;gap:8px;align-items:flex-start;margin-top:14px;flex-wrap:wrap;">
-            <input type="text" id="dm-new-label" value="${esc(state.newLabel)}" placeholder="+ Thêm danh mục mới..." style="flex:1;min-width:160px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--input-bg);color:var(--ink);">
-            ${state.tab==='expense' ? `
-              <select id="dm-new-classification" style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:var(--input-bg);color:var(--ink);">
-                ${CLASSIFICATION_OPTIONS.map(o=>`<option value="${o.key}" ${state.newClassification===o.key?'selected':''}>${o.label}</option>`).join('')}
-              </select>
-            ` : ''}
-            <button class="btn btn-sm" id="dm-add" ${state.saving?'disabled':''}>${state.saving?'Đang lưu…':'+ Thêm'}</button>
-          </div>
-          ${state.error ? `<div class="error-box" style="margin-top:10px;">${esc(state.error)}</div>` : ''}
+      <div class="seg">${[['expense','💸'],['income','💰'],['tich_luy','🏦']].map(([k,ic])=>`<div class="${state.tab===k?'on':''}" data-tab="${k}">${ic}</div>`).join('')}</div>
+      ${state.tab==='tich_luy' ? `<div id="dm-tich-luy-sub" style="margin-bottom:20px;"></div>` : state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;">
+          ${list.map(bubbleHtml).join('')}
+          <div class="gc-bub" id="dm-open-add" style="flex:none;"><i style="background:var(--line);color:var(--ink-soft);">➕</i><b>Thêm</b></div>
         </div>
+        ${state.tab==='expense' ? `<div style="text-align:center;font-size:16px;color:var(--ink-soft);margin-top:18px;">🔒 cố định · 🔄 biến đổi</div>` : ''}
       `}
+
+      <div class="gc-sheet ${sel?'open':''}"><div class="gc-sheet-in">
+        <div class="gc-sheet-head"><b>${sel?esc(categoryIcon(sel.label, sel.type))+' '+esc(sel.label):''}</b><span class="gc-x" data-close="1">✕</span></div>
+        ${sel && sel.type==='expense' ? `<div class="step-tiles" style="margin-bottom:12px;">${CLASSIFICATION_OPTIONS.map(o=>`<div class="step-tile v ${sel.default_classification===o.key?'selected':''}" data-set-class="${o.key}"><i>${o.key==='cp_co_dinh'?'🔒':'🔄'}</i><span>${o.label}</span></div>`).join('')}</div>` : ''}
+        <button class="btn-ghost btn btn-full" id="dm-del" style="margin:0;font-size:20px;color:var(--danger);">🗑️ Xoá</button>
+      </div></div>
+
+      <div class="gc-sheet ${state.adding?'open':''}"><div class="gc-sheet-in">
+        <div class="gc-sheet-head"><b>➕</b><span class="gc-x" data-close="1">✕</span></div>
+        <input type="text" id="dm-new-label" value="${esc(state.newLabel)}" placeholder="Tên danh mục mới" class="step-text" style="margin-bottom:12px;font-weight:700;">
+        ${state.tab==='expense' ? `<div class="step-tiles" style="margin-bottom:12px;">${CLASSIFICATION_OPTIONS.map(o=>`<div class="step-tile v ${state.newClassification===o.key?'selected':''}" data-new-class="${o.key}"><i>${o.key==='cp_co_dinh'?'🔒':'🔄'}</i><span>${o.label}</span></div>`).join('')}</div>` : ''}
+        ${state.error ? `<div class="error-box" style="margin:0 0 10px;">${esc(state.error)}</div>` : ''}
+        <button class="btn btn-full" id="dm-add" style="margin:0;" ${state.saving?'disabled':''}>${state.saving?'…':'✓ Thêm'}</button>
+      </div></div>
     `;
   }
 
@@ -122,25 +106,23 @@ function render(container, ctx){
     container.querySelectorAll('[data-tab]').forEach(el=>{
       el.onclick = ()=>{ state.tab = el.getAttribute('data-tab'); state.error = null; draw(); };
     });
-    // "Tích Lũy" giờ là 1 tab TẠI ĐÂY, không phải mục riêng ở sidebar nữa (2026-08-26, góp ý Quỳnh:
-    // "tích lũy ko phải là 1 mục riêng ở taskbar mà là mục riêng chỗ quản lý danh mục á"), VÀ có danh
-    // mục con riêng như Chi Tiêu/Thu Nhập (2026-09-01, góp ý Quỳnh: "tích lũy phải có ở những phần mà
-    // chi tiêu và thu nhập có chứ nhỉ") — module key/file vẫn tên "tich-luy" (gạch ngang), chỉ riêng
-    // GIÁ TRỊ state.tab/tc_categories.type dùng "tich_luy" (gạch dưới, khớp check constraint DB).
+    // "Tích Lũy" là 1 tab TẠI ĐÂY (module key tên "tich-luy", state.tab/DB dùng "tich_luy" khớp check constraint).
     const tichLuySub = container.querySelector('#dm-tich-luy-sub');
     if(tichLuySub && window.Modules && window.Modules['tich-luy']) window.Modules['tich-luy'].render(tichLuySub, ctx);
-    container.querySelectorAll('[data-classification]').forEach(el=>{
-      el.onchange = ()=>{ updateClassification(el.getAttribute('data-classification'), el.value || null); };
+    container.querySelectorAll('[data-cat]').forEach(el=>{ el.onclick = ()=>{ state.sheetId = el.getAttribute('data-cat'); draw(); }; });
+    const openAdd = container.querySelector('#dm-open-add');
+    if(openAdd) openAdd.onclick = ()=>{ state.adding = true; state.error = null; draw(); };
+    container.querySelectorAll('[data-close]').forEach(el=>{ el.onclick = ()=>{ state.sheetId = null; state.adding = false; draw(); }; });
+    container.querySelectorAll('[data-set-class]').forEach(el=>{
+      el.onclick = async ()=>{ const id = state.sheetId; state.sheetId = null; await updateClassification(id, el.getAttribute('data-set-class')); };
     });
-    container.querySelectorAll('[data-delete-category]').forEach(el=>{
-      el.onclick = ()=>{ deleteCategory(el.getAttribute('data-delete-category'), el.getAttribute('data-category-label')); };
-    });
+    const del = container.querySelector('#dm-del');
+    if(del) del.onclick = async ()=>{ const c = state.categories.find(x=>x.id===state.sheetId); state.sheetId = null; if(c) await deleteCategory(c.id, c.label); else draw(); };
+    container.querySelectorAll('[data-new-class]').forEach(el=>{ el.onclick = ()=>{ state.newClassification = el.getAttribute('data-new-class'); draw(); }; });
     const newLabelEl = container.querySelector('#dm-new-label');
     if(newLabelEl) newLabelEl.oninput = (e)=>{ state.newLabel = e.target.value; };
-    const newClassEl = container.querySelector('#dm-new-classification');
-    if(newClassEl) newClassEl.onchange = (e)=>{ state.newClassification = e.target.value; };
     const addBtn = container.querySelector('#dm-add');
-    if(addBtn) addBtn.onclick = addCategory;
+    if(addBtn) addBtn.onclick = async ()=>{ await addCategory(); if(!state.error) state.adding = false; draw(); };
   }
 
   load();

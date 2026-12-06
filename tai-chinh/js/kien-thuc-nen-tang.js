@@ -47,14 +47,13 @@ const NUT_CHAN = [
   },
 ];
 
-function detailsSection(title, bodyHtml){
-  return `<details class="kt-section" style="margin-bottom:12px;">
-    <summary class="kt-summary">${esc(title)}</summary>
-    <div style="margin-top:12px;line-height:1.7;font-size:16px;">${bodyHtml}</div>
-  </details>`;
-}
+// Gom từng mục kiến thức vào SECTIONS (legacyHtml() chỉ chạy để điền mảng này, không hiển thị) — mỗi mục
+// hiện thành 1 ô hình ở màn chính, bấm vào mới đọc nội dung đầy đủ (06/12/2026: ít chữ nhiều hình).
+const SECTIONS = [];
+function detailsSection(title, bodyHtml){ SECTIONS.push({ title, bodyHtml }); return ''; }
+const TILE_META = [['💚','Bình An · Sợ Hãi'],['🧘','5 Trụ Cột'],['🎯','Neo mục tiêu'],['☢️','Nhân quả nợ'],['👀','Nút Chặn 1'],['🤲','Nút Chặn 2'],['💸','Nút Chặn 3'],['🛍️','Nút Chặn 4'],['🌪️','Tiếng Lòng']];
 
-function html(){
+function legacyHtml(){
   return `
     <div class="page-head">
       <h1>Kiến Thức Nền Tảng</h1>
@@ -124,7 +123,36 @@ function html(){
 }
 
 function render(container, ctx){
-  container.innerHTML = html();
+  if(SECTIONS.length === 0) legacyHtml();
+  let open = null;
+  function draw(){
+    if(open == null){
+      container.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          ${SECTIONS.map((sec,i)=>`<div data-kt="${i}" style="cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 4px 12px;text-align:center;box-shadow:var(--shadow-card);min-width:0;">
+            <div style="font-size:40px;line-height:1;">${(TILE_META[i]||['📖'])[0]}</div>
+            <div style="font-size:15px;font-weight:800;margin-top:8px;line-height:1.3;">${esc((TILE_META[i]||['','Kiến thức'])[1])}</div>
+          </div>`).join('')}
+        </div>`;
+      container.querySelectorAll('[data-kt]').forEach(el=>{ el.onclick = ()=>{ open = Number(el.getAttribute('data-kt')); draw(); window.scrollTo(0,0); }; });
+    } else {
+      const sec = SECTIONS[open];
+      container.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <span class="step-prev" id="kt-back">◀</span>
+          <div style="font-size:19px;font-weight:900;line-height:1.3;">${esc(sec.title)}</div>
+        </div>
+        <div class="section" style="font-size:16px;line-height:1.7;">${sec.bodyHtml}</div>
+        <div style="display:flex;gap:10px;margin-top:6px;">
+          ${open>0?`<span class="btn btn-ghost" id="kt-prev" style="flex:1;text-align:center;margin:0;">◀</span>`:''}
+          ${open<SECTIONS.length-1?`<span class="btn" id="kt-next" style="flex:1;text-align:center;margin:0;">▶</span>`:''}
+        </div>`;
+      container.querySelector('#kt-back').onclick = ()=>{ open = null; draw(); };
+      const pv = container.querySelector('#kt-prev'); if(pv) pv.onclick = ()=>{ open--; draw(); window.scrollTo(0,0); };
+      const nx = container.querySelector('#kt-next'); if(nx) nx.onclick = ()=>{ open++; draw(); window.scrollTo(0,0); };
+    }
+  }
+  draw();
 }
 
 window.Modules = window.Modules || {};

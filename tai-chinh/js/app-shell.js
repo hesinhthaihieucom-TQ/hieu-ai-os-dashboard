@@ -734,13 +734,17 @@ function renderApp(){
 
   const isAdmin = AppState.profile && AppState.profile.role === 'admin';
   const canAccess = hasActiveAccess();
-  const visibleNav = NAV.filter(n=> !n.hidden && (!n.adminOnly || isAdmin));
+  // Điện thoại: ☰ mở bảng lưới icon 3 cột (xem .sidebar ở @media style.css) — Danh Mục + Tài khoản vốn
+  // ẩn khỏi danh sách desktop nên thêm vào lưới (class nav-extra, desktop vẫn ẩn) cho đủ 12 ô gọn 1 màn.
+  const NAV_EXTRA_MOBILE = new Set(['danh-muc','tai-khoan']);
+  const NAV_SHORT = { 'thiet-lap-nhanh':'Chấm điểm', 'kien-thuc':'Kiến thức', 'tang-thuc':'Hạt giống', 'muc-tieu':'Mục tiêu', 'ghi-chep':'Ghi chép', 'danh-muc':'Danh mục', 'tong-ket-tuan':'Tuần', 'tong-ket-thang':'Tháng', 'tong-ket-nam':'Năm', 'quan-ly-no':'Nợ', 'nang-cap':'Nâng cấp', 'tai-khoan':'Tài khoản', 'quan-tri':'Quản trị' };
+  const visibleNav = NAV.filter(n=> (!n.hidden || NAV_EXTRA_MOBILE.has(n.key)) && (!n.adminOnly || isAdmin));
   const nav = root.querySelector('#sidebar-nav');
   nav.innerHTML = visibleNav.map((n,i)=>{
     const locked = n.premium && !canAccess;
     return `
-    <div class="sidebar-item ${AppState.route===n.key?'active':''}" data-key="${n.key}">
-      <span class="num">${NAV_ICONS[n.key]||'•'}</span><span>${esc(n.title)}</span>${locked?' <span title="Cần nâng cấp">🔒</span>':''}
+    <div class="sidebar-item ${AppState.route===n.key?'active':''} ${n.hidden?'nav-extra':''}" data-key="${n.key}">
+      <span class="num">${NAV_ICONS[n.key]||'•'}</span><span class="t-full">${esc(n.title)}</span><span class="t-short">${esc(NAV_SHORT[n.key]||n.title)}</span>${locked?' <span class="nav-lock" title="Cần nâng cấp">🔒</span>':''}
     </div>
   `;}).join('');
 
