@@ -50,6 +50,59 @@ body{ font-size:16px; line-height:1.65; }
 .al-lb{ position:fixed; inset:0; z-index:200; background:rgba(17,24,39,.92); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:56px 12px 24px; -webkit-overflow-scrolling:touch; }
 .al-lb img{ width:100%; max-width:720px; height:auto; border-radius:12px; background:#fff; }
 .al-lb-x{ position:fixed; top:12px; right:14px; width:42px; height:42px; border-radius:50%; border:none; background:#fff; color:#111827; font-size:22px; font-weight:800; cursor:pointer; z-index:201; }
+
+/* Thiết kế theo trang Hiểu Kênh (xay-kenh/he-thong-tu-dong): khối k-* chép nguyên từ trang đó (Quỳnh 07/12: "dùng cách thiết kế ladipage bộ công cụ") */
+.k-sec{ padding:34px 0 6px; }
+.k-tag{ text-align:center; font-size:12.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#EA580C; margin-bottom:8px; }
+.k-h2{ text-align:center; font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#111827; margin:0 0 6px; }
+.k-h2 em{ font-style:normal; color:#EA580C; }
+.k-sub{ text-align:center; font-size:16px; color:#4B5563; margin:0 auto 18px; max-width:440px; }
+.k-card{ background:#fff; border:1px solid #E5E7EB; border-radius:18px; box-shadow:0 6px 22px rgba(17,24,39,.07); overflow:hidden; }
+.k-lbl{ display:inline-block; font-size:11.5px; font-weight:700; color:#9CA3AF; letter-spacing:1px; text-transform:uppercase; }
+.k-grid4{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-mini{ padding:16px 12px; text-align:center; }
+.k-mini i{ font-style:normal; font-size:34px; display:block; margin-bottom:6px; }
+.k-mini b{ font-size:16px; color:#111827; display:block; line-height:1.3; }
+.k-mini span{ font-size:14px; color:#6B7280; }
+.k-step{ margin-bottom:18px; }
+.k-step-h{ display:flex; align-items:center; gap:10px; padding:14px 14px 0; }
+.k-num{ flex:none; width:34px; height:34px; border-radius:50%; background:#EA580C; color:#fff; font-weight:900; font-size:17px; display:grid; place-items:center; }
+.k-step-h h3{ font-size:20px; margin:0; color:#111827; line-height:1.25; }
+.k-mock{ margin:12px 14px 0; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px; }
+.k-ticks{ list-style:none; margin:12px 14px 0; padding:0; }
+.k-ticks li{ font-size:16px; color:#374151; padding:3px 0 3px 24px; position:relative; line-height:1.4; }
+.k-ticks li::before{ content:'✓'; position:absolute; left:0; color:#16A34A; font-weight:900; }
+.k-res{ margin:12px 0 0; padding:11px 14px; background:#FFF7ED; border-top:1px solid #FED7AA; font-size:15.5px; font-weight:700; color:#9A3412; }
+
+/* mock: kênh viral */
+.k-ch{ display:flex; align-items:center; gap:10px; padding:7px 0; font-size:15px; color:#111827; }
+.k-ch+ .k-ch{ border-top:1px dashed #E5E7EB; }
+.k-av{ flex:none; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#FDBA74,#EA580C); }
+.k-av.b{ background:linear-gradient(135deg,#93C5FD,#2563EB); } .k-av.g{ background:linear-gradient(135deg,#86EFAC,#16A34A); }
+.k-ch small{ display:block; color:#6B7280; font-size:13px; }
+.k-ch .k-pill{ margin-left:auto; }
+.k-gets{ display:grid; gap:8px; margin:14px 0; text-align:left; }
+.k-get{ display:flex; gap:10px; align-items:center; background:#fff; border:1px solid #FED7AA; border-radius:14px; padding:10px 12px; font-size:16px; color:#111827; font-weight:600; }
+.k-get i{ font-style:normal; font-size:24px; flex:none; }
+.k-ch .k-pill{ white-space:nowrap; flex:none; } .k-ch>div{ min-width:0; }
+.k-av{ display:grid; place-items:center; font-size:17px; } .k-sec .k-card.k-step{ margin-bottom:16px; } .k-sec .k-h2,.k-sec .k-step-h h3{ text-transform:none; }
+.k-hero-cards{ margin:20px 14px 0; } .k-gets{ margin:14px 14px 0; }
+/* phần dưới hero */
+.lp-hero-price{ display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.lp-hero-price s{ font-size:17px; color:#9CA3AF; }
+.lp-hero-price b{ font-size:30px; font-weight:900; color:#EA580C; letter-spacing:-.01em; }
+.lp-hero-price span{ font-size:14px; font-weight:700; color:#9A3412; background:#FFEDD5; border-radius:99px; padding:3px 10px; }
+.lp-cta-note{ margin-top:6px; }
+.lp-gift{ display:flex; gap:12px; align-items:center; text-align:left; margin:18px auto 0; max-width:520px; padding:12px 14px; border:1.5px dashed #FB923C; border-radius:14px; background:#FFFBF5; font-size:15.5px; line-height:1.5; color:#4B5563; }
+.lp-gift b{ color:#9A3412; } .lp-gift-ic{ font-size:26px; flex:none; }
+.lp-hero .lp-zalo-box{ margin:12px auto 0; border-radius:14px; padding:12px 14px; box-shadow:none; text-align:left; font-size:15.5px; }
+.lp-hero .lp-zalo-box b{ font-size:16px; }
+.lp-hero .lp-zalo-badge{ padding:10px 9px; font-size:14px; }
+.lp-hero-trust{ margin-top:20px; }
+/* hero không có lề trong, nên thẻ tự chừa 14px mỗi bên */
+.lp-hero .lp-zalo-box{ box-sizing:border-box; width:calc(100% - 28px); }
+.lp-hero-price s{ white-space:nowrap; } .lp-hero-price span{ flex-basis:auto; }
+@media (max-width:360px){ .lp-feat{ grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -66,24 +119,25 @@ body{ font-size:16px; line-height:1.65; }
   <div class="lp-hero-pain"><span>Xem video hướng dẫn hoài,</span><span>đọc khoá học hoài</span><span>mà vẫn không biết áp vào kênh CỦA MÌNH thế nào.</span><span>Vì mỗi kênh một ngách, một câu chuyện khác nhau,</span><span>học chung giáo trình sao áp đúng cho riêng bạn.</span></div>
   <h1>Không học chung giáo trình nữa: <span class="gold">Tú Quỳnh đồng hành 1:1 tới khi kênh bạn thật sự viral</span></h1>
   <p class="sub"><b>3 buổi trực tiếp với Tú Quỳnh</b> để định hướng kênh và đồng hành tới khi viral, cộng <b>Hiểu Kênh</b>: trợ lý AI tự dò kênh viral, viết sẵn bài mỗi sáng, đăng bài và trả lời bình luận giúp bạn. Tặng kèm <b>công cụ Edit Video Bằng AI</b> và <b>1 tháng dùng free App Xây Nhân Hiệu</b>.</p>
-  <ul class="lp-ticks">
-    <li>Không học chung với ai — lộ trình chỉ dành riêng cho kênh của bạn</li>
-    <li><b>3 buổi Zoom 1:1</b> (mỗi buổi 2 tiếng): Tú Quỳnh trực tiếp xem kênh, định hướng và chỉ đúng chỗ bạn đang vướng</li>
-    <li>Hiểu Kênh: mỗi sáng có bài viết sẵn, AI đăng và trả lời bình luận giúp bạn</li>
-    <li>Có AI (App Xây Nhân Hiệu) hỗ trợ triển khai xuyên suốt, không chỉ học lý thuyết</li>
-  </ul>
+  <div class="k-grid4 k-hero-cards">
+    <div class="k-card k-mini"><i>🎯</i><b>Lộ trình riêng</b><span>cho đúng kênh của bạn</span></div>
+    <div class="k-card k-mini"><i>🎥</i><b>3 buổi Zoom 1:1</b><span>mỗi buổi 2 tiếng</span></div>
+    <div class="k-card k-mini"><i>🤖</i><b>Hiểu Kênh</b><span>AI viết sẵn, đăng giúp</span></div>
+    <div class="k-card k-mini"><i>🧰</i><b>Bộ công cụ</b><span>làm theo từng bước</span></div>
+  </div>
   <div class="lp-cta-wrap">
     <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn được đồng hành 1:1 →</a>
-    <div class="lp-cta-note">Giá gốc 8.900.000đ · Ưu đãi hôm nay 7.900.000đ · Đóng 1 lần, không thuê bao</div>
+    <div class="lp-hero-price"><s>8.900.000đ</s><b>7.900.000đ</b><span>ưu đãi hôm nay</span></div>
+    <div class="lp-cta-note">Đóng 1 lần, không thuê bao, không phát sinh</div>
+  </div>
+  <div class="k-gets">
+    <div class="k-get"><i>🎁</i><span>Tặng <b>công cụ Edit Video Bằng AI</b> + 10 template dựng sẵn</span></div>
+    <div class="k-get"><i>📱</i><span>Tặng <b>1 tháng dùng App Xây Nhân Hiệu</b></span></div>
   </div>
   <a class="lp-zalo-box" href="https://zalo.me/0866849193" target="_blank" rel="noopener">
     <span class="lp-zalo-badge">Zalo</span>
-    <span><b>Tôi muốn hỏi trước</b><br>Kể mình nghe kênh của bạn đang ở đâu, mình nói thẳng khoá 1:1 có hợp với bạn không.</span>
+    <span><b>Còn phân vân? Nhắn Zalo cho mình</b><br>Kể kênh của bạn, mình nói thẳng khoá 1:1 có hợp không.</span>
   </a>
-  <div class="lp-chips">
-    <span>🤝 3 buổi trực tiếp với Tú Quỳnh</span><span>🤖 Hiểu Kênh: AI làm thay phần lặp lại</span><span>📅 Theo sát tới khi kênh viral</span>
-    <span>🎁 Tặng công cụ Edit Video Bằng AI + 10 template</span><span>📱 Tặng 1 tháng dùng App Xây Nhân Hiệu</span><span>💳 Đóng 1 lần, không phát sinh</span>
-  </div>
   <div class="lp-hero-trust">
     <div class="lp-hero-trust-item"><b>140K</b> người theo dõi</div>
     <div class="lp-hero-trust-sep"></div>
@@ -228,24 +282,58 @@ body{ font-size:16px; line-height:1.65; }
     <div class="lp-need" style="margin-top:16px;"><b>Lưu ý trung thực:</b> hệ thống chạy trên <b>máy tính</b> (Mac hoặc Windows) và dùng <b>Claude gói Pro</b> (bạn đăng ký trực tiếp với Claude, không nằm trong học phí). AI chỉ đăng và bình luận khi bạn bật chế độ đó, và dừng ngay khi Facebook báo bất thường. Chưa rành máy thì buổi 1 Tú Quỳnh cài cùng bạn.</div>
   </section>
 
-  <!-- DEMO BỘ CÔNG CỤ (2026-12-07): hình chụp thật tab "Bộ công cụ" trong trang Lộ trình của học viên -->
-  <section class="lp-section" id="bo-cong-cu">
-    <div class="lp-eyebrow-label" style="text-align:center;">Xem trước bộ công cụ</div>
-    <h2 class="lp-h2 lp-h2-center">Bộ công cụ xây kênh<br><span class="gold">mở ra là làm theo được ngay</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Trong trang Lộ trình riêng của bạn có sẵn mục <b>Bộ công cụ</b>: cài đặt kênh Facebook từng bước, 12 dạng bài có ảnh ví dụ, đồ nghề quay tối thiểu và link học thêm. Bấm từng mục để mở, làm đến đâu xem đến đó. Dưới đây là hình chụp thật trên điện thoại.</p>
+  <!-- BỘ CÔNG CỤ (2026-12-07): thiết kế theo trang Hiểu Kênh (k-step + k-mock), kèm hình chụp thật tab "Bộ công cụ" -->
+  <section class="k-sec" id="bo-cong-cu">
+    <div class="k-tag">Trong gói có sẵn</div>
+    <h2 class="k-h2">Bộ công cụ xây kênh,<br><em>mở ra là làm theo được</em></h2>
+    <p class="k-sub">Nằm ngay trong trang Lộ trình riêng của bạn, mở cả trên điện thoại. Hình dưới là đúng thứ bạn sẽ thấy.</p>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">1</span><h3>5 nhóm công cụ, bấm nhóm nào mở nhóm đó</h3></div>
+      <div class="k-mock">
+        <div class="k-ch"><span class="k-av">💻</span><div>Công cụ cần tải về máy<small>Claude, Chrome, Python. Cài 1 lần</small></div></div>
+        <div class="k-ch"><span class="k-av b">⚙️</span><div>Cài đặt kênh từng bước<small>9 việc, mỗi việc ghi rõ mất mấy phút</small></div><span class="k-pill ok">Đầu tiên</span></div>
+        <div class="k-ch"><span class="k-av g">🎬</span><div>12 dạng bài và cách làm<small>có ảnh ví dụ thật</small></div><span class="k-pill">Có ảnh</span></div>
+        <div class="k-ch"><span class="k-av">🎒</span><div>Đồ nghề tối thiểu<small>đèn, giá đỡ, mic. Có rồi thì bỏ qua</small></div></div>
+        <div class="k-ch"><span class="k-av b">📚</span><div>Học thêm<small>link chọn lọc: Meta, CapCut, Canva…</small></div></div>
+      </div>
+      <ul class="k-ticks"><li>Bấm nhóm nào mở nhóm đó, không phải cuộn dài</li><li>Có nút "❓ Hướng dẫn" chỉ thẳng vào từng chỗ</li></ul>
+      <div class="k-res">Kết quả: biết ngay mình cần mở cái gì, làm theo thứ tự nào</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">2</span><h3>Cài đặt kênh Facebook từng bước</h3></div>
+      <div class="k-mock">
+        <div class="k-ch"><span class="k-av">1</span><div>Giữ trang cá nhân hay lập Page mới</div><span class="k-pill">5 phút</span></div>
+        <div class="k-ch"><span class="k-av b">2</span><div>Bật chế độ chuyên nghiệp, thông báo Kiếm tiền</div><span class="k-pill">10 phút</span></div>
+        <div class="k-ch"><span class="k-av g">3</span><div>Cài thanh toán và thuế<small>15 bước có ảnh</small></div><span class="k-pill">10 phút</span></div>
+        <div class="k-ch"><span class="k-av">4</span><div>Đổi ảnh đại diện, làm ảnh bìa</div></div>
+        <div class="k-ch"><span class="k-av b">5</span><div>Viết giới thiệu và 3 bài tự giới thiệu</div></div>
+      </div>
+      <ul class="k-ticks"><li>Làm lần lượt từng bước, mỗi bước có chỗ ghi "xong khi"</li><li>Có câu chép sẵn để dán vào Claude làm giúp</li></ul>
+      <div class="k-res">Kết quả: kênh được dọn nền xong, sẵn sàng đăng</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">3</span><h3>12 dạng bài, có ảnh ví dụ thật</h3></div>
+      <div class="k-mock">
+        <div class="k-ch"><span class="k-av">🖼️</span><div>Text trên ảnh AI<small>ảnh ví dụ, bản chất, khi nào dùng</small></div><span class="k-pill ok">Dễ làm</span></div>
+        <div class="k-ch"><span class="k-av b">🎙️</span><div>Video ngồi nói<small>từng bước làm, ngành hợp và không hợp</small></div></div>
+        <div class="k-ch"><span class="k-av g">📝</span><div>Take note viết bằng AI</div></div>
+        <div class="k-ch"><span class="k-av">📊</span><div>Case Study (chứng minh)</div></div>
+        <div class="k-ch"><span class="k-av b">➕</span><div>Và 8 dạng bài nữa…</div></div>
+      </div>
+      <ul class="k-ticks"><li>Mỗi dạng có ngành hợp và ngành không hợp, khỏi đoán</li></ul>
+      <div class="k-res">Kết quả: chọn đúng dạng bài hợp ngách của bạn</div>
+    </div>
+
+    <p class="k-sub" style="margin-top:22px;margin-bottom:10px;"><b>Hình chụp thật trên điện thoại</b> · vuốt ngang để xem</p>
     <div class="lp-shot-gallery al-swipe-g">
-      <figure><img src="img/bocongcu-1.jpg" alt="Mục Bộ công cụ: công cụ cần tải, cài đặt kênh từng bước, 12 dạng bài, đồ nghề" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>5 nhóm công cụ, bấm nhóm nào mở nhóm đó</figcaption></figure>
-      <figure><img src="img/bocongcu-2.jpg" alt="Cài đặt kênh từng bước: giữ trang cá nhân hay lập Page, làm lần lượt, xong khi nào" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Cài đặt kênh từng bước: làm lần lượt, có chỗ ghi "xong khi"</figcaption></figure>
-      <figure><img src="img/bocongcu-3.jpg" alt="12 dạng bài và cách làm, có ảnh ví dụ thật" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>12 dạng bài: ảnh ví dụ thật, bản chất, khi nào dùng</figcaption></figure>
+      <figure><img src="img/bocongcu-1.jpg" alt="Mục Bộ công cụ: công cụ cần tải, cài đặt kênh từng bước, 12 dạng bài, đồ nghề" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>5 nhóm công cụ</figcaption></figure>
+      <figure><img src="img/bocongcu-2.jpg" alt="Cài đặt kênh từng bước: giữ trang cá nhân hay lập Page, làm lần lượt, xong khi nào" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Cài đặt kênh từng bước</figcaption></figure>
+      <figure><img src="img/bocongcu-3.jpg" alt="12 dạng bài và cách làm, có ảnh ví dụ thật" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>12 dạng bài có ảnh ví dụ</figcaption></figure>
     </div>
-    <div class="lp-program-grid">
-      <div class="lp-program-item"><div class="lp-program-num">⚙️ Cài đặt kênh</div><div class="lp-program-ten">9 việc làm một lần</div><div class="lp-program-mota">Trang cá nhân hay Page, chế độ chuyên nghiệp, thanh toán và thuế (15 bước có ảnh), ảnh đại diện, ảnh bìa, giới thiệu, bài tự giới thiệu, góc quay, lên lịch bài. Mỗi việc ghi rõ mất bao nhiêu phút.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">🎬 12 dạng bài</div><div class="lp-program-ten">Biết bài nào hợp ngách của bạn</div><div class="lp-program-mota">Mỗi dạng có ảnh ví dụ, bản chất, khi nào dùng, từng bước làm, ngành hợp và không hợp.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">🎒 Đồ nghề tối thiểu</div><div class="lp-program-ten">Có rồi thì bỏ qua</div><div class="lp-program-mota">Đèn, giá đỡ, mic và ứng dụng miễn phí, ghi rõ món nào nên có, kèm link mua.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">📚 Học thêm</div><div class="lp-program-ten">Link chọn lọc</div><div class="lp-program-mota">Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva và các link cần dùng.</div></div>
-    </div>
-    <div class="lp-callout" style="margin-top:22px;text-align:center;">Bộ công cụ nằm sẵn trong trang Lộ trình của bạn, mở cả trên điện thoại. Chưa rành thì buổi 1 Tú Quỳnh <b>cài và chỉ cách dùng cùng bạn</b>.</div>
+    <div class="lp-callout" style="margin-top:22px;text-align:center;">Chưa rành máy thì buổi 1 Tú Quỳnh <b>cài và chỉ cách dùng cùng bạn</b>.</div>
   </section>
 
   <!-- DEMO LỘ TRÌNH 90 NGÀY (2026-12-03): hình chụp từ trang /lotrinh90ngay thật, tên học viên đã thay bằng "bạn" -->
