@@ -82,12 +82,13 @@ const NAV = [
   { key:'tong-ket', title:'Tổng Kết', premium:true }, // gom Tuần/Tháng/Năm thành 3 tab (tong-ket.js), 06/12/2026 — link cũ #tong-ket-* được đổi sang route này ở currentRouteFromHash()
   { key:'quan-ly-no', title:'Quản Lý Nợ', premium:true },
   { key:'nang-cap', title:'Nâng Cấp' }, // luôn vào được, kể cả đang còn hạn dùng thử — không phải premium
-  { key:'nhap-sao-ke', title:'Nhập sao kê', hidden:true }, // vào qua ô 📥 trong menu lưới (điện thoại) / link ở Ghi Chép; KHÔNG premium (Ghi Chép free)
+  { key:'nhap-sao-ke', title:'Kết nối ngân hàng', hidden:true }, // vào qua ô 📥 trong menu lưới (điện thoại) / link ở Ghi Chép; KHÔNG premium (Ghi Chép free)
+  { key:'quan-ly-gd', title:'Quản lý giao dịch', hidden:true }, // mở thẳng màn quản lý hàng loạt của nhap-sao-ke.js (Quỳnh 07/12: "thêm vào menu"); KHÔNG premium như Ghi Chép
   { key:'tai-khoan', title:'Tài khoản', hidden:true }, // vào qua bấm email ở cuối sidebar, không hiện trong danh sách
   { key:'quan-tri', title:'Quản Trị', adminOnly:true }, // chỉ hiện khi profiles.role==='admin', xem renderApp()
 ];
 // Hình minh họa cho từng mục menu thay số thứ tự (2026-12-06, chị Quỳnh: ít chữ nhiều hình để người dùng thấy hứng thú).
-const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket':'📊', 'nhap-sao-ke':'📥', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
+const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket':'📊', 'nhap-sao-ke':'🏦', 'quan-ly-gd':'🗂️', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
 const PREMIUM_ROUTES = new Set(NAV.filter(n=>n.premium).map(n=>n.key));
 // Route khách (chưa đăng nhập) được vào thẳng — 2026-08-26, góp ý Quỳnh: "gửi link cho người ta làm
 // bài Chấm Điểm Nghiệp, người ta ko phải đăng ký, làm xong muốn lưu thì mới hiện popup đăng ký".
@@ -738,8 +739,8 @@ function renderApp(){
   const canAccess = hasActiveAccess();
   // Điện thoại: ☰ mở bảng lưới icon 3 cột (xem .sidebar ở @media style.css) — Danh Mục + Tài khoản vốn
   // ẩn khỏi danh sách desktop nên thêm vào lưới (class nav-extra, desktop vẫn ẩn) cho đủ 12 ô gọn 1 màn.
-  const NAV_EXTRA_MOBILE = new Set(['danh-muc','nhap-sao-ke','tai-khoan']);
-  const NAV_SHORT = { 'thiet-lap-nhanh':'Chấm điểm', 'kien-thuc':'Kiến thức', 'tang-thuc':'Hạt giống', 'muc-tieu':'Mục tiêu', 'ghi-chep':'Ghi chép', 'danh-muc':'Danh mục', 'tong-ket':'Tổng kết', 'nhap-sao-ke':'Sao kê', 'quan-ly-no':'Nợ', 'nang-cap':'Nâng cấp', 'tai-khoan':'Tài khoản', 'quan-tri':'Quản trị' };
+  const NAV_EXTRA_MOBILE = new Set(['danh-muc','nhap-sao-ke','quan-ly-gd','tai-khoan']);
+  const NAV_SHORT = { 'thiet-lap-nhanh':'Chấm điểm', 'kien-thuc':'Kiến thức', 'tang-thuc':'Hạt giống', 'muc-tieu':'Mục tiêu', 'ghi-chep':'Ghi chép', 'danh-muc':'Danh mục', 'tong-ket':'Tổng kết', 'nhap-sao-ke':'Ngân hàng', 'quan-ly-gd':'Giao dịch', 'quan-ly-no':'Nợ', 'nang-cap':'Nâng cấp', 'tai-khoan':'Tài khoản', 'quan-tri':'Quản trị' };
   const visibleNav = NAV.filter(n=> (!n.hidden || NAV_EXTRA_MOBILE.has(n.key)) && (!n.adminOnly || isAdmin));
   const nav = root.querySelector('#sidebar-nav');
   nav.innerHTML = visibleNav.map((n,i)=>{

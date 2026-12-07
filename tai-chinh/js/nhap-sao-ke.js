@@ -174,7 +174,8 @@ function groupKey(t){
   return d.length>=3 ? 'd:'+d.slice(0,30) : 'a:'+t.type+':'+t.amount;
 }
 
-function render(container, ctx){
+function render(container, ctx, opts){
+  opts = opts || {};
   const state = {
     stage: 'pick',           // pick | review | done
     busy: false, error: null,
@@ -189,6 +190,7 @@ function render(container, ctx){
   };
   const draw = ()=>{ container.innerHTML = html(); bind(); };
   draw();
+  if(opts.manage) openManage(); // vào từ ô 🗂 Quản lý giao dịch trong menu
   // Quỳnh 07/12: "mất rồi, mở lại đi" — màn phân loại chỉ nằm trong bộ nhớ trang, rời đi là mất, nên đếm các dòng còn ở 'Khác' để có nút làm tiếp.
   ctx.supabase.from('tc_finance_entries').select('id',{count:'exact',head:true}).eq('user_id',ctx.user.id).eq('category_label','Khác').in('type',['income','expense'])
     .then(({count})=>{ if(count>0 && state.stage==='pick'){ state.pending = count; draw(); } }).catch(()=>{});
@@ -376,8 +378,8 @@ function render(container, ctx){
     return `
       <div style="text-align:center;padding:18px 0 8px;">
         <div style="font-size:64px;line-height:1;">🏦📥</div>
-        <div style="font-size:22px;font-weight:900;margin-top:12px;">Nhập sao kê ngân hàng</div>
-        <div style="font-size:16px;color:var(--ink-soft);margin-top:6px;">Tải file Excel hoặc CSV từ app ngân hàng</div>
+        <div style="font-size:22px;font-weight:900;margin-top:12px;">Kết nối ngân hàng</div>
+        <div style="font-size:16px;color:var(--ink-soft);margin-top:6px;">Nhập sao kê: tải file Excel hoặc CSV từ app ngân hàng</div>
       </div>
       <label id="ss-pick" class="btn btn-full" style="display:block;text-align:center;font-size:19px;cursor:pointer;margin:14px 0 8px;">${state.busy?'⏳ Đang đọc file…':'📂 Chọn file sao kê'}
         <input type="file" id="ss-file" accept=".xlsx,.xls,.csv,.txt,.tsv" style="display:none;" ${state.busy?'disabled':''}>
@@ -491,6 +493,7 @@ function render(container, ctx){
         <button class="btn btn-ghost" id="sort-prev" style="margin:0;flex:none;" ${state.qi===0?'disabled':''}>◀</button>
         <button class="btn btn-ghost btn-full" id="sort-skip" style="margin:0;">⏭ Để sau (giữ ở “Khác”)</button>
       </div>
+      <button class="btn btn-ghost btn-full" id="sort-drop" style="margin:10px 0 0;color:var(--danger);">🗑 Bỏ khoản này${same>0&&state.applySame?` (+${same} khoản giống)`:''} — không ghi vào sổ</button>
       <div class="gc-sheet ${state.customOpen?'open':''}"><div class="gc-sheet-in">
         <div class="gc-sheet-head"><b>➕ Tên danh mục</b><span class="gc-x" data-sort-close="1">✕</span></div>
         <input type="text" id="sort-custom" class="step-text" placeholder="VD: Quà biếu, Sửa xe…" style="margin-bottom:12px;">
@@ -511,6 +514,19 @@ function render(container, ctx){
     state.classified += targets.length;
     state.queue = state.queue.filter((x,i)=> i<state.qi || !targets.includes(x)); // bỏ các dòng vừa xử lý, qi giữ nguyên = dòng kế tiếp
     state.customOpen = false;
+    if(state.qi >= state.queue.length) state.stage = 'done';
+    draw();
+  }
+
+  // Quỳnh 07/12: "khoản nào mình muốn bỏ thì sao?" — trong lúc hỏi từng khoản phải có đường bỏ hẳn (xóa khỏi sổ), không chỉ "Để sau".
+  async function sortDrop(){
+    const r = state.queue[state.qi]; if(!r) return;
+    const key = groupKey(r);
+    const targets = state.applySame ? state.queue.filter((x,i)=>i>=state.qi && groupKey(x)===key) : [r];
+    if(targets.length>1 && !(await confirmModal(`Bỏ ${targets.length} khoản giống nhau này khỏi sổ? Không khôi phục lại được.`, 'Bỏ hết'))) return;
+    const { error } = await ctx.supabase.from('tc_finance_entries').delete().in('id', targets.map(x=>x.dbId)).eq('user_id', ctx.user.id);
+    if(error){ state.error = 'Không bỏ được — thử lại.'; draw(); return; }
+    state.queue = state.queue.filter((x,i)=> i<state.qi || !targets.includes(x));
     if(state.qi >= state.queue.length) state.stage = 'done';
     draw();
   }
@@ -569,6 +585,7 @@ function render(container, ctx){
     const sMore = container.querySelector('#sort-more'); if(sMore) sMore.onclick = ()=>{ state.customOpen = true; draw(); const i = container.querySelector('#sort-custom'); if(i) i.focus(); };
     container.querySelectorAll('[data-sort-close]').forEach(el=>{ el.onclick = ()=>{ state.customOpen = false; draw(); }; });
     const sOk = container.querySelector('#sort-custom-ok'); if(sOk) sOk.onclick = ()=>{ const v = (container.querySelector('#sort-custom').value||'').trim(); if(v) sortPick(v); };
+    const sDrop = container.querySelector('#sort-drop'); if(sDrop) sDrop.onclick = sortDrop;
     const sSkip = container.querySelector('#sort-skip'); if(sSkip) sSkip.onclick = ()=>{ state.qi++; if(state.qi >= state.queue.length) state.stage = 'done'; draw(); };
     const sPrev = container.querySelector('#sort-prev'); if(sPrev) sPrev.onclick = ()=>{ if(state.qi>0){ state.qi--; draw(); } };
     const back = container.querySelector('#ss-back'); if(back) back.onclick = ()=>{ state.stage='pick'; state.rows=[]; draw(); };
@@ -586,7 +603,7 @@ function render(container, ctx){
       container.querySelectorAll('[data-mg-cat]').forEach(el=>{ el.onclick = ()=>mgApplyLabel(el.getAttribute('data-mg-cat')); });
       const mc = container.querySelector('#mg-more-cat'); if(mc) mc.onclick = ()=>{ m.custom = true; draw(); const i = container.querySelector('#mg-custom'); if(i) i.focus(); };
       const mcOk = container.querySelector('#mg-custom-ok'); if(mcOk) mcOk.onclick = ()=>{ const v = (container.querySelector('#mg-custom').value||'').trim(); if(v) mgApplyLabel(v); };
-      const mb = container.querySelector('#mg-back'); if(mb) mb.onclick = ()=>{ state.stage='pick'; state.error=null; draw(); };
+      const mb = container.querySelector('#mg-back'); if(mb) mb.onclick = ()=>{ if(opts.manage){ location.hash = 'ghi-chep'; return; } state.stage='pick'; state.error=null; draw(); };
       const del = container.querySelector('#mg-del'); if(del) del.onclick = mgDelete;
     }
     const resume = container.querySelector('#ss-resume'); if(resume) resume.onclick = resumeSort;
@@ -595,7 +612,8 @@ function render(container, ctx){
 }
 
 window.Modules = window.Modules || {};
-window.Modules['nhap-sao-ke'] = { title:'Nhập sao kê', render };
+window.Modules['nhap-sao-ke'] = { title:'Kết nối ngân hàng', render };
+window.Modules['quan-ly-gd'] = { title:'Quản lý giao dịch', render:(c,x)=>render(c,x,{ manage:true }) };
 // Xuất để test thủ công (không dùng ở nơi khác)
 window.__SaoKe = { parseAmount, parseDate, parseCsv, extractTransactions };
 })();
