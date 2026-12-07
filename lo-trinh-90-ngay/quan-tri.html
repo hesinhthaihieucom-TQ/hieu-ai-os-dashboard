@@ -49,11 +49,9 @@ input[type=text],input[type=email],input[type=password]{ width:100%; font:inheri
 
   <div id="main" class="hide">
     <input id="q" class="search" type="text" placeholder="Tìm học viên theo tên…">
-    <h2>Học viên chương trình 1:1 <small id="n1"></small></h2>
+    <h2>Học viên 1:1 <small id="n1"></small></h2>
     <div class="card" id="l1"></div>
-    <h2>Học viên bộ kit Hiểu để Xây Kênh <small id="n2"></small></h2>
-    <div class="card" id="l2"></div>
-    <p class="sub" style="margin-top:14px">Học viên bộ kit tự hiện ở đây khi họ chạy lệnh đầu tiên và đẩy trang lên, chị không phải thêm tay.</p>
+    <p class="sub" style="margin-top:14px">Mỗi học viên một dòng. Trang kênh (bảng của bộ kit) tự hiện khi học viên chạy lệnh đầu tiên và đẩy trang lên, chị không phải thêm tay. Ai có cả lộ trình theo ngày và trang kênh thì hiện hai link trong cùng một dòng.</p>
     <p class="sub"><a href="#" id="out" style="color:var(--brand);font-weight:700">Thoát</a></p>
   </div>
 </div>
@@ -75,18 +73,23 @@ input[type=text],input[type=email],input[type=password]{ width:100%; font:inheri
     if(s < 86400) return Math.round(s/3600) + ' giờ trước'; return Math.round(s/86400) + ' ngày trước';
   }
   function norm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').toLowerCase(); }
-  function row(x, extra){
-    return '<div class="row"><div class="who"><b>' + esc(x.ten || x.slug) + extra.tag + '</b><span>' + esc(extra.sub) + '</span></div>' +
-      '<a class="btn go" target="_blank" rel="noopener" href="' + esc(safeHref(x.link)) + '">Mở lộ trình</a>' +
+  // Gộp theo người (Quỳnh 07/12: học viên bộ kit đều là học viên 1:1, đừng tách 2 danh sách làm một người hiện hai lần)
+  function linkRow(nhan, x, sub){
+    return '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0"><span style="flex:1 1 170px;min-width:0"><b style="font-size:15px">' + esc(nhan) + '</b><br><span style="color:var(--mute);font-size:13.5px">' + esc(sub) + '</span></span>' +
+      '<a class="btn go" target="_blank" rel="noopener" href="' + esc(safeHref(x.link)) + '">Mở</a>' +
       '<button class="btn cp" type="button" data-link="' + esc(safeHref(x.link)) + '">Chép link</button></div>';
   }
   function draw(){
-    var q = norm($('q').value);
-    var a = (data.mot11 || []).filter(function(x){ return !q || norm(x.ten + ' ' + x.slug).indexOf(q) >= 0; });
-    var b = (data.boKit || []).filter(function(x){ return !q || norm(x.ten + ' ' + x.slug).indexOf(q) >= 0; });
-    $('n1').textContent = '(' + a.length + ')'; $('n2').textContent = '(' + b.length + ')';
-    $('l1').innerHTML = a.length ? a.map(function(x){ return row(x, { tag: '', sub: 'Lộ trình riêng theo ngày' + (x.linkNgan ? ' · có link ngắn' : '') }); }).join('') : '<div class="empty">Không có học viên nào khớp.</div>';
-    $('l2').innerHTML = b.length ? b.map(function(x){ return row(x, { tag: '<span class="tag ' + (x.soBang >= 5 ? 'ok' : '') + '">' + x.soBang + '/5 bảng</span>', sub: 'Cập nhật ' + ago(x.capNhat) }); }).join('') : '<div class="empty">' + (data.chuaCoBang ? 'Hệ thống bộ kit chưa có bảng lưu trữ (cần chạy supabase/schema_hieukenh.sql).' : 'Chưa có học viên bộ kit nào đẩy trang lên.') + '</div>';
+    var q = norm($('q').value), people = {}, order = [];
+    function get(ten){ var k = norm(ten).replace(/\s+/g, ' ').trim(); if(!people[k]){ people[k] = { ten: ten, ngay: null, kenh: null }; order.push(k); } return people[k]; }
+    (data.mot11 || []).forEach(function(x){ get(x.ten || x.slug).ngay = x; });
+    (data.boKit || []).forEach(function(x){ get(x.ten || x.slug).kenh = x; });
+    var list = order.map(function(k){ return people[k]; }).filter(function(p){ return !q || norm(p.ten + ' ' + (p.ngay ? p.ngay.slug : '') + ' ' + (p.kenh ? p.kenh.slug : '')).indexOf(q) >= 0; });
+    $('n1').textContent = '(' + list.length + ')';
+    $('l1').innerHTML = list.length ? list.map(function(p){
+      return '<div class="row" style="display:block"><b style="font-size:17px">' + esc(p.ten) + (p.kenh ? '<span class="tag ' + (p.kenh.soBang >= (p.kenh.tongBang || 6) ? 'ok' : '') + '">' + p.kenh.soBang + '/' + (p.kenh.tongBang || 6) + ' bảng</span>' : '') + '</b>' +
+        (p.ngay ? linkRow('Lộ trình theo ngày', p.ngay, 'Khoá 1:1' + (p.ngay.linkNgan ? ' · link ngắn: ' + p.ngay.linkNgan.replace('https://hesinhthaihieu.com/lotrinh90ngay/', '') : '')) : '') +
+        (p.kenh ? linkRow('Trang kênh (bộ kit)', p.kenh, 'Cập nhật ' + ago(p.kenh.capNhat) + (p.kenh.thieuBang && p.kenh.thieuBang.length ? ' · chưa có: ' + p.kenh.thieuBang.join(', ') : '') + (p.kenh.thieuTruong && p.kenh.thieuTruong.length ? ' · Lịch cũ, thiếu: ' + p.kenh.thieuTruong.join(', ') : '')) : '') + '</div>'; }).join('') : '<div class="empty">Không có học viên nào khớp.</div>';
     Array.prototype.forEach.call(document.querySelectorAll('[data-link]'), function(bt){
       bt.onclick = function(){ var l = bt.getAttribute('data-link'); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function(){ bt.textContent = 'Đã chép'; setTimeout(function(){ bt.textContent = 'Chép link'; }, 1500); }, function(){ window.prompt('Chép link này:', l); }); };
     });
@@ -98,7 +101,7 @@ input[type=text],input[type=email],input[type=password]{ width:100%; font:inheri
       if(!s){ $('login').classList.remove('hide'); $('main').classList.add('hide'); return; }
       $('login').classList.add('hide'); $('main').classList.remove('hide'); msg('Đang tải danh sách…');
       return fetch(BASE + 'api/lo-trinh-admin', { headers: { Authorization: 'Bearer ' + s.access_token } }).then(function(x){ return x.json().then(function(j){ return { st: x.status, j: j }; }); }).then(function(o){
-        if(o.st === 403){ msg('Tài khoản này không phải chủ hệ thống nên không xem được danh sách.', true); $('l1').innerHTML = ''; $('l2').innerHTML = ''; return; }
+        if(o.st === 403){ msg('Tài khoản này không phải chủ hệ thống nên không xem được danh sách.', true); $('l1').innerHTML = ''; return; }
         if(o.st !== 200 || !o.j || !o.j.ok){ msg('Chưa tải được danh sách, tải lại trang giúp mình.', true); return; }
         data = o.j; msg(''); draw();
       });

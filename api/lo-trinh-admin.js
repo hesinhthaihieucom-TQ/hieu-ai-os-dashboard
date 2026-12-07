@@ -54,10 +54,21 @@ module.exports = async (req, res) => {
       pages = pr.ok ? await pr.json() : [];
     }
   }
+  // Kiểm tra bảng nào còn cũ (Quỳnh 07/12): thiếu bảng nào, bảng Lịch thiếu trường mới nào. Chỉ lấy vài trường nhỏ của Lịch (không tải cả bảng).
+  const ALL = [['ho-so', 'Hồ sơ'], ['lich', 'Lịch'], ['bo-link', 'Link'], ['hom-nay', 'Hôm nay'], ['duyet-dang', 'Đăng/Bình luận'], ['tuan', 'Báo cáo tuần']];
+  const lichBy = {};
+  const idsL = sites.map(s => s.user_id).filter(x => /^[0-9a-f-]{36}$/i.test(String(x)));
+  if (idsL.length) {
+    const lr = await supabaseAdmin(`hieukenh_pages?user_id=in.(${idsL.join(',')})&page_key=eq.lich&select=user_id,gv:data->gio_vang,so:data->so_bai_ngay,db:data->dang_bieu_do,cd:data->chu_de_bieu_do&limit=500`);
+    (lr.ok ? await lr.json() : []).forEach(r => { lichBy[r.user_id] = r; });
+  }
   const bo = sites.map(s => {
     const mine = pages.filter(p => p.user_id === s.user_id);
     const last = mine.reduce((m, p) => (p.updated_at > m ? p.updated_at : m), s.updated_at || '');
-    return { ten: s.ten, slug: s.slug, link: SITE + s.slug + '/', soBang: mine.length, capNhat: last, taoLuc: s.created_at };
+    const thieuBang = ALL.filter(a => !mine.some(p => p.page_key === a[0])).map(a => a[1]);
+    const L = lichBy[s.user_id], thieuTruong = [];
+    if (L) { if (!L.gv) thieuTruong.push('giờ vàng'); if (L.so == null) thieuTruong.push('số bài mỗi ngày'); if (!L.db) thieuTruong.push('biểu đồ dạng bài'); if (!L.cd) thieuTruong.push('biểu đồ chủ đề'); }
+    return { ten: s.ten, slug: s.slug, link: SITE + s.slug + '/', soBang: mine.length, tongBang: ALL.length, thieuBang, thieuTruong, capNhat: last, taoLuc: s.created_at };
   });
 
   res.status(200).json({ ok: true, mot11, boKit: bo, chuaCoBang: !sr.ok });
