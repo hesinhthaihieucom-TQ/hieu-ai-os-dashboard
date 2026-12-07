@@ -10,6 +10,7 @@ const { checkAccess } = require('./hieukenh-publish');
 
 const BUCKET = 'hieukenh-media';
 const KIT_PATH = 'kit/Hieu_de_Xay_Kenh.zip';
+const EDITAI_KIT_PATH = 'kit/Hieu-Kenh-Edit-Video-AI.zip'; // công cụ khoá Edit Video bằng AI, tải lại là ghi đè (api/edit-ai-hoc.js lấy link từ đây)
 const MAX_MB = 50; // gói Supabase hiện tại giới hạn 50MB mỗi file; video dài hơn thì học viên nén hoặc để trên máy
 
 function hdr(key) { return { 'content-type': 'application/json', apikey: key, Authorization: `Bearer ${key}` }; }
@@ -46,10 +47,11 @@ module.exports = async (req, res) => {
       const laQuynh = String(user.email || '').toLowerCase() === 'ruby.tuquynh911@gmail.com';
       if (!laQuynh && !(await isAdmin(user.id))) { res.status(403).json({ error: 'Chỉ admin tải bộ kit lên được.' }); return; }
       await ensureBucket(key);
-      const r = await fetch(`${SUPABASE_URL}/storage/v1/object/upload/sign/${BUCKET}/${KIT_PATH}`, { method: 'POST', headers: Object.assign(hdr(key), { 'x-upsert': 'true' }), body: '{}' });
+      const kp = body.which === 'editai' ? EDITAI_KIT_PATH : KIT_PATH;
+      const r = await fetch(`${SUPABASE_URL}/storage/v1/object/upload/sign/${BUCKET}/${kp}`, { method: 'POST', headers: Object.assign(hdr(key), { 'x-upsert': 'true' }), body: '{}' });
       if (!r.ok) { res.status(500).json({ error: 'Chưa tạo được link tải lên.' }); return; }
       const d = await r.json();
-      res.status(200).json({ uploadUrl: `${SUPABASE_URL}/storage/v1${d.url}`, path: KIT_PATH });
+      res.status(200).json({ uploadUrl: `${SUPABASE_URL}/storage/v1${d.url}`, path: kp });
       return;
     }
     if (body.action === 'sign') {
