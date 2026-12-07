@@ -201,7 +201,7 @@
   CSS += '#kit .kvdn{position:sticky;top:54px;z-index:6;background:var(--bg,#FFF7F0);padding:6px 0 8px;margin:0 0 8px}#kit .kvdnc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#kit .kvdnc::-webkit-scrollbar{display:none}'+
   '#kit .kvdnb{flex:0 0 auto;font:inherit;font-size:14.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}#kit .kvdnb.on{background:var(--brand);border-color:var(--brand);color:#fff}'+
   '#kit .kvdncnt{font-size:13px;font-weight:800;color:var(--mute);text-align:right;margin-top:4px}#kit .kvdac{display:flex;gap:10px;margin:16px 0 4px}#kit .kvdac button{flex:1;font:inherit;font-size:16px;font-weight:800;border-radius:14px;padding:12px 0;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}#kit .kvdac .kvdnx{background:var(--brand);border-color:var(--brand);color:#fff}#kit .kvdac button:disabled{opacity:.35}';
-  CSS += '#kit .kvhd{background:#fff;border:2px solid #FED7AA;border-radius:16px;padding:10px 14px;margin:0 0 14px}#kit .kvhd summary{font-size:16px}#kit .kvhd1{font-size:15.5px;margin:8px 0 4px}#kit .kvhd ol{margin:6px 0;padding-left:22px;font-size:15.5px;line-height:1.55}#kit .kvhd li{margin:3px 0}#kit .kvhd2{font-size:14.5px;background:#FFF7ED;border-radius:10px;padding:6px 10px;color:#9A3412;font-weight:600}';
+  CSS += '#kit .kvhdb{font:inherit;font-size:15px;font-weight:800;color:#EA580C;background:#FFF7ED;border:2px solid #FDBA74;border-radius:999px;padding:7px 16px;margin:0 0 12px;cursor:pointer}';
   CSS += '#kit .kvtlg{font-size:17px;margin:14px 0 6px}#kit .kvch{display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}#kit .kvchl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#kit .kvchr{flex:1;min-width:240px}';
   CSS += '#kit .kvtw.kvo{border:0;background:transparent;box-shadow:none;overflow:visible}#kit .kvtlh{margin:0 0 8px}'+
   '#kit .kvtl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 8px}#kit .kvtl1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}#kit .kvtl1 b{font-size:16px;line-height:1.35}#kit .kvtl1 span{font-weight:800;color:var(--brand);font-size:17px;white-space:nowrap}'+
@@ -1136,22 +1136,41 @@
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
   /* d = { name, pages:{ key:{ data, updated_at } } } ; opts = { logout:fn } */
-  // Hướng dẫn cách dùng từng mục (Quỳnh 07/12: "họ đa phần không biết xài"): mở sẵn lần đầu vào mục, các lần sau thu gọn
-  var HDSD={
-    'bat-dau':['Cài công cụ và chạy lệnh đầu tiên.',['Tải bộ kit về máy và giải nén.','Mở thư mục đó bằng Claude, bấm "Chép câu cài đặt" rồi dán vào Claude.','Gõ lệnh /hieukenh-1-phan-tich-kenh để làm hồ sơ kênh.'],'Kẹt bước nào thì chụp màn hình gửi Zalo, đừng tự mò.'],
-    'cong-cu':['Các công cụ đi kèm để làm bài nhanh hơn.',['Bấm vào công cụ bạn cần.','Làm theo hướng dẫn tải và cài.','Chỉ cài cái nào bạn dùng tới, không cần cài hết.'],'Cài xong chưa chạy được thì nhắn Zalo.'],
-    'ho-so':['Cho bạn biết kênh đang ở đâu, nên làm ngách nào và học kênh nào.',['Xem "Kênh của bạn trong một nhìn" để nắm số hiện tại.','Vào "Câu bio", chọn 1 câu rồi chép dán vào trang Facebook của bạn.','Bấm "Theo dõi" các kênh viral để học cách họ làm.'],'Muốn số liệu mới, chạy lại lệnh 1 trong Claude.'],
-    'bo-link':['Link sản phẩm và câu mời để gắn vào bình luận mỗi bài.',['Chọn chủ đề bài bạn vừa đăng.','Bấm "Chép" ở câu mời phù hợp.','Dán vào bình luận đầu tiên dưới bài của bạn.'],'Mỗi bài gắn 2 đến 3 link, đừng dán hết một lúc.'],
-    'lich':['Lịch cả tuần: mỗi thẻ là một bài cần đăng.',['Chọn ngày ở hàng Thứ 2 đến CN.','Bấm một thẻ để xem câu mở, bố cục và 5 bản viết sẵn.','Ưng bản nào bấm "Chọn bài này", bài sẽ sang mục Hôm nay.'],'Số bài mỗi ngày chọn vừa sức. Không ưng bài thì bấm "Đổi bài khác".'],
-    'hom-nay':['Bài viết sẵn để bạn sao chép và đăng hôm nay.',['Mở bài theo đúng giờ trong danh sách.','Bấm "Sao chép bài", dán lên Facebook rồi đăng.','Dán bình luận ghim và link sản phẩm, rồi tick "Đã đăng".'],'Bài chưa ưng thì dùng các câu huấn luyện ở mục Bắt đầu.'],
-    'duyet-dang':['Claude đăng bài giúp bạn, bạn chỉ duyệt.',['Mở bài chờ duyệt và đọc lại.','Bấm duyệt thì Claude mới đăng, chưa duyệt thì không đăng gì.','Xem bài đã đăng ở danh sách bên dưới.'],'Cài đặt nơi đăng (Facebook, Fanpage, TikTok, YouTube) nằm ở đầu mục này.'],
-    'binh-luan':['Claude soạn sẵn câu trả lời cho người bình luận bài của bạn.',['Đọc câu trả lời đã soạn.','Sửa nếu thấy chưa giống bạn.','Bấm duyệt để gửi đi.'],'Bình luận buồn, hỏi sức khoẻ, khiếu nại hay hỏi chuyển khoản, Claude để bạn tự trả lời.'],
-    'tuan':['Tuần qua kênh bạn chạy thế nào.',['Xem số so với tuần trước (mũi tên xanh là tăng).','Xem dạng bài và giờ nào đang thắng.','Chủ nhật chạy lệnh 6 trong Claude để làm lịch tuần sau.'],'Không cần hiểu hết số, chỉ cần biết tăng hay giảm.']};
-  function huongDan(key){ var h=HDSD[key]; if(!h) return null; var lk='kv-hd-'+key, moLan1=true; try{ moLan1=localStorage.getItem(lk)!=='1'; }catch(e){}
-    var d=el('details','kvhd'); if(moLan1) d.open=true;
-    d.innerHTML='<summary>📖 Cách dùng mục này</summary><div class="kvhd1"><b>Mục này để:</b> '+esc(h[0])+'</div><ol>'+h[1].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol><div class="kvhd2">💡 '+esc(h[2])+'</div>';
-    d.addEventListener('toggle',function(){ if(!d.open){ try{ localStorage.setItem(lk,'1'); }catch(e){} } });
-    return d; }
+  // Hướng dẫn "trỏ" thẳng vào từng chỗ trên màn hình (Quỳnh 07/12: để hộp chữ thì không ai đọc): làm tối nền, khoanh sáng đúng nút/khối, bong bóng nói ngắn.
+  // Tự chạy lần đầu vào mỗi mục; nút "❓ Hướng dẫn" chạy lại. Bước nào không tìm thấy phần tử (đang ẩn) thì tự bỏ qua.
+  function kvVis(){ for(var i=0;i<arguments.length;i++){ var list=document.querySelectorAll('#kit '+arguments[i]); for(var j=0;j<list.length;j++){ var r=list[j].getBoundingClientRect(); if(r.width>0&&r.height>0) return list[j]; } } return null; }
+  var TOURS={
+    'bat-dau':[['.kvbdcau .hnbtn','Bấm để chép','Bấm nút này, rồi mở Claude và dán vào. Claude sẽ tự cài giúp bạn.'],['.kvbdt','Làm xong thì tick','Xong bước nào, bấm vòng tròn số để tick. Trang nhớ giúp bạn.'],['.lkc','Lệnh để gõ trong Claude','Cài xong, gõ lần lượt các lệnh này trong Claude. Lệnh nào cũng ghi rõ kết quả hiện ở mục nào.']],
+    'ho-so':[['.kvdn','.kvside','Các mục của hồ sơ','Bấm tên mục để chuyển. Trên điện thoại cũng có thể vuốt ngang.'],['.kvdnx','h2','Xem hết từng mục','Xem xong bấm Tiếp để sang mục sau. Nhớ chọn 1 câu bio và dán lên trang Facebook của bạn.'],['.kvkf','Học từ kênh viral','Bấm Theo dõi để mở kênh viral cùng ngách, xem họ làm gì rồi học theo.']],
+    'lich':[['.kvdchips','.kvgrid','Chọn ngày','Bấm ngày để xem các bài cần đăng ngày đó, xếp theo giờ.'],['.kvday .kvcell[data-r]','.kvgrid .kvcell[data-r]','Mỗi thẻ là một bài','Bấm thẻ để xem câu mở, bố cục và 5 bản viết sẵn. Ưng bản nào bấm "Chọn bài này".'],['.kvsobai','.kvmix','Số bài mỗi ngày','Chọn số bài vừa sức bạn làm đều mỗi ngày. Lịch tự thêm hoặc bớt khung giờ.']],
+    'hom-nay':[['.hngio','.kvcard','Mỗi khung là một bài','Giờ to bên trái là giờ nên đăng. Mở bài theo đúng giờ.'],['.hncp','.hnbtn','Sao chép bài','Bấm đây, rồi dán lên Facebook và đăng. Không phải gõ lại gì.'],['.kvh1','.kvbar2','Đăng xong thì tick','Đăng xong nhớ tick ô "Đã đăng", thanh này tự tính bạn làm được mấy bài.']],
+    'bo-link':[['.kvcard','h2','Link sản phẩm','Mỗi chủ đề có sẵn câu mời kèm link.'],['.hnbtn','.kvx','Chép câu mời','Bấm chép rồi dán vào bình luận đầu tiên dưới bài của bạn.']],
+    'duyet-dang':[['.kvbl','.kvcard','Mỗi thẻ là một việc','Đọc bài hoặc bình luận chờ bạn duyệt.'],['.kvbl .hnbtn','.hnbtn','Bấm để duyệt','Duyệt thì Claude mới đăng, chưa duyệt thì không đăng gì cả.']],
+    'binh-luan':[['.kvbl','.kvcard','Câu trả lời soạn sẵn','Đọc câu trả lời Claude soạn cho từng người.'],['.kvbl .hnbtn','.hnbtn','Duyệt để gửi','Sửa nếu cần rồi bấm duyệt. Bình luận buồn hoặc khiếu nại Claude để bạn tự trả lời.']],
+    'tuan':[['.kvso','h2','So với tuần trước','Mũi tên xanh là tăng, đỏ là giảm. Chỉ cần biết tăng hay giảm.'],['.kvdnx','.kvcard','Xem tiếp từng mục','Dạng bài và giờ nào thắng thì tuần sau làm nhiều hơn.']],
+    'cong-cu':[['#kit details summary','h2','Bấm để mở','Bấm vào công cụ bạn cần, làm theo hướng dẫn tải và cài. Không cần cài hết.']]};
+  function kvTour(key, steps, onDone){
+    var list=steps.map(function(st){ var e=null; for(var i=0;i<st.length-2&&!e;i++) e=kvVis(st[i]); return e?{e:e,t:st[st.length-2],x:st[st.length-1]}:null; }).filter(Boolean);
+    var old=document.getElementById('kv-tour'); if(old) old.remove();
+    if(!list.length){ if(onDone) onDone(); return; }
+    var ov=document.createElement('div'); ov.id='kv-tour'; ov.style.cssText='position:fixed;inset:0;z-index:99999'; document.body.appendChild(ov);
+    function close(){ ov.remove(); document.removeEventListener('keydown',esc); try{ localStorage.setItem('kv-tour-'+key,'1'); }catch(e){} if(onDone) onDone(); }
+    function esc(ev){ if(ev.key==='Escape') close(); } document.addEventListener('keydown',esc);
+    function show(i){ var st=list[i]; try{ st.e.scrollIntoView({block:'center'}); }catch(e){}
+      setTimeout(function(){ var r=st.e.getBoundingClientRect(), W=window.innerWidth, H=window.innerHeight; ov.innerHTML='';
+        var sp=document.createElement('div'); sp.style.cssText='position:fixed;top:'+(r.top-6)+'px;left:'+(r.left-6)+'px;width:'+(r.width+12)+'px;height:'+(r.height+12)+'px;border-radius:12px;box-shadow:0 0 0 9999px rgba(17,24,39,.74);border:3px solid #FDBA74;pointer-events:none'; ov.appendChild(sp);
+        var w=Math.min(330,W-24), c=document.createElement('div'); c.style.cssText='position:fixed;width:'+w+'px;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:16px;font-family:inherit';
+        c.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#EA580C;letter-spacing:.06em">BƯỚC '+(i+1)+'/'+list.length+'</div><div style="font-weight:800;font-size:18px;margin:4px 0">'+esc2(st.t)+'</div><div style="font-size:16px;line-height:1.55;color:#374151">'+esc2(st.x)+'</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span id="kvt-skip" style="font-size:15px;color:#9CA3AF;padding:8px 4px;cursor:pointer">Bỏ qua</span><div style="display:flex;gap:8px">'+(i>0?'<span id="kvt-back" style="font-size:15px;font-weight:700;color:#EA580C;padding:9px 12px;cursor:pointer">← Trước</span>':'')+'<span id="kvt-next" style="font-size:16px;font-weight:800;color:#fff;background:#EA580C;padding:9px 18px;border-radius:999px;cursor:pointer">'+(i===list.length-1?'Xong ✓':'Tiếp →')+'</span></div></div>';
+        ov.appendChild(c); var h=c.offsetHeight, left=Math.min(Math.max(12,r.left+r.width/2-w/2),W-w-12), top=(r.bottom+16+h<H)?r.bottom+16:Math.max(12,r.top-16-h);
+        c.style.left=left+'px'; c.style.top=top+'px';
+        var ar=document.createElement('div'); var ab=r.bottom+16+h<H; ar.style.cssText='position:fixed;width:16px;height:16px;background:#fff;transform:rotate(45deg);left:'+Math.min(Math.max(left+20,r.left+r.width/2-8),left+w-36)+'px;top:'+(ab?top-8:top+h-8)+'px'; ov.insertBefore(ar,c);
+        c.querySelector('#kvt-skip').onclick=close; c.querySelector('#kvt-next').onclick=function(){ if(i===list.length-1) close(); else show(i+1); }; var bk=c.querySelector('#kvt-back'); if(bk) bk.onclick=function(){ show(i-1); }; },80); }
+    show(0); }
+  function esc2(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function huongDan(key){ if(!TOURS[key]) return null; var b=el('button','kvhdb','❓ Hướng dẫn mục này'); b.type='button'; b.onclick=function(){ kvTour(key,TOURS[key]); };
+    var seen=false; try{ seen=localStorage.getItem('kv-tour-'+key)==='1'; }catch(e){}
+    if(!seen) setTimeout(function(){ if(document.querySelector('#kit .kvhdb')===b) kvTour(key,TOURS[key]); },900);
+    return b; }
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
     var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={demo:!!(d&&d.demo),pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
