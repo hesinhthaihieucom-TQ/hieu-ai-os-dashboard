@@ -103,6 +103,34 @@ body{ font-size:16px; line-height:1.65; }
 .lp-hero .lp-zalo-box{ box-sizing:border-box; width:calc(100% - 28px); }
 .lp-hero-price s{ white-space:nowrap; } .lp-hero-price span{ flex-basis:auto; }
 @media (max-width:360px){ .lp-feat{ grid-template-columns:1fr; } }
+
+.k-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+.k-stats div{ background:#FFF7ED; border-radius:14px; padding:12px 6px; text-align:center; font-size:13.5px; color:#6B7280; line-height:1.3; }
+.k-stats b{ display:block; font-size:22px; color:#EA580C; font-weight:900; }
+.k-cmp{ margin-top:18px; background:#fff; border:2px solid #111827; border-radius:20px; overflow:hidden; box-shadow:0 10px 28px rgba(234,88,12,.12); }
+.k-cmp-h,.k-cmp-r{ display:grid; grid-template-columns:1fr 1fr; }
+.k-cmp-h b{ padding:13px 14px; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+.k-cmp-h .n{ background:#F3F4F6; color:#6B7280; } .k-cmp-h .y{ background:#EA580C; color:#fff; }
+.k-cmp-r span{ padding:16px 14px; font-size:15.5px; line-height:1.4; border-top:1px solid #F3E8DD; }
+.k-cmp-r .n{ color:#6B7280; } .k-cmp-r .y{ color:#111827; font-weight:700; background:#FFF7ED; border-left:1px solid #FED7AA; }
+.k-vs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-vs>div{ border-radius:16px; padding:14px 12px; font-size:15.5px; line-height:1.4; }
+.k-vs .no{ background:#FEF2F2; color:#7F1D1D; } .k-vs .yes{ background:#F0FDF4; color:#14532D; }
+.k-vs h4{ margin:0 0 6px; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+.k-vs p{ margin:0 0 7px; }
+.k-pill{ display:inline-block; font-size:13px; font-weight:800; padding:4px 11px; border-radius:99px; background:#FFEDD5; color:#C2410C; margin-bottom:6px; } .k-pill.ok{ background:#DCFCE7; color:#15803D; }
+.k-p{ margin:10px 14px 0; font-size:16px; line-height:1.6; color:#374151; } .k-card .k-p:last-child{ margin-bottom:14px; }
+.k-dur{ display:inline-block; margin-left:6px; font-size:12.5px; font-weight:800; color:#C2410C; background:#FFEDD5; border-radius:99px; padding:2px 9px; vertical-align:2px; }
+.k-step-h h3{ font-size:19px; }
+.k-gets-full{ margin:16px 0 0; } .k-get2{ align-items:flex-start; } .k-get2 i{ margin-top:2px; font-size:26px; }
+.k-get2 span{ display:block; line-height:1.4; } .k-get2 b{ display:block; font-size:17px; color:#111827; }
+.k-get2 em{ display:block; font-style:normal; font-size:14px; font-weight:800; color:#C2410C; margin:1px 0 4px; }
+.k-get2 small{ display:block; font-size:15px; font-weight:500; color:#4B5563; line-height:1.55; }
+.k-stats4{ grid-template-columns:1fr 1fr; margin-top:16px; } .k-stats4 div{ font-size:14px; padding:14px 8px; }
+.k-big{ font-size:22px; font-weight:900; line-height:1.2; margin:8px 0 !important; }
+.k-pick{ margin-top:14px; padding:18px 16px; text-align:center; border:2px solid #EA580C; background:#FFF7ED; display:flex; flex-direction:column; gap:4px; font-size:16px; color:#374151; }
+.k-pick>b:first-child{ font-size:17px; color:#9A3412; } .k-pick-p{ font-size:32px; font-weight:900; color:#EA580C; line-height:1.15; }
+.k-cmp-r span{ font-size:15px; }
 </style>
 </head>
 <body>
@@ -154,37 +182,41 @@ body{ font-size:16px; line-height:1.65; }
 <div class="wrap">
 
   <!-- 3 BUỔI TRỰC TIẾP (2026-12-04, chị Quỳnh nhấn mạnh): lõi của gói, đặt ngay sau hero -->
-  <section class="lp-section" id="3-buoi">
-    <div class="lp-eyebrow-label" style="text-align:center;">Điều làm nên khác biệt</div>
-    <h2 class="lp-h2 lp-h2-center">3 buổi trực tiếp với Tú Quỳnh<br><span class="gold">định hướng kênh và đồng hành tới viral</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Không phải video quay sẵn. Mỗi buổi <b>2 tiếng, Tú Quỳnh ngồi cùng bạn qua Zoom</b>, mở đúng kênh của bạn ra làm. Giữa các buổi có Zalo và hệ thống AI chạy mỗi ngày, nên bạn không bị bỏ lại một mình.</p>
-    <div class="lp-program-grid">
-      <div class="lp-program-item"><div class="lp-program-num">Buổi 1 · 2 tiếng</div><div class="lp-program-ten">Định hướng kênh</div><div class="lp-program-mota">Tú Quỳnh xem kênh thật của bạn, cùng chốt ngách, câu định vị và mục tiêu viral cụ thể. Cài và chạy thử hệ thống ngay trên máy bạn.<div class="lp-outcome">🎯 Ra khỏi buổi với hướng đi rõ ràng và bộ kit đã chạy.</div></div></div>
-      <div class="lp-program-item"><div class="lp-program-num">Buổi 2 · 2 tiếng</div><div class="lp-program-ten">Soi số thật, chỉnh hướng</div><div class="lp-program-mota">Sau thời gian đăng thật, cả hai nhìn số liệu của chính bạn: bài nào thắng, bài nào chìm, dạng nào hợp giọng bạn. Chỉnh lại lịch và cách viết.<div class="lp-outcome">🎯 Biết chính xác thứ gì đang kéo người xem để làm nhiều hơn.</div></div></div>
-      <div class="lp-program-item full"><div class="lp-program-num">Buổi 3 · 2 tiếng</div><div class="lp-program-ten">Chốt trục viral và kế hoạch tiếp</div><div class="lp-program-mota">Chốt 2 dạng bài là "mỏ vàng" của riêng bạn, bỏ dạng chìm, lên kế hoạch nhân bản và mời nhẹ nhàng để kênh bắt đầu ra khách. Sau đó Tú Quỳnh vẫn đồng hành qua Zalo cho tới khi kênh bạn viral.<div class="lp-outcome">🎯 Có công thức riêng, lặp lại được, không còn phụ thuộc may rủi.</div></div></div>
+  <section class="k-sec" id="3-buoi">
+    <div class="k-tag">Điều làm nên khác biệt</div>
+    <h2 class="k-h2">3 buổi trực tiếp với Tú Quỳnh,<br><em>định hướng kênh và đồng hành tới viral</em></h2>
+    <p class="k-sub">Không phải video quay sẵn. Mỗi buổi <b>2 tiếng, Tú Quỳnh ngồi cùng bạn qua Zoom</b>, mở đúng kênh của bạn ra làm. Giữa các buổi có Zalo và hệ thống AI chạy mỗi ngày, nên bạn không bị bỏ lại một mình.</p>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">1</span><h3>Định hướng kênh <small class="k-dur">2 tiếng</small></h3></div>
+      <p class="k-p">Tú Quỳnh xem kênh thật của bạn, cùng chốt ngách, câu định vị và mục tiêu viral cụ thể. Cài và chạy thử hệ thống ngay trên máy bạn.</p>
+      <div class="k-res">🎯 Ra khỏi buổi với hướng đi rõ ràng và bộ kit đã chạy.</div>
+    </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">2</span><h3>Soi số thật, chỉnh hướng <small class="k-dur">2 tiếng</small></h3></div>
+      <p class="k-p">Sau thời gian đăng thật, cả hai nhìn số liệu của chính bạn: bài nào thắng, bài nào chìm, dạng nào hợp giọng bạn. Chỉnh lại lịch và cách viết.</p>
+      <div class="k-res">🎯 Biết chính xác thứ gì đang kéo người xem để làm nhiều hơn.</div>
+    </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">3</span><h3>Chốt trục viral và kế hoạch tiếp <small class="k-dur">2 tiếng</small></h3></div>
+      <p class="k-p">Chốt 2 dạng bài là "mỏ vàng" của riêng bạn, bỏ dạng chìm, lên kế hoạch nhân bản và mời nhẹ nhàng để kênh bắt đầu ra khách. Sau đó Tú Quỳnh vẫn đồng hành qua Zalo cho tới khi kênh bạn viral.</p>
+      <div class="k-res">🎯 Có công thức riêng, lặp lại được, không còn phụ thuộc may rủi.</div>
     </div>
     <div class="lp-callout" style="margin-top:18px;text-align:center;">Tổng cộng <b>6 tiếng trực tiếp 1:1</b> với người đã đưa kênh từ <b>25K lên hơn 140K</b> người theo dõi. Nội dung từng buổi được Tú Quỳnh điều chỉnh theo đúng kênh của bạn.</div>
   </section>
 
-  <section class="lp-section" id="qua-tang">
-    <div class="lp-eyebrow-label" style="text-align:center;">🎁 Quà tặng kèm khoá 1:1</div>
-    <h2 class="lp-h2 lp-h2-center">Đăng ký là có ngay<br><span class="gold">2 món quà, không mất thêm đồng nào</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div style="display:grid;gap:14px;max-width:640px;margin:18px auto 8px;">
-      <div style="border:2px solid var(--gold,#F0C24B);border-radius:18px;padding:18px 18px 16px;background:rgba(240,194,75,.10);">
-        <div style="font-size:13.5px;font-weight:800;letter-spacing:.06em;color:var(--gold,#B7791F);">QUÀ 1 · GIÁ GỐC 3.500.000đ</div>
-        <div style="font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 6px;color:#111827;">🎬 Công cụ Edit Video Bằng AI + 10 template dựng sẵn</div>
-        <div style="font-size:16px;line-height:1.55;">Tự dựng video chuẩn phong cách bằng AI, không cần thuê editor. Có <b>10 template</b> để làm theo ngay, vào thẳng nhóm Zalo hỗ trợ.</div>
-      </div>
-      <div style="border:2px solid var(--gold,#F0C24B);border-radius:18px;padding:18px 18px 16px;background:rgba(240,194,75,.10);">
-        <div style="font-size:13.5px;font-weight:800;letter-spacing:.06em;color:var(--gold,#B7791F);">QUÀ 2 · DÙNG 1 THÁNG</div>
-        <div style="font-size:22px;font-weight:800;line-height:1.25;margin:4px 0 6px;color:#111827;">📱 App Xây Nhân Hiệu</div>
-        <div style="font-size:16px;line-height:1.55;">AI hỗ trợ bạn làm kênh mỗi ngày: <b>Định vị, Sửa kênh, Viết content, Lịch đăng AI</b>. Tự mở ngay khi hệ thống nhận được tiền.</div>
-      </div>
+  <section class="k-sec" id="qua-tang">
+    <div class="k-tag">🎁 Quà tặng kèm khoá 1:1</div>
+    <h2 class="k-h2">Đăng ký là có ngay<br><em>2 món quà, không mất thêm đồng nào</em></h2>
+    <div class="k-card k-step" style="margin-top:16px;">
+      <div class="k-step-h"><span class="k-num">🎬</span><h3>Công cụ Edit Video Bằng AI + 10 template dựng sẵn</h3></div>
+      <p class="k-p"><span class="k-pill">Quà 1 · giá gốc 3.500.000đ</span><br>Tự dựng video chuẩn phong cách bằng AI, không cần thuê editor. Có <b>10 template</b> để làm theo ngay, vào thẳng nhóm Zalo hỗ trợ.</p>
     </div>
-    <h3 class="lp-h2 lp-h2-center" style="font-size:clamp(22px,5.5vw,28px);margin-top:26px;">Xem thử quà 1: <span class="gold">công cụ Edit Video Bằng AI</span></h3>
-    <p class="lp-h2-sub center">Tự dựng video chuẩn phong cách bằng AI, không cần thuê editor — xem đúng video demo thật và phản hồi thật từ học viên của khoá này.</p>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">📱</span><h3>App Xây Nhân Hiệu</h3></div>
+      <p class="k-p"><span class="k-pill">Quà 2 · dùng 1 tháng</span><br>AI hỗ trợ bạn làm kênh mỗi ngày: <b>Định vị, Sửa kênh, Viết content, Lịch đăng AI</b>. Tự mở ngay khi hệ thống nhận được tiền.</p>
+    </div>
+    <h3 class="k-h2" style="font-size:clamp(22px,5.5vw,27px);margin-top:30px;">Xem thử quà 1:<br><em>công cụ Edit Video Bằng AI</em></h3>
+    <p class="k-sub" style="margin-top:8px;">Xem đúng video demo thật và phản hồi thật từ học viên của khoá này.</p>
     <div class="lp-demo">
       <video controls playsinline preload="none" poster="img/demo-truoc-sau.jpg" width="720" height="1280">
         <source src="img/demo-truoc-sau.mp4" type="video/mp4">
@@ -197,7 +229,7 @@ body{ font-size:16px; line-height:1.65; }
       <figure><img src="img/vd-mau-vang.jpg" alt="Hình minh hoạ bật đúng lúc nói" loading="lazy" width="540" height="960"><figcaption>Hình minh họa bật đúng lúc nói</figcaption></figure>
       <figure><img src="img/vd-cta.jpg" alt="Nhãn kêu gọi hành động" loading="lazy" width="540" height="960"><figcaption>Nhãn kêu gọi bình luận</figcaption></figure>
     </div>
-    <p class="lp-h2-sub center" style="margin-top:22px;">Phản hồi thật từ học viên đang dùng công cụ Edit Video Bằng AI:</p>
+    <p class="k-sub" style="margin-top:24px;">Phản hồi thật từ học viên đang dùng công cụ Edit Video Bằng AI:</p>
     <div class="lp-testi-list al-swipe">
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-hocvien-1.jpg" alt="Học viên nhắn: từ 10h đến giờ AI đã làm xong 8 video, nghĩ 1 ngày làm hết video cho cả tháng" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-role" style="font-size:15px;color:var(--gray);">Học viên nhắn: từ 10h đến giờ AI đã làm xong 8 video, nghĩ 1 ngày làm hết video cho cả tháng</div></div></div></figure>
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-hocvien-2.jpg" alt="Thu Oanh: &quot;Video đầu tiên thấy ưng quá với cách chỉnh sửa của AI&quot;" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-role" style="font-size:15px;color:var(--gray);">Thu Oanh: "Video đầu tiên thấy ưng quá với cách chỉnh sửa của AI"</div></div></div></figure>
@@ -206,78 +238,76 @@ body{ font-size:16px; line-height:1.65; }
     <div class="lp-callout" style="margin-top:22px;text-align:center;">🎁 Khoá học này giá gốc <b>3.500.000đ</b> — bạn được <b>tặng miễn phí</b> khi đăng ký Huấn Luyện 1:1, vào thẳng nhóm Zalo hỗ trợ ngay sau khi thanh toán.</div>
   </section>
 
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Nghe có quen không?</div>
-    <h2 class="lp-h2 lp-h2-center">Học chung thì rẻ,<br><span class="gold">nhưng áp vào kênh MÌNH mới là chỗ khó</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Bên trên là điều bạn đang gặp khi tự học/học chung. Bên dưới là điều thay đổi khi có người đồng hành 1:1.</p>
-    <div class="lp-vs">
-      <div class="lp-vs-row"><div class="lp-vs-no"><i>✕</i><span>Xem hết khoá học, đọc hết bài hướng dẫn, vẫn không biết bắt đầu từ đâu cho đúng kênh của mình.</span></div><div class="lp-vs-yes"><i>✓</i><span>Tú Quỳnh <b>trực tiếp xem kênh của bạn</b>, chỉ đúng chỗ đang vướng thay vì nói chung chung.</span></div></div>
-      <div class="lp-vs-row"><div class="lp-vs-no"><i>✕</i><span>Đăng bài không ai xem, không biết lỗi từ định vị, nội dung hay cách đăng.</span></div><div class="lp-vs-yes"><i>✓</i><span>Cùng bạn mổ xẻ đúng gốc rễ — <b>không đoán mò</b>, không áp công thức chung cho mọi kênh.</span></div></div>
-      <div class="lp-vs-row"><div class="lp-vs-no"><i>✕</i><span>Mua khoá xong để đó, không ai nhắc, học xong lại quên.</span></div><div class="lp-vs-yes"><i>✓</i><span>Có người <b>theo sát</b>, giao việc cụ thể, hẹn lại đúng tiến độ của bạn.</span></div></div>
-      <div class="lp-vs-row"><div class="lp-vs-no"><i>✕</i><span>Dùng công cụ AI một mình, vướng chỗ nào không biết hỏi ai.</span></div><div class="lp-vs-yes"><i>✓</i><span>Có <b>App Xây Nhân Hiệu</b> hỗ trợ triển khai hằng ngày, vướng gì nhắn hỏi Tú Quỳnh trực tiếp.</span></div></div>
+  <section class="k-sec">
+    <div class="k-tag">Nghe có quen không?</div>
+    <h2 class="k-h2">Học chung thì rẻ,<br><em>nhưng áp vào kênh MÌNH mới là chỗ khó</em></h2>
+    <p class="k-sub">Bên trái là điều bạn gặp khi tự học hoặc học chung. Bên phải là điều thay đổi khi có người đồng hành 1:1.</p>
+    <div class="k-cmp">
+      <div class="k-cmp-h"><b class="n">Tự học / học chung</b><b class="y">Có Tú Quỳnh 1:1</b></div>
+      <div class="k-cmp-r"><span class="n">Xem hết khoá học, đọc hết bài hướng dẫn, vẫn không biết bắt đầu từ đâu cho đúng kênh của mình.</span><span class="y">Tú Quỳnh <b>trực tiếp xem kênh của bạn</b>, chỉ đúng chỗ đang vướng thay vì nói chung chung.</span></div>
+      <div class="k-cmp-r"><span class="n">Đăng bài không ai xem, không biết lỗi từ định vị, nội dung hay cách đăng.</span><span class="y">Cùng bạn mổ xẻ đúng gốc rễ, <b>không đoán mò</b>, không áp công thức chung cho mọi kênh.</span></div>
+      <div class="k-cmp-r"><span class="n">Mua khoá xong để đó, không ai nhắc, học xong lại quên.</span><span class="y">Có người <b>theo sát</b>, giao việc cụ thể, hẹn lại đúng tiến độ của bạn.</span></div>
+      <div class="k-cmp-r"><span class="n">Dùng công cụ AI một mình, vướng chỗ nào không biết hỏi ai.</span><span class="y">Có <b>App Xây Nhân Hiệu</b> hỗ trợ triển khai hằng ngày, vướng gì nhắn hỏi Tú Quỳnh trực tiếp.</span></div>
     </div>
-    <div class="lp-callout" style="margin-top:22px;text-align:center;">Khoá học chung dạy cho <b>số đông</b>. Huấn luyện 1:1 là lộ trình <b>chỉ dành cho kênh của bạn</b> — mục tiêu rõ ràng: kênh bạn phải viral thật.</div>
-    <div class="lp-stats">
-      <div><b>3 buổi</b><span>Zoom 1:1, mỗi buổi 2 tiếng</span></div>
-      <div><b>Hiểu Kênh</b><span>+ Edit Video AI + App 1 tháng</span></div>
-      <div><b>7.900K</b><span>đóng 1 lần để bắt đầu</span></div>
-      <div><b>Theo sát</b><span>tới khi kênh viral</span></div>
+    <div class="lp-callout" style="margin-top:22px;text-align:center;">Khoá học chung dạy cho <b>số đông</b>. Huấn luyện 1:1 là lộ trình <b>chỉ dành cho kênh của bạn</b>, mục tiêu rõ ràng: kênh bạn phải viral thật.</div>
+    <div class="k-stats k-stats4">
+      <div><b>3 buổi</b>Zoom 1:1, mỗi buổi 2 tiếng</div>
+      <div><b>Hiểu Kênh</b>+ Edit Video AI + App 1 tháng</div>
+      <div><b>7.900K</b>đóng 1 lần để bắt đầu</div>
+      <div><b>Theo sát</b>tới khi kênh viral</div>
     </div>
   </section>
 
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Bài toán tiền bạc</div>
-    <h2 class="lp-h2 lp-h2-center">So với thuê agency<br><span class="gold">hay tự mày mò cả năm</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-calc">
-      <div class="lp-calc-box">
-        <h3>Nếu bạn THUÊ AGENCY xây kênh</h3>
-        <p>Chi phí phổ biến: vài chục triệu mỗi tháng, chưa chắc đúng chất giọng của bạn.</p>
-        <p>Sau vài tháng bạn đã trả:</p>
-        <div class="lp-calc-big">hàng chục triệu</div>
-        <p style="margin-top:8px;">…mà kênh vẫn mang màu người khác, không phải của bạn.</p>
-      </div>
-      <div class="lp-calc-box">
-        <h3>Nếu bạn TỰ MÀY MÒ MỘT MÌNH</h3>
-        <p>Xem video, đọc bài, thử sai hết tháng này qua tháng khác mà không ai chỉ đúng chỗ sai.</p>
-        <p>Nhiều người mất:</p>
-        <div class="lp-calc-big">cả năm loay hoay</div>
-        <p style="margin-top:8px;">vẫn chưa ra được công thức ổn định cho riêng mình.</p>
-      </div>
+  <section class="k-sec">
+    <div class="k-tag">Bài toán tiền bạc</div>
+    <h2 class="k-h2">So với thuê agency<br><em>hay tự mày mò cả năm</em></h2>
+    <div class="k-vs" style="margin-top:16px;">
+      <div class="no"><h4>Thuê agency xây kênh</h4><p>Chi phí phổ biến: vài chục triệu mỗi tháng, chưa chắc đúng chất giọng của bạn.</p><p class="k-big">hàng chục triệu</p><p>…mà kênh vẫn mang màu người khác, không phải của bạn.</p></div>
+      <div class="no"><h4>Tự mày mò một mình</h4><p>Xem video, đọc bài, thử sai hết tháng này qua tháng khác mà không ai chỉ đúng chỗ sai.</p><p class="k-big">cả năm loay hoay</p><p>vẫn chưa ra được công thức ổn định cho riêng mình.</p></div>
     </div>
-    <div class="lp-callout" style="text-align:center;">Huấn luyện 1:1 với Tú Quỳnh: đóng <b>1 lần 7.900.000đ</b> — có người trực tiếp thiết kế lộ trình và theo sát tới khi kênh bạn viral.</div>
+    <div class="k-card k-pick"><b>Huấn luyện 1:1 với Tú Quỳnh</b><span class="k-pick-p">7.900.000đ</span><span>đóng <b>1 lần</b>, có người trực tiếp thiết kế lộ trình và theo sát tới khi kênh bạn viral.</span></div>
   </section>
 
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Cách đồng hành</div>
-    <h2 class="lp-h2 lp-h2-center">4 bước<br><span class="gold">lộ trình riêng cho kênh của bạn</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Không có giáo trình cố định dùng chung cho mọi người — mỗi bước dưới đây được Tú Quỳnh tự tay thiết kế lại theo đúng kênh, đúng ngách của bạn.</p>
-    <div class="lp-program-grid">
-      <div class="lp-program-item"><div class="lp-program-num">Bước 1</div><div class="lp-program-ten"><svg class="lp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Nhìn thẳng vào kênh của bạn</div><div class="lp-program-mota">Buổi đồng hành đầu tiên: Tú Quỳnh xem kênh thật của bạn, chốt đúng mục tiêu viral cụ thể thay vì mục tiêu chung chung.<div class="lp-outcome">🎯 Làm được: biết chính xác kênh đang thiếu gì và cần làm gì trước tiên.</div></div></div>
-      <div class="lp-program-item"><div class="lp-program-num">Bước 2</div><div class="lp-program-ten"><svg class="lp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg>Thiết kế lộ trình CHỈ RIÊNG cho bạn</div><div class="lp-program-mota">Không áp công thức chung — lộ trình được may đo theo đúng ngách, chất giọng và tốc độ của riêng bạn.<div class="lp-outcome">🎯 Làm được: có kế hoạch rõ từng tuần, không còn mơ hồ phải làm gì tiếp theo.</div></div></div>
-      <div class="lp-program-item"><div class="lp-program-num">Bước 3</div><div class="lp-program-ten"><svg class="lp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Triển khai cùng nhau, có AI hỗ trợ</div><div class="lp-program-mota">Tú Quỳnh trực tiếp sửa định vị, kịch bản, nội dung thật của bạn. App Xây Nhân Hiệu (tặng kèm 1 tháng) lo phần việc lặp đi lặp lại mỗi ngày.<div class="lp-outcome">🎯 Làm được: ra bài thật, đăng thật, không chỉ học lý thuyết suông.</div></div></div>
-      <div class="lp-program-item full"><div class="lp-program-num">Bước 4</div><div class="lp-program-ten"><svg class="lp-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg>Theo sát tới khi kênh viral</div><div class="lp-program-mota">Vướng ở đâu nhắn hỏi trực tiếp ở đó — không phải kiểu "giao bài rồi mất hút". Đồng hành tới khi kênh bạn đạt mốc viral thật.</div></div>
+  <section class="k-sec">
+    <div class="k-tag">Cách đồng hành</div>
+    <h2 class="k-h2">4 bước,<br><em>lộ trình riêng cho kênh của bạn</em></h2>
+    <p class="k-sub">Không có giáo trình cố định dùng chung cho mọi người. Mỗi bước dưới đây được Tú Quỳnh tự tay thiết kế lại theo đúng kênh, đúng ngách của bạn.</p>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">1</span><h3>Nhìn thẳng vào kênh của bạn</h3></div>
+      <p class="k-p">Buổi đồng hành đầu tiên: Tú Quỳnh xem kênh thật của bạn, chốt đúng mục tiêu viral cụ thể thay vì mục tiêu chung chung.</p>
+      <div class="k-res">🎯 Làm được: biết chính xác kênh đang thiếu gì và cần làm gì trước tiên.</div>
+    </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">2</span><h3>Thiết kế lộ trình CHỈ RIÊNG cho bạn</h3></div>
+      <p class="k-p">Không áp công thức chung, lộ trình được may đo theo đúng ngách, chất giọng và tốc độ của riêng bạn.</p>
+      <div class="k-res">🎯 Làm được: có kế hoạch rõ từng tuần, không còn mơ hồ phải làm gì tiếp theo.</div>
+    </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">3</span><h3>Triển khai cùng nhau, có AI hỗ trợ</h3></div>
+      <p class="k-p">Tú Quỳnh trực tiếp sửa định vị, kịch bản, nội dung thật của bạn. App Xây Nhân Hiệu (tặng kèm 1 tháng) lo phần việc lặp đi lặp lại mỗi ngày.</p>
+      <div class="k-res">🎯 Làm được: ra bài thật, đăng thật, không chỉ học lý thuyết suông.</div>
+    </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">4</span><h3>Theo sát tới khi kênh viral</h3></div>
+      <p class="k-p">Vướng ở đâu nhắn hỏi trực tiếp ở đó, không phải kiểu "giao bài rồi mất hút". Đồng hành tới khi kênh bạn đạt mốc viral thật.</p>
     </div>
   </section>
 
   <!-- HIỂU KÊNH (2026-12-04): liệt kê đúng những gì bộ kit làm được, đối chiếu với CAI_DAT.md và references của bộ kit -->
-  <section class="lp-section" id="bo-kit">
-    <div class="lp-eyebrow-label" style="text-align:center;">Có sẵn trong gói</div>
-    <h2 class="lp-h2 lp-h2-center">Hiểu Kênh<br><span class="gold">trợ lý AI làm thay phần việc lặp lại</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Người làm kênh mệt nhất ở chỗ <b>mỗi ngày phải nghĩ đăng gì, viết gì, trả lời ai</b>. Hệ thống chạy ngay trên máy bạn, dùng Claude để làm những việc đó, còn bạn chỉ việc duyệt. <b>Hệ thống này bán riêng từ 1.990.000đ</b>, trong gói 1:1 bạn được dùng trọn.</p>
-    <div class="lp-program-grid">
-      <div class="lp-program-item"><div class="lp-program-num">🔍 Tự dò kênh viral</div><div class="lp-program-ten">Không cần bạn đi tìm đối thủ</div><div class="lp-program-mota">AI tự tìm các kênh viral cùng ngách của bạn (từ 50.000 người theo dõi), mở bài viral thật ra mổ xẻ vì sao họ thắng. Bạn không phải gửi link hay kể tên ai.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">📅 Lịch 13 tuần + giờ vàng</div><div class="lp-program-ten">Biết rõ mỗi ngày đăng gì</div><div class="lp-program-mota">Lịch chủ đề cả 13 tuần, chia số bài theo đúng dạng đang thắng ở ngách của bạn, kèm giờ đăng hợp tệp người theo dõi. Không hợp bài nào, bấm đổi bài ngay trên lịch.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">✍️ Bài viết sẵn mỗi sáng</div><div class="lp-program-ten">Mở máy là có bài</div><div class="lp-program-mota">Mỗi bài có link bài viral cùng chủ đề, công thức đã mổ xẻ, bản viết sẵn theo giọng bạn đã chấm điểm, kèm hashtag. Bạn thêm chuyện thật của mình rồi đăng.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">🤖 Đăng bài tự động</div><div class="lp-program-ten">Facebook, Fanpage, TikTok, YouTube</div><div class="lp-program-mota">AI đăng lên Facebook cá nhân, hẹn giờ cho Fanpage, và đăng lại Reel sang TikTok, YouTube Shorts. Bạn chọn <b>"duyệt rồi mới đăng"</b> hoặc tự đăng luôn.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">💬 Trả lời bình luận</div><div class="lp-program-ten">Không bỏ sót người hỏi mua</div><div class="lp-program-mota">AI trả lời từng người, lọc ra người hỏi mua, gửi link và câu mời đúng lúc, gợi ý ẩn bình luận rác (chỉ ẩn khi bạn đồng ý).</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">🔗 Bộ link &amp; câu mời</div><div class="lp-program-ten">Bài nào cũng gắn sẵn link</div><div class="lp-program-mota">Gửi link sản phẩm của bạn, AI tìm thêm sản phẩm Shopee hợp kênh và tự gắn link, câu mời vào từng bài cho đúng chỗ.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">🎬 Học công thức từ Reel viral</div><div class="lp-program-ten">Chép lời, cắt khung hình</div><div class="lp-program-mota">Dán link một Reel viral, AI tải về, cắt từng khung hình và chép lời ngay trên máy bạn để học cách họ làm. Bạn làm lại theo giọng của mình.</div></div>
-      <div class="lp-program-item"><div class="lp-program-num">📊 Báo cáo tuần</div><div class="lp-program-ten">Biết bài nào thắng, bài nào chìm</div><div class="lp-program-mota">Mỗi tuần AI soi từng bài của bạn, chỉ ra dạng đang thắng và tự chỉnh lịch, giờ đăng, số bài cho tuần sau.</div></div>
-      <div class="lp-program-item full"><div class="lp-program-num">🖥️ Trang Lộ trình riêng</div><div class="lp-program-ten">Mọi thứ hiện thành bảng, nhìn là hiểu</div><div class="lp-program-mota">Kết quả của từng lệnh tự hiện thành bảng đẹp trên trang riêng của bạn (đăng nhập riêng, mở cả trên điện thoại): hồ sơ kênh, lịch, bài hôm nay, bài chờ duyệt, báo cáo tuần. Hết 13 tuần, hệ thống vẫn chạy tiếp sang Chặng 2 "giữ đà và bán đều".</div></div>
+  <section class="k-sec" id="bo-kit">
+    <div class="k-tag">Có sẵn trong gói</div>
+    <h2 class="k-h2">Hiểu Kênh,<br><em>trợ lý AI làm thay phần việc lặp lại</em></h2>
+    <p class="k-sub">Người làm kênh mệt nhất ở chỗ <b>mỗi ngày phải nghĩ đăng gì, viết gì, trả lời ai</b>. Hệ thống chạy ngay trên máy bạn, dùng Claude để làm những việc đó, còn bạn chỉ việc duyệt. <b>Hệ thống này bán riêng từ 1.990.000đ</b>, trong gói 1:1 bạn được dùng trọn.</p>
+    <div class="k-gets k-gets-full">
+      <div class="k-get k-get2"><i>🔍</i><span><b>Tự dò kênh viral</b><em>Không cần bạn đi tìm đối thủ</em><small>AI tự tìm các kênh viral cùng ngách của bạn (từ 50.000 người theo dõi), mở bài viral thật ra mổ xẻ vì sao họ thắng. Bạn không phải gửi link hay kể tên ai.</small></span></div>
+      <div class="k-get k-get2"><i>📅</i><span><b>Lịch 13 tuần + giờ vàng</b><em>Biết rõ mỗi ngày đăng gì</em><small>Lịch chủ đề cả 13 tuần, chia số bài theo đúng dạng đang thắng ở ngách của bạn, kèm giờ đăng hợp tệp người theo dõi. Không hợp bài nào, bấm đổi bài ngay trên lịch.</small></span></div>
+      <div class="k-get k-get2"><i>✍️</i><span><b>Bài viết sẵn mỗi sáng</b><em>Mở máy là có bài</em><small>Mỗi bài có link bài viral cùng chủ đề, công thức đã mổ xẻ, bản viết sẵn theo giọng bạn đã chấm điểm, kèm hashtag. Bạn thêm chuyện thật của mình rồi đăng.</small></span></div>
+      <div class="k-get k-get2"><i>🤖</i><span><b>Đăng bài tự động</b><em>Facebook, Fanpage, TikTok, YouTube</em><small>AI đăng lên Facebook cá nhân, hẹn giờ cho Fanpage, và đăng lại Reel sang TikTok, YouTube Shorts. Bạn chọn <b>"duyệt rồi mới đăng"</b> hoặc tự đăng luôn.</small></span></div>
+      <div class="k-get k-get2"><i>💬</i><span><b>Trả lời bình luận</b><em>Không bỏ sót người hỏi mua</em><small>AI trả lời từng người, lọc ra người hỏi mua, gửi link và câu mời đúng lúc, gợi ý ẩn bình luận rác (chỉ ẩn khi bạn đồng ý).</small></span></div>
+      <div class="k-get k-get2"><i>🔗</i><span><b>Bộ link &amp; câu mời</b><em>Bài nào cũng gắn sẵn link</em><small>Gửi link sản phẩm của bạn, AI tìm thêm sản phẩm Shopee hợp kênh và tự gắn link, câu mời vào từng bài cho đúng chỗ.</small></span></div>
+      <div class="k-get k-get2"><i>🎬</i><span><b>Học công thức từ Reel viral</b><em>Chép lời, cắt khung hình</em><small>Dán link một Reel viral, AI tải về, cắt từng khung hình và chép lời ngay trên máy bạn để học cách họ làm. Bạn làm lại theo giọng của mình.</small></span></div>
+      <div class="k-get k-get2"><i>📊</i><span><b>Báo cáo tuần</b><em>Biết bài nào thắng, bài nào chìm</em><small>Mỗi tuần AI soi từng bài của bạn, chỉ ra dạng đang thắng và tự chỉnh lịch, giờ đăng, số bài cho tuần sau.</small></span></div>
+      <div class="k-get k-get2"><i>🖥️</i><span><b>Trang Lộ trình riêng</b><em>Mọi thứ hiện thành bảng, nhìn là hiểu</em><small>Kết quả của từng lệnh tự hiện thành bảng đẹp trên trang riêng của bạn (đăng nhập riêng, mở cả trên điện thoại): hồ sơ kênh, lịch, bài hôm nay, bài chờ duyệt, báo cáo tuần. Hết 13 tuần, hệ thống vẫn chạy tiếp sang Chặng 2 "giữ đà và bán đều".</small></span></div>
     </div>
     <div class="lp-need" style="margin-top:16px;"><b>Lưu ý trung thực:</b> hệ thống chạy trên <b>máy tính</b> (Mac hoặc Windows) và dùng <b>Claude gói Pro</b> (bạn đăng ký trực tiếp với Claude, không nằm trong học phí). AI chỉ đăng và bình luận khi bạn bật chế độ đó, và dừng ngay khi Facebook báo bất thường. Chưa rành máy thì buổi 1 Tú Quỳnh cài cùng bạn.</div>
   </section>
@@ -337,21 +367,31 @@ body{ font-size:16px; line-height:1.65; }
   </section>
 
   <!-- DEMO LỘ TRÌNH 90 NGÀY (2026-12-03): hình chụp từ trang /lotrinh90ngay thật, tên học viên đã thay bằng "bạn" -->
-  <section class="lp-section" id="lo-trinh-90-ngay">
-    <div class="lp-eyebrow-label" style="text-align:center;">Xem trước lộ trình</div>
-    <h2 class="lp-h2 lp-h2-center">Lộ trình 90 ngày<br><span class="gold">mỗi ngày biết rõ hôm nay làm gì</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Học viên 1:1 có <b>trang Lộ trình riêng</b> (link riêng, đăng nhập riêng). 90 ngày chia thành 13 tuần, mỗi ngày là một bài ngắn: <b>học gì, làm gì, quay gì, đăng bài gì</b>. Làm xong tick một cái, tiến độ tự lưu. Dưới đây là hình chụp thật của trang (bản mẫu).</p>
+  <section class="k-sec" id="lo-trinh-90-ngay">
+    <div class="k-tag">Xem trước lộ trình</div>
+    <h2 class="k-h2">Lộ trình 90 ngày,<br><em>mỗi ngày biết rõ hôm nay làm gì</em></h2>
+    <p class="k-sub">Học viên 1:1 có <b>trang Lộ trình riêng</b> (link riêng, đăng nhập riêng). 90 ngày chia thành 13 tuần, mỗi ngày là một bài ngắn: <b>học gì, làm gì, quay gì, đăng bài gì</b>. Làm xong tick một cái, tiến độ tự lưu. Dưới đây là hình chụp thật của trang (bản mẫu).</p>
     <div class="lp-shot-gallery al-swipe-g">
       <figure><img src="img/lotrinh-demo-1.jpg" alt="Trang chào mừng Lộ trình 90 ngày: toàn cảnh 5 chặng" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Toàn cảnh 5 chặng, nhìn là biết mình đang ở đâu</figcaption></figure>
       <figure><img src="img/lotrinh-demo-2.jpg" alt="Danh sách bài theo tuần, tuần 1 có 7 ngày" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Danh sách 90 bài, chia theo từng tuần</figcaption></figure>
       <figure><img src="img/lotrinh-demo-3.jpg" alt="Bài ngày 4: Học, Làm, Đăng bài, Tick xong" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Mỗi ngày: Học → Làm → Đăng → Tick xong</figcaption></figure>
       <figure><img src="img/lotrinh-demo-4.jpg" alt="Các bước làm chi tiết, có link mở thẳng công cụ trong app" loading="lazy" width="540" height="1169" style="aspect-ratio:auto;"><figcaption>Từng bước chi tiết, bấm là mở đúng công cụ</figcaption></figure>
     </div>
-    <div class="lp-program-grid">
-      <div class="lp-program-item"><div class="lp-program-num">Tháng 1 · Ngày 1–28</div><div class="lp-program-ten">Dọn nền, đăng đều, tìm bài thắng</div><div class="lp-program-mota">Chốt ngách và giọng, sửa ảnh đại diện, ảnh bìa, giới thiệu. Tập đăng đều 7 dạng bài, tập câu mở bài giữ chân người xem. Cuối tháng soi số lần 1, chốt 5 bài thắng.<div class="lp-outcome">🎯 Có trang cá nhân gọn gàng và biết dạng bài nào hợp với mình.</div></div></div>
-      <div class="lp-program-item"><div class="lp-program-num">Tháng 2 · Ngày 29–56</div><div class="lp-program-ten">Nhân bản bài thắng, thêm Reels</div><div class="lp-program-mota">Viết lại bài thắng theo nhiều góc, bắt đầu quay Reels đều theo một khung cố định, lập nhóm người theo dõi của riêng mình. Soi số lần 2, chốt trục nội dung.<div class="lp-outcome">🎯 Kênh có nhịp đăng ổn định, có cả bài viết lẫn video.</div></div></div>
-      <div class="lp-program-item full"><div class="lp-program-num">Tháng 3 · Ngày 57–90</div><div class="lp-program-ten">Hiểu khách, mời nhẹ, chốt kế hoạch tiếp</div><div class="lp-program-mota">Hiểu người theo dõi cần gì, viết bài mời nhẹ nhàng (không bán ép), tập trả lời tin nhắn. Tổng kết 90 ngày và lên kế hoạch nâng cấp cho chặng sau.<div class="lp-outcome">🎯 Kênh bắt đầu có người nhắn hỏi, và bạn có sẵn kế hoạch đi tiếp.</div></div></div>
+    <div style="margin-top:18px;"></div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">1</span><h3>Tháng 1 · Ngày 1–28: Dọn nền, đăng đều, tìm bài thắng</h3></div>
+      <p class="k-p">Chốt ngách và giọng, sửa ảnh đại diện, ảnh bìa, giới thiệu. Tập đăng đều 7 dạng bài, tập câu mở bài giữ chân người xem. Cuối tháng soi số lần 1, chốt 5 bài thắng.</p>
+      <div class="k-res">🎯 Có trang cá nhân gọn gàng và biết dạng bài nào hợp với mình.</div>
+    </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">2</span><h3>Tháng 2 · Ngày 29–56: Nhân bản bài thắng, thêm Reels</h3></div>
+      <p class="k-p">Viết lại bài thắng theo nhiều góc, bắt đầu quay Reels đều theo một khung cố định, lập nhóm người theo dõi của riêng mình. Soi số lần 2, chốt trục nội dung.</p>
+      <div class="k-res">🎯 Kênh có nhịp đăng ổn định, có cả bài viết lẫn video.</div>
+    </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">3</span><h3>Tháng 3 · Ngày 57–90: Hiểu khách, mời nhẹ, chốt kế hoạch tiếp</h3></div>
+      <p class="k-p">Hiểu người theo dõi cần gì, viết bài mời nhẹ nhàng (không bán ép), tập trả lời tin nhắn. Tổng kết 90 ngày và lên kế hoạch nâng cấp cho chặng sau.</p>
+      <div class="k-res">🎯 Kênh bắt đầu có người nhắn hỏi, và bạn có sẵn kế hoạch đi tiếp.</div>
     </div>
     <details class="lp-faq-item" style="margin-top:16px;"><summary>Xem tên đủ 13 tuần</summary><div class="lp-faq-answer">
       Tuần 1: Dọn nền, chốt giọng<br>Tuần 2: Tập đăng đều, 7 dạng bài<br>Tuần 3: Mở bài giữ chân người xem<br>Tuần 4: Soi số lần 1, chốt 5 bài thắng<br>Tuần 5: Nhân bản bài thắng<br>Tuần 6: Thêm Reels<br>Tuần 7: Tập người của riêng<br>Tuần 8: Soi số lần 2, chốt trục<br>Tuần 9: Hiểu khách<br>Tuần 10: Bài mời nhẹ<br>Tuần 11: Trả lời tin nhắn<br>Tuần 12: Tổng kết 90 ngày<br>Tuần 13: Nâng cấp và kế hoạch tiếp
@@ -360,10 +400,9 @@ body{ font-size:16px; line-height:1.65; }
   </section>
 
   <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Sản phẩm thật</div>
-    <h2 class="lp-h2 lp-h2-center">Kết quả thật<br><span class="gold">từ chính công thức này</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Đây là case thực tế của Tú Quỳnh và học viên khi áp dụng công thức sẽ đồng hành cùng bạn trong khoá 1:1.</p>
+    <div class="k-tag">Sản phẩm thật</div>
+    <h2 class="k-h2">Kết quả thật,<br><em>từ chính công thức này</em></h2>
+        <p class="lp-h2-sub center">Đây là case thực tế của Tú Quỳnh và học viên khi áp dụng công thức sẽ đồng hành cùng bạn trong khoá 1:1.</p>
     <p class="lp-h2-sub center" style="margin-top:22px;"><b>Case học viên — Nga Tiến, kênh "Ngộ Để Hạnh Phúc"</b></p>
     <div class="lp-testi-list">
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;">
@@ -389,10 +428,9 @@ body{ font-size:16px; line-height:1.65; }
   </section>
 
   <section class="lp-section lp-teacher">
-    <div class="lp-eyebrow-label" style="text-align:center;">Người đồng hành</div>
+    <div class="k-tag">Người đồng hành</div>
     <h2 class="lp-h2 lp-h2-center">Ai sẽ <span class="gold">trực tiếp huấn luyện bạn?</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-teacher-card">
+        <div class="lp-teacher-card">
       <div class="lp-teacher-top">
         <img src="img/founder.jpg" alt="Lê Tú Quỳnh" width="360" height="379" loading="lazy">
         <div><div class="lp-teacher-name">Lê Tú Quỳnh</div><div class="lp-teacher-role">Người sáng tạo nội dung số · Người sáng lập Hệ Sinh Thái HIỂU</div></div>
@@ -405,10 +443,9 @@ body{ font-size:16px; line-height:1.65; }
   </section>
 
   <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Học viên nói gì</div>
-    <h2 class="lp-h2 lp-h2-center">Tin nhắn thật<br><span class="gold">từ học viên</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Tin nhắn thật từ học viên đã học công thức xây nhân hiệu, nền tảng phương pháp sẽ dùng trong khoá 1:1.</p>
+    <div class="k-tag">Học viên nói gì</div>
+    <h2 class="k-h2">Tin nhắn thật,<br><em>từ học viên</em></h2>
+        <p class="lp-h2-sub center">Tin nhắn thật từ học viên đã học công thức xây nhân hiệu, nền tảng phương pháp sẽ dùng trong khoá 1:1.</p>
     <div class="lp-testi-list al-swipe">
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-linh-khuc.jpg" alt="Tin nhắn cảm nhận của học viên Linh Khúc" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Linh Khúc</div><div class="lp-testi-role">Tìm ra đúng ngách của mình sau khi học công thức định vị</div></div></div></figure>
       <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/fb-quynh-nhu.jpg" alt="Tin nhắn cảm nhận của học viên Hà Thị Quỳnh Như" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Hà Thị Quỳnh Như</div><div class="lp-testi-role">Tin nhắn cảm ơn sau buổi học</div></div></div></figure>
@@ -417,10 +454,9 @@ body{ font-size:16px; line-height:1.65; }
   </section>
 
   <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Dành cho ai</div>
-    <h2 class="lp-h2 lp-h2-center">Khoá 1:1 hợp với bạn<br><span class="gold">nếu bạn…</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-fit-chips">
+    <div class="k-tag">Dành cho ai</div>
+    <h2 class="k-h2">Khoá 1:1 hợp với bạn,<br><em>nếu bạn…</em></h2>
+        <div class="lp-fit-chips">
       <span class="lp-fit-chip">✓ Đã thử tự học/học chung mà vẫn chưa áp được vào kênh của mình</span>
       <span class="lp-fit-chip">✓ Muốn có người trực tiếp xem kênh và chỉ đúng chỗ đang vướng</span>
       <span class="lp-fit-chip">✓ Cần người theo sát, hẹn deadline để không bỏ cuộc giữa chừng</span>
