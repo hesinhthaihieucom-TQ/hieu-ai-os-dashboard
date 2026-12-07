@@ -1074,6 +1074,22 @@
     root.appendChild(el('p','kvmo','Gõ <b>/hieukenh</b> trong Claude để thấy menu. Mỗi lệnh xong, kết quả tự hiện ở tab tương ứng trên trang này.'));
     L.forEach(function(g){ root.appendChild(el('div','lkg',esc(g[0]))); var l2=el('div','lkls'); g[1].forEach(function(x){ var r=el('div','lkr lkc');
       r.innerHTML='<div class="lkt" style="font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all">'+esc(x[0])+'</div><div style="font-size:14.5px">'+esc(x[1])+'</div><div class="kvmo" style="text-align:right">'+'→ tab '+esc(x[2])+'</div>'; l2.appendChild(r); }); root.appendChild(l2); });
+    // Cách huấn luyện Claude khi bài chưa ưng (Quỳnh 07/12): không chỉ giọng, mà dạy học viên nói đúng câu để Claude sửa và GHI NHỚ
+    var HL=[['Nghe như AI, văn mẫu','Bài này nghe như văn mẫu. Viết lại, mở bằng một chuyện thật trong kho-chuyen-that.md, có ít nhất 3 chi tiết cụ thể (số lẻ, tên, câu nói nguyên văn), bỏ hết câu chung chung.'],
+      ['Không giống giọng mình','Đọc lại giong-cua-toi.md và 3 đoạn mẫu của mình. Viết lại cho đúng giọng mình, bỏ những từ mình không bao giờ nói. Xong ghi vào mục "Học viên từng chê" chỗ bạn vừa sửa.'],
+      ['Chung chung, ai viết cũng được','Thử đổi tên người viết sang người khác mà bài vẫn đúng thì là chung chung. Viết lại bằng chuyện riêng của mình, thiếu chi tiết thì hỏi mình tối đa 3 câu, đừng bịa.'],
+      ['Mở bài chán','Viết 5 câu mở khác nhau, mỗi câu một kiểu: giữa cảnh, câu nói nguyên văn, con số lẻ, ý kiến ngược, lời thú nhận. Để mình chọn.'],
+      ['Kết bài sáo','Bỏ câu kết kiểu bài học. Kết bằng một hình ảnh hoặc một câu hỏi rất cụ thể về chuyện trong bài.'],
+      ['Dài, lan man','Cắt còn một nửa. Chỉ giữ một ý, một cảm xúc và chi tiết cụ thể nhất.'],
+      ['5 bản giống nhau','5 bản đang giống nhau. Viết lại 5 bản, mỗi bản dùng một chuyện khác trong kho-chuyen-that.md hoặc một góc kể khác.'],
+      ['Giống bài viral quá','Giữ khuôn và nhịp của bài mẫu nhưng đổi toàn bộ chữ, không chuỗi nào quá 5 chữ trùng bài mẫu, nội dung là chuyện thật của mình.'],
+      ['Dạy Claude nhớ lâu','Từ giờ nhớ điều này: [ghi điều bạn muốn, ví dụ "mình không bao giờ viết câu hỏi mở đầu kiểu Bạn có biết"]. Ghi vào mục "Học viên từng chê / từng khen" trong giong-cua-toi.md và áp dụng từ bài sau.']];
+    var hd=el('details','kvhl'); hd.style.cssText='margin-top:14px';
+    hd.appendChild(el('summary','','🎓 Bài Claude viết chưa ưng? Nói câu này để huấn luyện')); 
+    hd.appendChild(el('p','kvmo','Đừng nói "viết hay hơn đi". Chê đúng một thứ mỗi lần, bấm chép câu dưới đây, dán cho Claude. Dạy xong, Claude ghi vào sổ để lần sau không mắc lại.'));
+    HL.forEach(function(x){ var r=el('div','kvhlr'); r.style.cssText='border-top:1px solid var(--line);padding:10px 0';
+      r.innerHTML='<b style="font-size:16px">'+esc(x[0])+'</b>'; var t=el('div','lkx',esc(x[1])); t.style.cssText='display:block;margin:6px 0;font-size:14.5px'; var bt=el('button','hnbtn','📋 Chép câu này'); bt.type='button'; bt.onclick=function(){ copyBtn(bt,x[1],t); }; r.appendChild(t); r.appendChild(bt); hd.appendChild(r); });
+    root.appendChild(hd);
     root.appendChild(el('p','kvmo','Kẹt ở bước nào, chụp màn hình gửi <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a>. Tick các bước lưu trên trình duyệt này.'));
   }
 
