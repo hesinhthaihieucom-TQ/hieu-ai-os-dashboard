@@ -56,10 +56,15 @@ Trong `api/lo-trinh-content.js`: (1) slug phải nằm trong `STUDENTS` (thêm h
 - Mục "chủ đề / dạng bài đang thắng" thuộc **Hồ sơ / Báo cáo tuần**, không để ở Lịch.
 - Gợi ý cài lên điện thoại: chỉ hiện khi **chưa cài và đang ở điện thoại**; đã chạy standalone hoặc ở máy tính thì không hiện, có nút "Mình cài rồi, ẩn đi" (`kv-pwa-hint`).
 
-## 5b. Quy tắc Quỳnh đã chốt (06/12)
-- **Tên sản phẩm trên trang học viên là "Xây Kênh Tự Động"**, không phải "Hiểu Kênh". Tiêu đề trang: `Xây Kênh Tự Động của <tên học viên>` (trang xem thử của Tú Quỳnh ghi `Kênh của …`). Chữ "Hiểu Kênh" còn sót ở tiêu đề tab, màn đăng nhập, manifest, og:title: hỏi Quỳnh trước khi đổi hàng loạt.
-- **Bảng tỷ lệ = biểu đồ tròn (bánh vòng)** kèm danh sách chấm màu + %, không dùng thanh ngang.
-- **Hai loại khác nhau không nằm chung một bảng/cột**: "Dạng bài" và "Khung giờ" tách thành 2 phần, mỗi phần 1 biểu đồ tròn riêng. Gặp bảng trộn 2 thứ thì tách.
+## 5b. Quy tắc Quỳnh đã chốt (06-07/12)
+- **"Xây Kênh Tự Động" là tên chương trình**, đừng đổi hàng loạt chữ "Hiểu Kênh" ở tab, đăng nhập, manifest khi chưa hỏi. Tiêu đề trang: `Xây Kênh Tự Động của <tên>`.
+- **Bảng tỷ lệ** = biểu đồ vòng (chia theo số bài lọt top hoặc số bài) kèm thanh lượt xem, giống "Chủ đề đang thắng". KHÔNG chia phần trăm theo tổng các số trung vị (vô nghĩa), KHÔNG dùng vòng tròn chia theo tổng lượt xem. Bảng trùng với biểu đồ có sẵn thì ẩn.
+- **Hai loại khác nhau không chung một bảng**: "Dạng bài" và "Khung giờ" tách 2 phần.
+- **Thứ tự Hồ sơ**: một nhìn, người xem, ngách, chủ đề/dạng bài đang thắng, giờ đăng, bio, kênh viral, từ khoá, việc còn lại.
+- **Số bài hiển thị = số bài THẬT học viên đang đăng** (`so_bai_ngay`), không hiện số kế hoạch gốc.
+- **Điện thoại dùng thẻ, không cuộn dài**: Hồ sơ và Báo cáo tuần mỗi mục là 1 thẻ (hàng nhãn, Trước/Tiếp, vuốt ngang, `deckify`); Lịch chọn ngày rồi xem bài theo giờ. Trang mới mặc định làm kiểu này.
+- **Giờ vàng, số liệu**: chỉ giờ + nhãn 1-2 chữ, không viết câu.
+- **Content hay**: bộ kit có lệnh 8 `hieukenh-8-giong` (giọng thật + kho chuyện thật) và `references/giong-viet-that.md`; mọi lệnh viết bài đọc chúng trước.
 
 ## 6. Ảnh xem trước khi gửi link (Zalo/Facebook)
 og:title/description nói **lợi ích cho học viên**, không giá, không "ưu đãi". Ảnh 1200×630 `img/thumb-lotrinh-vN.jpg` có chân dung Quỳnh, tiêu đề lợi ích, font Be Vietnam Pro (`api/_lib/fonts`, vẽ bằng `@resvg/resvg-js`). **Đổi ảnh là đổi tên file (v7, v8…)**, vì Zalo/Facebook nhớ ảnh cũ; nhắc dùng Facebook Sharing Debugger quét lại. Tên hệ sinh thái viết hai màu theo `hieukenh-ladipage` mục 10.
