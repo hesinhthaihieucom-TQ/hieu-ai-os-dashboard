@@ -237,8 +237,8 @@ function render(container, ctx, opts){
     const mixed = selTypes.length>1;
     const catType = selTypes[0] || 'expense';
     const mine = catLabels(catType);
-    const extra = RULES.filter(x=>x[2]===catType).map(x=>x[1]).filter(l=>!mine.some(q=>norm(q)===norm(l)));
-    const list = [...mine, ...extra].slice(0,14);
+    const extra = mine.length>=8 ? [] : RULES.filter(x=>x[2]===catType).map(x=>x[1]).filter(l=>!catMatch(l, catType) && !mine.some(q=>norm(q)===norm(l)));
+    const list = [...mine, ...extra];
     return `
       <div style="display:flex;align-items:center;gap:10px;margin:4px 0 12px;"><button class="btn btn-ghost" id="mg-back" style="margin:0;flex:none;">◀</button><div style="flex:1;font-size:22px;font-weight:900;text-align:center;padding-right:48px;">🗂 Quản lý giao dịch</div></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -310,6 +310,14 @@ function render(container, ctx, opts){
     state.cats = data || [];
   }
   const catLabels = (type)=> state.cats.filter(c=>c.type===type).map(c=>c.label);
+  // Quỳnh 07/12: "sao có mấy mục trùng với danh mục mình đã thiết lập" — nhãn gợi ý của luật (Di chuyển, Học tập…) phải DÙNG LẠI
+  // danh mục có sẵn của người dùng (Di chuyển / Xăng xe, Giáo dục / Sách vở…), không tạo thêm bản trùng.
+  const CAT_SYN = { 'hoc tap':'giao duc', 'dien nuoc':'hoa don' };
+  function catMatch(label, type){
+    const n = CAT_SYN[norm(label)] || norm(label); if(!n) return null;
+    const mine = state.cats.filter(c=>c.type===type);
+    return mine.find(c=>norm(c.label)===n) || mine.find(c=>{ const k = norm(c.label); return k.length>=4 && n.length>=4 && (k.includes(n) || n.includes(k)); }) || null;
+  }
 
   // Đoán danh mục: (1) tên danh mục của chính người dùng xuất hiện trong nội dung, (2) luật từ khoá — ưu tiên đổi sang nhãn người dùng đã có.
   function guess(t){
@@ -319,7 +327,7 @@ function render(container, ctx, opts){
     for(const [re,label,type] of RULES){
       if(!re.test(text)) continue;
       if(type==='tich_luy' || type===t.type){
-        const mine = state.cats.find(c=>c.type===type && norm(c.label)===norm(label));
+        const mine = catMatch(label, type);
         return { label: mine ? mine.label : label, type };
       }
     }
@@ -470,8 +478,9 @@ function render(container, ctx, opts){
     const key = groupKey(r);
     const same = state.queue.slice(state.qi+1).filter(x=>groupKey(x)===key).length;
     const mine = catLabels(r.type);
-    const extra = RULES.filter(x=>x[2]===r.type).map(x=>x[1]).filter(l=>!mine.some(m=>norm(m)===norm(l)));
-    const list = [...mine, ...extra].slice(0,11);
+    // Hiện ĐỦ danh mục của người dùng (trước đây cắt còn 11 nên "Sức khỏe / Làm đẹp" bị ẩn); gợi ý của luật chỉ thêm khi họ có ít danh mục.
+    const extra = mine.length>=8 ? [] : RULES.filter(x=>x[2]===r.type).map(x=>x[1]).filter(l=>!catMatch(l, r.type) && !mine.some(m=>norm(m)===norm(l)));
+    const list = [...mine, ...extra];
     const col = r.type==='income' ? 'var(--accent)' : r.type==='tich_luy' ? 'var(--gold)' : 'var(--danger)';
     return `
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
