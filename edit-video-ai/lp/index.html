@@ -25,7 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="theme-light.css?v=14">
+<link rel="stylesheet" href="theme-light.css?v=15">
+<link rel="stylesheet" href="k-blocks.css?v=2">
 <style>
 /* Thang chữ + thẻ ảnh thống nhất theo design-spec.md (mục 2 và 7) */
 body{ font-size:16px; line-height:1.65; }
@@ -59,47 +60,45 @@ body{ font-size:16px; line-height:1.65; }
 </header>
 <main>
 
-<!-- HERO: nỗi đau TRƯỚC giải pháp, ít chữ -->
+<!-- HERO (quy tắc 07/12): nhãn → thẻ nỗi đau (3 nhãn gạch bỏ + 1 câu hỏi) → tiêu đề → 4 thẻ → nút + giá → quà → Zalo; không đoạn mô tả -->
 <section class="lp-hero wrap">
-  <div class="eyebrow">🎬 Công cụ AI edit video · Học theo app từng bước</div>
-  <div class="lp-hero-pain"><span>Thức đến 2 giờ sáng chỉ để dựng 1 video 60 giây.</span><span>Thuê editor thì cả chục triệu, video vẫn nhạt.</span></div>
-  <h1>Edit 10–20 video mỗi ngày bằng AI, <span class="gold">mỗi ngành một kiểu ĐỘC BẢN</span></h1>
-  <p class="sub">Chỉ cần 1 lệnh, chạy ngay trên máy bạn. Video không bị tải lên mạng.</p>
-  <ul class="lp-ticks"><li>Không cần biết edit</li><li>Không cần biết code</li><li>Có người cầm tay chỉ việc</li></ul>
-  <div class="lp-cta-wrap">
-    <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn làm chủ AI edit video →</a>
-    <div class="lp-cta-note"><s class="lp-old-inline">3.500.000đ</s> <b class="tc-lp-price">990.000đ</b> · Ưu đãi 50 học viên đầu tiên</div>
-    <a class="k-btn2" href="#kieu-video">▶ Xem video dựng bằng AI</a>
+  <div class="eyebrow">🎬 Công cụ AI edit video</div>
+  <div class="k-pain">
+    <div class="k-strike"><span>Thức khuya dựng video</span><span>Thuê editor cả chục triệu</span><span>Video vẫn nhạt</span></div>
+    <p class="k-pain-q">Mà người khác vẫn ra video <mark>MỖI NGÀY</mark>?</p>
   </div>
+  <h1><span class="k-h1a">Edit 10–20 video mỗi ngày bằng AI,</span><span class="gold">mỗi ngành một kiểu ĐỘC BẢN</span></h1>
+  <div class="k-grid4 k-hero-cards">
+    <div class="k-card k-mini"><i>✂️</i><b>Cắt vấp, câu lặp</b><span>tự động</span></div>
+    <div class="k-card k-mini"><i>💬</i><b>Phụ đề tiếng Việt</b><span>đúng chính tả</span></div>
+    <div class="k-card k-mini"><i>🎨</i><b>Mỗi ngành một kiểu</b><span>độc bản</span></div>
+    <div class="k-card k-mini"><i>🔒</i><b>Chạy trên máy bạn</b><span>không tải lên mạng</span></div>
+  </div>
+  <div class="lp-cta-wrap">
+    <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn dựng video bằng AI →</a>
+    <div class="lp-hero-price"><s>3.500.000đ</s><b class="tc-lp-price">990.000đ</b><span>ưu đãi hôm nay</span></div>
+    <div class="lp-cta-note">Đóng 1 lần, không thuê bao, không phát sinh</div>
+  </div>
+  <div class="k-gets">
+    <div class="k-get"><i>🎁</i><span>Tặng <b>100+ prompt</b> viết kịch bản và bộ <b>âm thanh hiệu ứng</b></span></div>
+    <div class="k-get"><i>🆕</i><span><b>Template mới cập nhật liên tục</b>, nhóm Zalo hỗ trợ</span></div>
+  </div>
+  <a class="lp-zalo-box" href="https://zalo.me/0866849193" target="_blank" rel="noopener">
+    <span class="lp-zalo-badge">Zalo</span>
+    <span><b>Tôi muốn hỏi trước</b><br>Kể video bạn cần làm, mình nói thẳng công cụ có hợp không.</span>
+  </a>
   <img class="lp-hero-img" src="img/hero-now.webp" alt="Ví dụ video dựng bằng AI: phụ đề nhấn ý chính, số liệu, cảnh minh hoạ, chữ ký" width="1035" height="734" fetchpriority="high">
   <div class="lp-demo">
     <video controls playsinline preload="none" poster="img/demo-truoc-sau.jpg" width="720" height="1280"><source src="img/demo-truoc-sau.mp4?v=1" type="video/mp4"></video>
-    <div class="lp-demo-cap"><b class="gold">Video thô → video AI dựng xong.</b> Làm bằng đúng quy trình của công cụ.</div>
+    <div class="lp-demo-cap"><b class="gold">Video thô → video AI dựng xong.</b></div>
   </div>
 </section>
 
 <div class="wrap">
 
-  <section class="lp-section k-rv">
-    <div class="k-me"><img src="img/nguoi-day.jpg" alt="Lê Tú Quỳnh" width="96" height="96"><div><b>Lê Tú Quỳnh</b> dạy bạn<div class="k-me-nums"><span>25K → 140K người theo dõi</span><span>Video đăng mỗi ngày đều dựng bằng AI</span></div></div></div>
-  </section>
-
-  <section class="lp-section k-rv">
-    <div class="lp-eyebrow-label" style="text-align:center;">AI làm thay bạn</div>
-    <h2 class="lp-h2 lp-h2-center">Bạn quay.<br><span class="gold">AI lo phần còn lại.</span></h2>
-    <div class="k-tiles">
-      <div class="k-tile"><i>✂️</i>Cắt vấp, câu lặp, khoảng lặng</div>
-      <div class="k-tile"><i>💬</i>Phụ đề tiếng Việt đúng chính tả</div>
-      <div class="k-tile"><i>✨</i>Chữ nhấn, hiệu ứng, tiếng SFX</div>
-      <div class="k-tile"><i>🖼️</i>Hình minh hoạ bật đúng lúc nói</div>
-      <div class="k-tile"><i>🗣️</i>Sửa bằng một câu nói</div>
-      <div class="k-tile"><i>🔒</i>Chạy trên máy bạn, không tải lên mạng</div>
-    </div>
-  </section>
-
-  <section class="lp-section k-rv">
-    <div class="lp-eyebrow-label" style="text-align:center;">Nghe có quen không?</div>
-    <h2 class="lp-h2 lp-h2-center">Quay thì nhanh.<br><span class="gold">Dựng mới là chỗ video nằm im.</span></h2>
+  <section class="k-sec k-rv">
+    <div class="k-tag">Nghe có quen không?</div>
+    <h2 class="k-h2">Quay thì nhanh.<br><em>Dựng mới là chỗ video nằm im.</em></h2>
     <div class="nq" id="nq">
       <div class="nq-pair" style="--d:0.00s">
         <div class="nq-no"><span class="nq-tag">TRƯỚC</span><span class="nq-ico">😩</span><p>Ngồi dựng cả buổi</p></div>
@@ -127,11 +126,27 @@ body{ font-size:16px; line-height:1.65; }
     </div>
   </section>
 
-  <section class="lp-section" id="kieu-video">
-    <div class="lp-eyebrow-label" style="text-align:center;">Sản phẩm thật</div>
-    <h2 class="lp-h2 lp-h2-center">Video dựng bằng<br><span class="gold">chính quy trình này</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Đủ các hiệu ứng, đều dựng bằng AI từ video thô.</p>
+  <section class="k-sec k-rv">
+    <div class="k-tag">Cách làm</div>
+    <h2 class="k-h2">3 bước, <em>mỗi video chừng 10 phút</em></h2>
+    <div class="k-card k-step"><div class="k-step-h"><span class="k-num">1</span><h3>Quay video thô</h3></div>
+      <div class="k-mock"><div class="k-mono">📱 Quay trước máy, nói tự nhiên.<br>Vấp hay lặp cũng không sao.</div></div>
+      <ul class="k-ticks"><li>Điện thoại là đủ</li><li>Không cần quay lại cho trọn</li></ul>
+      <div class="k-res">🎯 Kết quả: có video thô</div></div>
+    <div class="k-card k-step"><div class="k-step-h"><span class="k-num">2</span><h3>Gõ một lệnh</h3></div>
+      <div class="k-mock"><div class="k-mono"><b>&gt; /hieukenh</b><br><em>✓ đang cắt vấp, cắt lặp…</em><br><em>✓ đang chép phụ đề…</em><br><em>✓ xong, mở video</em></div></div>
+      <ul class="k-ticks"><li>AI chọn kiểu video hợp ngành bạn</li><li>Chạy ngay trên máy bạn</li></ul>
+      <div class="k-res">🎯 Kết quả: video hoàn chỉnh</div></div>
+    <div class="k-card k-step"><div class="k-step-h"><span class="k-num">3</span><h3>Xem và sửa bằng lời</h3></div>
+      <div class="k-mock"><div class="k-mono"><b>&gt; sửa chữ ở giây 20 thành “ĐỪNG BỎ LỠ”</b><br><em>✓ đã sửa đúng chỗ đó</em></div></div>
+      <ul class="k-ticks"><li>Nói một câu là sửa</li><li>Ưng thì lưu làm mẫu cho video sau</li></ul>
+      <div class="k-res">🎯 Kết quả: video đúng ý, đăng luôn</div></div>
+  </section>
+
+  <section class="k-sec" id="kieu-video">
+    <div class="k-tag">Sản phẩm thật</div>
+    <h2 class="k-h2">Video dựng bằng<br><em>chính quy trình này</em></h2>
+        <p class="k-sub">Đủ các hiệu ứng, đều dựng bằng AI từ video thô.</p>
     <div class="lp-shot-gallery al-swipe-g">
       <figure><img src="img/now-2.jpg" alt="Tiêu đề phụ đề nhấn ý chính" loading="lazy" width="540" height="960"><figcaption>Tiêu đề &amp; phụ đề nhấn ý chính</figcaption></figure>
       <figure><img src="img/vd-mau-vang.jpg" alt="Hình món ăn bật đúng lúc nói" loading="lazy" width="540" height="960"><figcaption>Hình minh họa bật đúng lúc nói</figcaption></figure>
@@ -145,23 +160,18 @@ body{ font-size:16px; line-height:1.65; }
       <figure><img src="img/demo-4.jpg" alt="Danh sách gạch đầu dòng hiện trên cảnh quay" loading="lazy" width="540" height="960"><figcaption>Danh sách gạch đầu dòng gọn gàng</figcaption></figure>
     </div>
 
-    <p class="lp-h2-sub center" style="margin-top:22px;">Bạn cũng có thể có video như vậy mỗi ngày, mà không phải thức khuya dựng.</p>
+    <p class="k-sub" style="margin-top:22px;">Bạn cũng có thể có video như vậy mỗi ngày, mà không phải thức khuya dựng.</p>
     <div style="text-align:center;margin-top:8px;"><a class="lp-cta" href="#dang-ky-gia">Tôi muốn dựng video như thế này →</a></div>
   </section>
 
-  <section class="lp-section k-rv">
-    <div class="lp-eyebrow-label" style="text-align:center;">Cách làm</div>
-    <h2 class="lp-h2 lp-h2-center">3 bước,<br><span class="gold">mỗi video chừng 10 phút</span></h2>
-    <div class="k-steps">
-      <div class="k-step"><h3><span class="k-step-n">1</span>Quay video thô</h3><div class="k-term">📱 Quay trước máy, nói tự nhiên.<br>Vấp hay lặp cũng không sao.</div><div class="k-res">Kết quả: có file video thô.</div></div>
-      <div class="k-step"><h3><span class="k-step-n">2</span>Gõ một lệnh</h3><div class="k-term"><b>&gt; /hieukenh</b><br><em>✓ đang cắt vấp, cắt lặp…</em><br><em>✓ đang chép phụ đề…</em><div class="k-bar"><span></span></div></div><div class="k-res">Kết quả: AI dựng ra video hoàn chỉnh.</div></div>
-      <div class="k-step"><h3><span class="k-step-n">3</span>Xem và sửa bằng lời</h3><div class="k-term"><b>&gt; sửa chữ ở giây 20 thành “ĐỪNG BỎ LỠ”</b><br><em>✓ đã sửa đúng chỗ đó</em></div><div class="k-res">Kết quả: video đúng ý, đăng luôn.</div></div>
-    </div>
+  <section class="k-sec k-rv">
+    <div class="k-tag">Người đồng hành</div>
+    <div class="k-card k-person"><img src="img/nguoi-day.jpg" alt="Lê Tú Quỳnh" width="92" height="92" loading="lazy"><div><h3>Lê Tú Quỳnh</h3><p>25K → 140K người theo dõi. Video trên kênh đều dựng bằng chính công cụ này.</p></div></div>
   </section>
 
-  <section class="lp-section k-rv">
-    <div class="lp-eyebrow-label" style="text-align:center;">Chỉ có ở đây</div>
-    <h2 class="lp-h2 lp-h2-center">Của mình có,<br><span class="gold">app edit AI khác không có</span></h2>
+  <section class="k-sec k-rv">
+    <div class="k-tag">Chỉ có ở đây</div>
+    <h2 class="k-h2">Của mình có,<br><em>app edit AI khác không có</em></h2>
     <div class="k-vsx" id="k-vsx">
       <div class="k-vsx-band"></div>
       <div class="k-vsx-head"><span></span><b>App edit<br>AI khác</b><b class="y">Công cụ<br>này</b></div>
@@ -180,22 +190,21 @@ body{ font-size:16px; line-height:1.65; }
     <div style="text-align:center;margin-top:18px;"><a class="lp-cta k-pulse" href="#dang-ky-gia">Tôi muốn dùng bản của mình →</a></div>
   </section>
 
-  <section class="lp-section k-rv" id="feedback">
-    <div class="lp-eyebrow-label" style="text-align:center;">Học viên nói gì</div>
-    <h2 class="lp-h2 lp-h2-center">“Quay 1 buổi,<br><span class="gold">xong video cả tuần”</span></h2>
-    <p class="lp-h2-sub center">Chụp nguyên từ nhóm Zalo học viên, không sửa chữ. Bấm vào ảnh để xem lớn.</p>
+  <section class="k-sec k-rv" id="feedback">
+    <div class="k-tag">Học viên nói gì</div>
+    <h2 class="k-h2">“Quay 1 buổi,<br><em>xong video cả tuần”</em></h2>
+    <p class="k-sub">Chụp nguyên từ nhóm Zalo học viên, không sửa chữ. Bấm vào ảnh để xem lớn.</p>
     <div class="fb-stack"><button type="button" class="fb-card" data-src="img/fb-hocvien-4.jpg"><span class="fb-q">“</span><span class="fb-quote">“8 video rồi, có lịch cho 2 ngày. Chỉ mất 1 buổi quay, 1 ngày chỉnh sửa là xong cả tuần”</span><span class="fb-who"><b>Hải Yến</b>Nhắn trong nhóm học viên</span><span class="fb-shot"><img src="img/fb-hocvien-4.jpg" alt="Tin nhắn của Hải Yến: “8 video rồi, có lịch cho 2 ngày. Chỉ mất 1 buổi quay, 1 ngày chỉnh sửa là xong cả tuần”" loading="lazy"><span class="fb-zoom">Bấm để xem lớn</span></span></button><button type="button" class="fb-card" data-src="img/fb-hocvien-1.jpg"><span class="fb-q">“</span><span class="fb-quote">“Từ 10h đến giờ AI đã làm xong 8 video. Nghĩ 1 ngày làm hết video cho cả tháng”</span><span class="fb-who"><b>Học viên nhóm Zalo</b>Nhắn trong nhóm học viên</span><span class="fb-shot"><img src="img/fb-hocvien-1.jpg" alt="Tin nhắn của Học viên nhóm Zalo: “Từ 10h đến giờ AI đã làm xong 8 video. Nghĩ 1 ngày làm hết video cho cả tháng”" loading="lazy"><span class="fb-zoom">Bấm để xem lớn</span></span></button><button type="button" class="fb-card" data-src="img/fb-hocvien-2.jpg"><span class="fb-q">“</span><span class="fb-quote">“Video đầu tiên thấy ưng quá với cách chỉnh sửa của AI”</span><span class="fb-who"><b>Thu Oanh</b>Gửi video đầu tiên tự làm vào nhóm</span><span class="fb-shot"><img src="img/fb-hocvien-2.jpg" alt="Tin nhắn của Thu Oanh: “Video đầu tiên thấy ưng quá với cách chỉnh sửa của AI”" loading="lazy"><span class="fb-zoom">Bấm để xem lớn</span></span></button></div>
     <p class="fb-keo"><b id="fb-so">1 / 4</b> Vuốt ngang, còn 3 tin nữa →</p>
     <div class="fb-ngang" id="fb-ngang"><button type="button" class="fb-card" data-src="img/fb-hocvien-7.jpg"><span class="fb-q">“</span><span class="fb-quote">“Học edit tự động xong lại có động lực sản xuất video”</span><span class="fb-who"><b>Phương Ngoan</b>Nhắn trong nhóm học viên</span><span class="fb-shot"><img src="img/fb-hocvien-7.jpg" alt="Tin nhắn của Phương Ngoan: “Học edit tự động xong lại có động lực sản xuất video”" loading="lazy"><span class="fb-zoom">Bấm để xem lớn</span></span></button><button type="button" class="fb-card" data-src="img/fb-hocvien-5.jpg"><span class="fb-q">“</span><span class="fb-quote">“Tất cả video gốc mình đưa vào edit video AI… nhanh gọn lẹ”</span><span class="fb-who"><b>Candy Hường</b>Nhắn trong nhóm học viên</span><span class="fb-shot"><img src="img/fb-hocvien-5.jpg" alt="Tin nhắn của Candy Hường: “Tất cả video gốc mình đưa vào edit video AI… nhanh gọn lẹ”" loading="lazy"><span class="fb-zoom">Bấm để xem lớn</span></span></button><button type="button" class="fb-card" data-src="img/fb-hocvien-6.jpg"><span class="fb-q">“</span><span class="fb-quote">“Hôm qua đến giờ em để đó được 5 video rồi”</span><span class="fb-who"><b>Học viên nhóm Zalo</b>Nhắn trong nhóm học viên</span><span class="fb-shot"><img src="img/fb-hocvien-6.jpg" alt="Tin nhắn của Học viên nhóm Zalo: “Hôm qua đến giờ em để đó được 5 video rồi”" loading="lazy"><span class="fb-zoom">Bấm để xem lớn</span></span></button><button type="button" class="fb-card" data-src="img/fb-hocvien-3.jpg"><span class="fb-q">“</span><span class="fb-quote">“Tuyệt zời quá” — cả nhóm khen video dựng bằng AI</span><span class="fb-who"><b>Nguyễn Việt Trang</b>Gửi video tự dựng vào nhóm</span><span class="fb-shot"><img src="img/fb-hocvien-3.jpg" alt="Tin nhắn của Nguyễn Việt Trang: “Tuyệt zời quá” — cả nhóm khen video dựng bằng AI" loading="lazy"><span class="fb-zoom">Bấm để xem lớn</span></span></button></div>
     <div class="fb-lb" id="fb-lb" hidden><button type="button" class="fb-lb-x" aria-label="Đóng">✕</button><img alt=""></div>
   </section>
 
-  <section class="lp-section k-rv">
-    <div class="lp-eyebrow-label" style="text-align:center;">Hợp với ai</div>
-    <h2 class="lp-h2 lp-h2-center">Bạn là <span class="gold">người nói trước máy</span></h2>
-    <div class="k-chips"><span>🎤 Người làm nội dung</span><span>🛍️ Bán hàng online</span><span>🧑‍⚕️ Chuyên gia</span><span>💅 Chủ tiệm làm đẹp</span><span>🏠 Môi giới</span><span>🥗 Sức khoẻ</span></div>
-    <p class="lp-h2-sub center" style="margin-top:14px;">Chưa hợp: người chỉ có điện thoại, không có máy tính để dựng.</p>
-    <a class="lp-zalo-box" href="https://zalo.me/0866849193" target="_blank" rel="noopener" style="margin-top:16px;"><span class="lp-zalo-badge">Zalo</span><span><b>Tôi muốn hỏi trước</b><br>Kể video bạn cần làm, mình nói thẳng công cụ có hợp không.</span></a>
+  <section class="k-sec k-rv">
+    <div class="k-tag">Hợp với ai</div>
+    <h2 class="k-h2">Bạn là <em>người nói trước máy</em></h2>
+    <div class="k-chipsx"><span>🎤 Người làm nội dung</span><span>🛍️ Bán hàng online</span><span>🧑‍⚕️ Chuyên gia</span><span>💅 Chủ tiệm làm đẹp</span><span>🏠 Môi giới</span><span>🥗 Sức khoẻ</span></div>
+    <p class="k-sub" style="margin-top:14px;">Chưa hợp: người chỉ có điện thoại, không có máy tính để dựng.</p>
   </section>
 
   <section class="lp-section" id="dang-ky-gia">
@@ -296,7 +305,7 @@ body{ font-size:16px; line-height:1.65; }
 <script>
 // Hiện dần khi cuộn (k-rv, lp-vs, thanh tiến độ). Có prefers-reduced-motion trong CSS.
 (function(){
-  const els=document.querySelectorAll('.k-rv,.lp-vs,.k-step,.k-vsx,.nq');
+  const els=document.querySelectorAll('.k-rv,.lp-vs,.k-vsx,.nq');
   if(!('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); document.querySelectorAll('.k-count').forEach(c=>c.textContent=c.dataset.to); return; }
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll('.k-count').forEach(c=>{ let n=0,to=+c.dataset.to; const t=setInterval(()=>{ c.textContent=++n; if(n>=to) clearInterval(t); },220); }); io.unobserve(e.target); } }),{threshold:.15});
   els.forEach(e=>io.observe(e));

@@ -1,0 +1,114 @@
+/* Khối k-* chép nguyên từ ladipage 1:1 / Hiểu Kênh (Quỳnh 07/12): k-sec, k-card, k-mini, k-step, k-mock, k-pain, k-gets, giá hero... */
+.k-sec{ padding:34px 0 6px; }
+.k-tag{ text-align:center; font-size:12.5px; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:#EA580C; margin-bottom:8px; }
+.k-h2{ text-align:center; font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#111827; margin:0 0 6px; }
+.k-h2 em{ font-style:normal; color:#EA580C; }
+.k-sub{ text-align:center; font-size:16px; color:#4B5563; margin:0 auto 18px; max-width:440px; }
+.k-h2{ text-align:center; font-size:clamp(26px,6.4vw,32px); line-height:1.22; font-weight:800; color:#111827; margin:0 0 6px; }
+.k-h2 em{ font-style:normal; color:#EA580C; }
+.k-sub{ text-align:center; font-size:16px; color:#4B5563; margin:0 auto 18px; max-width:440px; }
+.k-card{ background:#fff; border:1px solid #E5E7EB; border-radius:18px; box-shadow:0 6px 22px rgba(17,24,39,.07); overflow:hidden; }
+.k-lbl{ display:inline-block; font-size:11.5px; font-weight:700; color:#9CA3AF; letter-spacing:1px; text-transform:uppercase; }
+.k-grid4{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-mini{ padding:16px 12px; text-align:center; }
+.k-mini i{ font-style:normal; font-size:34px; display:block; margin-bottom:6px; }
+.k-mini b{ font-size:16px; color:#111827; display:block; line-height:1.3; }
+.k-mini span{ font-size:14px; color:#6B7280; }
+.k-step{ margin-bottom:18px; }
+.k-step-h{ display:flex; align-items:center; gap:10px; padding:14px 14px 0; }
+.k-num{ flex:none; width:34px; height:34px; border-radius:50%; background:#EA580C; color:#fff; font-weight:900; font-size:17px; display:grid; place-items:center; }
+.k-step-h h3{ font-size:20px; margin:0; color:#111827; line-height:1.25; }
+.k-mock{ margin:12px 14px 0; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:14px; padding:12px; }
+.k-ticks{ list-style:none; margin:12px 14px 0; padding:0; }
+.k-ticks li{ font-size:16px; color:#374151; padding:3px 0 3px 24px; position:relative; line-height:1.4; }
+.k-ticks li::before{ content:'✓'; position:absolute; left:0; color:#16A34A; font-weight:900; }
+.k-res{ margin:12px 0 0; padding:11px 14px; background:#FFF7ED; border-top:1px solid #FED7AA; font-size:15.5px; font-weight:700; color:#9A3412; }
+
+/* mock: kênh viral */
+.k-ch{ display:flex; align-items:center; gap:10px; padding:7px 0; font-size:15px; color:#111827; }
+.k-ch+ .k-ch{ border-top:1px dashed #E5E7EB; }
+.k-av{ flex:none; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#FDBA74,#EA580C); }
+.k-av.b{ background:linear-gradient(135deg,#93C5FD,#2563EB); } .k-av.g{ background:linear-gradient(135deg,#86EFAC,#16A34A); }
+.k-ch small{ display:block; color:#6B7280; font-size:13px; }
+.k-ch .k-pill{ margin-left:auto; }
+.k-gets{ display:grid; gap:8px; margin:14px 0; text-align:left; }
+.k-get{ display:flex; gap:10px; align-items:center; background:#fff; border:1px solid #FED7AA; border-radius:14px; padding:10px 12px; font-size:16px; color:#111827; font-weight:600; }
+.k-get i{ font-style:normal; font-size:24px; flex:none; }
+.k-ch .k-pill{ white-space:nowrap; flex:none; } .k-ch>div{ min-width:0; }
+.k-av{ display:grid; place-items:center; font-size:17px; } .k-sec .k-card.k-step{ margin-bottom:16px; } .k-sec .k-h2,.k-sec .k-step-h h3{ text-transform:none; }
+.k-hero-cards{ margin:20px 14px 0; } .k-gets{ margin:14px 14px 0; }
+/* phần dưới hero */
+.lp-hero-price{ display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.lp-hero-price s{ font-size:17px; color:#9CA3AF; }
+.lp-hero-price b{ font-size:30px; font-weight:900; color:#EA580C; letter-spacing:-.01em; }
+.lp-hero-price span{ font-size:14px; font-weight:700; color:#9A3412; background:#FFEDD5; border-radius:99px; padding:3px 10px; }
+.lp-cta-note{ margin-top:6px; }
+.lp-gift{ display:flex; gap:12px; align-items:center; text-align:left; margin:18px auto 0; max-width:520px; padding:12px 14px; border:1.5px dashed #FB923C; border-radius:14px; background:#FFFBF5; font-size:15.5px; line-height:1.5; color:#4B5563; }
+.lp-gift b{ color:#9A3412; } .lp-gift-ic{ font-size:26px; flex:none; }
+.lp-hero .lp-zalo-box{ margin:12px auto 0; border-radius:14px; padding:12px 14px; box-shadow:none; text-align:left; font-size:15.5px; }
+.lp-hero .lp-zalo-box b{ font-size:16px; }
+.lp-hero .lp-zalo-badge{ padding:10px 9px; font-size:14px; }
+.lp-hero-trust{ margin-top:20px; }
+/* hero không có lề trong, nên thẻ tự chừa 14px mỗi bên */
+.lp-hero .lp-zalo-box{ box-sizing:border-box; width:calc(100% - 28px); }
+.lp-hero-price s{ white-space:nowrap; } .lp-hero-price span{ flex-basis:auto; }
+@media (max-width:360px){ .lp-feat{ grid-template-columns:1fr; } }
+
+.k-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px; }
+.k-stats div{ background:#FFF7ED; border-radius:14px; padding:12px 6px; text-align:center; font-size:13.5px; color:#6B7280; line-height:1.3; }
+.k-stats b{ display:block; font-size:22px; color:#EA580C; font-weight:900; }
+.k-cmp{ margin-top:18px; background:#fff; border:2px solid #111827; border-radius:20px; overflow:hidden; box-shadow:0 10px 28px rgba(234,88,12,.12); }
+.k-cmp-h,.k-cmp-r{ display:grid; grid-template-columns:1fr 1fr; }
+.k-cmp-h b{ padding:13px 14px; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+.k-cmp-h .n{ background:#F3F4F6; color:#6B7280; } .k-cmp-h .y{ background:#EA580C; color:#fff; }
+.k-cmp-r span{ padding:16px 14px; font-size:15.5px; line-height:1.4; border-top:1px solid #F3E8DD; }
+.k-cmp-r .n{ color:#6B7280; } .k-cmp-r .y{ color:#111827; font-weight:700; background:#FFF7ED; border-left:1px solid #FED7AA; }
+.k-vs{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.k-vs>div{ border-radius:16px; padding:14px 12px; font-size:15.5px; line-height:1.4; }
+.k-vs .no{ background:#FEF2F2; color:#7F1D1D; } .k-vs .yes{ background:#F0FDF4; color:#14532D; }
+.k-vs h4{ margin:0 0 6px; font-size:14px; letter-spacing:1px; text-transform:uppercase; }
+.k-vs p{ margin:0 0 7px; }
+.k-pill{ display:inline-block; font-size:13px; font-weight:800; padding:4px 11px; border-radius:99px; background:#FFEDD5; color:#C2410C; margin-bottom:6px; } .k-pill.ok{ background:#DCFCE7; color:#15803D; }
+.k-p{ margin:10px 14px 0; font-size:16px; line-height:1.6; color:#374151; } .k-card .k-p:last-child{ margin-bottom:14px; }
+.k-dur{ display:inline-block; margin-left:6px; font-size:12.5px; font-weight:800; color:#C2410C; background:#FFEDD5; border-radius:99px; padding:2px 9px; vertical-align:2px; }
+.k-step-h h3{ font-size:19px; }
+.k-gets-full{ margin:16px 0 0; } .k-get2{ align-items:flex-start; } .k-get2 i{ margin-top:2px; font-size:26px; }
+.k-get2 span{ display:block; line-height:1.4; } .k-get2 b{ display:block; font-size:17px; color:#111827; }
+.k-get2 em{ display:block; font-style:normal; font-size:14px; font-weight:800; color:#C2410C; margin:1px 0 4px; }
+.k-get2 small{ display:block; font-size:15px; font-weight:500; color:#4B5563; line-height:1.55; }
+.k-stats4{ grid-template-columns:1fr 1fr; margin-top:16px; } .k-stats4 div{ font-size:14px; padding:14px 8px; }
+.k-big{ font-size:22px; font-weight:900; line-height:1.2; margin:8px 0 !important; }
+.k-pick{ margin-top:14px; padding:18px 16px; text-align:center; border:2px solid #EA580C; background:#FFF7ED; display:flex; flex-direction:column; gap:4px; font-size:16px; color:#374151; }
+.k-pick>b:first-child{ font-size:17px; color:#9A3412; } .k-pick-p{ font-size:32px; font-weight:900; color:#EA580C; line-height:1.15; }
+.k-cmp-r span{ font-size:15px; }
+
+/* Đầu trang (Quỳnh 07/12: "đoạn đầu cách trình bày nào dễ nhìn hơn"): khối nỗi đau dạng thẻ có vạch cam, tiêu đề nhỏ lại và có tầng, mọi thứ gói trong cột 640px */
+.lp-hero>*{ max-width:640px; margin-left:auto; margin-right:auto; }
+.lp-hero>.k-hero-cards,.lp-hero>.k-gets,.lp-hero>.lp-zalo-box,.lp-hero>.lp-testi-card{ max-width:600px; }
+.k-pain{ margin:16px auto 0; text-align:left; background:#fff; border:1px solid #FED7AA; border-left:5px solid #EA580C; border-radius:16px; padding:16px 18px; box-shadow:0 12px 30px -22px rgba(234,88,12,.6); }
+.lp-hero>.k-pain,.lp-hero>.k-hero-cards,.lp-hero>.k-gets{ box-sizing:border-box; width:calc(100% - 28px); }
+.k-pain p{ margin:0; text-wrap:pretty; }
+.k-pain-1{ font-size:19px; line-height:1.5; color:#111827; font-weight:500; } .k-pain-1 b{ font-weight:800; } .k-pain-1 mark{ background:#FFEDD5; color:#C2410C; font-weight:800; padding:0 6px; border-radius:6px; }
+.k-pain-2{ margin-top:10px !important; font-size:16.5px; line-height:1.55; color:#6B7280; }
+.lp-hero h1{ text-transform:none; font-size:clamp(26px,5.6vw,36px); line-height:1.22; margin-top:22px; letter-spacing:-.01em; }
+.lp-hero h1 .k-h1a{ display:block; font-size:.62em; font-weight:700; color:#6B7280; letter-spacing:.01em; margin-bottom:6px; }
+.lp-hero h1 .gold{ display:block; margin-top:0; font-weight:900; }
+.lp-hero .sub{ font-size:17px; line-height:1.65; text-wrap:pretty; }
+
+/* Bớt chữ ở đầu trang (Quỳnh 07/12: "lắm chữ mà trình bày không dễ nhìn"): nỗi đau = 3 nhãn gạch bỏ + 1 câu hỏi; đoạn mô tả bỏ vì 4 thẻ + 2 quà bên dưới đã nói đủ */
+.k-pain{ text-align:center; border-left:1px solid #FED7AA; border-top:5px solid #EA580C; padding:18px 14px 20px; }
+.k-strike{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.k-strike span{ font-size:15.5px; font-weight:600; color:#9CA3AF; text-decoration:line-through; text-decoration-color:#EF4444; text-decoration-thickness:2px; background:#F3F4F6; border-radius:99px; padding:6px 13px; }
+.k-pain-q{ margin:14px 0 0 !important; font-size:clamp(21px,5.2vw,26px); line-height:1.35; font-weight:800; color:#111827; text-wrap:balance; }
+.k-pain-q mark{ background:#FFEDD5; color:#C2410C; padding:0 7px; border-radius:7px; }
+.lp-hero h1{ margin-bottom:6px; }
+/* Người đồng hành (chép từ he-thong-tu-dong) */
+.k-person{ display:flex; gap:14px; align-items:center; padding:14px; }
+.k-person img{ width:92px; height:92px; border-radius:50%; object-fit:cover; flex:none; border:3px solid #FED7AA; }
+.k-person h3{ font-size:20px; margin:0 0 4px; color:#111827; }
+.k-person p{ margin:0; font-size:15.5px; color:#4B5563; line-height:1.45; }
+.k-mono{ font-family:ui-monospace,Menlo,Consolas,monospace; font-size:14.5px; line-height:1.7; background:#111827; color:#E5E7EB; border-radius:10px; padding:12px; }
+.k-mono b{ color:#FB923C; } .k-mono em{ color:#86EFAC; font-style:normal; }
+.k-chipsx{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:14px; }
+.k-chipsx span{ background:#fff; border:1px solid #E5E7EB; border-radius:999px; padding:8px 14px; font-size:15.5px; font-weight:600; color:#111827; }
+.lp-hero-img{ max-width:600px; border-radius:16px; margin:22px auto 0; display:block; }
