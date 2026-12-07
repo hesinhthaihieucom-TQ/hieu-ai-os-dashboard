@@ -118,7 +118,7 @@ function render(container, ctx){
     const month = new Date().toISOString().slice(0,7);
     const monthStart = month + '-01';
     const sixtyAgo = new Date(Date.now() - 60*86400000).toISOString().slice(0,10);
-    const [setup, monthRefl, entry, weekly, snaps, monthEntries, recent, karma] = await Promise.all([
+    const [setup, monthRefl, entry, weekly, snaps, monthEntries, recent, karma, budgets, recurDraft] = await Promise.all([
       ctx.supabase.from('tc_networth_snapshots').select('estimated_income')
         .eq('user_id', ctx.user.id).not('estimated_income', 'is', null).limit(1).maybeSingle(),
       ctx.supabase.from('tc_monthly_reflections').select('*')
@@ -127,12 +127,14 @@ function render(container, ctx){
       ctx.supabase.from('tc_weekly_reflections').select('id').eq('user_id', ctx.user.id).limit(1).maybeSingle(),
       ctx.supabase.from('tc_networth_snapshots').select('*')
         .eq('user_id', ctx.user.id).order('snapshot_month', { ascending:false }).limit(2),
-      ctx.supabase.from('tc_finance_entries').select('type, amount, category_label')
+      ctx.supabase.from('tc_finance_entries').select('type, amount, category_label, description')
         .eq('user_id', ctx.user.id).gte('entry_date', monthStart),
       ctx.supabase.from('tc_finance_entries').select('entry_date')
         .eq('user_id', ctx.user.id).gte('entry_date', sixtyAgo),
       ctx.supabase.from('tc_karma_history').select('vibe_score')
         .eq('user_id', ctx.user.id).order('taken_at', { ascending:false }).limit(1).maybeSingle(),
+      ctx.supabase.from('tc_budgets').select('category_label, limit_amount').eq('user_id', ctx.user.id).eq('month', month),
+      loadModuleDraft(ctx, 'khoan-co-dinh'),
     ]);
     const r = monthRefl.data;
     const hasGoal = !!(r && (Number(r.goal_income)||Number(r.goal_savings)||Number(r.goal_debt_reduction)||Number(r.goal_new_asset)||(r.goal_new_asset_type||'').trim()));
@@ -157,6 +159,16 @@ function render(container, ctx){
     const by = {};
     me.filter(e=>e.type==='expense' && e.category_label !== TICH_LUY_CATEGORY_LABEL).forEach(e=>{ const k = e.category_label || 'Khác'; by[k] = (by[k]||0) + Number(e.amount); });
     state.topCats = Object.entries(by).map(([label,amount])=>({label,amount})).sort((a,b)=>b.amount-a.amount).slice(0,5);
+    // Cảnh báo ngân sách GIỮA THÁNG (Quỳnh 07/12): mục nào đã chi ≥80% hạn mức, hoặc đã ≥50% mà tiến độ chi nhanh hơn tiến độ tháng 25 điểm %.
+    // Tích Lũy là mục tiêu phải đạt (vượt là tốt) nên không cảnh báo.
+    const dNow = new Date(); const dim = new Date(dNow.getFullYear(), dNow.getMonth()+1, 0).getDate(); const frac = dNow.getDate()/dim;
+    state.monthPct = Math.round(frac*100);
+    state.warns = (budgets.data||[]).filter(b=>b.category_label!==TICH_LUY_CATEGORY_LABEL && Number(b.limit_amount)>0)
+      .map(b=>({ label:b.category_label, pct:Math.round((by[b.category_label]||0)/Number(b.limit_amount)*100) }))
+      .filter(w=>w.pct>=80 || (w.pct>=50 && w.pct/100 > frac+0.25)).sort((a,b)=>b.pct-a.pct).slice(0,3);
+    // Khoản cố định tới hạn mà tháng này chưa ghi (khai ở màn Khoản cố định)
+    const doneKeys = new Set(me.map(e=>e.type+'|'+e.description));
+    state.recurDue = ((recurDraft && recurDraft.items) || []).filter(it=>Number(it.day) <= dNow.getDate() && !doneKeys.has(it.type+'|'+it.name));
     // Chuỗi ngày liên tiếp có ghi chép, tính lùi từ hôm nay (hôm nay chưa ghi thì tính từ hôm qua — chưa mất chuỗi).
     const days = new Set((recent.data||[]).map(x=>x.entry_date));
     const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
@@ -213,6 +225,15 @@ function render(container, ctx){
         <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--danger-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">💸</div><div style="font-size:18px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtShort(state.expense)}</div></div>
         <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--gold-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">🏦</div><div style="font-size:18px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${fmtShort(state.tichLuy)}</div></div>
       </div>
+
+      ${(state.recurDue||[]).length ? `<div class="section" data-key="khoan-co-dinh" style="cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;">
+        <div style="font-size:30px;line-height:1;">🔁</div>
+        <div style="flex:1;min-width:0;"><div style="font-size:17px;font-weight:800;">${state.recurDue.length} khoản cố định chưa ghi</div><div style="font-size:15px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(state.recurDue.map(i=>i.name).join(' · '))}</div></div>
+        <div class="btn btn-sm" style="margin:0;">Ghi</div></div>` : ''}
+      ${(state.warns||[]).length ? `<div class="section" data-key="muc-tieu" style="cursor:pointer;">
+        <div style="font-size:16px;font-weight:800;margin-bottom:10px;">⚠️ Sắp vượt ngân sách <span style="font-weight:600;color:var(--ink-soft);">· mới ${state.monthPct}% tháng</span></div>
+        ${state.warns.map(w=>`<div style="display:flex;align-items:center;gap:10px;margin-top:8px;"><span style="font-size:24px;">${categoryIcon(w.label,'expense')}</span><div style="flex:1;min-width:0;"><div style="font-size:16px;font-weight:700;">${esc(w.label)}</div><div style="height:10px;border-radius:999px;background:var(--line);overflow:hidden;"><div style="height:100%;width:${Math.min(100,w.pct)}%;background:${w.pct>=100?'var(--danger)':'var(--gold)'};border-radius:999px;"></div></div></div><b style="min-width:48px;text-align:right;color:${w.pct>=100?'var(--danger)':'var(--gold-dark)'};">${w.pct}%</b></div>`).join('')}
+      </div>` : ''}
 
       <div class="section" data-key="${total>0?'tong-ket-thang':'ghi-chep'}" style="cursor:pointer;">
         ${total>0 ? `

@@ -491,6 +491,7 @@ function fmtMoneyShort(n){
 function categoryIcon(label, type){
   const s = String(label||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim();
   if(label === TICH_LUY_CATEGORY_LABEL) return '🏦';
+  if(s === 'khac') return '📦'; // mục "Khác" có hình riêng, khỏi rơi về chữ cái "K" (Quỳnh 07/12: có tới mấy mục Khác nhìn lẫn nhau)
   if(s){
     for(const [re, icon] of CATEGORY_ICON_RULES){ if(re.test(s)) return icon; }
   }

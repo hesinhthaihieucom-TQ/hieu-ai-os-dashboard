@@ -131,7 +131,7 @@ function render(container, ctx){
     const navBtn = 'width:40px;height:40px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;';
     const grew = netWorthChange!=null && netWorthChange>0;
     const tree = netWorthChange==null ? '🌱' : (netWorthChange>0 ? '🌳' : netWorthChange===0 ? '🌿' : '🌰');
-    const tile = (icon, val, color, bg, title)=>`<div style="background:${bg};border-radius:18px;padding:12px 2px;text-align:center;" title="${esc(title)}"><div style="font-size:26px;line-height:1;">${icon}</div><div style="font-size:15px;font-weight:800;color:${color};margin-top:4px;">${val}</div></div>`;
+    const tile = (icon, val, color, bg, title, cap)=>`<div style="background:${bg};border-radius:18px;padding:12px 2px;text-align:center;" title="${esc(title)}"><div style="font-size:26px;line-height:1;">${icon}</div><div style="font-size:15px;font-weight:800;color:${color};margin-top:4px;">${val}</div>${cap?`<div style="font-size:14px;color:var(--ink-soft);">${cap}</div>`:''}</div>`;
     const signed = n => n==null ? '—' : (n>=0?'+':'−')+fmtMoneyShort(Math.abs(n));
     const maxM = Math.max(1, ...state.months.map(m=>Math.max(m.income,m.expense)));
 
@@ -144,16 +144,17 @@ function render(container, ctx){
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
         <div class="section dark" style="text-align:center;padding:22px 16px;">
-          <div style="font-size:52px;line-height:1;">${tree}</div>
+          <div style="font-size:15px;color:#9CA396;">Tài sản ròng tăng/giảm cả năm</div>
+          <div style="font-size:52px;line-height:1;margin-top:4px;">${tree}</div>
           <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.15;margin-top:6px;">${signed(netWorthChange)}</div>
           <div style="font-size:15px;color:rgba(255,255,255,.75);margin-top:2px;" title="Tài sản ròng đầu năm → cuối năm">🌳 ${state.netWorthStart==null?'—':fmtMoneyShort(state.netWorthStart)} → ${state.netWorthEnd==null?'—':fmtMoneyShort(state.netWorthEnd)}</div>
           ${state.nwSeries.length>1 ? `<div style="margin-top:12px;">${nwLineHtml()}</div>` : ''}
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px;">
-          ${tile('💰', fmtMoneyShort(state.totalIncome), 'var(--accent-dark)', 'var(--accent-soft)', 'Tổng thu cả năm')}
-          ${tile('💸', fmtMoneyShort(state.totalExpense), 'var(--danger)', 'var(--danger-soft)', 'Tổng chi cả năm')}
-          ${tile('🏦', savingsRate+'%', 'var(--gold-dark)', 'var(--gold-soft)', 'Tỷ lệ tích lũy')}
+          ${tile('💰', fmtMoneyShort(state.totalIncome), 'var(--accent-dark)', 'var(--accent-soft)', 'Tổng thu cả năm', 'Thu')}
+          ${tile('💸', fmtMoneyShort(state.totalExpense), 'var(--danger)', 'var(--danger-soft)', 'Tổng chi cả năm', 'Chi')}
+          ${tile('🏦', savingsRate+'%', 'var(--gold-dark)', 'var(--gold-soft)', 'Tỷ lệ tích lũy', 'Giữ lại')}
         </div>
 
         <div class="section">
@@ -193,8 +194,8 @@ function render(container, ctx){
           ${(state.beliefsResolved.length + state.beliefsActive.length) === 0
             ? `<div style="text-align:center;padding:8px 0;"><div style="font-size:48px;line-height:1;">🌰</div><a href="#tang-thuc" class="btn btn-sm" style="display:inline-block;margin-top:12px;text-decoration:none;">➕</a></div>`
             : `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
-                ${tile('🌳', state.beliefsResolved.length, 'var(--accent-dark)', 'var(--accent-soft)', 'Đã chuyển hoá')}
-                ${tile('🌱', state.beliefsActive.length, 'var(--gold-dark)', 'var(--gold-soft)', 'Còn đang active')}
+                ${tile('🌳', state.beliefsResolved.length, 'var(--accent-dark)', 'var(--accent-soft)', 'Đã chuyển hoá', 'Đã chuyển hoá')}
+                ${tile('🌱', state.beliefsActive.length, 'var(--gold-dark)', 'var(--gold-soft)', 'Còn đang active', 'Đang làm')}
               </div>`}
         </div>
 

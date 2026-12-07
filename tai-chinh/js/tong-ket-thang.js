@@ -301,18 +301,19 @@ function render(container, ctx){
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
         <div class="section dark" style="text-align:center;padding:22px 16px;">
-          <div style="font-size:44px;line-height:1;">${netWorth>=0?'🌳':'🌰'}</div>
+          <div style="font-size:15px;color:#9CA396;">Tài sản ròng (tài sản − nợ)</div>
+          <div style="font-size:44px;line-height:1;margin-top:6px;">${netWorth>=0?'🌳':'🌰'}</div>
           <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.15;margin-top:6px;">${fmtMoneyShort(netWorth)}</div>
           ${netDelta!=null?`<div style="display:inline-block;margin-top:8px;background:${netDelta>=0?'var(--accent)':'var(--danger)'};color:#fff;border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700;">${netDelta>=0?'▲':'▼'} ${fmtMoneyShort(Math.abs(netDelta))}</div>`:''}
           <div style="display:flex;height:14px;border-radius:999px;overflow:hidden;margin:16px 4px 6px;"><div style="width:${assetPct}%;background:#4C9585;"></div><div style="width:${100-assetPct}%;background:#E0875F;"></div></div>
-          <div style="display:flex;justify-content:space-between;font-size:17px;color:#fff;padding:0 4px;"><span>🏦 ${fmtMoneyShort(totalAssets)}</span><span>💳 ${fmtMoneyShort(totalDebts)}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:17px;color:#fff;padding:0 4px;"><span>🏦 Tài sản ${fmtMoneyShort(totalAssets)}</span><span>💳 Nợ ${fmtMoneyShort(totalDebts)}</span></div>
         </div>
 
         <div id="tk-tiles" style="display:grid;grid-template-columns:repeat(${dti!=null?4:3},1fr);gap:8px;margin-bottom:16px;">
-          <div style="background:var(--accent-soft);border-radius:18px;padding:12px 2px;text-align:center;"><div style="font-size:26px;line-height:1;">💰</div><div style="font-size:15px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtMoneyShort(state.cashFlow.income)}</div></div>
-          <div style="background:var(--danger-soft);border-radius:18px;padding:12px 2px;text-align:center;"><div style="font-size:26px;line-height:1;">💸</div><div style="font-size:15px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtMoneyShort(state.cashFlow.expense)}</div></div>
-          <div style="background:var(--gold-soft);border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ tích lũy"><div style="font-size:26px;line-height:1;">🏦</div><div style="font-size:15px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${savingsRate}%</div></div>
-          ${dti!=null ? `<div style="background:${dti>=43?'var(--danger-soft)':dti>=36?'var(--gold-soft)':'var(--accent-soft)'};border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ nợ/thu nhập (DTI)"><div style="font-size:26px;line-height:1;">⚖️</div><div style="font-size:15px;font-weight:800;color:${dtiColor};margin-top:4px;">${dti}%</div></div>` : ''}
+          <div style="background:var(--accent-soft);border-radius:18px;padding:12px 2px;text-align:center;"><div style="font-size:26px;line-height:1;">💰</div><div style="font-size:15px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtMoneyShort(state.cashFlow.income)}</div><div style="font-size:14px;color:var(--ink-soft);">Thu</div></div>
+          <div style="background:var(--danger-soft);border-radius:18px;padding:12px 2px;text-align:center;"><div style="font-size:26px;line-height:1;">💸</div><div style="font-size:15px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtMoneyShort(state.cashFlow.expense)}</div><div style="font-size:14px;color:var(--ink-soft);">Chi</div></div>
+          <div style="background:var(--gold-soft);border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ tích lũy"><div style="font-size:26px;line-height:1;">🏦</div><div style="font-size:15px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${savingsRate}%</div><div style="font-size:14px;color:var(--ink-soft);">Giữ lại</div></div>
+          ${dti!=null ? `<div style="background:${dti>=43?'var(--danger-soft)':dti>=36?'var(--gold-soft)':'var(--accent-soft)'};border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ nợ/thu nhập (DTI)"><div style="font-size:26px;line-height:1;">⚖️</div><div style="font-size:15px;font-weight:800;color:${dtiColor};margin-top:4px;">${dti}%</div><div style="font-size:14px;color:var(--ink-soft);">Nợ/thu</div></div>` : ''}
         </div>
 
         <div class="section">

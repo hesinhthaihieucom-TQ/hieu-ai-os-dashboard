@@ -1,8 +1,7 @@
 (function(){
 const TOUR_STEPS = [
   { selector: '#tt-tiles', title: 'Tổng quan tuần', text: 'Tổng thu, tổng chi, và tỷ lệ tích lũy của tuần đang xem — bấm "← Tuần trước"/"Tuần sau →" ở trên, hoặc mục "Xem lại các tuần đã qua" bên dưới, để xem lại tuần khác.' },
-  { selector: '#tt-feeling-chips', title: 'Nhận xét & đánh giá tuần', text: 'Chấm điểm cảm giác chi tiêu và trả lời vài câu ngắn — 5 câu chấm điểm bên dưới tương ứng đúng 5 Trụ Cột ở Điểm Nghiệp.' },
-  { selector: '#tt-save', title: 'Lưu nhận xét tuần', text: 'Lưu lại để Trang chủ và Điểm Nghiệp cập nhật theo đúng cảm nhận thật của bạn tuần này.' },
+  { selector: '#tt-reflect-box', title: 'Chấm điểm tuần', text: 'Bấm mở ra để chấm cảm giác chi tiêu và 5 trụ cột (tương ứng đúng 5 Trụ Cột ở Điểm Nghiệp), rồi bấm ✓ ở cuối để lưu — Trang chủ và Điểm Nghiệp sẽ cập nhật theo cảm nhận thật của bạn tuần này.' },
 ];
 
 const FEELING_OPTIONS = ['Tiết kiệm tốt', 'Vừa phải', 'Hơi nhiều', 'Quá nhiều'];
@@ -58,6 +57,8 @@ function render(container, ctx){
     // Tab "Chi tiết" (donut theo danh mục) / "Xu hướng" (cột theo từng ngày trong tuần) — kiểu Money
     // Lover, 2026-08-24 góp ý Quỳnh. Không lưu draft — chỉ là cách xem, không phải dữ liệu.
     breakdownTab: { expense:'chi-tiet', income:'chi-tiet' },
+    reflectOpen: false,   // "Chấm điểm tuần" thu gọn mặc định (dài hơn cả phần số liệu); nhớ trạng thái để chọn mặt cười không tự đóng lại
+    incomeOpen: false,   // mục "Thu đến từ đâu?" thu gọn mặc định; nhớ trạng thái để bấm Chi tiết/Xu hướng không tự đóng lại
     budgets: {},
     spentBeforeThisWeek: {},
     budgetMonth: '',
@@ -292,7 +293,24 @@ function render(container, ctx){
       `;
     }
 
-    const maxDay = Math.max(1, ...expenseByDay.map(d=>d.amount));
+    // 1 con số + 1 câu kết luận thay cho biểu đồ cột + "-22%" trơn (Quỳnh 07/12: "có bị khó hiểu quá không").
+    // Biểu đồ cột theo ngày vẫn còn, nằm ở nút "Xu hướng" của mục chi bên dưới.
+    const hasDataNow = totalIncome>0 || totalExpense>0;
+    const R = state.reflection;
+    const doneCount = [R.spending_feeling, R.relationship_score, R.health_score, R.purpose_score, R.parents_connection_score, R.finance_mindset_score, R.reaction_to_others_success].filter(Boolean).length;
+    const net = totalIncome - totalExpense;
+    const spendPct = totalIncome>0 ? Math.round(totalExpense/totalIncome*100) : 0;
+    const verdict = totalIncome<=0
+      ? (totalExpense>0 ? '📝 Tuần này chưa ghi khoản thu' : '🧾 Tuần này chưa có ghi chép')
+      : savingsRate>=20 ? `😊 Giữ lại tốt · chi ${spendPct}% thu`
+      : savingsRate>=0 ? `🙂 Giữ lại được chút · chi ${spendPct}% thu`
+      : `😬 Chi nhiều hơn thu · chi ${spendPct}% thu`;
+    // So với tuần ngay trước (state.history[0]) để thấy đang khá lên hay kém đi; tuần trước trống thì ẩn dòng này.
+    const prevW = state.history[0];
+    const prevNet = prevW ? prevW.income - prevW.expense : null;
+    const prevLine = (prevW && (prevW.income>0 || prevW.expense>0) && hasDataNow)
+      ? (()=>{ const d = net - prevNet; const sg = n => (n<0?'−':(n>0?'+':'')) + fmtMoneyShort(Math.abs(n));
+          return `<div style="font-size:15px;color:#9CA396;margin-top:10px;">Tuần trước ${sg(prevNet)} · ${d>=0?'<span style="color:#7FD1B9;">▲ khá hơn':'<span style="color:#F0A08C;">▼ kém hơn'} ${fmtMoneyShort(Math.abs(d))}</span></div>`; })() : '';
     const hasData = totalIncome>0 || totalExpense>0;
     const navBtn = 'width:40px;height:40px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;';
     return `
@@ -306,18 +324,16 @@ function render(container, ctx){
 
       ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : `
         <div class="section dark" style="text-align:center;padding:20px 16px;">
-          <div style="font-size:30px;line-height:1;">💸</div>
-          <div style="font-size:38px;font-weight:900;color:#fff;line-height:1.15;">${fmtMoneyShort(totalExpense)}</div>
-          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:6px;height:70px;margin:14px 4px 4px;">
-            ${expenseByDay.map(d=>`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;"><div style="height:${Math.max(4, Math.round(d.amount/maxDay*100))}%;background:${d.amount===maxDay&&d.amount>0?'#D9A441':'#4C9585'};border-radius:6px;"></div></div>`).join('')}
-          </div>
-          <div style="display:flex;justify-content:space-between;gap:6px;font-size:14px;color:#9CA396;">${expenseByDay.map(d=>`<span style="flex:1;">${d.label}</span>`).join('')}</div>
+          <div style="font-size:15px;color:#9CA396;">Thu − Chi tuần này</div>
+          <div style="font-size:44px;font-weight:900;color:${net<0?'#F0A08C':'#fff'};line-height:1.15;margin:4px 0 12px;">${net<0?'−':(net>0?'+':'')}${fmtMoneyShort(Math.abs(net))}</div>
+          <div style="display:inline-block;background:rgba(255,255,255,.1);border-radius:999px;padding:7px 16px;font-size:16px;font-weight:700;">${verdict}</div>
+          ${prevLine}
         </div>
 
         <div id="tt-tiles" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
-          <div style="background:var(--accent-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">💰</div><div style="font-size:17px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtMoneyShort(totalIncome)}</div></div>
-          <div style="background:var(--danger-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">💸</div><div style="font-size:17px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtMoneyShort(totalExpense)}</div></div>
-          <div style="background:var(--gold-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">🏦</div><div style="font-size:17px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${savingsRate}%</div></div>
+          <div style="background:var(--accent-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">💰</div><div style="font-size:17px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtMoneyShort(totalIncome)}</div><div style="font-size:14px;color:var(--ink-soft);">Thu</div></div>
+          <div style="background:var(--danger-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">💸</div><div style="font-size:17px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtMoneyShort(totalExpense)}</div><div style="font-size:14px;color:var(--ink-soft);">Chi</div></div>
+          <div style="background:var(--gold-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:30px;line-height:1;">🏦</div><div style="font-size:17px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${savingsRate}%</div><div style="font-size:14px;color:var(--ink-soft);">Giữ lại</div></div>
         </div>
 
         ${hasData ? `
@@ -326,10 +342,10 @@ function render(container, ctx){
           ${breakdownToggleHtml('expense', state.breakdownTab.expense, expenseByCategory, expenseByDay, 'var(--danger)')}
         </div>
 
-        <div class="section">
-          <h3>💰</h3>
-          ${breakdownToggleHtml('income', state.breakdownTab.income, incomeByCategory, incomeByDay, 'var(--accent)')}
-        </div>
+        <details class="section" id="tt-income-box" style="padding:16px 20px;" ${state.incomeOpen?'open':''}>
+          <summary style="cursor:pointer;font-size:17px;font-weight:800;list-style:none;">💰 Thu đến từ đâu? ▾</summary>
+          <div style="margin-top:12px;">${breakdownToggleHtml('income', state.breakdownTab.income, incomeByCategory, incomeByDay, 'var(--accent)')}</div>
+        </details>
 
         <div class="section">
           <h3>🥇🥈🥉</h3>
@@ -348,8 +364,9 @@ function render(container, ctx){
           ${weeklyBudgetHtml()}
         </div>
 
-        <div class="section">
-          <h3>💭 ✍️</h3>
+        <details class="section" id="tt-reflect-box" style="padding:16px 20px;" ${state.reflectOpen?'open':''}>
+          <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;"><span style="font-size:17px;font-weight:800;flex:1;">💭 Chấm điểm tuần</span><span style="font-size:15px;font-weight:700;color:${doneCount===7?'var(--accent)':'var(--ink-soft)'};">${doneCount===7?'✓ ':''}${doneCount}/7</span><span style="color:var(--ink-soft);">▾</span></summary>
+          <div style="margin-top:6px;">
           <div id="tt-feeling-chips" style="display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;">
             ${FEELING_OPTIONS.map((f,i)=>{ const on = state.reflection.spending_feeling===f; return `<div data-feeling="${esc(f)}" title="${esc(f)}" style="cursor:pointer;flex:1;text-align:center;padding:10px 0;border-radius:16px;font-size:30px;background:${on?'var(--accent-soft)':'var(--panel)'};border:2px solid ${on?'var(--accent)':'var(--line)'};${state.reflection.spending_feeling&&!on?'opacity:.45;':''}">${['😊','🙂','😟','😰'][i]}</div>`; }).join('')}
           </div>
@@ -379,7 +396,8 @@ function render(container, ctx){
 
           <button class="btn btn-full" style="font-size:24px;padding:12px;" id="tt-save" ${state.saving?'disabled':''}>${state.saving?'…':'✓'}</button>
           <div id="tt-saved-msg" style="text-align:center;margin-top:8px;color:var(--accent);font-weight:700;">${state.savedMsg}</div>
-        </div>
+          </div>
+        </details>
 
         <details class="section" style="padding:16px 20px;">
           <summary style="cursor:pointer;font-size:16px;font-weight:700;color:var(--ink-soft);list-style:none;">📚 ◀ ◀ ◀</summary>
@@ -406,6 +424,10 @@ function render(container, ctx){
         draw();
       };
     });
+    const refBox = container.querySelector('#tt-reflect-box');
+    if(refBox) refBox.ontoggle = ()=>{ state.reflectOpen = refBox.open; };
+    const incBox = container.querySelector('#tt-income-box');
+    if(incBox) incBox.ontoggle = ()=>{ state.incomeOpen = incBox.open; };
     const prevEl = container.querySelector('#tt-prev');
     if(prevEl) prevEl.onclick = ()=>{ const d = new Date(state.weekStart); d.setDate(d.getDate()-7); state.weekStart = d; load(); };
     container.querySelectorAll('[data-goto-week]').forEach(el=>{

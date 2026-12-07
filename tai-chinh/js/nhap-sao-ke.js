@@ -186,19 +186,23 @@ function render(container, ctx, opts){
     saving: false, savedCount: 0, newCats: 0,
     queue: [], qi: 0, applySame: true, classified: 0, customOpen: false, // bước hỏi từng giao dịch chưa rõ sau khi nhập
     mg: { rows:[], sel:{}, f:'khac', month:'all', shown:60, sheet:false, custom:false, loading:false }, // màn quản lý hàng loạt
+    keepIds: {},             // id các khoản chị chủ động "Giữ nguyên ở Khác" — lưu ở module_drafts (vibe_reason hiện ra trong Ghi Chép nên không dùng được)
     pending: 0,              // số giao dịch đã lưu nhưng vẫn ở 'Khác' (màn hỏi từng cái mất khi chuyển trang → cho làm tiếp)
   };
   const draw = ()=>{ container.innerHTML = html(); bind(); };
   draw();
   if(opts.manage) openManage(); // vào từ ô 🗂 Quản lý giao dịch trong menu
-  // Quỳnh 07/12: "mất rồi, mở lại đi" — màn phân loại chỉ nằm trong bộ nhớ trang, rời đi là mất, nên đếm các dòng còn ở 'Khác' để có nút làm tiếp.
-  ctx.supabase.from('tc_finance_entries').select('id',{count:'exact',head:true}).eq('user_id',ctx.user.id).eq('category_label','Khác').in('type',['income','expense'])
-    .then(({count})=>{ if(count>0 && state.stage==='pick'){ state.pending = count; draw(); } }).catch(()=>{});
+  const KEEP_KEY = 'nhap-sao-ke-giu-khac';
+  async function loadKeep(){ const d = await loadModuleDraft(ctx, KEEP_KEY); state.keepIds = {}; ((d&&d.ids)||[]).forEach(i=>{ state.keepIds[i]=1; }); }
+  const saveKeep = ()=>saveModuleDraft(ctx, KEEP_KEY, { ids: Object.keys(state.keepIds) });
+  // Quỳnh 07/12: "mất rồi, mở lại đi" — màn phân loại chỉ nằm trong bộ nhớ trang, rời đi là mất, nên đếm các dòng còn ở 'Khác' (trừ các khoản đã bấm Giữ) để có nút làm tiếp.
+  loadKeep().then(()=>ctx.supabase.from('tc_finance_entries').select('id').eq('user_id',ctx.user.id).eq('category_label','Khác').in('type',['income','expense']).limit(1500))
+    .then(({data})=>{ const n = (data||[]).filter(e=>!state.keepIds[e.id]).length; if(n>0 && state.stage==='pick'){ state.pending = n; draw(); } }).catch(()=>{});
 
   // ---------- quản lý hàng loạt (Quỳnh 07/12: "màn hình quản lý từng giao dịch vừa nhập, không cần vào từng giao dịch") ----------
   async function openManage(){
     state.stage = 'manage'; state.mg.loading = true; state.mg.sel = {}; state.mg.shown = 60; state.mg.sheet = false; state.mg.custom = false; draw();
-    await loadCats();
+    await loadCats(); await loadKeep();
     const { data, error } = await ctx.supabase.from('tc_finance_entries').select('id,entry_date,type,amount,description,category_label').eq('user_id',ctx.user.id).order('entry_date',{ascending:false}).limit(1500);
     state.mg.rows = (data||[]).map(e=>({ id:e.id, date:e.entry_date, type:e.type, amount:Math.round(Number(e.amount)), desc:e.description||'', label:e.category_label||'' }));
     state.mg.loading = false; if(error) state.error = 'Không tải được danh sách — thử lại.'; draw();
@@ -206,7 +210,7 @@ function render(container, ctx, opts){
   function mgVisible(){
     const m = state.mg;
     return m.rows.filter(r=>{
-      if(m.f==='khac' && !(r.label==='Khác' && (r.type==='income'||r.type==='expense'))) return false;
+      if(m.f==='khac' && (!(r.label==='Khác' && (r.type==='income'||r.type==='expense')) || state.keepIds[r.id])) return false;
       if(m.f==='income' && r.type!=='income') return false;
       if(m.f==='expense' && r.type!=='expense') return false;
       if(m.month!=='all' && r.date.slice(0,7)!==m.month) return false;
@@ -262,9 +266,10 @@ function render(container, ctx, opts){
         ${shown.length ? shown.map(rowHtml).join('') : `<div style="text-align:center;padding:40px 0;color:var(--ink-soft);font-size:17px;">🎉 Không còn giao dịch nào ở mục này</div>`}
         ${vis.length>shown.length ? `<button class="btn btn-ghost btn-full" id="mg-more" style="margin:6px 0 0;">Xem thêm ${vis.length-shown.length} giao dịch</button>` : ''}
       </div>
-      ${nSel ? `<div style="position:fixed;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));z-index:150;display:flex;justify-content:center;padding:0 12px;"><div style="width:100%;max-width:680px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);">
+      ${nSel ? `<div style="position:fixed;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));z-index:150;display:flex;justify-content:center;padding:0 12px;"><div style="width:100%;max-width:680px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);">
         <b style="font-size:16px;padding:0 6px;flex:none;">Đã chọn ${nSel}</b>
         <button class="btn btn-full" id="mg-cat" style="margin:0;white-space:nowrap;padding-left:8px;padding-right:8px;">🏷 Đổi mục</button>
+        ${m.f==='khac' ? `<button class="btn btn-full btn-ghost" id="mg-keep" style="margin:0;white-space:nowrap;padding-left:8px;padding-right:8px;">✓ Giữ</button>` : ''}
         <button class="btn btn-full" id="mg-del" style="margin:0;background:var(--danger);white-space:nowrap;padding-left:8px;padding-right:8px;">🗑 Xóa</button>
       </div></div>` : ''}
       <div class="gc-sheet ${m.sheet?'open':''}"><div class="gc-sheet-in">
@@ -272,7 +277,7 @@ function render(container, ctx, opts){
         ${mixed ? `<div style="font-size:16px;color:var(--ink-soft);padding:14px 4px;line-height:1.5;">Đang chọn lẫn khoản thu và khoản chi. Chọn riêng từng loại (lọc “Chỉ khoản chi” hoặc “Chỉ khoản thu”) rồi đổi mục nhé.</div>` : `
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;">
           ${list.map(l=>{ const c = categoryColor(l); return `<div class="gc-bub" data-mg-cat="${esc(l)}" style="flex:none;"><i style="background:${c}26;">${categoryIcon(l,catType)}</i><b>${esc(l)}</b></div>`; }).join('')}
-          <div class="gc-bub" id="mg-more-cat" style="flex:none;"><i style="background:var(--line);">➕</i><b>Khác…</b></div>
+          <div class="gc-bub" id="mg-more-cat" style="flex:none;"><i style="background:var(--line);">➕</i><b>Thêm…</b></div>
         </div>
         ${m.custom ? `<input type="text" id="mg-custom" class="step-text" placeholder="VD: Quà biếu, Sửa xe…" style="margin:14px 0 10px;"><button class="btn btn-full" id="mg-custom-ok" style="margin:0;">✓ Dùng tên này</button>` : ''}`}
       </div></div>`;
@@ -289,6 +294,13 @@ function render(container, ctx, opts){
     state.mg.rows.forEach(r=>{ if(state.mg.sel[r.id]) r.label = label; });
     state.mg.sel = {}; state.mg.sheet = false; state.mg.custom = false; state.error = null; draw();
   }
+  // "Giữ nguyên ở Khác": khoản thật sự là khoản lặt vặt, không cần xếp mục — ẩn khỏi bộ lọc "Chưa rõ" và khỏi nút "Phân loại tiếp".
+  async function mgKeep(){
+    const ids = mgSelIds(); if(!ids.length) return;
+    ids.forEach(i=>{ state.keepIds[i]=1; });
+    await saveKeep();
+    state.mg.sel = {}; state.error = null; draw();
+  }
   async function mgDelete(){
     const ids = mgSelIds(); if(!ids.length) return;
     const ok = await confirmModal(`Xóa ${ids.length} giao dịch đã chọn? Không khôi phục lại được.`, 'Xóa');
@@ -299,8 +311,8 @@ function render(container, ctx, opts){
   }
   async function resumeSort(){
     const { data } = await ctx.supabase.from('tc_finance_entries').select('id,entry_date,type,amount,description').eq('user_id',ctx.user.id).eq('category_label','Khác').in('type',['income','expense']).order('entry_date',{ascending:true}).limit(1000);
-    await loadCats();
-    state.queue = (data||[]).map(e=>({ dbId:e.id, date:e.entry_date, type:e.type, amount:Math.round(Number(e.amount)), desc: e.description===NO_DESC_LABEL ? '' : (e.description||''), party:'' }));
+    await loadCats(); await loadKeep();
+    state.queue = (data||[]).filter(e=>!state.keepIds[e.id]).map(e=>({ dbId:e.id, date:e.entry_date, type:e.type, amount:Math.round(Number(e.amount)), desc: e.description===NO_DESC_LABEL ? '' : (e.description||''), party:'' }));
     state.qi = 0; state.classified = 0; state.savedCount = 0; state.newCats = 0; state.applySame = true;
     state.stage = state.queue.length ? 'sort' : 'done'; draw();
   }
@@ -319,10 +331,33 @@ function render(container, ctx, opts){
     return mine.find(c=>norm(c.label)===n) || mine.find(c=>{ const k = norm(c.label); return k.length>=4 && n.length>=4 && (k.includes(n) || n.includes(k)); }) || null;
   }
 
-  // Đoán danh mục: (1) tên danh mục của chính người dùng xuất hiện trong nội dung, (2) luật từ khoá — ưu tiên đổi sang nhãn người dùng đã có.
+  // Học từ cách người dùng ĐÃ xếp (Quỳnh 07/12: "app nhớ cách mình xếp mục"): nội dung giống hệt (đã chuẩn hoá như groupKey) từng được xếp
+  // vào mục nào thì lần nhập sau tự xếp vào mục đó. Chỉ tin khi ≥60% lần xếp trước cùng 1 mục — nội dung hay đổi mục thì để người dùng chọn.
+  state.learned = {};
+  async function loadLearned(){
+    const { data } = await ctx.supabase.from('tc_finance_entries').select('description,type,category_label').eq('user_id', ctx.user.id).neq('category_label','Khác').in('type',['income','expense']).limit(4000);
+    const tally = {};
+    (data||[]).forEach(e=>{
+      if(!e.category_label || !e.description || e.description===NO_DESC_LABEL) return;
+      const k = groupKey({ desc:e.description, party:'', type:e.type, amount:0 }); if(k.charAt(0)!=='d') return;
+      const b = tally[e.type+'|'+k] || (tally[e.type+'|'+k] = { n:0, by:{} }); b.n++; b.by[e.category_label] = (b.by[e.category_label]||0)+1;
+    });
+    state.learned = {};
+    Object.entries(tally).forEach(([k,b])=>{ const top = Object.entries(b.by).sort((x,y)=>y[1]-x[1])[0]; if(top[1]/b.n>=0.6) state.learned[k] = top[0]; });
+  }
+  function learnedFor(t){
+    for(const txt of [t.desc, t.party, (t.desc+' '+t.party).trim()]){
+      if(!txt) continue; const k = groupKey({ desc:txt, party:'', type:t.type, amount:0 }); if(k.charAt(0)!=='d') continue;
+      const hit = state.learned[t.type+'|'+k]; if(hit) return hit;
+    }
+    return null;
+  }
+
+  // Đoán danh mục: (0) cách người dùng đã xếp trước đây, (1) tên danh mục của chính người dùng xuất hiện trong nội dung, (2) luật từ khoá — ưu tiên đổi sang nhãn người dùng đã có.
   function guess(t){
     const text = norm(t.desc + ' ' + t.party);
     if(!text.trim()) return { label:null, type:t.type };
+    const lr = learnedFor(t); if(lr) return { label:lr, type:t.type };
     for(const c of state.cats.filter(c=>c.type===t.type)){ const k = norm(c.label); if(k.length>=3 && text.includes(k)) return { label:c.label, type:t.type }; }
     for(const [re,label,type] of RULES){
       if(!re.test(text)) continue;
@@ -337,7 +372,7 @@ function render(container, ctx, opts){
   async function handleFile(file){
     state.busy = true; state.error = null; draw();
     try{
-      await loadCats();
+      await loadCats(); await loadLearned();
       const tx = extractTransactions(await fileToRows(file));
       // Chống trùng: so với giao dịch đã có trong khoảng ngày của file (cùng ngày + loại + số tiền; đếm theo số lượng)
       const dates = tx.map(t=>t.date).sort(); const from = dates[0], to = dates[dates.length-1];
@@ -495,7 +530,7 @@ function render(container, ctx, opts){
       <div style="font-size:18px;font-weight:900;text-align:center;margin-bottom:10px;">${r.type==='income'?'Khoản thu này là gì?':'Khoản chi này là gì?'}</div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;">
         ${list.map(l=>{ const c = categoryColor(l); return `<div class="gc-bub" data-sort-cat="${esc(l)}" style="flex:none;"><i style="background:${c}26;">${categoryIcon(l,r.type)}</i><b>${esc(l)}</b></div>`; }).join('')}
-        <div class="gc-bub" id="sort-more" style="flex:none;"><i style="background:var(--line);">➕</i><b>Khác…</b></div>
+        <div class="gc-bub" id="sort-more" style="flex:none;"><i style="background:var(--line);">➕</i><b>Thêm…</b></div>
       </div>
       ${same>0 ? `<label style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:16px;margin-top:14px;cursor:pointer;"><input type="checkbox" id="sort-same" ${state.applySame?'checked':''} style="width:22px;height:22px;"> Áp dụng cho ${same} giao dịch giống</label>` : ''}
       <div style="display:flex;gap:10px;margin-top:14px;">
@@ -614,6 +649,7 @@ function render(container, ctx, opts){
       const mcOk = container.querySelector('#mg-custom-ok'); if(mcOk) mcOk.onclick = ()=>{ const v = (container.querySelector('#mg-custom').value||'').trim(); if(v) mgApplyLabel(v); };
       const mb = container.querySelector('#mg-back'); if(mb) mb.onclick = ()=>{ if(opts.manage){ location.hash = 'ghi-chep'; return; } state.stage='pick'; state.error=null; draw(); };
       const del = container.querySelector('#mg-del'); if(del) del.onclick = mgDelete;
+      const keepB = container.querySelector('#mg-keep'); if(keepB) keepB.onclick = mgKeep;
     }
     const resume = container.querySelector('#ss-resume'); if(resume) resume.onclick = resumeSort;
     const again = container.querySelector('#ss-again'); if(again) again.onclick = ()=>{ state.stage='pick'; state.rows=[]; state.error=null; draw(); };

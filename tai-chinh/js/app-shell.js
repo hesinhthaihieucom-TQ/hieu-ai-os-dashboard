@@ -84,11 +84,21 @@ const NAV = [
   { key:'nang-cap', title:'Nâng Cấp' }, // luôn vào được, kể cả đang còn hạn dùng thử — không phải premium
   { key:'nhap-sao-ke', title:'Kết nối ngân hàng', hidden:true }, // vào qua ô 📥 trong menu lưới (điện thoại) / link ở Ghi Chép; KHÔNG premium (Ghi Chép free)
   { key:'quan-ly-gd', title:'Quản lý giao dịch', hidden:true }, // mở thẳng màn quản lý hàng loạt của nhap-sao-ke.js (Quỳnh 07/12: "thêm vào menu"); KHÔNG premium như Ghi Chép
+  { key:'khoan-co-dinh', title:'Khoản cố định', hidden:true }, // tiền nhà/học phí/trả góp khai 1 lần, tới ngày bấm Ghi (Quỳnh 07/12); KHÔNG premium như Ghi Chép
   { key:'tai-khoan', title:'Tài khoản', hidden:true }, // vào qua bấm email ở cuối sidebar, không hiện trong danh sách
   { key:'quan-tri', title:'Quản Trị', adminOnly:true }, // chỉ hiện khi profiles.role==='admin', xem renderApp()
 ];
 // Hình minh họa cho từng mục menu thay số thứ tự (2026-12-06, chị Quỳnh: ít chữ nhiều hình để người dùng thấy hứng thú).
-const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket':'📊', 'nhap-sao-ke':'🏦', 'quan-ly-gd':'🗂️', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
+// Icon nét (không dùng emoji) cho thanh menu dưới — emoji mờ + không chữ trông rẻ (Quỳnh 07/12: "thanh menu ở điện thoại không đẹp").
+const _bnSvg = d => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const BN_SVG = {
+  'trang-chu': _bnSvg('<path d="M4 11l8-7 8 7"/><path d="M6 10v9h4v-5h4v5h4v-9"/>'),
+  'tong-ket': _bnSvg('<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>'),
+  'muc-tieu': _bnSvg('<path d="M6 21V4"/><path d="M6 4h12l-2.5 4 2.5 4H6"/>'),
+  '__menu': _bnSvg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
+  plus: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+};
+const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket':'📊', 'nhap-sao-ke':'🏦', 'quan-ly-gd':'🧾', 'khoan-co-dinh':'🔁', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
 const PREMIUM_ROUTES = new Set(NAV.filter(n=>n.premium).map(n=>n.key));
 // Route khách (chưa đăng nhập) được vào thẳng — 2026-08-26, góp ý Quỳnh: "gửi link cho người ta làm
 // bài Chấm Điểm Nghiệp, người ta ko phải đăng ký, làm xong muốn lưu thì mới hiện popup đăng ký".
@@ -728,10 +738,10 @@ function renderApp(){
       <div class="main"><div class="main-inner" id="main-content"></div></div>
     </div>
     <div class="bottom-nav" id="bottom-nav">
-      ${[['trang-chu','🏠'],['tong-ket','📊'],['ghi-chep','+'],['muc-tieu','🚩'],['__menu','☰']].map(([k,ic])=>
+      ${[['trang-chu','Nhà'],['tong-ket','Tổng kết'],['ghi-chep',''],['muc-tieu','Mục tiêu'],['__menu','Thêm']].map(([k,lb])=>
         k==='ghi-chep'
-          ? `<div class="bn-plus" data-bn="${k}" aria-label="Ghi chép">${ic}</div>`
-          : `<div class="bn-item ${AppState.route===k?'active':''}" data-bn="${k}">${ic}</div>`).join('')}
+          ? `<div class="bn-plus" data-bn="${k}" aria-label="Ghi chép">${BN_SVG.plus}</div>`
+          : `<div class="bn-item ${AppState.route===k?'active':''}" data-bn="${k}"><span class="bn-ic">${BN_SVG[k]}</span><span class="bn-lb">${lb}</span></div>`).join('')}
     </div>
   `;
 
@@ -739,14 +749,18 @@ function renderApp(){
   const canAccess = hasActiveAccess();
   // Điện thoại: ☰ mở bảng lưới icon 3 cột (xem .sidebar ở @media style.css) — Danh Mục + Tài khoản vốn
   // ẩn khỏi danh sách desktop nên thêm vào lưới (class nav-extra, desktop vẫn ẩn) cho đủ 12 ô gọn 1 màn.
-  const NAV_EXTRA_MOBILE = new Set(['danh-muc','nhap-sao-ke','quan-ly-gd','tai-khoan']);
-  const NAV_SHORT = { 'thiet-lap-nhanh':'Chấm điểm', 'kien-thuc':'Kiến thức', 'tang-thuc':'Hạt giống', 'muc-tieu':'Mục tiêu', 'ghi-chep':'Ghi chép', 'danh-muc':'Danh mục', 'tong-ket':'Tổng kết', 'nhap-sao-ke':'Ngân hàng', 'quan-ly-gd':'Giao dịch', 'quan-ly-no':'Nợ', 'nang-cap':'Nâng cấp', 'tai-khoan':'Tài khoản', 'quan-tri':'Quản trị' };
+  const NAV_EXTRA_MOBILE = new Set(['danh-muc','nhap-sao-ke','quan-ly-gd','khoan-co-dinh','tai-khoan']);
+  const NAV_SHORT = { 'thiet-lap-nhanh':'Chấm điểm', 'kien-thuc':'Kiến thức', 'tang-thuc':'Hạt giống', 'muc-tieu':'Mục tiêu', 'ghi-chep':'Ghi chép', 'danh-muc':'Danh mục', 'tong-ket':'Tổng kết', 'nhap-sao-ke':'Ngân hàng', 'quan-ly-gd':'Giao dịch', 'khoan-co-dinh':'Cố định', 'quan-ly-no':'Nợ', 'nang-cap':'Nâng cấp', 'tai-khoan':'Tài khoản', 'quan-tri':'Quản trị' };
   const visibleNav = NAV.filter(n=> (!n.hidden || NAV_EXTRA_MOBILE.has(n.key)) && (!n.adminOnly || isAdmin));
   const nav = root.querySelector('#sidebar-nav');
-  nav.innerHTML = visibleNav.map((n,i)=>{
+  // Nhóm trong bảng ☰ (điện thoại). Thứ tự hiển thị đặt bằng biến --mo để KHÔNG đổi thứ tự danh sách bên desktop.
+  const NAV_GROUPS = [['Mỗi ngày',['ghi-chep','nhap-sao-ke','quan-ly-gd','khoan-co-dinh']],['Nhìn lại',['tong-ket','muc-tieu','quan-ly-no']],['Tâm thức',['thiet-lap-nhanh','kien-thuc','tang-thuc']],['Cài đặt',['danh-muc','nang-cap','tai-khoan','quan-tri']]];
+  const moOf = key => { const gi = NAV_GROUPS.findIndex(g=>g[1].includes(key)); return gi<0 ? 900 : gi*10 + 1 + NAV_GROUPS[gi][1].indexOf(key); };
+  const groupHeads = NAV_GROUPS.map((g,gi)=> visibleNav.some(n=>g[1].includes(n.key)) ? `<div class="nav-grp" style="--mo:${gi*10}">${esc(g[0])}</div>` : '').join('');
+  nav.innerHTML = groupHeads + visibleNav.map((n,i)=>{
     const locked = n.premium && !canAccess;
     return `
-    <div class="sidebar-item ${AppState.route===n.key?'active':''} ${n.hidden?'nav-extra':''}" data-key="${n.key}">
+    <div class="sidebar-item ${AppState.route===n.key?'active':''} ${n.hidden?'nav-extra':''}" data-key="${n.key}" style="--mo:${moOf(n.key)}">
       <span class="num">${NAV_ICONS[n.key]||'•'}</span><span class="t-full">${esc(n.title)}</span><span class="t-short">${esc(NAV_SHORT[n.key]||n.title)}</span>${locked?' <span class="nav-lock" title="Cần nâng cấp">🔒</span>':''}
     </div>
   `;}).join('');

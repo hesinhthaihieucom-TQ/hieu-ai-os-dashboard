@@ -61,7 +61,7 @@ a{ color:inherit; }
 .sidebar-item.active{ background:rgba(255,255,255,.1); color:#fff; font-weight:700; }
 .sidebar-item .num{ width:30px; height:30px; border-radius:10px; background:rgba(255,255,255,.08); font-size:17px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .sidebar-item.active .num{ background:var(--gold); }
-.sidebar-item.nav-extra, .sidebar-item .t-short{ display:none; }
+.sidebar-item.nav-extra, .sidebar-item .t-short, .nav-grp{ display:none; }
 .sidebar-foot{ margin-top:auto; font-family:'Be Vietnam Pro',sans-serif; font-size:16px; color:#9CA396; line-height:1.6; padding:10px; border-top:1px solid rgba(255,255,255,.08); }
 .sidebar-foot .signout{ cursor:pointer; color:#C7CBBC; }
 .sidebar-foot .signout:hover{ color:#fff; }
@@ -214,9 +214,9 @@ table.plan th{ background:var(--accent-soft); font-weight:600; font-size:16px; }
   .sidebar.open{ transform:translateY(0); }
   .sidebar::before{ content:''; width:44px; height:5px; border-radius:3px; background:rgba(255,255,255,.25); margin:0 auto 14px; flex-shrink:0; }
   .sidebar-brand{ display:none; }
-  .sidebar-nav{ margin-top:0; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; flex:none; overflow-y:auto; }
-  .sidebar-item{ position:relative; flex-direction:column; justify-content:center; gap:8px; padding:14px 4px 12px; border-radius:20px; background:rgba(255,255,255,.07); text-align:center; font-size:16px; line-height:1.2; min-height:96px; }
-  .sidebar-item .num{ width:48px; height:48px; border-radius:16px; font-size:26px; }
+  .sidebar-nav{ margin-top:0; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; flex:none; overflow-y:auto; }
+  .sidebar-item{ position:relative; flex-direction:column; justify-content:center; gap:4px; padding:8px 4px 8px; border-radius:20px; background:rgba(255,255,255,.07); text-align:center; font-size:16px; line-height:1.2; min-height:76px; }
+  .sidebar-item .num{ width:40px; height:40px; border-radius:14px; font-size:22px; }
   .sidebar-item .t-full{ display:none; }
   .sidebar-item .t-short, .sidebar-item.nav-extra{ display:flex; }
   .sidebar-item .t-short{ justify-content:center; font-weight:700; }
@@ -244,19 +244,24 @@ table.plan th{ background:var(--accent-soft); font-weight:600; font-size:16px; }
   }
   .topbar-mobile .topbar-title{ font-size:17px; font-weight:900; }
   .app-layout{ margin-top:62px; }
+  /* Thanh menu dưới: thanh đen bo tròn NỔI cách đáy, icon nét + chữ nhỏ, nút "+" xanh nhô lên giữa. */
   .bottom-nav{
-    display:flex; position:fixed; left:0; right:0; bottom:0; z-index:60; height:68px; align-items:center; justify-content:space-around;
-    background:var(--panel); border-top:1px solid var(--line); box-shadow:0 -6px 20px -12px rgba(17,26,22,.25);
-    padding-bottom:env(safe-area-inset-bottom);
+    display:flex; position:fixed; left:14px; right:14px; bottom:calc(12px + env(safe-area-inset-bottom)); z-index:60; height:64px; align-items:center; justify-content:space-around;
+    background:var(--sidebar-bg); border-radius:30px; padding:0 6px; box-shadow:0 14px 30px -10px rgba(17,26,22,.55);
   }
-  .bottom-nav .bn-item{ width:56px; height:48px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:26px; cursor:pointer; opacity:.55; }
-  .bottom-nav .bn-item.active{ opacity:1; background:var(--accent-soft); }
+  .bottom-nav .bn-item{ width:62px; height:52px; border-radius:18px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; cursor:pointer; color:#8E9A92; }
+  .bottom-nav .bn-item .bn-ic{ display:flex; width:44px; height:28px; border-radius:14px; align-items:center; justify-content:center; transition:background .15s ease; }
+  .bottom-nav .bn-item .bn-lb{ font-size:12px; font-weight:700; line-height:1; }
+  .bottom-nav .bn-item.active{ color:#fff; }
+  .bottom-nav .bn-item.active .bn-ic{ background:var(--accent); }
   .bottom-nav .bn-plus{
-    width:58px; height:58px; border-radius:50%; margin-top:-32px; display:flex; align-items:center; justify-content:center; cursor:pointer;
-    background:linear-gradient(135deg,var(--accent-light),var(--accent)); color:#fff; font-size:34px; font-weight:300;
+    width:58px; height:58px; border-radius:50%; margin-top:-34px; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    background:linear-gradient(135deg,var(--accent-light),var(--accent)); color:#fff;
     border:4px solid var(--bg); box-shadow:0 10px 24px -8px rgba(47,111,98,.65);
   }
-  .main-inner{ padding-bottom:110px !important; }
+  .nav-grp{ display:block; grid-column:1/-1; order:var(--mo); font-size:14px; font-weight:700; color:#9CA396; margin:6px 2px -2px; letter-spacing:.02em; }
+  .sidebar-item{ order:var(--mo); }
+  .main-inner{ padding-bottom:120px !important; }
 
   .main-inner{ padding:20px 16px 70px; }
   /* Trên di động, 7 cột ngang buộc phải kéo sang mới xem hết tuần — xếp mỗi ngày 1 hàng dọc, ngày
@@ -337,7 +342,25 @@ details.kt-section[open] summary.kt-summary::before{ content:'▾ '; }
 .seg > div.on{ background:var(--panel); box-shadow:var(--shadow-card); }
 
 /* ===== Ghi Chép Hàng Ngày: đúng 1 màn hình điện thoại (loại → số tiền → danh mục → cảm xúc → bàn phím có ✓) ===== */
-.gc-screen{ position:relative; display:flex; flex-direction:column; gap:10px; height:calc(100vh - 190px); height:calc(100dvh - 190px); min-height:480px; max-height:780px; margin-bottom:22px; }
+.gc-screen{ position:relative; display:flex; flex-direction:column; gap:12px; margin-bottom:22px; }
+/* Ô số tiền gõ thẳng + nút cộng nhanh (thay bàn phím số tự vẽ choán chỗ — Quỳnh 07/12) */
+.gc-amount-box{ position:relative; }
+.gc-amount-box input{ width:100%; box-sizing:border-box; height:76px; padding:0 44px 0 16px; border:2px solid var(--accent-line); border-radius:20px; font-size:44px; font-weight:900; text-align:center; font-family:inherit; background:var(--panel); color:var(--ink); box-shadow:var(--shadow-card); }
+.gc-amount-box input:focus{ outline:none; border-color:var(--accent); }
+.gc-amount-box .gc-cur{ position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:24px; font-weight:800; color:var(--ink-mute); pointer-events:none; }
+.gc-field{ width:100%; box-sizing:border-box; padding:14px 16px; border:1px solid var(--line); border-radius:16px; font-size:17px; font-family:inherit; background:var(--panel); color:var(--ink); }
+.gc-field:focus{ outline:none; border-color:var(--accent); }
+.gc-day{ background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:12px 14px 14px; margin-bottom:14px; box-shadow:var(--shadow-card); }
+.gc-day-h{ display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:800; margin-bottom:10px; }
+.gc-day-empty{ font-size:14.5px; font-weight:600; color:var(--ink-mute); }
+.gc-day-row{ display:grid; grid-template-columns:repeat(3,1fr); }
+.gc-day-row > div{ text-align:center; padding:2px 0; }
+.gc-day-row > div + div{ border-left:1px solid var(--line); }
+.gc-day-row i{ display:block; font-style:normal; font-size:26px; line-height:1.1; }
+.gc-day-row b{ display:block; font-size:19px; font-weight:900; margin-top:2px; }
+.gc-day-row small{ font-size:14px; color:var(--ink-soft); }
+.gc-add-reason{ text-align:center; padding:10px 0; font-size:16px; font-weight:700; color:var(--accent); cursor:pointer; }
+.gc-save{ font-size:20px; padding:15px; }
 .gc-screen > *{ flex-shrink:0; }
 .gc-types{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
 .gc-types > div{ cursor:pointer; text-align:center; height:52px; border-radius:16px; font-size:28px; display:flex; align-items:center; justify-content:center; }
@@ -378,7 +401,7 @@ details.kt-section[open] summary.kt-summary::before{ content:'▾ '; }
 .step-tiles.two .step-tile{ min-height:52px; }
 /* Màn 1 trang (step-screen / gc-screen) không để lề đáy thừa → không có thanh cuộn thừa trên điện thoại */
 @media (max-width:820px){
-  .main-inner:has(.step-screen, .gc-screen){ padding-bottom:0 !important; }
+  .main-inner:has(.step-screen){ padding-bottom:0 !important; }
   .main-inner:has(.step-screen){ min-height:calc(100dvh - 62px); }
 }
 

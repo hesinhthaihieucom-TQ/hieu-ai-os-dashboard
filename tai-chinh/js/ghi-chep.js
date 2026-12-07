@@ -35,6 +35,14 @@ const TOUR_STEPS = [
   { selector: '[data-toggle-options]', title: 'Ghi nhầm thì sửa được', text: 'Bấm "Tuỳ chọn" ở từng giao dịch đã ghi → Sửa để chỉnh lại số tiền, nội dung, danh mục, ngày hay cảm nhận (không cần xoá rồi ghi lại), hoặc Xoá nếu muốn bỏ hẳn.' },
 ];
 
+// Gợi ý Tài sản/Tiêu sản theo TÊN mục (không ép: người dùng đổi được; mục mơ hồ như Sức khỏe, Trả nợ, Khác thì không gợi ý).
+function suggestKind(label){
+  const t = String(label||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
+  if(/tich luy|tiet kiem|dau tu|vang\b|co phieu|chung khoan|giao duc|sach vo|hoc phi|khoa hoc/.test(t)) return 'tai_san';
+  if(/an uong|di chuyen|xang|mua sam|quan ao|giai tri|du lich|hoa don|dien|nuoc|mang\b|thue nha|tra gop|do dung|qua tang|xa hoi/.test(t)) return 'tieu_san';
+  return null;
+}
+
 function fundSplitHtml(amount, debtWarning){
   if(debtWarning){
     return `⚠️ Bạn đang có khoản nợ <b>${esc(debtWarning.creditorName)}</b> lãi <b>${esc(debtWarning.rate)}%/năm</b> — ước tính mất <b>${Math.round(debtWarning.monthlyInterest).toLocaleString('vi-VN')}đ tiền lãi/tháng</b>. Chuyên gia khuyên dồn phần lớn khoản thu này trả nợ lãi cao trước, thay vì chia đều 10/5/85%. <a href="#quan-ly-no" style="color:var(--accent);font-weight:600;">Xem Quản Lý Nợ →</a>`;
@@ -62,6 +70,7 @@ function render(container, ctx){
     debtWarning: null,
     categories: [],
     showCustomCategory: false,
+    reasonOpen: false,   // ô "Cảm nhận" chỉ hiện khi bấm "💭 Thêm cảm nhận" (Quỳnh 07/12)
     showCatPicker: false, showMore: false,
     // "Nhắc ghi chép" — CHUYỂN từ Tài khoản sang đây (2026-08-26, góp ý Quỳnh: "phần nhắc ghi chép
     // cho vào mục ghi chép thu chi chứ") vì nhắc nhở này đúng là để nhắc ghi ở TRANG NÀY, đặt cạnh
@@ -304,7 +313,7 @@ function render(container, ctx){
       state.form = state.formBeforeEdit || blankForm();
       state.formBeforeEdit = null; state.editingId = null;
     } else {
-      state.form = blankForm(state.form.type);
+      state.form = blankForm(state.form.type); state.reasonOpen = false;
       await clearModuleDraft(ctx, DRAFT_KEY);
     }
     state.showCustomCategory = false;
@@ -332,11 +341,9 @@ function render(container, ctx){
           ${[['income','💰','var(--accent)','var(--accent-soft)'],['expense','💸','var(--danger)','var(--danger-soft)'],['tich_luy','🏦','var(--gold)','var(--gold-soft)']].map(([k,ic,col,bg])=>`<div data-type="${k}" style="background:${state.form.type===k?'var(--panel)':bg};border:3px solid ${state.form.type===k?col:'transparent'};${state.form.type===k?'':'opacity:.65;'}">${ic}</div>`).join('')}
         </div>
 
-        <div class="gc-amount-row">
-          <input type="text" inputmode="none" readonly id="gc-amount" placeholder="0" value="${esc(formatThousands(state.form.amount))}">
-          <span class="gc-del" data-key-pad="⌫">⌫</span>
+        <div class="gc-amount-box">
+          <input type="text" inputmode="numeric" id="gc-amount" placeholder="0" value="${esc(formatThousands(state.form.amount))}" autocomplete="off"><span class="gc-cur">đ</span>
         </div>
-
         <div class="gc-cats" id="gc-cat-grid">
           ${(()=>{
             const all = state.categories.filter(c=>c.type===state.form.type).slice();
@@ -351,7 +358,7 @@ function render(container, ctx){
               return `<div class="gc-bub ${sel?'sel':''}" data-cat-tile="${esc(c.label)}"><i style="background:${ic==='🧾'?col:col+'26'};${sel?`box-shadow:0 0 0 3px var(--bg),0 0 0 6px ${col};`:''}">${inner}</i><b>${esc(c.label)}</b></div>`;
             }).join('');
           })()}
-          <div class="gc-bub" data-cat-more="1"><i style="background:var(--line);color:var(--ink-soft);font-size:30px;">➕</i><b>Khác</b></div>
+          <div class="gc-bub" data-cat-more="1"><i style="background:var(--line);color:var(--ink-soft);font-size:30px;">➕</i><b>Thêm</b></div>
         </div>
 
         <div class="gc-faces" id="gc-vibe-chips">
@@ -359,11 +366,11 @@ function render(container, ctx){
           <div data-gc-more="1" style="border:3px solid var(--line);background:var(--panel);font-size:26px;font-weight:800;color:var(--ink-soft);">⋯</div>
         </div>
 
-        <div class="gc-pad" id="gc-keypad">
-          ${['1','2','3','4','5','6','7','8','9','000','0','✓'].map(k=> k==='✓'
-            ? `<div id="gc-submit" class="ok" ${state.saving?'style="opacity:.6;"':''}>${state.saving?'…':'✓'}</div>`
-            : `<div data-key-pad="${k}">${k}</div>`).join('')}
-        </div>
+        <input type="text" id="gc-desc" class="gc-field" placeholder="📝 Mô tả (vd: tiền nhà)" value="${esc(state.form.description)}" autocomplete="off">
+        ${state.form.vibe ? ((state.reasonOpen || state.form.vibe_reason)
+          ? `<input type="text" id="gc-vibe-reason" class="gc-field" placeholder="💭 Vì sao bạn thấy vậy?" value="${esc(state.form.vibe_reason)}" autocomplete="off">`
+          : `<div id="gc-reason-open" class="gc-add-reason">💭 Thêm cảm nhận</div>`) : ''}
+        <button class="btn btn-full gc-save" id="gc-submit" style="margin:0;" ${state.saving?'disabled':''}>${state.saving?'…':'✓ Lưu'}</button>
       </div>
 
       <div class="gc-sheet ${state.showCatPicker?'open':''}" id="gc-cat-sheet">
@@ -381,14 +388,13 @@ function render(container, ctx){
 
       <div class="gc-sheet ${state.showMore?'open':''}" id="gc-more-sheet">
         <div class="gc-sheet-in">
-          <div class="gc-sheet-head"><b>⋯ 📅 📝</b><span class="gc-x" data-close-sheet="1">✕</span></div>
+          <div class="gc-sheet-head"><b>⋯ 📅</b><span class="gc-x" data-close-sheet="1">✕</span></div>
           <div style="display:flex;flex-direction:column;gap:10px;">
             <a href="#nhap-sao-ke" style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--accent-soft);border-radius:14px;font-size:17px;font-weight:800;color:var(--accent-dark);text-decoration:none;">🏦 Kết nối ngân hàng</a>
             <input type="date" id="gc-date" value="${esc(state.date)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--input-bg);color:var(--ink);">
-            <input type="text" id="gc-desc" placeholder="📝" value="${esc(state.form.description)}" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--input-bg);color:var(--ink);">
-            <textarea id="gc-vibe-reason" placeholder="💭" rows="2">${esc(state.form.vibe_reason)}</textarea>
             ${isIncome ? `<div class="hint-box" id="gc-fund-split" style="margin:0;">${fundSplitHtml(state.form.amount, state.debtWarning)}</div>` : state.form.type==='expense' ? `
               <div style="font-size:16px;font-weight:700;">${glossaryWrap('Tài sản hay Tiêu sản?', 'tai_san', 'tieu_san')}</div>
+              ${state.form.category && state.form.categoryAuto ? `<div style="font-size:15px;color:var(--ink-soft);">💡 Gợi ý theo mục “${esc(state.form.category_label)}” — bấm chip khác nếu không đúng</div>` : ''}
               <div class="chips" id="gc-category-chips" style="margin-top:0;">
                 ${EXPENSE_CATEGORIES.map(c=>`<div class="chip ${state.form.category===c.key?'selected':''}" data-category="${c.key}" title="${esc(c.hint)}">${esc(c.label)}</div>`).join('')}
               </div>` : ''}
@@ -398,13 +404,16 @@ function render(container, ctx){
         </div>
       </div>
 
-      <div class="source-grid" style="margin-bottom:16px;">
-        <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💰</div><div class="ic" style="font-size:18px;color:var(--accent);margin-bottom:2px;">${totalIncome.toLocaleString('vi-VN')}đ</div><div class="label">Thu</div></div>
-        <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">💸</div><div class="ic" style="font-size:18px;color:var(--danger);margin-bottom:2px;">${totalExpense.toLocaleString('vi-VN')}đ</div><div class="label">Chi</div></div>
-        <div class="source-card"><div style="font-size:30px;line-height:1;margin-bottom:6px;">🏦</div><div class="ic" style="font-size:18px;color:var(--gold-dark);margin-bottom:2px;">${totalTichLuy.toLocaleString('vi-VN')}đ</div><div class="label">Tích lũy</div></div>
+      <div class="gc-day">
+        <div class="gc-day-h"><span>📅 ${state.date===isoDate(new Date()) ? 'Hôm nay' : esc(state.date.split('-').reverse().join('/'))}</span>${!state.loading && state.entries.length===0 ? '<span class="gc-day-empty">chưa ghi khoản nào</span>' : ''}</div>
+        <div class="gc-day-row">
+          <div><i>💰</i><b style="color:var(--accent);">${fmtMoneyShort(totalIncome)}</b><small>Thu</small></div>
+          <div><i>💸</i><b style="color:var(--danger);">${fmtMoneyShort(totalExpense)}</b><small>Chi</small></div>
+          <div><i>🏦</i><b style="color:var(--gold-dark);">${fmtMoneyShort(totalTichLuy)}</b><small>Tích lũy</small></div>
+        </div>
       </div>
 
-      ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : (state.entries.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có giao dịch nào cho ngày này.</div>` : state.entries.map(e=>{
+      ${state.loading ? `<div class="loading"><div class="spinner"></div></div>` : (state.entries.length===0 ? '' : state.entries.map(e=>{
         const catLabel = e.type==='expense' ? ((EXPENSE_CATEGORIES.find(c=>c.key===e.category)||{}).label) : null;
         const spendLabel = e.category_label || null;
         const typeLabel = e.type==='income' ? '💰 Thu nhập' : e.type==='tich_luy' ? '🏦 Tích Lũy' : '💸 Chi tiêu';
@@ -494,19 +503,26 @@ function render(container, ctx){
     });
     const catChips = container.querySelector('#gc-category-chips');
     if(catChips) catChips.querySelectorAll('[data-category]').forEach(el=>{
-      el.onclick = ()=>{ state.form.category = el.getAttribute('data-category'); draw(); persistDraft(); };
+      el.onclick = ()=>{ state.form.category = el.getAttribute('data-category'); state.form.categoryAuto = false; draw(); persistDraft(); };
     });
     const vibeChips = container.querySelector('#gc-vibe-chips');
     if(vibeChips) vibeChips.querySelectorAll('[data-vibe]').forEach(el=>{
       el.onclick = ()=>{ state.form.vibe = el.getAttribute('data-vibe'); state.error = null; draw(); persistDraft(); };
     });
-    container.querySelector('#gc-vibe-reason').oninput = (e)=>{ state.form.vibe_reason = e.target.value; persistDraft(); };
+    const roEl = container.querySelector('#gc-reason-open');
+    if(roEl) roEl.onclick = ()=>{ state.reasonOpen = true; draw(); const f = container.querySelector('#gc-vibe-reason'); if(f) f.focus(); };
+    const vrEl = container.querySelector('#gc-vibe-reason');
+    if(vrEl) vrEl.oninput = (e)=>{ state.form.vibe_reason = e.target.value; persistDraft(); };
     container.querySelectorAll('[data-cat-tile]').forEach(el=>{
       el.onclick = ()=>{
         state.form.category_label = el.getAttribute('data-cat-tile');
         state.showCustomCategory = false; state.showCatPicker = false; state.error = null;
-        // KHÔNG tự điền Tài sản/Tiêu sản từ default_classification của danh mục — 2 trục khác nhau
-        // (xem comment ở EXPENSE_CATEGORIES).
+        // Không dùng default_classification (CP cố định/biến đổi — trục khác). Tài sản/Tiêu sản chỉ GỢI Ý theo tên mục (Quỳnh 07/12:
+        // "có gợi ý đâu là tài sản, tiêu sản không") và chỉ điền khi chưa tự chọn; chọn tay thì không bị ghi đè.
+        if(state.form.type==='expense' && (!state.form.category || state.form.categoryAuto)){
+          const sg = suggestKind(state.form.category_label);
+          state.form.category = sg || ''; state.form.categoryAuto = !!sg;
+        }
         draw(); persistDraft();
       };
     });
@@ -525,17 +541,7 @@ function render(container, ctx){
       draw(); persistDraft();
     };
     container.querySelector('#gc-desc').oninput = (e)=>{ state.form.description = e.target.value; persistDraft(); };
-    container.querySelectorAll('[data-key-pad]').forEach(el=>{
-      el.onclick = ()=>{
-        const k = el.getAttribute('data-key-pad');
-        const inp = container.querySelector('#gc-amount');
-        let cur = state.form.amount || '';
-        cur = k==='⌫' ? cur.slice(0,-1) : (cur + k).replace(/^0+(?=\d)/,'');
-        if(cur.length > 12) return;
-        inp.value = formatThousands(cur);
-        inp.dispatchEvent(new Event('input'));
-      };
-    });
+    // Bỏ bàn phím số tự vẽ và cả nút cộng nhanh (Quỳnh 07/12: choán chỗ / thừa): gõ thẳng vào ô số tiền bằng bàn phím số của điện thoại.
     container.querySelector('#gc-amount').oninput = (e)=>{
       state.form.amount = onlyDigits(e.target.value);
       e.target.value = formatThousands(state.form.amount);
