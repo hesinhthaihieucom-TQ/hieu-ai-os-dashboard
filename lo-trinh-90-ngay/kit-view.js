@@ -305,7 +305,7 @@
     return null; }
   /* ---------- bảng chung (ho-so, duyet-dang, tuan) ---------- */
   function renderBang(root, D, opt){
-    root.appendChild(el('p','kvsub',esc(D.phu||'')));
+    root.appendChild(phuGon(D.phu));
     if(D.chips && D.chips.length) root.appendChild(el('div','kvchips',D.chips.map(function(c){return '<span class="kvchip">'+esc(c)+'</span>';}).join('')));
     // So với tuần trước (Quỳnh 04/12): lệnh 6 giữ mảng lich_su (số thuần mỗi tuần) trong bảng tuan; từ 2 tuần trở lên mới vẽ.
     if(D.lich_su&&D.lich_su.length>=2){ var LS=D.lich_su.slice(-8), cu=LS[LS.length-1], truoc=LS[LS.length-2];
@@ -651,7 +651,7 @@
       var PH=phases.slice(); if(PH.length<4) PH.push({id:4,name:'Chặng 2: giữ đà và bán đều',weeks:'từ tuần 14, không giới hạn',goal:'Hết 13 tuần lịch vẫn chạy tiếp: mỗi tuần lệnh 6 soi số, giữ dạng bài thắng, nhân bản bài chạy, mời mua đều đặn.',mix:(phases[2]&&phases[2].mix)||{}});
       PH.forEach(function(q){ var c=el('div','kvcard kvcc'); c.style.borderTop='5px solid '+['#EA580C','#0EA5E9','#16A34A','#7C3AED'][Math.min(3,(q.id||1)-1)];
         c.innerHTML='<h4>'+esc(q.name)+' <span class="kvmo" style="font-weight:600">· '+esc(q.weeks)+'</span>'+((D.tuan_nay.phase===q.id||(q.id===4&&wkThat>13&&D.tuan_nay.phase<4))?' <span class="kvb brand">đang ở đây</span>':'')+'</h4><div style="font-size:14.5px">'+esc(q.goal)+'</div><div class="kvleg" style="margin:6px 0 0">'+['kt','ch','bc','ban'].map(function(k){ return '<span><i class="'+k+'"></i>'+NAME[k]+' '+esc((q.mix&&q.mix[k])||0)+'%</span>'; }).join('')+'</div>'; ovw.appendChild(c); });
-      root.appendChild(el('h2','','Các chặng xây kênh')); root.appendChild(el('p','kvmo','13 tuần đầu đi 3 giai đoạn, sau đó lịch vẫn chạy tiếp ở Chặng 2. Lịch chi tiết làm từng tuần: cuối tuần chạy /hieukenh-6-tuan để soi số và làm lịch tuần sau.')); root.appendChild(ovw); }
+      root.appendChild(el('h2','','Các chặng xây kênh')); root.appendChild(el('p','kvmo','Cuối mỗi tuần chạy /hieukenh-6-tuan để làm lịch tuần sau.')); root.appendChild(ovw); }
     // Kho bài mẫu để tra lại; phần chính đã nằm trong từng ô lịch (bấm ô là thấy câu mở + bố cục + bài mẫu)
     if(MAU.length){ var dv=el('details'); dv.innerHTML='<summary>Kho bài viral mẫu ('+MAU.length+' bài, đã mổ xẻ)</summary>'+MAU.map(function(x){ var lk=okLink(x.link); return '<div style="border-top:1px solid var(--line);padding:10px 0"><b>'+esc(x.tieu_de)+'</b><div class="kvmo" style="margin:2px 0 0">'+esc(x.kenh)+' · '+esc(x.so)+(lk?' · <a href="'+esc(lk)+'" target="_blank" rel="noopener" style="font-weight:800;color:var(--brand)">Xem ↗</a>':'')+'</div>'+(x.diem_thang?'<div style="font-size:14.5px;margin-top:4px"><b>Điểm thắng:</b> '+esc(x.diem_thang)+'</div>':'')+moXe(x)+'</div>'; }).join(''); root.appendChild(dv); }
     // Dạng bài và chủ đề đang thắng: Quỳnh muốn biểu đồ tròn/tỷ lệ cho dễ nhìn (02/12) thay vì bảng chữ
@@ -953,7 +953,7 @@
   function renderLink(root, D){
     if(!D.sp){ renderBang(root,D); return; }
     var sp=D.sp||[], nhom=D.nhom||[], curN='', curL='';
-    root.appendChild(el('p','kvsub',esc(D.phu||'')));
+    root.appendChild(phuGon(D.phu));
     var bar=el('div','kvfil'); bar.style.alignItems='center';
     bar.innerHTML='<select class="kvx" style="font-weight:700;padding:6px 12px;max-width:100%"><option value="">Bài của mình thuộc chủ đề nào? (tất cả sản phẩm)</option>'+nhom.map(function(n,i){ return '<option value="'+i+'">'+esc(n.ten)+'</option>'; }).join('')+'</select>'+['Tất cả','Của mình','Shopee'].map(function(t,i){ return '<button type="button" data-l="'+['','cua-minh','shopee'][i]+'"'+(i?'':' class="on"')+'>'+t+'</button>'; }).join('');
     root.appendChild(bar);
@@ -1168,6 +1168,8 @@
         var ar=document.createElement('div'); var ab=!tall&&r.bottom+16+h<H; ar.style.display=tall?'none':''; ar.style.cssText+=''; ar.style.cssText='position:fixed;width:16px;height:16px;background:#fff;transform:rotate(45deg);left:'+Math.min(Math.max(left+20,r.left+r.width/2-8),left+w-36)+'px;top:'+(ab?top-8:top+h-8)+'px'; ov.insertBefore(ar,c);
         c.querySelector('#kvt-skip').onclick=close; c.querySelector('#kvt-next').onclick=function(){ if(i===list.length-1) close(); else show(i+1); }; var bk=c.querySelector('#kvt-back'); if(bk) bk.onclick=function(){ show(i-1); }; },80); }
     show(0); }
+  // Câu "phụ" do AI viết thường dài mà chỉ là nguồn số liệu (Quỳnh 07/12: chữ dài dòng để làm gì) -> chỉ giữ một nút nhỏ, bấm mới đọc
+  function phuGon(t){ t=String(t||''); if(t.length<=70) return el('p','kvsub',esc(t)); var d=el('details','kvsub'); d.innerHTML='<summary style="cursor:pointer">Nguồn số liệu</summary><div style="margin-top:4px">'+esc(t)+'</div>'; return d; }
   function esc2(t){ return String(t==null?'':t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function huongDan(key){ if(!TOURS[key]) return null; var b=el('button','kvhdb','❓ Hướng dẫn mục này'); b.type='button'; b.onclick=function(){ kvTour(key,TOURS[key]); };
     var seen=false; try{ seen=localStorage.getItem('kv-tour-'+key)==='1'; }catch(e){}
