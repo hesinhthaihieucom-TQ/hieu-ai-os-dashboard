@@ -136,7 +136,7 @@ body{ font-size:16px; line-height:1.65; }
 .lp-hero>*{ max-width:640px; margin-left:auto; margin-right:auto; }
 .lp-hero>.k-hero-cards,.lp-hero>.k-gets,.lp-hero>.lp-zalo-box,.lp-hero>.lp-testi-card{ max-width:600px; }
 .k-pain{ margin:16px auto 0; text-align:left; background:#fff; border:1px solid #FED7AA; border-left:5px solid #EA580C; border-radius:16px; padding:16px 18px; box-shadow:0 12px 30px -22px rgba(234,88,12,.6); }
-.lp-hero>.k-pain{ box-sizing:border-box; width:calc(100% - 28px); }
+.lp-hero>.k-pain,.lp-hero>.k-hero-cards,.lp-hero>.k-gets{ box-sizing:border-box; width:calc(100% - 28px); }
 .k-pain p{ margin:0; text-wrap:pretty; }
 .k-pain-1{ font-size:19px; line-height:1.5; color:#111827; font-weight:500; } .k-pain-1 b{ font-weight:800; } .k-pain-1 mark{ background:#FFEDD5; color:#C2410C; font-weight:800; padding:0 6px; border-radius:6px; }
 .k-pain-2{ margin-top:10px !important; font-size:16.5px; line-height:1.55; color:#6B7280; }
@@ -144,6 +144,14 @@ body{ font-size:16px; line-height:1.65; }
 .lp-hero h1 .k-h1a{ display:block; font-size:.62em; font-weight:700; color:#6B7280; letter-spacing:.01em; margin-bottom:6px; }
 .lp-hero h1 .gold{ display:block; margin-top:0; font-weight:900; }
 .lp-hero .sub{ font-size:17px; line-height:1.65; text-wrap:pretty; }
+
+/* Bớt chữ ở đầu trang (Quỳnh 07/12: "lắm chữ mà trình bày không dễ nhìn"): nỗi đau = 3 nhãn gạch bỏ + 1 câu hỏi; đoạn mô tả bỏ vì 4 thẻ + 2 quà bên dưới đã nói đủ */
+.k-pain{ text-align:center; border-left:1px solid #FED7AA; border-top:5px solid #EA580C; padding:18px 14px 20px; }
+.k-strike{ display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.k-strike span{ font-size:15.5px; font-weight:600; color:#9CA3AF; text-decoration:line-through; text-decoration-color:#EF4444; text-decoration-thickness:2px; background:#F3F4F6; border-radius:99px; padding:6px 13px; }
+.k-pain-q{ margin:14px 0 0 !important; font-size:clamp(21px,5.2vw,26px); line-height:1.35; font-weight:800; color:#111827; text-wrap:balance; }
+.k-pain-q mark{ background:#FFEDD5; color:#C2410C; padding:0 7px; border-radius:7px; }
+.lp-hero h1{ margin-bottom:6px; }
 </style>
 </head>
 <body>
@@ -158,11 +166,10 @@ body{ font-size:16px; line-height:1.65; }
 <section class="lp-hero wrap">
   <div class="eyebrow">🎯 Huấn luyện 1:1 trực tiếp cùng Tú Quỳnh</div>
   <div class="k-pain">
-    <p class="k-pain-1"><b>Xem video hướng dẫn hoài, đọc khoá học hoài</b> mà vẫn không biết áp vào kênh <mark>CỦA MÌNH</mark> thế nào.</p>
-    <p class="k-pain-2">Vì mỗi kênh một ngách, một câu chuyện khác nhau. Học chung giáo trình sao áp đúng cho riêng bạn.</p>
+    <div class="k-strike"><span>Xem video hoài</span><span>Đọc khoá học hoài</span><span>Học chung giáo trình</span></div>
+    <p class="k-pain-q">Mà vẫn không biết áp vào kênh <mark>CỦA MÌNH</mark> thế nào?</p>
   </div>
   <h1><span class="k-h1a">Không học chung giáo trình nữa</span><span class="gold">Tú Quỳnh đồng hành 1:1 tới khi kênh bạn thật sự viral</span></h1>
-  <p class="sub"><b>3 buổi trực tiếp với Tú Quỳnh</b> để định hướng kênh và đồng hành tới khi viral, cộng <b>Hiểu Kênh</b>: trợ lý AI tự dò kênh viral, viết sẵn bài mỗi sáng, đăng bài và trả lời bình luận giúp bạn. Tặng kèm <b>công cụ Edit Video Bằng AI</b> và <b>1 tháng dùng free App Xây Nhân Hiệu</b>.</p>
   <div class="k-grid4 k-hero-cards">
     <div class="k-card k-mini"><i>🎯</i><b>Lộ trình riêng</b><span>cho đúng kênh của bạn</span></div>
     <div class="k-card k-mini"><i>🎥</i><b>3 buổi Zoom 1:1</b><span>mỗi buổi 2 tiếng</span></div>
