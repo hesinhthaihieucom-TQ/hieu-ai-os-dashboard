@@ -914,12 +914,14 @@ body{ background:#F9FAFB; }
     var host = $('kit'); host.classList.remove('hide');
     var go = function(){ window.KitView.render(host, d, { logout:function(){ if(sb) sb.auth.signOut().then(function(){ location.reload(); }); else location.reload(); } }); };
     if(window.KitView){ go(); return; }
-    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261207k43'; sc.onload = go;
+    var sc = document.createElement('script'); sc.src = window.LT_BASE + 'kit-view.js?v=20261207k44'; sc.onload = go;
     sc.onerror = function(){ showLock('Chưa tải được', 'Không tải được trang bảng. Bạn tải lại trang giúp mình.'); };
     document.head.appendChild(sc);
   }
   /* Nội dung chỉ tải về sau khi máy chủ xác nhận tài khoản là học viên 1:1 (không còn file tĩnh ai cũng xem được) */
   function loadContent(user, ok){
+    // Chị Quỳnh bấm "Lộ trình" ở Hệ sinh thái (link chung, không có tên học viên) thì ra danh sách học viên để chọn vào xem (Quỳnh 07/12)
+    if(!window.LT_SLUG && user && String(user.email||'').toLowerCase()==='ruby.tuquynh911@gmail.com'){ location.replace(window.LT_BASE + 'quan-tri'); return; }
     if(typeof DAYS !== 'undefined'){ ok(); return; }
     $('authMsg').innerHTML = '';
     sb.auth.getSession().then(function(r){

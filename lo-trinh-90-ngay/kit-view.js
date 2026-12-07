@@ -1067,13 +1067,13 @@
       var c=r.querySelector('.kvbdcau'); if(c){ var t=el('div','lkx'); t.style.display='block'; t.style.margin='8px 0 6px'; t.textContent=CAU; var bt=el('button','hnbtn','📋 Chép câu cài đặt'); bt.type='button'; bt.onclick=function(){ copyBtn(bt,CAU,t); }; c.appendChild(t); c.appendChild(bt); }
       ls.appendChild(r); });
     root.appendChild(ls);
-    var L=[['Làm 1 lần đầu',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm ngách, 12 kênh nên theo dõi và giờ đăng riêng.','Hồ sơ kênh'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời'],['/hieukenh-8-giong','Dạy Claude viết đúng giọng bạn: dán vài đoạn bạn đã viết, kể vài chuyện thật, bài hết chán và hết giọng AI.','Giọng viết']]],
+    var L=[['Làm 1 lần đầu',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm ngách, 12 kênh nên theo dõi và giờ đăng riêng. Bước cuối dạy Claude viết đúng giọng và chuyện thật của bạn để bài hết chán.','Hồ sơ kênh'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời']]],
       ['Mỗi tuần',[['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng kèm giờ vàng. Làm lần đầu, sau đó mỗi tuần lệnh 6 chỉnh lại giờ đăng và làm lịch tuần tiếp theo.','Lịch đăng tuần'],['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh giờ đăng theo bài nào đang chạy tốt, làm lịch tuần sau.','Báo cáo tuần']]],
       ['Mỗi ngày',[['/hieukenh-4-hom-nay','Bài cần đăng hôm nay, viết sẵn theo bài viral cùng chủ đề.','Bài hôm nay'],['/hieukenh-5-dang-va-tuong-tac','Claude đăng lên Facebook cá nhân, Fanpage, TikTok, YouTube theo cài đặt của bạn.','Đăng tự động'],['/hieukenh-7-binh-luan','Soạn trả lời bình luận, lọc người hỏi mua.','Bình luận']]]];
     root.appendChild(el('h3','', 'Sau khi cài: gõ lệnh theo thứ tự này')); root.lastChild.style.cssText='margin:22px 0 4px;font-size:18px';
     root.appendChild(el('p','kvmo','Gõ <b>/hieukenh</b> trong Claude để thấy menu. Mỗi lệnh xong, kết quả tự hiện ở tab tương ứng trên trang này.'));
     L.forEach(function(g){ root.appendChild(el('div','lkg',esc(g[0]))); var l2=el('div','lkls'); g[1].forEach(function(x){ var r=el('div','lkr lkc');
-      r.innerHTML='<div class="lkt" style="font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all">'+esc(x[0])+'</div><div style="font-size:14.5px">'+esc(x[1])+'</div><div class="kvmo" style="text-align:right">'+(x[2]==='Giọng viết'?'→ lưu trong thư mục bộ kit, bài hôm nay sẽ hay hơn':'→ tab '+esc(x[2]))+'</div>'; l2.appendChild(r); }); root.appendChild(l2); });
+      r.innerHTML='<div class="lkt" style="font-family:ui-monospace,Menlo,monospace;font-size:14px;word-break:break-all">'+esc(x[0])+'</div><div style="font-size:14.5px">'+esc(x[1])+'</div><div class="kvmo" style="text-align:right">'+'→ tab '+esc(x[2])+'</div>'; l2.appendChild(r); }); root.appendChild(l2); });
     root.appendChild(el('p','kvmo','Kẹt ở bước nào, chụp màn hình gửi <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a>. Tick các bước lưu trên trình duyệt này.'));
   }
 
@@ -1097,7 +1097,7 @@
       return t+'</details>'; }).join('');
     // Công cụ phải tải về máy (Quỳnh 06/12: "thêm các công cụ cần tải về, ví dụ công cụ chép lời video"). Lệnh khớp CAI_DAT.md của bộ kit.
     var TAI=[
-      {i:'🤖',n:'Claude trên máy tính',d:'Chạy toàn bộ 8 lệnh của Hiểu Kênh. Dùng gói Pro.',u:'https://claude.com/download',ub:'Tải Claude'},
+      {i:'🤖',n:'Claude trên máy tính',d:'Chạy toàn bộ 7 lệnh của Hiểu Kênh. Dùng gói Pro.',u:'https://claude.com/download',ub:'Tải Claude'},
       {i:'🌐',n:'Claude trong Chrome',d:'Để Claude đọc Facebook của bạn và đăng bài giúp. Bấm Add to Chrome rồi đăng nhập Facebook trong Chrome.',u:'https://chromewebstore.google.com/search/claude',ub:'Mở Chrome Web Store'},
       {i:'🐍',n:'Python (chỉ máy Windows)',d:'Máy chưa có Python thì cài trước, nhớ tick ô "Add to PATH". Mac có sẵn.',u:'https://www.python.org/downloads/',ub:'Tải Python'},
       {i:'🎙️',n:'Công cụ chép lời video',d:'Tải Reel viral, cắt khung hình và chép lời nói ngay trên máy bạn, không tốn lượt Claude. Cài 1 lần. Dán câu "Cài công cụ chép lời video giúp mình" cho Claude để nó tự chạy và hỏi bạn bấm Cho phép.',

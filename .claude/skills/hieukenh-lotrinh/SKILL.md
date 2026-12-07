@@ -64,7 +64,7 @@ Trong `api/lo-trinh-content.js`: (1) slug phải nằm trong `STUDENTS` (thêm h
 - **Số bài hiển thị = số bài THẬT học viên đang đăng** (`so_bai_ngay`), không hiện số kế hoạch gốc.
 - **Điện thoại dùng thẻ, không cuộn dài**: Hồ sơ và Báo cáo tuần mỗi mục là 1 thẻ (hàng nhãn, Trước/Tiếp, vuốt ngang, `deckify`); Lịch chọn ngày rồi xem bài theo giờ. Trang mới mặc định làm kiểu này.
 - **Giờ vàng, số liệu**: chỉ giờ + nhãn 1-2 chữ, không viết câu.
-- **Content hay**: bộ kit có lệnh 8 `hieukenh-8-giong` (giọng thật + kho chuyện thật) và `references/giong-viet-that.md`; mọi lệnh viết bài đọc chúng trước.
+- **Content hay**: giọng thật + kho chuyện thật + chọn kiểu giọng A/B/C nằm ở BƯỚC CUỐI lệnh 1 (hồ sơ), không phải lệnh riêng; tài liệu `references/giong-viet-that.md`; mọi lệnh viết bài đọc chúng trước.
 
 ## 6. Ảnh xem trước khi gửi link (Zalo/Facebook)
 og:title/description nói **lợi ích cho học viên**, không giá, không "ưu đãi". Ảnh 1200×630 `img/thumb-lotrinh-vN.jpg` có chân dung Quỳnh, tiêu đề lợi ích, font Be Vietnam Pro (`api/_lib/fonts`, vẽ bằng `@resvg/resvg-js`). **Đổi ảnh là đổi tên file (v7, v8…)**, vì Zalo/Facebook nhớ ảnh cũ; nhắc dùng Facebook Sharing Debugger quét lại. Tên hệ sinh thái viết hai màu theo `hieukenh-ladipage` mục 10.
