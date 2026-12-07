@@ -22,7 +22,7 @@ const STUDENTS = {
   'hanh': ['Kim Hạnh', 'kim-hanh'], // link ngắn, đường dẫn mới để Zalo/Facebook đọc lại ảnh xem trước
 };
 const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com', 'hackhoai061@gmail.com']; // email Quỳnh + email học viên Kim Hạnh (được vào Lộ trình 90 ngày)
-const AMOUNTS = [5900000, 7900000, 8900000];
+const AMOUNTS = [5900000, 6900000, 7900000, 8900000];
 const FILES = ['data.js', 'frames.js', 'guides.js'];
 
 // Học viên của bộ kit "Hiểu để Xây Kênh": trang riêng do bộ kit tự tạo (api/hieukenh-publish.js), KHÔNG nằm trong STUDENTS.

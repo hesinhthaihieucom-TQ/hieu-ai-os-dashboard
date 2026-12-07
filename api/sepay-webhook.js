@@ -109,7 +109,7 @@ function isGnContent(content) { return /\bGN21\b/i.test(content || ''); }
 // tự dò sepay_transactions nên webhook KHÔNG đổi quyền gì, chỉ ghi giao dịch 'matched' và gửi email xác nhận (best-effort).
 // Khoá Huấn Luyện 1:1 (xay-nhan-hieu-1-1/lp/): nội dung CK "SEVQR HL11 <ref_code>", 3 mức học phí KHÔNG trùng giá nào khác.
 // Webhook gửi email + mở sẵn quà App 1 tháng (cùng cách api/hl11-status.js, chỉ khi has_paid còn false) để khách không cần mở lại trang mới được mở quà.
-const HL11_AMOUNTS = [5900000, 7900000, 8900000];
+const HL11_AMOUNTS = [5900000, 6900000, 7900000, 8900000]; // 6.900.000đ: giá riêng 07/12/2026 trong Zoom
 function isHl11Content(content) { return /\bHL11\b/i.test(content || ''); }
 function isKitContent(content) { return /\bKIT\b/i.test(content || ''); }
 // Chương trình giới thiệu tai-chinh (2026-08-23, chị Quỳnh chốt "20% cho người giới thiệu") — MỘT

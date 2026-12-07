@@ -16,7 +16,7 @@
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 
 const GROUP_URL_EDIT_VIDEO_AI = 'https://zalo.me/g/c9y7thxlocz9b9axgw1k';
-const AMOUNTS = [5900000, 7900000, 8900000];
+const AMOUNTS = [5900000, 6900000, 7900000, 8900000]; // 6.900.000đ = giá riêng CHỈ ngày 07/12/2026 trong Zoom (chị Quỳnh chốt)
 const FREE_MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
 module.exports = async (req, res) => {
