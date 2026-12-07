@@ -42,7 +42,7 @@ function congCu() {
     const ctx = { console: { log() {}, warn() {} } };
     ctx.window = ctx;
     vm.createContext(ctx);
-    for (const f of ['data.js', 'frames.js', 'guides.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, f), 'utf8'), ctx);
+    for (const f of ['data.js', 'frames.js', 'guides.js']) vm.runInContext(fs.readFileSync(path.join(__dirname, 'hoc-vien', 'kim-hanh', f), 'utf8'), ctx);
     vm.runInContext('this.__cc={G:GUIDES,A:APP_FORMATS,GEAR:GEAR,LEARN:LEARN,F:window.FRAMES||{}}', ctx);
     const x = ctx.__cc;
     const huongDan = x.G.filter(g => !BO_HUONG_DAN.includes(g.k)).map(g => ({
