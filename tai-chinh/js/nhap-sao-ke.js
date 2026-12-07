@@ -184,9 +184,124 @@ function render(container, ctx){
     sheetIdx: null,
     saving: false, savedCount: 0, newCats: 0,
     queue: [], qi: 0, applySame: true, classified: 0, customOpen: false, // bước hỏi từng giao dịch chưa rõ sau khi nhập
+    mg: { rows:[], sel:{}, f:'khac', month:'all', shown:60, sheet:false, custom:false, loading:false }, // màn quản lý hàng loạt
+    pending: 0,              // số giao dịch đã lưu nhưng vẫn ở 'Khác' (màn hỏi từng cái mất khi chuyển trang → cho làm tiếp)
   };
   const draw = ()=>{ container.innerHTML = html(); bind(); };
   draw();
+  // Quỳnh 07/12: "mất rồi, mở lại đi" — màn phân loại chỉ nằm trong bộ nhớ trang, rời đi là mất, nên đếm các dòng còn ở 'Khác' để có nút làm tiếp.
+  ctx.supabase.from('tc_finance_entries').select('id',{count:'exact',head:true}).eq('user_id',ctx.user.id).eq('category_label','Khác').in('type',['income','expense'])
+    .then(({count})=>{ if(count>0 && state.stage==='pick'){ state.pending = count; draw(); } }).catch(()=>{});
+
+  // ---------- quản lý hàng loạt (Quỳnh 07/12: "màn hình quản lý từng giao dịch vừa nhập, không cần vào từng giao dịch") ----------
+  async function openManage(){
+    state.stage = 'manage'; state.mg.loading = true; state.mg.sel = {}; state.mg.shown = 60; state.mg.sheet = false; state.mg.custom = false; draw();
+    await loadCats();
+    const { data, error } = await ctx.supabase.from('tc_finance_entries').select('id,entry_date,type,amount,description,category_label').eq('user_id',ctx.user.id).order('entry_date',{ascending:false}).limit(1500);
+    state.mg.rows = (data||[]).map(e=>({ id:e.id, date:e.entry_date, type:e.type, amount:Math.round(Number(e.amount)), desc:e.description||'', label:e.category_label||'' }));
+    state.mg.loading = false; if(error) state.error = 'Không tải được danh sách — thử lại.'; draw();
+  }
+  function mgVisible(){
+    const m = state.mg;
+    return m.rows.filter(r=>{
+      if(m.f==='khac' && !(r.label==='Khác' && (r.type==='income'||r.type==='expense'))) return false;
+      if(m.f==='income' && r.type!=='income') return false;
+      if(m.f==='expense' && r.type!=='expense') return false;
+      if(m.month!=='all' && r.date.slice(0,7)!==m.month) return false;
+      return true;
+    });
+  }
+  const mgSelIds = ()=>Object.keys(state.mg.sel).filter(k=>state.mg.sel[k]);
+  function manageHtml(){
+    const m = state.mg;
+    if(m.loading) return `<div style="text-align:center;padding:60px 0;font-size:18px;color:var(--ink-soft);">⏳ Đang tải…</div>`;
+    const vis = mgVisible(); const shown = vis.slice(0, m.shown);
+    const months = [...new Set(m.rows.map(r=>r.date.slice(0,7)))].sort().reverse();
+    const nSel = mgSelIds().length;
+    const allOn = vis.length>0 && vis.every(r=>m.sel[r.id]);
+    const selStyle = 'width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--input-bg);color:var(--ink);';
+    const rowHtml = r=>{
+      const on = !!m.sel[r.id]; const col = r.type==='income' ? 'var(--accent)' : r.type==='tich_luy' ? 'var(--gold)' : 'var(--danger)';
+      return `<div data-mg-row="${r.id}" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid ${on?'var(--accent)':'var(--line)'};background:${on?'var(--accent-soft)':'var(--panel)'};cursor:pointer;">
+        <div style="width:28px;height:28px;border-radius:50%;flex:none;border:2px solid ${on?'var(--accent)':'var(--line)'};background:${on?'var(--accent)':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;">${on?'✓':''}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.desc||'(không ghi nội dung)')}</div>
+          <div style="font-size:14px;color:var(--ink-soft);">${esc(r.date.split('-').reverse().slice(0,2).join('/'))} · ${categoryIcon(r.label, r.type)} ${esc(r.label||'—')}</div>
+        </div>
+        <div style="font-size:16px;font-weight:900;color:${col};flex:none;">${r.type==='income'?'+':'−'}${esc(fmtMoneyShort(r.amount))}</div>
+      </div>`;
+    };
+    const selTypes = [...new Set(m.rows.filter(r=>m.sel[r.id]).map(r=>r.type))];
+    const mixed = selTypes.length>1;
+    const catType = selTypes[0] || 'expense';
+    const mine = catLabels(catType);
+    const extra = RULES.filter(x=>x[2]===catType).map(x=>x[1]).filter(l=>!mine.some(q=>norm(q)===norm(l)));
+    const list = [...mine, ...extra].slice(0,14);
+    return `
+      <div style="display:flex;align-items:center;gap:10px;margin:4px 0 12px;"><button class="btn btn-ghost" id="mg-back" style="margin:0;flex:none;">◀</button><div style="flex:1;font-size:22px;font-weight:900;text-align:center;padding-right:48px;">🗂 Quản lý giao dịch</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <select id="mg-f" style="${selStyle}">
+          <option value="khac" ${m.f==='khac'?'selected':''}>❓ Chưa rõ (Khác)</option>
+          <option value="all" ${m.f==='all'?'selected':''}>📋 Tất cả</option>
+          <option value="expense" ${m.f==='expense'?'selected':''}>💸 Chỉ khoản chi</option>
+          <option value="income" ${m.f==='income'?'selected':''}>💰 Chỉ khoản thu</option>
+        </select>
+        <select id="mg-month" style="${selStyle}">
+          <option value="all">📅 Mọi tháng</option>
+          ${months.map(x=>`<option value="${x}" ${m.month===x?'selected':''}>Tháng ${esc(x.slice(5))}/${esc(x.slice(0,4))}</option>`).join('')}
+        </select>
+      </div>
+      ${state.error ? `<div class="error-box" style="margin-bottom:10px;">${esc(state.error)}</div>` : ''}
+      <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 2px 10px;font-size:16px;">
+        <label id="mg-all" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;"><span style="width:26px;height:26px;border-radius:50%;border:2px solid ${allOn?'var(--accent)':'var(--line)'};background:${allOn?'var(--accent)':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;">${allOn?'✓':''}</span> Chọn hết</label>
+        <span style="color:var(--ink-soft);">${vis.length} giao dịch</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding-bottom:${nSel?150:30}px;">
+        ${shown.length ? shown.map(rowHtml).join('') : `<div style="text-align:center;padding:40px 0;color:var(--ink-soft);font-size:17px;">🎉 Không còn giao dịch nào ở mục này</div>`}
+        ${vis.length>shown.length ? `<button class="btn btn-ghost btn-full" id="mg-more" style="margin:6px 0 0;">Xem thêm ${vis.length-shown.length} giao dịch</button>` : ''}
+      </div>
+      ${nSel ? `<div style="position:fixed;left:0;right:0;bottom:calc(78px + env(safe-area-inset-bottom));z-index:150;display:flex;justify-content:center;padding:0 12px;"><div style="width:100%;max-width:680px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 8px 28px rgba(0,0,0,.25);">
+        <b style="font-size:16px;padding:0 6px;flex:none;">Đã chọn ${nSel}</b>
+        <button class="btn btn-full" id="mg-cat" style="margin:0;white-space:nowrap;padding-left:8px;padding-right:8px;">🏷 Đổi mục</button>
+        <button class="btn btn-full" id="mg-del" style="margin:0;background:var(--danger);white-space:nowrap;padding-left:8px;padding-right:8px;">🗑 Xóa</button>
+      </div></div>` : ''}
+      <div class="gc-sheet ${m.sheet?'open':''}"><div class="gc-sheet-in">
+        <div class="gc-sheet-head"><b>🏷 Chọn mục cho ${nSel} giao dịch</b><span class="gc-x" data-mg-close="1">✕</span></div>
+        ${mixed ? `<div style="font-size:16px;color:var(--ink-soft);padding:14px 4px;line-height:1.5;">Đang chọn lẫn khoản thu và khoản chi. Chọn riêng từng loại (lọc “Chỉ khoản chi” hoặc “Chỉ khoản thu”) rồi đổi mục nhé.</div>` : `
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;">
+          ${list.map(l=>{ const c = categoryColor(l); return `<div class="gc-bub" data-mg-cat="${esc(l)}" style="flex:none;"><i style="background:${c}26;">${categoryIcon(l,catType)}</i><b>${esc(l)}</b></div>`; }).join('')}
+          <div class="gc-bub" id="mg-more-cat" style="flex:none;"><i style="background:var(--line);">➕</i><b>Khác…</b></div>
+        </div>
+        ${m.custom ? `<input type="text" id="mg-custom" class="step-text" placeholder="VD: Quà biếu, Sửa xe…" style="margin:14px 0 10px;"><button class="btn btn-full" id="mg-custom-ok" style="margin:0;">✓ Dùng tên này</button>` : ''}`}
+      </div></div>`;
+  }
+  async function mgApplyLabel(label){
+    const ids = mgSelIds(); if(!ids.length || !label) return;
+    const type = state.mg.rows.find(r=>r.id===ids[0]).type;
+    const { error } = await ctx.supabase.from('tc_finance_entries').update({ category_label: label }).in('id', ids).eq('user_id', ctx.user.id);
+    if(error){ state.error = 'Không lưu được — thử lại.'; draw(); return; }
+    if(!state.cats.some(c=>c.type===type && c.label===label)){
+      await ctx.supabase.from('tc_categories').insert({ user_id: ctx.user.id, type, label, default_classification: null });
+      state.cats.push({ type, label });
+    }
+    state.mg.rows.forEach(r=>{ if(state.mg.sel[r.id]) r.label = label; });
+    state.mg.sel = {}; state.mg.sheet = false; state.mg.custom = false; state.error = null; draw();
+  }
+  async function mgDelete(){
+    const ids = mgSelIds(); if(!ids.length) return;
+    const ok = await confirmModal(`Xóa ${ids.length} giao dịch đã chọn? Không khôi phục lại được.`, 'Xóa');
+    if(!ok) return;
+    const { error } = await ctx.supabase.from('tc_finance_entries').delete().in('id', ids).eq('user_id', ctx.user.id);
+    if(error){ state.error = 'Không xóa được — thử lại.'; draw(); return; }
+    state.mg.rows = state.mg.rows.filter(r=>!state.mg.sel[r.id]); state.mg.sel = {}; state.error = null; draw();
+  }
+  async function resumeSort(){
+    const { data } = await ctx.supabase.from('tc_finance_entries').select('id,entry_date,type,amount,description').eq('user_id',ctx.user.id).eq('category_label','Khác').in('type',['income','expense']).order('entry_date',{ascending:true}).limit(1000);
+    await loadCats();
+    state.queue = (data||[]).map(e=>({ dbId:e.id, date:e.entry_date, type:e.type, amount:Math.round(Number(e.amount)), desc: e.description===NO_DESC_LABEL ? '' : (e.description||''), party:'' }));
+    state.qi = 0; state.classified = 0; state.savedCount = 0; state.newCats = 0; state.applySame = true;
+    state.stage = state.queue.length ? 'sort' : 'done'; draw();
+  }
 
   async function loadCats(){
     const { data } = await ctx.supabase.from('tc_categories').select('*').eq('user_id', ctx.user.id);
@@ -268,6 +383,8 @@ function render(container, ctx){
         <input type="file" id="ss-file" accept=".xlsx,.xls,.csv,.txt,.tsv" style="display:none;" ${state.busy?'disabled':''}>
       </label>
       <div style="text-align:center;font-size:16px;color:var(--ink-soft);">🔒 File được đọc ngay trên máy bạn, không gửi đi đâu</div>
+      <button class="btn btn-ghost btn-full" id="ss-manage" style="margin-top:14px;">🗂 Quản lý giao dịch đã nhập</button>
+      ${state.pending ? `<button class="btn btn-ghost btn-full" id="ss-resume" style="margin-top:14px;">🔁 Phân loại tiếp ${state.pending} khoản chưa rõ</button>` : ''}
       ${state.error ? `<div class="error-box" style="margin-top:14px;">${esc(state.error)}</div>` : ''}
       <details id="ss-howto" style="margin-top:20px;">
         <summary style="cursor:pointer;font-size:17px;font-weight:800;color:var(--accent);padding:8px 0;">❓ Tải sao kê ở đâu?</summary>
@@ -411,11 +528,12 @@ function render(container, ctx){
         <div class="step-tile v" data-goto="ghi-chep"><i>✍️</i><span>Ghi chép</span></div>
         <div class="step-tile v" data-goto="tong-ket"><i>📊</i><span>Tổng kết</span></div>
       </div>
-      <button class="btn btn-ghost btn-full" id="ss-again" style="margin-top:14px;">📥 Nhập file khác</button>`;
+      <button class="btn btn-full" id="ss-manage" style="margin-top:14px;">🗂 Quản lý giao dịch đã nhập</button>
+      <button class="btn btn-ghost btn-full" id="ss-again" style="margin-top:10px;">📥 Nhập file khác</button>`;
   }
 
   function html(){
-    return `<span class="tour-trigger" id="ss-tour">❓</span>` + (state.stage==='pick' ? pickHtml() : state.stage==='review' ? reviewHtml() : state.stage==='sort' ? sortHtml() : doneHtml());
+    return `<span class="tour-trigger" id="ss-tour">❓</span>` + (state.stage==='pick' ? pickHtml() : state.stage==='review' ? reviewHtml() : state.stage==='sort' ? sortHtml() : state.stage==='manage' ? manageHtml() : doneHtml());
   }
 
   function applyLabel(r, label, type, toSame){
@@ -455,6 +573,23 @@ function render(container, ctx){
     const sPrev = container.querySelector('#sort-prev'); if(sPrev) sPrev.onclick = ()=>{ if(state.qi>0){ state.qi--; draw(); } };
     const back = container.querySelector('#ss-back'); if(back) back.onclick = ()=>{ state.stage='pick'; state.rows=[]; draw(); };
     const imp = container.querySelector('#ss-import'); if(imp) imp.onclick = doImport;
+    const mgBtn = container.querySelector('#ss-manage'); if(mgBtn) mgBtn.onclick = openManage;
+    if(state.stage==='manage'){
+      const m = state.mg;
+      container.querySelectorAll('[data-mg-row]').forEach(el=>{ el.onclick = ()=>{ const id = el.getAttribute('data-mg-row'); m.sel[id] = !m.sel[id]; draw(); }; });
+      const f = container.querySelector('#mg-f'); if(f) f.onchange = ()=>{ m.f = f.value; m.sel = {}; m.shown = 60; draw(); };
+      const mo = container.querySelector('#mg-month'); if(mo) mo.onchange = ()=>{ m.month = mo.value; m.sel = {}; m.shown = 60; draw(); };
+      const all = container.querySelector('#mg-all'); if(all) all.onclick = ()=>{ const vis = mgVisible(); const on = !vis.every(r=>m.sel[r.id]); vis.forEach(r=>{ m.sel[r.id] = on; }); draw(); };
+      const more = container.querySelector('#mg-more'); if(more) more.onclick = ()=>{ m.shown += 60; draw(); };
+      const cat = container.querySelector('#mg-cat'); if(cat) cat.onclick = ()=>{ m.sheet = true; m.custom = false; draw(); };
+      container.querySelectorAll('[data-mg-close]').forEach(el=>{ el.onclick = ()=>{ m.sheet = false; draw(); }; });
+      container.querySelectorAll('[data-mg-cat]').forEach(el=>{ el.onclick = ()=>mgApplyLabel(el.getAttribute('data-mg-cat')); });
+      const mc = container.querySelector('#mg-more-cat'); if(mc) mc.onclick = ()=>{ m.custom = true; draw(); const i = container.querySelector('#mg-custom'); if(i) i.focus(); };
+      const mcOk = container.querySelector('#mg-custom-ok'); if(mcOk) mcOk.onclick = ()=>{ const v = (container.querySelector('#mg-custom').value||'').trim(); if(v) mgApplyLabel(v); };
+      const mb = container.querySelector('#mg-back'); if(mb) mb.onclick = ()=>{ state.stage='pick'; state.error=null; draw(); };
+      const del = container.querySelector('#mg-del'); if(del) del.onclick = mgDelete;
+    }
+    const resume = container.querySelector('#ss-resume'); if(resume) resume.onclick = resumeSort;
     const again = container.querySelector('#ss-again'); if(again) again.onclick = ()=>{ state.stage='pick'; state.rows=[]; state.error=null; draw(); };
   }
 }

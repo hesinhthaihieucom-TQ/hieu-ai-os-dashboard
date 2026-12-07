@@ -77,6 +77,7 @@ function render(container, ctx){
     savingFreq: false,
     // Giờ nhắc riêng 'HH:MM' (giờ VN), rỗng = dùng giờ mặc định theo tần suất — xem api/cron/send-reminders.js
     reminderTime: (ctx.profile && ctx.profile.tc_reminder_time) || '',
+    reminderOpen: false, // Quỳnh 07/12: "phần nhắc ghi chép làm gọn lại" — mặc định thu gọn thành 1 dòng, chạm để mở chỉnh
     savingTime: false,
     timeMsg: null,
     testPushBusy: false,
@@ -430,51 +431,40 @@ function render(container, ctx){
       `;}).join(''))}
 
       <div class="section" style="margin-top:20px;">
-        <h3>Nhắc ghi chép</h3>
-        ${!state.pushSubscribed ? `<div class="hint-box" style="margin-bottom:14px;">Bật để được nhắc ghi thu chi, tự chọn tần suất và giờ nhắc theo thói quen của bạn. Trên iPhone: cần <b>"Thêm vào Màn hình chính"</b> trước khi bật được (Safari không hỗ trợ thông báo cho tab trình duyệt thường) — mở bằng Safari thật, không mở trong Facebook/Zalo/Instagram.</div>` : ''}
-        ${!state.pushSupported ? `
-          <div class="error-box">Trình duyệt/thiết bị này không hỗ trợ thông báo đẩy.</div>
-        ` : !state.pushChecked ? `
-          <div class="hint-box">Đang kiểm tra trạng thái thông báo…</div>
-        ` : state.pushSubscribed ? `
-          <div style="background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:14px 16px;">
-            <div style="font-weight:700;font-size:16px;color:var(--accent);">✅ Đã bật thông báo nhắc ghi chép</div>
-            <div style="font-size:15px;margin-top:4px;">${esc(reminderSummary())}</div>
-            <div style="font-size:16px;color:var(--ink-soft);margin-top:4px;">Áp dụng cho thiết bị này — bật 1 lần là đủ, không cần bật lại mỗi lần vào app.</div>
-          </div>
-
-          <div style="margin-top:16px;">
-            <label style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">Tần suất nhắc</label>
-            <div class="chips">
-              <div class="chip ${state.reminderFreq==='daily'?'selected':''}" data-freq="daily">Hằng ngày</div>
-              <div class="chip ${state.reminderFreq==='weekly'?'selected':''}" data-freq="weekly">Hằng tuần (Chủ Nhật)</div>
-              <div class="chip ${state.reminderFreq==='off'?'selected':''}" data-freq="off">Tạm dừng nhắc</div>
+        ${(()=>{
+          const sub = state.pushSubscribed;
+          const open = sub && state.reminderOpen;
+          const freqLabel = { daily:'Hằng ngày', weekly:'Chủ Nhật hằng tuần', off:'Tạm dừng' }[state.reminderFreq] || 'Hằng ngày';
+          const subtitle = !state.pushSupported ? 'Thiết bị này chưa hỗ trợ' : !state.pushChecked ? 'Đang kiểm tra…' : sub ? (state.reminderFreq==='off' ? '⏸ Đang tạm dừng' : `✅ ${freqLabel} · ${effectiveReminderTime()}`) : 'Chưa bật — bật để được nhắc ghi thu chi';
+          const right = (state.pushSupported && state.pushChecked && !sub) ? `<button class="btn btn-sm" data-action="enable-push" ${state.pushBusy?'disabled':''} style="margin:0;flex:none;">${state.pushBusy?'Đang bật…':'Bật'}</button>` : sub ? `<span style="font-size:18px;color:var(--ink-soft);flex:none;">${open?'▴':'▾'}</span>` : '';
+          return `
+            <div ${sub?'data-rem-toggle="1"':''} style="display:flex;align-items:center;gap:12px;${sub?'cursor:pointer;':''}">
+              <span style="font-size:24px;flex:none;">🔔</span>
+              <div style="flex:1;min-width:0;"><div style="font-size:17px;font-weight:800;">Nhắc ghi chép</div><div style="font-size:15px;color:var(--ink-soft);">${esc(subtitle)}</div></div>
+              ${right}
             </div>
-          </div>
-
-          ${state.reminderFreq !== 'off' ? `
-            <div style="margin-top:16px;">
-              <label for="gc-reminder-time" style="display:block;font-size:16px;font-weight:600;color:var(--ink-soft);margin-bottom:8px;">Giờ nhắc (giờ Việt Nam)</label>
-              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-                <input type="time" id="gc-reminder-time" value="${esc(effectiveReminderTime())}" ${state.savingTime?'disabled':''} style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
-                <span id="gc-time-msg" style="font-size:16px;font-weight:600;color:${state.timeMsg && !state.timeMsg.ok ? 'var(--danger)' : 'var(--accent)'};">${state.savingTime ? 'Đang lưu…' : (state.timeMsg ? esc(state.timeMsg.text) : '')}</span>
+            ${(!sub && state.pushSupported && state.pushChecked) ? `<div style="font-size:14px;color:var(--ink-soft);margin-top:8px;">iPhone: cần “Thêm vào Màn hình chính” trước khi bật.</div>` : ''}
+            ${open ? `
+              <div style="margin-top:14px;">
+                <div class="chips">
+                  <div class="chip ${state.reminderFreq==='daily'?'selected':''}" data-freq="daily">Hằng ngày</div>
+                  <div class="chip ${state.reminderFreq==='weekly'?'selected':''}" data-freq="weekly">Chủ Nhật</div>
+                  <div class="chip ${state.reminderFreq==='off'?'selected':''}" data-freq="off">Tạm dừng</div>
+                </div>
               </div>
-              <div style="font-size:16px;color:var(--ink-soft);margin-top:6px;">Thông báo sẽ tới trong vòng khoảng 15 phút kể từ giờ bạn chọn.</div>
-            </div>
-          ` : ''}
-
-          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-            <span class="btn-ghost btn btn-sm" data-action="test-push" ${state.testPushBusy?'disabled':''}>${state.testPushBusy?'Đang gửi…':'Gửi thử thông báo'}</span>
-          </div>
-          ${state.testPushResult ? `<div class="${state.testPushResult.ok?'hint-box':'error-box'}" style="margin-top:8px;">${esc(state.testPushResult.message)}</div>` : ''}
-
-          <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line);">
-            <div style="font-size:16px;color:var(--ink-soft);margin-bottom:8px;">Chỉ muốn nghỉ nhắc một thời gian? Chọn <b>Tạm dừng nhắc</b> ở trên. Muốn tắt hẳn thông báo trên thiết bị này thì bấm nút dưới — sau này bật lại bất cứ lúc nào.</div>
-            <button class="btn-ghost btn btn-sm" data-action="disable-push" ${state.pushBusy?'disabled':''}>${state.pushBusy?'Đang tắt…':'🔕 Tắt thông báo trên thiết bị này'}</button>
-          </div>
-        ` : `
-          <button class="btn btn-sm" data-action="enable-push" ${state.pushBusy?'disabled':''}>${state.pushBusy?'Đang bật…':'Bật thông báo'}</button>
-        `}
+              ${state.reminderFreq !== 'off' ? `
+                <div style="margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                  <label for="gc-reminder-time" style="font-size:16px;font-weight:600;color:var(--ink-soft);">⏰ Giờ nhắc</label>
+                  <input type="time" id="gc-reminder-time" value="${esc(effectiveReminderTime())}" ${state.savingTime?'disabled':''} style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;font-family:'Be Vietnam Pro',sans-serif;background:var(--input-bg);color:var(--ink);">
+                  <span id="gc-time-msg" style="font-size:16px;font-weight:600;color:${state.timeMsg && !state.timeMsg.ok ? 'var(--danger)' : 'var(--accent)'};">${state.savingTime ? 'Đang lưu…' : (state.timeMsg ? esc(state.timeMsg.text) : '')}</span>
+                </div>` : ''}
+              <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="btn-ghost btn btn-sm" data-action="test-push" ${state.testPushBusy?'disabled':''}>${state.testPushBusy?'Đang gửi…':'📨 Gửi thử'}</span>
+                <button class="btn-ghost btn btn-sm" data-action="disable-push" ${state.pushBusy?'disabled':''}>${state.pushBusy?'Đang tắt…':'🔕 Tắt'}</button>
+              </div>
+              ${state.testPushResult ? `<div class="${state.testPushResult.ok?'hint-box':'error-box'}" style="margin-top:8px;">${esc(state.testPushResult.message)}</div>` : ''}
+            ` : ''}`;
+        })()}
         ${state.pushError?`<div class="error-box" style="margin-top:10px;">${esc(state.pushError)}</div>`:''}
       </div>
     `;
@@ -572,6 +562,8 @@ function render(container, ctx){
       };
     });
 
+    const remToggle = container.querySelector('[data-rem-toggle]');
+    if(remToggle) remToggle.onclick = ()=>{ state.reminderOpen = !state.reminderOpen; draw(); };
     const enablePushBtn = container.querySelector('[data-action="enable-push"]');
     if(enablePushBtn) enablePushBtn.onclick = enablePush;
     const disablePushBtn = container.querySelector('[data-action="disable-push"]');
