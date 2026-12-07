@@ -230,7 +230,7 @@ body{ font-size:16px; line-height:1.65; }
   <p class="sub">Mỗi sáng mở máy là có bài. AI đăng và trả lời bình luận giúp bạn, hệ thống chạy trên máy tính của bạn.</p>
   <div class="lp-cta-wrap">
     <a class="lp-cta lp-cta-pulse" href="#dang-ky-gia">Tôi muốn có hệ thống →</a>
-    <div class="lp-cta-note"><s>5.900.000đ</s> · Hôm nay <b class="kit-price">1.990.000đ</b> · Đóng 1 lần</div>
+    <div class="lp-cta-note"><s>3.500.000đ</s> · Hôm nay <b class="kit-price">1.990.000đ</b> · Đóng 1 lần</div>
     <div class="k-offer-hero kit-offer-only">⏰ Giá này chỉ giữ 24 giờ từ lúc bạn mở trang, sau đó lên 2.990.000đ</div>
     <a class="k-demo-link" href="#xem-that">👀 Xem trang quản lý kênh thật của Tú Quỳnh<small style="display:block;font-weight:600;font-size:14.5px;color:#6B7280;margin-top:2px">Mở tự do, không cần đăng nhập, chỉ xem</small></a>
   </div>
@@ -490,11 +490,11 @@ body{ font-size:16px; line-height:1.65; }
       <div class="lp-price-badge">🎁 Ưu đãi đang mở</div>
       <div class="lp-price-stack">
         <div class="lp-price-label">Giá gốc</div>
-        <div class="lp-price-old">5.900.000đ</div>
+        <div class="lp-price-old">3.500.000đ</div>
         <div class="lp-price-arrow">⬇</div>
         <div class="lp-price-label lp-price-label-new">Giá ưu đãi hôm nay</div>
         <div class="lp-price-new kit-price">1.990.000đ</div>
-        <div class="lp-price-save">💰 Giảm 66%, tiết kiệm <b>3.910.000đ</b></div>
+        <div class="lp-price-save">💰 Giảm 43%, tiết kiệm <b>1.510.000đ</b></div>
       </div>
       <div class="lp-countdown" style="margin:4px 0 12px;">⏰ Giữ giá trong <span class="kit-countdown">24:00:00</span></div>
       <div class="k-offer-note kit-offer-only">📌 <b>Lưu ý:</b> ưu đãi tính từ <b>lúc bạn mở trang này</b>, không phải từ lúc bạn bấm đăng ký. Quá 24 giờ giá tự lên <b>2.990.000đ</b>, không giảm lại và không có ngoại lệ.</div>
@@ -514,7 +514,7 @@ body{ font-size:16px; line-height:1.65; }
     <div class="lp-eyebrow-label" style="text-align:center;">Đăng ký &amp; thanh toán</div>
     <h2 class="lp-h2 lp-h2-center">Điền thông tin,<br><span class="gold">lấy mã QR ngay</span></h2>
     <div class="lp-h2-bar"></div>
-    <div class="lp-countdown">⏰ Giá <s class="lp-old-inline">5.900.000đ</s> <span class="kit-price">1.990.000đ</span> giữ trong <span class="kit-countdown">24:00:00</span></div>
+    <div class="lp-countdown">⏰ Giá <s class="lp-old-inline">3.500.000đ</s> <span class="kit-price">1.990.000đ</span> giữ trong <span class="kit-countdown">24:00:00</span></div>
     <div class="lp-signup-card" id="lp-signup-form-wrap">
       <label class="lp-signup-label">Họ và tên *</label>
       <input class="lp-signup-input" id="lp-su-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name">
@@ -543,7 +543,7 @@ body{ font-size:16px; line-height:1.65; }
   </section>
 
   <section class="lp-final">
-    <div class="lp-countdown">⏰ <s class="lp-old-inline">5.900.000đ</s> <span class="kit-price">1.990.000đ</span> giữ trong <span class="kit-countdown">24:00:00</span></div>
+    <div class="lp-countdown">⏰ <s class="lp-old-inline">3.500.000đ</s> <span class="kit-price">1.990.000đ</span> giữ trong <span class="kit-countdown">24:00:00</span></div>
     <h2 class="lp-h2 lp-h2-center" style="margin-bottom:14px;">Để AI lo phần lặp lại,<br><span class="gold">bạn lo làm kênh của mình</span></h2>
     <a class="lp-cta" href="#dang-ky">Đăng ký ngay <span class="kit-price">1.990.000đ</span> →</a>
     <div class="lp-cta-note">Đóng 1 lần · Không thuê bao</div>
@@ -565,7 +565,7 @@ body{ font-size:16px; line-height:1.65; }
 // Đường dẫn "../../api/..." vì trang nằm ở /xay-kenh/he-thong-tu-dong/ (vercel.json rewrite /xay-kenh/api/* → /api/*; giữ trong prefix
 // /xay-kenh để Cloudflare Worker proxy khớp route). Mọi ảnh dùng ../img/ cùng lý do.
 (function(){
-  const PROMO = 1990000, FULL = 2990000, LIST = 5900000;
+  const PROMO = 1990000, FULL = 2990000, LIST = 3500000;
   const fmt = n => n.toLocaleString('vi-VN') + 'đ';
   // Ưu đãi 24 giờ TÍNH TỪ LÚC KHÁCH MỞ LADIPAGE lần đầu (Quỳnh chốt 04/12): hết 24h nhảy lên 2.990.000đ. Mốc bắt đầu cất trong localStorage
   // của khách (xoá dữ liệu trình duyệt thì được 24h mới; chị Quỳnh chấp nhận, không thêm cơ chế chống lách). Không lưu được thì tính từ lúc mở trang.
