@@ -85,3 +85,9 @@ Không dùng: parallax, video nền tự phát, popup chặn trang, chữ chạy
 | Ảnh chân dung người chia sẻ | Avatar tròn 84px viền cam cạnh tên + vai trò; câu trích; chip số; rồi ảnh bằng chứng full width có chú thích |
 | Mọi ảnh trong thẻ | Có nhãn "🔍 Bấm để xem lớn" góc phải dưới; bấm mở toàn màn hình (cuộn được, nút ✕ tròn trắng) |
 | Số lượng | 1–2 ảnh: xếp dọc. ≥3 ảnh: vuốt ngang. Không bao giờ lưới 2 cột cho ảnh có chữ (chữ thành nhỏ không đọc được) |
+
+## 8. Ít chữ, khối k-* (Quỳnh chốt 07/12, chi tiết ở mục 16 SKILL.md)
+- Một ý một khối; đoạn >3 dòng trên điện thoại thì cắt thành thẻ hoặc bỏ nếu thẻ bên dưới đã nói.
+- Hero: nỗi đau = 3 nhãn gạch bỏ + 1 câu hỏi lớn; tiêu đề không viết hoa toàn bộ, ≤36px; không đoạn mô tả dưới tiêu đề; cột hero ≤640px; thẻ trong hero `width:calc(100% - 28px)`.
+- Giá nổi: giá cũ gạch nhỏ + giá mới 30px cam đậm cùng hàng.
+- Thêm sản phẩm: thẻ `k-step` + `k-mock` + tick + `k-res`, hình chụp thật vuốt ngang ở cuối mục.
