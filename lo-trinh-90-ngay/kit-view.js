@@ -201,6 +201,7 @@
   CSS += '#kit .kvdn{position:sticky;top:54px;z-index:6;background:var(--bg,#FFF7F0);padding:6px 0 8px;margin:0 0 8px}#kit .kvdnc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#kit .kvdnc::-webkit-scrollbar{display:none}'+
   '#kit .kvdnb{flex:0 0 auto;font:inherit;font-size:14.5px;font-weight:800;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}#kit .kvdnb.on{background:var(--brand);border-color:var(--brand);color:#fff}'+
   '#kit .kvdncnt{font-size:13px;font-weight:800;color:var(--mute);text-align:right;margin-top:4px}#kit .kvdac{display:flex;gap:10px;margin:16px 0 4px}#kit .kvdac button{flex:1;font:inherit;font-size:16px;font-weight:800;border-radius:14px;padding:12px 0;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}#kit .kvdac .kvdnx{background:var(--brand);border-color:var(--brand);color:#fff}#kit .kvdac button:disabled{opacity:.35}';
+  CSS += '#kit .kvhd{background:#fff;border:2px solid #FED7AA;border-radius:16px;padding:10px 14px;margin:0 0 14px}#kit .kvhd summary{font-size:16px}#kit .kvhd1{font-size:15.5px;margin:8px 0 4px}#kit .kvhd ol{margin:6px 0;padding-left:22px;font-size:15.5px;line-height:1.55}#kit .kvhd li{margin:3px 0}#kit .kvhd2{font-size:14.5px;background:#FFF7ED;border-radius:10px;padding:6px 10px;color:#9A3412;font-weight:600}';
   CSS += '#kit .kvtlg{font-size:17px;margin:14px 0 6px}#kit .kvch{display:flex;flex-wrap:wrap;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px}#kit .kvchl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#kit .kvchr{flex:1;min-width:240px}';
   CSS += '#kit .kvtw.kvo{border:0;background:transparent;box-shadow:none;overflow:visible}#kit .kvtlh{margin:0 0 8px}'+
   '#kit .kvtl{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 8px}#kit .kvtl1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}#kit .kvtl1 b{font-size:16px;line-height:1.35}#kit .kvtl1 span{font-weight:800;color:var(--brand);font-size:17px;white-space:nowrap}'+
@@ -1135,6 +1136,22 @@
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
   /* d = { name, pages:{ key:{ data, updated_at } } } ; opts = { logout:fn } */
+  // Hướng dẫn cách dùng từng mục (Quỳnh 07/12: "họ đa phần không biết xài"): mở sẵn lần đầu vào mục, các lần sau thu gọn
+  var HDSD={
+    'bat-dau':['Cài công cụ và chạy lệnh đầu tiên.',['Tải bộ kit về máy và giải nén.','Mở thư mục đó bằng Claude, bấm "Chép câu cài đặt" rồi dán vào Claude.','Gõ lệnh /hieukenh-1-phan-tich-kenh để làm hồ sơ kênh.'],'Kẹt bước nào thì chụp màn hình gửi Zalo, đừng tự mò.'],
+    'cong-cu':['Các công cụ đi kèm để làm bài nhanh hơn.',['Bấm vào công cụ bạn cần.','Làm theo hướng dẫn tải và cài.','Chỉ cài cái nào bạn dùng tới, không cần cài hết.'],'Cài xong chưa chạy được thì nhắn Zalo.'],
+    'ho-so':['Cho bạn biết kênh đang ở đâu, nên làm ngách nào và học kênh nào.',['Xem "Kênh của bạn trong một nhìn" để nắm số hiện tại.','Vào "Câu bio", chọn 1 câu rồi chép dán vào trang Facebook của bạn.','Bấm "Theo dõi" các kênh viral để học cách họ làm.'],'Muốn số liệu mới, chạy lại lệnh 1 trong Claude.'],
+    'bo-link':['Link sản phẩm và câu mời để gắn vào bình luận mỗi bài.',['Chọn chủ đề bài bạn vừa đăng.','Bấm "Chép" ở câu mời phù hợp.','Dán vào bình luận đầu tiên dưới bài của bạn.'],'Mỗi bài gắn 2 đến 3 link, đừng dán hết một lúc.'],
+    'lich':['Lịch cả tuần: mỗi thẻ là một bài cần đăng.',['Chọn ngày ở hàng Thứ 2 đến CN.','Bấm một thẻ để xem câu mở, bố cục và 5 bản viết sẵn.','Ưng bản nào bấm "Chọn bài này", bài sẽ sang mục Hôm nay.'],'Số bài mỗi ngày chọn vừa sức. Không ưng bài thì bấm "Đổi bài khác".'],
+    'hom-nay':['Bài viết sẵn để bạn sao chép và đăng hôm nay.',['Mở bài theo đúng giờ trong danh sách.','Bấm "Sao chép bài", dán lên Facebook rồi đăng.','Dán bình luận ghim và link sản phẩm, rồi tick "Đã đăng".'],'Bài chưa ưng thì dùng các câu huấn luyện ở mục Bắt đầu.'],
+    'duyet-dang':['Claude đăng bài giúp bạn, bạn chỉ duyệt.',['Mở bài chờ duyệt và đọc lại.','Bấm duyệt thì Claude mới đăng, chưa duyệt thì không đăng gì.','Xem bài đã đăng ở danh sách bên dưới.'],'Cài đặt nơi đăng (Facebook, Fanpage, TikTok, YouTube) nằm ở đầu mục này.'],
+    'binh-luan':['Claude soạn sẵn câu trả lời cho người bình luận bài của bạn.',['Đọc câu trả lời đã soạn.','Sửa nếu thấy chưa giống bạn.','Bấm duyệt để gửi đi.'],'Bình luận buồn, hỏi sức khoẻ, khiếu nại hay hỏi chuyển khoản, Claude để bạn tự trả lời.'],
+    'tuan':['Tuần qua kênh bạn chạy thế nào.',['Xem số so với tuần trước (mũi tên xanh là tăng).','Xem dạng bài và giờ nào đang thắng.','Chủ nhật chạy lệnh 6 trong Claude để làm lịch tuần sau.'],'Không cần hiểu hết số, chỉ cần biết tăng hay giảm.']};
+  function huongDan(key){ var h=HDSD[key]; if(!h) return null; var lk='kv-hd-'+key, moLan1=true; try{ moLan1=localStorage.getItem(lk)!=='1'; }catch(e){}
+    var d=el('details','kvhd'); if(moLan1) d.open=true;
+    d.innerHTML='<summary>📖 Cách dùng mục này</summary><div class="kvhd1"><b>Mục này để:</b> '+esc(h[0])+'</div><ol>'+h[1].map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ol><div class="kvhd2">💡 '+esc(h[2])+'</div>';
+    d.addEventListener('toggle',function(){ if(!d.open){ try{ localStorage.setItem(lk,'1'); }catch(e){} } });
+    return d; }
   function render(host, d, opts){
     injectCss(); host.innerHTML=''; host.className=''; host.setAttribute('id','kit');
     var pages=(d&&d.pages)||{}, name=(d&&d.name)||''; CTX={demo:!!(d&&d.demo),pages:pages,name:name,kitUrl:(d&&d.kitUrl)||'',zalo:(d&&d.zalo)||'',congcu:(d&&d.congcu)||null};
@@ -1188,6 +1205,7 @@
         b.onclick=function(){ cur=k; try{ history.replaceState(null,'','#'+cur); }catch(e){} dong(); show(); try{ window.scrollTo(0,0); }catch(e){} }; barEl.appendChild(b); });
       var trongBar=CHINH.indexOf(cur)>=0, mb=el('button',trongBar?'':'on','<i>☰</i><span>Thêm</span>'); mb.type='button'; mb.onclick=moNgan; barEl.appendChild(mb);
       body.innerHTML=''; var t=TABS.filter(function(x){return x.key===cur;})[0], p=pages[t.src||cur];
+      var hdc=huongDan(cur); if(hdc) body.appendChild(hdc);
       if(t.tinh){ try{ RENDER[cur](body); }catch(e){ if(window.console) console.error(e); } return; }
       if(!p||!p.data){ var em=el('div','kvcard kvempty2','<div class="kve-i">'+t.ic+'</div><h3>'+esc(t.ten)+' đang chờ dữ liệu</h3><p>'+esc(DUNG[t.key]||'')+'. Mục này sẽ tự đầy sau khi bạn chạy lệnh dưới đây trong Claude.</p><div class="kve-c"><code>'+esc(t.lenh||'')+'</code><button type="button" class="hnbtn">Chép lệnh</button></div><a class="kve-l" href="#bat-dau">Chưa biết làm sao? Xem mục Bắt đầu ›</a>');
         var cb=em.querySelector('button'); cb.onclick=function(){ var node=em.querySelector('code'); copyBtn(cb,t.lenh||'',node); };
