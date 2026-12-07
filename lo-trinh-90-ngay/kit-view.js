@@ -337,7 +337,8 @@
       } else if(m.loai==='the'){
         var c=el('div','kvcards');
         (m.the||[]).forEach(function(x){ c.appendChild(el('div','kvcard kvcc','<h4>'+esc(x.tieu)+'</h4>'+(x.tag?'<span class="kvb info">'+esc(x.tag)+'</span>':'')+'<ul>'+(x.dong||[]).map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>')); });
-        root.appendChild(c);
+        // Ở tab Đăng, bản đầy đủ nhắc lại đúng những gì bảng "Bài chờ duyệt" ngay trên đã có (Quỳnh 07/12: "sao có cái này làm gì") -> thu gọn, bấm mới mở
+        if(opt&&opt.duyet&&(m.the||[]).length){ var dt=el('details','kvhelp','<summary>Xem nội dung đầy đủ của '+m.the.length+' bài ▾</summary>'); dt.appendChild(c); root.appendChild(dt); } else root.appendChild(c);
       } else if(m.loai==='bang'){
         // Biểu đồ cột lượt xem từng bài (Quỳnh 04/12 "làm hay hơn"): thấy bài nào thắng, bài nào chìm trong 1 giây
         var cotX=(m.cot||[]).some(function(c){ return c.k==='xem'; })&&(m.hang||[]).length>1&&(m.hang||[]).some(function(r){ return r.kq; });
