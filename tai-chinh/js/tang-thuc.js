@@ -44,6 +44,7 @@ function render(container, ctx){
     newBeliefDraft: '',
     incomingContext: null,
     tab: 'add', step: 0, newBeliefId: null, openId: null,
+    editId: null, editForm: { belief_text:'', origin_note:'', linked_nut_chan:null }, // sửa niềm tin đã ghi (Quỳnh 08/12: chỗ cần sửa phải cho sửa)
   };
   const DRAFT_KEY = 'tang-thuc';
   function persistDraft(){ saveModuleDraft(ctx, DRAFT_KEY, { form: state.form, selectedOriginPattern: state.selectedOriginPattern }); }
@@ -110,9 +111,15 @@ function render(container, ctx){
     await load();
   }
 
-  async function markResolved(id){
-    await ctx.supabase.from('tc_core_beliefs').update({ still_active:false, updated_at: new Date().toISOString() }).eq('id', id);
+  // Bấm lại để bỏ "đã chuyển hoá" — trước bấm nhầm ✅ là không lấy lại được (điểm Trụ 4 ở Chấm Điểm đọc cột này).
+  async function markResolved(id, resolved){
+    await ctx.supabase.from('tc_core_beliefs').update({ still_active: !resolved, updated_at: new Date().toISOString() }).eq('id', id);
     await load();
+  }
+  async function saveEditBelief(){
+    const f = state.editForm, text = f.belief_text.trim(); if(!state.editId || !text) return;
+    await ctx.supabase.from('tc_core_beliefs').update({ belief_text: text, origin_note: f.origin_note.trim() || null, linked_nut_chan: f.linked_nut_chan, updated_at: new Date().toISOString() }).eq('id', state.editId);
+    state.editId = null; await load();
   }
 
   async function deleteBelief(id){
@@ -124,8 +131,24 @@ function render(container, ctx){
 
   const NUT_ICONS = { 1:['👀','Thấy người khác nhận tiền'], 2:['🤲','Chính mình nhận tiền'], 3:['💸','Chính mình chi tiền'], 4:['🛍️','Thấy người khác chi tiền'] };
 
+  function beliefEditHtml(b){
+    const f = state.editForm;
+    const inp = 'width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:17px;font-family:inherit;background:var(--input-bg);color:var(--ink);';
+    const lab = t=>`<div style="font-size:15px;font-weight:800;color:var(--ink-soft);margin:12px 0 6px;">${t}</div>`;
+    return `
+      <div class="card" style="margin-bottom:10px;padding:14px;outline:2px solid var(--accent);">
+        ${lab('🌰 Niềm tin cũ')}<textarea id="tt-ed-belief" rows="3" style="${inp}">${esc(f.belief_text)}</textarea>
+        ${lab('💭 Chuyện khiến bạn tin vậy')}<textarea id="tt-ed-origin" rows="2" placeholder="Không bắt buộc" style="${inp}">${esc(f.origin_note)}</textarea>
+        ${lab('📍 Hiện rõ nhất khi nào')}
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">${[1,2,3,4].map(n=>`<div data-tt-ed-nut="${n}" style="cursor:pointer;padding:10px 8px;border-radius:14px;font-size:15px;text-align:center;border:2px solid ${f.linked_nut_chan===n?'var(--accent)':'var(--line)'};background:${f.linked_nut_chan===n?'var(--accent-soft)':'var(--panel)'};">${NUT_ICONS[n][0]} ${NUT_ICONS[n][1]}</div>`).join('')}</div>
+        <div style="display:flex;gap:8px;margin-top:14px;"><button class="btn btn-ghost" id="tt-ed-cancel" style="margin:0;flex:none;">✕ Huỷ</button><button class="btn btn-full" id="tt-ed-save" style="margin:0;">✓ Lưu</button></div>
+      </div>`;
+  }
+
   function beliefCardHtml(b){
+    if(state.editId === b.id) return beliefEditHtml(b);
     const open = state.openId === b.id;
+    const act = (attr, ic, t, col)=>`<div class="btn-ghost btn" ${attr}="${b.id}" style="margin:0;padding:8px 0;text-align:center;line-height:1.2;"><div style="font-size:22px;">${ic}</div><div style="font-size:14px;font-weight:700;color:${col||'var(--ink-soft)'};">${t}</div></div>`;
     return `
       <div class="card" style="margin-bottom:10px;padding:14px;">
         <div style="display:flex;gap:10px;align-items:flex-start;">
@@ -138,10 +161,11 @@ function render(container, ctx){
         <div style="text-align:center;margin-top:8px;"><span style="color:var(--accent);font-size:16px;font-weight:700;cursor:pointer;" data-open-belief="${b.id}">${open?'▾':'▸'} Tuỳ chọn</span></div>
         ${open ? `
           ${b.origin_note?`<div style="font-size:16px;color:var(--ink-soft);margin-top:8px;">💭 ${esc(b.origin_note)}</div>`:''}
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;">
-            <div class="btn-ghost btn" data-write-new="${b.id}" style="padding:10px 0;font-size:22px;text-align:center;">🌱</div>
-            ${b.still_active?`<div class="btn-ghost btn" data-resolve="${b.id}" style="padding:10px 0;font-size:22px;text-align:center;">✅</div>`:'<div></div>'}
-            <div class="btn-ghost btn" data-delete-belief="${b.id}" style="padding:10px 0;font-size:22px;text-align:center;">🗑️</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
+            ${act('data-write-new','🌱', b.new_belief?'Sửa niềm tin mới':'Viết niềm tin mới')}
+            ${act('data-edit-belief','✏️','Sửa')}
+            ${b.still_active ? act('data-resolve','✅','Đã chuyển hoá') : act('data-unresolve','↩','Chưa chuyển hoá')}
+            ${act('data-delete-belief','🗑️','Xoá','var(--danger)')}
           </div>` : ''}
       </div>`;
   }
@@ -223,7 +247,17 @@ function render(container, ctx){
     container.querySelectorAll('[data-write-new]').forEach(el=>{
       el.onclick = ()=>{ const id = el.getAttribute('data-write-new'); const b = state.beliefs.find(x=>x.id===id); state.newBeliefDraft = (b && b.new_belief) || ''; state.newBeliefId = id; draw(); };
     });
-    container.querySelectorAll('[data-resolve]').forEach(el=>{ el.onclick = ()=>{ markResolved(el.getAttribute('data-resolve')); }; });
+    container.querySelectorAll('[data-resolve]').forEach(el=>{ el.onclick = ()=>{ markResolved(el.getAttribute('data-resolve'), true); }; });
+    container.querySelectorAll('[data-unresolve]').forEach(el=>{ el.onclick = ()=>{ markResolved(el.getAttribute('data-unresolve'), false); }; });
+    container.querySelectorAll('[data-edit-belief]').forEach(el=>{ el.onclick = ()=>{
+      const b = state.beliefs.find(x=>x.id===el.getAttribute('data-edit-belief')); if(!b) return;
+      state.editId = b.id; state.editForm = { belief_text: b.belief_text||'', origin_note: b.origin_note||'', linked_nut_chan: b.linked_nut_chan||null }; draw();
+    }; });
+    const eb = container.querySelector('#tt-ed-belief'); if(eb) eb.oninput = e=>{ state.editForm.belief_text = e.target.value; };
+    const eo = container.querySelector('#tt-ed-origin'); if(eo) eo.oninput = e=>{ state.editForm.origin_note = e.target.value; };
+    container.querySelectorAll('[data-tt-ed-nut]').forEach(el=>{ el.onclick = ()=>{ const n = Number(el.getAttribute('data-tt-ed-nut')); state.editForm.linked_nut_chan = state.editForm.linked_nut_chan===n ? null : n; draw(); }; });
+    const es = container.querySelector('#tt-ed-save'); if(es) es.onclick = saveEditBelief;
+    const ec = container.querySelector('#tt-ed-cancel'); if(ec) ec.onclick = ()=>{ state.editId = null; draw(); };
     container.querySelectorAll('[data-delete-belief]').forEach(el=>{ el.onclick = ()=>{ deleteBelief(el.getAttribute('data-delete-belief')); }; });
   }
 
