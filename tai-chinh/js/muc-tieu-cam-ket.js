@@ -59,6 +59,8 @@ function render(container, ctx){
     incomeActual: 0,
     // Mục tiêu các tháng trước (chỉ đọc) — so sánh với thực tế nằm ở Tổng Kết Tháng.
     pastGoals: [],
+    single: null, singleSnap: null, // đang sửa đúng 1 ô mục tiêu (chạm vào ô) — ✓ là lưu và quay lại, không đi lại từ đầu
+    obsOpt: {}, obsEdit: null, obsEditVal: '', obsAll: false,
   };
   // Hiện ĐỦ mọi danh mục chi tiêu đã thiết lập (xem danh-muc.js) — không chỉ danh mục đã có chi
   // tiêu/hạn mức như trước (2026-08-24, góp ý Quỳnh "để làm ngân sách thì theo đúng cái của người
@@ -286,6 +288,37 @@ function render(container, ctx){
     await load();
   }
 
+  async function saveObstacleEdit(){
+    const id = state.obsEdit, desc = state.obsEditVal.trim(); if(!id || !desc) return;
+    await ctx.supabase.from('tc_obstacle_log').update({ description: desc }).eq('id', id).eq('user_id', ctx.user.id);
+    state.obsEdit = null; state.obsOpt = {}; await load();
+  }
+
+  // Sửa 1 ô mục tiêu: lưu đúng các cột mục tiêu (không đụng Tiếng Lòng) rồi về màn tổng.
+  async function finishSingle(){
+    state.saving = true; draw();
+    await ctx.supabase.from('tc_monthly_reflections').upsert({
+      user_id: ctx.user.id, month,
+      goal_income: Number(state.goal.goal_income)||0, goal_savings: Number(state.goal.goal_savings)||0,
+      goal_debt_reduction: Number(state.goal.goal_debt_reduction)||0, goal_new_asset: Number(state.goal.goal_new_asset)||0,
+      goal_new_asset_type: state.goal.goal_new_asset_type.trim() || null,
+      goal_houses: state.goal.goal_houses.length ? state.goal.goal_houses : null,
+      goal_house_reasons: Object.keys(state.goal.goal_house_reasons||{}).length ? state.goal.goal_house_reasons : null,
+      updated_at: new Date().toISOString(),
+    }, { onConflict:'user_id,month' });
+    state.saving = false; state.single = null; state.singleSnap = null; state.step = 'summary'; state.tab = 'goal';
+    draw(); persistDraft();
+  }
+  function startSingle(kind){
+    const i = goalStepList().indexOf(kind); if(i < 0) return;
+    state.single = kind; state.singleSnap = JSON.parse(JSON.stringify(state.goal));
+    state.step = 'goal'; state.sub = i; draw();
+  }
+  function cancelSingle(){
+    if(state.singleSnap) state.goal = state.singleSnap;
+    state.single = null; state.singleSnap = null; state.step = 'summary'; draw(); persistDraft();
+  }
+
   async function deleteObstacle(id){
     const ok = await confirmModal('Xoá dòng nhật ký này?');
     if(!ok) return;
@@ -307,7 +340,15 @@ function render(container, ctx){
     l.push('houses','reaction');
     return l;
   }
-  function goToNext(){ state.sub++; draw(); persistDraft(); }
+  function goToNext(){
+    if(state.single){
+      // Sửa ô Tài sản mà có số → hỏi tiếp loại tài sản rồi mới lưu.
+      const kind = goalStepList()[state.sub];
+      if(kind === 'asset' && Number(state.goal.goal_new_asset) > 0){ state.sub++; draw(); return; }
+      finishSingle(); return;
+    }
+    state.sub++; draw(); persistDraft();
+  }
   function chipsRow(list, attr){
     return `<div class="step-chips">${list.map(n=>`<div class="chip" ${attr}="${n}">${fmtMoneyShort(n)}</div>`).join('')}</div>`;
   }
@@ -316,7 +357,9 @@ function render(container, ctx){
     if(state.sub >= list.length) state.sub = list.length - 1;
     if(state.sub < 0) state.sub = 0;
     const kind = list[state.sub];
-    const base = { id:'mt-step', index:state.sub, total:list.length, onBack: state.sub>0 };
+    const base = state.single
+      ? { id:'mt-step', index:0, total:1, onBack:true }
+      : { id:'mt-step', index:state.sub, total:list.length, onBack: state.sub>0 };
     if(MONEY_STEPS[kind]){
       const m = MONEY_STEPS[kind];
       return stepShellHtml({ ...base, footClass:'kp',
@@ -333,7 +376,7 @@ function render(container, ctx){
       return stepShellHtml({ ...base,
         body: `<div class="step-ico sm">🏛️</div><div class="step-q">Phục vụ Trụ Cột nào?</div>
           <div class="step-tiles" id="mt-house-chips">${HOUSES.map(h=>{ const m = h.label.match(/^(\S+)\s(.*)$/); return `<div class="step-tile v wrap ${state.goal.goal_houses.includes(h.key)?'selected':''}" data-house="${h.key}"><i>${m?m[1]:''}</i><span>${esc(m?m[2]:h.label)}</span></div>`; }).join('')}</div>`,
-        footer: `<button class="btn" id="mt-next" ${state.saving?'disabled':''}>${state.saving?'…':(state.goal.goal_houses.length?'Tiếp ▶':'Bỏ qua ▶')}</button>` });
+        footer: `<button class="btn" id="mt-next" ${state.saving?'disabled':''}>${state.saving?'…':(state.single?'✓ Lưu':(state.goal.goal_houses.length?'Tiếp ▶':'Bỏ qua ▶'))}</button>` });
     }
     // reaction
     return stepShellHtml({ ...base,
@@ -345,13 +388,14 @@ function render(container, ctx){
 
   function goalTilesHtml(){
     const g = state.goal;
-    const tile = (ic, val, bg, col)=>`<div style="background:${bg};border-radius:20px;padding:16px 6px;text-align:center;min-width:0;"><div style="font-size:32px;line-height:1;">${ic}</div><div style="font-size:19px;font-weight:900;color:${col};margin-top:6px;">${val}</div></div>`;
+    // Chạm vào ô nào thì sửa thẳng ô đó (Quỳnh 08/12: chỗ cần sửa phải cho sửa) — trước phải đi lại từ câu đầu.
+    const tile = (kind, ic, name, val, bg, col)=>`<div data-mt-single="${kind}" style="cursor:pointer;background:${bg};border-radius:20px;padding:14px 6px 10px;text-align:center;min-width:0;"><div style="font-size:32px;line-height:1;">${ic}</div><div style="font-size:14px;font-weight:700;color:var(--ink-soft);margin-top:4px;">${name}</div><div style="font-size:19px;font-weight:900;color:${col};margin-top:2px;">${val}</div><div style="font-size:14px;color:var(--ink-soft);margin-top:2px;">✏️ sửa</div></div>`;
     const dash = '<span style="opacity:.4;">—</span>';
     return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      ${tile('💰', Number(g.goal_income)?fmtMoneyShort(g.goal_income):dash, 'var(--accent-soft)', 'var(--accent-dark)')}
-      ${tile('🏦', Number(g.goal_savings)?fmtMoneyShort(g.goal_savings):dash, 'var(--gold-soft)', 'var(--gold-dark)')}
-      ${tile('💳', Number(g.goal_debt_reduction)?fmtMoneyShort(g.goal_debt_reduction):dash, 'var(--danger-soft)', 'var(--danger)')}
-      ${tile('🏠', Number(g.goal_new_asset)?fmtMoneyShort(g.goal_new_asset)+(g.goal_new_asset_type?`<div style="font-size:16px;font-weight:600;">${esc(g.goal_new_asset_type)}</div>`:''):dash, 'var(--accent-soft)', 'var(--accent-dark)')}
+      ${tile('income','💰','Thu nhập', Number(g.goal_income)?fmtMoneyShort(g.goal_income):dash, 'var(--accent-soft)', 'var(--accent-dark)')}
+      ${tile('savings','🏦','Để dành', Number(g.goal_savings)?fmtMoneyShort(g.goal_savings):dash, 'var(--gold-soft)', 'var(--gold-dark)')}
+      ${tile('debt','💳','Trả bớt nợ', Number(g.goal_debt_reduction)?fmtMoneyShort(g.goal_debt_reduction):dash, 'var(--danger-soft)', 'var(--danger)')}
+      ${tile('asset','🏠','Tài sản mới', Number(g.goal_new_asset)?fmtMoneyShort(g.goal_new_asset)+(g.goal_new_asset_type?`<div style="font-size:16px;font-weight:600;">${esc(g.goal_new_asset_type)}</div>`:''):dash, 'var(--accent-soft)', 'var(--accent-dark)')}
     </div>`;
   }
 
@@ -372,9 +416,9 @@ function render(container, ctx){
     const g = state.goal;
     return `
       ${goalTilesHtml()}
-      ${g.goal_houses.length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;">${g.goal_houses.map(k=>`<span class="chip selected" style="margin:0;">${esc(houseLabel(k))}</span>`).join('')}</div>` : ''}
+      <div data-mt-single="houses" style="cursor:pointer;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:14px;">${g.goal_houses.length ? g.goal_houses.map(k=>`<span class="chip selected" style="margin:0;">${esc(houseLabel(k))}</span>`).join('') : `<span style="font-size:15px;color:var(--ink-soft);">🏛️ Chưa chọn Trụ Cột</span>`}<span style="font-size:14px;color:var(--ink-soft);">✏️</span></div>
       ${state.goal_first_reaction ? `<div class="hint-box" style="margin-top:14px;">💛 “${esc(state.goal_first_reaction)}”</div>` : ''}
-      <button class="btn-ghost btn btn-full" id="mt-edit-goal" style="font-size:20px;">✏️</button>
+      <button class="btn-ghost btn btn-full" id="mt-edit-goal" style="font-size:17px;">✏️ Làm lại từ đầu</button>
       ${pastGoalsHtml()}`;
   }
 
@@ -404,7 +448,10 @@ function render(container, ctx){
         footer: `<button class="btn" id="mt-add-budget-category">➕ Thêm</button><button class="btn btn-ghost" id="mt-bnext" style="flex:0 0 auto;padding:14px 20px;">Bỏ qua ▶</button>` });
     }
     return stepShellHtml({ ...base,
-      body: `${budgetSummaryInnerHtml()}<div id="mt-budget-weekly">${budgetWeeklyHtml()}</div><div id="mt-budget-saved" style="font-size:16px;font-weight:700;color:var(--accent);">${budgetStatusHtml()}</div>`,
+      body: `${budgetSummaryInnerHtml()}<div id="mt-budget-weekly">${budgetWeeklyHtml()}</div><div id="mt-budget-saved" style="font-size:16px;font-weight:700;color:var(--accent);">${budgetStatusHtml()}</div>
+        <details style="width:100%;"><summary style="cursor:pointer;list-style:none;text-align:center;font-size:16px;font-weight:700;color:var(--ink-soft);">✏️ Sửa hạn mức 1 mục ▾</summary>
+          <div style="max-height:34vh;overflow:auto;margin-top:8px;display:flex;flex-direction:column;gap:6px;">${keys.map((k,i)=>`<div data-mt-bjump="${i}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer;font-size:16px;"><span>${categoryIcon(k,'expense')}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;">${esc(k)}</span><b>${Number(state.budgetForm[k])?fmtMoneyShort(state.budgetForm[k]):'—'}</b></div>`).join('')}</div>
+        </details>`,
       footer: `<button class="btn" id="mt-save-budget" ${state.savingBudget?'disabled':''}>${state.savingBudget?'…':'💾 Lưu'}</button>` });
   }
 
@@ -416,11 +463,16 @@ function render(container, ctx){
       ${state.lastReframe ? `<div class="hint-box" style="margin-top:14px;">💛 ${esc(state.lastReframe)}</div>` : ''}
       ${state.obstacles.length>0 ? `
         <div style="margin-top:14px;">
-          ${state.obstacles.slice(0,3).map(o=>`
-            <div class="list-item">
-              <div class="txt"><div class="meta">${new Date(o.created_at).toLocaleDateString('vi-VN')}</div>${esc(o.description)}</div>
-              <span class="btn-ghost btn btn-sm" data-delete-obstacle="${o.id}" style="padding:6px 12px;">✕</span>
+          ${(state.obsAll ? state.obstacles : state.obstacles.slice(0,3)).map(o=>`
+            <div class="list-item" style="display:block;">
+              ${state.obsEdit===o.id ? `
+                <input type="text" id="mt-obs-edit" value="${esc(state.obsEditVal)}" class="step-text" style="margin:0 0 8px;">
+                <div style="display:flex;gap:8px;justify-content:flex-end;"><button class="btn btn-ghost btn-sm" id="mt-obs-cancel" style="margin:0;">✕ Huỷ</button><button class="btn btn-sm" id="mt-obs-save" style="margin:0;">✓ Lưu</button></div>` : `
+                <div class="txt"><div class="meta">${new Date(o.created_at).toLocaleDateString('vi-VN')}</div>${esc(o.description)}</div>
+                <div style="text-align:right;margin-top:4px;"><span data-obs-opt="${o.id}" style="font-size:15px;color:var(--ink-soft);cursor:pointer;">▾ Tuỳ chọn</span></div>
+                ${state.obsOpt[o.id] ? `<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;"><button class="btn btn-ghost btn-sm" data-obs-edit="${o.id}" style="margin:0;">✎ Sửa</button><button class="btn btn-ghost btn-sm" data-delete-obstacle="${o.id}" style="margin:0;color:var(--danger);">🗑 Xoá</button></div>` : ''}`}
             </div>`).join('')}
+          ${state.obstacles.length>3 ? `<div style="text-align:center;margin-top:8px;"><span id="mt-obs-all" style="cursor:pointer;font-size:16px;font-weight:700;color:var(--accent);">${state.obsAll?'▴ Thu gọn':`▾ Xem thêm ${state.obstacles.length-3} dòng`}</span></div>` : ''}
         </div>` : ''}`;
   }
 
@@ -441,6 +493,11 @@ function render(container, ctx){
 
     const back = container.querySelector('#st-back');
     if(back) back.onclick = ()=>{
+      if(state.step==='goal' && state.single){
+        // Đang sửa Tài sản và đã sang câu loại tài sản → lùi về ô số tiền; còn lại là huỷ, về màn tổng.
+        if(goalStepList()[state.sub]==='assetType' && state.single==='asset'){ state.sub--; draw(); return; }
+        cancelSingle(); return;
+      }
       if(state.step==='goal') state.sub--; else state.bi--;
       draw(); persistDraft();
     };
@@ -458,10 +515,10 @@ function render(container, ctx){
         });
       }
       container.querySelectorAll('[data-asset-type]').forEach(el=>{
-        el.onclick = ()=>{ state.goal.goal_new_asset_type = el.getAttribute('data-asset-type'); goToNext(); };
+        el.onclick = ()=>{ state.goal.goal_new_asset_type = el.getAttribute('data-asset-type'); if(state.single) finishSingle(); else goToNext(); };
       });
       const nextBtn = container.querySelector('#mt-next');
-      if(nextBtn) nextBtn.onclick = ()=>{ if(kind==='houses') saveGoal(); else goToNext(); };
+      if(nextBtn) nextBtn.onclick = ()=>{ if(state.single && (kind==='houses' || kind==='assetType')) finishSingle(); else if(kind==='houses') saveGoal(); else goToNext(); };
       container.querySelectorAll('[data-house]').forEach(el=>{
         el.onclick = ()=>{
           const key = el.getAttribute('data-house');
@@ -483,6 +540,14 @@ function render(container, ctx){
       if(saveReactionBtn) saveReactionBtn.onclick = saveReaction;
     }
 
+    container.querySelectorAll('[data-mt-single]').forEach(el=>{ el.onclick = ()=>startSingle(el.getAttribute('data-mt-single')); });
+    container.querySelectorAll('[data-mt-bjump]').forEach(el=>{ el.onclick = ()=>{ state.bi = Number(el.getAttribute('data-mt-bjump')); draw(); persistDraft(); }; });
+    container.querySelectorAll('[data-obs-opt]').forEach(el=>{ el.onclick = ()=>{ const id = el.getAttribute('data-obs-opt'); state.obsOpt[id] = !state.obsOpt[id]; draw(); }; });
+    container.querySelectorAll('[data-obs-edit]').forEach(el=>{ el.onclick = ()=>{ const id = el.getAttribute('data-obs-edit'); const o = state.obstacles.find(x=>x.id===id); state.obsEdit = id; state.obsEditVal = o ? o.description : ''; draw(); const i = container.querySelector('#mt-obs-edit'); if(i) i.focus(); }; });
+    const oe = container.querySelector('#mt-obs-edit'); if(oe) oe.oninput = e=>{ state.obsEditVal = e.target.value; };
+    const os = container.querySelector('#mt-obs-save'); if(os) os.onclick = saveObstacleEdit;
+    const oc = container.querySelector('#mt-obs-cancel'); if(oc) oc.onclick = ()=>{ state.obsEdit = null; draw(); };
+    const oa = container.querySelector('#mt-obs-all'); if(oa) oa.onclick = ()=>{ state.obsAll = !state.obsAll; draw(); };
     const editBtn = container.querySelector('#mt-edit-goal');
     if(editBtn) editBtn.onclick = ()=>{ state.step = 'goal'; state.sub = 0; draw(); persistDraft(); };
 
