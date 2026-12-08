@@ -119,7 +119,8 @@
   '#kit .kvbar button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;font:inherit;font-size:12.5px;font-weight:700;color:#6B7280;padding:7px 2px 6px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}'+
   '#kit .kvbar button i{font-style:normal;font-size:23px;line-height:1.1}#kit .kvbar button.on{color:var(--brand);background:#FFEDD5}'+
   '#kit .kvmenu{display:block;pointer-events:none;border-radius:14px;margin:8px 0 12px;font-size:19px;padding:12px 14px;background:var(--brand);color:#fff;border:0;box-shadow:0 6px 16px rgba(234,88,12,.3)}#kit .kvmo{font-size:13.5px}'+
-  '#kit .kvh h1{font-size:22px}#kit .kvx{display:none}'+
+  // Chỉ ẩn nút Thoát ở đầu trang; trước đây ẩn mọi .kvx làm mất nút Chọn bài/Đổi bài/Duyệt... trên điện thoại (Quỳnh 08/12)
+  '#kit .kvh h1{font-size:22px}#kit .kvh>.kvx{display:none}'+
   '#kit .kvfoot{margin-bottom:16px}}'+
   '@media(max-width:860px) and (display-mode:standalone){#kit{padding-top:calc(8px + env(safe-area-inset-top))}}';
   // Bản WEB (Quỳnh 04/12 "nhìn chuyên nghiệp, đỡ rối mắt, sang hơn, ít chữ"): chỉ áp từ 861px, điện thoại giữ nguyên. Nền ấm nhạt,
