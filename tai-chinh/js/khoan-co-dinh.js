@@ -13,7 +13,7 @@ function render(container, ctx){
   const pad = n => String(n).padStart(2,'0');
   const state = {
     loading:true, items:[], done:{}, cats:[], busy:false, error:null,
-    form:{ type:'expense', name:'', amount:'', label:'', day:'' }, optOpen:{},
+    form:{ type:'expense', name:'', amount:'', label:'', day:'' }, optOpen:{}, editId:null,
   };
   const dkey = it => it.type + '|' + it.name;
   const isDue = it => Number(it.day) <= now.getDate();
@@ -39,11 +39,22 @@ function render(container, ctx){
     if(!f.name.trim()){ state.error = '👆 Gõ tên khoản (vd: Tiền nhà).'; draw(); return; }
     if(!amount){ state.error = '👆 Nhập số tiền.'; draw(); return; }
     if(!(day>=1 && day<=31)){ state.error = '👆 Nhập ngày trong tháng (1–31).'; draw(); return; }
-    state.items.push({ id: Date.now().toString(36), name: f.name.trim(), type: f.type, amount, label: f.label || '', day });
+    // Đang sửa thì ghi đè đúng khoản đó (giữ id); các giao dịch ĐÃ ghi từ khoản này không đổi — chỉ khoản mẫu cho các lần ghi sau.
+    const cur = state.editId && state.items.find(x=>x.id===state.editId);
+    if(cur){ Object.assign(cur, { name: f.name.trim(), type: f.type, amount, label: f.label || '', day }); }
+    else state.items.push({ id: Date.now().toString(36), name: f.name.trim(), type: f.type, amount, label: f.label || '', day });
     state.items.sort((a,b)=>a.day-b.day);
+    state.editId = null;
     state.form = { type:f.type, name:'', amount:'', label:'', day:'' }; state.error = null;
     await saveItems(); draw();
   }
+  function startEdit(id){
+    const it = state.items.find(x=>x.id===id); if(!it) return;
+    state.editId = id; state.error = null;
+    state.form = { type:it.type, name:it.name, amount:String(it.amount), label:it.label||'', day:String(it.day) };
+    draw(); const a = container.querySelector('#kc-add'); if(a) a.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  function cancelEdit(){ state.editId = null; state.error = null; state.form = { type:'expense', name:'', amount:'', label:'', day:'' }; draw(); }
   async function removeItem(id){
     const it = state.items.find(x=>x.id===id); if(!it) return;
     if(!(await confirmModal(`Xóa khoản cố định “${it.name}”? Các giao dịch đã ghi vẫn giữ nguyên.`, 'Xóa'))) return;
@@ -76,7 +87,7 @@ function render(container, ctx){
         ${right}
       </div>
       <div style="text-align:right;margin-top:4px;"><span data-kc-opt="${it.id}" style="font-size:15px;color:var(--ink-soft);cursor:pointer;">▾ Tuỳ chọn</span></div>
-      ${state.optOpen[it.id] ? `<div style="text-align:right;margin-top:6px;"><button class="btn btn-ghost btn-sm" data-kc-del="${it.id}" style="margin:0;color:var(--danger);">🗑 Xóa khoản này</button></div>` : ''}
+      ${state.optOpen[it.id] ? `<div style="text-align:right;margin-top:6px;display:flex;gap:8px;justify-content:flex-end;"><button class="btn btn-ghost btn-sm" data-kc-edit="${it.id}" style="margin:0;">✎ Sửa</button><button class="btn btn-ghost btn-sm" data-kc-del="${it.id}" style="margin:0;color:var(--danger);">🗑 Xóa</button></div>` : ''}
     </div>`;
   }
 
@@ -95,7 +106,7 @@ function render(container, ctx){
         ${state.items.length ? state.items.map(itemHtml).join('') : `<div style="text-align:center;padding:22px 0;color:var(--ink-soft);font-size:17px;">Chưa có khoản nào — thêm bên dưới.</div>`}
       </div>
       <div class="section" id="kc-add">
-        <div style="font-size:18px;font-weight:800;margin-bottom:10px;">➕ Thêm khoản</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:10px;">${state.editId?'✎ Sửa khoản':'➕ Thêm khoản'}</div>
         <div class="chips" style="margin-bottom:10px;">
           <div class="chip ${f.type==='expense'?'selected':''}" data-kc-type="expense">💸 Chi</div>
           <div class="chip ${f.type==='income'?'selected':''}" data-kc-type="income">💰 Thu</div>
@@ -109,7 +120,8 @@ function render(container, ctx){
           <option value="">Mục (không bắt buộc)</option>
           ${catList.map(l=>`<option value="${esc(l)}" ${f.label===l?'selected':''}>${esc(l)}</option>`).join('')}
         </select>
-        <button class="btn btn-full" id="kc-save" style="margin:0;">✓ Thêm</button>
+        <button class="btn btn-full" id="kc-save" style="margin:0;">${state.editId?'✓ Lưu':'✓ Thêm'}</button>
+        ${state.editId ? `<button class="btn btn-ghost btn-full" id="kc-cancel" style="margin:8px 0 0;">✕ Huỷ sửa</button>` : ''}
       </div>`;
   }
 
@@ -119,6 +131,8 @@ function render(container, ctx){
     container.querySelectorAll('[data-kc-type]').forEach(el=>{ el.onclick = ()=>{ state.form.type = el.getAttribute('data-kc-type'); state.form.label = ''; draw(); }; });
     container.querySelectorAll('[data-kc-rec]').forEach(el=>{ el.onclick = ()=>record(state.items.filter(x=>x.id===el.getAttribute('data-kc-rec'))); });
     container.querySelectorAll('[data-kc-opt]').forEach(el=>{ el.onclick = ()=>{ const id = el.getAttribute('data-kc-opt'); state.optOpen[id] = !state.optOpen[id]; draw(); }; });
+    container.querySelectorAll('[data-kc-edit]').forEach(el=>{ el.onclick = ()=>startEdit(el.getAttribute('data-kc-edit')); });
+    const kcc = q('#kc-cancel'); if(kcc) kcc.onclick = cancelEdit;
     container.querySelectorAll('[data-kc-del]').forEach(el=>{ el.onclick = ()=>removeItem(el.getAttribute('data-kc-del')); });
     const all = q('#kc-all'); if(all) all.onclick = ()=>record(state.items.filter(it=>isDue(it) && !state.done[dkey(it)]));
     const bindIn = (sel, k)=>{ const el = q(sel); if(el) el.oninput = e=>{ state.form[k] = e.target.value; }; };

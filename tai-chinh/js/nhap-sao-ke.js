@@ -185,7 +185,7 @@ function render(container, ctx, opts){
     sheetIdx: null,
     saving: false, savedCount: 0, newCats: 0,
     queue: [], qi: 0, applySame: true, classified: 0, customOpen: false, // bước hỏi từng giao dịch chưa rõ sau khi nhập
-    mg: { rows:[], sel:{}, f:'khac', month:'all', shown:60, sheet:false, custom:false, loading:false }, // màn quản lý hàng loạt
+    mg: { rows:[], sel:{}, f:'khac', month:'all', shown:60, sheet:false, custom:false, loading:false, edit:null }, // màn quản lý hàng loạt
     keepIds: {},             // id các khoản chị chủ động "Giữ nguyên ở Khác" — lưu ở module_drafts (vibe_reason hiện ra trong Ghi Chép nên không dùng được)
     pending: 0,              // số giao dịch đã lưu nhưng vẫn ở 'Khác' (màn hỏi từng cái mất khi chuyển trang → cho làm tiếp)
   };
@@ -203,8 +203,8 @@ function render(container, ctx, opts){
   async function openManage(){
     state.stage = 'manage'; state.mg.loading = true; state.mg.sel = {}; state.mg.shown = 60; state.mg.sheet = false; state.mg.custom = false; draw();
     await loadCats(); await loadKeep();
-    const { data, error } = await ctx.supabase.from('tc_finance_entries').select('id,entry_date,type,amount,description,category_label').eq('user_id',ctx.user.id).order('entry_date',{ascending:false}).limit(1500);
-    state.mg.rows = (data||[]).map(e=>({ id:e.id, date:e.entry_date, type:e.type, amount:Math.round(Number(e.amount)), desc:e.description||'', label:e.category_label||'' }));
+    const { data, error } = await ctx.supabase.from('tc_finance_entries').select('id,entry_date,type,amount,description,category_label,category,vibe,vibe_reason').eq('user_id',ctx.user.id).order('entry_date',{ascending:false}).limit(1500);
+    state.mg.rows = (data||[]).map(e=>({ id:e.id, date:e.entry_date, type:e.type, amount:Math.round(Number(e.amount)), desc:e.description||'', label:e.category_label||'', cls:e.category||'', vibe:e.vibe||'', reason:e.vibe_reason||'' }));
     state.mg.loading = false; if(error) state.error = 'Không tải được danh sách — thử lại.'; draw();
   }
   function mgVisible(){
@@ -229,7 +229,7 @@ function render(container, ctx, opts){
     const rowHtml = r=>{
       const on = !!m.sel[r.id]; const col = r.type==='income' ? 'var(--accent)' : r.type==='tich_luy' ? 'var(--gold)' : 'var(--danger)';
       return `<div data-mg-row="${r.id}" style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid ${on?'var(--accent)':'var(--line)'};background:${on?'var(--accent-soft)':'var(--panel)'};cursor:pointer;">
-        <div style="width:28px;height:28px;border-radius:50%;flex:none;border:2px solid ${on?'var(--accent)':'var(--line)'};background:${on?'var(--accent)':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;">${on?'✓':''}</div>
+        <div data-mg-chk="${r.id}" style="width:36px;height:36px;margin:-4px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;"><div style="width:28px;height:28px;border-radius:50%;border:2px solid ${on?'var(--accent)':'var(--line)'};background:${on?'var(--accent)':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;">${on?'✓':''}</div></div>
         <div style="flex:1;min-width:0;">
           <div style="font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.desc||'(không ghi nội dung)')}</div>
           <div style="font-size:14px;color:var(--ink-soft);">${esc(r.date.split('-').reverse().slice(0,2).join('/'))} · ${categoryIcon(r.label, r.type)} ${esc(r.label||'—')}</div>
@@ -258,6 +258,7 @@ function render(container, ctx, opts){
         </select>
       </div>
       ${state.error ? `<div class="error-box" style="margin-bottom:10px;">${esc(state.error)}</div>` : ''}
+      <div style="font-size:15px;color:var(--ink-soft);margin:0 2px 8px;">✎ Bấm vào giao dịch để sửa · bấm vòng tròn để chọn nhiều</div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin:6px 2px 10px;font-size:16px;">
         <label id="mg-all" style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:800;"><span style="width:26px;height:26px;border-radius:50%;border:2px solid ${allOn?'var(--accent)':'var(--line)'};background:${allOn?'var(--accent)':'transparent'};color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;">${allOn?'✓':''}</span> Chọn hết</label>
         <span style="color:var(--ink-soft);">${vis.length} giao dịch</span>
@@ -280,7 +281,72 @@ function render(container, ctx, opts){
           <div class="gc-bub" id="mg-more-cat" style="flex:none;"><i style="background:var(--line);">➕</i><b>Thêm…</b></div>
         </div>
         ${m.custom ? `<input type="text" id="mg-custom" class="step-text" placeholder="VD: Quà biếu, Sửa xe…" style="margin:14px 0 10px;"><button class="btn btn-full" id="mg-custom-ok" style="margin:0;">✓ Dùng tên này</button>` : ''}`}
-      </div></div>`;
+      </div></div>
+      ${editSheetHtml()}`;
+  }
+  // ---------- sửa 1 giao dịch (Quỳnh 08/12: "cho sửa thông tin ở các giao dịch đã ghi, sửa được cả ngày") ----------
+  const ED_CLS = [['tai_san','Tài sản'],['tieu_san','Tiêu sản']];
+  const ED_VIBE = [['green','😊'],['red','😰'],['gray','😶']];
+  function editSheetHtml(){
+    const e = state.mg.edit; if(!e) return '';
+    const inp = 'width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid var(--line);border-radius:14px;font-size:17px;font-family:inherit;background:var(--input-bg);color:var(--ink);';
+    const labels = catLabels(e.type); if(e.label && !labels.includes(e.label)) labels.unshift(e.label);
+    const lab = t=>`<div style="font-size:15px;font-weight:800;color:var(--ink-soft);margin:14px 0 6px;">${t}</div>`;
+    return `<div class="gc-sheet open"><div class="gc-sheet-in" id="ed-sheet-in">
+      <div class="gc-sheet-head"><b>✎ Sửa giao dịch</b><span class="gc-x" data-ed-close="1">✕</span></div>
+      <div class="chips" style="margin:0 0 4px;">${[['expense','💸 Chi'],['income','💰 Thu'],['tich_luy','🏦 Tích lũy']].map(([k,t])=>`<div class="chip ${e.type===k?'selected':''}" data-ed-type="${k}">${t}</div>`).join('')}</div>
+      ${lab('📅 Ngày')}<input type="date" id="ed-date" value="${esc(e.date)}" style="${inp}">
+      ${lab('💵 Số tiền')}<input type="text" inputmode="numeric" id="ed-amount" value="${esc(formatThousands(e.amount))}" autocomplete="off" style="${inp}font-weight:800;">
+      ${lab('📝 Mô tả')}<input type="text" id="ed-desc" value="${esc(e.desc)}" placeholder="vd: tiền nhà" autocomplete="off" style="${inp}">
+      ${lab('🏷 Mục')}
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;">
+        ${labels.map(l=>{ const c = categoryColor(l); const on = e.label===l; return `<div class="gc-bub ${on?'sel':''}" data-ed-cat="${esc(l)}" style="flex:none;"><i style="background:${c}26;${on?`box-shadow:0 0 0 3px var(--bg),0 0 0 6px ${c};`:''}">${categoryIcon(l,e.type)}</i><b>${esc(l)}</b></div>`; }).join('')}
+        <div class="gc-bub" id="ed-more-cat" style="flex:none;"><i style="background:var(--line);">➕</i><b>Thêm…</b></div>
+      </div>
+      ${e.custom ? `<input type="text" id="ed-custom" placeholder="Tên mục mới, vd: Quà biếu" autocomplete="off" style="${inp}margin-top:10px;">` : ''}
+      ${e.type==='expense' ? `${lab('Tài sản hay Tiêu sản?')}<div class="chips" style="margin:0;">${ED_CLS.map(([k,t])=>`<div class="chip ${e.cls===k?'selected':''}" data-ed-cls="${k}">${t}</div>`).join('')}</div>` : ''}
+      ${lab('😶 Cảm nhận lúc đó')}
+      <div style="display:flex;gap:10px;">${ED_VIBE.map(([k,f])=>`<div data-ed-vibe="${k}" style="flex:1;text-align:center;font-size:30px;padding:8px 0;border-radius:16px;border:3px solid ${e.vibe===k?'var(--accent)':'var(--line)'};background:${e.vibe===k?'var(--accent-soft)':'var(--panel)'};cursor:pointer;">${f}</div>`).join('')}</div>
+      ${e.vibe ? `<input type="text" id="ed-reason" value="${esc(e.reason)}" placeholder="💭 Vì sao bạn thấy vậy?" autocomplete="off" style="${inp}margin-top:10px;">` : ''}
+      ${e.err ? `<div class="error-box" style="margin:12px 0 0;">${esc(e.err)}</div>` : ''}
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button class="btn btn-ghost" id="ed-del" style="margin:0;flex:none;color:var(--danger);">🗑</button>
+        <button class="btn btn-full" id="ed-save" style="margin:0;" ${e.saving?'disabled':''}>${e.saving?'…':'✓ Lưu'}</button>
+      </div>
+    </div></div>`;
+  }
+  function edDraw(){ const o = container.querySelector('#ed-sheet-in'); const t = o ? o.scrollTop : 0; draw(); const n = container.querySelector('#ed-sheet-in'); if(n) n.scrollTop = t; }
+  function mgOpenEdit(id){
+    const r = state.mg.rows.find(x=>x.id===id); if(!r) return;
+    state.mg.edit = { id, type:r.type, date:r.date, amount:String(r.amount), desc: r.desc===NO_DESC_LABEL ? '' : r.desc, label:r.label, cls:r.cls||'', vibe:r.vibe||'', reason:r.reason||'', custom:false, saving:false, err:null };
+    draw();
+  }
+  async function mgSaveEdit(){
+    const e = state.mg.edit; if(!e || e.saving) return;
+    const amt = parseInt(String(e.amount).replace(/\D/g,''),10);
+    if(!amt){ e.err = '👆 Nhập số tiền.'; edDraw(); return; }
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date)){ e.err = '👆 Chọn ngày.'; edDraw(); return; }
+    const label = (e.label||'').trim() || (e.type==='tich_luy' ? '' : 'Khác');
+    const payload = { entry_date:e.date, type:e.type, amount:amt, description:e.desc.trim() || label || null,
+      category: (e.type==='expense' && e.cls) ? e.cls : null, category_label: label || null,
+      vibe: e.vibe || null, vibe_reason: (e.vibe && e.reason.trim()) ? e.reason.trim() : null };
+    e.saving = true; e.err = null; edDraw();
+    const { error } = await ctx.supabase.from('tc_finance_entries').update(payload).eq('id', e.id).eq('user_id', ctx.user.id);
+    if(error){ e.saving = false; e.err = 'Không lưu được — thử lại.'; edDraw(); return; }
+    if(label && !state.cats.some(c=>c.type===e.type && c.label===label)){
+      await ctx.supabase.from('tc_categories').insert({ user_id: ctx.user.id, type: e.type, label, default_classification: null });
+      state.cats.push({ type:e.type, label });
+    }
+    const r = state.mg.rows.find(x=>x.id===e.id);
+    if(r){ r.date = payload.entry_date; r.type = payload.type; r.amount = amt; r.desc = payload.description||''; r.label = label; r.cls = payload.category||''; r.vibe = payload.vibe||''; r.reason = payload.vibe_reason||''; r.date && state.mg.rows.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0); }
+    state.mg.edit = null; draw();
+  }
+  async function mgDeleteOne(){
+    const e = state.mg.edit; if(!e) return;
+    const ok = await confirmModal('Xóa giao dịch này? Không khôi phục lại được.', 'Xóa'); if(!ok) return;
+    const { error } = await ctx.supabase.from('tc_finance_entries').delete().eq('id', e.id).eq('user_id', ctx.user.id);
+    if(error){ e.err = 'Không xóa được — thử lại.'; edDraw(); return; }
+    state.mg.rows = state.mg.rows.filter(r=>r.id!==e.id); state.mg.edit = null; draw();
   }
   async function mgApplyLabel(label){
     const ids = mgSelIds(); if(!ids.length || !label) return;
@@ -637,7 +703,25 @@ function render(container, ctx, opts){
     const mgBtn = container.querySelector('#ss-manage'); if(mgBtn) mgBtn.onclick = openManage;
     if(state.stage==='manage'){
       const m = state.mg;
-      container.querySelectorAll('[data-mg-row]').forEach(el=>{ el.onclick = ()=>{ const id = el.getAttribute('data-mg-row'); m.sel[id] = !m.sel[id]; draw(); }; });
+      container.querySelectorAll('[data-mg-row]').forEach(el=>{ el.onclick = ()=>mgOpenEdit(el.getAttribute('data-mg-row')); });
+      container.querySelectorAll('[data-mg-chk]').forEach(el=>{ el.onclick = (ev)=>{ ev.stopPropagation(); const id = el.getAttribute('data-mg-chk'); m.sel[id] = !m.sel[id]; draw(); }; });
+      const ed = m.edit;
+      if(ed){
+        const q = s=>container.querySelector(s);
+        container.querySelectorAll('[data-ed-close]').forEach(el=>{ el.onclick = ()=>{ m.edit = null; draw(); }; });
+        container.querySelectorAll('[data-ed-type]').forEach(el=>{ el.onclick = ()=>{ const t = el.getAttribute('data-ed-type'); if(t!==ed.type){ ed.type = t; if(!catLabels(t).includes(ed.label)) ed.label = ''; if(t!=='expense') ed.cls = ''; ed.custom = false; } edDraw(); }; });
+        const dt = q('#ed-date'); if(dt) dt.oninput = e=>{ ed.date = e.target.value; };
+        const am = q('#ed-amount'); if(am) am.oninput = e=>{ ed.amount = e.target.value.replace(/\D/g,''); e.target.value = formatThousands(ed.amount); };
+        const ds = q('#ed-desc'); if(ds) ds.oninput = e=>{ ed.desc = e.target.value; };
+        container.querySelectorAll('[data-ed-cat]').forEach(el=>{ el.onclick = ()=>{ ed.label = el.getAttribute('data-ed-cat'); ed.custom = false; edDraw(); }; });
+        const mc2 = q('#ed-more-cat'); if(mc2) mc2.onclick = ()=>{ ed.custom = true; edDraw(); const i = q('#ed-custom'); if(i) i.focus(); };
+        const cu = q('#ed-custom'); if(cu) cu.oninput = e=>{ ed.label = e.target.value; };
+        container.querySelectorAll('[data-ed-cls]').forEach(el=>{ el.onclick = ()=>{ const k = el.getAttribute('data-ed-cls'); ed.cls = ed.cls===k ? '' : k; edDraw(); }; });
+        container.querySelectorAll('[data-ed-vibe]').forEach(el=>{ el.onclick = ()=>{ const k = el.getAttribute('data-ed-vibe'); ed.vibe = ed.vibe===k ? '' : k; edDraw(); }; });
+        const rs = q('#ed-reason'); if(rs) rs.oninput = e=>{ ed.reason = e.target.value; };
+        const sv = q('#ed-save'); if(sv) sv.onclick = mgSaveEdit;
+        const dl = q('#ed-del'); if(dl) dl.onclick = mgDeleteOne;
+      }
       const f = container.querySelector('#mg-f'); if(f) f.onchange = ()=>{ m.f = f.value; m.sel = {}; m.shown = 60; draw(); };
       const mo = container.querySelector('#mg-month'); if(mo) mo.onchange = ()=>{ m.month = mo.value; m.sel = {}; m.shown = 60; draw(); };
       const all = container.querySelector('#mg-all'); if(all) all.onclick = ()=>{ const vis = mgVisible(); const on = !vis.every(r=>m.sel[r.id]); vis.forEach(r=>{ m.sel[r.id] = on; }); draw(); };
