@@ -160,14 +160,44 @@ async function loadModuleDraft(ctx, key){
     return data ? data.data : null;
   } catch(e){ return null; }
 }
-async function saveModuleDraft(ctx, key, data){
+// Gom lần lưu: chờ người dùng ngừng thao tác 3 giây mới ghi 1 lần, bỏ qua nếu nội dung y hệt lần
+// trước. Trước đây mỗi lần gõ/bấm là 1 lần upsert cả bản nháp (có thể kèm ảnh) → 02/12 đo được 120
+// lần ghi trong vài phút, cạn Disk IO Budget gói Nano, Supabase trả 522 và cả khoá học không đăng nhập
+// được. Đóng/ẩn tab thì ghi ngay phần còn chờ để không mất chữ.
+const _draftPending = {};
+const _draftLast = {};
+async function _draftWrite(ctx, key, data){
   try{
     await ctx.supabase.from('module_drafts').upsert({
       user_id: ctx.user.id, module_key: key, data, updated_at: new Date().toISOString(),
     }, { onConflict: 'user_id,module_key' });
   } catch(e){}
 }
+function _draftFlushAll(){
+  Object.keys(_draftPending).forEach(k=>{
+    const p = _draftPending[k]; clearTimeout(p.timer); delete _draftPending[k];
+    _draftWrite(p.ctx, p.key, p.data);
+  });
+}
+if(typeof window !== 'undefined' && !window._draftFlushBound){
+  window._draftFlushBound = true;
+  window.addEventListener('pagehide', _draftFlushAll);
+  document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState === 'hidden') _draftFlushAll(); });
+}
+function saveModuleDraft(ctx, key, data){
+  try{
+    const id = (ctx.user && ctx.user.id) + '|' + key;
+    const sig = JSON.stringify(data);
+    if(_draftPending[id]) clearTimeout(_draftPending[id].timer);
+    else if(_draftLast[id] === sig) return Promise.resolve();
+    _draftPending[id] = { ctx, key, data, timer: setTimeout(()=>{
+      delete _draftPending[id]; _draftLast[id] = sig; _draftWrite(ctx, key, data);
+    }, 3000) };
+  } catch(e){}
+  return Promise.resolve();
+}
 async function clearModuleDraft(ctx, key){
+  try{ const id=(ctx.user&&ctx.user.id)+'|'+key; if(_draftPending[id]){ clearTimeout(_draftPending[id].timer); delete _draftPending[id]; } delete _draftLast[id]; }catch(e){}
   try{ await ctx.supabase.from('module_drafts').delete().eq('user_id', ctx.user.id).eq('module_key', key); } catch(e){}
 }
 
