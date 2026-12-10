@@ -1154,6 +1154,17 @@
         c.innerHTML='<div class="kvcard" style="padding:16px;margin:0 0 12px;border:2px solid #EA580C"><h3 style="margin:0 0 8px">🤝 Kênh lên hay không là ở bạn</h3>'+ND+'<button type="button" class="hnbtn" style="margin-top:12px">Mình hiểu và cam kết</button></div>';
         c.querySelector('button').onclick=function(){ var d=new Date(); da=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(); try{ localStorage.setItem(K,da); }catch(e){} ve(); }; }
       ve(); root.appendChild(c); })();
+    // Cập nhật bộ kit một chạm (Quỳnh 10/12: "có cách nào đỡ lằng nhằng hơn ko"): một nút vừa tải bản mới vừa chép câu lệnh,
+    // học viên chỉ dán vào Claude. Câu lệnh chạy được cả với bộ kit cũ chưa có /hieukenh-cap-nhat. Chỉ hiện cho người đã cài.
+    (function(){ var url=CTX.kitUrl; if(!url||!(CTX.pages&&CTX.pages['ho-so'])) return;
+      var CAU_CN='Cập nhật bộ kit giúp mình: lấy file Hieu_de_Xay_Kenh.zip mới nhất trong thư mục Tải xuống, giải nén ra một thư mục tạm, rồi chạy cong-cu/cap_nhat.py trong bộ mới đó để cập nhật thư mục đang mở. Giữ nguyên hồ sơ, sổ, lịch và link của mình.';
+      var c=el('div','kvcard'); c.style.cssText='padding:14px 16px;margin:0 0 12px';
+      c.innerHTML='<h3 style="margin:0 0 4px">🔄 Cập nhật bộ kit</h3><p style="margin:0 0 10px;font-size:16px">Bấm nút, rồi mở Claude (đúng thư mục bộ kit đang dùng), <b>dán và Enter</b>. Hồ sơ của bạn giữ nguyên.</p><button type="button" class="hnbtn">⬇️ Tải bản mới và chép câu lệnh</button><div class="kvmo cnm" style="margin:8px 0 0"></div>';
+      var an=el('span'); an.textContent=CAU_CN;
+      c.querySelector('button').onclick=function(){ var m=c.querySelector('.cnm'); copyBtn(this, CAU_CN, an);
+        var a=document.createElement('a'); a.href=safeUrl(url); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();
+        m.innerHTML='Đang tải bản mới. Giờ dán câu này vào Claude:<br><i></i>'; m.querySelector('i').textContent=CAU_CN; };
+      root.appendChild(c); })();
     // Hành trình của bạn (Quỳnh 04/12 "làm hết"): 4 bước tự tick theo dữ liệu thật, bấm là nhảy tới mục tương ứng.
     (function(){ var P=CTX.pages||{}, daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
       var steps=[['Cài app lên điện thoại',!!daApp||localStorage.getItem('kv-pwa-hint')==='1',null],['Chạy lệnh 1: phân tích kênh',!!P['ho-so'],'ho-so'],['Chạy lệnh 2: lập lịch đăng',!!P['lich'],'lich'],['Chạy lệnh 4: bài hôm nay',!!P['hom-nay'],'hom-nay']];
