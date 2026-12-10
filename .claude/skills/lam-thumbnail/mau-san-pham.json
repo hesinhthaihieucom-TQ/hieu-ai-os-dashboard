@@ -1,0 +1,37 @@
+{
+  "thuong_hieu": "HIỂU {KÊNH}",
+  "co_chu": 80,
+  "tieu_de": [
+    "Hôm nay",
+    "đăng gì?",
+    "{Mở ra là có.}"
+  ],
+  "nhan": [
+    "Bài viết sẵn",
+    "Giờ đăng",
+    "Tự đăng"
+  ],
+  "dien_thoai": {
+    "tieu": "Hôm nay · 3 bài",
+    "bai": [
+      [
+        "8h30",
+        "Quote",
+        "Câu chạm đầu ngày",
+        1
+      ],
+      [
+        "12h",
+        "Chuyện",
+        "Chuyện thật của mình",
+        1
+      ],
+      [
+        "20h",
+        "Reel",
+        "Mẹo nhỏ dễ làm theo",
+        0
+      ]
+    ]
+  }
+}

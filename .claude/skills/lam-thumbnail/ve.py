@@ -17,10 +17,17 @@ def mau(s):  # {chữ} = chữ cam
 loi = []
 tieu = cf['tieu_de']
 if len(re.sub(r'[{}]', '', ' '.join(tieu)).split()) > 10: loi.append('tiêu đề dài quá 10 chữ')
-if '?' in ''.join(tieu): loi.append('tiêu đề là câu hỏi (quy tắc: nói lợi ích khách nhận được)')
+if tieu[-1].rstrip(' }').endswith('?'): loi.append('tiêu đề kết bằng câu hỏi: phải trả lời ngay hoặc nói lợi ích')
 if re.search(r'\d[\d.]*\s*(đ\b|k\b|triệu)|ưu đãi|giảm \d', json.dumps(cf, ensure_ascii=False), re.I): loi.append('có giá hoặc ưu đãi trên thumbnail')
 if len(cf.get('nhan', [])) > 3: loi.append('quá 3 nhãn')
-if not cf.get('anh'): loi.append('chưa có ảnh người thật')
+dt = cf.get('dien_thoai')
+if bool(cf.get('anh')) == bool(dt): loi.append('chọn đúng một: "anh" (ảnh người) hoặc "dien_thoai" (hình sản phẩm)')
+MAU = ['#EA580C', '#2563EB', '#16A34A']
+may = ''
+if dt:
+    may = '<div class="khung may"><div class="scr"><div class="hd">%s</div>%s</div></div>' % (mau(dt['tieu']), ''.join(
+        '<div class="c" style="border-left-color:{m}"><div class="r"><b>{g}</b><span style="color:{m};background:{m}1A">{l}</span>{x}</div><p>{n}</p></div>'.format(
+            m=MAU[i % 3], g=mau(b[0]), l=mau(b[1]), n=mau(b[2]), x='<em>✓</em>' if len(b) > 3 and b[3] else '') for i, b in enumerate(dt['bai'][:3])))
 
 fonts = ''.join("@font-face{font-family:B;src:url(%s);font-weight:%s}" % (url('api/_lib/fonts/BeVietnamPro-%s.ttf' % n), w)
                 for n, w in (('ExtraBold', 800), ('Bold', 700), ('Regular', 400)))
@@ -37,6 +44,13 @@ h1 div{white-space:nowrap}
 .nhan{margin-top:auto;display:flex;gap:12px}
 .nhan span{background:#111827;color:#fff;font-size:24px;font-weight:700;padding:13px 22px;border-radius:99px;white-space:nowrap}
 .khung{position:absolute;right:72px;top:74px;width:356px;height:500px;border-radius:36px;border:8px solid #fff;outline:3px solid #EA580C;box-shadow:0 36px 60px -28px rgba(124,45,18,.55);background:url("%s") %s/cover}
+.may{height:640px;top:56px;background:#111827;border:0;outline:0;border-radius:56px;padding:12px}
+.scr{background:#FFF8F1;height:100%%;border-radius:45px;padding:30px 20px}
+.hd{font-size:25px;font-weight:800;margin:0 6px 18px}
+.c{background:#fff;border-radius:20px;border-left:8px solid;padding:16px 18px;margin-bottom:16px;box-shadow:0 12px 24px -18px rgba(124,45,18,.55)}
+.r{display:flex;align-items:center;gap:10px}.r b{font-size:30px;font-weight:800}.r span{font-size:18px;font-weight:700;padding:3px 12px;border-radius:99px}
+.r em{margin-left:auto;font-style:normal;width:36px;height:36px;border-radius:50%%;background:#16A34A;color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}
+.c p{font-size:22px;font-weight:700;color:#374151;margin-top:6px;white-space:nowrap;overflow:hidden}
 .noi{position:absolute;background:#111827;color:#fff;font-size:24px;font-weight:800;padding:14px 22px;border-radius:18px;white-space:nowrap;box-shadow:0 18px 30px -14px rgba(17,24,39,.6)}
 .noi i{color:#FB923C}
 .n0{right:262px;top:40px}.n1{right:40px;bottom:34px;background:#fff;color:#111827;border:2px solid #111827}
@@ -50,7 +64,7 @@ document.body.setAttribute('data-loi',l.join(' | '))})</script></body>''' % (
     fonts, cf.get('co_chu', 66), url(cf['anh']) if cf.get('anh') else '', cf.get('anh_canh', 'center 12%'),
     mau(cf['thuong_hieu']), mau(cf.get('dong_tren', '')), ''.join('<div>%s</div>' % mau(d) for d in tieu),
     ''.join('<span>%s</span>' % mau(n) for n in cf.get('nhan', [])),
-    '<div class="khung"></div>' if cf.get('anh') else '', the)
+    may or ('<div class="khung"></div>' if cf.get('anh') else ''), the)
 
 tmp = tempfile.mkdtemp()
 f = os.path.join(tmp, 't.html'); open(f, 'w', encoding='utf-8').write(page)

@@ -84,8 +84,7 @@ Sai tên sản phẩm là lỗi hay gặp: bộ kit + app học KHÔNG phải "k
 Công thức đầy đủ và script vẽ nằm ở skill `lam-thumbnail`: làm thumbnail thì dùng skill đó.
 Mỗi ladipage phải có thumbnail riêng cho trang đó (đừng dùng lại ảnh của trang khác: từng gửi nhầm ảnh quảng cáo buổi Zoom).
 - **KHÔNG HIỆN GIÁ** ở thumbnail, `og:description` và `meta description` (không "ưu đãi 1.990k", không giá gốc). Giá chỉ hiện trong khối giá, khi khách đã mở trang.
-- **Tiêu đề thumbnail = lợi ích khách nhận được**, ngắn, đọc được trong 2 giây trên điện thoại (ví dụ "Mỗi sáng mở máy là có sẵn bài viral để đăng"). Không dùng câu hỏi than thở hay câu chung chung ("AI viết bài giúp bạn"): Quỳnh đã chê "chán", "rất tệ".
-- **Có ảnh người thật** (Tú Quỳnh) trong khung cam bo góc như ảnh Zoom, kèm 1 đến 2 thẻ nổi lấy từ sản phẩm thật (ví dụ "92/100", "Đã đăng 07:00"). Một khung giao diện toàn chữ trông chán, không dùng.
+- **Tiêu đề thumbnail = lợi ích khách nhận được**, ngắn, đọc được trong 2 giây trên điện thoại. Hình bên phải là ảnh Tú Quỳnh hoặc hình sản phẩm tuỳ trang, không bắt buộc có người (Quỳnh chốt 10/12). Chi tiết ở skill `lam-thumbnail`.
 - Kích thước 1200x630, nền kem đào, cam #EA580C, khối nhấn đen/cam, font **Be Vietnam Pro** (`api/_lib/fonts`), vẽ bằng resvg. Chữ không được đè mặt người, không tràn khung: LUÔN mở ảnh ra xem lại trước khi đẩy.
 - Trong thẻ `<head>`: `og:image` (có `?v=N`, tăng N mỗi lần đổi ảnh), `og:image:width/height/type`, `og:title` khớp tiêu đề thumbnail.
 - Sau khi đổi: Facebook và Zalo giữ ảnh cũ trong bộ nhớ đệm. Nhắc Quỳnh quét lại bằng Sharing Debugger của Facebook, và đưa link có đuôi `?a=N` để gửi ngay.
