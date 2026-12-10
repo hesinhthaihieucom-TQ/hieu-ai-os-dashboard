@@ -168,12 +168,30 @@
     return el('div', { class:'box' }, [ el('h3', { text:'🖼️ Các kiểu video của công cụ' }), grid ]);
   }
 
+  // Cập nhật một chạm + bật tự cập nhật (Quỳnh 10/12): một nút vừa tải bản mới vừa chép câu lệnh kèm mã riêng.
+  function capNhatBox(){
+    if (!data.kitUrl || !data.maCapNhat) return null;
+    const cau = 'Cập nhật công cụ và bật tự cập nhật giúp mình. Lưu mã này vào file ma-cap-nhat.txt trong thư mục đang mở: ' + data.maCapNhat +
+      ' . Rồi lấy file Hieu-Kenh-Edit-Video-AI zip mới nhất trong thư mục Tải xuống, giải nén ra một thư mục tạm, chạy scripts/cap_nhat.py trong bản mới đó để cập nhật thư mục đang mở. Giữ nguyên hồ sơ, kênh và video của mình.';
+    const note = el('div', { class:'meta' }), pre = el('div', { class:'copytext', text:cau }); pre.hidden = true;
+    const b = el('button', { class:'btn', type:'button', text:'⬇️ Tải bản mới và chép câu lệnh' });
+    b.onclick = async () => {
+      let chep = true;
+      try { await navigator.clipboard.writeText(cau); } catch(e){ chep = false; pre.hidden = false; }
+      const a = el('a', { href:data.kitUrl, target:'_blank', rel:'noopener' }); document.body.appendChild(a); a.click(); a.remove();
+      note.textContent = chep ? 'Đang tải bản mới. Giờ dán vào Claude rồi bấm Enter.' : 'Đang tải bản mới. Chép đoạn dưới đây rồi dán vào Claude.';
+    };
+    return el('div', { class:'box' }, [ el('h3', { text:'🔄 Cập nhật và bật tự cập nhật (làm 1 lần)' }),
+      el('p', { text:'Cài công cụ xong, bấm nút rồi dán vào Claude, ở đúng thư mục công cụ đang dùng. Từ sau công cụ tự cập nhật, video và hồ sơ của bạn giữ nguyên.' }), b, note, pre ]);
+  }
   function kitBox(){
     const kit = data.kitUrl
       ? el('a', { class:'btn', href:data.kitUrl, target:'_blank', rel:'noopener', text:'📦 Tải công cụ' })
       : el('span', { class:'meta', text:'Công cụ được gửi trong nhóm Zalo hỗ trợ.' });
     const grp = el('a', { class:'ghost', href:data.group, target:'_blank', rel:'noopener', text:'💬 Vào nhóm Zalo hỗ trợ' });
-    return el('div', { class:'box kit' }, [ el('p', { text:'Công cụ Hiểu Kênh Edit Video AI và nhóm hỗ trợ.' }), kit, grp ]);
+    const box = el('div', { class:'box kit' }, [ el('p', { text:'Công cụ Hiểu Kênh Edit Video AI và nhóm hỗ trợ.' }), kit, grp ]);
+    const cn = capNhatBox(); if (cn) return el('div', {}, [ box, cn ]);
+    return box;
   }
 
   function openLesson(id){
