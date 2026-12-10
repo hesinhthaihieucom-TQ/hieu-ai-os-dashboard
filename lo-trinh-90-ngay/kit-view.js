@@ -823,7 +823,8 @@
       var ngDu=(baiHom.concat(DC).filter(function(y){ return y&&y.nganh; })[0]||{}).nganh;
       var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0&&!/nền màu/i.test(x.dang||''), CT=x.cmt_tiep||(b&&b.cmt_tiep)||'';
       h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+(CT?'<div style="margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">💬 Bình luận đọc tiếp (đăng ngay sau bài)</b><button class="kvx hnctb" type="button" style="margin:0">Chép bình luận</button></div><div class="hnctx" style="white-space:pre-line;font-size:14.5px;margin-top:4px"></div></div>':'')+(x.ghim?ghimHtml(x.ghim):'');
-      h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>';
+      h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="hnbtn hntd" type="button" style="margin:0;background:#15803D"></button><button class="kvx hnbl" type="button" style="margin:0"></button></div><div class="kvmo hntdm" style="margin:4px 0 0"></div>';
       h+='<div class="hntep" style="margin-top:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:10px 12px"></div>';
       var LKS=(x.links&&x.links.length?x.links:(b&&b.links)||[]).filter(function(l){ return l&&l.moi; });
       h+=linksHtml(LKS);
@@ -844,6 +845,7 @@
       var lktx=c.querySelectorAll('.hnlktx'); LKS.forEach(function(l,k){ if(lktx[k]) lktx[k].textContent=l.moi; });
       Array.prototype.forEach.call(c.querySelectorAll('.hnlk'),function(bt){ var k=+bt.getAttribute('data-k'); bt.onclick=function(){ copyBtn(bt, LKS[k].moi, lktx[k]); }; });
       tepBox(c, today, g);
+      nutTuDong(c, {id:today+'|'+g, ngay:today, gio:g, dang:x.dang||'', chude:x.chude||'', noi_dung:x.noi_dung||'', ghim:x.ghim||'', cmt_tiep:CT, hashtag:coHT?HT:'', links:LKS.map(function(l){ return l.moi; })});
       var bo=c.querySelector('.hnbo'); if(bo) bo.onclick=function(){ boChon(pk,bo); };
       var li=c.querySelector('.hnlich'); if(li) li.onclick=function(){ if(CTX.go){ CTX.go('lich'); try{ window.scrollTo(0,0); }catch(e){} } };
       c.querySelector('input').onchange=function(e){ done[g]=e.target.checked; try{ localStorage.setItem(key,JSON.stringify(done)); }catch(z){} c.classList.toggle('hndone',done[g]); if(sumKey) sumKey(); };
@@ -870,16 +872,81 @@
     var base=window.LT_BASE||'/lotrinh90ngay/';
     fetch(base+'api/lo-trinh-content?slug='+encodeURIComponent(window.LT_SLUG||''),{headers:{Authorization:'Bearer '+tok},cache:'no-store'})
       .then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; })
-      .then(function(j){ var moi=j&&j.pages&&j.pages['duyet-dang']&&j.pages['duyet-dang'].data; var data=moi||(CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data); if(!data){ done('Chưa có bảng duyệt.'); return; }
+      .then(function(j){ var moi=j&&j.pages&&j.pages['duyet-dang']&&j.pages['duyet-dang'].data; var data=moi||(CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data)||(j&&j.pages?{muc:[]}:null); if(!data){ done('Chưa lấy được dữ liệu, thử lại.'); return; }
         apply(data);
         fetch(base+'api/hieukenh-publish',{method:'POST',headers:{'content-type':'application/json',Authorization:'Bearer '+tok},body:JSON.stringify({ten:CTX.name,slug:window.LT_SLUG||undefined,pages:{'duyet-dang':data}})})
           .then(function(r){ return r.json().then(function(x){ return {ok:r.ok,j:x}; }); })
           .then(function(x){ if(!x.ok){ done((x.j&&x.j.error)||'Chưa lưu được, thử lại.'); return; } CTX.pages['duyet-dang']={data:data,updated_at:new Date().toISOString()}; done(null); }, function(){ done('Mất mạng, thử lại.'); }); }); }
+  // Quỳnh 10/12: tab Đăng tự động bị loạn. Học viên tự chọn bài ở "Bài hôm nay" (đăng tự động / trả lời bình luận),
+  // lưu ở duyet-dang.hang_doi và duyet-dang.cai_dat_bl.{pham_vi,bai_chon}; lệnh 5 và lệnh 7 đọc đúng hai chỗ này.
+  function ddData(){ return (CTX.pages['duyet-dang']&&CTX.pages['duyet-dang'].data)||{}; }
+  function dongDau(s){ var d=String(s||'').split('\n').filter(function(x){ return x.trim(); })[0]||''; return d.length>90?d.slice(0,90)+'…':d; }
+  function ngayNgan(iso){ var a=String(iso||'').split('-'); return iso===isoL(new Date())?'Hôm nay':(a.length===3?a[2]+'/'+a[1]:''); }
+  function toiTab(k){ if(CTX.go){ CTX.go(k); try{ window.scrollTo(0,0); }catch(e){} } }
+  function nutTuDong(c, bai){
+    var box=c.querySelector('.hntd'), bl=c.querySelector('.hnbl'), note=c.querySelector('.hntdm');
+    function co(){ return (ddData().hang_doi||[]).filter(function(x){ return x.id===bai.id; })[0]; }
+    function coBL(){ return (((ddData().cai_dat_bl||{}).bai_chon)||[]).some(function(x){ return x.id===bai.id; }); }
+    function loi(t){ note.textContent=t; note.style.color='#B91C1C'; }
+    function ve(){ box.textContent=co()?'✓ Đã vào Đăng tự động · Xem ›':'🤖 Đăng tự động bài này'; bl.textContent=coBL()?'✓ Claude trả lời bình luận bài này':'💬 Trả lời bình luận tự động'; }
+    ve();
+    box.onclick=function(){
+      var cu=co(); if(cu){ nenCur=(cu.nen||['fb'])[0]; toiTab('duyet-dang'); return; }
+      var all=ddData().cai_dat_dang||{}, video=/reel|video/i.test(bai.dang||''), nen=(video?['fb','fanpage','tiktok','youtube']:['fb','fanpage']).filter(function(k){ return all[k]&&all[k].bat; });
+      if(!nen.length) nen=['fb'];
+      var m={}; Object.keys(bai).forEach(function(k){ m[k]=bai[k]; }); m.nen=nen; m.tt={t:'Đã duyệt',c:'ok'};
+      box.disabled=true; box.textContent='Đang đưa sang...';
+      capNhatDuyet(function(data){ data.hang_doi=(data.hang_doi||[]).filter(function(x){ return x.id!==m.id; }); data.hang_doi.push(m); },
+        function(err){ box.disabled=false; if(err){ ve(); loi(err); return; } nenCur=nen[0]; toiTab('duyet-dang'); }); };
+    bl.onclick=function(){
+      var bo=coBL(); bl.disabled=true; bl.textContent='Đang lưu...';
+      capNhatDuyet(function(data){ var cd=data.cai_dat_bl||{}; cd.bai_chon=(cd.bai_chon||[]).filter(function(x){ return x.id!==bai.id; }); if(!bo){ cd.bai_chon.push({id:bai.id,ngay:bai.ngay,gio:bai.gio,ten:dongDau(bai.noi_dung||bai.chude)}); cd.pham_vi='chon'; } data.cai_dat_bl=cd; },
+        function(err){ bl.disabled=false; ve(); if(err){ loi(err); return; } note.style.color='#15803D'; note.innerHTML=bo?'Đã bỏ khỏi danh sách trả lời bình luận.':'Claude chỉ trả lời bình luận những bài bạn chọn. Xem danh sách ở mục <b>Bình luận</b>.'; }); };
+  }
+  function theHangDoi(x, n){
+    var daDang=/Đã đăng/i.test(txt(x.tt)||''), qua=!daDang&&x.ngay<isoL(new Date());
+    var c=el('div','kvcard'); c.style.cssText='padding:12px 14px;margin:0 0 10px;border-left:5px solid '+(daDang?'#94A3B8':qua?'#F59E0B':'#16A34A');
+    c.innerHTML='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:17px">'+esc(ngayNgan(x.ngay))+' · '+esc(x.gio)+'</b><span class="kvmo" style="margin:0">'+esc(x.dang||'')+'</span><span class="kvb '+(daDang?'ok':qua?'warn':'ok')+'" style="margin-left:auto">'+(daDang?'✓ Đã đăng':qua?'Quá ngày, chưa đăng':'Chờ Claude đăng')+'</span></div>'+
+      '<div style="font-size:16px;font-weight:700;margin:6px 0">'+esc(dongDau(x.noi_dung||x.chude))+'</div>'+
+      '<details><summary style="font-size:15px">Xem cả bài</summary><div style="white-space:pre-line;font-size:15.5px;margin-top:6px">'+esc(x.noi_dung||'')+'</div></details>'+
+      (daDang?'':'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px"><span style="font-size:14px;font-weight:700">Đăng lên:</span>'+NEN.filter(function(q){ return (q.k!=='tiktok'&&q.k!=='youtube')||/reel|video/i.test(x.dang||''); }).map(function(q){ var on=(x.nen||[]).indexOf(q.k)>=0; return '<button type="button" class="kvx hdn" data-k="'+q.k+'" aria-pressed="'+on+'" style="margin:0'+(on?';background:#16A34A;color:#fff;border-color:#16A34A':'')+'">'+(on?'✓ ':'')+esc(q.ten.replace(/^\S+\s/,''))+'</button>'; }).join('')+'<button type="button" class="kvx hdbo" style="margin:0 0 0 auto">🗑 Bỏ</button></div>')+'<div class="kvmo hdm" style="margin:4px 0 0"></div>';
+    function luu(bt, f){ var m=c.querySelector('.hdm'); bt.disabled=true; m.textContent='Đang lưu...';
+      capNhatDuyet(function(data){ data.hang_doi=data.hang_doi||[]; f(data); }, function(err){ bt.disabled=false; if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } toiTabGiu('duyet-dang'); }); }
+    Array.prototype.forEach.call(c.querySelectorAll('.hdn'),function(b){ b.onclick=function(){ var k=b.getAttribute('data-k'), ds=(x.nen||[]).slice(), i=ds.indexOf(k); if(i>=0){ if(ds.length===1){ c.querySelector('.hdm').textContent='Bài cần ít nhất 1 nơi đăng. Không muốn đăng nữa thì bấm Bỏ.'; return; } ds.splice(i,1); } else ds.push(k);
+      luu(b,function(data){ data.hang_doi.forEach(function(y){ if(y.id===x.id) y.nen=ds; }); if(ds.indexOf(nenCur)<0) nenCur=ds[0]; }); }; });
+    var bo=c.querySelector('.hdbo'); if(bo) bo.onclick=function(){ luu(bo,function(data){ data.hang_doi=data.hang_doi.filter(function(y){ return y.id!==x.id; }); }); };
+    return c; }
+  // Vẽ lại tab đang đứng mà không nhảy lên đầu trang
+  function toiTabGiu(k){ var y=window.pageYOffset; if(CTX.go) CTX.go(k); try{ window.scrollTo(0,y); }catch(e){} }
+  function caiBaiBL(root, D){
+    var cd=D.cai_dat_bl||{}, chon=cd.bai_chon||[], pv=cd.pham_vi==='chon'?'chon':'tat_ca';
+    var c=el('div','kvcard'); c.style.cssText='padding:12px 14px;margin:0 0 10px';
+    var tu=isoL(new Date(Date.now()-7*864e5)), thay={}, ds=[];
+    function them(x){ if(!x||!x.id||thay[x.id]) return; thay[x.id]=1; ds.push(x); }
+    chon.forEach(them);
+    var hn=(CTX.pages['hom-nay']&&CTX.pages['hom-nay'].data)||{};
+    (D.hang_doi||[]).concat(hn.da_chon||[]).forEach(function(x){ if(x.ngay>=tu) them({id:x.ngay+'|'+x.gio,ngay:x.ngay,gio:x.gio,ten:dongDau(x.noi_dung||x.chude)}); });
+    ds.sort(function(a,b){ return String(b.ngay||'9').localeCompare(String(a.ngay||'9'))||gioSo(b.gio||'0h')-gioSo(a.gio||'0h'); });
+    function dangChon(id){ return chon.some(function(y){ return y.id===id; }); }
+    function dong(x){ return '<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);font-size:15.5px"><input type="checkbox" class="blb" data-id="'+esc(x.id)+'"'+(dangChon(x.id)?' checked':'')+' style="width:20px;height:20px;flex:none;margin-top:2px"><span style="min-width:0;overflow-wrap:anywhere">'+(x.ngay?'<b>'+esc(ngayNgan(x.ngay))+' · '+esc(x.gio)+'</b> ':'')+esc(x.ten||x.link||'')+'</span></label>'; }
+    c.innerHTML='<div style="font-weight:800;color:var(--brand);margin-bottom:6px">📌 Claude trả lời bình luận bài nào?</div>'+
+      '<label style="display:block;margin:4px 0"><input type="radio" name="blpv" value="tat_ca"'+(pv==='tat_ca'?' checked':'')+'> Tất cả bài của mình</label>'+
+      '<label style="display:block;margin:4px 0"><input type="radio" name="blpv" value="chon"'+(pv==='chon'?' checked':'')+'> Chỉ bài mình chọn'+(pv==='chon'?' ('+chon.length+' bài)':'')+'</label>'+
+      (pv==='chon'?(chon.length?'':'<div class="kvmo" style="color:#B45309;margin:4px 0">Chưa chọn bài nào, Claude sẽ không trả lời bài nào.</div>')+
+        '<div style="margin-top:6px">'+ds.slice(0,5).map(dong).join('')+(ds.length>5?'<details><summary style="font-size:15px">Xem thêm '+(ds.length-5)+' bài</summary>'+ds.slice(5).map(dong).join('')+'</details>':'')+'</div>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><input class="bllink" placeholder="Bài khác: dán link bài vào đây" style="font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;flex:1;min-width:200px"><button type="button" class="hnbtn blthem">Thêm</button></div>':'')+
+      '<div class="kvmo blm" style="margin:6px 0 0"></div>';
+    function luu(f){ var m=c.querySelector('.blm'); m.textContent='Đang lưu...'; m.style.color='';
+      capNhatDuyet(function(data){ var a=data.cai_dat_bl||{}; a.bai_chon=a.bai_chon||[]; f(a); data.cai_dat_bl=a; }, function(err){ if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } toiTabGiu('binh-luan'); }); }
+    Array.prototype.forEach.call(c.querySelectorAll('input[name=blpv]'),function(r){ r.onchange=function(){ luu(function(a){ a.pham_vi=r.value; }); }; });
+    Array.prototype.forEach.call(c.querySelectorAll('.blb'),function(b){ b.onchange=function(){ var id=b.getAttribute('data-id'), x=ds.filter(function(y){ return y.id===id; })[0]; luu(function(a){ a.bai_chon=a.bai_chon.filter(function(y){ return y.id!==id; }); if(b.checked) a.bai_chon.push(x); }); }; });
+    var th=c.querySelector('.blthem'); if(th) th.onclick=function(){ var v=c.querySelector('.bllink').value.trim(); if(!/^https:\/\/\S+$/.test(v)){ var m=c.querySelector('.blm'); m.textContent='Link cần bắt đầu bằng https://'; m.style.color='#B91C1C'; return; } luu(function(a){ a.bai_chon=a.bai_chon.filter(function(y){ return y.id!==v; }); a.bai_chon.push({id:v,link:v,ten:v}); }); };
+    root.appendChild(c); }
   function khoaDong(r){ var o={}; Object.keys(r).forEach(function(k){ if(k!=='tt'&&k!=='tl') o[k]=r[k]; }); return JSON.stringify(o); }
   function laBL(m){ return /^Bình luận/i.test(m.tieu||''); }
   // 4 mục con của tab Đăng tự động. Mục cũ chưa có `nen` là bài Facebook cá nhân (bảng của học viên đẩy trước 04/12).
   var NEN=[
-    {k:'fb',ten:'📘 FB cá nhân',noi:'Facebook',mo:'Bài ở tab Bài hôm nay. Bấm ✓ Duyệt hoặc ✗ Bỏ ở từng bài; Claude chỉ đăng bài Đã duyệt, kèm ảnh/video bạn tải lên ở tab Bài hôm nay. Trang cá nhân không hẹn giờ được nên Claude đăng theo đợt, tối đa 3 bài một đợt.'},
+    {k:'fb',ten:'📘 FB cá nhân',noi:'Facebook',mo:'Claude chỉ đăng bài bạn đã chọn, kèm ảnh/video bạn tải lên ở tab Bài hôm nay. Trang cá nhân không hẹn giờ được nên Claude đăng theo đợt, tối đa 3 bài một đợt.'},
     {k:'fanpage',ten:'🏳️ Fanpage',noi:'Fanpage',mo:'Claude hẹn giờ bài trên Fanpage bằng Meta Business Suite (Lên lịch), cả lô một lần. Bài lấy từ bài hôm nay hoặc đăng lại bài trang cá nhân đã chạy tốt, theo cài đặt dưới đây.'},
     {k:'tiktok',ten:'🎵 TikTok',noi:'TikTok',mo:'Claude đăng lại Reel đã lên Facebook sang TikTok: kiểm tra video đã có trên TikTok chưa, tải video, viết mô tả và hashtag riêng cho TikTok, rồi hẹn giờ trong TikTok Studio.'},
     {k:'youtube',ten:'▶️ YouTube',noi:'YouTube',mo:'Claude đăng lại Reel đã lên Facebook sang YouTube Shorts: kiểm tra trùng, tải video, viết tiêu đề hấp dẫn, mô tả chuẩn tìm kiếm, hashtag, chọn ảnh bìa, rồi hẹn giờ trong YouTube Studio. Video dài trên 3 phút không đăng Shorts, để riêng chờ dựng thành video ngang.'}
@@ -933,21 +1000,32 @@
   function renderDuyet(bl){ return function(root, D){
     if(!bl){
       var tat=(D.muc||[]).filter(function(m){ return !laBL(m); }), bar=el('div','kvseg');
-      NEN.forEach(function(n){ var dem=tat.filter(function(m){ return nenCua(m)===n.k&&m.loai==='bang'; }).reduce(function(s,m){ return s+(m.hang||[]).filter(function(r){ return /Chờ duyệt/i.test(txt(r.tt)||''); }).length; },0);
+      var hd=D.hang_doi||[];
+      var cuaNen=function(k){ return hd.filter(function(x){ return (x.nen||['fb']).indexOf(k)>=0; }).sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); }); };
+      var daDang=function(x){ return /Đã đăng/i.test(txt(x.tt)||''); };
+      var choDuyet=function(ms){ return ms.filter(function(m){ return m.loai==='bang'; }).reduce(function(s,m){ return s+(m.hang||[]).filter(function(r){ return /Chờ duyệt/i.test(txt(r.tt)||''); }).length; },0); };
+      NEN.forEach(function(n){ var dem=cuaNen(n.k).filter(function(x){ return !daDang(x); }).length;
         var b=el('button',n.k===nenCur?'on':'',esc(n.ten)+(dem?' <span class="kvb warn">'+dem+'</span>':'')); b.type='button'; b.onclick=function(){ nenCur=n.k; if(CTX.go) CTX.go('duyet-dang'); }; bar.appendChild(b); });
       root.appendChild(bar);
       var n=NEN.filter(function(x){ return x.k===nenCur; })[0]||NEN[0], mn=tat.filter(function(m){ return nenCua(m)===n.k; });
-      root.appendChild(el('p','kvmo',esc(n.mo)));
-      caiDatDang(root, D, n);
-      if(!mn.length){ root.appendChild(el('div','kvcard kvempty','<b>Chưa có bài '+esc(n.noi)+' nào.</b><br>'+(n.k==='fb'?'Trong Claude, chạy lệnh <code>/hieukenh-5-dang-va-tuong-tac</code>.':'Bật ở ô cài đặt trên, rồi trong Claude chạy <code>/hieukenh-5-dang-va-tuong-tac '+esc(n.noi)+'</code>.'))); return; }
-      renderBang(root, {phu:n.k==='fb'?D.phu:'', chips:n.k==='fb'?D.chips:[], muc:mn}, {duyet:true, tab:'duyet-dang', noiDang:n.noi});
+      var cd=(D.cai_dat_dang||{})[n.k]||{}, ds=cuaNen(n.k), cho=ds.filter(function(x){ return !daDang(x); }), xong=ds.filter(daDang);
+      root.appendChild(el('h2','','Bài mình chọn đăng '+esc(n.noi)+(cho.length?' ('+cho.length+')':'')));
+      if(cho.length&&!cd.bat) root.appendChild(el('div','kvcard','<b style="color:#B45309">⚠️ Tự đăng '+esc(n.noi)+' đang tắt.</b> Mở ô Cài đặt bên dưới và bật, Claude mới đăng.'));
+      cho.forEach(function(x){ root.appendChild(theHangDoi(x,n)); });
+      if(cho.length) root.appendChild(el('p','kvmo','Trong Claude chạy <code>/hieukenh-5-dang-va-tuong-tac</code> để đăng các bài này.'));
+      else { var em=el('div','kvcard kvempty','<b>Chưa chọn bài nào.</b><br>Vào <b>Bài hôm nay</b>, bấm <b>🤖 Đăng tự động bài này</b> ở bài muốn đăng.<br><button type="button" class="hnbtn" style="margin-top:8px">Đến Bài hôm nay ›</button>'); em.querySelector('button').onclick=function(){ toiTab('hom-nay'); }; root.appendChild(em); }
+      if(xong.length){ var dx=el('details','kvhelp','<summary>Đã đăng ('+xong.length+') ▾</summary>'); xong.slice(-20).reverse().forEach(function(x){ dx.appendChild(theHangDoi(x,n)); }); root.appendChild(dx); }
+      var caiD=el('details','kvhelp','<summary>⚙️ Cài đặt đăng '+esc(n.noi)+': '+(cd.bat?'đang bật':'đang tắt')+' ▾</summary><p class="kvmo">'+esc(n.mo)+'</p>'); if(!cd.bat) caiD.open=true; root.appendChild(caiD);
+      caiDatDang(caiD, D, n);
+      if(mn.length){ var so=choDuyet(mn), cu=el('details','kvhelp','<summary>Bảng Claude soạn và số liệu'+(so?' ('+so+' dòng chờ duyệt)':'')+' ▾</summary>'); root.appendChild(cu);
+        renderBang(cu, {phu:n.k==='fb'?D.phu:'', chips:n.k==='fb'?D.chips:[], muc:mn}, {duyet:true, tab:'duyet-dang', noiDang:n.noi}); }
       return;
     }
     var muc=(D.muc||[]).filter(function(m){ return bl?laBL(m):!laBL(m); });
     if(bl){ muc=muc.map(function(m){ var t=String(m.tieu||'').replace(/^Bình luận\s*:?\s*/i,''); return Object.assign({},m,{tieu:t.charAt(0).toUpperCase()+t.slice(1),goc:m.tieu}); }); }
+    if(bl){ caiBaiBL(root, D); caiDatBL(root, D); }
     if(!muc.length){ root.appendChild(el('div','kvcard kvempty',bl?'<b>Chưa có bình luận nào cần trả lời.</b><br>Trong Claude, chạy lệnh <code>/hieukenh-7-binh-luan</code>.':'<b>Chưa có bài nào chờ duyệt.</b><br>Trong Claude, chạy lệnh <code>/hieukenh-5-dang-va-tuong-tac</code>.')); return; }
     root.appendChild(el('p','kvmo',bl?'Claude soạn sẵn mỗi người một câu. Bấm ✓ Duyệt, ✗ Bỏ hoặc ✏️ Sửa ở từng dòng; Claude chỉ đăng dòng Đã duyệt.':'Bấm ✓ Duyệt hoặc ✗ Bỏ ở từng bài. Claude chỉ đăng bài Đã duyệt, kèm ảnh/video bạn tải lên ở tab Bài hôm nay.'));
-    if(bl) caiDatBL(root, D);
     renderBang(root, {phu:bl?'':D.phu, chips:bl?[]:D.chips, muc:muc}, {duyet:true, tab:bl?'binh-luan':'duyet-dang'}); }; }
   // Cài đặt trả lời bình luận (Quỳnh 03/12): tự trả lời không cần duyệt trong khung giờ, và có gửi thông tin sản phẩm khi trả lời không.
   // Lệnh 7 đọc duyet-dang.cai_dat_bl. Nhóm nhạy cảm (buồn, y tế, khiếu nại, tiền) vẫn luôn để học viên tự trả lời.
@@ -967,7 +1045,7 @@
       [['hoi','Chỉ người hỏi mua, xin link'],['tu_khoa','Bài có từ khoá mồi (vd bài xây kênh "comment KÊNH"): gửi cho mọi người gõ đúng từ khoá, người khác chỉ người hỏi'],['tat','Không gửi, chỉ trả lời cảm ơn']].map(function(o){ return '<label style="display:block;margin:3px 0"><input type="radio" name="blsp" value="'+o[0]+'"'+((cd.gui_sp||'hoi')===o[0]?' checked':'')+'> '+o[1]+'</label>'; }).join('')+
       '<div class="kvmo" style="margin:8px 0 0">Bình luận buồn, hỏi sức khoẻ, khiếu nại, hỏi chuyển khoản: Claude luôn để bạn tự trả lời. Lịch tự cập nhật chạy khi máy tính bật và đang mở app Claude; đổi chu kỳ xong, gõ <code>/hieukenh-7-binh-luan đặt lịch</code> một lần để Claude cài lại lịch.</div><button type="button" class="hnbtn" style="margin-top:8px">Lưu cài đặt</button> <span class="kvmo bls" style="display:inline"></span>';
     c.querySelector('.hnbtn').onclick=function(){ var bt=this, td=c.querySelector('input[name=bltd]:checked').value==='tu', moi={tu_dong:td,khung:c.querySelector('.blk').value.trim(),gui_sp:c.querySelector('input[name=blsp]:checked').value,chu_ky:c.querySelector('.blck').value,ngay:isoL(new Date())}; var m=c.querySelector('.bls'); m.textContent='Đang lưu...'; bt.disabled=true;
-      capNhatDuyet(function(data){ var cu=data.cai_dat_bl||{}; moi.lan_cuoi=cu.lan_cuoi||''; moi.lan_toi=cu.lan_toi||''; data.cai_dat_bl=moi; }, function(err){ bt.disabled=false; if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } cd=moi; D.cai_dat_bl=moi; var t=new Date(); tomTat(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)); }); };
+      capNhatDuyet(function(data){ var cu=data.cai_dat_bl||{}; moi.lan_cuoi=cu.lan_cuoi||''; moi.lan_toi=cu.lan_toi||''; if(cu.pham_vi) moi.pham_vi=cu.pham_vi; if(cu.bai_chon) moi.bai_chon=cu.bai_chon; data.cai_dat_bl=moi; }, function(err){ bt.disabled=false; if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } cd=moi; D.cai_dat_bl=moi; var t=new Date(); tomTat(('0'+t.getHours()).slice(-2)+':'+('0'+t.getMinutes()).slice(-2)); }); };
     }
     if(D.cai_dat_bl) tomTat(); else form();
     root.appendChild(c); }
@@ -1169,8 +1247,8 @@
     'lich':[['.kvgvl','Giờ vàng','Đăng đúng các giờ này thì bài được nhiều người xem hơn. Mỗi tuần chỉnh lại theo số liệu thật của bạn.'],['.kvpr','Bạn đang ở tuần mấy','Thanh này cho biết bạn đang ở tuần nào trong 13 tuần và chặng nào.'],['.kvsobai','.kvmix','Số bài mỗi ngày','Chọn số bài vừa sức bạn làm đều mỗi ngày. Lịch tự thêm hoặc bớt khung giờ.'],['.kvdchips','.kvgrid','Chọn ngày','Bấm ngày để xem các bài cần đăng ngày đó, xếp theo giờ.'],['.kvday .kvcell[data-r]','.kvgrid .kvcell[data-r]','Mỗi thẻ là một bài','Bấm thẻ để xem câu mở, bố cục và 5 bản viết sẵn. Ưng bản nào bấm "Chọn bài này".'],['.kvmix','Tỷ lệ loại bài','Thanh màu này cho biết tuần này đăng bao nhiêu phần bài kiến thức, chuyện, bình luận, bán hàng.']],
     'hom-nay':[['.kvh1','Hôm nay bạn làm được mấy bài','Thanh này tự tính theo các bài bạn đã tick "Đã đăng".'],['.hngio','.kvcard','Mỗi khung là một bài','Giờ to bên trái là giờ nên đăng. Mở bài theo đúng giờ.'],['.hncp','.hnbtn','Sao chép bài','Bấm đây, rồi dán lên Facebook và đăng. Không phải gõ lại gì.'],['.hntep','Bình luận ghim','Đăng bài xong, dán bình luận này ngay dưới bài.'],['~summary|công thức','Học công thức','Mở ra nếu muốn biết vì sao bài mẫu này viral để học cách viết.']],
     'bo-link':[['.kvcard','h2','Link sản phẩm','Mỗi chủ đề có sẵn câu mời kèm link.'],['.hnbtn','.kvx','Chép câu mời','Bấm chép rồi dán vào bình luận đầu tiên dưới bài của bạn.']],
-    'duyet-dang':[['.kvseg','.kvcard','Tổng quan','Cho biết bao nhiêu bài chờ duyệt, bao nhiêu đã đăng.'],['.kvbl','Mỗi thẻ là một việc','Đọc bài hoặc bình luận chờ bạn duyệt.'],['.kvbl .hnbtn','.hnbtn','Bấm để duyệt','Duyệt thì Claude mới đăng, chưa duyệt thì không đăng gì cả.']],
-    'binh-luan':[['.kvbl','.kvcard','Câu trả lời soạn sẵn','Đọc câu trả lời Claude soạn cho từng người.'],['.kvbl .hnbtn','.hnbtn','Duyệt để gửi','Sửa nếu cần rồi bấm duyệt. Bình luận buồn hoặc khiếu nại Claude để bạn tự trả lời.']],
+    'duyet-dang':[['.kvseg','Chọn nơi đăng','Mỗi nút là một nơi đăng. Số màu vàng là bài đang chờ đăng.'],['~h2|chọn đăng','Bài bạn đã chọn','Chỉ những bài bạn bấm "Đăng tự động bài này" ở Bài hôm nay mới nằm ở đây.'],['~summary|Cài đặt','Bật tự đăng','Mở ra để bật hoặc tắt Claude đăng.']],
+    'binh-luan':[['~div|trả lời bình luận bài nào','Chọn bài để trả lời','Để "Tất cả bài", hoặc chọn "Chỉ bài mình chọn" rồi tick đúng bài muốn Claude trả lời.'],['~div|Cách Claude trả lời','Cách trả lời','Tự trả lời luôn hay chờ bạn duyệt, mấy giờ một lần: chỉnh ở đây.']],
     'tuan':[['.kvso','h2','So với tuần trước','Mũi tên xanh là tăng, đỏ là giảm. Chỉ cần biết tăng hay giảm.'],['.kvdn','.kvcard','Các mục của báo cáo','Bấm tên mục hoặc vuốt ngang để xem từng phần.'],['.kvdnx','.kvcard','Xem tiếp từng mục','Dạng bài và giờ nào thắng thì tuần sau làm nhiều hơn.']],
     'cong-cu':[['#kit details summary','h2','Bấm để mở','Bấm vào công cụ bạn cần, làm theo hướng dẫn tải và cài. Không cần cài hết.']]};
   function kvTour(key, steps, onDone){
