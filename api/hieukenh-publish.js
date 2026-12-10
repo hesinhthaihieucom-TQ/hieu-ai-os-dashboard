@@ -85,6 +85,14 @@ async function checkAccess(user) {
   return { ok: false, ref };
 }
 
+// Mã cập nhật bộ kit (Quỳnh 10/12: bộ kit tự cập nhật, học viên khỏi tải lại). Suy từ user.id bằng HMAC nên không
+// phải thêm cột trong CSDL. Mã chỉ dùng để tải bộ kit; api/hieukenh-media.js vẫn kiểm lại quyền mua mỗi lần.
+function maKit(userId) {
+  const k = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!k) return '';
+  return userId + '.' + require('crypto').createHmac('sha256', k).update('kit-cap-nhat:' + userId).digest('hex').slice(0, 32);
+}
+
 const handler = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.status(405).json({ error: 'Chỉ nhận POST.' }); return; }
@@ -172,11 +180,12 @@ const handler = async (req, res) => {
   const up = await supabaseAdmin('hieukenh_pages?on_conflict=user_id,page_key', { method: 'POST', body: JSON.stringify(rows), prefer: 'resolution=merge-duplicates,return=minimal' });
   if (!up.ok) { res.status(500).json({ error: 'Không lưu được bảng lên máy chủ. Thử lại giúp mình.' }); return; }
 
-  res.status(200).json({ ok: true, slug: site.slug, url: SITE_ORIGIN + site.slug + '/', saved: keys });
+  res.status(200).json({ ok: true, slug: site.slug, url: SITE_ORIGIN + site.slug + '/', saved: keys, ma_cap_nhat: maKit(user.id) });
 };
 module.exports = handler;
 // dùng chung cho api/hieukenh-media.js (tải ảnh/video bài đăng), để quyền đọc ghi file khớp đúng quyền đẩy bảng
 module.exports.checkAccess = checkAccess;
+module.exports.maKit = maKit;
 module.exports.KIT_PRICE = KIT_PRICE;
 module.exports.KIT_AMOUNTS = KIT_AMOUNTS;
 module.exports.PAYMENT_BANK = PAYMENT_BANK;

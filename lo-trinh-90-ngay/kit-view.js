@@ -1159,7 +1159,7 @@
     (function(){ var url=CTX.kitUrl; if(!url||!(CTX.pages&&CTX.pages['ho-so'])) return;
       var CAU_CN='Cập nhật bộ kit giúp mình: lấy file Hieu_de_Xay_Kenh.zip mới nhất trong thư mục Tải xuống, giải nén ra một thư mục tạm, rồi chạy cong-cu/cap_nhat.py trong bộ mới đó để cập nhật thư mục đang mở. Giữ nguyên hồ sơ, sổ, lịch và link của mình.';
       var c=el('div','kvcard'); c.style.cssText='padding:14px 16px;margin:0 0 12px';
-      c.innerHTML='<h3 style="margin:0 0 4px">🔄 Cập nhật bộ kit</h3><p style="margin:0 0 10px;font-size:16px">Bấm nút, rồi mở Claude (đúng thư mục bộ kit đang dùng), <b>dán và Enter</b>. Hồ sơ của bạn giữ nguyên.</p><button type="button" class="hnbtn">⬇️ Tải bản mới và chép câu lệnh</button><div class="kvmo cnm" style="margin:8px 0 0"></div>';
+      c.innerHTML='<h3 style="margin:0 0 4px">🔄 Cập nhật bộ kit</h3><p style="margin:0 0 10px;font-size:16px">Bấm nút, rồi mở Claude (đúng thư mục bộ kit đang dùng), <b>dán và Enter</b>. Làm một lần này thôi, từ sau bộ kit tự cập nhật. Hồ sơ của bạn giữ nguyên.</p><button type="button" class="hnbtn">⬇️ Tải bản mới và chép câu lệnh</button><div class="kvmo cnm" style="margin:8px 0 0"></div>';
       var an=el('span'); an.textContent=CAU_CN;
       c.querySelector('button').onclick=function(){ var m=c.querySelector('.cnm'); copyBtn(this, CAU_CN, an);
         var a=document.createElement('a'); a.href=safeUrl(url); a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove();

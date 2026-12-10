@@ -4,9 +4,10 @@
 // (action 'get') để tải file về máy rồi mới đăng tự động bằng Chrome, nên không cần chép file tay.
 // Bucket riêng 'hieukenh-media', không public; path luôn bắt đầu bằng user.id nên chỉ chủ file (hoặc admin) lấy được.
 // Bucket tự tạo ở lần tải đầu (service role gọi Storage API), không bắt chị Quỳnh chạy thêm SQL.
+const crypto = require('crypto');
 const { requireUser } = require('./_lib/auth');
 const { supabaseAdmin, SUPABASE_URL } = require('./_lib/supabase-admin');
-const { checkAccess } = require('./hieukenh-publish');
+const { checkAccess, maKit } = require('./hieukenh-publish');
 
 const BUCKET = 'hieukenh-media';
 const KIT_PATH = 'kit/Hieu_de_Xay_Kenh.zip';
@@ -30,16 +31,36 @@ async function isAdmin(userId) {
   return !!(rows[0] && rows[0].role === 'admin');
 }
 
+// Bộ kit trên máy học viên gọi bằng mã cập nhật (không có phiên đăng nhập): trả số bản đang có và link tải 10 phút.
+async function kiemBanMoi(ma, res, key) {
+  const m = /^([0-9a-f-]{36})\.[0-9a-f]{32}$/.exec(String(ma || ''));
+  const dung = m ? maKit(m[1]) : '';
+  if (!dung || dung.length !== ma.length || !crypto.timingSafeEqual(Buffer.from(dung), Buffer.from(ma))) { res.status(401).json({ error: 'Mã cập nhật không đúng.' }); return; }
+  const u = await fetch(`${SUPABASE_URL}/auth/v1/admin/users/${m[1]}`, { headers: hdr(key) });
+  const user = u.ok ? await u.json() : null;
+  if (!user || !user.id || !(await checkAccess(user)).ok) { res.status(403).json({ error: 'Tài khoản chưa mở bộ kit.' }); return; }
+  const ls = await fetch(`${SUPABASE_URL}/storage/v1/object/list/${BUCKET}`, { method: 'POST', headers: hdr(key), body: JSON.stringify({ prefix: 'kit', search: 'Hieu_de_Xay_Kenh.zip' }) });
+  const f = (ls.ok ? await ls.json() : []).find(x => x.name === 'Hieu_de_Xay_Kenh.zip');
+  const s = await fetch(`${SUPABASE_URL}/storage/v1/object/sign/${BUCKET}/${KIT_PATH}`, { method: 'POST', headers: hdr(key), body: JSON.stringify({ expiresIn: 600 }) });
+  const d = s.ok ? await s.json() : {};
+  if (!f || !d.signedURL) { res.status(500).json({ error: 'Chưa lấy được bộ kit.' }); return; }
+  res.status(200).json({ ban: String(f.updated_at || ''), url: `${SUPABASE_URL}/storage/v1${d.signedURL}` });
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.status(405).json({ error: 'Chỉ nhận POST.' }); return; }
-  const user = await requireUser(req);
-  if (!user) { res.status(401).json({ error: 'Bạn cần đăng nhập trang lộ trình trước.' }); return; }
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) { res.status(500).json({ error: 'Máy chủ chưa cấu hình khoá lưu trữ.' }); return; }
   let body = req.body;
   if (typeof body === 'string') { try { body = JSON.parse(body); } catch (e) { body = null; } }
   body = body || {};
+  if (body.action === 'kit_check') {
+    try { await kiemBanMoi(body.ma, res, key); } catch (e) { res.status(500).json({ error: 'Có lỗi xảy ra, thử lại giúp mình.' }); }
+    return;
+  }
+  const user = await requireUser(req);
+  if (!user) { res.status(401).json({ error: 'Bạn cần đăng nhập trang lộ trình trước.' }); return; }
   try {
     // Chị Quỳnh tải file zip bộ kit lên 1 chỗ cố định, trang Bắt đầu của học viên lấy link tải từ đây (api/lo-trinh-content.js).
     // Tải lại là ghi đè, học viên luôn nhận bản mới nhất mà không phải gửi lại link Zalo.
@@ -52,6 +73,11 @@ module.exports = async (req, res) => {
       if (!r.ok) { res.status(500).json({ error: 'Chưa tạo được link tải lên.' }); return; }
       const d = await r.json();
       res.status(200).json({ uploadUrl: `${SUPABASE_URL}/storage/v1${d.url}`, path: kp });
+      return;
+    }
+    if (body.action === 'kit_ma') {
+      if (!(await checkAccess(user)).ok) { res.status(403).json({ error: 'Tài khoản chưa mở bộ kit.' }); return; }
+      res.status(200).json({ ma: maKit(user.id) });
       return;
     }
     if (body.action === 'sign') {
