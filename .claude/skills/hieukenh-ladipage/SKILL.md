@@ -81,6 +81,7 @@ Sai tên sản phẩm là lỗi hay gặp: bộ kit + app học KHÔNG phải "k
 - **Trang Lộ trình luôn có nhận diện HIỂU + Tú Quỳnh**: dải "HỆ SINH THÁI HIỂU · Tú Quỳnh" đầu trang và chân trang đen-cam có Zalo, Facebook, TikTok, Email (cả bản xem thử). Làm trang mới cho hệ sinh thái thì giữ đủ hai khối này.
 
 ## 9. Thumbnail và dòng xem trước khi gửi link (Quỳnh chốt 05/12)
+Công thức đầy đủ và script vẽ nằm ở skill `lam-thumbnail`: làm thumbnail thì dùng skill đó.
 Mỗi ladipage phải có thumbnail riêng cho trang đó (đừng dùng lại ảnh của trang khác: từng gửi nhầm ảnh quảng cáo buổi Zoom).
 - **KHÔNG HIỆN GIÁ** ở thumbnail, `og:description` và `meta description` (không "ưu đãi 1.990k", không giá gốc). Giá chỉ hiện trong khối giá, khi khách đã mở trang.
 - **Tiêu đề thumbnail = lợi ích khách nhận được**, ngắn, đọc được trong 2 giây trên điện thoại (ví dụ "Mỗi sáng mở máy là có sẵn bài viral để đăng"). Không dùng câu hỏi than thở hay câu chung chung ("AI viết bài giúp bạn"): Quỳnh đã chê "chán", "rất tệ".
