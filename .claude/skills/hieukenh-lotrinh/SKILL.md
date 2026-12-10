@@ -80,3 +80,6 @@ og:title/description nói **lợi ích cho học viên**, không giá, không "�
 
 ## 8. Nhắc việc ngoài code (nói 1 lần, ngắn)
 Khoá push thông báo cần VAPID keys + RESEND trên Vercel và thử trên điện thoại thật; file schema đổi thì Quỳnh phải chạy lại; trang mới học viên mua Hiểu Kênh được đồng bộ từ bộ kit (`CAP_NHAT_TU_BO_KIT.sh` + zip), Claude tự chạy, không bảo Quỳnh chạy.
+
+## Tên app trên điện thoại (Quỳnh chốt 10/12)
+Trang lộ trình của học viên khi thêm vào màn hình chính LUÔN tên là **Hiểu Kênh**, không kèm đuôi hay tên học viên. Giữ đúng ở cả 3 chỗ: `<title>`, `apple-mobile-web-app-title`, `name` và `short_name` trong `manifest.json`. Câu mô tả dài chỉ đặt ở `og:title`, `og:description`.
