@@ -1144,6 +1144,16 @@
   }
 
   function renderBatDau(root){
+    // Đặt kỳ vọng ngay từ đầu (Quỳnh 10/12): kênh lên hay không phụ thuộc học viên chủ động học kỹ năng và đăng đủ bài,
+    // không phụ thuộc người dạy. Bấm cam kết rồi thì thu gọn, mở lại đọc được.
+    (function(){ var K='kv-camket', da=''; try{ da=localStorage.getItem(K)||''; }catch(e){}
+      var ND='<p style="margin:0 0 10px;font-size:16px">Mình đưa đường đi, bài mẫu và công cụ. Kênh có viral hay không là do bạn <b>nghiêm túc, chủ động</b> và <b>đăng đủ bài</b>.</p>'+
+        '<ol style="margin:0;padding-left:20px;font-size:16px;line-height:1.7"><li><b>Chủ động học kỹ năng</b> được giao: quay video, làm ảnh, dựng video, nói trước máy, kể chuyện.</li><li><b>Đăng đủ bài theo lịch</b>, kể cả bài chưa ưng, kể cả lúc ít người xem.</li><li><b>Xem báo cáo mỗi tuần</b> rồi sửa theo số liệu thật của mình.</li></ol>';
+      var c=el('div'); function ve(){
+        if(da){ c.innerHTML='<details class="kvhelp"><summary>🤝 Bạn đã cam kết ngày '+esc(da)+' · xem lại ▾</summary><div style="margin-top:8px">'+ND+'</div></details>'; return; }
+        c.innerHTML='<div class="kvcard" style="padding:16px;margin:0 0 12px;border:2px solid #EA580C"><h3 style="margin:0 0 8px">🤝 Kênh lên hay không là ở bạn</h3>'+ND+'<button type="button" class="hnbtn" style="margin-top:12px">Mình hiểu và cam kết</button></div>';
+        c.querySelector('button').onclick=function(){ var d=new Date(); da=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear(); try{ localStorage.setItem(K,da); }catch(e){} ve(); }; }
+      ve(); root.appendChild(c); })();
     // Hành trình của bạn (Quỳnh 04/12 "làm hết"): 4 bước tự tick theo dữ liệu thật, bấm là nhảy tới mục tương ứng.
     (function(){ var P=CTX.pages||{}, daApp=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone;
       var steps=[['Cài app lên điện thoại',!!daApp||localStorage.getItem('kv-pwa-hint')==='1',null],['Chạy lệnh 1: phân tích kênh',!!P['ho-so'],'ho-so'],['Chạy lệnh 2: lập lịch đăng',!!P['lich'],'lich'],['Chạy lệnh 4: bài hôm nay',!!P['hom-nay'],'hom-nay']];
