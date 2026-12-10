@@ -35,4 +35,4 @@ python3 .claude/skills/lam-thumbnail/ve.py <cau-hinh.json> <thu-muc-trang>/img/t
 - Mỗi trang một ảnh riêng, không dùng lại ảnh trang khác (từng gửi nhầm ảnh quảng cáo buổi Zoom).
 - Đổi ảnh thì **đổi tên file** (`-v2`, `-v3`...), vì Facebook và Zalo giữ ảnh cũ theo địa chỉ.
 - Trong `<head>`: `og:image`, `og:image:width` 1200, `og:image:height` 630, `og:image:type`, `twitter:image`, `og:title` khớp ý tiêu đề.
-- Đẩy xong mở link ảnh trên tên miền thật xem đã lên chưa (Vercel mất khoảng 1 phút). Nhắc chị: link đã gửi cần thêm `?a=2` ở cuối hoặc quét lại bằng Sharing Debugger của Facebook.
+- Đẩy xong, kiểm ảnh ở địa chỉ Vercel trước (`hieu-ai-os-dashboard.vercel.app/<thư mục>/img/...`) cho đến khi ra 200, **rồi mới** mở link trên `hesinhthaihieu.com`. Mở sớm quá thì Cloudflare nhớ lỗi 404 suốt 1 tiếng (đã bị ngày 10/12), lúc đó phải đổi tên file. Nhắc chị: link đã gửi cần thêm `?a=2` ở cuối hoặc quét lại bằng Sharing Debugger của Facebook.
