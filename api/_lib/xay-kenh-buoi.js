@@ -5,11 +5,11 @@
 const BUOI = {
   brand: 'Hiểu Để Xây Kênh - Hệ Sinh Thái HIỂU',
   title: 'Xây kênh Facebook từ con số 0: tất tần tật trong 1 buổi tối',
-  dateLabel: '7/12',
+  dateLabel: 'thứ Năm 17/12',
   timeLabel: '19h30 tối',
-  startIso: '2026-12-07T19:30:00+07:00',
+  startIso: '2026-12-17T19:30:00+07:00',
   // Chỉ người đăng ký SAU mốc này mới được nhắc/gửi link (người đã trả phí cho buổi cũ không bị nhắc nhầm buổi mới).
-  registeredFromIso: '2026-12-01T00:00:00+07:00',
+  registeredFromIso: '2026-12-07T22:00:00+07:00',
   zoomUrl: 'https://us06web.zoom.us/j/83466191366?pwd=0q5qPIWtOBmjR6JXfcBbNk6VkvY1ZS.1',
   zaloGroup: 'https://zalo.me/g/iestml7pbiricqiyzmfa',
   docs: [
