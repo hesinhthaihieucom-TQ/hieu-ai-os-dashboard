@@ -84,12 +84,12 @@ const KIEU = [
     hoi: [['Tên các sản phẩm theo thứ tự xuất hiện?', 'Gõ luôn sau đường dẫn video.']],
     cho: CHO_NGAN, sua: ['Thẻ bảng sản phẩm hiện lâu quá', 'Đổi số mở đầu thành …'] },
 
-  { id: 'k-thechu', loc: ['sk','coach','quan'], nganh: 'Sức khỏe, mẹ và bé, phát triển bản thân, tâm linh', cmd: '/hieukenh-textvideo', name: 'Thẻ "nên / không nên" để lưu lại', img: 'bia-the-chu.jpg', vid: 'kieu-the-chu.mp4',
+  { id: 'k-thechu', loc: ['sk','coach','quan'], nganh: 'Sức khỏe, mẹ và bé, phát triển bản thân, tâm linh', cmd: '/hieukenh-textvideo', name: 'Video text trên video', img: 'bia-the-chu.jpg', vid: 'kieu-the-chu.mp4',
     lenh: '/hieukenh-textvideo thói quen giúp ngủ ngon',
-    look: 'Một thẻ danh sách 2 cột đứng yên trên nền cảnh mờ, chỉ có nhạc. Người xem dừng lại đọc và lưu.',
-    fit: 'Danh sách thói quen, đúng và sai, kéo lưu và bình luận từ khoá', notFit: 'Cần giảng giải dài',
+    look: 'Chữ đặt ngay trên một video nền, không cần nói, chỉ có nhạc. Người xem dừng lại đọc và lưu.',
+    fit: 'Mẹo, danh sách thói quen, thông điệp ngắn để lưu và bình luận từ khoá', notFit: 'Cần giảng giải dài',
     quayVideo: 'Không cần quay mình. Có clip nền thì quay cảnh bàn làm việc, quán, bếp; không có thì công cụ lấy trong kho.',
-    hoi: [['Chủ đề là gì, có clip nền không?', 'Trả lời chủ đề, đưa clip nền nếu có.'], ['Tên kênh, từ khoá bình luận, dài mấy giây?', 'Mặc định 8 giây.'], ['Duyệt bảng nội dung 2 cột', 'Sửa đến khi ưng rồi nói "dựng đi".']],
+    hoi: [['Chủ đề là gì, có video nền không?', 'Trả lời chủ đề, đưa video nền nếu có.'], ['Tên kênh, từ khoá bình luận, dài mấy giây?', 'Mặc định 8 giây.'], ['Duyệt nội dung chữ', 'Sửa đến khi ưng rồi nói "dựng đi".']],
     cho: 'Nhanh, khoảng 1 đến 2 phút', sua: ['Dài thành 12 giây', 'Đổi ý số 4 thành …', 'Đổi cảnh nền'] },
 
   { id: 'k-bds1', loc: ['bds'], nganh: 'Môi giới nhà đất, chủ đầu tư, dự án căn hộ, biệt thự', cmd: '/hieukenh-batdongsan1', name: 'Bất động sản: chữ nhiều tầng', img: 'bia-bds-1.jpg', vid: 'kieu-bds-1.mp4',

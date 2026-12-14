@@ -136,7 +136,7 @@ const MODULES = [
       goal: 'Xem video mẫu là biết video của mình hợp kiểu nào và gõ đúng lệnh.',
       why: 'Mỗi kiểu video một lệnh riêng. Chọn đúng ngay từ đầu thì đỡ phải sửa.',
       types: KIEU.map(theCua),
-      steps: ['Không có người nói: danh sách nên và không nên thì /hieukenh-textvideo, cảnh quay cần chữ thì /hieukenh kèm chủ đề.',
+      steps: ['Không có người nói: chữ đặt trên video để người xem đọc và lưu thì /hieukenh-textvideo, cảnh quay cần chữ thì /hieukenh kèm chủ đề.',
               'Bán hàng: khoá học, app có link thì /hieukenh-quangcao; mỹ phẩm thì /hieukenh-mypham1 hoặc /hieukenh-mypham2.',
               'Sức khỏe, món ăn: /hieukenh-suckhoe. Khoe cảnh làm dịch vụ làm đẹp: /hieukenh-dichvu.',
               'Dẫn đi xem nhà, dự án: /hieukenh-batdongsan1 hoặc /hieukenh-batdongsan2.',
