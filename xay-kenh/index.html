@@ -707,7 +707,7 @@ body{ font-size:16px; line-height:1.65; }
   // BUOI29 + mã riêng không dính tiền tố app nào nên webhook không tự kích hoạt gì, Quỳnh đối chiếu theo mã.
   var BANK = { code:'vietinbank', account:'199339288888', accountName:'LE TU QUYNH' };
   var AMOUNT = 79000, REG_KEY = 'xay_kenh_buoi_v1';
-  var ZALO_GROUP = 'https://zalo.me/g/iestml7pbiricqiyzmfa', pollT = null;
+  var ZALO_GROUP = 'https://zalo.me/g/1npxcsp9wlgbkv0kza70', pollT = null;
   function showPaid(name){
     clearInterval(pollT);
     var w = $('payWrap'); w.hidden = false; $('regWrap').hidden = true; w.innerHTML = '';
