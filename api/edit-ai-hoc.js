@@ -5,6 +5,7 @@ const crypto = require('crypto');
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 const { SUPABASE_URL } = require('./_lib/supabase-admin');
 const { MODULES } = require('./_lib/edit-ai-hoc-content');
+const { kichBan } = require('./_lib/edit-ai-hoc-kieu');
 const { duocCapTay } = require('./_lib/edit-ai-cap-tay');
 // Link tải công cụ đặt trong BIẾN MÔI TRƯỜNG Vercel EDITAI_KIT_URL (không để trong mã nguồn vì kho mã công khai — ai cũng đọc được; công cụ là sản phẩm trả phí).
 const KIT_URL = process.env.EDITAI_KIT_URL || '';
@@ -64,5 +65,7 @@ module.exports = async (req, res) => {
   const paid = await daTra(phone);
   res.setHeader('Cache-Control', 'no-store');
   if (!paid) { res.status(200).json({ ok: true, paid: false }); return; }
-  res.status(200).json({ ok: true, paid: true, modules: MODULES, kitUrl: await kitLink(), maCapNhat: maKit(phone), group: GROUP_URL });
+  // Chủ khoá thấy thêm kịch bản quay video hướng dẫn ở từng bài.
+  const modules = OWNER_PHONES.includes(phone) ? MODULES.map(m => ({ ...m, lessons: m.lessons.map(l => ({ ...l, quay: kichBan(l) })) })) : MODULES;
+  res.status(200).json({ ok: true, paid: true, modules, kitUrl: await kitLink(), maCapNhat: maKit(phone), group: GROUP_URL });
 };

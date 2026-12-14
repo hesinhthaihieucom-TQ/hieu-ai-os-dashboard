@@ -18,25 +18,6 @@
   }
   const flat = () => data.modules.flatMap(m => m.lessons.map(l => Object.assign({ mod:m }, l)));
 
-  // Biểu tượng nét mảnh cho 7 module (màu theo chữ vàng của app)
-  const ICON = {
-    m1:'<path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/>',
-    m2:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',
-    m3:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 18M8 15.5L20 6"/>',
-    m4:'<path d="M4 20l4-1 11-11a2.1 2.1 0 00-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/>',
-    m5:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/>',
-    m6:'<path d="M5 12l4 4L19 7"/><rect x="3" y="3" width="18" height="18" rx="3"/>',
-    m7:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
-    m8:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>'
-  };
-  function svgIcon(id, size){
-    const w = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    w.setAttribute('viewBox', '0 0 24 24'); w.setAttribute('width', size || 20); w.setAttribute('height', size || 20);
-    w.setAttribute('fill', 'none'); w.setAttribute('stroke', 'currentColor'); w.setAttribute('stroke-width', '1.6');
-    w.setAttribute('stroke-linecap', 'round'); w.setAttribute('stroke-linejoin', 'round'); w.setAttribute('class', 'ico');
-    w.innerHTML = ICON[id] || ICON.m1; return w;
-  }
-
   function showMsg(t){ const m = $('msg'); m.textContent = t; m.hidden = false; }
 
   async function enter(p){
@@ -49,36 +30,9 @@
       phone = p; data = d; lsSet(LS_PHONE, p);
       try { prog = Object.assign({ done:{}, checks:{}, last:'' }, JSON.parse(lsGet(progKey()) || '{}')); } catch(e){}
       $('login').hidden = true; $('app').hidden = false;
-      buildMenu(); openLesson(prog.last || '');
+      updateProgress(); route();
     } catch(e){ showMsg('Không kết nối được. Bạn kiểm tra mạng rồi thử lại.'); }
     finally { $('go').disabled = false; $('go').textContent = 'Vào học →'; }
-  }
-
-  function updateProgress(){
-    const all = flat(), n = all.filter(l => prog.done[l.id]).length, pct = all.length ? Math.round(n / all.length * 100) : 0;
-    $('barfill').style.width = pct + '%'; $('progtxt').textContent = pct + '%';
-    document.querySelectorAll('#menu a.les').forEach(a => a.classList.toggle('done', !!prog.done[a.dataset.id]));
-    document.querySelectorAll('#menu a.les .dot').forEach(d => { d.textContent = prog.done[d.parentNode.dataset.id] ? '✓' : ''; });
-  }
-
-  function buildMenu(){
-    const menu = $('menu'); menu.textContent = '';
-    const tog = el('button', { class:'ghost mnu-toggle', type:'button', text:'📚 Danh sách bài' });
-    tog.onclick = () => menu.classList.toggle('collapsed');
-    const inner = el('div', { id:'menuinner' });
-    data.modules.forEach((m, i) => {
-      const d = el('details'); if (i === 0) d.open = true; d.dataset.mod = m.id;
-      d.appendChild(el('summary', {}, [ svgIcon(m.id, 20), el('span', { class:'sumtxt' }, [ document.createTextNode('Module ' + (i+1) + ': ' + m.title), el('small', { text: m.desc }) ]) ]));
-      m.lessons.forEach(l => {
-        const a = el('a', { class:'les', href:'#'+l.id }, [ el('span', { class:'dot' }), document.createTextNode(l.title) ]);
-        a.dataset.id = l.id; a.onclick = ev => { ev.preventDefault(); openLesson(l.id); if (window.innerWidth <= 820) menu.classList.add('collapsed'); };
-        d.appendChild(a);
-      });
-      inner.appendChild(d);
-    });
-    menu.appendChild(tog); menu.appendChild(inner);
-    if (window.innerWidth <= 820) menu.classList.add('collapsed');
-    updateProgress();
   }
 
   // Đổi link video (YouTube / Vimeo / Google Drive) thành link nhúng; link lạ hoặc để trống → không nhúng.
@@ -97,16 +51,6 @@
     if (!src) return null;   // chưa có video thì KHÔNG hiện khung (Quỳnh 11/18: bỏ khung trống); gắn link vào content là khung tự hiện
     const f = el('iframe', { src:src, title:'Video bài: ' + l.title, loading:'lazy', allow:'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen', allowfullscreen:'' });
     return el('div', { class:'video' }, [ f ]);
-  }
-
-  // Khung "Bắt đầu nhanh trong 10 phút": 5 bước nhìn là hiểu, bấm vào để xem bài chi tiết (Quỳnh 11/18: hướng dẫn đang khó quá)
-  function quickStart(){
-    const steps = [ ['🖥️', 'Cài Claude TRÊN MÁY TÍNH và mua gói Pro', 'claude.com/download (bản máy tính, không phải điện thoại), đăng nhập, gói Pro khoảng 20 USD/tháng'], ['🌐', 'Cài Claude vào Chrome', 'Chrome Web Store, bấm Add to Chrome'], ['📦', 'Tải và giải nén công cụ', 'Nút "Tải công cụ" ngay bên dưới'],
-                    ['💬', 'Mở công cụ trong Claude, dán 1 câu để cài hết', 'Claude tự cài mọi thứ còn lại, bạn chỉ bấm Cho phép'], ['🎬', 'Gõ /hieukenh kèm đường dẫn video', 'Công cụ tự chọn cách dựng đúng cho bạn'] ];
-    const list = el('ol', { class:'qs-list' });
-    steps.forEach((s, i) => list.appendChild(el('li', {}, [ el('span', { class:'qs-ico', text:s[0] }), el('div', {}, [ el('b', { text:(i+1) + '. ' + s[1] }), el('div', { class:'meta', text:s[2] }) ]) ])));
-    const b = el('button', { class:'btn qs-btn', type:'button', text:'Xem hướng dẫn chi tiết từng bước →' }); b.onclick = () => openLesson('m1-1');
-    return el('div', { class:'box qs' }, [ el('h3', { text:'⚡ Cài đặt nhanh: 5 bước' }), list, b ]);
   }
 
   // Dải hình các bước (mỗi bài có `flow`: 3-4 ô biểu tượng nối nhau) — nhìn là hiểu, đỡ phải đọc chữ (Quỳnh 11/21)
@@ -137,35 +81,7 @@
       catch(e){ const r = document.createRange(); r.selectNodeContents(pre); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Bấm Ctrl+C / Cmd+C để chép'; }
       setTimeout(() => { b.textContent = '📋 Sao chép'; }, 2500);
     };
-    return el('div', { class:'box' }, [ el('h3', { text:'📋 ' + c.label }), pre, b ]);
-  }
-
-  // Thẻ các kiểu video (bài "Chọn kiểu video"): ảnh mẫu thật + trông thế nào + hợp/không hợp + lệnh có nút sao chép
-  function typeCards(types){
-    const grid = el('div', { class:'types' });
-    types.forEach(t => {
-      // Có video mẫu thật thì phát video (ảnh làm bìa, chỉ tải khi bấm); không có thì ảnh; không có cả hai thì ô trống
-      const pic = t.vid
-        ? el('video', { class:'ty-img ty-vid', src:'video/' + t.vid + '?v=3', poster: t.img ? 'img/' + t.img + '?v=3' : '', controls:'', playsinline:'', preload:'none', 'aria-label':'Video mẫu: ' + t.name })
-        : t.img
-          ? el('img', { class:'ty-img', src:'img/' + t.img + '?v=1', alt:'Ảnh mẫu: ' + t.name, loading:'lazy' })
-          : el('div', { class:'ty-img ty-empty', text:'Chưa có video mẫu' });
-      // phát video này thì dừng video khác đang phát
-      if (t.vid) pic.addEventListener('play', () => document.querySelectorAll('video.ty-vid').forEach(v => { if (v !== pic) v.pause(); }));
-      const media = el('div', { class:'ty-media' }, [ pic ].concat(t.vidNote ? [ el('div', { class:'ty-vnote', text:t.vidNote }) ] : []));
-      const cmd = el('button', { class:'ty-cmd', type:'button', title:'Bấm để sao chép lệnh', text:t.cmd + '  📋' });
-      cmd.onclick = async () => {
-        try { await navigator.clipboard.writeText(t.cmd); cmd.textContent = '✓ Đã chép ' + t.cmd; } catch(e){ cmd.textContent = t.cmd; }
-        setTimeout(() => { cmd.textContent = t.cmd + '  📋'; }, 2000);
-      };
-      grid.appendChild(el('div', { class:'ty' }, [ media, el('div', { class:'ty-body' }, [
-        el('h4', { text:t.name }), cmd,
-        el('p', { class:'ty-look', text:t.look }),
-        el('div', { class:'ty-fit' }, [ el('b', { text:'Hợp với: ' }), document.createTextNode(t.fit) ]),
-        el('div', { class:'ty-no' }, [ el('b', { text:'Không hợp: ' }), document.createTextNode(t.notFit) ])
-      ]) ]));
-    });
-    return el('div', { class:'box' }, [ el('h3', { text:'🖼️ Các kiểu video của công cụ' }), grid ]);
+    return el('div', { class:'box copybox' }, [ el('h3', { text:'📋 ' + c.label }), pre, b ]);
   }
 
   // Cập nhật một chạm + bật tự cập nhật (Quỳnh 10/12): một nút vừa tải bản mới vừa chép câu lệnh kèm mã riêng.
@@ -194,77 +110,186 @@
     return box;
   }
 
-  function openLesson(id){
-    const all = flat(); const i = all.findIndex(l => l.id === id);
-    const main = $('main'); main.textContent = '';
-    if (i < 0) {   // màn chào: chưa chọn bài thì gợi ý bài kế tiếp chưa học
-      const next = all.find(l => !prog.done[l.id]) || all[0];
-      main.appendChild(el('div', { class:'welcome' }, [
-        el('div', { class:'crumb', text:'Chào mừng bạn' }), el('h2', { text:'Làm chủ edit video bằng AI, từng bước một' }),
-        el('div', { class:'teacher' }, [ el('img', { src:'img/nguoi-day.jpg', alt:'Lê Tú Quỳnh', width:'72', height:'72' }), el('div', {}, [ el('b', { text:'Lê Tú Quỳnh' }), el('div', { class:'meta', text:'Người sáng lập Hệ Sinh Thái HIỂU · đồng hành cùng bạn trong khoá này' }), el('p', { text:'Mình sẽ cầm tay chỉ việc để bạn tự dựng được video bằng AI. Làm theo từng bước, chỗ nào vướng cứ nhắn mình trong nhóm Zalo lớp.' }) ]) ]),
-        el('p', { class:'meta', text:data.modules.length + ' module · ' + all.length + ' bài ngắn. Làm theo thứ tự, mỗi bài có các bước cụ thể và danh sách tự kiểm tra.' }),
-        quickStart(),
-        kitBox(),
-        (() => { const b = el('button', { class:'btn', type:'button', text:'Bắt đầu: ' + next.title + ' →' }); b.onclick = () => openLesson(next.id); return b; })()
-      ]));
-      document.querySelectorAll('#menu a.les').forEach(a => a.classList.remove('on')); return;
-    }
-    const l = all[i]; prog.last = id; saveProg();
-    document.querySelectorAll('#menu a.les').forEach(a => a.classList.toggle('on', a.dataset.id === id));
+  function updateProgress(){
+    const all = flat(), n = all.filter(l => prog.done[l.id]).length, pct = all.length ? Math.round(n / all.length * 100) : 0;
+    $('barfill').style.width = pct + '%'; $('progtxt').textContent = pct + '%';
+  }
+  const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+  function btn(cls, text, fn){ const b = el('button', { class:cls, type:'button', text }); b.onclick = fn; return b; }
+  const soXong = m => m.lessons.filter(l => prog.done[l.id]).length;
+  const baiTiep = () => flat().find(l => !prog.done[l.id]) || flat()[0];
+
+  // ---------- Trang chính: học tiếp + 5 chặng ----------
+  function viewHome(main){
+    const next = baiTiep(), started = Object.values(prog.done).some(Boolean);
+    main.appendChild(el('div', { class:'hero' }, [
+      el('div', { class:'crumb', text: started ? 'Học tiếp' : 'Bắt đầu từ đây' }),
+      el('h2', { text:next.title }),
+      el('div', { class:'meta', text:next.mod.title + ' · khoảng ' + next.min + ' phút' }),
+      btn('btn wide', started ? 'Học tiếp →' : 'Bắt đầu học →', () => go(next.id))
+    ]));
+    main.appendChild(el('h3', { class:'sec', text:'Lộ trình ' + data.modules.length + ' chặng' }));
+    data.modules.forEach((m, i) => {
+      const xong = soXong(m), full = xong === m.lessons.length;
+      const a = el('a', { class:'stage' + (full ? ' full' : ''), href:'#bai/' + m.id }, [
+        el('span', { class:'stage-n', text: full ? '✓' : String(i+1) }),
+        el('span', { class:'stage-body' }, [ el('b', { text:m.title }), el('small', { text:m.desc }) ]),
+        el('span', { class:'stage-count', text:xong + '/' + m.lessons.length })
+      ]);
+      main.appendChild(a);
+    });
+    main.appendChild(kitBox());
+    main.appendChild(el('div', { class:'teacher' }, [ el('img', { src:'img/nguoi-day.jpg', alt:'Lê Tú Quỳnh', width:'56', height:'56' }), el('div', {}, [ el('b', { text:'Lê Tú Quỳnh' }), el('div', { class:'meta', text:'Đồng hành cùng bạn. Vướng chỗ nào cứ nhắn trong nhóm Zalo.' }) ]) ]));
+  }
+
+  // ---------- Video mẫu: lệnh nào ra video nào ----------
+  function viewMau(main){
+    const types = (flat().find(l => l.types) || {}).types || [];
+    main.appendChild(el('h2', { text:'Lệnh nào ra video nào' }));
+    main.appendChild(el('div', { class:'meta', text:'Bấm ▶ để xem video mẫu, bấm vào lệnh để sao chép.' }));
+    const ALL = 'Bạn làm ngành nào? (xem tất cả)';
+    const nganhs = [...new Set(types.flatMap(t => t.loc))];
+    const sel = el('select', { class:'pick', 'aria-label':'Lọc theo ngành nghề' }, [ALL].concat(nganhs).map(n => el('option', { value:n, text:n })));
+    const grid = el('div', { class:'grid' });
+    const draw = () => {
+      grid.textContent = '';
+      types.filter(t => sel.value === ALL || t.loc.includes(sel.value)).forEach(t => grid.appendChild(typeCard(t)));
+    };
+    sel.value = nganhs.includes(prog.loc) ? prog.loc : ALL;
+    sel.onchange = () => { prog.loc = sel.value; saveProg(); draw(); };
+    main.appendChild(sel); main.appendChild(grid); draw();
+  }
+  // Hiện ảnh bìa + nút ▶; bấm mới thay bằng video (thanh điều khiển của trình duyệt không đè lên chữ trên bìa).
+  function player(vid, img, label){
+    const b = el('button', { class:'cover', type:'button', 'aria-label':'Xem video mẫu: ' + label }, [ el('img', { class:'mau', src:'img/' + img + '?v=7', alt:label, loading:'lazy' }), el('span', { class:'play', text:'▶' }) ]);
+    b.onclick = () => {
+      const v = el('video', { class:'mau', src:'video/' + vid + '?v=5', controls:'', playsinline:'', 'aria-label':'Video mẫu: ' + label });
+      v.addEventListener('play', () => document.querySelectorAll('video.mau').forEach(o => { if (o !== v) o.pause(); }));
+      b.replaceWith(v); const p = v.play(); if (p) p.catch(() => {});
+    };
+    return b;
+  }
+  function cmdBtn(cmd){
+    const b = btn('cmd', cmd, async () => {
+      try { await navigator.clipboard.writeText(cmd); b.textContent = '✓ Đã chép'; } catch(e){ return; }
+      setTimeout(() => { b.textContent = cmd; }, 1800);
+    });
+    b.title = 'Bấm để sao chép lệnh'; return b;
+  }
+  function typeCard(t){
+    const pic = t.vid ? player(t.vid, t.img, t.name)
+      : t.img ? el('img', { class:'mau', src:'img/' + t.img + '?v=7', alt:'Ảnh mẫu: ' + t.name, loading:'lazy' })
+      : el('div', { class:'mau empty', text:'Chưa có video mẫu' });
+    return el('article', { class:'card' }, [ pic,
+      el('h4', { text:t.name }), el('p', { class:'nganh' }, [ el('b', { text:'Ngành: ' }), document.createTextNode(t.nganh) ]), cmdBtn(t.cmd),
+      el('details', {}, [ el('summary', { text:'Kiểu này ra sao?' }), el('p', { text:t.look }), el('p', {}, [ el('b', { text:'Hợp: ' }), document.createTextNode(t.fit) ]), el('p', {}, [ el('b', { text:'Không hợp: ' }), document.createTextNode(t.notFit) ]) ]),
+      btn('btn small', 'Cách làm →', () => go(t.lesson))
+    ]);
+  }
+
+  // ---------- Danh sách bài ----------
+  function viewBai(main, mod){
+    main.appendChild(el('h2', { text:'Bài học' }));
+    const moMod = mod || baiTiep().mod.id;
+    data.modules.forEach((m, i) => {
+      const d = el('details', { class:'mod' });
+      if (m.id === moMod) d.open = true;
+      d.appendChild(el('summary', {}, [ el('span', { class:'stage-n', text:String(i+1) }), el('span', { class:'stage-body' }, [ el('b', { text:m.title }), el('small', { text:'Đã xong ' + soXong(m) + '/' + m.lessons.length + ' bài' }) ]) ]));
+      m.lessons.forEach(l => d.appendChild(el('a', { class:'les' + (prog.done[l.id] ? ' done' : ''), href:'#' + l.id }, [
+        el('span', { class:'dot', text: prog.done[l.id] ? '✓' : '' }),
+        el('span', { class:'les-t' }, [ document.createTextNode(l.title) ].concat(l.cmd ? [ el('code', { text:l.cmd }) ] : []))
+      ])));
+      main.appendChild(d);
+      if (mod && m.id === mod) setTimeout(() => d.scrollIntoView({ block:'start' }), 0);
+    });
+  }
+
+  // ---------- Một bài: video mẫu → câu lệnh → các bước → tự kiểm ----------
+  function viewLesson(main, id){
+    const all = flat(), i = all.findIndex(l => l.id === id), l = all[i];
+    prog.last = id; saveProg();
     const mi = data.modules.indexOf(l.mod);
-    document.querySelectorAll('#menu details').forEach(d => { if (d.dataset.mod === l.mod.id) d.open = true; });
-    main.appendChild(el('div', { class:'crumb', text:'Module ' + (mi+1) + ' · ' + l.mod.title }));
+    main.appendChild(el('a', { class:'back', href:'#bai/' + l.mod.id, text:'← Chặng ' + (mi+1) + ': ' + l.mod.title }));
     main.appendChild(el('h2', { text:l.title }));
-    main.appendChild(el('div', { class:'meta', text:'⏱ khoảng ' + l.min + ' phút' }));
-    if (l.flow) main.appendChild(flowStrip(l.flow));
-    if (i === 0) main.appendChild(kitBox());
+    main.appendChild(el('div', { class:'meta', text:'Bài ' + (l.mod.lessons.findIndex(x => x.id === id) + 1) + '/' + l.mod.lessons.length + ' · khoảng ' + l.min + ' phút' }));
+    if (l.nganh) main.appendChild(el('p', { class:'box nganh-box' }, [ el('b', { text:'👥 Ngành phù hợp: ' }), document.createTextNode(l.nganh) ]));
     const vb = videoBox(l); if (vb) main.appendChild(vb);
+    if (l.demo) main.appendChild(el('figure', { class:'demo' }, [ player(l.demo, l.poster, l.title), el('figcaption', { text:'Video mẫu: kết quả bạn sẽ nhận' }) ]));
+    else if (l.poster) main.appendChild(el('figure', { class:'demo' }, [ el('img', { class:'mau', src:'img/' + l.poster + '?v=7', alt:l.title }), el('figcaption', { text:'Chưa có video mẫu cho kiểu này' }) ]));
+    if (l.flow) main.appendChild(flowStrip(l.flow));
+    if (id === 'm1-1' || id === 'm1-3') main.appendChild(kitBox());
+    if (l.types) main.appendChild(btn('btn wide', '🎬 Xem video mẫu của từng lệnh', () => go('mau')));
     if (l.image) main.appendChild(el('img', { class:'illu', src:'img/' + l.image + '?v=4', alt:'Hình minh hoạ: ' + l.title, loading:'lazy' }));
-    if (l.shots) l.shots.forEach(function (sh) {
-      const wrap = el('div', { class:'shot-wrap' + (sh.narrow ? ' narrow' : '') }, [ el('img', { class:'illu', src:'img/' + sh.src + '?v=6', alt:sh.cap, loading:'lazy' }) ]);
-      (sh.marks || []).forEach(function (m) { wrap.appendChild(el('div', { class:'mark ' + m.t, style:'left:' + m.x + '%;top:' + m.y + '%;width:' + m.w + '%;height:' + m.h + '%', 'data-label':m.label || '' })); });
+    (l.shots || []).forEach(sh => {
+      const wrap = el('div', { class:'shot-wrap' + (sh.narrow ? ' narrow' : '') }, [ el('img', { class:'illu', src:'img/' + sh.src + '?v=7', alt:sh.cap, loading:'lazy' }) ]);
+      (sh.marks || []).forEach(m => wrap.appendChild(el('div', { class:'mark ' + m.t, style:'left:' + m.x + '%;top:' + m.y + '%;width:' + m.w + '%;height:' + m.h + '%', 'data-label':m.label || '' })));
       main.appendChild(el('figure', { class:'shot' }, [ wrap, el('figcaption', { text:sh.cap }) ]));
     });
-    main.appendChild(el('div', { class:'box goal' }, [ el('h3', { text:'🎯 Sau bài này bạn có' }), el('p', { text:l.goal }) ]));
-    if (l.types) main.appendChild(typeCards(l.types));
-    main.appendChild(el('div', { class:'box' }, [ el('details', {}, [ el('summary', { text:'💡 Vì sao quan trọng' }), el('p', { text:l.why }) ]) ]));
-    if (l.sample) main.appendChild(el('div', { class:'box' }, [ el('h3', { text:'🖥️ ' + l.sample.title }), el('pre', { class:'term', text:l.sample.text }), l.sample.note ? el('p', { class:'meta', text:l.sample.note }) : el('span') ]));
     if (l.copy) main.appendChild(copyBox(l.copy));
-    const sc = el('div', { class:'steps-cards' }); l.steps.forEach((s, k) => sc.appendChild(stepCard(s, k + 1)));
-    main.appendChild(el('div', { class:'box' }, [ el('h3', { text:'🛠️ Các bước làm' }), sc ]));
-    const saved = prog.checks[id] || [];
-    const chk = el('div', { class:'checks' });
+    main.appendChild(el('h3', { class:'sec', text:'Làm theo ' + l.steps.length + ' bước' }));
+    const sc = el('div', { class:'steps-cards' }); l.steps.forEach((s, k) => sc.appendChild(stepCard(s, k + 1))); main.appendChild(sc);
+    if (l.sample) main.appendChild(el('div', { class:'box' }, [ el('h3', { text:'🖥️ ' + l.sample.title }), el('pre', { class:'term', text:l.sample.text }), l.sample.note ? el('p', { class:'meta', text:l.sample.note }) : el('span') ]));
+    const saved = prog.checks[id] || [], chk = el('div', { class:'checks' });
     l.check.forEach((c, k) => {
       const cb = el('input', { type:'checkbox' }); cb.checked = !!saved[k];
       cb.onchange = () => { const arr = (prog.checks[id] || []).slice(); arr[k] = cb.checked; prog.checks[id] = arr; saveProg(); };
       chk.appendChild(el('label', {}, [ cb, document.createTextNode(c) ]));
     });
     main.appendChild(el('div', { class:'box' }, [ el('h3', { text:'✅ Tự kiểm tra' }), chk ]));
-    if (l.note) main.appendChild(el('div', { class:'note' }, [ el('b', { text:'🧠 Nhớ một điều: ' }), document.createTextNode(l.note) ]));
-    const done = el('button', { class:'btn done-btn' + (prog.done[id] ? ' is-done' : ''), type:'button', text: prog.done[id] ? '✓ Đã học xong (bấm để bỏ)' : 'Đã học xong bài này' });
-    done.onclick = () => { prog.done[id] = !prog.done[id]; saveProg(); updateProgress(); openLesson(id); };
-    main.appendChild(done);
-    const left = l.mod.lessons.filter(x => !prog.done[x.id]).length, allDone = data.modules.every(m => m.lessons.every(x => prog.done[x.id]));
-    if (prog.done[id]) {
-      const msg = allDone ? '🏆 Chúc mừng! Bạn đã hoàn thành cả khoá. Giờ hãy dựng video đều mỗi ngày và nhắn mình kết quả nhé.'
-        : left === 0 ? '🎉 Bạn đã đi hết Module ' + (mi+1) + ': ' + l.mod.title + '. Còn ' + data.modules.filter(m => !m.lessons.every(x => prog.done[x.id])).length + ' module nữa.'
-        : 'Còn ' + left + ' bài nữa là xong Module ' + (mi+1) + '.';
-      main.appendChild(el('div', { class:'cheer', text:msg }));
-    }
+    main.appendChild(el('details', { class:'box more' }, [ el('summary', { text:'💡 Bài này để làm gì, cần nhớ gì' }), el('p', { text:l.goal }), el('p', { text:l.why }) ].concat(l.note ? [ el('p', { class:'note', text:l.note }) ] : [])));
+    if (l.quay) main.appendChild(el('details', { class:'box more quay' }, [ el('summary', { text:'🎥 Kịch bản quay (chỉ bạn thấy)' }), copyBox({ label:'Đọc hoặc chép để quay video hướng dẫn', text:l.quay }) ]));
+    main.appendChild(btn('btn wide done-btn' + (prog.done[id] ? ' is-done' : ''), prog.done[id] ? '✓ Đã học xong (bấm để bỏ)' : 'Đã học xong bài này', () => {
+      prog.done[id] = !prog.done[id]; saveProg(); updateProgress();
+      if (prog.done[id] && i < all.length - 1) go(all[i+1].id); else route();
+    }));
     const pg = el('div', { class:'pager' });
-    if (i > 0) { const b = el('button', { class:'ghost', type:'button', text:'← ' + all[i-1].title }); b.onclick = () => openLesson(all[i-1].id); pg.appendChild(b); }
-    if (i < all.length - 1) { const b = el('button', { class:'ghost', type:'button', text:all[i+1].title + ' →' }); b.onclick = () => openLesson(all[i+1].id); pg.appendChild(b); }
+    if (i > 0) pg.appendChild(btn('ghost', '← Bài trước', () => go(all[i-1].id)));
+    if (i < all.length - 1) pg.appendChild(btn('ghost', 'Bài sau →', () => go(all[i+1].id)));
     main.appendChild(pg);
-    window.scrollTo({ top:0 });
   }
+
+  // Địa chỉ #home · #mau · #bai/<chặng> · #<mã bài>: nút Quay lại của điện thoại dùng được, F5 vẫn giữ chỗ.
+  function route(){
+    if (!data) return;
+    const h = location.hash.slice(1) || prog.view || 'home', main = $('main');
+    const [v, sub] = h.split('/');
+    main.textContent = ''; main.className = 'main' + (v === 'mau' ? ' wide-main' : '');
+    let tab = 'bai';
+    if (flat().some(l => l.id === v)) viewLesson(main, v);
+    else if (v === 'mau') { tab = 'mau'; viewMau(main); }
+    else if (v === 'bai') viewBai(main, sub);
+    else { tab = 'home'; viewHome(main); }
+    prog.view = h; saveProg();
+    ['home','mau','bai'].forEach(t => $('tab-' + t).classList.toggle('on', t === tab));
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  // ---------- Hướng dẫn khoanh sáng ----------
+  const TOUR = [
+    ['tab-home', 'Trang chính: bấm "Học tiếp" là vào đúng bài đang học dở.'],
+    ['tab-mau', 'Video mẫu: xem mỗi lệnh dựng ra video trông thế nào, bấm vào lệnh để sao chép.'],
+    ['tab-bai', 'Bài học: 5 chặng, mỗi bài làm theo từng bước rồi bấm "Đã học xong".'],
+    ['barfill', 'Thanh này là tiến độ của bạn, tự lưu trên máy đang dùng.']
+  ];
+  let buoc = 0;
+  function veTour(){
+    const t = TOUR[buoc], node = t[0] === 'barfill' ? $('barfill').parentNode : $(t[0]), r = node.getBoundingClientRect(), ring = $('tour-ring');
+    ring.style.cssText = 'left:' + (r.left - 4) + 'px;top:' + (r.top - 4) + 'px;width:' + (r.width + 8) + 'px;height:' + (r.height + 8) + 'px';
+    $('tour-text').textContent = t[1]; $('tour-next').textContent = buoc < TOUR.length - 1 ? 'Tiếp →' : 'Đã hiểu';
+  }
+  const dongTour = () => { $('tour').hidden = true; lsSet('editai_hoc_help_seen', '1'); };
+  const moTour = () => { buoc = 0; window.scrollTo(0, 0); $('tour').hidden = false; veTour(); };
+  $('tour-next').onclick = () => { if (++buoc >= TOUR.length) dongTour(); else veTour(); };
+  $('tour-skip').onclick = dongTour;
+  window.addEventListener('resize', () => { if (!$('tour').hidden) veTour(); });
 
   $('go').onclick = () => { const p = $('phone').value.replace(/[\s.\-]/g, ''); if (!/^0\d{9}$/.test(p)) { showMsg('Số điện thoại cần đủ 10 số, bắt đầu bằng 0.'); return; } enter(p); };
   $('phone').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
-  $('logout').onclick = () => { lsDel(LS_PHONE); location.reload(); };
-  $('helpbtn').onclick = () => { $('help').hidden = false; };
-  $('helpclose').onclick = () => { $('help').hidden = true; lsSet('editai_hoc_help_seen', '1'); };
+  $('logout').onclick = () => { lsDel(LS_PHONE); location.hash = ''; location.reload(); };
+  $('helpbtn').onclick = moTour;
 
   const saved = lsGet(LS_PHONE);
-  if (saved) { $('phone').value = saved; enter(saved).then(() => { if (!$('app').hidden && !lsGet('editai_hoc_help_seen')) $('help').hidden = false; }); }
+  if (saved) { $('phone').value = saved; enter(saved).then(() => { if (!$('app').hidden && !lsGet('editai_hoc_help_seen')) moTour(); }); }
   else { $('phone').focus(); }
 })();

@@ -1,14 +1,14 @@
-// Nội dung app học "Làm Chủ Edit Video Bằng AI" — bản ĐƠN GIẢN HOÁ (Quỳnh 11/21): chỉ 2 phần.
-//   Phần 1 "Cài đặt": đi thẳng một đường (Claude → Chrome → công cụ → dán 1 câu để Claude cài hết → Google AI Pro cho Flow → kiểm tra).
-//   Phần 2 "Edit video từng bước": làm video đầu tiên rồi làm đều mỗi ngày.
-// Lệnh của công cụ từ bản 1.6.0 chỉ còn 2: /hieukenh-help (kiểm tra máy) và /hieukenh (dựng video). Soi kỹ/sửa/chốt bản là nói bằng lời.
+// Nội dung app học "Làm Chủ Edit Video Bằng AI". Bố cục 5 chặng (Quỳnh 14/12: "bố cục lại cho dễ nhìn, dễ học"):
+//   1 Cài đặt · 2 Video đầu tiên · 3 Lệnh nào ra video nào · 4 Làm từng kiểu (mỗi lệnh một bài) · 5 Sửa và đăng đều.
+// Chặng 3 và 4 sinh từ danh sách kiểu video ở edit-ai-hoc-kieu.js. Giữ nguyên id bài cũ để không mất tiến độ học viên.
 // Nội dung nằm ở server và chỉ trả khi đã thanh toán (api/edit-ai-hoc.js). Mỗi bài: goal · why · steps · check · note (tuỳ chọn);
-// image: hình minh hoạ SVG tự vẽ trong edit-video-ai/hoc/img; sample: khung kết quả thật; video: link YouTube/Vimeo/Drive (trống = không hiện khung).
+// image: hình minh hoạ; sample: khung kết quả thật; demo: video mẫu; video: video hướng dẫn quay sau (link YouTube/Vimeo/Drive, trống = không hiện khung).
+const { KIEU, theCua, baiCua } = require('./edit-ai-hoc-kieu');
 
 const CAU_CAI_HET = 'Mình vừa mở công cụ dựng video Hiểu Kênh trong Claude. Hãy kiểm tra máy mình và cài giúp mọi thứ còn thiếu để công cụ chạy được: Node.js, Python, ffmpeg, chạy npm install và pip install -r requirements.txt, rồi tải sẵn mô hình chép lời tiếng Việt (Whisper) cùng các công cụ nhận diện giọng nói và khuôn mặt mà công cụ cần. Mỗi bước giải thích ngắn bằng tiếng Việt. Khi xong, chạy /hieukenh-help để kiểm tra và báo mình biết đã sẵn sàng chưa.';
 
 const MODULES = [
-  { id: 'm1', title: 'Cài đặt (làm một lần)', desc: 'Đi thẳng một đường, khoảng 30 phút. Phần khó Claude làm giúp bạn.', lessons: [
+  { id: 'm1', title: 'Cài đặt', desc: 'Làm một lần, khoảng 30 phút.', lessons: [
     { id: 'm1-1', flow: [["🖥️", "Tải Claude"], ["🔑", "Đăng nhập"], ["💳", "Mua gói Pro"], ["💻", "Thẻ Code"]], title: 'Cài Claude trên laptop và mua gói Pro', min: 10, video: '', image: 'chup-claude-tai.jpg',
       goal: 'Có ứng dụng Claude trên laptop, đã đăng nhập và có gói trả phí.',
       why: 'Claude là "người dựng video" làm việc cho bạn. Phải có gói trả phí mới dùng được Claude Code, phần chạy công cụ.',
@@ -104,7 +104,7 @@ const MODULES = [
       check: ['Đã tải app Claude và đăng nhập đúng tài khoản', 'Thấy thẻ Code trong app', 'Đã kết nối phiên đang chạy trên laptop và nhắn thử một câu'],
       note: 'Laptop phải đang bật và Claude đang chạy. Máy ngủ thì tự nối lại khi bật lại. Một số lệnh chỉ chạy trong cửa sổ trên laptop. Việc dựng video vẫn chạy trên laptop, điện thoại chỉ để điều khiển và theo dõi. Tính năng này thay đổi nhanh và tuỳ gói đăng ký, nên xem hướng dẫn chính thức của Claude nếu cách trên khác đi.' }
   ]},
-  { id: 'm2', title: 'Edit video từng bước', desc: 'Từ video thô tới video hoàn chỉnh, rồi làm đều mỗi ngày.', lessons: [
+  { id: 'm2', title: 'Video đầu tiên', desc: 'Quay một video và dựng bằng một lệnh.', lessons: [
     { id: 'm2-1', flow: [["🎥", "Quay dọc"], ["📲", "Chép sang máy"], ["📁", "Thư mục riêng"], ["📍", "Copy đường dẫn"]], title: 'Quay video và đưa cho công cụ', min: 10, video: '',
       goal: 'Quay được video thô ít phải sửa nhất và lấy được đường dẫn file.',
       why: 'AI cắt và dựng giỏi, nhưng video thô tốt vẫn cho kết quả tốt hơn hẳn. Vài thói quen nhỏ tiết kiệm cả tiếng chỉnh sửa.',
@@ -129,49 +129,37 @@ const MODULES = [
               'Xong, công cụ tự mở video. Video nằm ở out\\final.mp4.'],
       sample: { title: 'Thư mục out sau khi dựng xong', text: 'out\n ├─ final.mp4        <- video hoàn chỉnh, mở file này\n ├─ edl.json         <- "kịch bản dựng" (cắt, chữ, đồ họa)\n ├─ cut-log.json     <- nhật ký những đoạn đã cắt\n ├─ transcript.json  <- chữ nhận từ giọng nói\n └─ archive\\         <- các video làm trước đó, tự cất vào đây' },
       check: ['Chạy được lệnh /hieukenh', 'Có file out\\final.mp4', 'Đã xem hết video một lượt'],
-      note: 'Làm video mới thì bản cũ tự được cất vào out\\archive\\, không bao giờ mất.' },
-    // Bài chọn kiểu video (Quỳnh 12/04): công cụ có nhiều lệnh, mỗi kiểu 1 thẻ có ảnh mẫu THẬT do công cụ dựng, để học viên tự chọn.
-    // Thêm dạng video mới vào công cụ thì thêm 1 thẻ vào `types` (xem them-dang-video-moi.md của công cụ).
-    { id: 'm2-2b', flow: [["🎥", "Xem video mình quay"], ["❓", "Trả lời 2 câu hỏi"], ["🖼️", "Chọn kiểu"], ["⌨️", "Gõ đúng lệnh"]], title: 'Chọn kiểu video: mỗi lệnh dựng ra trông thế nào', min: 6, video: '',
+      note: 'Làm video mới thì bản cũ tự được cất vào out\\archive\\, không bao giờ mất.' }
+  ]},
+  { id: 'm3', title: 'Lệnh nào ra video nào', desc: 'Xem video mẫu, chọn đúng lệnh.', lessons: [
+    { id: 'm2-2b', flow: [["🎥", "Xem video mình quay"], ["❓", "Trả lời 2 câu"], ["🖼️", "Chọn kiểu"], ["⌨️", "Gõ đúng lệnh"]], title: 'Chọn đúng kiểu video', min: 6, video: '',
       goal: 'Xem video mẫu là biết video của mình hợp kiểu nào và gõ đúng lệnh.',
-      why: 'Bấm vào từng video mẫu để xem kiểu đó chạy thật thế nào. Công cụ có nhiều cách dựng, mỗi cách một lệnh riêng. Chọn đúng kiểu thì video ra đúng chất ngay lần đầu, đỡ phải sửa. Không chắc thì cứ gõ /hieukenh, công cụ tự chọn giúp.',
-      types: [
-        { img: 'kieu-nguoi-noi.jpg', vid: 'kieu-nguoi-noi.mp4', vidNote: '12 giây đầu một video thật đã đăng', name: 'Video người nói (mọi chủ đề)', cmd: '/hieukenh',
-          look: 'Bạn nói trước máy, công cụ cắt lặp và khoảng lặng, chữ từ khóa hiện đúng lúc nói, câu lớn nhấn ý, chữ ký kênh. Video chỉ có cảnh quay (không người nói) thì công cụ làm chữ tiêu đề + nhạc nền.',
-          fit: 'Phát triển bản thân, kể chuyện, chia sẻ cảm nhận, cảnh quay đẹp cần chữ', notFit: 'Đã có lệnh riêng hợp hơn ở các thẻ dưới' },
-        { img: 'kieu-chia-se.jpg', vid: 'kieu-chia-se.mp4', vidNote: 'Bản thô trình diễn hiệu ứng và tiếng, nền trơn thay cho người nói', name: 'Học thuật: chia sẻ kiến thức theo bước (mọi ngành)', cmd: '/hieukenh-hocthuat',
-          look: 'Nền kem đào, cảnh nâu đồng. Mỗi bước là một trang: ảnh màn hình app hoặc ảnh sản phẩm ở trên, bạn trong khung bo góc ở dưới. Con số đếm lớn, danh sách gạch dần, chữ nghiêng sang trọng.',
-          fit: 'Hướng dẫn app, công cụ, mẹo AI; spa và bất động sản dạng kiến thức ("4 bước kiểm tra pháp lý", "quy trình chăm da 5 bước"); tài chính; giáo dục', notFit: 'Video khoe cảnh làm dịch vụ; dẫn đi xem nhà; video cảm xúc' },
-        { img: 'kieu-chuyen-gia.jpg', vid: 'kieu-chuyen-gia.mp4', vidNote: 'Bản thô trình diễn hiệu ứng và tiếng, ảnh tĩnh thay cho người nói', name: 'Chuyên gia giải thích có minh họa', cmd: '/hieukenh-chuyengia',
-          look: 'Bạn nói cận mặt, chữ vàng nhấn ý hai tầng, thỉnh thoảng cắt sang trang hình vẽ phẳng nền giấy kraft (cái cân, tấm gương, danh sách ăn kiêng). Có thẻ so sánh, nhãn FAIL, số liệu trích dẫn và tiếng hiệu ứng nhỏ.',
-          fit: 'Giải thích một hiểu lầm hoặc một lý do ("vì sao ăn ít vẫn không giảm cân"), kinh nghiệm cá nhân, chuyên gia nói trước máy, từ 60 giây trở lên', notFit: 'Hướng dẫn thao tác app theo bước (dùng /hieukenh-hocthuat); video dưới 60 giây không cần minh họa' },
-        { img: 'kieu-suc-khoe.jpg', vid: 'kieu-suc-khoe.mp4', vidNote: 'Video thật đã đăng (12 giây)', name: 'Sức khỏe, dinh dưỡng', cmd: '/hieukenh-suckhoe',
-          look: 'Món ăn hiện lơ lửng trên đầu đúng lúc bạn nhắc tên, thẻ ảnh sản phẩm thật, đoạn kết quả, chữ ký kênh sức khỏe.',
-          fit: 'Món ăn, thực phẩm, thói quen ăn ngủ, kết quả cơ thể', notFit: 'Kiến thức không gắn với món ăn hay cơ thể' },
-        { img: 'kieu-quang-cao.jpg', vid: 'kieu-quang-cao.mp4', vidNote: 'Bản trình diễn hiệu ứng, không có người nói và tiếng', name: 'Quảng cáo sản phẩm số', cmd: '/hieukenh-quangcao',
-          look: 'Toàn đồ họa nền xanh navy chữ vàng cam, giải thích từng ý bằng hình chuyển động; bạn chỉ hiện ở đầu và cuối. Phụ đề chạy theo từng từ.',
-          fit: 'Bán khóa học, app, tài liệu, sản phẩm số có link đăng ký', notFit: 'Chia sẻ kiến thức không bán hàng' },
-        { img: '', name: 'Dịch vụ làm đẹp', cmd: '/hieukenh-dichvu',
-          look: 'Chủ tiệm nói trực diện, xen cảnh làm dịch vụ thật (da, móng, mi, tóc) cắt nhanh 1 đến 2 giây, chữ giá và lợi ích, tiếng chuyển cảnh.',
-          fit: 'Spa, nail, mi, phun xăm, da liễu, tóc khoe dịch vụ, trước và sau', notFit: 'Bạn cần sẵn cảnh quay làm dịch vụ thật; không có thì dùng /hieukenh-hocthuat' }
-      ],
-      steps: ['Câu hỏi 1: video có bạn ngồi nói không? Không có (chỉ cảnh quay): gõ /hieukenh kèm chủ đề, công cụ làm chữ tiêu đề và nhạc nền.',
-              'Câu hỏi 2: video để làm gì? Bán sản phẩm số có link đăng ký: /hieukenh-quangcao. Nói về món ăn, sức khỏe: /hieukenh-suckhoe. Khoe cảnh làm dịch vụ làm đẹp: /hieukenh-dichvu. Chia sẻ kiến thức có các bước, có con số (ngành nào cũng được): /hieukenh-hocthuat. Còn lại: /hieukenh.',
-              'Spa và bất động sản có thể dùng hai kiểu. Video KHOE dịch vụ (cảnh làm thật, trước và sau) thì /hieukenh-dichvu. Video CHIA SẺ kiến thức ("4 bước kiểm tra pháp lý", "hiểu lầm về nám") thì /hieukenh-hocthuat.',
-              'Gõ lệnh kèm đường dẫn video như bài trước, ví dụ: /hieukenh-hocthuat C:\\Videos\\clip.mp4. Công cụ báo trước thời gian chờ.',
-              'Phân vân thì cứ gõ /hieukenh. Công cụ tự nhận ra kiểu video, nói cho bạn biết đã chọn kiểu nào, chỗ nào chưa rõ thì hỏi bạn một câu.'],
-      check: ['Đã xem video mẫu của các kiểu video', 'Biết video sắp làm hợp với lệnh nào', 'Biết khi phân vân thì gõ /hieukenh'],
-      note: 'Mỗi kiểu có màu và cách dựng riêng, đừng trộn: video kênh vàng đen vẫn để vàng đen, video chia sẻ mới dùng nền kem đào. Công cụ sẽ thêm dần kiểu mới, bài này sẽ có thêm thẻ.' },
-    { id: 'm2-3', flow: [["✂️", "Cắt câu lặp"], ["🔁", "Kiểm tra lại"], ["🌬️", "Cắt khoảng lặng"], ["👂", "Nghe lại"]], title: 'Công cụ tự cắt lặp và hơi thở thế nào', min: 6, video: '',
-      goal: 'Hiểu công cụ đã cắt gì và biết kiểm tra lại kết quả cắt.',
-      why: 'Câu nói vấp rồi nói lại là lỗi dễ thấy nhất, nhất là ở câu mở đầu. Biết công cụ cắt thế nào giúp bạn yên tâm.',
-      steps: ['Trước khi dựng, công cụ tự chạy bước cắt lặp: dò câu hoặc cụm từ bị nói hai lần liền nhau (kể cả khi có chữ đệm như "thì, là, ờ" ở giữa), cắt lần nói trước và giữ lần nói sau cùng.',
-              'Cắt xong công cụ chép chữ lại video để kiểm tra, còn lặp thì cắt thêm tối đa 3 vòng. Vẫn còn lặp thì công cụ dừng và báo lỗi, không dựng tiếp.',
-              'Sau đó công cụ cắt khoảng lặng và hơi thở.',
-              'Từ đơn bị nói lặp liền (như "dần dần") công cụ không tự cắt vì có thể là từ láy tự nhiên, công cụ chỉ báo "hãy nghe lại".',
-              'Xem lại video và ghi lại giây nào còn bị cắt lẹm hoặc còn chững để nhờ công cụ sửa ở bài sau.'],
-      check: ['Biết công cụ cắt lặp tự động trước khi dựng', 'Đã nghe lại các từ đơn công cụ báo nên nghe lại', 'Đã xem video để tìm chỗ cắt lẹm'],
-      note: 'Công cụ chỉ bắt được chỗ lặp mà chữ giống hệt nhau. Nếu hai lần nói khác nhau một chút thì bạn vẫn nên đọc lướt bản chép chữ một lần.' },
+      why: 'Mỗi kiểu video một lệnh riêng. Chọn đúng ngay từ đầu thì đỡ phải sửa.',
+      types: KIEU.map(theCua),
+      steps: ['Không có người nói: danh sách nên và không nên thì /hieukenh-textvideo, cảnh quay cần chữ thì /hieukenh kèm chủ đề.',
+              'Bán hàng: khoá học, app có link thì /hieukenh-quangcao; mỹ phẩm thì /hieukenh-mypham1 hoặc /hieukenh-mypham2.',
+              'Sức khỏe, món ăn: /hieukenh-suckhoe. Khoe cảnh làm dịch vụ làm đẹp: /hieukenh-dichvu.',
+              'Dẫn đi xem nhà, dự án: /hieukenh-batdongsan1 hoặc /hieukenh-batdongsan2.',
+              'Chia sẻ có các bước: /hieukenh-hocthuat. Giải thích hiểu lầm: /hieukenh-chuyengia. Đếm số có hiệu ứng: /hieukenh-hieuung.',
+              'Phân vân thì cứ gõ /hieukenh, công cụ tự nhận ra kiểu video và nói cho bạn biết.'],
+      check: ['Đã xem video mẫu', 'Biết video sắp làm hợp với lệnh nào'],
+      note: 'Mỗi kênh giữ một kiểu chính để người xem nhận ra bạn. Muốn học thêm kiểu từ video mẫu bạn thích thì xem bài cuối chặng 4.' }
+  ]},
+  { id: 'm4', title: 'Làm từng kiểu, từng bước', desc: 'Mỗi lệnh một bài: quay gì, gõ gì, sửa gì.', lessons: [
+    ...KIEU.map(baiCua),
+    { id: 'k-hocskill', title: 'Học kiểu edit từ một video bạn thích', min: 15, video: '', cmd: '/hieukenh-hocskill',
+      goal: 'Biến một video mẫu bạn thích thành một lệnh dựng mới của riêng bạn.',
+      why: 'Danh sách kiểu có sẵn không đủ thì công cụ học thêm được từ video mẫu. Công cụ chỉ học phong cách, không lấy hình, chữ, tên kênh của người ta.',
+      copy: { label: 'Câu lệnh dán vào Claude', text: '/hieukenh-hocskill DÁN-ĐƯỜNG-DẪN-VIDEO-MẪU TÊN-LỆNH-MỚI màu' },
+      steps: ['Tải hoặc quay màn hình video mẫu bạn thích, chép sang máy tính.',
+              'Bấm Sao chép ở khung câu lệnh, dán vào Claude, thay đường dẫn, tên lệnh (chữ thường, không dấu) và màu.',
+              'Công cụ gửi bảng phân tích từng hiệu ứng, font, tiếng. Đọc và duyệt trước khi nó làm.',
+              'Xem video demo bản thô. Chỗ nào chưa giống thì nói, công cụ sửa và ghi nhớ.',
+              'Ưng rồi thì dùng lệnh mới như các lệnh khác.'],
+      check: ['Đã đưa một video mẫu', 'Đã duyệt bảng phân tích', 'Đã xem demo'],
+      note: 'Bước này lâu và tốn lượt Claude hơn dựng video thường. Nên làm khi đã quen các kiểu có sẵn.' }
+  ]},
+  { id: 'm5', title: 'Sửa và đăng đều', desc: 'Sửa bằng lời, soát lỗi, làm mỗi ngày.', lessons: [
     { id: 'm2-4', flow: [["✍️", "Nói điều cần sửa"], ["🔄", "Công cụ sửa"], ["🔍", "Soi kỹ"], ["💾", "Nói keep it"]], title: 'Sửa bằng lời nói và chốt bản', min: 12, video: '',
       goal: 'Chỉnh được video sau khi dựng bằng câu nói đời thường và lưu bản ưng ý.',
       why: 'Đây là điểm mạnh nhất của công cụ: bạn nói như nói với người dựng, công cụ chỉ sửa đúng chỗ đó, không cần lệnh nào.',
@@ -182,14 +170,16 @@ const MODULES = [
               'Ưng rồi thì nói "keep it". Công cụ lưu một bản tên riêng trong thư mục out và nhớ gu của bạn (tệp user-style-profile.md) để các video sau hỏi ít hơn.'],
       check: ['Đã sửa được một chữ bằng lời nói', 'Đã thử nói "soi kỹ giúp mình"', 'Đã nói "keep it" với một video'],
       note: 'Nhận giọng tiếng Việt đôi khi nhầm dấu. Gặp thì nói "sửa chữ X thành Y", công cụ chỉ sửa đúng chỗ đó.' },
-    { id: 'm2-5', flow: [["🎞️", "Video cảnh quay"], ["✍️", "Chọn 1 trong 3 chữ"], ["🎵", "Thêm nhạc"], ["🤖", "Nhờ AI tạo nền"]], title: 'Video cảnh quay và video nền', min: 10, video: '',
-      goal: 'Dựng được video cảnh quay có chữ thu hút, nhạc nền, và có cảnh nền AI khi cần.',
-      why: 'Loại này nhanh hơn nhiều (khoảng 1 đến 3 phút) và hợp để đăng đều mỗi ngày. Khi thiếu cảnh, Claude tạo video nền giúp bạn trên Flow.',
-      steps: ['Gõ /hieukenh kèm đường dẫn video cảnh quay và chủ đề, ví dụ: chủ đề: 3 thói quen buổi sáng. Công cụ nhận ra đây là video cảnh quay.',
-              'Công cụ soạn sẵn 3 phương án chữ hoàn chỉnh, bạn chọn một.',
-              'Công cụ hỏi file nhạc nền (mp3). Chưa có thì cứ để dựng không nhạc trước. Nhạc dài hơn video thì công cụ tự cắt và nhỏ dần ở cuối.',
-              'Thiếu cảnh minh hoạ: nói "tạo giúp mình video nền cho câu này bằng Flow". Claude mở Flow trong Chrome và tạo (cần đã làm bài Mua Google AI Pro).'],
-      check: ['Đã chọn một trong 3 phương án chữ', 'Đã dựng xong một video cảnh quay', 'Biết nhờ Claude tạo video nền khi thiếu cảnh'] },
+    { id: 'm2-3', flow: [["✂️", "Cắt câu lặp"], ["🔁", "Kiểm tra lại"], ["🌬️", "Cắt khoảng lặng"], ["👂", "Nghe lại"]], title: 'Công cụ tự cắt lặp và hơi thở thế nào', min: 6, video: '',
+      goal: 'Hiểu công cụ đã cắt gì và biết kiểm tra lại kết quả cắt.',
+      why: 'Câu nói vấp rồi nói lại là lỗi dễ thấy nhất, nhất là ở câu mở đầu. Biết công cụ cắt thế nào giúp bạn yên tâm.',
+      steps: ['Trước khi dựng, công cụ tự chạy bước cắt lặp: dò câu hoặc cụm từ bị nói hai lần liền nhau (kể cả khi có chữ đệm như "thì, là, ờ" ở giữa), cắt lần nói trước và giữ lần nói sau cùng.',
+              'Cắt xong công cụ chép chữ lại video để kiểm tra, còn lặp thì cắt thêm tối đa 3 vòng. Vẫn còn lặp thì công cụ dừng và báo lỗi, không dựng tiếp.',
+              'Sau đó công cụ cắt khoảng lặng và hơi thở.',
+              'Từ đơn bị nói lặp liền (như "dần dần") công cụ không tự cắt vì có thể là từ láy tự nhiên, công cụ chỉ báo "hãy nghe lại".',
+              'Xem lại video và ghi lại giây nào còn bị cắt lẹm hoặc còn chững để nhờ công cụ sửa ở bài sau.'],
+      check: ['Biết công cụ cắt lặp tự động trước khi dựng', 'Đã nghe lại các từ đơn công cụ báo nên nghe lại', 'Đã xem video để tìm chỗ cắt lẹm'],
+      note: 'Công cụ chỉ bắt được chỗ lặp mà chữ giống hệt nhau. Nếu hai lần nói khác nhau một chút thì bạn vẫn nên đọc lướt bản chép chữ một lần.' },
     { id: 'm2-5b', flow: [["📁", "Thư viện của bạn"], ["🔎", "Claude chọn cảnh"], ["🤖", "Thiếu thì tạo bằng AI"], ["💾", "Lưu dùng lại"]], title: 'Hình và video minh hoạ: lấy sẵn hoặc tạo bằng AI', min: 12, video: '',
       goal: 'Có hình và video minh hoạ hợp từng câu nói, bằng thư viện của chính bạn hoặc bằng AI.',
       why: 'Cảnh minh hoạ đúng ý giúp video sống động và giữ người xem. Có hai nguồn: hình và video sẵn có của bạn (nhanh, thật), hoặc AI tạo (khi thiếu cảnh). Nên ưu tiên cái bạn đã có trước.',
@@ -231,18 +221,6 @@ const MODULES = [
               'Xem lần lượt từng video. Video nào chưa ưng thì nói sửa bằng lời, những video còn lại không bị ảnh hưởng.'],
       check: ['Đã gom cả loạt video vào một thư mục riêng', 'Đã ra lệnh dựng cả thư mục bằng một câu', 'Biết công cụ dựng lần lượt từng video'],
       note: 'Nên thử với 2 đến 3 video trước để xem gu và thời gian, rồi mới giao cả loạt. Công cụ không dựng song song nhiều video cùng lúc, nên máy yếu hãy giao ít video mỗi lần.' },
-    { id: 'm2-7c', flow: [["⚙️", "Khai báo kênh"], ["🛍️", "Khai báo sản phẩm"], ["⌨️", "/hieukenh-suckhoe"], ["🍎", "Món ăn hiện đúng lúc"]], title: 'Video sức khỏe: lệnh riêng /hieukenh-suckhoe (tuỳ chọn)', min: 10, video: '',
-      goal: 'Dựng được video sức khỏe có món ăn hiện đúng lúc nói, thẻ ảnh sản phẩm thật và chữ ký đúng kênh.',
-      why: 'Video sức khỏe có cách dựng riêng: món ăn lơ lửng trên đầu người nói, thẻ ảnh sản phẩm, đoạn kết quả. Công cụ đã có sẵn quy trình này. Bạn chỉ cần khai báo kênh và sản phẩm của mình một lần.',
-      steps: ['Video sức khỏe có lệnh riêng: /hieukenh-suckhoe. Mỗi dạng video có một lệnh riêng như vậy, các dạng khác sẽ được thêm dần. Bạn gõ /hieukenh với video sức khỏe thì công cụ cũng tự chuyển sang quy trình này.',
-              'Khai báo kênh (hoặc để lệnh tự hỏi bạn): nói với Claude "khai báo giúp mình kênh sức khỏe: tên kênh là ..., chữ ký là ..., các từ khoá mình hay nói là ...". Claude ghi vào danh sách kênh của công cụ (tệp channels.json). Công cụ dùng từ khoá để tự chọn đúng chữ ký, không chắc thì hỏi bạn một câu.',
-              'Khai báo sản phẩm thật (nếu bán): nói "thêm sản phẩm vào danh sách: tên sản phẩm, cách mình hay gọi, ảnh thật nằm ở thư mục ...". Công cụ sẽ chèn thẻ ảnh sản phẩm thật kèm tên và sửa đúng chính tả tên sản phẩm. Luôn dùng ảnh thật, không dùng AI vẽ lại vì nhãn sẽ sai.',
-              'Món ăn: mỗi món nhắc tên sẽ hiện một mình phía trên đầu người nói, đúng lúc bạn nói. Thiếu hình món nào thì nói "tạo giúp mình hình món này", Claude tạo hình trên nền xanh rồi tách nền (cần đã mua Google AI Pro ở bài trước).',
-              'Kết quả trước/sau của chính bạn (ảnh, bảng chỉ số): khi bạn nói "kết quả", "áp dụng", "follow kênh", nói thêm "chèn ảnh kết quả của mình" để công cụ chèn một đoạn ngắn toàn màn hình. Một số nền tảng giới hạn ảnh cơ thể nên bạn cân nhắc.',
-              'Mỗi video sức khỏe cần 3 đến 6 cảnh hình minh hoạ cho các ý chính. Chưa có thư viện hình thì cứ nhờ Claude tạo.',
-              'Gõ /hieukenh-suckhoe kèm đường dẫn video. Lần đầu công cụ hỏi bạn khai báo kênh và sản phẩm nếu chưa có.'],
-      check: ['Đã khai báo kênh (tên, chữ ký, từ khoá)', 'Đã khai báo sản phẩm thật (nếu có)', 'Đã dựng thử một video sức khỏe bằng /hieukenh-suckhoe'],
-      note: 'Nội dung sức khỏe phải chính xác: không hứa chữa bệnh hay cam kết kết quả, số liệu có nguồn, và không thay lời khuyên của bác sĩ. Việc khai báo kênh và sản phẩm mình chưa thử trên máy khách, nếu có gì lạ thì nhắn nhóm Zalo lớp.' },
     { id: 'm2-8', flow: [["⚠️", "Gặp lỗi"], ["📋", "Chép dòng lỗi"], ["💬", "Dán cho Claude"], ["🛠️", "Claude tự sửa"]], title: 'Gặp lỗi thì làm gì', min: 6, video: '',
       goal: 'Tự xử lý các lỗi hay gặp, không bị kẹt.',
       why: 'Phần lớn lỗi chỉ cần một câu nhờ Claude. Biết vài cách giúp bạn khỏi chờ ai trả lời.',
