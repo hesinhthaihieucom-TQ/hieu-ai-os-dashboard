@@ -161,7 +161,7 @@
   }
   // Hiện ảnh bìa + nút ▶; bấm mới thay bằng video (thanh điều khiển của trình duyệt không đè lên chữ trên bìa).
   function player(vid, img, label){
-    const b = el('button', { class:'cover', type:'button', 'aria-label':'Xem video mẫu: ' + label }, [ el('img', { class:'mau', src:'img/' + img + '?v=7', alt:label, loading:'lazy' }), el('span', { class:'play', text:'▶' }) ]);
+    const b = el('button', { class:'cover', type:'button', 'aria-label':'Xem video mẫu: ' + label }, [ el('img', { class:'mau', src:'img/' + img + '?v=8', alt:label, loading:'lazy' }), el('span', { class:'play', text:'▶' }) ]);
     b.onclick = () => {
       const v = el('video', { class:'mau', src:'video/' + vid + '?v=5', controls:'', playsinline:'', 'aria-label':'Video mẫu: ' + label });
       v.addEventListener('play', () => document.querySelectorAll('video.mau').forEach(o => { if (o !== v) o.pause(); }));
@@ -178,7 +178,7 @@
   }
   function typeCard(t){
     const pic = t.vid ? player(t.vid, t.img, t.name)
-      : t.img ? el('img', { class:'mau', src:'img/' + t.img + '?v=7', alt:'Ảnh mẫu: ' + t.name, loading:'lazy' })
+      : t.img ? el('img', { class:'mau', src:'img/' + t.img + '?v=8', alt:'Ảnh mẫu: ' + t.name, loading:'lazy' })
       : el('div', { class:'mau empty', text:'Chưa có video mẫu' });
     return el('article', { class:'card' }, [ pic,
       el('h4', { text:t.name }), el('p', { class:'nganh' }, [ el('b', { text:'Ngành: ' }), document.createTextNode(t.nganh) ]), cmdBtn(t.cmd),
@@ -215,13 +215,13 @@
     if (l.nganh) main.appendChild(el('p', { class:'box nganh-box' }, [ el('b', { text:'👥 Ngành phù hợp: ' }), document.createTextNode(l.nganh) ]));
     const vb = videoBox(l); if (vb) main.appendChild(vb);
     if (l.demo) main.appendChild(el('figure', { class:'demo' }, [ player(l.demo, l.poster, l.title), el('figcaption', { text:'Video mẫu: kết quả bạn sẽ nhận' }) ]));
-    else if (l.poster) main.appendChild(el('figure', { class:'demo' }, [ el('img', { class:'mau', src:'img/' + l.poster + '?v=7', alt:l.title }), el('figcaption', { text:'Chưa có video mẫu cho kiểu này' }) ]));
+    else if (l.poster) main.appendChild(el('figure', { class:'demo' }, [ el('img', { class:'mau', src:'img/' + l.poster + '?v=8', alt:l.title }), el('figcaption', { text:'Chưa có video mẫu cho kiểu này' }) ]));
     if (l.flow) main.appendChild(flowStrip(l.flow));
     if (id === 'm1-1' || id === 'm1-3') main.appendChild(kitBox());
     if (l.types) main.appendChild(btn('btn wide', '🎬 Xem video mẫu của từng lệnh', () => go('mau')));
     if (l.image) main.appendChild(el('img', { class:'illu', src:'img/' + l.image + '?v=4', alt:'Hình minh hoạ: ' + l.title, loading:'lazy' }));
     (l.shots || []).forEach(sh => {
-      const wrap = el('div', { class:'shot-wrap' + (sh.narrow ? ' narrow' : '') }, [ el('img', { class:'illu', src:'img/' + sh.src + '?v=7', alt:sh.cap, loading:'lazy' }) ]);
+      const wrap = el('div', { class:'shot-wrap' + (sh.narrow ? ' narrow' : '') }, [ el('img', { class:'illu', src:'img/' + sh.src + '?v=8', alt:sh.cap, loading:'lazy' }) ]);
       (sh.marks || []).forEach(m => wrap.appendChild(el('div', { class:'mark ' + m.t, style:'left:' + m.x + '%;top:' + m.y + '%;width:' + m.w + '%;height:' + m.h + '%', 'data-label':m.label || '' })));
       main.appendChild(el('figure', { class:'shot' }, [ wrap, el('figcaption', { text:sh.cap }) ]));
     });
