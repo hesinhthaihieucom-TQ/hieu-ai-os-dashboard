@@ -36,6 +36,23 @@ function doiTen(v) {
   return v;
 }
 
+// Dạng "tít gắt + cách làm ở bình luận" (Quỳnh chốt 14/12/2026, học từ chính các bài của Quỳnh): học viên nào cũng nên làm.
+const DANG_THEM = [{
+  id: 'chu-shock-cmt', name: 'Chữ ngắn gắt + cách làm ở bình luận', nen_lam: true,
+  ban_chat: 'Thân bài chỉ 5 đến 7 dòng: tít gắt làm người ta khựng lại, 3 gạch đầu dòng, 1 câu chốt, rồi chỉ xuống bình luận. Phần cách làm chi tiết nằm hết ở bình luận của chính bạn.',
+  khi_nao_dung: 'Ngách nào cũng dùng được, mỗi ngày 1 bài. Dùng khi bạn có một lộ trình, danh sách hoặc cách làm thật muốn chia sẻ.',
+  cach_lam: [
+    'Dòng 1 viết HOA, nói thẳng và gắt: "ĐỌC XONG KHÔNG LÀM THÌ ĐỪNG THAN NỮA!", "BỎ NGAY CÁI SUY NGHĨ...", "90 NGÀY. TỪ SỐ 0.".',
+    'Viết 3 gạch đầu dòng ngắn, mỗi dòng viết HOA từ đắt nhất.',
+    'Thêm 1 câu chốt, rồi dòng cuối: "Cách làm ở dưới 👇" (hoặc "Lộ trình ở dưới", "7 cách ở dưới").',
+    'Đăng chữ thuần, không nền màu, không ảnh.',
+    'Đăng xong bình luận NGAY phần cách làm, chia 2 đến 4 bình luận, mỗi bình luận một phần có tiêu đề và đánh số.',
+    'Bình luận link sản phẩm đăng sau cùng.',
+  ],
+  nganh_phu_hop: ['Ngách nào cũng hợp'], nganh_khong_hop: ['Không có'], ket_luan: '',
+  bai_mau: ['https://www.facebook.com/share/p/1CrspYqaW2/', 'https://www.facebook.com/share/p/1FhGxcFSB1/', 'https://www.facebook.com/share/p/18wYGbioFr/', 'https://www.facebook.com/share/p/1EXgG4EBdq/'],
+}];
+
 function congCu() {
   if (cache) return cache;
   try {
@@ -51,6 +68,7 @@ function congCu() {
     }));
     const dangBai = x.A.map(a => ({ id: a.id, name: a.name, ban_chat: a.ban_chat, khi_nao_dung: a.khi_nao_dung, cach_lam: a.cach_lam || [], nganh_phu_hop: a.nganh_phu_hop || [], nganh_khong_hop: a.nganh_khong_hop || [], ket_luan: a.ket_luan || '' }));
     cache = doiTen({ huong_dan: huongDan, dang_bai: dangBai, do_nghe: x.GEAR, hoc: x.LEARN });
+    cache.dang_bai = DANG_THEM.concat(cache.dang_bai);
   } catch (e) {
     cache = null;
     return null;
