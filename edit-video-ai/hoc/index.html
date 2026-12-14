@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261214d">
+<link rel="stylesheet" href="style.css?v=20261214e">
 </head>
 <body>
 
@@ -18,8 +18,23 @@
   <div class="login-card">
     <div class="login-brand">Edit Video Bằng AI</div>
     <h1>Vào học</h1>
+    <div class="ltabs" id="ltabs">
+      <button type="button" class="on" data-m="sdt">Số điện thoại</button>
+      <button type="button" data-m="email">Học viên 1:1</button>
+    </div>
+    <div id="f-sdt">
     <p>Nhập số điện thoại bạn đã dùng khi đăng ký khoá học.</p>
     <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Số điện thoại, ví dụ 0912345678" maxlength="14">
+    </div>
+    <div id="f-email" hidden>
+      <p id="em-sub">Đăng nhập bằng email và mật khẩu bạn đã dùng cho khoá Huấn Luyện 1:1.</p>
+      <input id="em" type="email" autocomplete="email" placeholder="Email">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu">
+      <div class="llinks">
+        <button type="button" id="signbtn">Chưa có tài khoản? Đăng ký</button>
+        <button type="button" id="forgot">Quên mật khẩu?</button>
+      </div>
+    </div>
     <button id="go" class="btn">Vào học →</button>
     <div id="msg" class="msg" hidden></div>
     <div class="login-foot">Chưa đăng ký? <a href="../lp/">Xem khoá học</a> · Cần hỗ trợ: <a href="https://zalo.me/0866849193" target="_blank" rel="noopener">Zalo 0866 849 193</a></div>
@@ -52,6 +67,7 @@
   </div>
 </div>
 
-<script src="app.js?v=20261214d"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app.js?v=20261214e"></script>
 </body>
 </html>

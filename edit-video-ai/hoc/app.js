@@ -18,7 +18,59 @@
   }
   const flat = () => data.modules.flatMap(m => m.lessons.map(l => Object.assign({ mod:m }, l)));
 
-  function showMsg(t){ const m = $('msg'); m.textContent = t; m.hidden = false; }
+  function showMsg(t, ok){ const m = $('msg'); m.textContent = t; m.classList.toggle('ok', !!ok); m.hidden = false; }
+  // Học viên 1:1 (được tặng khoá) vào bằng tài khoản email chung của hệ sinh thái.
+  const LS_EMAIL = 'editai_hoc_email';
+  const sb = window.supabase ? window.supabase.createClient('https://ltcjlnvceuspnwldsbgi.supabase.co', 'sb_publishable_j0ohsTIc7Df5_dz5vDiniA_nB5jPYWy') : null;
+  let cach = 'sdt', dangKy = false;
+  function veVao(){
+    document.querySelectorAll('#ltabs button').forEach(b => b.classList.toggle('on', b.dataset.m === cach));
+    $('f-sdt').hidden = cach !== 'sdt'; $('f-email').hidden = cach !== 'email';
+    $('em-sub').textContent = dangKy ? 'Dùng đúng email bạn đã đăng ký khoá Huấn Luyện 1:1.' : 'Đăng nhập bằng email và mật khẩu bạn đã dùng cho khoá Huấn Luyện 1:1.';
+    $('pw').placeholder = dangKy ? 'Đặt mật khẩu, ít nhất 6 ký tự' : 'Mật khẩu';
+    $('signbtn').textContent = dangKy ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký';
+    $('forgot').hidden = dangKy;
+    $('go').textContent = chuNut();
+    $('msg').hidden = true;
+  }
+  const chuNut = () => cach === 'email' && dangKy ? 'Đăng ký →' : 'Vào học →';
+  function moKhoa(id, d){
+    phone = id; data = d;
+    try { prog = Object.assign({ done:{}, checks:{}, last:'' }, JSON.parse(lsGet(progKey()) || '{}')); } catch(e){}
+    $('login').hidden = true; $('app').hidden = false;
+    updateProgress(); route();
+  }
+  async function enterEmail(){
+    $('msg').hidden = true; $('go').disabled = true; $('go').textContent = 'Đang kiểm tra…';
+    try {
+      const s = (await sb.auth.getSession()).data.session;
+      if (!s) { lsDel(LS_EMAIL); return; }
+      const r = await fetch('../api/edit-ai-hoc', { headers:{ Authorization: 'Bearer ' + s.access_token } });
+      const d = await r.json();
+      if (!r.ok) { showMsg(d.error || 'Có lỗi, bạn thử lại nhé.'); return; }
+      if (!d.paid) { showMsg('Tài khoản này chưa được mở khoá. Nếu bạn là học viên 1:1, nhắn Zalo 0866 849 193 để được mở.'); return; }
+      lsSet(LS_EMAIL, '1'); lsDel(LS_PHONE);
+      moKhoa('u' + s.user.id, d);
+    } catch(e){ showMsg('Không kết nối được. Bạn kiểm tra mạng rồi thử lại.'); }
+    finally { $('go').disabled = false; $('go').textContent = chuNut(); }
+  }
+  async function goEmail(){
+    if (!sb) { showMsg('Không kết nối được hệ thống đăng nhập, bạn tải lại trang nhé.'); return; }
+    const email = $('em').value.trim(), password = $('pw').value;
+    if (!email || password.length < 6) { showMsg('Nhập email và mật khẩu (ít nhất 6 ký tự).'); return; }
+    $('msg').hidden = true; $('go').disabled = true; $('go').textContent = 'Đang xử lý…';
+    let r;
+    try { r = dangKy ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password }); }
+    catch(e){ r = { error: e }; }
+    $('go').disabled = false; $('go').textContent = chuNut();
+    if (r.error) {
+      const m = String(r.error.message || '');
+      showMsg(/invalid login/i.test(m) ? 'Email hoặc mật khẩu chưa đúng.' : /already registered/i.test(m) ? 'Email này đã có tài khoản, bạn bấm Đăng nhập nhé.' : /not confirmed/i.test(m) ? 'Email chưa xác nhận. Bạn mở hộp thư bấm link xác nhận trước nhé.' : 'Chưa làm được, bạn thử lại nhé.');
+      return;
+    }
+    if (dangKy && !r.data.session) { dangKy = false; veVao(); showMsg('Đã tạo tài khoản. Mở email bấm link xác nhận rồi quay lại đăng nhập.', true); return; }
+    enterEmail();
+  }
 
   async function enter(p){
     $('msg').hidden = true; $('go').disabled = true; $('go').textContent = 'Đang kiểm tra…';
@@ -27,10 +79,8 @@
       const d = await r.json();
       if (!r.ok) { showMsg(d.error || 'Có lỗi, bạn thử lại nhé.'); return; }
       if (!d.paid) { showMsg('Chưa thấy khoản chuyển khoản của số này. Nếu bạn vừa chuyển, đợi 1–2 phút rồi thử lại. Cần hỗ trợ thì nhắn Zalo 0866 849 193.'); return; }
-      phone = p; data = d; lsSet(LS_PHONE, p);
-      try { prog = Object.assign({ done:{}, checks:{}, last:'' }, JSON.parse(lsGet(progKey()) || '{}')); } catch(e){}
-      $('login').hidden = true; $('app').hidden = false;
-      updateProgress(); route();
+      lsSet(LS_PHONE, p); lsDel(LS_EMAIL);
+      moKhoa(p, d);
     } catch(e){ showMsg('Không kết nối được. Bạn kiểm tra mạng rồi thử lại.'); }
     finally { $('go').disabled = false; $('go').textContent = 'Vào học →'; }
   }
@@ -284,12 +334,26 @@
   $('tour-skip').onclick = dongTour;
   window.addEventListener('resize', () => { if (!$('tour').hidden) veTour(); });
 
-  $('go').onclick = () => { const p = $('phone').value.replace(/[\s.\-]/g, ''); if (!/^0\d{9}$/.test(p)) { showMsg('Số điện thoại cần đủ 10 số, bắt đầu bằng 0.'); return; } enter(p); };
-  $('phone').addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); });
-  $('logout').onclick = () => { lsDel(LS_PHONE); location.hash = ''; location.reload(); };
+  $('go').onclick = () => { if (cach === 'email') { goEmail(); return; } const p = $('phone').value.replace(/[\s.\-]/g, ''); if (!/^0\d{9}$/.test(p)) { showMsg('Số điện thoại cần đủ 10 số, bắt đầu bằng 0.'); return; } enter(p); };
+  ['phone', 'pw'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter') $('go').click(); }));
+  document.querySelectorAll('#ltabs button').forEach(b => b.onclick = () => { cach = b.dataset.m; dangKy = false; veVao(); });
+  $('signbtn').onclick = () => { dangKy = !dangKy; veVao(); };
+  // Đặt lại mật khẩu dùng trang Lộ trình (đã xử lý sẵn link trong email, nằm trong danh sách link được phép của Supabase).
+  $('forgot').onclick = async () => {
+    const email = $('em').value.trim();
+    if (!sb || !email) { showMsg('Gõ email vào ô Email trước, rồi bấm lại "Quên mật khẩu?".'); return; }
+    const r = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + '/lotrinh90ngay/' });
+    if (r.error) showMsg('Chưa gửi được, bạn thử lại sau ít phút nhé.');
+    else showMsg('Đã gửi. Mở email (xem cả mục Spam), bấm link đặt mật khẩu mới rồi quay lại đây đăng nhập.', true);
+  };
+  $('logout').onclick = async () => {
+    if (lsGet(LS_EMAIL) && sb) { try { await sb.auth.signOut({ scope:'local' }); } catch(e){} }
+    lsDel(LS_PHONE); lsDel(LS_EMAIL); location.hash = ''; location.reload();
+  };
   $('helpbtn').onclick = moTour;
 
   const saved = lsGet(LS_PHONE);
   if (saved) { $('phone').value = saved; enter(saved).then(() => { if (!$('app').hidden && !lsGet('editai_hoc_help_seen')) moTour(); }); }
+  else if (lsGet(LS_EMAIL) && sb) { cach = 'email'; veVao(); enterEmail().then(() => { if (!$('app').hidden && !lsGet('editai_hoc_help_seen')) moTour(); }); }
   else { $('phone').focus(); }
 })();

@@ -20,6 +20,12 @@ select.pick{ width:100%; max-width:320px; font:600 16px 'Be Vietnam Pro',sans-se
 .login-card input{ width:100%; font:500 17px 'Be Vietnam Pro',sans-serif; border:1.5px solid #D1D5DB; border-radius:12px; padding:14px; margin-bottom:12px; outline:none; }
 .login-card input:focus{ border-color:#F97316; }
 .login-card .btn{ width:100%; }
+.ltabs{ display:flex; gap:6px; background:#F3F4F6; border-radius:12px; padding:4px; margin:12px 0 14px; }
+.ltabs button{ flex:1; border:none; background:none; cursor:pointer; border-radius:9px; padding:10px 6px; font:700 15px 'Be Vietnam Pro',sans-serif; color:var(--gray); }
+.ltabs button.on{ background:#fff; color:var(--or-d); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+.llinks{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; margin:0 0 14px; }
+.llinks button{ border:none; background:none; cursor:pointer; padding:4px 0; font:600 15px 'Be Vietnam Pro',sans-serif; color:var(--or-d); }
+.msg.ok{ background:#F0FDF4; border-color:#BBF7D0; color:#166534; }
 .msg{ margin-top:14px; padding:12px 14px; border-radius:12px; background:#FEF2F2; border:1px solid #FECACA; color:#B91C1C; text-align:left; font-size:15px; }
 .login-foot{ margin-top:18px; font-size:15px; color:var(--gray2); }
 
