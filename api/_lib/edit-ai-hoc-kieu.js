@@ -17,14 +17,6 @@ const KIEU = [
     hoi: [['Bạn thích gu nào?', 'Nói bằng lời: "tối giản trắng đen", "vàng đen sang trọng", "rực rỡ bán hàng"…']],
     cho: CHO_NGAN, sua: ['Sửa chữ ở giây 20 thành …', 'Nhiều đồ hoạ quá, bớt đi', 'Đổi màu ấm hơn'] },
 
-  { id: 'm2-5', loc: ['quan','coach'], nganh: 'Quán cà phê, nhà hàng, homestay, du lịch, cửa hàng', cmd: '/hieukenh-quynh', name: 'Video cảnh quay có chữ và nhạc', img: 'bia-canh-quay.jpg', vid: 'kieu-canh-quay.mp4',
-    lenh: '/hieukenh-quynh ' + DUONG_DAN + ' chủ đề: 3 thói quen buổi sáng',
-    look: 'Không cần nói. Tiêu đề lớn trên nền dải đen, dòng chữ viết tay, lời kêu gọi, nhạc nền tự lặp và nhỏ dần.',
-    fit: 'Cảnh đẹp, quán, sản phẩm, đăng đều mỗi ngày', notFit: 'Video có người nói',
-    quayVideo: 'Quay một cảnh đời thường 10 đến 30 giây, cầm máy chắc tay, dọc.',
-    hoi: [['Chọn 1 trong 3 phương án chữ', 'Đọc cả 3, chọn một hoặc nhờ viết lại ngắn hơn.'], ['Có file nhạc nền (mp3) không?', 'Đưa đường dẫn file nhạc, chưa có thì dựng không nhạc trước.']],
-    cho: 'Nhanh, khoảng 1 đến 3 phút', sua: ['Hạ tiêu đề xuống thấp hơn', 'Đổi nhạc', 'Bắt đầu nhạc từ giây 15'] },
-
   { id: 'k-hocthuat', loc: ['ai','coach','tc','bds','dep'], nganh: 'Công nghệ và AI, giáo dục, tài chính, bảo hiểm, spa, bất động sản', cmd: '/hieukenh-hocthuat', name: 'Chia sẻ kiến thức theo bước', img: 'bia-chia-se.jpg', vid: 'kieu-chia-se.mp4',
     look: 'Nền kem đào, mỗi bước một trang có ảnh màn hình ở trên, bạn trong khung bo góc ở dưới, số đếm lớn.',
     fit: 'Hướng dẫn app, mẹo AI, quy trình spa, pháp lý nhà đất, tài chính, giáo dục', notFit: 'Khoe cảnh làm dịch vụ, video cảm xúc',
