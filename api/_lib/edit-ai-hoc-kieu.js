@@ -10,15 +10,15 @@ const DUONG_DAN = 'DÁN-ĐƯỜNG-DẪN-VIDEO';
 const NHOM = { coach: 'Coach, giáo dục, phát triển bản thân', sk: 'Sức khỏe, dinh dưỡng', dep: 'Làm đẹp, mỹ phẩm', bds: 'Bất động sản', so: 'Bán khoá học, sản phẩm số', tc: 'Tài chính, bảo hiểm', ai: 'Công nghệ, AI, marketing', quan: 'Quán xá, du lịch, cửa hàng' };
 
 const KIEU = [
-  { id: 'k-noi', loc: ['coach','sk','tc','so'], nganh: 'Coach, phát triển bản thân, tâm linh, giáo viên, người bán hàng online', cmd: '/hieukenh', name: 'Video người nói (mọi chủ đề)', img: 'bia-nguoi-noi.jpg', vid: 'kieu-nguoi-noi.mp4',
+  { id: 'k-noi', loc: ['coach','sk','tc','so'], nganh: 'Coach, phát triển bản thân, tâm linh, giáo viên, người bán hàng online', cmd: '/hieukenh-quynh', name: 'Video người nói phong cách Quỳnh', img: 'bia-nguoi-noi.jpg', vid: 'kieu-nguoi-noi.mp4',
     look: 'Cắt câu lặp và khoảng lặng, chữ từ khoá hiện đúng lúc nói, câu lớn nhấn ý, chữ ký kênh.',
     fit: 'Phát triển bản thân, kể chuyện, chia sẻ cảm nhận', notFit: 'Đã có lệnh riêng hợp hơn ở các thẻ khác',
     quayVideo: 'Quay dọc, mặt rõ, nói liền mạch. Vấp thì nói lại luôn câu đó.',
     hoi: [['Bạn thích gu nào?', 'Nói bằng lời: "tối giản trắng đen", "vàng đen sang trọng", "rực rỡ bán hàng"…']],
     cho: CHO_NGAN, sua: ['Sửa chữ ở giây 20 thành …', 'Nhiều đồ hoạ quá, bớt đi', 'Đổi màu ấm hơn'] },
 
-  { id: 'm2-5', loc: ['quan','coach'], nganh: 'Quán cà phê, nhà hàng, homestay, du lịch, cửa hàng', cmd: '/hieukenh', name: 'Video cảnh quay có chữ và nhạc', img: 'bia-canh-quay.jpg', vid: 'kieu-canh-quay.mp4',
-    lenh: '/hieukenh ' + DUONG_DAN + ' chủ đề: 3 thói quen buổi sáng',
+  { id: 'm2-5', loc: ['quan','coach'], nganh: 'Quán cà phê, nhà hàng, homestay, du lịch, cửa hàng', cmd: '/hieukenh-quynh', name: 'Video cảnh quay có chữ và nhạc', img: 'bia-canh-quay.jpg', vid: 'kieu-canh-quay.mp4',
+    lenh: '/hieukenh-quynh ' + DUONG_DAN + ' chủ đề: 3 thói quen buổi sáng',
     look: 'Không cần nói. Tiêu đề lớn trên nền dải đen, dòng chữ viết tay, lời kêu gọi, nhạc nền tự lặp và nhỏ dần.',
     fit: 'Cảnh đẹp, quán, sản phẩm, đăng đều mỗi ngày', notFit: 'Video có người nói',
     quayVideo: 'Quay một cảnh đời thường 10 đến 30 giây, cầm máy chắc tay, dọc.',
@@ -61,6 +61,14 @@ const KIEU = [
     quayVideo: 'Quay 2 thứ: clip chủ tiệm nói, và nhiều cảnh ngắn đang làm dịch vụ thật (tay, da, dụng cụ, kết quả).',
     hoi: [['Tiệm làm dịch vụ gì, có cảnh làm thật và ảnh trước sau không?', 'Nói loại dịch vụ, đưa thư mục cảnh quay, gửi bảng giá nếu muốn hiện thẻ giá.']],
     cho: CHO_NGAN, sua: ['Cảnh ở giây 10 chưa đúng dịch vụ đang nói', 'Thêm thẻ giá …', 'Cắt cảnh chậm lại'] },
+
+  { id: 'k-spa', loc: ['dep'], nganh: 'Spa, nail, gội đầu dưỡng sinh, phun xăm, tiệm tóc', cmd: '/hieukenh-spa', name: 'Spa đi từng bước', img: 'bia-spa.jpg', vid: 'kieu-spa.mp4',
+    lenh: '/hieukenh-spa ' + DUONG_DAN + ' dịch vụ TÊN-DỊCH-VỤ giá GIÁ',
+    look: 'Cảnh làm dịch vụ cắt 3 giây một lần, tiêu đề kèm giá, tên từng bước gõ dần, địa chỉ cuối video, có nhạc. Không cần nói trước máy.',
+    fit: 'Tiệm có cảnh quay làm dịch vụ đẹp, muốn quảng cáo giá và quy trình', notFit: 'Chủ tiệm muốn tự nói trước máy (dùng /hieukenh-dichvu)',
+    quayVideo: 'Quay nhiều đoạn ngắn 5 đến 10 giây: mặt tiền, từng bước làm dịch vụ, không gian tiệm. Giữ máy chắc, đủ sáng, khách đồng ý lên hình.',
+    hoi: [['Tên tiệm, địa chỉ, dịch vụ, giá?', 'Đưa đúng thông tin thật của tiệm.'], ['Có file nhạc hay giọng đọc không?', 'Có thì đưa đường dẫn, không thì nói không.']],
+    cho: CHO_NGAN, sua: ['Tên bước ở giây 12 sai, sửa thành …', 'Đổi nhạc khác', 'Cắt cảnh nhanh hơn'] },
 
   { id: 'k-quangcao', loc: ['so','ai','coach'], nganh: 'Bán khoá học, app, phần mềm, tài liệu số, chương trình coaching', cmd: '/hieukenh-quangcao', name: 'Quảng cáo sản phẩm số', img: 'bia-quang-cao.jpg', vid: 'kieu-quang-cao.mp4',
     lenh: '/hieukenh-quangcao ' + DUONG_DAN + ' TÊN-SẢN-PHẨM',
