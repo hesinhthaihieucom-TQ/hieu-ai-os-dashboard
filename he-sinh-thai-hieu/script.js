@@ -43,7 +43,7 @@ function proofZoom(card) {
   var BRANCHES = {
     hanh: { name: 'HIỂU HẠNH', color: '#B8862E', logo: '/he-sinh-thai-hieu/assets/images/branch-hanh.png', link: 'https://hesinhthaihieu.com/sodongtientamthuc/' },
     manh: { name: 'HIỂU MẠNH', color: '#2F6F62', logo: '/he-sinh-thai-hieu/assets/images/branch-manh.png', link: 'https://hieu-de-khoe-manh.vercel.app/' },
-    kenh: { name: 'HIỂU KÊNH', color: '#262622', logo: '/he-sinh-thai-hieu/assets/images/branch-kenh.png', link: 'https://xaynhanhieu8dongtien.netlify.app/' }
+    kenh: { name: 'HIỂU KÊNH', color: '#EA580C', logo: '/he-sinh-thai-hieu/assets/images/branch-kenh.png', link: 'https://xaynhanhieu8dongtien.netlify.app/' }
   };
   var TOTAL = 5;
   var state = { answers: {}, top: null };
