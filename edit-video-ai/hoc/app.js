@@ -147,15 +147,25 @@
       const a = el('a', { href:data.kitUrl, target:'_blank', rel:'noopener' }); document.body.appendChild(a); a.click(); a.remove();
       note.textContent = chep ? 'Đang tải bản mới. Giờ dán vào Claude rồi bấm Enter.' : 'Đang tải bản mới. Chép đoạn dưới đây rồi dán vào Claude.';
     };
-    return el('div', { class:'box' }, [ el('h3', { text:'🔄 Cập nhật và bật tự cập nhật (làm 1 lần)' }),
-      el('p', { text:'Cài công cụ xong, bấm nút rồi dán vào Claude, ở đúng thư mục công cụ đang dùng. Từ sau công cụ tự cập nhật, video và hồ sơ của bạn giữ nguyên.' }), b, note, pre ]);
+    return el('div', { class:'box' }, [ el('h3', { text:'🔄 Đã cài bản cũ từ trước? Cập nhật 1 lần' }),
+      el('p', { text:'Chỉ dành cho bạn đã cài công cụ trước đây: bấm nút rồi dán vào Claude, ở đúng thư mục công cụ đang dùng, không cần cài lại. Từ sau công cụ tự cập nhật, video và hồ sơ của bạn giữ nguyên.' }), b, note, pre ]);
   }
   function kitBox(){
-    const kit = data.kitUrl
-      ? el('a', { class:'btn', href:data.kitUrl, target:'_blank', rel:'noopener', text:'📦 Tải công cụ' })
-      : el('span', { class:'meta', text:'Công cụ được gửi trong nhóm Zalo hỗ trợ.' });
+    // Cài lần đầu chỉ 1 việc (Quỳnh 15/12): nút tải cũng chép sẵn câu lưu mã riêng, khỏi tải lần hai chỉ để lấy mã.
+    const cau = data.maCapNhat ? 'Bật tự cập nhật giúp mình. Lưu mã này vào file ma-cap-nhat.txt trong thư mục đang mở: ' + data.maCapNhat + ' . Không làm gì khác.' : '';
+    const note = el('div', { class:'meta' }), pre = el('div', { class:'copytext', text:cau }); pre.hidden = true;
+    let kit;
+    if (data.kitUrl) {
+      kit = el('button', { class:'btn', type:'button', text:'📦 Tải công cụ' });
+      kit.onclick = async () => {
+        let chep = !!cau;
+        if (cau) { try { await navigator.clipboard.writeText(cau); } catch(e){ chep = false; pre.hidden = false; } }
+        const a = el('a', { href:data.kitUrl, target:'_blank', rel:'noopener' }); document.body.appendChild(a); a.click(); a.remove();
+        note.textContent = !cau ? 'Đang tải công cụ.' : chep ? 'Đang tải. Giải nén, mở Claude trong thư mục công cụ, dán rồi bấm Enter để bật tự cập nhật (làm 1 lần).' : 'Đang tải. Giải nén, mở Claude trong thư mục công cụ, chép đoạn dưới đây dán vào rồi bấm Enter để bật tự cập nhật.';
+      };
+    } else kit = el('span', { class:'meta', text:'Công cụ được gửi trong nhóm Zalo hỗ trợ.' });
     const grp = el('a', { class:'ghost', href:data.group, target:'_blank', rel:'noopener', text:'💬 Vào nhóm Zalo hỗ trợ' });
-    const box = el('div', { class:'box kit' }, [ el('p', { text:'Công cụ Hiểu Kênh Edit Video AI và nhóm hỗ trợ.' }), kit, grp ]);
+    const box = el('div', { class:'box kit' }, [ el('p', { text:'Công cụ Hiểu Kênh Edit Video AI và nhóm hỗ trợ.' }), kit, note, pre, grp ]);
     const cn = capNhatBox(); if (cn) return el('div', {}, [ box, cn ]);
     return box;
   }
