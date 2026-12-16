@@ -22,7 +22,7 @@
     ctaPlay.addEventListener('click', function (e) {
       e.preventDefault();
       play();
-      thumb.closest('.story-video-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      thumb.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
   }
 })();
