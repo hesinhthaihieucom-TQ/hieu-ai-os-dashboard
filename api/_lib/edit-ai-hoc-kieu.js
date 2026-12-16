@@ -46,18 +46,10 @@ const KIEU = [
     cho: CHO_NGAN, sua: ['Đổi hình món ở giây 25', 'Chèn ảnh kết quả của mình', 'Bỏ thẻ sản phẩm'],
     luuY: 'Nội dung sức khỏe phải chính xác: không hứa chữa bệnh hay cam kết kết quả, không thay lời khuyên của bác sĩ. Ảnh sản phẩm luôn dùng ảnh thật.' },
 
-  { id: 'k-dichvu', loc: ['dep'], nganh: 'Spa, nail, nối mi, phun xăm, tiệm tóc, phòng khám da', cmd: '/hieukenh-dichvu', name: 'Dịch vụ làm đẹp (spa, nail, tóc)', img: '', vid: '',
-    lenh: '/hieukenh-dichvu ' + DUONG_DAN + ' cảnh dịch vụ ở: DÁN-ĐƯỜNG-DẪN-THƯ-MỤC',
-    look: 'Chủ tiệm nói trực diện, xen cảnh làm dịch vụ thật cắt nhanh, chữ giá và lợi ích, tiếng chuyển cảnh.',
-    fit: 'Spa, nail, mi, phun xăm, da liễu, tóc; trước và sau', notFit: 'Chưa có cảnh quay làm dịch vụ thật',
-    quayVideo: 'Quay 2 thứ: clip chủ tiệm nói, và nhiều cảnh ngắn đang làm dịch vụ thật (tay, da, dụng cụ, kết quả).',
-    hoi: [['Tiệm làm dịch vụ gì, có cảnh làm thật và ảnh trước sau không?', 'Nói loại dịch vụ, đưa thư mục cảnh quay, gửi bảng giá nếu muốn hiện thẻ giá.']],
-    cho: CHO_NGAN, sua: ['Cảnh ở giây 10 chưa đúng dịch vụ đang nói', 'Thêm thẻ giá …', 'Cắt cảnh chậm lại'] },
-
   { id: 'k-spa', loc: ['dep'], nganh: 'Spa, nail, gội đầu dưỡng sinh, phun xăm, tiệm tóc', cmd: '/hieukenh-spa', name: 'Spa đi từng bước', img: 'bia-spa.jpg', vid: 'kieu-spa.mp4',
     lenh: '/hieukenh-spa ' + DUONG_DAN + ' dịch vụ TÊN-DỊCH-VỤ giá GIÁ',
     look: 'Cảnh làm dịch vụ cắt 3 giây một lần, tiêu đề kèm giá, tên từng bước gõ dần, địa chỉ cuối video, có nhạc. Không cần nói trước máy.',
-    fit: 'Tiệm có cảnh quay làm dịch vụ đẹp, muốn quảng cáo giá và quy trình', notFit: 'Chủ tiệm muốn tự nói trước máy (dùng /hieukenh-dichvu)',
+    fit: 'Tiệm có cảnh quay làm dịch vụ đẹp, muốn quảng cáo giá và quy trình', notFit: 'Chủ tiệm muốn tự nói trước máy (dùng /hieukenh-quynh)',
     quayVideo: 'Quay nhiều đoạn ngắn 5 đến 10 giây: mặt tiền, từng bước làm dịch vụ, không gian tiệm. Giữ máy chắc, đủ sáng, khách đồng ý lên hình.',
     hoi: [['Tên tiệm, địa chỉ, dịch vụ, giá?', 'Đưa đúng thông tin thật của tiệm.'], ['Có file nhạc hay giọng đọc không?', 'Có thì đưa đường dẫn, không thì nói không.']],
     cho: CHO_NGAN, sua: ['Tên bước ở giây 12 sai, sửa thành …', 'Đổi nhạc khác', 'Cắt cảnh nhanh hơn'] },
@@ -120,23 +112,7 @@ const KIEU = [
     fit: 'Có cảnh quay món ăn và không gian quán', notFit: 'Ngồi một chỗ kể chuyện (dùng /hieukenh-quynh)',
     quayVideo: 'Quay dọc: mặt tiền, không gian, từng món cận cảnh, gắp và ăn thử.',
     hoi: [['Tên quán, địa chỉ, giá?', 'Đưa đúng thông tin thật, không có giá thì bỏ.'], ['Giọng đọc và nhạc thế nào?', 'Chọn giọng bạn thích hoặc đưa file giọng đọc, file nhạc.']],
-    cho: 'Công cụ báo trước thời gian chờ', sua: ['Tên món ở giây 12 sai, sửa thành …', 'Đổi giọng đọc', 'Nhạc nhỏ lại'] },
-
-  { id: 'k-ghepvideo', loc: ['coach','so','sk','tc'], nganh: 'Phát triển bản thân, coach, chia sẻ quan điểm từ video của người khác', cmd: '/hieukenh-ghepvideo', name: 'Ghép video: mình mở đầu rồi nối video khác', img: 'bia-ghep-video.jpg',
-    lenh: '/hieukenh-ghepvideo ' + DUONG_DAN + ' DÁN-VIDEO-CẦN-GHÉP',
-    look: 'Bạn nói vài giây mở đầu, video được ghép nằm phía trên, bạn đứng phía trước, có hào quang cam và tiêu đề vàng.',
-    fit: 'Muốn bình luận, tiếp lời một video hay', notFit: 'Chỉ dùng cảnh của mình (dùng /hieukenh-quynh)',
-    quayVideo: 'Quay dọc đoạn mở đầu và đoạn kết của bạn, đầu và vai rõ.',
-    hoi: [['Chữ ký kênh và tiêu đề là gì?', 'Đưa chữ ký của bạn; tiêu đề không có thì công cụ tự nghĩ.']],
-    cho: 'Công cụ báo trước, khoảng 10 đến 20 phút', sua: ['Đổi tiêu đề thành …', 'Giảm hào quang', 'Đổi đoạn kết'],
-    luuY: 'Video của người khác nên ghi nguồn khi đăng.' },
-
-  { id: 'k-videongan', loc: ['coach','sk','tc','so'], nganh: 'Mọi ngành có người nói, video dưới 1 phút', cmd: '/hieukenh-videongan', name: 'Video ngắn cắt thật sát',
-    look: 'Bỏ câu lặp, khoảng lặng, tiếng hít thở và chép miệng; có tiêu đề và chữ ý chính, không chèn minh họa.',
-    fit: 'Video người nói xong dưới 1 phút', notFit: 'Video dài hơn 1 phút (dùng /hieukenh-quynh)',
-    quayVideo: 'Quay dọc, mặt rõ, nói liền mạch. Vấp thì nói lại luôn câu đó.',
-    hoi: [['Muốn tiêu đề hay gu nào?', 'Nói bằng lời, hoặc để công cụ tự đề xuất.']],
-    cho: CHO_NGAN, sua: ['Chỗ giây 10 cắt cụt chữ, nới ra', 'Đổi tiêu đề thành …'] }
+    cho: 'Công cụ báo trước thời gian chờ', sua: ['Tên món ở giây 12 sai, sửa thành …', 'Đổi giọng đọc', 'Nhạc nhỏ lại'] }
 ];
 
 const lenhCua = k => k.lenh || (k.cmd + ' ' + DUONG_DAN);

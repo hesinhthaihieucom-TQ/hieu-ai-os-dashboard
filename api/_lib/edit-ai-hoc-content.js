@@ -138,7 +138,7 @@ const MODULES = [
       types: KIEU.map(theCua),
       steps: ['Không có người nói: chữ đặt trên video để người xem đọc và lưu thì /hieukenh-textvideo, cảnh quay cần chữ thì /hieukenh-quynh kèm chủ đề.',
               'Bán hàng: khoá học, app có link thì /hieukenh-quangcao; mỹ phẩm thì /hieukenh-mypham1 hoặc /hieukenh-mypham2.',
-              'Sức khỏe, món ăn: /hieukenh-suckhoe. Khoe cảnh làm dịch vụ làm đẹp: /hieukenh-dichvu.',
+              'Sức khỏe, món ăn: /hieukenh-suckhoe. Khoe cảnh làm dịch vụ làm đẹp: /hieukenh-spa.',
               'Dẫn đi xem nhà, dự án: /hieukenh-batdongsan1 hoặc /hieukenh-batdongsan2.',
               'Chia sẻ có các bước: /hieukenh-hocthuat. Giải thích hiểu lầm: /hieukenh-chuyengia. Đếm số có hiệu ứng: /hieukenh-hieuung.',
               'Phân vân thì cứ gõ /hieukenh-quynh, công cụ tự nhận ra kiểu video và nói cho bạn biết.'],
