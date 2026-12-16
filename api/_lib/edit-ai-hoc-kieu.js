@@ -104,7 +104,39 @@ const KIEU = [
     fit: 'Dự án nghỉ dưỡng, ven biển, nhà mẫu; có flycam, vị trí', notFit: 'Ngồi một chỗ nói nhiều số liệu (dùng /hieukenh-batdongsan1)',
     quayVideo: 'Người dẫn đứng tại dự án, quay rộng, chừa khoảng trời phía trên đầu cho chữ lớn.',
     hoi: [['Tên dự án, con số, khoảng cách (km) thật?', 'Chỉ đưa số đã kiểm chứng.'], ['Có ảnh, clip flycam không?', 'Đưa đường dẫn thư mục.']],
-    cho: CHO_BDS, sua: ['Chữ sau lưng bị che nhiều, đẩy lên', 'Bản đồ ở giây 50 đổi thành …'] }
+    cho: CHO_BDS, sua: ['Chữ sau lưng bị che nhiều, đẩy lên', 'Bản đồ ở giây 50 đổi thành …'] },
+
+  { id: 'k-vlog', loc: ['quan','coach'], nganh: 'Du lịch, đời thường, homestay, resort, xây kênh cá nhân', cmd: '/hieukenh-vlog', name: 'Vlog du lịch không cần nói', img: 'bia-vlog.jpg', vid: 'kieu-vlog.mp4',
+    lenh: '/hieukenh-vlog ' + DUONG_DAN + ' địa điểm TÊN-NƠI-BẠN-ĐI',
+    look: 'Chọn cảnh đẹp từ video quay dài, chữ trắng tinh tế, chữ nằm sau lưng người, chuyển cảnh theo nhịp nhạc.',
+    fit: 'Có nhiều đoạn quay đi chơi, muốn một video 30 đến 45 giây', notFit: 'Muốn ngồi nói trước máy (dùng /hieukenh-quynh)',
+    quayVideo: 'Quay dọc nhiều đoạn: đi bộ, xoay người, cười với máy, toàn cảnh. Mỗi đoạn giữ vài giây, máy chắc.',
+    hoi: [['Đi đâu, muốn video dài bao lâu?', 'Nói tên nơi đó; không nói độ dài thì khoảng 45 giây.'], ['Bạn có bài nhạc muốn dùng không?', 'Có thì đưa file, không thì công cụ gợi ý vài bài cho bạn chọn.']],
+    cho: 'Công cụ báo trước, khoảng 15 đến 20 phút', sua: ['Đổi cảnh ở giây 20', 'Đổi nhạc khác', 'Chữ ở cuối sửa thành …'] },
+
+  { id: 'k-reviewfood', loc: ['quan'], nganh: 'Quán ăn, nhà hàng, quán cà phê, người review đồ ăn', cmd: '/hieukenh-reviewfood', name: 'Review đồ ăn, quán xá', img: 'bia-review-an.jpg', vid: 'kieu-review-an.mp4',
+    lenh: '/hieukenh-reviewfood ' + DUONG_DAN + ' quán TÊN-QUÁN',
+    look: 'Xếp lại cảnh cho đủ món, chữ hiệu ứng viết tay, nhãn địa điểm, giọng đọc khớp từng cảnh và nhạc nền.',
+    fit: 'Có cảnh quay món ăn và không gian quán', notFit: 'Ngồi một chỗ kể chuyện (dùng /hieukenh-quynh)',
+    quayVideo: 'Quay dọc: mặt tiền, không gian, từng món cận cảnh, gắp và ăn thử.',
+    hoi: [['Tên quán, địa chỉ, giá?', 'Đưa đúng thông tin thật, không có giá thì bỏ.'], ['Giọng đọc và nhạc thế nào?', 'Chọn giọng bạn thích hoặc đưa file giọng đọc, file nhạc.']],
+    cho: 'Công cụ báo trước thời gian chờ', sua: ['Tên món ở giây 12 sai, sửa thành …', 'Đổi giọng đọc', 'Nhạc nhỏ lại'] },
+
+  { id: 'k-ghepvideo', loc: ['coach','so','sk','tc'], nganh: 'Phát triển bản thân, coach, chia sẻ quan điểm từ video của người khác', cmd: '/hieukenh-ghepvideo', name: 'Ghép video: mình mở đầu rồi nối video khác', img: 'bia-ghep-video.jpg',
+    lenh: '/hieukenh-ghepvideo ' + DUONG_DAN + ' DÁN-VIDEO-CẦN-GHÉP',
+    look: 'Bạn nói vài giây mở đầu, video được ghép nằm phía trên, bạn đứng phía trước, có hào quang cam và tiêu đề vàng.',
+    fit: 'Muốn bình luận, tiếp lời một video hay', notFit: 'Chỉ dùng cảnh của mình (dùng /hieukenh-quynh)',
+    quayVideo: 'Quay dọc đoạn mở đầu và đoạn kết của bạn, đầu và vai rõ.',
+    hoi: [['Chữ ký kênh và tiêu đề là gì?', 'Đưa chữ ký của bạn; tiêu đề không có thì công cụ tự nghĩ.']],
+    cho: 'Công cụ báo trước, khoảng 10 đến 20 phút', sua: ['Đổi tiêu đề thành …', 'Giảm hào quang', 'Đổi đoạn kết'],
+    luuY: 'Video của người khác nên ghi nguồn khi đăng.' },
+
+  { id: 'k-videongan', loc: ['coach','sk','tc','so'], nganh: 'Mọi ngành có người nói, video dưới 1 phút', cmd: '/hieukenh-videongan', name: 'Video ngắn cắt thật sát',
+    look: 'Bỏ câu lặp, khoảng lặng, tiếng hít thở và chép miệng; có tiêu đề và chữ ý chính, không chèn minh họa.',
+    fit: 'Video người nói xong dưới 1 phút', notFit: 'Video dài hơn 1 phút (dùng /hieukenh-quynh)',
+    quayVideo: 'Quay dọc, mặt rõ, nói liền mạch. Vấp thì nói lại luôn câu đó.',
+    hoi: [['Muốn tiêu đề hay gu nào?', 'Nói bằng lời, hoặc để công cụ tự đề xuất.']],
+    cho: CHO_NGAN, sua: ['Chỗ giây 10 cắt cụt chữ, nới ra', 'Đổi tiêu đề thành …'] }
 ];
 
 const lenhCua = k => k.lenh || (k.cmd + ' ' + DUONG_DAN);
