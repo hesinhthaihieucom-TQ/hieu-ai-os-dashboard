@@ -909,6 +909,15 @@
   function dongDau(s){ var d=String(s||'').split('\n').filter(function(x){ return x.trim(); })[0]||''; return d.length>90?d.slice(0,90)+'…':d; }
   function ngayNgan(iso){ var a=String(iso||'').split('-'); return iso===isoL(new Date())?'Hôm nay':(a.length===3?a[2]+'/'+a[1]:''); }
   function toiTab(k){ if(CTX.go){ CTX.go(k); try{ window.scrollTo(0,0); }catch(e){} } }
+  // Ai xây Fanpage thì bài đăng tự động tự vào Fanpage (Quỳnh chốt 16/12/2026). Lấy theo lựa chọn loai_trang; chưa chọn thì suy từ ô cài đặt đã bật.
+  function loaiTrang(D){ D=D||ddData(); if(D.loai_trang) return D.loai_trang; var a=D.cai_dat_dang||{}; if(a.fanpage&&a.fanpage.bat) return a.fb&&a.fb.bat?'ca-hai':'fanpage'; return 'ca-nhan'; }
+  function chonLoaiTrang(root, D){
+    var cur=loaiTrang(D), c=el('div','kvcard'); c.style.cssText='padding:10px 14px;margin:0 0 10px';
+    c.innerHTML='<div style="font-weight:800;margin-bottom:6px">Bạn đang xây trang nào?</div><div style="display:flex;gap:6px;flex-wrap:wrap">'+[['ca-nhan','Trang cá nhân'],['fanpage','Fanpage'],['ca-hai','Cả hai']].map(function(o){ var on=cur===o[0]; return '<button type="button" class="kvx" data-k="'+o[0]+'" aria-pressed="'+on+'" style="margin:0'+(on?';background:#16A34A;color:#fff;border-color:#16A34A':'')+'">'+(on?'✓ ':'')+o[1]+'</button>'; }).join('')+'</div><div class="kvmo ltm" style="margin:4px 0 0"></div>';
+    Array.prototype.forEach.call(c.querySelectorAll('button'),function(b){ b.onclick=function(){ var k=b.getAttribute('data-k'), m=c.querySelector('.ltm'); m.textContent='Đang lưu...';
+      capNhatDuyet(function(data){ data.loai_trang=k; (data.hang_doi||[]).forEach(function(x){ if(/Đã đăng/i.test(txt(x.tt)||'')) return; var ds=(x.nen||['fb']).filter(function(q){ return q!=='fb'&&q!=='fanpage'; }); x.nen=(k==='ca-nhan'?['fb']:k==='fanpage'?['fanpage']:['fb','fanpage']).concat(ds); }); },
+        function(err){ if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } nenCur=k==='fanpage'?'fanpage':'fb'; toiTabGiu('duyet-dang'); }); }; });
+    root.appendChild(c); }
   function nutTuDong(c, bai){
     var box=c.querySelector('.hntd'), bl=c.querySelector('.hnbl'), note=c.querySelector('.hntdm');
     function co(){ return (ddData().hang_doi||[]).filter(function(x){ return x.id===bai.id; })[0]; }
@@ -919,6 +928,7 @@
     box.onclick=function(){
       var cu=co(); if(cu){ nenCur=(cu.nen||['fb'])[0]; toiTab('duyet-dang'); return; }
       var all=ddData().cai_dat_dang||{}, video=/reel|video/i.test(bai.dang||''), nen=(video?['fb','fanpage','tiktok','youtube']:['fb','fanpage']).filter(function(k){ return all[k]&&all[k].bat; });
+      var lt=loaiTrang(); if(lt!=='ca-nhan') nen=(lt==='fanpage'?['fanpage']:['fb','fanpage']).concat(nen.filter(function(k){ return k!=='fb'&&k!=='fanpage'; }));
       if(!nen.length) nen=['fb'];
       var m={}; Object.keys(bai).forEach(function(k){ m[k]=bai[k]; }); m.nen=nen; m.tt={t:'Đã duyệt',c:'ok'};
       box.disabled=true; box.textContent='Đang đưa sang...';
@@ -1027,6 +1037,8 @@
     if(!bl){
       var tat=(D.muc||[]).filter(function(m){ return !laBL(m); }), bar=el('div','kvseg');
       var hd=D.hang_doi||[];
+      if(loaiTrang(D)==='fanpage'&&nenCur==='fb') nenCur='fanpage';
+      chonLoaiTrang(root, D);
       var cuaNen=function(k){ return hd.filter(function(x){ return (x.nen||['fb']).indexOf(k)>=0; }).sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); }); };
       var daDang=function(x){ return /Đã đăng/i.test(txt(x.tt)||''); };
       var choDuyet=function(ms){ return ms.filter(function(m){ return m.loai==='bang'; }).reduce(function(s,m){ return s+(m.hang||[]).filter(function(r){ return /Chờ duyệt/i.test(txt(r.tt)||''); }).length; },0); };
