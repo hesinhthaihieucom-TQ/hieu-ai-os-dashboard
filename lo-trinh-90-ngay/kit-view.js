@@ -918,12 +918,16 @@
       capNhatDuyet(function(data){ data.loai_trang=k; (data.hang_doi||[]).forEach(function(x){ if(/Đã đăng/i.test(txt(x.tt)||'')) return; var ds=(x.nen||['fb']).filter(function(q){ return q!=='fb'&&q!=='fanpage'; }); x.nen=(k==='ca-nhan'?['fb']:k==='fanpage'?['fanpage']:['fb','fanpage']).concat(ds); }); },
         function(err){ if(err){ m.textContent=err; m.style.color='#B91C1C'; return; } nenCur=k==='fanpage'?'fanpage':'fb'; toiTabGiu('duyet-dang'); }); }; });
     root.appendChild(c); }
+  function quaGio(x){ var m=/(\d{1,2})\s*h\s*(\d{0,2})/.exec(String(x.gio||'')), now=new Date(), nay=isoL(now); if(x.ngay<nay) return true; return x.ngay===nay&&!!m&&(now.getHours()*60+now.getMinutes())>(+m[1]*60+(+m[2]||0)); }
   function nutTuDong(c, bai){
     var box=c.querySelector('.hntd'), bl=c.querySelector('.hnbl'), note=c.querySelector('.hntdm');
     function co(){ return (ddData().hang_doi||[]).filter(function(x){ return x.id===bai.id; })[0]; }
     function coBL(){ return (((ddData().cai_dat_bl||{}).bai_chon)||[]).some(function(x){ return x.id===bai.id; }); }
     function loi(t){ note.textContent=t; note.style.color='#B91C1C'; }
-    function ve(){ box.textContent=co()?'✓ Đã vào Đăng tự động · Xem ›':'🤖 Đăng tự động bài này'; bl.textContent=coBL()?'✓ Claude trả lời bình luận bài này':'💬 Trả lời bình luận tự động'; }
+    // Bài đã vào đăng tự động phải khác hẳn nút chưa bấm, để không bấm 2 lần (Quỳnh chốt 16/12/2026).
+    function ve(){ var x=co(), xong=x&&/Đã đăng/i.test(txt(x.tt)||''), tre=x&&!xong&&quaGio(x);
+      box.textContent=!x?'🤖 Đăng tự động bài này':xong?'✅ Đã đăng rồi · Xem ›':tre?'⏰ Đã duyệt, quá giờ nên đăng bù · Xem ›':'✅ Đã duyệt, chờ Claude đăng · Xem ›';
+      box.style.background=!x?'#15803D':tre?'#FEF3C7':'#E5E7EB'; box.style.color=!x?'#fff':tre?'#92400E':'#374151'; bl.textContent=coBL()?'✓ Claude trả lời bình luận bài này':'💬 Trả lời bình luận tự động'; }
     ve();
     box.onclick=function(){
       var cu=co(); if(cu){ nenCur=(cu.nen||['fb'])[0]; toiTab('duyet-dang'); return; }
@@ -940,9 +944,9 @@
         function(err){ bl.disabled=false; ve(); if(err){ loi(err); return; } note.style.color='#15803D'; note.innerHTML=bo?'Đã bỏ khỏi danh sách trả lời bình luận.':'Claude chỉ trả lời bình luận những bài bạn chọn. Xem danh sách ở mục <b>Bình luận</b>.'; }); };
   }
   function theHangDoi(x, n){
-    var daDang=/Đã đăng/i.test(txt(x.tt)||''), qua=!daDang&&x.ngay<isoL(new Date());
+    var daDang=/Đã đăng/i.test(txt(x.tt)||''), qua=!daDang&&quaGio(x);
     var c=el('div','kvcard'); c.style.cssText='padding:12px 14px;margin:0 0 10px;border-left:5px solid '+(daDang?'#94A3B8':qua?'#F59E0B':'#16A34A');
-    c.innerHTML='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:17px">'+esc(ngayNgan(x.ngay))+' · '+esc(x.gio)+'</b><span class="kvmo" style="margin:0">'+esc(x.dang||'')+'</span><span class="kvb '+(daDang?'ok':qua?'warn':'ok')+'" style="margin-left:auto">'+(daDang?'✓ Đã đăng':qua?'Quá ngày, chưa đăng':'Chờ Claude đăng')+'</span></div>'+
+    c.innerHTML='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:17px">'+esc(ngayNgan(x.ngay))+' · '+esc(x.gio)+'</b><span class="kvmo" style="margin:0">'+esc(x.dang||'')+'</span><span class="kvb '+(daDang?'ok':qua?'warn':'ok')+'" style="margin-left:auto">'+(daDang?'✓ Đã đăng':qua?(x.ngay<isoL(new Date())?'Quá ngày, chưa đăng':'Quá giờ, sẽ đăng bù'):'Chờ Claude đăng')+'</span></div>'+
       '<div style="font-size:16px;font-weight:700;margin:6px 0">'+esc(dongDau(x.noi_dung||x.chude))+'</div>'+
       '<details><summary style="font-size:15px">Xem cả bài</summary><div style="white-space:pre-line;font-size:15.5px;margin-top:6px">'+esc(x.noi_dung||'')+'</div></details>'+
       (daDang?'':'<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px"><span style="font-size:14px;font-weight:700">Đăng lên:</span>'+NEN.filter(function(q){ return (q.k!=='tiktok'&&q.k!=='youtube')||/reel|video/i.test(x.dang||''); }).map(function(q){ var on=(x.nen||[]).indexOf(q.k)>=0; return '<button type="button" class="kvx hdn" data-k="'+q.k+'" aria-pressed="'+on+'" style="margin:0'+(on?';background:#16A34A;color:#fff;border-color:#16A34A':'')+'">'+(on?'✓ ':'')+esc(q.ten.replace(/^\S+\s/,''))+'</button>'; }).join('')+'<button type="button" class="kvx hdbo" style="margin:0 0 0 auto">🗑 Bỏ</button></div>')+'<div class="kvmo hdm" style="margin:4px 0 0"></div>';
