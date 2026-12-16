@@ -28,6 +28,7 @@ const VIBE_INFO = {
 // tc_categories luôn, để lần sau hiện lại ở đúng 1 nơi (cả đây và màn Quản Lý Danh Mục).
 
 const TOUR_STEPS = [
+  { selector: '#gc-cal-open', title: 'Xem và ghi ngày đã qua', text: 'Bấm ◀ ▶ để lùi/tiến từng ngày, hoặc bấm vào ngày để mở lịch tháng (ô xanh là ngày đã ghi). Chọn ngày nào thì ghi và xem đúng ngày đó.' },
   { selector: '#gc-type-chips', title: 'Thu nhập hay chi tiêu', text: 'Chọn đúng loại giao dịch trước — form bên dưới sẽ đổi theo (thu nhập hỏi chia quỹ, chi tiêu hỏi Tài sản/Tiêu sản).' },
   { selector: '#gc-vibe-chips', title: 'Vibe Check — bước quan trọng nhất', text: 'Chọn cảm nhận thật của bạn lúc tiền vào/ra. Đây là dữ liệu gốc cho toàn bộ tâm thức tài chính của cuốn sổ này, không phải lựa chọn cho có.' },
   { selector: '#gc-submit', title: 'Lưu giao dịch', text: 'Ghi chân thật mỗi ngày, dù khoản nhỏ nhất — đây là dữ liệu gốc mà Tổng Kết Tuần/Tháng và các tính năng khác đều dựa vào.' },
@@ -57,6 +58,9 @@ function render(container, ctx){
   const state = {
     loading: true,
     date: isoDate(new Date()),
+    // Lịch tháng để xem/ghi ngày đã qua (Quỳnh 16/12: "phải để cho mình xem và ghi những ngày đã qua, phải có lịch ngày")
+    // — trước chỉ có ô chọn ngày giấu trong nút ⋯ nên không ai thấy.
+    cal: { open:false, month: isoDate(new Date()).slice(0,7), days:{}, loading:false },
     entries: [],
     form: { type:'expense', amount:'', description:'', category:'', category_label:'', vibe:null, vibe_reason:'' },
     saving: false,
@@ -230,6 +234,73 @@ function render(container, ctx){
     state.testPushBusy = false; draw();
   }
 
+  // ---- Lịch ngày ----
+  const pad2 = n => String(n).padStart(2,'0');
+  function shiftMonth(m, d){ const [y,mo] = m.split('-').map(Number); const t = new Date(y, mo-1+d, 1); return t.getFullYear()+'-'+pad2(t.getMonth()+1); }
+  function shiftDay(iso, d){ const t = new Date(iso+'T00:00:00'); t.setDate(t.getDate()+d); return isoDate(t); }
+  function dayLabel(iso){
+    const today = isoDate(new Date());
+    if(iso === today) return 'Hôm nay';
+    if(iso === shiftDay(today,-1)) return 'Hôm qua';
+    const t = new Date(iso+'T00:00:00');
+    return ['CN','T2','T3','T4','T5','T6','T7'][t.getDay()] + ', ' + iso.split('-').reverse().join('/');
+  }
+  async function loadCal(){
+    const m = state.cal.month; state.cal.loading = true; draw();
+    const { data } = await ctx.supabase.from('tc_finance_entries').select('entry_date,type,amount')
+      .eq('user_id', ctx.user.id).gte('entry_date', m+'-01').lt('entry_date', shiftMonth(m,1)+'-01');
+    if(state.cal.month !== m) return;
+    const days = {};
+    (data||[]).forEach(e=>{ const d = days[e.entry_date] = days[e.entry_date] || { inc:0, exp:0, n:0 }; d.n++; if(e.type==='income') d.inc += Number(e.amount); else if(e.type==='expense') d.exp += Number(e.amount); });
+    state.cal.days = days; state.cal.loading = false; draw();
+  }
+  function goDate(iso){
+    const today = isoDate(new Date()); if(iso > today) iso = today;
+    state.date = iso; state.cal.open = false;
+    // Đang sửa: đổi ngày = chuyển giao dịch sang ngày đó (giữ nguyên như ô chọn ngày cũ), không tải ngày khác.
+    if(state.editingId) draw(); else load();
+  }
+  function dateBarHtml(){
+    const today = isoDate(new Date()), isToday = state.date === today;
+    const nb = 'width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;';
+    return `<div style="display:flex;align-items:center;gap:8px;margin:0 52px 12px 0;">
+        <span data-gc-shift="-1" style="${nb}">◀</span>
+        <div id="gc-cal-open" style="flex:1;min-width:0;text-align:center;padding:10px 8px;border-radius:16px;cursor:pointer;font-size:17px;font-weight:800;background:${isToday?'var(--panel)':'var(--gold-soft)'};border:2px solid ${isToday?'var(--line)':'var(--gold)'};">📅 ${esc(dayLabel(state.date))} ▾</div>
+        <span data-gc-shift="1" style="${nb}${isToday?'opacity:.3;pointer-events:none;':''}">▶</span>
+      </div>
+      ${isToday ? '' : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-4px 0 12px;font-size:15px;color:var(--gold-dark);font-weight:700;"><span>✍️ Đang ghi cho ngày ${esc(state.date.split('-').reverse().slice(0,2).join('/'))}</span><span id="gc-go-today" style="cursor:pointer;color:var(--accent);white-space:nowrap;">Về hôm nay ↩</span></div>`}`;
+  }
+  function calSheetHtml(){
+    const c = state.cal; if(!c.open) return '';
+    const [y,mo] = c.month.split('-').map(Number);
+    const first = new Date(y, mo-1, 1), nDays = new Date(y, mo, 0).getDate();
+    const lead = (first.getDay()+6)%7; // tuần bắt đầu Thứ Hai, khớp startOfWeek() của app
+    const today = isoDate(new Date());
+    const cells = [];
+    for(let i=0;i<lead;i++) cells.push('<div></div>');
+    for(let d=1; d<=nDays; d++){
+      const iso = `${c.month}-${pad2(d)}`, info = c.days[iso], future = iso > today, sel = iso === state.date;
+      cells.push(`<div ${future?'':`data-gc-pick="${iso}"`} style="aspect-ratio:1/1.15;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:${future?'default':'pointer'};opacity:${future?.35:1};background:${sel?'var(--accent)':info?'var(--accent-soft)':'transparent'};color:${sel?'#fff':'var(--ink)'};border:${iso===today&&!sel?'2px solid var(--accent)':'2px solid transparent'};">
+        <b style="font-size:16px;line-height:1;">${d}</b>
+        ${info ? `<span style="font-size:10.5px;font-weight:700;line-height:1;color:${sel?'#fff':'var(--danger)'};">${info.exp?fmtMoneyShort(info.exp):'•'}</span>` : '<span style="font-size:10.5px;line-height:1;">&nbsp;</span>'}
+      </div>`);
+    }
+    const cur = c.month >= today.slice(0,7);
+    const nb = 'width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;cursor:pointer;';
+    return `<div class="gc-sheet open"><div class="gc-sheet-in">
+      <div class="gc-sheet-head"><b>📅 Chọn ngày</b><span class="gc-x" data-gc-cal-close="1">✕</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <span data-gc-cal-m="-1" style="${nb}">◀</span>
+        <b style="font-size:18px;">Tháng ${mo}/${y}</b>
+        <span data-gc-cal-m="1" style="${nb}${cur?'opacity:.3;pointer-events:none;':''}">▶</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:4px;">${['T2','T3','T4','T5','T6','T7','CN'].map(t=>`<span>${t}</span>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">${cells.join('')}</div>
+      <div style="font-size:14px;color:var(--ink-soft);margin-top:10px;text-align:center;">${c.loading?'…':'Ô xanh = ngày đã ghi · số đỏ = đã chi'}</div>
+      <button class="btn btn-ghost btn-full" data-gc-pick="${today}" style="margin:12px 0 0;">📅 Hôm nay</button>
+    </div></div>`;
+  }
+
   async function load(){
     state.loading = true; state.error = null; draw();
     const { data, error } = await ctx.supabase.from('tc_finance_entries')
@@ -333,6 +404,8 @@ function render(container, ctx){
 
     return `
       <span class="tour-trigger" id="gc-start-tour">❓</span>
+      ${dateBarHtml()}
+      ${calSheetHtml()}
       <div id="gc-form-card" class="gc-screen" style="${state.editingId?'outline:2px solid var(--accent);outline-offset:6px;border-radius:18px;':''}">
         ${state.error ? `<div class="gc-toast">${esc(state.error)}</div>` : ''}
         ${state.editingId ? `<div class="gc-toast" style="background:var(--accent);">✏️ Đang sửa — chỉnh xong bấm ✓</div>` : ''}
@@ -486,6 +559,13 @@ function render(container, ctx){
     // Đang sửa: đổi ngày nghĩa là chuyển giao dịch sang ngày đó, KHÔNG được chuyển trang xem ngày khác
     // (load() sẽ làm mất giao dịch đang sửa khỏi danh sách) — chỉ ghi nhận ngày mới, lưu xong mới tải lại.
     container.querySelector('#gc-date').onchange = (e)=>{ state.date = e.target.value; if(!state.editingId) load(); };
+    container.querySelectorAll('[data-gc-shift]').forEach(el=>{ el.onclick = ()=>goDate(shiftDay(state.date, Number(el.getAttribute('data-gc-shift')))); });
+    const calOpen = container.querySelector('#gc-cal-open');
+    if(calOpen) calOpen.onclick = ()=>{ state.cal.open = true; state.cal.month = state.date.slice(0,7); loadCal(); };
+    const goToday = container.querySelector('#gc-go-today'); if(goToday) goToday.onclick = ()=>goDate(isoDate(new Date()));
+    container.querySelectorAll('[data-gc-cal-close]').forEach(el=>{ el.onclick = ()=>{ state.cal.open = false; draw(); }; });
+    container.querySelectorAll('[data-gc-cal-m]').forEach(el=>{ el.onclick = ()=>{ state.cal.month = shiftMonth(state.cal.month, Number(el.getAttribute('data-gc-cal-m'))); state.cal.days = {}; loadCal(); }; });
+    container.querySelectorAll('[data-gc-pick]').forEach(el=>{ el.onclick = ()=>goDate(el.getAttribute('data-gc-pick')); });
     const cancelEditBtn = container.querySelector('#gc-cancel-edit');
     if(cancelEditBtn) cancelEditBtn.onclick = cancelEdit;
     container.querySelectorAll('[data-toggle-options]').forEach(el=>{
