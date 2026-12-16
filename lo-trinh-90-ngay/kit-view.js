@@ -566,13 +566,13 @@
         h+='<div class="kvmo kvpickmsg" style="margin:4px 0 0">Bấm "Chọn bài này": bài được đưa sang tab Hôm nay, bạn vẫn ở lại trang lịch.</div>';
       } else h+='<div class="kvmo" style="margin:10px 0 0">5 bản viết sẵn cho ô này sẽ có khi chạy <code>/hieukenh-4-hom-nay</code> sáng hôm đó; bạn chọn bản ưng nhất ngay tại đây.</div>';
       det.innerHTML=h+'</div>';
-      var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(txts[k]) txts[k].textContent=b.noi_dung; });
+      var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(!txts[k]) return; txts[k].textContent=b.noi_dung; var bx=cmtBox(b.cmt_tiep); if(bx) txts[k].parentNode.insertBefore(bx,txts[k].nextSibling); });
       var db=det.querySelector('.kvdoi'); if(db) db.onclick=function(){ doiBai(p,r,i,db); };
       var cb=det.querySelector('.kvcho'); if(cb) cb.onclick=function(){ CTX.dangChuyen={r:r,i:i}; var bn=document.querySelector('#kit .kvkeomsg'); if(bn){ bn.innerHTML='↕️ Đang chuyển ô <b>'+DAYS[i]+' '+esc(p.slots[r])+'</b>: bấm vào ô muốn đổi chỗ (ô trống cũng được). <button type="button" class="kvx kvhuy">Huỷ</button>'; bn.style.display='block'; bn.querySelector('.kvhuy').onclick=function(){ CTX.dangChuyen=null; bn.style.display='none'; }; bn.scrollIntoView({block:'center',behavior:'smooth'}); } };
       var vb=det.querySelector('.kvvl'); if(vb) vb.onclick=function(){ danhDau(p,r,i,vb,'viet_lai'); };
       if(c.viet_lai) hienLenh('viet_lai',tenO); else if(c.muon_doi) hienLenh('muon_doi',tenO);
       Array.prototype.forEach.call(det.querySelectorAll('.kvpick'),function(btn){ btn.onclick=function(){ var b=(btn.getAttribute('data-l')==='khac'?c.khac:c.ban)[+btn.getAttribute('data-k')], bm=byId[b.mau]||{}; btn.textContent='Đang lưu...'; btn.disabled=true;
-        pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,ghim:b.ghim||'',hashtag:b.hashtag||c.hashtag||'',links:c.links||[],lam:c.lam||null},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } /* Quỳnh 09/12: chọn bài xong KHÔNG tự nhảy sang tab Hôm nay (nhảy trang làm giật, mất chỗ đang xem); bài vẫn đã được lưu sang Hôm nay, ở lại lịch để chọn tiếp ô khác */ var sy=window.pageYOffset; showCell(p,r,i); try{ window.scrollTo(0,sy); }catch(e){} var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa bài sang tab <b>Hôm nay</b> ✓ Bạn vẫn ở lại lịch, cứ chọn tiếp ô khác.'; }); }; });
+        pushPick({ngay:ngay,thu:DAYS[i],gio:p.slots[r],dang:c.dang,nganh:c.nganh||'',loai:c.loai,chude:c.chude,mau:bm.ten||b.mau,noi_dung:b.noi_dung,cmt_tiep:b.cmt_tiep||'',ghim:b.ghim||'',hashtag:b.hashtag||c.hashtag||'',links:c.links||[],lam:c.lam||null},function(err){ if(err){ btn.disabled=false; btn.textContent='Chọn bài này'; det.querySelector('.kvpickmsg').textContent=err; return; } /* Quỳnh 09/12: chọn bài xong KHÔNG tự nhảy sang tab Hôm nay (nhảy trang làm giật, mất chỗ đang xem); bài vẫn đã được lưu sang Hôm nay, ở lại lịch để chọn tiếp ô khác */ var sy=window.pageYOffset; showCell(p,r,i); try{ window.scrollTo(0,sy); }catch(e){} var msg=det.querySelector('.kvpickmsg'); if(msg) msg.innerHTML='Đã đưa bài sang tab <b>Hôm nay</b> ✓ Bạn vẫn ở lại lịch, cứ chọn tiếp ô khác.'; }); }; });
     }
     // Kiểu A (Quỳnh chọn 03/12): trang không tự gọi AI; đánh dấu ô + đưa câu lệnh để học viên dán vào Claude của họ, Claude viết lại theo hồ sơ kênh rồi đẩy lên
     function hienLenh(loai,tenO){ var box=det.querySelector('.kvlenh'); if(!box) return;
@@ -725,6 +725,24 @@
   function copyBtn(btn, t, node){ var ok=function(){ btn.textContent='Đã sao chép ✓'; }, no=function(){ var rg=document.createRange(); rg.selectNodeContents(node); var sl=window.getSelection(); sl.removeAllRanges(); sl.addRange(rg); btn.textContent='Đã chọn, bấm Ctrl+C'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,no); else no(); }
   // Bài dài thu gọn, bấm "Đọc thêm" mới mở (luật chung của các app)
   function thuGon(node){ setTimeout(function(){ if(node.scrollHeight<=260) return; node.style.maxHeight='220px'; node.style.overflow='hidden'; var b=el('button','kvx','Đọc thêm ▾'); b.type='button'; b.style.marginTop='6px'; b.onclick=function(){ var mo=node.style.maxHeight==='none'; node.style.maxHeight=mo?'220px':'none'; b.textContent=mo?'Đọc thêm ▾':'Thu gọn ▴'; }; node.parentNode.insertBefore(b,node.nextSibling); },0); }
+  // Phần cách làm để ở bình luận (Quỳnh 16/12: "dễ nhìn, không loạn, không dài dằng dặc"): mặc định đóng 1 dòng; mở ra thì chia
+  // thành từng bình luận theo tiêu đề, mỗi bình luận đóng riêng và có nút Chép riêng.
+  function tachCmt(t){ var ds=[]; String(t||'').split(/\n\s*\n/).forEach(function(kh){ var k=kh.trim(); if(!k) return; var moi=/^💬/.test(k); k=k.replace(/^💬\s*/,'');
+      var d=k.split('\n')[0], tieuDe=d.length<=90&&d===d.toUpperCase()&&d!==d.toLowerCase();
+      if(!ds.length||moi||tieuDe) ds.push(k); else ds[ds.length-1]+='\n\n'+k; }); return ds; }
+  function cmtBox(ct){ var ds=tachCmt(ct); if(!ds.length) return null;
+    var box=el('details'); box.style.cssText='margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 12px';
+    box.innerHTML='<summary style="font-size:15px;font-weight:800;cursor:pointer">💬 Phần đăng ở bình luận ('+ds.length+')</summary><div class="kvmo" style="margin:6px 0 2px">Đăng bài xong thì chép từng phần bên dưới, dán thành bình luận theo thứ tự.</div>';
+    ds.forEach(function(k,i){ var dong=k.split('\n'), ten=dong[0], than=dong.slice(1).join('\n').trim()||ten;
+      var d=el('details'); d.style.cssText='margin-top:6px;background:#fff;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px';
+      d.innerHTML='<summary style="font-size:14.5px;font-weight:700;cursor:pointer"></summary><div style="white-space:pre-line;font-size:15px;line-height:1.55;margin-top:6px"></div><button class="kvx" type="button" style="margin-top:8px">Chép bình luận '+(i+1)+'</button>';
+      d.querySelector('summary').textContent=(i+1)+'. '+ten; var tx=d.querySelector('div'); tx.textContent=than;
+      d.querySelector('button').onclick=function(){ copyBtn(this, k, tx); }; box.appendChild(d); });
+    return box; }
+  // Bài đã chọn từ trước chưa mang theo phần bình luận thì lấy lại từ ô lịch có cùng nội dung
+  function cmtCua(noiDung){ var l=CTX.pages&&CTX.pages.lich&&CTX.pages.lich.data, ra='';
+    (((l&&l.tuan_nay)||{}).o||[]).forEach(function(row){ (row||[]).forEach(function(c){ if(c) (c.ban||[]).concat(c.khac||[]).forEach(function(b){ if(!ra&&b.cmt_tiep&&b.noi_dung===noiDung) ra=b.cmt_tiep; }); }); });
+    return ra; }
   // Mỗi bài ở Hôm nay có sẵn 2-3 bình luận link sản phẩm kèm câu mời, học viên bấm Chép rồi tự dán dưới bài (Quỳnh 03/12).
   // Link lấy từ bo-link.md qua lệnh 4, trang không tự nghĩ link.
   function linksHtml(ls){ ls=(ls||[]).filter(function(l){ return l&&l.moi; });
@@ -771,7 +789,7 @@
       if(khPhut&&!khPhut[gioSo(b.gio)]&&Object.keys(khPhut).length&&gl) return false;
       return true; });
     Object.keys(oLich).forEach(function(g){ if(KHh&&!KHh[g]) delete oLich[g]; });
-    Object.keys(oLich).forEach(function(g){ var c=oLich[g]; if(!baiHom.some(function(b){return b.gio===g;})&&(c.ban||[]).length) baiHom.push({gio:g,dang:c.dang,nganh:c.nganh,loai:c.loai,chude:c.chude,noi_dung:c.ban[0].noi_dung,ghim:c.ban[0].ghim,links:c.links||[],lam:c.lam}); });
+    Object.keys(oLich).forEach(function(g){ var c=oLich[g]; if(!baiHom.some(function(b){return b.gio===g;})&&(c.ban||[]).length) baiHom.push({gio:g,dang:c.dang,nganh:c.nganh,loai:c.loai,chude:c.chude,noi_dung:c.ban[0].noi_dung,cmt_tiep:c.ban[0].cmt_tiep,ghim:c.ban[0].ghim,links:c.links||[],lam:c.lam}); });
     var gios={}; baiHom.forEach(function(b){ gios[b.gio]=1; }); DC.forEach(function(x){ if(x.ngay===today) gios[x.gio]=1; });
     var list=Object.keys(gios).sort(function(a,b){ return gioSo(a)-gioSo(b); });
     var THU=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
@@ -823,8 +841,8 @@
       h+='<div class="hncd" style="margin:6px 0 2px">'+esc(pk?cauMo(pk.noi_dung):(x.chude||''))+'</div>'+(pk&&pk.mau?'<div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(pk.mau)+'</div>':'');
       // bài không ghi ngách thì mượn ngách của bài khác cùng ngày (03/12: 2 bài Chữ thuần của chị Hạnh không có ngách)
       var ngDu=(baiHom.concat(DC).filter(function(y){ return y&&y.nganh; })[0]||{}).nganh;
-      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0&&!/nền màu/i.test(x.dang||''), CT=x.cmt_tiep||(b&&b.cmt_tiep)||'';
-      h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+(CT?'<div style="margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:14px">💬 Bình luận đọc tiếp (đăng ngay sau bài)</b><button class="kvx hnctb" type="button" style="margin:0">Chép bình luận</button></div><div class="hnctx" style="white-space:pre-line;font-size:14.5px;margin-top:4px"></div></div>':'')+(x.ghim?ghimHtml(x.ghim):'');
+      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0&&!/nền màu/i.test(x.dang||''), CT=x.cmt_tiep||(b&&b.cmt_tiep)||cmtCua(x.noi_dung)||'';
+      h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+'<div class="hncmt"></div>'+(x.ghim?ghimHtml(x.ghim):'');
       h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>'+
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="hnbtn hntd" type="button" style="margin:0;background:#15803D"></button><button class="kvx hnbl" type="button" style="margin:0"></button></div><div class="kvmo hntdm" style="margin:4px 0 0"></div>';
       h+='<div class="hntep" style="margin-top:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:10px 12px"></div>';
@@ -842,7 +860,7 @@
       // Sao chép bài kèm luôn hashtag ở cuối, học viên dán một lần là đủ
       c.querySelector('.hncp').onclick=function(){ copyBtn(this, (x.noi_dung||'')+(coHT?'\n\n'+HT:''), tx); };
       // Chữ thuần chỉ 5-7 dòng, phần sau đăng ở bình luận đầu (Quỳnh 03/12)
-      var cx=c.querySelector('.hnctx'); if(cx){ cx.textContent=CT; c.querySelector('.hnctb').onclick=function(){ copyBtn(this, CT, cx); }; }
+      var bx=cmtBox(CT); if(bx) c.querySelector('.hncmt').appendChild(bx);
       var hx=c.querySelector('.hnhtx'); if(hx){ hx.textContent=HT; c.querySelector('.hnhtb').onclick=function(){ copyBtn(this, HT, hx); }; }
       var lktx=c.querySelectorAll('.hnlktx'); LKS.forEach(function(l,k){ if(lktx[k]) lktx[k].textContent=l.moi; });
       Array.prototype.forEach.call(c.querySelectorAll('.hnlk'),function(bt){ var k=+bt.getAttribute('data-k'); bt.onclick=function(){ copyBtn(bt, LKS[k].moi, lktx[k]); }; });
