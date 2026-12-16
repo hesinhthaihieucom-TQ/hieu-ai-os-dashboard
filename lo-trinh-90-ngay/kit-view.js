@@ -458,6 +458,7 @@
   // uu_tien do Claude ghi, mặc định giữ thứ tự khung nhưng Reel dài buổi tối xếp thứ 4 (chọn từ 4 bài mới hiện)
   function khungHien(TN, n){ var sl=(TN&&TN.slots)||[], ut=(TN&&TN.uu_tien)||null;
     if(!ut){ var ngay=sl.filter(function(g){return gioCua(g)<19;}), toi=sl.filter(function(g){return gioCua(g)>=19;}); ut=ngay.slice(0,3).concat(toi,ngay.slice(3)); }
+    ut=ut.concat(sl.filter(function(g){ return ut.indexOf(g)<0; }));
     var keep={}; ut.slice(0,Math.max(1,n||sl.length)).forEach(function(g){ keep[g]=1; }); return keep; }
   function gioCua(s){ var n=parseInt(String(s),10); return isNaN(n)?12:n; }
   // Reel dài chỉ vào khung tối, khung tối chỉ nhận Reel dài, Reel ngắn chỉ buổi sáng (luật REEL NGẮN SÁNG / REEL DÀI TỐI)
@@ -558,7 +559,7 @@
       // 5 bản theo đúng bài mẫu của ô; gợi ý từ kênh khác để MỤC RIÊNG, không trộn (Quỳnh 02/12)
       function list(arr,key,title){ if(!(arr||[]).length) return ''; var t='<div style="'+LBL+'">'+title+'</div>';
         arr.forEach(function(b,k){ var bm=byId[b.mau]||{}, on=picked&&picked.noi_dung===b.noi_dung;
-          t+='<div style="background:#fff;border:'+(on?'3px solid #16A34A':'1px solid var(--line)')+';border-radius:12px;padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>'+(key==='ban'?'Bản '+(k+1):'Gợi ý '+(k+1)+' · theo '+esc(bm.ten||b.mau))+'</b><button type="button" class="kvx kvpick" data-l="'+key+'" data-k="'+k+'"'+(on?' style="background:#16A34A;color:#fff;border-color:#16A34A"':'')+'>'+(on?'Đã chọn ✓':'Chọn bài này')+'</button></div><div class="kvtxt" style="white-space:pre-line;font-size:15px;margin-top:6px"></div>'+(b.ghim?ghimHtml(b.ghim):'')+'</div>'; });
+          t+='<div style="background:#fff;border:'+(on?'3px solid #16A34A':'1px solid var(--line)')+';border-radius:12px;padding:10px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap"><b>'+(key==='ban'?'Bản '+(k+1):'Gợi ý '+(k+1)+' · theo '+esc(bm.ten||b.mau))+'</b><button type="button" class="kvx kvpick" data-l="'+key+'" data-k="'+k+'"'+(on?' style="background:#16A34A;color:#fff;border-color:#16A34A"':'')+'>'+(on?'Đã chọn ✓':'Chọn bài này')+'</button></div><div class="kvtxt" style="white-space:pre-line;font-size:15px;margin-top:6px"></div>'+(b.ghim&&!(!b.cmt_tiep&&laChuoiCmt(b.ghim))?ghimHtml(b.ghim):'')+'</div>'; });
         return t; }
       if((c.ban||[]).length||(c.khac||[]).length){
         h+=list(c.ban,'ban',(c.ban||[]).length+' bản viết sẵn theo bài mẫu này, chọn bản bạn ưng nhất');
@@ -566,7 +567,7 @@
         h+='<div class="kvmo kvpickmsg" style="margin:4px 0 0">Bấm "Chọn bài này": bài được đưa sang tab Hôm nay, bạn vẫn ở lại trang lịch.</div>';
       } else h+='<div class="kvmo" style="margin:10px 0 0">5 bản viết sẵn cho ô này sẽ có khi chạy <code>/hieukenh-4-hom-nay</code> sáng hôm đó; bạn chọn bản ưng nhất ngay tại đây.</div>';
       det.innerHTML=h+'</div>';
-      var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(!txts[k]) return; txts[k].textContent=b.noi_dung; var bx=cmtBox(b.cmt_tiep); if(bx) txts[k].parentNode.insertBefore(bx,txts[k].nextSibling); });
+      var txts=det.querySelectorAll('.kvtxt'), all=(c.ban||[]).concat(c.khac||[]); all.forEach(function(b,k){ if(!txts[k]) return; txts[k].textContent=b.noi_dung; var bx=cmtBox(b.cmt_tiep||(laChuoiCmt(b.ghim)?b.ghim:'')); if(bx) txts[k].parentNode.insertBefore(bx,txts[k].nextSibling); });
       var db=det.querySelector('.kvdoi'); if(db) db.onclick=function(){ doiBai(p,r,i,db); };
       var cb=det.querySelector('.kvcho'); if(cb) cb.onclick=function(){ CTX.dangChuyen={r:r,i:i}; var bn=document.querySelector('#kit .kvkeomsg'); if(bn){ bn.innerHTML='↕️ Đang chuyển ô <b>'+DAYS[i]+' '+esc(p.slots[r])+'</b>: bấm vào ô muốn đổi chỗ (ô trống cũng được). <button type="button" class="kvx kvhuy">Huỷ</button>'; bn.style.display='block'; bn.querySelector('.kvhuy').onclick=function(){ CTX.dangChuyen=null; bn.style.display='none'; }; bn.scrollIntoView({block:'center',behavior:'smooth'}); } };
       var vb=det.querySelector('.kvvl'); if(vb) vb.onclick=function(){ danhDau(p,r,i,vb,'viet_lai'); };
@@ -727,13 +728,16 @@
   function thuGon(node){ setTimeout(function(){ if(node.scrollHeight<=260) return; node.style.maxHeight='220px'; node.style.overflow='hidden'; var b=el('button','kvx','Đọc thêm ▾'); b.type='button'; b.style.marginTop='6px'; b.onclick=function(){ var mo=node.style.maxHeight==='none'; node.style.maxHeight=mo?'220px':'none'; b.textContent=mo?'Đọc thêm ▾':'Thu gọn ▴'; }; node.parentNode.insertBefore(b,node.nextSibling); },0); }
   // Phần cách làm để ở bình luận (Quỳnh 16/12: "dễ nhìn, không loạn, không dài dằng dặc"): mặc định đóng 1 dòng; mở ra thì chia
   // thành từng bình luận theo tiêu đề, mỗi bình luận đóng riêng và có nút Chép riêng.
-  function tachCmt(t){ var ds=[]; String(t||'').split(/\n\s*\n/).forEach(function(kh){ var k=kh.trim(); if(!k) return; var moi=/^💬/.test(k); k=k.replace(/^💬\s*/,'');
+  function laChuoiCmt(t){ return /\[Bình luận \d+\]/i.test(String(t||'')); }
+  function tachCmt(t){ if(laChuoiCmt(t)) return String(t).split(/\[Bình luận \d+\]/i).map(function(x){ return x.trim(); }).filter(Boolean);
+    var ds=[]; String(t||'').split(/\n\s*\n/).forEach(function(kh){ var k=kh.trim(); if(!k) return; var moi=/^💬/.test(k); k=k.replace(/^💬\s*/,'');
       var d=k.split('\n')[0], tieuDe=d.length<=90&&d===d.toUpperCase()&&d!==d.toLowerCase();
       if(!ds.length||moi||tieuDe) ds.push(k); else ds[ds.length-1]+='\n\n'+k; }); return ds; }
   function cmtBox(ct){ var ds=tachCmt(ct); if(!ds.length) return null;
     var box=el('details'); box.style.cssText='margin-top:8px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:8px 12px';
     box.innerHTML='<summary style="font-size:15px;font-weight:800;cursor:pointer">💬 Phần đăng ở bình luận ('+ds.length+')</summary><div class="kvmo" style="margin:6px 0 2px">Đăng bài xong thì chép từng phần bên dưới, dán thành bình luận theo thứ tự.</div>';
-    ds.forEach(function(k,i){ var dong=k.split('\n'), ten=dong[0], than=dong.slice(1).join('\n').trim()||ten;
+    ds.forEach(function(k,i){ var dong=k.split('\n'), ten=dong[0], than=dong.slice(1).join('\n').trim();
+      if(ten.length>80||!than){ than=k; if(ten.length>60) ten=ten.slice(0,60).replace(/\s+\S*$/,'')+'…'; }
       var d=el('details'); d.style.cssText='margin-top:6px;background:#fff;border:1px solid #FDE68A;border-radius:8px;padding:8px 10px';
       d.innerHTML='<summary style="font-size:14.5px;font-weight:700;cursor:pointer"></summary><div style="white-space:pre-line;font-size:15px;line-height:1.55;margin-top:6px"></div><button class="kvx" type="button" style="margin-top:8px">Chép bình luận '+(i+1)+'</button>';
       d.querySelector('summary').textContent=(i+1)+'. '+ten; var tx=d.querySelector('div'); tx.textContent=than;
@@ -841,7 +845,7 @@
       h+='<div class="hncd" style="margin:6px 0 2px">'+esc(pk?cauMo(pk.noi_dung):(x.chude||''))+'</div>'+(pk&&pk.mau?'<div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(pk.mau)+'</div>':'');
       // bài không ghi ngách thì mượn ngách của bài khác cùng ngày (03/12: 2 bài Chữ thuần của chị Hạnh không có ngách)
       var ngDu=(baiHom.concat(DC).filter(function(y){ return y&&y.nganh; })[0]||{}).nganh;
-      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0&&!/nền màu/i.test(x.dang||''), CT=x.cmt_tiep||(b&&b.cmt_tiep)||cmtCua(x.noi_dung)||'';
+      var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0&&!/nền màu/i.test(x.dang||''), CT=x.cmt_tiep||(b&&b.cmt_tiep)||cmtCua(x.noi_dung)||(laChuoiCmt(x.ghim||(b&&b.ghim))?(x.ghim||b.ghim):'');
       h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+'<div class="hncmt"></div>'+(x.ghim?ghimHtml(x.ghim):'');
       h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>'+
         '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="hnbtn hntd" type="button" style="margin:0;background:#15803D"></button><button class="kvx hnbl" type="button" style="margin:0"></button></div><div class="kvmo hntdm" style="margin:4px 0 0"></div>';
