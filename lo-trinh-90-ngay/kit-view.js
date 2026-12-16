@@ -165,7 +165,12 @@
   '#kit tr:hover td{background:transparent}#kit .kvtw+.kvfil{margin-top:8px}'+
   '#kit td .kvb{white-space:normal;text-align:right}#kit .kvgrid{min-width:0}#kit.kvdark tr{background:#1F2937;border-color:#374151;box-shadow:none}}'+
   '@media(min-width:861px){#kit .kvlay{gap:32px}#kit .kvhome{gap:14px}#kit .kvh1{padding:16px 18px}#kit .kvh1 b{font-size:30px}}';
-  CSS += '#kit .kvtg{display:block;width:100%;margin:8px 0 0;font:inherit;font-weight:800;font-size:14.5px;color:var(--brand);background:#FFF7ED;border:1px dashed #FDBA74;border-radius:10px;padding:8px;cursor:pointer}#kit .kvdt{margin-top:10px}#kit.kvdark .kvtg{background:#2A1F14;border-color:#7C2D12}'+
+  CSS += '#kit .hnngay button{flex:1 1 0;min-width:0;padding:8px 4px}#kit .hnngay small{display:block;font-size:12px;font-weight:600;opacity:.75}'+
+    '#kit .hndau{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#kit .hndg{font-size:14px;color:var(--mute);font-weight:700;flex:1;min-width:0}#kit .hnxong{display:flex;gap:6px;align-items:center;font-weight:800;font-size:14.5px;white-space:nowrap}#kit .hnxong input{width:20px;height:20px}'+
+    '#kit .hnphu{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#kit .hnnhan{font-size:12.5px;font-weight:800;color:#B45309;background:#FEF3C7;border-radius:999px;padding:2px 10px}#kit .hnnhan.ok{color:#15803D;background:#DCFCE7}'+
+    '#kit .hnhanh{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}#kit .hnhanh button{margin:0;width:100%;padding:11px 10px;font-size:15.5px}'+
+    '#kit .hnmuc{margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}#kit .hnmuc>summary{font-weight:800;font-size:15.5px;cursor:pointer}#kit .hnphuviec{border:0;padding:4px 0 0}#kit .hnphuviec>summary{font-size:14.5px;color:var(--mute)}';
+  CSS += '#kit .kvtg{display:block;width:100%;margin:8px 0 0;font:inherit;font-weight:800;font-size:14.5px;color:var(--brand);background:#FFF7ED;border:1px dashed #FDBA74;border-radius:10px;padding:8px;cursor:pointer}#kit .kvthan{margin-top:10px}#kit.kvdark .kvtg{background:#2A1F14;border-color:#7C2D12}'+
   '#kit .kvdemo{margin:4px 0 8px}@media(max-width:860px){#kit .kvd-b{display:none}#kit .kvdemo{padding:9px 14px}#kit .kvd-t{font-size:14.5px}}';
   CSS += '#kit .kvnoti{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#FFF7ED;border:1px dashed #FDBA74;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:15px;font-weight:600}#kit.kvdark .kvnoti{background:#2A1F14;border-color:#7C2D12}';
   CSS += '#kit .kvempty2{text-align:center;padding:30px 20px}#kit .kve-i{font-size:46px;line-height:1}#kit .kvempty2 h3{margin:10px 0 6px;font-size:20px}#kit .kvempty2 p{color:var(--mute);max-width:440px;margin:0 auto 14px}'+
@@ -764,6 +769,7 @@
     if(h) return h.split(/[\s,]+/).filter(Boolean).map(function(t){ return t.charAt(0)==='#'?t:'#'+t; }).join(' ');
     var ng=String((x&&x.nganh)||ngDu||'').split(/[,;\/&·+]|\s+và\s+/i).map(function(t){ return boDau(t).toLowerCase().replace(/[^a-z0-9]/g,''); }).filter(function(t){ return t.length>2; });
     return ng.length?ng.map(function(t){ return '#'+t; }).join(' '):''; }
+  var hnChon=null;
   function renderHomNay(root, D){
     var now=new Date(), today=isoL(now), DC=(D.da_chon||[]).slice();
     // Ngày lệnh 4 ghi có thể là "2026-12-03" hoặc "03/12/2026": đổi về một dạng trước khi so
@@ -771,14 +777,11 @@
     // Lệnh 4 chạy buổi tối thì soạn sẵn cho NGÀY MAI (D.ngay > hôm nay). Hôm nay không có gì thì hiện luôn bài ngày đó,
     // đừng báo "chưa có bài" (03/12: trang chị Hạnh trống dù Claude đã soạn đủ 3 bài cho 04/12)
     var sapToi='';
-    if(dn>today){ var LT0=CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay, coO=false;
-      if(LT0&&LT0.o&&LT0.thu_hai){ var c0=Math.round((new Date(today+'T00:00:00')-new Date(LT0.thu_hai+'T00:00:00'))/864e5); if(c0>=0&&c0<7) (LT0.o||[]).forEach(function(r){ var c=r&&r[c0]; if(c&&(c.ban||[]).length) coO=true; }); }
-      if(!coO&&!DC.some(function(x){ return x.ngay===today; })){ sapToi=(Math.round((new Date(dn+'T00:00:00')-new Date(today+'T00:00:00'))/864e5)===1)?'Ngày mai':'Sắp tới'; today=dn; now=new Date(dn+'T00:00:00'); } }
     // Vẽ bài của một ngày. Gọi cho hôm nay, rồi gọi thêm cho ngày mai (Quỳnh 03/12: "cho người ta xem luôn bài ngày mai
     // để chuẩn bị") — ảnh/video cần quay trước, tải lên trước ở ô từng bài.
     function boChon(x, btn){ btn.disabled=true; btn.textContent='Đang bỏ...'; savePicks(DC.filter(function(y){ return !(y.ngay===x.ngay&&y.gio===x.gio); }),function(err){ if(err){ btn.disabled=false; btn.textContent='🗑 Bỏ chọn'; alertBox(btn,err); return; } if(CTX.go) CTX.go('hom-nay'); }); }
     function alertBox(btn,t){ var m=el('div','kvmo',esc(t)); m.style.color='#B91C1C'; btn.parentNode.appendChild(m); }
-    function veNgay(today, now, nhan, chinh){
+    function veNgay(today, now, nhan, chinh, root){
     var baiHom=(dn===today)?(D.bai||[]):[];
     // Giờ chưa chọn bài thì lấy theo ô lịch HIỆN TẠI (học viên có thể vừa bấm Đổi bài ở Lịch), không lấy bài cũ của lệnh 4 nếu ô đã đổi
     noiBan(CTX.pages['lich']&&CTX.pages['lich'].data&&CTX.pages['lich'].data.tuan_nay);
@@ -799,13 +802,9 @@
     var gios={}; baiHom.forEach(function(b){ gios[b.gio]=1; }); DC.forEach(function(x){ if(x.ngay===today) gios[x.gio]=1; });
     var list=Object.keys(gios).sort(function(a,b){ return gioSo(a)-gioSo(b); });
     var THU=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
-    if(!chinh&&!list.length) return 0;
-    if(!chinh){ var vc=el('div'); vc.style.cssText='border-top:2px dashed var(--line);margin:22px 0 4px'; root.appendChild(vc); }
-    if(chinh&&sapToi) root.appendChild(el('p','kvmo','Hôm nay chưa có bài. Claude đã soạn sẵn bài cho '+sapToi.toLowerCase()+', bạn chuẩn bị trước nhé.'));
     var h2Hom=el('h2','',nhan+' '+THU[now.getDay()]+' '+('0'+now.getDate()).slice(-2)+'/'+('0'+(now.getMonth()+1)).slice(-2)+(list.length?': '+list.length+' bài':'')); root.appendChild(h2Hom);
-    if(!chinh) root.appendChild(el('p','kvmo','Xem trước để chuẩn bị: quay sẵn video, chụp ảnh, tải lên ở ô từng bài. Muốn đổi bài thì vào tab Lịch đăng tuần.'));
-    else if(!list.length) root.appendChild(el('div','kvcard kvempty','<b>Hôm nay chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của hôm nay rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
-    else root.appendChild(el('p','kvmo','Không ưng thì bấm Bỏ chọn, chọn bài khác ở Lịch.'));
+    if(!list.length) root.appendChild(el('div','kvcard kvempty',nhan==='Hôm qua'?'<b>Không có bài của hôm qua trong lịch tuần này.</b>':'<b>'+nhan+' chưa có bài.</b><br>Vào tab <b>Lịch đăng tuần</b>, bấm ô của ngày đó rồi bấm "Chọn bài này", hoặc chạy <code>/hieukenh-4-hom-nay</code>.'));
+    else root.appendChild(el('p','kvmo',nhan==='Hôm qua'?'Bài nào chưa đăng thì đăng bù, đăng rồi thì tick Đã đăng.':nhan==='Ngày mai'?'Xem trước để quay video, chụp ảnh và tải lên sẵn.':'Bấm vào bài để mở. Đăng xong tick Đã đăng.'));
     var key='kv_homnay_'+today, done={}; try{ done=JSON.parse(localStorage.getItem(key)||'{}'); }catch(e){}
     // Thẻ tóm tắt đầu trang Hôm nay (Quỳnh 04/12): bài kế tiếp, đã đăng mấy bài, bình luận chờ, chuỗi ngày đăng liên tục.
     // Chuỗi tính từ các ô "Đã đăng" lưu trên máy (kv_homnay_<ngày>), một ngày có ít nhất 1 ô tick là tính; chưa tick hôm nay thì vẫn giữ chuỗi của hôm qua.
@@ -843,25 +842,26 @@
       var pk=DC.filter(function(x){ return x.ngay===today&&x.gio===g; })[0], b=baiHom.filter(function(x){ return x.gio===g; })[0], x=pk||b, m=(b&&typeof b.mau==='object'&&b.mau)||{}, ds=(b&&b.diem)||{};
       var lo=/^(kt|ch|bc|ban)$/.test(x.loai)?x.loai:'kt';
       var c=el('div','kvcard'+(done[g]?' hndone':'')); c.style.padding='14px'; c.style.margin='0 0 12px'; c.style.borderLeft='5px solid '+(pk?'#16A34A':'#F59E0B');
-      var h='<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="hngio">'+esc(g)+'</span><span class="hntag '+lo+'">'+NAME[lo]+'</span><span class="hndg">'+esc(x.dang||'')+(x.nganh?' · '+esc(x.nganh):'')+'</span>'+(pk?'<span style="font-size:12.5px;font-weight:800;color:#15803D;background:#DCFCE7;border-radius:999px;padding:2px 10px">✓ Bài bạn đã chọn</span>':'<span style="font-size:12.5px;font-weight:800;color:#B45309;background:#FEF3C7;border-radius:999px;padding:2px 10px">Bài gợi ý, bạn chưa chọn</span>')+'<label style="margin-left:auto;font-weight:700;font-size:14px"><input type="checkbox" '+(done[g]?'checked':'')+'> Đã đăng</label></div>';
-      h+='<div class="hncd" style="margin:6px 0 2px">'+esc(pk?cauMo(pk.noi_dung):(x.chude||''))+'</div>'+(pk&&pk.mau?'<div class="kvmo" style="margin:0 0 6px">Theo bài mẫu: '+esc(pk.mau)+'</div>':'');
+      var h='<div class="hndau"><span class="hngio">'+esc(g)+'</span><span class="hndg">'+esc(x.dang||'')+'</span><label class="hnxong"><input type="checkbox" '+(done[g]?'checked':'')+'> Đã đăng</label></div>';
+      h+='<div class="hncd" style="margin:6px 0 4px">'+esc(pk?cauMo(pk.noi_dung):(x.chude||''))+'</div><div class="hnphu"><span class="hntag '+lo+'" style="margin:0">'+NAME[lo]+'</span>'+(pk?'<span class="hnnhan ok">✓ Bạn đã chọn</span>':'<span class="hnnhan">Bài gợi ý</span>')+(x.nganh?'<span class="kvmo" style="margin:0">'+esc(x.nganh)+'</span>':'')+'</div>';
       // bài không ghi ngách thì mượn ngách của bài khác cùng ngày (03/12: 2 bài Chữ thuần của chị Hạnh không có ngách)
       var ngDu=(baiHom.concat(DC).filter(function(y){ return y&&y.nganh; })[0]||{}).nganh;
       var HT=hashtagCua(x.hashtag?x:(b&&b.hashtag?b:x), ngDu), coHT=HT&&String(x.noi_dung||'').indexOf('#')<0&&!/nền màu/i.test(x.dang||''), CT=x.cmt_tiep||(b&&b.cmt_tiep)||cmtCua(x.noi_dung)||(laChuoiCmt(x.ghim||(b&&b.ghim))?(x.ghim||b.ghim):'');
       // Bài chữ nền màu và bài chữ có cách làm ở bình luận thì không gắn hashtag (Quỳnh chốt 16/12/2026).
       if(/nền màu|ngắn gắt|cách làm ở bình luận/i.test(x.dang||'')||(CT&&/chữ|text/i.test(x.dang||'')&&!/reel|video|ảnh/i.test(x.dang||''))){ HT=''; coHT=false; }
-      h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><b style="font-size:14px">Hashtag:</b> <span class="hnhtx" style="color:#1D4ED8;font-weight:700"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'')+'<div class="hncmt"></div>'+(x.ghim?ghimHtml(x.ghim):'');
-      h+='<div class="hnact" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px"><button class="hnbtn hncp" type="button">Sao chép bài</button>'+(pk?'<button class="kvx hnbo" type="button" style="margin-top:8px">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin-top:8px">Chọn bài khác ở Lịch</button>')+'</div>'+
-        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="hnbtn hntd" type="button" style="margin:0;background:#15803D"></button><button class="kvx hnbl" type="button" style="margin:0"></button></div><div class="kvmo hntdm" style="margin:4px 0 0"></div>';
-      h+='<div class="hntep" style="margin-top:10px;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:12px;padding:10px 12px"></div>';
       var LKS=(x.links&&x.links.length?x.links:(b&&b.links)||[]).filter(function(l){ return l&&l.moi; });
-      h+=linksHtml(LKS);
+      var soBL=tachCmt(CT).length+(x.ghim&&x.ghim!==CT?1:0)+LKS.length;
+      h+='<div class="hntxt" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div>'+(HT?'<div class="hnht" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><span class="hnhtx" style="color:#1D4ED8;font-weight:700;font-size:14.5px"></span><button class="kvx hnhtb" type="button" style="margin:0">Chép hashtag</button></div>':'');
+      h+='<div class="hnhanh"><button class="hnbtn hncp" type="button">📋 Sao chép bài</button><button class="hnbtn hntd" type="button" style="background:#15803D"></button></div><div class="kvmo hntdm" style="margin:4px 0 0"></div>';
+      h+='<details class="hnmuc hnphuviec"><summary>⋯ Tuỳ chọn</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'+(pk?'<button class="kvx hnbo" type="button" style="margin:0">🗑 Bỏ chọn</button>':'<button class="kvx hnlich" type="button" style="margin:0">🔄 Chọn bài khác ở Lịch</button>')+'<button class="kvx hnbl" type="button" style="margin:0"></button></div></details>';
+      h+='<details class="hnmuc"><summary>💬 Đăng xong dán bình luận'+(soBL?' ('+soBL+')':'')+'</summary><div class="hncmt"></div>'+(x.ghim&&x.ghim!==CT?ghimHtml(x.ghim):'')+linksHtml(LKS)+'</details>';
+      h+='<details class="hnmuc"><summary>📎 Ảnh/video đăng kèm</summary><div class="hntep" style="margin-top:8px"></div></details>';
       h+=lamHtml(x.lam||(b&&b.lam));
       if(m.kenh||(b&&(b.hoc_duoc||[]).length)) h+='<details style="margin-top:8px"><summary>Học công thức từ bài mẫu</summary><div class="hnbox" style="margin-top:6px">'+(m.kenh?'<div><a href="'+esc(safeUrl(m.link))+'" target="_blank" rel="noopener noreferrer">'+esc(m.kenh)+' ↗</a> <span class="hnnums"><b>'+esc(m.thich)+'</b> thích · <b>'+esc(m.binh)+'</b> bình luận · <b>'+esc(m.chia)+'</b> chia sẻ</span></div>':'')+(b&&b.cong_thuc?'<div class="hnct" style="margin-top:4px">'+esc(b.cong_thuc)+'</div>':'')+'<ul style="margin-top:6px">'+((b&&b.hoc_duoc)||[]).map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+(ds.tong?'<div class="hnscore"><span>Điểm '+esc(ds.tong)+'/16</span><span>Mùi AI: '+esc(ds.mui_ai)+'</span><span>Kiểm chứng: '+esc(ds.kiem_chung)+'</span></div>':'')+'</div></details>';
       c.innerHTML=h; var tx=c.querySelector('.hntxt'); tx.textContent=x.noi_dung||''; thuGon(tx);
       // Thu gọn từng bài (Quỳnh 04/12 "thử xem"): dòng đầu chỉ có giờ, dạng, tên bài, ô Đã đăng; bấm "Xem bài và cách làm" mới mở nội dung.
       // Bài kế tiếp (chưa tick, giờ gần nhất) tự mở sẵn.
-      (function(){ var dt=el('div','kvdt'); var nx=tx; while(nx){ var nn=nx.nextSibling; dt.appendChild(nx); nx=nn; } c.appendChild(dt);
+      (function(){ var dt=el('div','kvthan'); var nx=tx; while(nx){ var nn=nx.nextSibling; dt.appendChild(nx); nx=nn; } c.appendChild(dt);
         var mo=(sumKey&&!done[g]&&!c.parentNode&&list.filter(function(q){ return !done[q]&&gioSo(q)>=(now.getHours()*60+now.getMinutes()); })[0]===g)||false;
         var tg=el('button','kvtg'); tg.type='button'; var set=function(on){ dt.style.display=on?'block':'none'; tg.textContent=on?'▴ Thu gọn':'▾ Xem bài và cách làm'; }; set(mo||(sumKey&&list.filter(function(q){ return !done[q]; })[0]===g));
         tg.onclick=function(){ set(dt.style.display==='none'); }; c.insertBefore(tg,dt); })();
@@ -873,7 +873,7 @@
       var lktx=c.querySelectorAll('.hnlktx'); LKS.forEach(function(l,k){ if(lktx[k]) lktx[k].textContent=l.moi; });
       Array.prototype.forEach.call(c.querySelectorAll('.hnlk'),function(bt){ var k=+bt.getAttribute('data-k'); bt.onclick=function(){ copyBtn(bt, LKS[k].moi, lktx[k]); }; });
       tepBox(c, today, g);
-      if(/nền màu/i.test(x.dang||'')){ var mn=el('div','kvmo','🎨 Mở bài chữ nền màu gần nhất trên trang của bạn, xem đang dùng màu gì thì chọn đúng màu đó.'); mn.style.margin='6px 0 0'; var bx=c.querySelector('.hntdm'); if(bx) bx.parentNode.insertBefore(mn,bx.previousSibling); }
+      if(/nền màu/i.test(x.dang||'')){ var mn=el('div','kvmo','🎨 Mở bài chữ nền màu gần nhất trên trang của bạn, xem đang dùng màu gì thì chọn đúng màu đó.'); mn.style.margin='6px 0 0'; var bm=c.querySelector('.hntdm'); if(bm) bm.parentNode.insertBefore(mn,bm.nextSibling); }
     nutTuDong(c, {id:today+'|'+g, ngay:today, gio:g, dang:x.dang||'', chude:x.chude||'', noi_dung:x.noi_dung||'', ghim:x.ghim||'', cmt_tiep:CT, binh_luan_sau:x.binh_luan_sau||(b&&b.binh_luan_sau)||[], hashtag:coHT?HT:'', links:LKS.map(function(l){ return l.moi; })});
       var bo=c.querySelector('.hnbo'); if(bo) bo.onclick=function(){ boChon(pk,bo); };
       var li=c.querySelector('.hnlich'); if(li) li.onclick=function(){ if(CTX.go){ CTX.go('lich'); try{ window.scrollTo(0,0); }catch(e){} } };
@@ -881,9 +881,15 @@
       root.appendChild(c);
     });
     return list.length; }
-    veNgay(today, now, sapToi||'Hôm nay', true);
-    var mai=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1), maiIso=isoL(mai), daVe=today;
-    if(!sapToi&&veNgay(maiIso, mai, 'Ngày mai', false)) daVe=maiIso;
+    // Ba nút Hôm qua / Hôm nay / Ngày mai (Quỳnh 16/12: "thiết kế lại cho dễ nhìn, có bài ngày mai và hôm qua nữa").
+    var bar=el('div','kvseg hnngay'), hop={}, nut={}, soBai={}, THUN=['CN','T2','T3','T4','T5','T6','T7']; root.appendChild(bar);
+    function doi(k){ hnChon=k; Object.keys(hop).forEach(function(q){ hop[q].style.display=q===k?'block':'none'; nut[q].className=q===k?'on':''; }); }
+    [['qua','Hôm qua',-1],['nay','Hôm nay',0],['mai','Ngày mai',1]].forEach(function(o){
+      var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+o[2]), box=el('div'); hop[o[0]]=box; root.appendChild(box);
+      soBai[o[0]]=veNgay(isoL(d), d, o[1], o[0]==='nay', box);
+      var bt=el('button','',o[1]+'<small>'+THUN[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+' · '+soBai[o[0]]+' bài</small>'); bt.type='button'; bt.onclick=function(){ doi(o[0]); }; nut[o[0]]=bt; bar.appendChild(bt); });
+    doi(hnChon||(!soBai.nay&&soBai.mai?'mai':'nay'));
+    var daVe=isoL(new Date(now.getFullYear(),now.getMonth(),now.getDate()+(soBai.mai?1:0)));
     var sau=DC.filter(function(x){ return x.ngay>daVe; }).sort(function(a,b){ return a.ngay===b.ngay?gioSo(a.gio)-gioSo(b.gio):(a.ngay<b.ngay?-1:1); });
     if(sau.length){ var dt=el('details','kvcard'); dt.style.padding='10px 14px'; dt.innerHTML='<summary style="font-weight:800">Bài đã chọn cho những ngày tới ('+sau.length+')</summary>';
       sau.forEach(function(x){ var r=el('div'); r.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding:8px 0';
