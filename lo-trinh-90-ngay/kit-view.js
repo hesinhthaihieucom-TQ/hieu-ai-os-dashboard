@@ -578,7 +578,7 @@
     // Kiểu A (Quỳnh chọn 03/12): trang không tự gọi AI; đánh dấu ô + đưa câu lệnh để học viên dán vào Claude của họ, Claude viết lại theo hồ sơ kênh rồi đẩy lên
     function hienLenh(loai,tenO){ var box=det.querySelector('.kvlenh'); if(!box) return;
       var cmd='/hieukenh-4-hom-nay '+(loai==='viet_lai'?'viết lại 5 bản ô ':'đổi bài ô ')+tenO;
-      box.innerHTML='<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:0 0 10px"><b>'+(loai==='viet_lai'?'Ô này đang chờ viết lại 5 bản mới.':'Hết bài dự phòng hợp khung giờ này, ô đang chờ đổi bài.')+'</b> Copy câu lệnh dưới đây, dán vào Claude (thư mục bộ kit), khoảng 1 đến 2 phút sau tải lại trang này.<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code class="kvcmd" style="font-size:14.5px;background:#fff;border-radius:8px;padding:6px 10px;user-select:all"></code><button type="button" class="kvx kvcopy">Copy</button></div></div>';
+      box.innerHTML='<div style="background:#FEF3C7;border:1px solid #F59E0B;border-radius:12px;padding:10px 12px;margin:0 0 10px"><b>'+(loai==='viet_lai'?'Ô này đang chờ viết lại 5 bản mới.':'Hết bài dự phòng cùng dạng với khung giờ này, ô đang chờ bài mới.')+'</b> Copy câu lệnh dưới đây, dán vào Claude (thư mục bộ kit), khoảng 1 đến 2 phút sau tải lại trang này.<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code class="kvcmd" style="font-size:14.5px;background:#fff;border-radius:8px;padding:6px 10px;user-select:all"></code><button type="button" class="kvx kvcopy">Copy</button></div></div>';
       box.querySelector('.kvcmd').textContent=cmd;
       box.querySelector('.kvcopy').onclick=function(){ var b=this; try{ navigator.clipboard.writeText(cmd).then(function(){ b.textContent='Đã copy ✓'; },function(){ b.textContent='Bôi đen để copy'; }); }catch(e){ b.textContent='Bôi đen để copy'; } }; }
     function danhDau(p,r,i,btn,co){
@@ -590,14 +590,16 @@
       var src=(CTX.pages['lich']&&CTX.pages['lich'].data)||D, nd=JSON.parse(JSON.stringify(src)), TN=nd.tuan_nay; if(!TN||!TN.o) return;
       var old=TN.o[r][i], slot=TN.slots[r], dp=TN.du_phong||[], dem={};
       TN.o.forEach(function(row,rr){ row.forEach(function(c,ii){ if(c&&!(rr===r&&ii===i)) dem[c.mau]=(dem[c.mau]||0)+1; }); });
-      // luật KHÔNG LẶP: một bài mẫu tối đa 2 ô mỗi tuần; ưu tiên bài dự phòng cùng dạng với ô cũ
-      var ok=dp.map(function(x,k){return k;}).filter(function(k){ return hopKhung(dp[k],slot) && (dem[dp[k].mau]||0)<2 && dp[k].mau!==old.mau; });
-      ok.sort(function(a,b){ return (dp[b].dang===old.dang)-(dp[a].dang===old.dang); });
+      // luật KHÔNG LẶP: một bài mẫu tối đa 2 ô mỗi tuần. Mỗi khung giờ một dạng bài (Quỳnh chốt 16/12/2026): đổi bài chỉ lấy đúng dạng của hàng giờ đó, không có thì đưa câu lệnh.
+      function cd(x){ return String((x&&x.dang)||'').normalize('NFC').trim().toLowerCase(); }
+      var soDang={}, tong=0; TN.o[r].forEach(function(c){ if(c&&c.dang){ soDang[cd(c)]=(soDang[cd(c)]||0)+1; tong++; } });
+      var chinh=Object.keys(soDang).sort(function(a,b){ return soDang[b]-soDang[a]; })[0], dang=(chinh&&soDang[chinh]*2>tong)?chinh:cd(old);
+      var ok=dp.map(function(x,k){return k;}).filter(function(k){ return cd(dp[k])===dang && !!dp[k].quote===!!old.quote && (dem[dp[k].mau]||0)<2 && dp[k].mau!==old.mau; });
       var msg=det.querySelector('.kvdoimsg'); btn.disabled=true; btn.textContent='Đang đổi...';
       if(ok.length){ var sp=dp.splice(ok[0],1)[0]; delete old.muon_doi; delete old.viet_lai; dp.push(old); TN.du_phong=dp; TN.o[r][i]=sp; }
       else { TN.o[r][i].muon_doi=true; }
       pushLich(nd,function(err){ if(err){ btn.disabled=false; btn.textContent='🔄 Đổi bài khác'; if(msg) msg.textContent=err; return; }
-        CTX.moO={r:r,i:i}; if(CTX.go) CTX.go('lich'); setTimeout(function(){ var sel=document.querySelector('#kit .kvcell.kvsel'); if(sel) sel.scrollIntoView({block:'center'}); },50);
+        CTX.moO={r:r,i:i}; if(CTX.go) CTX.go('lich'); setTimeout(function(){ var sel=(!ok.length&&document.querySelector('#kit .kvlenh'))||document.querySelector('#kit .kvcell.kvsel'); if(sel) sel.scrollIntoView({block:'center'}); },80);
 });
     }
     function cellDate(i){ return isoD(colDate(i)); }
