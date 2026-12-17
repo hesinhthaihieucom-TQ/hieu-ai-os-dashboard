@@ -19,7 +19,7 @@ const MODULES = [
               'Khi người hỗ trợ kết nối, màn hình sẽ hiện thông báo cho bạn. Hỗ trợ xong, bấm đóng phiên kết nối hoặc tắt TeamViewer.'],
       check: ['TeamViewer đã cài trên máy tính và hiện ID cùng Mật khẩu', 'Biết rằng hỗ trợ 1:1 chỉ một buổi, phí 499.000đ'],
       note: 'Chỉ gửi ID và mật khẩu cho người hỗ trợ của khoá, không gửi cho ai khác. Đóng TeamViewer khi không dùng để không ai kết nối được vào máy bạn.' },
-    { id: 'm1-1', flow: [["🖥️", "Tải Claude"], ["🔑", "Đăng nhập"], ["💳", "Mua gói Pro"], ["💻", "Thẻ Code"]], title: 'Cài Claude trên laptop và mua gói Pro', min: 10, video: '', image: 'chup-claude-tai.jpg',
+    { id: 'm1-1', flow: [["🖥️", "Tải Claude"], ["🔑", "Đăng nhập"], ["💳", "Mua gói Pro"], ["💻", "Thẻ Code"]], title: 'Cài Claude trên laptop và mua gói Pro', min: 10, video: 'video/cai-claude.mp4', videoPoster: 'cai-claude.jpg', image: 'chup-claude-tai.jpg',
       goal: 'Có ứng dụng Claude trên laptop, đã đăng nhập và có gói trả phí.',
       why: 'Claude là "người dựng video" làm việc cho bạn. Phải có gói trả phí mới dùng được Claude Code, phần chạy công cụ.',
       steps: ['QUAN TRỌNG: cài Claude trên MÁY TÍNH (laptop hoặc PC, Windows hoặc Mac), không dùng điện thoại và không dùng bản web. Công cụ chạy trong ứng dụng Claude trên máy tính.',
