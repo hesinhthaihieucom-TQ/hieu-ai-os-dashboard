@@ -45,7 +45,7 @@ const MODULES = [
               'Bấm biểu tượng mảnh ghép (Extensions) trên thanh công cụ, bấm biểu tượng ghim (Pin) cạnh tiện ích Claude để nó hiện sẵn khi cần.'],
       check: ['Trang Chrome Web Store hiện "Đã cài đặt" (Installed) ở tiện ích Claude, nhà phát hành claude.com', 'Đã đăng nhập cùng tài khoản Claude', 'Đã ghim tiện ích (Pin)'],
       note: 'Máy dùng tiếng Anh thì các chữ trong ngoặc là chữ bạn sẽ thấy. Tiện ích chỉ chạy trên Chrome trên máy tính, không cài được trên điện thoại.' },
-    { id: 'm1-3', copy: { label: 'Câu dán vào Claude để cài hết mọi thứ', text: CAU_CAI_HET }, flow: [["⬇️", "Tải và giải nén"], ["💻", "Mở trong thẻ Code"], ["📋", "Dán một câu"], ["✅", "Máy sẵn sàng"]], title: 'Tải công cụ, mở trong Claude và dán một câu cài mọi thứ', min: 25, video: '', image: 'minhhoa-terminal.svg',
+    { id: 'm1-3', copy: { label: 'Câu dán vào Claude để cài hết mọi thứ', text: CAU_CAI_HET }, flow: [["⬇️", "Tải và giải nén"], ["💻", "Mở trong thẻ Code"], ["📋", "Dán một câu"], ["✅", "Máy sẵn sàng"]], title: 'Tải công cụ, mở trong Claude và dán một câu cài mọi thứ', min: 25, video: 'video/dung-cong-cu.mp4', videoPoster: 'dung-cong-cu.jpg', image: 'minhhoa-terminal.svg',
       shots: [
         { src: 'chup-phien-moi-trong-thu-muc.jpg', narrow: true,
           marks: [ { t: 'no', x: 3, y: 2, w: 33, h: 10, label: 'KHÔNG bấm' }, { t: 'ok', x: 86, y: 86, w: 11, h: 11, label: 'BẤM' } ],
@@ -108,7 +108,7 @@ const MODULES = [
               'Mac hay Windows, khi đã có file trong thư mục: chuột phải vào file, chọn Copy as path (Windows) hoặc giữ phím Option rồi chọn Copy as Pathname (Mac) để chép đường dẫn. Không nhớ video nằm đâu thì nói "tìm video tôi quay hôm qua", công cụ sẽ tìm giúp.'],
       check: ['Video quay dọc, mặt rõ, đủ sáng', 'Nói vấp thì đã nói lại luôn câu đó', 'Video đã nằm trong thư mục riêng (AirDrop trên Mac, hoặc thư mục Google Drive trên máy)', 'Chép được đường dẫn file video'],
       note: 'Mac dùng AirDrop thì cả hai máy phải bật Wi-Fi và Bluetooth. Dùng Google Drive thì máy tính phải bật mạng và app Drive đang chạy (biểu tượng Drive ở thanh menu hoặc khay hệ thống). Nếu Drive đang để chế độ "Phát trực tuyến" (Stream), file có thể chưa nằm hẳn trong máy: chuột phải vào thư mục VIDEO-THO, chọn "Ngoại tuyến" (Offline access) rồi chọn "Có sẵn khi ngoại tuyến" (Available offline) để Claude đọc được ngay.' },
-    { id: 'm2-2', flow: [["⌨️", "Gõ /hieukenh-quynh"], ["🧠", "Công cụ chọn cách dựng"], ["⏳", "Chờ vài phút"], ["🎞️", "Có video"]], title: 'Dựng video đầu tiên bằng /hieukenh-quynh', min: 12, video: 'video/dung-cong-cu.mp4', videoPoster: 'dung-cong-cu.jpg',
+    { id: 'm2-2', flow: [["⌨️", "Gõ /hieukenh-quynh"], ["🧠", "Công cụ chọn cách dựng"], ["⏳", "Chờ vài phút"], ["🎞️", "Có video"]], title: 'Dựng video đầu tiên bằng /hieukenh-quynh', min: 12, video: '',
       goal: 'Dựng xong video đầu tiên chỉ bằng một lệnh.',
       why: 'Đây là lúc bạn thấy kết quả. Làm đúng một lần là nắm được cả quy trình.',
       steps: ['Trong Claude (thư mục công cụ) gõ: /hieukenh-quynh <đường dẫn video> <gu bạn thích>. Ví dụ: /hieukenh-quynh C:\\Videos\\clip.mp4 tối giản trắng đen.',
