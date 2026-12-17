@@ -9,16 +9,6 @@ const CAU_CAI_HET = 'Mình vừa mở công cụ dựng video Hiểu Kênh trong
 
 const MODULES = [
   { id: 'm1', title: 'Cài đặt', desc: 'Làm một lần, khoảng 30 phút.', lessons: [
-    { id: 'm1-1', flow: [["🖥️", "Tải Claude"], ["🔑", "Đăng nhập"], ["💳", "Mua gói Pro"], ["💻", "Thẻ Code"]], title: 'Cài Claude trên laptop và mua gói Pro', min: 10, video: '', image: 'chup-claude-tai.jpg',
-      goal: 'Có ứng dụng Claude trên laptop, đã đăng nhập và có gói trả phí.',
-      why: 'Claude là "người dựng video" làm việc cho bạn. Phải có gói trả phí mới dùng được Claude Code, phần chạy công cụ.',
-      steps: ['QUAN TRỌNG: cài Claude trên MÁY TÍNH (laptop hoặc PC, Windows hoặc Mac), không dùng điện thoại và không dùng bản web. Công cụ chạy trong ứng dụng Claude trên máy tính.',
-              'Vào claude.com/download, tải ứng dụng Claude cho máy tính (Windows hoặc Mac) rồi cài như phần mềm bình thường.',
-              'Mở ứng dụng, đăng ký hoặc đăng nhập tài khoản Claude của bạn.',
-              'Mua gói Claude Pro: khoảng 20 USD mỗi tháng (một số tài khoản đang thấy 17 USD, xem giá hiện tại ngay trong trang đăng ký của Claude). Gói miễn phí không dùng được Claude Code.',
-              'Mở lại ứng dụng, bấm thẻ "Code" ở thanh bên. Thấy thẻ này là gói của bạn đã dùng được.'],
-      check: ['Đã cài ứng dụng Claude trên máy tính (không phải điện thoại, không phải bản web)', 'Đã đăng nhập', 'Đã mua gói Pro và thấy thẻ Code'],
-      note: 'Chi phí gói Claude là khoản riêng, bạn đăng ký trực tiếp với Claude, không nằm trong học phí khoá.' },
     { id: 'm1-9', flow: [["⬇️", "Tải TeamViewer"], ["🖥️", "Cài trên máy tính"], ["🔢", "Lấy ID và mật khẩu"], ["🤝", "Gửi cho người hỗ trợ"]], title: 'Cài TeamViewer để được hỗ trợ 1:1 (tuỳ chọn)', min: 5, video: 'video/cai-teamviewer.mp4', videoPoster: 'cai-teamviewer.jpg',
       goal: 'Máy tính của bạn có TeamViewer, để người hỗ trợ vào điều khiển giúp bạn khi bạn bị kẹt.',
       why: 'Có lúc cài đặt hoặc dựng video bị kẹt mà nói qua tin nhắn khó hiểu. Với TeamViewer, người hỗ trợ nhìn thẳng màn hình máy bạn và sửa giúp.',
@@ -29,6 +19,16 @@ const MODULES = [
               'Khi người hỗ trợ kết nối, màn hình sẽ hiện thông báo cho bạn. Hỗ trợ xong, bấm đóng phiên kết nối hoặc tắt TeamViewer.'],
       check: ['TeamViewer đã cài trên máy tính và hiện ID cùng Mật khẩu', 'Biết rằng hỗ trợ 1:1 chỉ một buổi, phí 499.000đ'],
       note: 'Chỉ gửi ID và mật khẩu cho người hỗ trợ của khoá, không gửi cho ai khác. Đóng TeamViewer khi không dùng để không ai kết nối được vào máy bạn.' },
+    { id: 'm1-1', flow: [["🖥️", "Tải Claude"], ["🔑", "Đăng nhập"], ["💳", "Mua gói Pro"], ["💻", "Thẻ Code"]], title: 'Cài Claude trên laptop và mua gói Pro', min: 10, video: '', image: 'chup-claude-tai.jpg',
+      goal: 'Có ứng dụng Claude trên laptop, đã đăng nhập và có gói trả phí.',
+      why: 'Claude là "người dựng video" làm việc cho bạn. Phải có gói trả phí mới dùng được Claude Code, phần chạy công cụ.',
+      steps: ['QUAN TRỌNG: cài Claude trên MÁY TÍNH (laptop hoặc PC, Windows hoặc Mac), không dùng điện thoại và không dùng bản web. Công cụ chạy trong ứng dụng Claude trên máy tính.',
+              'Vào claude.com/download, tải ứng dụng Claude cho máy tính (Windows hoặc Mac) rồi cài như phần mềm bình thường.',
+              'Mở ứng dụng, đăng ký hoặc đăng nhập tài khoản Claude của bạn.',
+              'Mua gói Claude Pro: khoảng 20 USD mỗi tháng (một số tài khoản đang thấy 17 USD, xem giá hiện tại ngay trong trang đăng ký của Claude). Gói miễn phí không dùng được Claude Code.',
+              'Mở lại ứng dụng, bấm thẻ "Code" ở thanh bên. Thấy thẻ này là gói của bạn đã dùng được.'],
+      check: ['Đã cài ứng dụng Claude trên máy tính (không phải điện thoại, không phải bản web)', 'Đã đăng nhập', 'Đã mua gói Pro và thấy thẻ Code'],
+      note: 'Chi phí gói Claude là khoản riêng, bạn đăng ký trực tiếp với Claude, không nằm trong học phí khoá.' },
     { id: 'm1-2', flow: [["⋮", "Menu Chrome"], ["🧩", "Extensions"], ["🛒", "Chrome Web Store"], ["➕", "Add to Chrome"]], title: 'Cài Claude vào Chrome', min: 5, video: '',
       shots: [
         { src: 'chup-chrome-menu.jpg', cap: 'Bước 2-3: bấm dấu 3 chấm ⋮ góc phải trên Chrome, chọn "Tiện ích mở rộng" (Extensions), rồi chọn "Truy cập Cửa hàng Chrome trực tuyến" (Visit Chrome Web Store).' },
