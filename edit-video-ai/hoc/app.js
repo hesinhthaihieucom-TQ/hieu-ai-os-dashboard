@@ -277,7 +277,7 @@
     if (l.demo) main.appendChild(el('figure', { class:'demo' }, [ player(l.demo, l.poster, l.title), el('figcaption', { text:'Video mẫu: kết quả bạn sẽ nhận' }) ]));
     else if (l.poster) main.appendChild(el('figure', { class:'demo' }, [ el('img', { class:'mau', src:'img/' + l.poster + '?v=8', alt:l.title }), el('figcaption', { text:'Chưa có video mẫu cho kiểu này' }) ]));
     if (l.flow) main.appendChild(flowStrip(l.flow));
-    if (id === 'm1-1' || id === 'm1-3') main.appendChild(kitBox());
+    if (id === 'm1-3') main.appendChild(kitBox());
     if (l.types) main.appendChild(btn('btn wide', '🎬 Xem video mẫu của từng lệnh', () => go('mau')));
     if (l.image) main.appendChild(el('img', { class:'illu', src:'img/' + l.image + '?v=4', alt:'Hình minh hoạ: ' + l.title, loading:'lazy' }));
     (l.shots || []).forEach(sh => {
