@@ -29,7 +29,7 @@ const MODULES = [
               'Mở lại ứng dụng, bấm thẻ "Code" ở thanh bên. Thấy thẻ này là gói của bạn đã dùng được.'],
       check: ['Đã cài ứng dụng Claude trên máy tính (không phải điện thoại, không phải bản web)', 'Đã đăng nhập', 'Đã mua gói Pro và thấy thẻ Code'],
       note: 'Chi phí gói Claude là khoản riêng, bạn đăng ký trực tiếp với Claude, không nằm trong học phí khoá.' },
-    { id: 'm1-2', flow: [["⋮", "Menu Chrome"], ["🧩", "Extensions"], ["🛒", "Chrome Web Store"], ["➕", "Add to Chrome"]], title: 'Cài Claude vào Chrome', min: 5, video: '',
+    { id: 'm1-2', flow: [["⋮", "Menu Chrome"], ["🧩", "Extensions"], ["🛒", "Chrome Web Store"], ["➕", "Add to Chrome"]], title: 'Cài Claude vào Chrome', min: 5, video: 'video/cai-chrome.mp4', videoPoster: 'cai-chrome.jpg',
       shots: [
         { src: 'chup-chrome-menu.jpg', cap: 'Bước 2-3: bấm dấu 3 chấm ⋮ góc phải trên Chrome, chọn "Tiện ích mở rộng" (Extensions), rồi chọn "Truy cập Cửa hàng Chrome trực tuyến" (Visit Chrome Web Store).' },
         { src: 'chup-webstore-claude.jpg', cap: 'Bước 4-5: gõ "claude" vào ô tìm kiếm. Chọn kết quả đầu tiên tên "Claude", nhà phát hành claude.com, mô tả "Claude in Chrome". Máy chưa cài thì bên phải hiện nút "Thêm vào Chrome" (Add to Chrome); ở hình này đã cài nên hiện "Đã cài đặt" (Installed).' }
