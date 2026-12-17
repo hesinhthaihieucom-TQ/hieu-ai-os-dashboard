@@ -19,7 +19,7 @@ const MODULES = [
               'Mở lại ứng dụng, bấm thẻ "Code" ở thanh bên. Thấy thẻ này là gói của bạn đã dùng được.'],
       check: ['Đã cài ứng dụng Claude trên máy tính (không phải điện thoại, không phải bản web)', 'Đã đăng nhập', 'Đã mua gói Pro và thấy thẻ Code'],
       note: 'Chi phí gói Claude là khoản riêng, bạn đăng ký trực tiếp với Claude, không nằm trong học phí khoá.' },
-    { id: 'm1-9', flow: [["⬇️", "Tải TeamViewer"], ["🖥️", "Cài trên máy tính"], ["🔢", "Lấy ID và mật khẩu"], ["🤝", "Gửi cho người hỗ trợ"]], title: 'Cài TeamViewer để được hỗ trợ 1:1 (tuỳ chọn)', min: 5, video: '',
+    { id: 'm1-9', flow: [["⬇️", "Tải TeamViewer"], ["🖥️", "Cài trên máy tính"], ["🔢", "Lấy ID và mật khẩu"], ["🤝", "Gửi cho người hỗ trợ"]], title: 'Cài TeamViewer để được hỗ trợ 1:1 (tuỳ chọn)', min: 5, video: 'video/cai-teamviewer.mp4', videoPoster: 'cai-teamviewer.jpg',
       goal: 'Máy tính của bạn có TeamViewer, để người hỗ trợ vào điều khiển giúp bạn khi bạn bị kẹt.',
       why: 'Có lúc cài đặt hoặc dựng video bị kẹt mà nói qua tin nhắn khó hiểu. Với TeamViewer, người hỗ trợ nhìn thẳng màn hình máy bạn và sửa giúp.',
       steps: ['Lưu ý về hỗ trợ 1:1: chỉ một buổi duy nhất, không giới hạn thời gian trong buổi đó. Miễn phí trong tháng 11/2026. Từ tháng 12/2026 trở đi, buổi hỗ trợ 1:1 là 499.000đ. Bạn không dùng 1:1 thì không cần cài bài này.',
