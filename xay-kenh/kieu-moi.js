@@ -54,3 +54,7 @@ document.querySelectorAll('.lp-testi-card p,.lp-teacher-quote').forEach(e=>{
     day.addEventListener('scroll',()=>{ const i=Math.round(day.scrollLeft/(nhom[1].offsetLeft-nhom[0].offsetLeft)); so.textContent='👉 Vuốt ngang · '+(Math.min(i,nhom.length-1)+1)+' / '+nhom.length; },{passive:true});
   });
 });
+
+// Màn hình khoá: thông báo nhảy lên lần lượt khi cuộn tới
+document.querySelectorAll('.mk').forEach(m=>{ if(!('IntersectionObserver' in window)) return;
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ m.classList.add('dang'); o.disconnect(); } },{threshold:.35}).observe(m); });
