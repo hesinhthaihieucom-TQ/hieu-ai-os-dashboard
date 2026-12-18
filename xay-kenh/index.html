@@ -193,8 +193,9 @@ body{ font-size:16px; line-height:1.65; }
 .xt-get div{ font-size:15.5px; line-height:1.5; color:#374151; padding:3px 0; }
 @media (prefers-reduced-motion:reduce){ .k-vsx-row,.k-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .k-vsx-band,.k-live-tap{ animation:none; } .k-sc .bar u{ transition:none; width:var(--w); } }
 </style>
+<link rel="stylesheet" href="kieu-moi.css?v=1">
 </head>
-<body>
+<body class="moi">
 
 <header class="lp-header">
   <div class="lp-brand"><span>HIỂU<br>Để Xây Kênh</span></div>
@@ -235,7 +236,8 @@ body{ font-size:16px; line-height:1.65; }
 
 <div class="wrap">
 
-  <section class="lp-section" id="buoi-chia-se">
+  <div class="chay" aria-hidden="true"><div><span>Xây kênh từ số 0&nbsp;&nbsp;✦&nbsp;&nbsp;Zoom&nbsp;&nbsp;✦&nbsp;&nbsp;Thuật toán&nbsp;&nbsp;✦&nbsp;&nbsp;Kiếm tiền từ nội dung&nbsp;&nbsp;✦&nbsp;&nbsp;</span></div></div>
+<section class="lp-section" id="buoi-chia-se">
     <div class="lp-eyebrow-label" style="text-align:center;">Buổi chia sẻ qua Zoom</div>
     <h2 class="lp-h2 lp-h2-center">Trong buổi này<br><span class="gold">bạn nhận được</span></h2>
     <div class="lp-h2-bar"></div>
@@ -256,7 +258,7 @@ body{ font-size:16px; line-height:1.65; }
     </div>
   </section>
 
-  <section class="lp-section" id="chuong-trinh">
+  <section class="lp-section s-full s-toi" id="chuong-trinh">
     <div class="lp-eyebrow-label" style="text-align:center;">Chương trình buổi</div>
     <h2 class="lp-h2 lp-h2-center">Một buổi tối<br><span class="gold">đi hết từng bước</span></h2>
     <div class="lp-h2-bar"></div>
@@ -340,7 +342,7 @@ body{ font-size:16px; line-height:1.65; }
     <div class="lp-need" style="margin-top:14px;">⚠️ Kết quả của mỗi người phụ thuộc vào nền tảng ban đầu, nội dung và mức độ triển khai.</div>
   </section>
 
-  <section class="lp-section" id="thuat-toan">
+  <section class="lp-section s-full s-fb" id="thuat-toan">
     <div class="lp-eyebrow-label" style="text-align:center;">Minh hoạ</div>
     <h2 class="lp-h2 lp-h2-center">Thuật toán Facebook<br><span class="gold">hoạt động thế nào?</span></h2>
     <div class="lp-h2-bar"></div>
@@ -463,7 +465,8 @@ body{ font-size:16px; line-height:1.65; }
 
 
 
-  <section class="lp-section" id="dang-ky">
+  <div class="chay den" aria-hidden="true"><div><span>Đăng ký giữ chỗ&nbsp;&nbsp;✦&nbsp;&nbsp;Vào Zoom&nbsp;&nbsp;✦&nbsp;&nbsp;Nhận quà&nbsp;&nbsp;✦&nbsp;&nbsp;</span></div></div>
+<section class="lp-section" id="dang-ky">
     <h2 class="lp-h2 lp-h2-center">Đăng ký giữ chỗ<br><span class="gold">vào Zoom, nhận quà nếu muốn</span></h2>
     <div class="lp-h2-bar"></div>
     <div class="lp-signup-card" id="regWrap">
@@ -843,5 +846,6 @@ body{ font-size:16px; line-height:1.65; }
     el.textContent=(h>=24? Math.floor(h/24)+' ngày ' : '')+p(h%24)+':'+p(m)+':'+p(sec); }
   tick(); setInterval(tick,1000); })();
 </script>
+<script src="kieu-moi.js?v=1" defer></script>
 </body>
 </html>
