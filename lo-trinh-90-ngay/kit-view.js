@@ -1324,6 +1324,8 @@
     'tuan':[['.kvso','h2','So với tuần trước','Mũi tên xanh là tăng, đỏ là giảm. Chỉ cần biết tăng hay giảm.'],['.kvdn','.kvcard','Các mục của báo cáo','Bấm tên mục hoặc vuốt ngang để xem từng phần.'],['.kvdnx','.kvcard','Xem tiếp từng mục','Dạng bài và giờ nào thắng thì tuần sau làm nhiều hơn.']],
     'cong-cu':[['#kit details summary','h2','Bấm để mở','Bấm vào công cụ bạn cần, làm theo hướng dẫn tải và cài. Không cần cài hết.']]};
   function kvTour(key, steps, onDone){
+    // Trang đang được nhúng làm khung xem trước trên ladipage (Quỳnh 18/12): không bật hướng dẫn, kẻo bảng che mất khung.
+    if(window.self!==window.top){ if(onDone) onDone(); return; }
     var list=steps.map(function(st){ var e=null; for(var i=0;i<st.length-2&&!e;i++) e=kvVis(st[i]); if(e&&e.tagName==='H2'&&e.parentElement&&/\bkvcd\b/.test(e.parentElement.className)) e=e.parentElement; return e?{e:e,t:st[st.length-2],x:st[st.length-1]}:null; }).filter(Boolean);
     var old=document.getElementById('kv-tour'); if(old) old.remove();
     if(!list.length){ if(onDone) onDone(); return; }
