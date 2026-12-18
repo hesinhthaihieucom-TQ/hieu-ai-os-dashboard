@@ -108,11 +108,11 @@ body.moi{ overflow-x:clip; background:#FFF8F1; }
 
 /* so sánh: bảng phát sáng trên nền đêm */
 .moi .s-vs::before{ background:radial-gradient(60% 40% at 80% 40%, rgba(234,88,12,.45), transparent 70%), #0E0B0A; }
-.moi .k-vsx{ background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.16); box-shadow:none; }
-.moi .k-vsx-head b{ color:#A8A29E; } .moi .k-vsx-head b.y{ color:#fff; }
-.moi .k-vsx-row{ color:#F5F5F4; border-top-color:rgba(255,255,255,.1); } .moi .k-vsx-row:nth-of-type(odd){ background:linear-gradient(90deg,rgba(255,255,255,.07),transparent 85%); }
-.moi .k-vsx-row i.n{ background:rgba(255,255,255,.08); color:#78716C; }
-.moi .k-vsx-score{ background:rgba(255,255,255,.08); } .moi .k-vsx-score small,.moi .k-vsx-score b{ color:#F5F5F4; }
+.moi .s-vs .k-vsx{ background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.16); box-shadow:none; }
+.moi .s-vs .k-vsx-head b{ color:#A8A29E; } .moi .s-vs .k-vsx-head b.y{ color:#fff; }
+.moi .s-vs .k-vsx-row{ color:#F5F5F4; border-top-color:rgba(255,255,255,.1); } .moi .s-vs .k-vsx-row:nth-of-type(odd){ background:linear-gradient(90deg,rgba(255,255,255,.07),transparent 85%); }
+.moi .s-vs .k-vsx-row i.n{ background:rgba(255,255,255,.08); color:#78716C; }
+.moi .s-vs .k-vsx-score{ background:rgba(255,255,255,.08); } .moi .s-vs .k-vsx-score small,.moi .s-vs .k-vsx-score b{ color:#F5F5F4; }
 
 /* học viên: tin nhắn dán lên bảng */
 .moi .s-fb::before{ background:repeating-linear-gradient(135deg,#FFEDD5 0 18px,#FFF1E2 18px 36px); }
@@ -221,3 +221,13 @@ body.moi{ overflow-x:clip; background:#FFF8F1; }
 .moi .s-toi .al-offer{ background:#FFF8F1; border-radius:22px; padding:20px 12px; }
 .moi .al-offer .al-li{ display:block; position:relative; padding-left:30px; }
 .moi .al-offer .al-li::before{ position:absolute; left:0; top:0; }
+
+/* Ít chữ: phần dài gấp lại */
+.moi details.xt{ margin-top:4px; font-size:15px; color:#57534E; } .moi details.xt summary{ cursor:pointer; color:#C2410C; font-weight:800; }
+.moi .lp-testi-card p:not(.mo),.moi .lp-teacher-quote:not(.mo){ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; cursor:pointer; }
+.moi .s-toi .lp-stats div b{ color:#FB923C; -webkit-text-stroke:0; }
+.moi .s-toi .lp-stats div{ color:#D6D3D1; }
+
+.moi .vuot{ display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory; align-items:flex-start; padding:6px 8px 16px 2px; width:100%; min-width:0; grid-column:1/-1; scrollbar-width:none; }
+.moi .vuot>*{ flex:0 0 84%; max-width:380px; scroll-snap-align:center; margin:0; opacity:1; transform:none; }
+.moi .vuot-so{ grid-column:1/-1; text-align:center; font-size:15px; font-weight:800; color:#EA580C; margin:0 0 10px; }
