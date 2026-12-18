@@ -78,7 +78,7 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
 .nm-so{ margin-top:10px; color:#8F857F; font-size:14px; letter-spacing:.08em; }
 @media (prefers-reduced-motion:reduce){ .nm-card,.nm-ten.moi,.nm-tay{ transition:none; animation:none; } }
 </style>
-<link rel="stylesheet" href="style-moi.css?v=1">
+<link rel="stylesheet" href="style-moi.css?v=2">
 </head>
 <body class="moi">
 
@@ -99,7 +99,7 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
   <div class="k-grid4 k-hero-cards">
     <div class="k-card k-mini"><i>✂️</i><b>Cắt vấp, câu lặp</b><span>tự động</span></div>
     <div class="k-card k-mini"><i>💬</i><b>Phụ đề tiếng Việt</b><span>đúng chính tả</span></div>
-    <div class="k-card k-mini"><i>🎨</i><b>Mỗi ngành một kiểu</b><span>độc bản</span></div>
+    <div class="k-card k-mini"><i>🎨</i><b>14 kiểu video</b><span>mỗi ngành một kiểu</span></div>
     <div class="k-card k-mini"><i>🔒</i><b>Chạy trên máy bạn</b><span>không tải lên mạng</span></div>
   </div>
   <div class="lp-cta-wrap">
@@ -126,7 +126,7 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
 <div class="wrap">
 
   <section class="k-sec nm" id="kieu-video">
-    <div class="k-tag">Video mẫu nhiều ngành</div>
+    <div class="k-tag">14 kiểu video có sẵn</div>
     <h2 class="k-h2">Vuốt đi,<br><em>thấy ngành của bạn</em></h2>
     <div class="nm-stage" id="nm-stage" tabindex="0" aria-label="Bộ video mẫu: vuốt để đổi, bấm để phát">
       <div class="nm-deck" id="nm-deck">
@@ -160,7 +160,7 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
       <div class="nq-pair" style="--d:0.00s">
         <div class="nq-no"><span class="nq-tag">TRƯỚC</span><span class="nq-ico">😩</span><p>Ngồi dựng cả buổi</p></div>
         <div class="nq-arrow">⬇</div>
-        <div class="nq-yes"><span class="nq-tag">SAU KHI DÙNG</span><span class="nq-ico">⚡</span><p>Gõ <b>/hieukenh</b>, AI dựng, bạn chỉ việc duyệt</p></div>
+        <div class="nq-yes"><span class="nq-tag">SAU KHI DÙNG</span><span class="nq-ico">⚡</span><p>Gõ <b>/hieukenh-quynh</b>, AI dựng, bạn chỉ việc duyệt</p></div>
       </div>
       <div class="nq-pair" style="--d:0.18s">
         <div class="nq-no"><span class="nq-tag">TRƯỚC</span><span class="nq-ico">⏳</span><p>Muốn sửa phải nhắn editor rồi chờ</p></div>
@@ -186,23 +186,50 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
   <section class="k-sec k-rv s-buoc">
     <div class="k-tag">Cách làm</div>
     <h2 class="k-h2">3 bước, <em>mỗi video chừng 10 phút</em></h2>
-    <div class="k-card k-step"><div class="k-step-h"><span class="k-num">1</span><h3>Quay video thô</h3></div>
-      <div class="k-mock"><div class="k-mono">📱 Quay trước máy, nói tự nhiên.<br>Vấp hay lặp cũng không sao.</div></div>
-      <ul class="k-ticks"><li>Điện thoại là đủ</li><li>Không cần quay lại cho trọn</li></ul>
-      <div class="k-res">🎯 Kết quả: có video thô</div></div>
-    <div class="k-card k-step"><div class="k-step-h"><span class="k-num">2</span><h3>Gõ một lệnh</h3></div>
-      <div class="k-mock"><div class="k-mono"><b>&gt; /hieukenh</b><br><em>✓ đang cắt vấp, cắt lặp…</em><br><em>✓ đang chép phụ đề…</em><br><em>✓ xong, mở video</em></div></div>
-      <ul class="k-ticks"><li>AI chọn kiểu video hợp ngành bạn</li><li>Chạy ngay trên máy bạn</li></ul>
-      <div class="k-res">🎯 Kết quả: video hoàn chỉnh</div></div>
-    <div class="k-card k-step"><div class="k-step-h"><span class="k-num">3</span><h3>Xem và sửa bằng lời</h3></div>
-      <div class="k-mock"><div class="k-mono"><b>&gt; sửa chữ ở giây 20 thành “ĐỪNG BỎ LỠ”</b><br><em>✓ đã sửa đúng chỗ đó</em></div></div>
-      <ul class="k-ticks"><li>Nói một câu là sửa</li><li>Ưng thì lưu làm mẫu cho video sau</li></ul>
-      <div class="k-res">🎯 Kết quả: video đúng ý, đăng luôn</div></div>
+
+    <div class="b3 b3-1">
+      <div class="b3-h"><span class="b3-so">1</span><div><h3>Quay video thô</h3><p>Điện thoại là đủ</p></div></div>
+      <div class="b3-doi">
+        <div class="b3-may" data-v="video/buoc-quay.mp4"><img src="img/buoc-quay.jpg" alt="Video thô tự quay bằng điện thoại, chưa có chữ hay hiệu ứng" width="360" height="640" loading="lazy"><span class="b3-rec"><i></i>Đang quay</span></div>
+        <ul class="b3-ke"><li>Nói vấp?<b>Cứ nói tiếp</b></li><li>Lặp câu?<b>AI cắt giúp</b></li><li>Không có cảnh đẹp?<b>AI chèn thêm</b></li></ul>
+      </div>
+    </div>
+
+    <div class="b3 b3-2">
+      <div class="b3-h"><span class="b3-so">2</span><div><h3>Gõ một lệnh</h3><p>AI tự dựng, bạn nghỉ tay</p></div></div>
+      <div class="b3-chat">
+        <div class="b3-toi"><span class="b3-tep"><img src="img/buoc-quay.jpg" alt="" width="36" height="64" loading="lazy"><span><b>video-cua-ban.mp4</b>Video thô</span></span><span class="b3-lenh">/hieukenh-quynh</span></div>
+        <div class="b3-ai">
+          <div class="b3-ten"><i>✨</i>AI đang dựng video</div>
+          <div class="b3-song" aria-hidden="true"></div>
+          <ul><li style="--i:0">Cắt đoạn vấp, câu lặp</li><li style="--i:1">Chép phụ đề tiếng Việt</li><li style="--i:2">Chèn cảnh minh hoạ, hiệu ứng</li><li style="--i:3">Gắn chữ ký kênh của bạn</li></ul>
+          <div class="b3-chay"><u></u></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="b3 b3-3">
+      <div class="b3-h"><span class="b3-so">3</span><div><h3>Xem, sửa bằng lời, đăng</h3><p>Nói một câu là sửa xong</p></div></div>
+      <div class="b3-doi">
+        <div class="b3-may" data-v="video/buoc-xong.mp4"><img src="img/buoc-xong.jpg" alt="Video sau khi AI dựng: có phụ đề, cảnh minh hoạ và chữ ký kênh" width="360" height="640" loading="lazy"><span class="b3-rec xong">✓ Đã dựng xong</span></div>
+        <div class="b3-loi"><span class="toi">Sửa chữ ở giây 20 thành “ĐỪNG BỎ LỠ”</span><span class="ai">Đã sửa ✓</span><span class="toi">Đổi màu ấm hơn</span><span class="ai">Đã đổi ✓</span></div>
+      </div>
+    </div>
   </section>
 
   <section class="k-sec k-rv s-nguoi">
     <div class="k-tag">Người đồng hành</div>
-    <div class="k-card k-person"><img src="img/nguoi-day.jpg" alt="Lê Tú Quỳnh" width="92" height="92" loading="lazy"><div><h3>Lê Tú Quỳnh</h3><div class="so-to"><s>25K</s><i>→</i><b>154K</b></div><p>người theo dõi. Video trên kênh đều dựng bằng chính công cụ này.</p></div></div>
+    <h2 class="k-h2">Công cụ này đang dựng video<br><em>cho chính kênh của mình</em></h2>
+    <div class="k-card k-person"><img src="img/nguoi-day.jpg" alt="Lê Tú Quỳnh" width="210" height="240" loading="lazy"><div><h3>Lê Tú Quỳnh</h3><p class="nd-vai">Người sáng tạo nội dung số<br>Người sáng lập Hệ Sinh Thái <b>HIỂU</b></p><div class="so-to"><s>25K</s><i>→</i><b>154K</b></div><p>người theo dõi trên Facebook</p></div></div>
+    <blockquote class="nd-loi">Có giai đoạn mình đăng đều mà <b>không biết mình đang xây cái gì</b>. Khi hiểu ra công thức, từ 25K sau <b>6 tháng</b> mình lên hơn 130K người theo dõi.</blockquote>
+    <figure class="lp-teacher-shot nd-anh"><img src="img/fb-154k.jpg" alt="Trang Facebook thật của Tú Quỳnh, 154K người theo dõi" width="1197" height="1200" loading="lazy"></figure>
+    <h3 class="nd-h">Mình đi cùng bạn từ đầu tới cuối</h3>
+    <ol class="nd-di">
+      <li><i>🛠️</i><div><b>Lúc cài đặt</b>App học chỉ từng bước, Claude tự cài giúp bạn. Vẫn ngại thì chọn thêm gói mình cài dùm 1:1.</div></li>
+      <li><i>🎬</i><div><b>Video đầu tiên</b>Chưa tự làm được thì mình kèm bạn trong nhóm Zalo tới khi làm được.</div></li>
+      <li><i>💬</i><div><b>Khi làm đều</b>Gửi video vào nhóm, mình góp ý 1:1 và gỡ lỗi kỹ thuật.</div></li>
+      <li><i>🎁</i><div><b>Về sau</b>Có kiểu video mới là bạn nhận luôn, không đóng thêm.</div></li>
+    </ol>
   </section>
 
   <section class="k-sec k-rv s-full s-toi s-vs">
@@ -263,7 +290,7 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
       <div class="lp-price-gets">
         <div class="lp-price-gets-title">Trả một lần, bạn nhận trọn gói:</div>
         <div class="lp-price-gets-item">🎓 <span><b>Cầm tay chỉ việc</b> qua nhóm Zalo cho tới khi bạn tự dựng được video</span></div>
-        <div class="lp-price-gets-item">📦 <span><b>Công cụ Hiểu Kênh Edit Video AI</b> — <b>6 kiểu video</b> (người nói, học thuật, chuyên gia, sức khoẻ, quảng cáo, dịch vụ), mỗi kiểu một lệnh, chạy trên máy bạn</span></div>
+        <div class="lp-price-gets-item">📦 <span><b>Công cụ Hiểu Kênh Edit Video AI</b> — <b>14 kiểu video</b>, mỗi kiểu một lệnh, chạy trên máy bạn: người nói, chia sẻ kiến thức, chuyên gia giải thích, sức khoẻ, spa, mỹ phẩm (2 kiểu), bất động sản (2 kiểu), review đồ ăn, vlog, quảng cáo, đếm hiệu ứng, chữ trên video</span></div>
         <div class="lp-price-gets-item">📚 <span><b>App học từng bước</b> — cài đặt đơn giản (Claude tự cài mọi thứ giúp bạn) rồi tới edit video từng bước. Cần người <b>hướng dẫn 1:1 và cài dùm</b>: thêm <b>199.000đ</b></span></div>
         <div class="lp-price-gets-item">🤝 <span><b>Cầm tay chỉ việc</b> cho tới khi bạn tự làm được, có nhóm Zalo hỗ trợ</span></div>
         <div class="lp-price-gets-item">🔄 <span><b>Cập nhật template mới liên tục, miễn phí</b> — có kiểu video mới hoặc công cụ AI mới là bạn nhận luôn (trong nhóm học)</span></div>
@@ -549,6 +576,6 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
   xep();
 })();
 </script>
-<script src="moi.js?v=1"></script>
+<script src="moi.js?v=2"></script>
 </body>
 </html>
