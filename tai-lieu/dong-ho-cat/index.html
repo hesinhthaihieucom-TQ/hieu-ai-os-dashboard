@@ -11,12 +11,12 @@
   <meta name="description" content="Cẩm nang Đồng Hồ Cát: thực đơn từng ngày, 4 plan, tính BMI và gợi ý Unimate (trà yerba mate) cho người hay thèm ăn vặt.">
   <meta property="og:title" content="Cẩm nang Đồng Hồ Cát">
   <meta property="og:description" content="Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.">
-  <meta property="og:image" content="https://hesinhthaihieu.com/tailieu/dong-ho-cat/img/thumb-dhc-v3.jpg">
+  <meta property="og:image" content="https://hesinhthaihieu.com/tailieu/dong-ho-cat/img/thumb-dhc-v4.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://hesinhthaihieu.com/tailieu/dong-ho-cat/img/thumb-dhc-v3.jpg">
+  <meta name="twitter:image" content="https://hesinhthaihieu.com/tailieu/dong-ho-cat/img/thumb-dhc-v4.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
@@ -862,6 +862,8 @@
   .uni-chat{display:flex;flex-direction:column;gap:8px}.uni-chat p{margin:0;align-self:flex-start;max-width:86%;background:#fff;border-radius:18px 18px 18px 5px;padding:10px 15px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.08)}.uni-chat p:nth-child(even){align-self:flex-end;background:#ffe9a8;color:#3d3200;border-radius:18px 18px 5px 18px}
   .uni-goiy{text-align:center;font-size:14px;margin:6px 0 0}.uni-vuot{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}.uni-vuot figure{margin:0;flex:0 0 78%;max-width:320px;scroll-snap-align:center;background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 14px rgba(0,0,0,.1);display:flex;flex-direction:column;justify-content:center}.uni-vuot img{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px}.uni-vuot figcaption{text-align:center;font-weight:700;font-size:15px;padding:8px 4px 2px}
   .uni-nhom{margin:14px 0 0;font-weight:800;color:#2f4a0c;font-size:16px}
+  .th-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#fff;text-decoration:none;border-bottom:2px solid #d9b25a;line-height:1.1}.th-bar img{width:40px;height:40px;border-radius:50%;border:1px solid #e8d7a8}.th-bar small{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#3f5b1f}.th-bar b{font-size:21px;font-weight:800;color:#a9781d}
+  .th-chan{text-align:center;background:#fff;padding:22px 16px 110px;border-top:2px solid #d9b25a}.th-chan img{width:210px;height:auto;margin:0 auto;display:block}.th-chan p{margin:8px 0 0;font-size:15px;color:#4b5563}.th-chan p a{color:#3f5b1f;font-weight:800}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -881,7 +883,8 @@
   </style>
  </head>
  <body>
-  <header class="oldhead"><div class="w"><h1>Cẩm nang<br>Đồng Hồ Cát</h1><p>Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.</p><a class="nguon-nho" href="#nguon">Nguồn: bài giảng Coach Tuấn Lê · ĐHC K45</a></div></header>
+  <a class="th-bar" href="https://hesinhthaihieu.com/"><img src="img/logo-hieu-cay.jpg" alt="Logo Hệ Sinh Thái HIỂU" width="40" height="40"><span><small>Hệ Sinh Thái</small><b>HIỂU</b></span></a>
+<header class="oldhead"><div class="w"><h1>Cẩm nang<br>Đồng Hồ Cát</h1><p>Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.</p><a class="nguon-nho" href="#nguon">Nguồn: bài giảng Coach Tuấn Lê · ĐHC K45</a></div></header>
 <nav class="oldnav" aria-label="Mục lục"><div class="w">
 <a href="#home">🏠 Trang chủ</a><a href="#antoan">⚠️ Đọc trước</a><a href="#chuong-1">Tiêu hoá</a><a href="#chuong-2">3 kho</a><a href="#chuong-3">4 Plan</a><a href="#chuong-4">Ngày đầu</a><a href="#thucdon">Thực đơn</a><a href="#bmi">BMI</a><a href="#muoi">Nước muối</a><a href="#trieuchung">Triệu chứng</a><a href="#chuong-5">Thực phẩm</a><a href="#raplan">Ra plan</a><a href="#hangngay">Mỗi ngày</a><a href="#unimate">Unimate</a><a href="#nguon">Nguồn</a>
 </div></nav>
@@ -2232,7 +2235,8 @@ $('h').oninput=bmi;$('c').oninput=bmi;
    if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   })();
   </script>
-   <script>
+   <footer class="th-chan"><a href="https://hesinhthaihieu.com/"><img src="img/logo-hieu-full.jpg" alt="Hệ Sinh Thái HIỂU: hiểu để khoẻ hơn, hạnh phúc hơn, thịnh vượng hơn" loading="lazy" width="210" height="210"></a><p>Cẩm nang thuộc <a href="https://hesinhthaihieu.com/">Hệ Sinh Thái HIỂU</a> của Tú Quỳnh</p></footer>
+<script>
   (function(){
    const views=[...document.querySelectorAll('.page-grid>section')],nav=[...document.querySelectorAll('.oldnav a')];
    const ids=nav.map(a=>a.hash.slice(1)),ten=id=>nav[ids.indexOf(id)].textContent.replace('⚠️ ','');
