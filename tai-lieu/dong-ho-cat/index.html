@@ -2,6 +2,7 @@
 <html lang="vi">
  <head>
   <meta charset="UTF-8">
+  <script>if(!location.pathname.endsWith('/')&&!location.pathname.endsWith('.html'))location.replace(location.pathname+'/'+location.hash)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
   <meta name="design-style" content="vitals">
@@ -722,6 +723,19 @@
       }
     }
     .ill{display:block;width:100%;height:clamp(200px,38vw,360px);object-fit:cover;border-radius:var(--rounded-lg)}
+  </style>
+   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#0f7c8a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Đồng Hồ Cát">
+  <style>
+    #cai{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;font:700 16px var(--font-body);background:var(--primary);color:#fff;border:0;border-radius:999px;padding:13px 20px;box-shadow:0 6px 18px rgba(0,0,0,.22);cursor:pointer}
+    #cai[hidden]{display:none}
+    #cach{border:0;border-radius:16px;padding:20px;max-width:min(420px,92vw);font-family:var(--font-body);color:var(--on-surface)}
+    #cach::backdrop{background:rgba(0,0,0,.5)}
+    #cach img{width:72px;height:72px;border-radius:16px}
   </style>
  </head>
  <body>
@@ -1993,6 +2007,25 @@
    for(const [t,f,g] of it){if(t!==last){h+='<p style="margin:14px 0 4px"><strong style="color:var(--primary)">'+t+'</strong></p>';last=t}h+='<div style="display:flex;justify-content:space-between;gap:12px"><span>'+f.trim()+'</span><span style="white-space:nowrap;color:var(--on-surface-variant)">'+(g?g+' g':'')+'</span></div>'}
    $('menu').innerHTML=h+'<p style="margin:14px 0 0">Tổng khoảng <strong>'+it.reduce((a,i)=>a+(i[3]||0),0)+' cal</strong></p>'}
   $('kieu').onchange=days;$('pl').onchange=show;$('day').onchange=show;days();})();
+  </script>
+   <button id="cai" type="button">📲 Tải app</button>
+  <dialog id="cach">
+   <img src="icon-192.png" alt="Logo Đồng Hồ Cát">
+   <h3 class="subhead">Cài Đồng Hồ Cát vào máy</h3>
+   <p><strong>iPhone (mở bằng Safari):</strong> bấm nút Chia sẻ ⬆️, chọn “Thêm vào MH chính”, bấm “Thêm”.</p>
+   <p><strong>Android (mở bằng Chrome):</strong> bấm ⋮ góc phải, chọn “Cài đặt ứng dụng” hoặc “Thêm vào màn hình chính”.</p>
+   <p>Đang mở trong Zalo hay Facebook thì bấm ⋯ và chọn “Mở bằng trình duyệt” trước.</p>
+   <form method="dialog"><button class="btn btn-outline">Đã hiểu</button></form>
+  </dialog>
+  <script>
+  (function(){
+   const b=document.getElementById('cai'),d=document.getElementById('cach');let ev=null;
+   if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)b.hidden=true;
+   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+   addEventListener('appinstalled',()=>b.hidden=true);
+   b.onclick=async()=>{if(ev){ev.prompt();await ev.userChoice;ev=null}else d.showModal()};
+   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  })();
   </script>
  </body>
 </html>
