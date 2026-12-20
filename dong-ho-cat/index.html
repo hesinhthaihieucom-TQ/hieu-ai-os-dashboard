@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cẩm nang Đồng Hồ Cát</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Cẩm nang Đồng Hồ Cát">
+<meta property="og:description" content="Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f1;--card:#fff;--ink:#23201c;--mut:#6b645b;--brand:#0f766e;--soft:#e6f3f1;--warn:#b42318;--warnbg:#fdecea;--line:#eadfce}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:0 16px}
+header{background:var(--brand);color:#fff;padding:36px 0 28px}
+header h1{font-size:34px;line-height:1.2;margin:0 0 8px;font-weight:800}
+header p{margin:0;opacity:.92}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--brand);background:var(--soft);padding:7px 14px;border-radius:99px;font-weight:600;font-size:15px}
+h2{font-size:25px;line-height:1.3;margin:40px 0 12px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 4px;font-size:19px}
+.warn{background:var(--warnbg);border-color:#f3b8b2}
+.warn h2,.warn h3{color:var(--warn);margin-top:0}
+ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+details[open]{padding-bottom:12px}
+.tag{display:inline-block;font-size:15px;font-weight:600;background:var(--soft);color:var(--brand);border-radius:8px;padding:2px 10px}
+.tag.r{background:var(--warnbg);color:var(--warn)}
+.num{display:flex;gap:12px;align-items:flex-start}
+.num b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}
+.num div{flex:1}
+input,select{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+label{font-size:15px;color:var(--mut)}
+#bmiOut{font-weight:600;margin-top:12px}
+.meal{border-top:1px solid var(--line);padding:10px 0}
+.meal .t{font-weight:800;color:var(--brand)}
+.food{display:flex;justify-content:space-between;gap:12px}
+.food span:last-child{white-space:nowrap;color:var(--mut);font-size:15px}
+footer{color:var(--mut);font-size:15px;padding:30px 0 50px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Cẩm nang<br>Đồng Hồ Cát</h1><p>Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.</p></div></header>
+<nav><div class="w">
+<a href="#antoan">⚠️ Đọc trước</a><a href="#cothe">Cơ thể</a><a href="#plan">4 Plan</a><a href="#thucdon">Thực đơn</a><a href="#bmi">BMI</a><a href="#raplan">Ra plan</a><a href="#thucpham">Thực phẩm</a><a href="#hangngay">Mỗi ngày</a>
+</div></nav>
+<main class="w">
+
+<section id="antoan" class="card warn" style="margin-top:20px">
+<h2>⚠️ Đọc trước khi bắt đầu</h2>
+<p><b>Không tham gia nhịn ăn hay ăn kiêng này</b> nếu bạn: dưới 18 tuổi, mang thai hoặc cho con bú, thiếu cân, đang có bệnh, hoặc đã được bác sĩ dặn không ăn kiêng.</p>
+<p><b>Hỏi bác sĩ trước</b> nếu đang uống thuốc (nhất là tiểu đường, huyết áp, lợi tiểu), có bệnh tim, thận, dạ dày, gút, thiếu máu, hoặc từng rối loạn ăn uống. Không tự ngưng thuốc.</p>
+<p><b>Dừng ngay, ăn lại và đi khám</b> khi choáng, ngất, tim đập bất thường, lú lẫn, run nhiều, yếu lả hoặc nôn nhiều. Đừng cố chịu.</p>
+<p style="margin-bottom:0">Thực đơn chương trình có năng lượng rất thấp so với nhu cầu thông thường. Đây là tài liệu học, không thay lời khuyên y khoa.</p>
+</section>
+
+<section id="cothe">
+<h2>Cơ thể tích mỡ thế nào?</h2>
+<div class="card num"><b>1</b><div><h3>Ăn vào</h3>Cơm, bún, bánh, trà sữa, trái cây biến thành đường trong máu. Đồ lỏng và ngọt vào rất nhanh.</div></div>
+<div class="card num"><b>2</b><div><h3>Insulin lên tiếng</h3>Đường tăng thì insulin tăng. Lúc này cơ thể lo cất đường, tạm ngừng đốt mỡ.</div></div>
+<div class="card num"><b>3</b><div><h3>Dư thì cất</h3>Tế bào đã đầy mà vẫn nạp thêm, phần dư thành mỡ dự trữ, mỡ gan, mỡ máu.</div></div>
+<h2>3 kho năng lượng</h2>
+<div class="card"><span class="tag">Dùng đầu tiên</span><h3>Kho 1 · Đường trong máu</h3>Năng lượng từ bữa vừa ăn.</div>
+<div class="card"><span class="tag">Dùng kế tiếp</span><h3>Kho 2 · Glycogen</h3>Đường dự trữ ở gan và cơ, như tủ lạnh trong bếp.</div>
+<div class="card"><span class="tag">Dùng khi kho 2 vơi</span><h3>Kho 3 · Mỡ</h3>Mỡ dự trữ và nội tạng. Muốn giảm mỡ phải đi tới được kho này.</div>
+<details><summary>Theo bài giảng, fasting còn giúp gì?</summary>
+<ul><li>Giảm mỡ nội tạng, mỡ gan, cải thiện đường huyết.</li><li>Đỡ uể oải, đầu óc tỉnh hơn.</li><li>"Tự thực bào": cơ thể dọn và tái chế phần hư cũ.</li></ul>
+<p>Một số lợi ích nói về tế bào gốc, tuổi thọ mới dựa nhiều trên nghiên cứu động vật, còn đang được bàn.</p></details>
+</section>
+
+<section id="plan">
+<h2>4 Plan, khác nhau ở đâu?</h2>
+<p>Khoá kéo dài 24 ngày. Số kg là ước tính của Coach, mỗi người mỗi khác, không phải cam kết.</p>
+<div class="card"><span class="tag">Nhẹ nhất · khoảng 3 kg</span><h3>Plan 1</h3>2 cữ theo thực đơn (trưa và chiều tối). Dễ làm quen nhất.</div>
+<div class="card"><span class="tag">Vừa · khoảng 4–8 kg</span><h3>Plan 2</h3>1 bữa mỗi ngày đúng thực đơn. Không phải 1 bữa muốn ăn gì cũng được.</div>
+<div class="card warn"><span class="tag r">Cần bác sĩ theo dõi</span><h3>Plan 3</h3>Không ăn, chỉ uống nước. Nhịn nhiều ngày có thể gây rối loạn điện giải, nguy hiểm tính mạng. Không tự làm theo tài liệu này.</div>
+<div class="card warn"><span class="tag r">Cần bác sĩ theo dõi</span><h3>Plan ĐHC</h3>Cả ngày chỉ vài quả trứng luộc và nước. Năng lượng cực thấp, rủi ro gần giống nhịn hẳn.</div>
+<p>Người mới nên bắt đầu từ Plan 1 và trao đổi với tổ trưởng trước khi đổi plan.</p>
+</section>
+
+<section id="thucdon">
+<h2>Thực đơn từng ngày</h2>
+<div class="row">
+<div><label for="kieu">Kiểu ăn</label><select id="kieu"><option value="man">Mặn</option><option value="chay">Chay</option></select></div>
+<div><label for="pl">Plan</label><select id="pl"><option value="1">Plan 1</option><option value="2">Plan 2</option></select></div>
+<div><label for="day">Ngày</label><select id="day"></select></div>
+</div>
+<div class="card" id="menu"></div>
+<p>Khối lượng tính khi đã nấu chín. Uống 2–2,5 lít nước mỗi ngày. Dị ứng món nào thì đổi món tương đương.</p>
+</section>
+
+<section id="bmi">
+<h2>Kiểm tra BMI</h2>
+<div class="card">
+<div class="row"><div><label for="h">Chiều cao (cm)</label><input id="h" inputmode="decimal" placeholder="155"></div><div><label for="c">Cân nặng (kg)</label><input id="c" inputmode="decimal" placeholder="60"></div></div>
+<div id="bmiOut">Nhập 2 số để xem.</div>
+</div>
+<p>Vùng đích trong lớp là BMI 18,5–19,5. Đây là mức sát ngưỡng thiếu cân, không cần cố xuống thấp hơn. Số liệu bạn nhập chỉ nằm trên máy của bạn.</p>
+</section>
+
+<section id="raplan">
+<h2>Ăn lại sau khi nhịn (ra plan)</h2>
+<div class="card warn">Đã nhịn nhiều ngày thì việc ăn lại cũng nguy hiểm, cần bác sĩ theo dõi. Không ăn bù, không ăn tiệc ngay.</div>
+<details><summary>Ngày ra đầu tiên</summary><ul><li>1 chén canh cá nấu chín kỹ, ăn ấm: cá phi lê 200 g, rau xắt nhỏ 100 g, chút gừng (khoảng 250 cal).</li></ul></details>
+<details><summary>Ngày ra thứ hai</summary><ul><li>1 chén canh tôm bí xanh ăn ấm: tôm 200 g, bí non 150 g.</li><li>1 ly sữa đậu nành nhà làm không đường 150 ml.</li><li>Ăn chay: thay cá, tôm bằng đậu hũ, nấm xắt nhỏ.</li></ul></details>
+<p>Sau đó sang Plan 2, không nhảy thẳng về Plan 1.</p>
+</section>
+
+<section id="thucpham">
+<h2>Ăn gì để giữ dáng</h2>
+<details><summary>🥑 Trái cây</summary><p>Bơ, kiwi, berry, ổi, đu đủ, bưởi, chuối, lê, đào, mận. Ăn cả miếng, hạn chế ép và xay.</p></details>
+<details><summary>🐟 Đạm</summary><p>Trứng, cá, hải sản, thịt đỏ, thịt trắng, các loại đậu, nước hầm xương.</p></details>
+<details><summary>🥥 Chất béo</summary><p>Cá biển béo, bơ, dầu ép lạnh (olive, dừa, mè, mắc ca). Không dùng lại dầu đã chiên.</p></details>
+<details><summary>🥦 Rau, gia vị</summary><p>Rau củ đậm màu, cà chua, bí, mướp, nấm, rau thơm, gừng, nghệ, quế.</p></details>
+<details><summary>🍠 Tinh bột (nếu ăn)</summary><p>Gạo lứt, khoai ăn cả vỏ, hạt nguyên, bánh mì sourdough.</p></details>
+<details><summary>🚫 Nên bỏ hoặc giảm</summary><p>Nước ngọt, nước ép đóng chai, đồ hộp, đồ chế biến sẵn, đồ chiên bằng dầu rẻ.</p></details>
+</section>
+
+<section id="hangngay">
+<h2>Việc làm mỗi ngày</h2>
+<div class="card num"><b>1</b><div><h3>Sáng</h3>Đi vệ sinh xong thì cân, chụp hình gửi nhóm, ghi mã học viên, ngày thứ mấy và ngày tháng.</div></div>
+<div class="card num"><b>2</b><div><h3>Trong ngày</h3>Uống đủ nước, ăn đúng thực đơn, ghi nhật ký ăn uống.</div></div>
+<div class="card num"><b>3</b><div><h3>Trước 19h (giờ VN)</h3>Gửi đủ hình cân và nhật ký. Thiếu thì mất điểm ngày đó.</div></div>
+<h2>Hay gặp những ngày đầu</h2>
+<details><summary>Đói cồn cào, bụng kêu</summary><p>Thường đến theo giờ ăn quen. Uống nước, làm việc khác. Đau rát, đau nhiều thì đừng cố, ăn lại và đi khám.</p></details>
+<details><summary>Mệt, nhức đầu, khó ngủ</summary><p>Nghỉ ngơi, báo tổ trưởng. Nặng lên hoặc kèm choáng, tim đập lạ thì dừng.</p></details>
+<details><summary>Táo bón, đổi chu kỳ kinh, nổi mẩn</summary><p>Ghi lại và báo tổ trưởng. Kéo dài thì đi khám.</p></details>
+</section>
+
+<footer>Tài liệu Tổ 04 – Biệt đội Eo Thon Dáng Ngon tự tổng hợp từ buổi học 19/12/2026 và thực đơn chương trình.</footer>
+</main>
+<script>
+const M={"man":[{"d":1,"1":[["12:30","Sườn heo nướng (không ướp đường)",200,520],["12:30","Nấm nướng",100,35],["12:30","Dưa leo + cà chua",150,30],["18:30","2 quả trứng luộc",120,140],["18:30","Đậu bắp luôc",150,50],["18:30","1 trái ổi",100,68]],"2":[["12:30","Sườn heo nướng (không ướp đường)",200,520],["12:30","Nấm nướng",100,35],["12:30","Dưa leo + cà chua",150,30]]},{"d":2,"1":[["12:30","Bò xào củ hành",150,375],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ hịt bằm",200,100],["18:30","Cánh gà nướng",200,406],["18:30","Nấm nướng",100,35],["18:30","Bầu luộc",150,20]],"2":[["12:30","Bò xào củ hành",150,375],["12:30","Rau xà lách + cà chua",100,33],["12:30","1 Chén canh bí đỏ hịt bằm",200,100]]},{"d":3,"1":[["12:30","Tôm tươi luộc",200,200],["12:30","1 trái khổ qua dồn thịt",150,240],["12:30","Cà tím nướng",100,25],["18:30","Steak (thịt bò)",100,250],["18:30","Măng tây nướng",100,20],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Tôm tươi luộc",200,200],["12:30","1 trái khổ qua dồn thịt",150,240],["12:30","Cà tím nướng",100,25]]},{"d":4,"1":[["12:30","Cá hồi nướng",200,416],["12:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Chén canh măng giò (1 khoanh giò)",200,290],["18:30","2 trái cóc",100,40]],"2":[["12:30","Cá hồi nướng",200,416],["12:30","Salad trái bơ (1/2 trái bơ + rau xà lách)",200,160]]},{"d":5,"1":[["12:30","Chả cá thác lác nấu canh",250,212],["12:30","+ khổ qua",100,35],["12:30","1 trái xoài keo",150,80],["18:30","Đậu hũ non chưn tôm thịt (100g đậu + 50g thịt + 50g tôm)",200,195],["18:30","Rau muống luộc",150,30]],"2":[["12:30","Chả cá thác lác nấu canh",250,213],["12:30","+ khổ qua",100,35],["12:30","1 trái xoài keo",150,80]]},{"d":6,"1":[["12:30","1 nhân bánh bao thịt trứng cút (bỏ vỏ bánh)",150,300],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["18:30","2 trứng vịt lộn",160,290],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","1 nhân bánh bao thịt trứng cút (bỏ vỏ bánh)",150,300],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50]]},{"d":7,"1":[["12:30","Sườn nướng",200,520],["12:30","1 chén canh 100g bí đao + 50 tôm tươi",150,65],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",185,155],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Sườn nướng",200,520],["12:30","1 chén canh 100g bí đao + 50 tôm tươi",150,65]]},{"d":8,"1":[["12:30","Cá hồi nướng",200,416],["12:30","Salad tôm (100g xà lách + 50g tôm)",150,65],["12:30","1 trái ổi",100,68],["18:30","2 quả trứng vịt lộn",160,290],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Cá hồi nướng",200,216],["12:30","Salad tôm (100g xà lách + 50g tôm)",150,65],["12:30","1 trái ổi",100,68]]},{"d":9,"1":[["12:30","Thịt ba chỉ luộc",200,520],["12:30","Rau xà lách + dưa leo + rau thơm các loại",200,30],["18:30","2 trứng luôc",120,140],["18:30","1 trái xoài keo",150,80]],"2":[["12:30","Thịt ba chỉ luộc",200,520],["12:30","Rau xà lách + dưa leo + rau thơm các loại",200,30]]},{"d":10,"1":[["12:30","Gà luộc",250,600],["12:30","Salad bắp cải + rau thơm",200,50],["18:30","Đậu hủ chiên xả 2 miếng",100,250],["18:30","Rau muống luộc",150,45]],"2":[["12:30","Gà luộc",250,600],["12:30","Salad bắp cải + rau thơm",200,50]]},{"d":11,"1":[["12:30","Chả cá chiên",250,400],["12:30","1 chén canh 100g rau + 50g thịt bằm",150,170],["12:30","1 /2 trái chuối",50,50],["18:30","2 quả trứng luộc",120,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","Chả cá chiên",250,400],["12:30","1 chén canh 100g rau + 50g thịt bằm",150,170],["12:30","1 /2 trái chuối",50,50]]},{"d":12,"1":[["12:30","Tôm tươi luộc",250,250],["12:30","100g Nấm nướng + 50g phô mai",150,237],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",185,155],["18:30","2 quả trứng luộc",120,140]],"2":[["12:30","Tôm tươi luộc",250,250],["12:30","100g Nấm nướng + 50g phô mai",150,237]]},{"d":13,"1":[["12:30","200g bò xào+100g ớt chuông",300,576],["12:30","1 chén canh 100g rau tần ô + 50g tôm",150,85],["18:30","Đậu hủ kho",150,100],["18:30","1 trái dưa leo",100,15],["18:30","1 miếng đu đủ",50,21]],"2":[["12:30","200g bò xào+100g ớt chuông",300,576],["12:30","1 chén canh 100g rau tần ô + 50g tôm",150,85]]},{"d":14,"1":[["12:30","Cánh gà nướng",200,406],["12:30","1 trái dưa leo + 1 trái cà chua",150,23],["18:30","2 trứng luôc",120,140],["18:30","Bông cải luộc",100,35],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Cánh gà nướng",200,406],["12:30","1 trái dưa leo + 1 trái cà chua",150,23]]},{"d":15,"1":[["12:30","Sườn nướng",200,520],["12:30","Rau thập cẩm luộc",150,50],["12:30","1 trái ổi",100,68],["18:30","1 chén canh 100g gà + 50g lá vang",150,200],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Sườn nướng",200,520],["12:30","Rau thập cẩm luộc",150,50],["12:30","1 trái ổi",60,35]]},{"d":16,"1":[["12:30","Nghêu hấp xả",300,378],["12:30","1 trứng luộc",60,70],["18:30","1 trái ổi",100,68],["18:30","1 chén canh 100g rau mồng tơi + 50g tôm",150,64]],"2":[["12:30","Nghêu hấp xả",300,378],["12:30","1 trứng luộc",60,70]]},{"d":17,"1":[["12:30","1 chén canh 100g măng tươi + 200g chân giò",300,369],["12:30","1/2 trái bơ",85,140],["18:30","2 trứng luộc",120,140],["18:30","1 miếng đu đủ",50,21]],"2":[["12:30","1 chén canh 100g măng tươi + 200g chân giò",300,369],["12:30","1/2 trái bơ",85,140]]},{"d":18,"1":[["12:30","Bò nướng",200,500],["12:30","Măng tây nướng",100,20],["18:30","200g Bầu xào trứng 1 quả",260,150],["18:30","1 trái ổi",100,68]],"2":[["12:30","Bò nướng",200,500],["12:30","Măng tây nướng",100,20]]},{"d":19,"1":[["12:30","Cá điêu hồng nấu ngót",300,250],["12:30","1 trứng luộc",60,70],["18:30","Chén canh 100g xàlachson + 50g thit nạc bằm",150,90],["18:30","1 trái xoài keo",150,80]],"2":[["12:30","Cá điêu hồng nấu ngót",300,250],["12:30","1 trứng luộc",60,70]]},{"d":20,"1":[["12:30","Cá phile nướng",200,200],["12:30","Đậu bắp luôc",150,35],["12:30","1 miếng đậu hũ kho",70,100],["18:30","1 chén 100g canh cải + 50g tôm",150,65],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Cá phile nướng",200,200],["12:30","Đậu bắp luôc",150,35],["12:30","1 miếng đậu hũ kho",70,100]]},{"d":21,"1":[["12:30","Tôm tươi luộc",200,200],["12:30","1 chén canh 100g rau +50g thịt nạc bằm",150,90],["12:30","2 trái cóc",100,40],["18:30","2 trứng luộc",120,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","Tôm tươi luộc",200,200],["12:30","1 chén canh 100g rau +50g thịt nạc bằm",150,90],["12:30","2 trái cóc",100,40]]},{"d":22,"1":[["12:30","Ba chỉ nướng",200,416],["12:30","Cà chua + dua leo",200,40],["18:30","2 trứng chiên",120,200],["18:30","Rau luộc",100,40]],"2":[["12:30","Ba chỉ nướng",200,416],["12:30","Cà chua + dua leo",200,40]]},{"d":23,"1":[["12:30","Chén canh 200g đùi gà nấu + 100g măng",300,363],["12:30","Rau muống + rau xà lách ăn kèm",150,20],["18:30","2 quả trứng luộc",120,140],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Chén canh 200g đùi gà nấu + 100g măng",300,363],["12:30","Rau muống + rau xà lách ăn kèm",150,20]]},{"d":24,"1":[["12:30","Steak thịt bò",200,500],["12:30","Dưa leo + cà chua",200,40],["18:30","1 Chén canh bí xanh + tôm",150,80],["18:30","1 trứng luộc",60,70]],"2":[["12:30","Steak thịt bò",200,500],["12:30","Dưa leo + cà chua",200,40]]}],"chay":[{"d":1,"1":[["12:30","3 miếng đậu hủ + 50 gam nấm rơm kho tiêu",275,245],["12:30","1 chén canh chua chay (đậu bắp, thơn, cà chua, giá, đậu hũ)",150,150],["12:30","Dưa leo + cà chua",150,30],["18:30","Nấm thập cẩm nướng (có 50g nấm đùi gà)",150,130],["18:30","Đậu bắp luôc",150,50],["18:30","1 trái ổi",100,68]],"2":[["12:30","3 miếng đậu hủ + 50 gam nấm rơm kho tiêu",275,245],["12:30","1 chén canh chua chay (đậu bắp, thơn, cà chua, giá, đậu hũ)",200,150],["12:30","Dưa leo + cà chua",150,30],["18:30","1/2 trái chuối già",50,50]]},{"d":2,"1":[["12:30","100g Đậu que xào cùng 50g nấm rơm + 1 miếng đậu hũ",225,180],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ + 20g đậu phộng",150,150],["18:30","1 chén canh đu đủ mỏ vịt hầm với nấm rơm",200,65],["18:30","Nấm nướng",100,35],["18:30","Bầu luộc",150,20]],"2":[["12:30","100g Đậu que xào cùng 50g nấm rơm + 1 miếng đậu hũ",225,180],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ + 20g đậu phộng",150,150]]},{"d":3,"1":[["12:30","2 miếng đậu hũ chiên sả",150,150],["12:30","1 trái khổ qua dồn hầm chay (đậu hũ, nấm mèo)",175,95],["12:30","Cà tím nướng",100,25],["18:30","150g Nấm các loại đút lò với 50g phô mai",200,260],["18:30","Măng tây nướng",100,20],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","150g Nấm các loại đút lò với 50g phô mai",200,260],["12:30","Măng tây nướng",100,20],["12:30","1/2 trái bơ",85,140]]},{"d":4,"1":[["12:30","3 miếng đậu hũ non sốt cà chua",275,235],["12:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Chén canh bí xanh nấu nấm",200,45],["18:30","2 trái cóc",100,40],["18:30","20g hạt",20,120]],"2":[["12:30","3 miếng đậu hũ non sốt cà chua",275,235],["12:30","Salad trái bơ (1/2 trái bơ + rau xà lách)",200,160]]},{"d":5,"1":[["12:30","Kho chay thập cẩm (nấm, đậu que, cà rốt, đậu hũ..)",250,250],["12:30","Rau sống/hoặc rau luộc chấm",100,35],["12:30","1 trái xoài keo",150,80],["18:30","Đậu hũ non chưng nấm (150g đậu + 50g nấm)",200,170],["18:30","Rau muống luộc",150,30]],"2":[["12:30","Kho chay thập cẩm (nấm, đậu que, cà rốt, đậu hũ..)",250,250],["12:30","Rau sống/hoặc rau luộc chấm",100,35],["12:30","1 trái xoài keo",150,80]]},{"d":6,"1":[["12:30","2 trái khổ qua nhồi đậu hũ/ nấm, cắt khoanh kho",350,210],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["12:30","20g hạt",20,120],["18:30","100g rau xanh xào 50g nấm đùi gà",150,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","2 trái khổ qua nhồi đậu hũ/ nấm, cắt khoanh kho",350,210],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["12:30","20g hạt",20,120]]},{"d":7,"1":[["12:30","Rau muống xào nấm rơm tương hột",200,60],["12:30","1 chén canh 100g bí đao + 1 miếng đậu hũ",175,90],["12:30","20g hạt",20,120],["12:30","1/2 trái bơ",85,140],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Rau muống xào nấm rơm tương hột",200,60],["12:30","1 chén canh 100g bí đao + 1 miếng đậu hũ",175,90],["12:30","20g hạt",20,120],["12:30","1/2 trái bơ",85,140]]}]};
+const $=id=>document.getElementById(id);
+function days(){const k=$('kieu').value,old=+$('day').value||1;$('day').innerHTML=M[k].map(x=>`<option value="${x.d}">D${x.d}</option>`).join('');$('day').value=old<=M[k].length?old:1;show()}
+function show(){
+ const x=M[$('kieu').value][$('day').value-1],items=x[$('pl').value];
+ let html=`<h3>D${x.d} · Plan ${$('pl').value}</h3>`,last=null;
+ for(const [t,f,g] of items){if(t!==last){if(last!==null)html+='</div>';html+=`<div class="meal"><div class="t">${t}</div>`;last=t}html+=`<div class="food"><span>${f.trim()}</span><span>${g?g+' g':''}</span></div>`}
+ const cal=items.reduce((s,i)=>s+(i[3]||0),0);
+ $('menu').innerHTML=html+`</div><div class="meal">Tổng khoảng <b>${cal} cal</b></div>`;
+}
+$('kieu').onchange=days;$('pl').onchange=show;$('day').onchange=show;days();
+function bmi(){
+ const h=parseFloat($('h').value.replace(',','.'))/100,c=parseFloat($('c').value.replace(',','.')),o=$('bmiOut');
+ if(!(h>1&&h<2.3&&c>25&&c<250)){o.textContent='Nhập 2 số để xem.';return}
+ const b=c/h/h,f=n=>n.toFixed(1).replace('.',',');
+ let s=`BMI của bạn: ${f(b)}. `;
+ if(b<18.5)s+='Bạn đang thiếu cân: không nên nhịn hay ăn kiêng.';
+ else if(b<=19.5)s+='Đã ở vùng đích: chuyển sang ăn giữ cân.';
+ else s+=`Vùng đích: ${f(18.5*h*h)} – ${f(19.5*h*h)} kg.`;
+ o.textContent=s;
+}
+$('h').oninput=bmi;$('c').oninput=bmi;
+</script>
+</body>
+</html>
