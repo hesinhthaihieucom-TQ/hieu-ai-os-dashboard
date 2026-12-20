@@ -876,6 +876,18 @@
   /* màn hẹp 320px: cho xuống dòng, không để chữ tràn khỏi khung */
   details.deep-dive summary{flex-wrap:wrap;gap:6px}.split-layout--balanced,.split-layout--balanced>*,.reservoir-list,.reservoir-item,.reservoir-head>*{min-width:0}.split-layout--balanced{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.reservoir-head{flex-wrap:wrap;gap:6px}.reservoir-head *{white-space:normal}
   .old .food span:first-child{min-width:0}.old .food span:last-child{white-space:normal;text-align:right;max-width:46%;flex-shrink:0}
+  .toi.xong input,.toi.xong small,.toi.xong .toi-luu{display:none}.toi.xong b{cursor:pointer}.toi-luu{border:0;border-radius:10px;padding:10px;font:inherit;font-weight:800;background:#0f7c8a;color:#fff;cursor:pointer}.toi-ngay{font-size:15px;color:#0f7c8a;font-weight:600}.toi-sua{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:#f3f4f6;font-size:17px;cursor:pointer}.toi-sua[hidden]{display:none}
+  .th-bar{padding-top:calc(14px + env(safe-area-inset-top))}
+  .toi-chu b{font-size:18px}
+  /* bảng trên điện thoại: mỗi dòng thành một thẻ, khỏi ép cột làm chữ rớt từng từ */
+  @media(max-width:640px){
+   table.the,table.the tbody,table.the tr,table.the td,table.the th{display:block;width:auto!important;min-width:0!important;text-align:left!important;white-space:normal!important}
+   table.the{border:0}table.the thead,table.the tr.dau{display:none}
+   table.the tr{border:1px solid #dbe5e8;border-radius:14px;background:#fff;margin:0 0 10px;padding:6px 0;overflow:hidden}
+   table.the td{border:0!important;padding:5px 14px!important}
+   table.the td:first-child{font-size:18px;font-weight:800;color:#0f7c8a}
+   table.the td[data-nhan]:not(:first-child)::before{content:attr(data-nhan);display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280}
+  }
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -904,7 +916,7 @@
    <main class="page-grid">
 <section id="home">
 <div class="toi"><label class="toi-anh" aria-label="Chọn ảnh đại diện"><img id="toi-img" alt="Ảnh đại diện của bạn" hidden><span id="toi-trong">📷</span><input type="file" id="toi-file" accept="image/*" hidden></label>
-<div class="toi-chu"><b id="toi-chao">Chào bạn 👋</b><input id="toi-ten" maxlength="30" placeholder="Điền tên của bạn" aria-label="Tên của bạn" autocomplete="given-name"><small id="toi-bao">Bấm vào vòng tròn để chọn ảnh. Chỉ lưu trên máy này.</small></div></div><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn</strong><small>Chọn theo ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>BMI &amp; cân nặng</strong><small>Ghi cân mỗi ngày</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile r" href="#trieuchung"><span class="ic">🩺</span><strong>Triệu chứng</strong><small>Gặp gì, làm gì</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Tra thực phẩm</strong><small>Ăn gì, tránh gì</small></a><a class="tile f" href="#raplan"><span class="ic">🥣</span><strong>Ra plan</strong><small>Ăn lại an toàn</small></a><a class="tile b" href="#hangngay"><span class="ic">✅</span><strong>Mỗi ngày</strong><small>Cân, nhật ký</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Đọc trước</strong><small>Ai không nên, khi nào dừng</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Tiêu hoá</strong><small>Mô phỏng 6 trạm</small></a><a class="tile b" href="#chuong-2"><span class="ic">🔋</span><strong>3 kho</strong><small>Kéo thanh giờ</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>4 Plan</strong><small>So sánh, hình từng plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Ngày đầu</strong><small>Cơ thể ra sao</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Nguồn</strong><small>Lấy từ đâu</small></a></div>
+<div class="toi-chu"><b id="toi-chao">Chào bạn 👋</b><input id="toi-ten" maxlength="30" placeholder="Điền tên của bạn" aria-label="Tên của bạn" autocomplete="given-name"><button type="button" id="toi-luu" class="toi-luu">Lưu</button><small id="toi-bao">Bấm vào vòng tròn để chọn ảnh. Chỉ lưu trên máy này.</small><span id="toi-ngay" class="toi-ngay" hidden></span></div></div><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn</strong><small>Chọn theo ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>BMI &amp; cân nặng</strong><small>Ghi cân mỗi ngày</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile r" href="#trieuchung"><span class="ic">🩺</span><strong>Triệu chứng</strong><small>Gặp gì, làm gì</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Tra thực phẩm</strong><small>Ăn gì, tránh gì</small></a><a class="tile f" href="#raplan"><span class="ic">🥣</span><strong>Ra plan</strong><small>Ăn lại an toàn</small></a><a class="tile b" href="#hangngay"><span class="ic">✅</span><strong>Mỗi ngày</strong><small>Cân, nhật ký</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Đọc trước</strong><small>Ai không nên, khi nào dừng</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Tiêu hoá</strong><small>Mô phỏng 6 trạm</small></a><a class="tile b" href="#chuong-2"><span class="ic">🔋</span><strong>3 kho</strong><small>Kéo thanh giờ</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>4 Plan</strong><small>So sánh, hình từng plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Ngày đầu</strong><small>Cơ thể ra sao</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Nguồn</strong><small>Lấy từ đâu</small></a></div>
 <h2 class="nhom">🍵 Gợi ý thêm (ngoài chương trình)</h2><div class="tiles"><a class="tile a" href="#unimate"><span class="ic">🍵</span><strong>Unimate</strong><small>Hay đói vặt? Xem thử</small></a></div><div class="kpi-grid">
       <div class="status-card" data-status="info">
        <div class="kpi-label">Thời lượng một khóa</div>
@@ -2331,8 +2343,21 @@ $('h').oninput=bmi;$('c').oninput=bmi;
  $('toi-file').onchange=e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const m=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);d.anh=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(u);toi();if(!ghi())$('toi-bao').textContent='Máy đang chặn lưu, đóng trang sẽ mất ảnh.'};
   im.onerror=()=>{URL.revokeObjectURL(u);$('toi-bao').textContent='Không đọc được ảnh này, bạn chọn ảnh khác nhé.'};im.src=u;e.target.value=''};
- toi();
+ // điền xong thì thu gọn thành lời chào, bấm ✎ để sửa tên
+ function gon(x){const k=document.querySelector('.toi'),co=x&&!!(d.ten||'').trim();k.classList.toggle('xong',co);$('toi-ngay').hidden=!co;
+  const t=new Date(),n=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-D1)/864e5)+1;
+  $('toi-ngay').textContent=n<1?'Đồng Hồ Cát bắt đầu ngày 21/12':n<=24?'Hôm nay là D'+n+', cố lên nhé!':'Bạn đã đi hết 24 ngày 🎉'}
+ $('toi-luu').onclick=()=>{if(!(d.ten||'').trim()){$('toi-ten').focus();return}ghi();gon(true)};$('toi-ten').addEventListener('keydown',e=>{if(e.key==='Enter'){e.target.blur();gon(true)}});
+ $('toi-chao').onclick=()=>{if(document.querySelector('.toi.xong')){gon(false);$('toi-ten').focus()}};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.querySelector('.toi.xong'))gon(true)});
+ toi();gon(true);
 })();
+</script>
+<script>
+/* gắn tên cột vào từng ô để bảng đổi thành thẻ trên điện thoại */
+document.querySelectorAll('.page-grid table').forEach(t=>{const rows=[...t.rows];if(rows.length<2)return;const h=rows[0];if(!h.querySelector('th'))return;
+ const ten=[...h.cells].map(c=>c.textContent.trim());h.classList.add('dau');t.classList.add('the');
+ rows.slice(1).forEach(r=>[...r.cells].forEach((c,i)=>{if(ten[i])c.dataset.nhan=ten[i]}))});
 </script>
 </body>
 </html>
