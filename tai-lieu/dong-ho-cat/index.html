@@ -870,6 +870,12 @@
   .toi{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
   .toi-anh{flex:none;width:76px;height:76px;border-radius:50%;border:3px solid #d9b25a;background:#f3f7f8;display:grid;place-items:center;overflow:hidden;cursor:pointer;font-size:26px}.toi-anh img{width:100%;height:100%;object-fit:cover}
   .toi-chu{flex:1;min-width:0;display:grid;gap:5px}.toi-chu b{font-size:20px}.toi-chu input{width:100%;font:inherit;font-size:16px;border:1px solid #d1d5db;border-radius:10px;padding:8px 10px}.toi-chu small{font-size:13px;color:#6b7280}
+  /* iPhone vẽ ô ngày rộng hơn khung, đè sang ô bên cạnh: xếp dọc và ép ô co theo khung */
+  #nhatky .row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.row>*{min-width:0}.row input,.row select,#nk-ngay{box-sizing:border-box;min-width:0;max-width:100%}
+  #nk-ngay{-webkit-appearance:none;appearance:none;display:block;min-height:46px;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px;text-align:left}#nk-ngay::-webkit-date-and-time-value{text-align:left}
+  /* màn hẹp 320px: cho xuống dòng, không để chữ tràn khỏi khung */
+  details.deep-dive summary{flex-wrap:wrap;gap:6px}.split-layout--balanced,.split-layout--balanced>*,.reservoir-list,.reservoir-item,.reservoir-head>*{min-width:0}.split-layout--balanced{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.reservoir-head{flex-wrap:wrap;gap:6px}.reservoir-head *{white-space:normal}
+  .old .food span:first-child{min-width:0}.old .food span:last-child{white-space:normal;text-align:right;max-width:46%;flex-shrink:0}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
