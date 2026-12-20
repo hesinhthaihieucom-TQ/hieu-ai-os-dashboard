@@ -864,6 +864,9 @@
   .uni-nhom{margin:14px 0 0;font-weight:800;color:#2f4a0c;font-size:16px}
   .th-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:#fff;text-decoration:none;border-bottom:2px solid #d9b25a;line-height:1.1}.th-bar img{width:40px;height:40px;border-radius:50%;border:1px solid #e8d7a8}.th-bar small{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#3f5b1f}.th-bar b{font-size:21px;font-weight:800;color:#a9781d}
   .th-chan{text-align:center;background:#fff;padding:22px 16px 110px;border-top:2px solid #d9b25a}.th-chan img{width:210px;height:auto;margin:0 auto;display:block}.th-chan p{margin:8px 0 0;font-size:15px;color:#4b5563}.th-chan p a{color:#3f5b1f;font-weight:800}
+  .nk-nut{width:100%;margin-top:10px;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;background:#0f7c8a;color:#fff;cursor:pointer}#nk-ngay,#nk-can{width:100%;font-size:16px}
+  .nk-list{list-style:none;padding:0;margin:8px 0 0}.nk-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #e5e7eb}.nk-list li b{margin-left:auto}.nk-list button{border:0;background:#f3f4f6;border-radius:8px;width:32px;height:32px;cursor:pointer}
+  .nk-tong{font-size:18px}.nk-hom{font-weight:700;color:#0f7c8a;text-align:center}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -890,7 +893,7 @@
 </div></nav>
   <div class="page-shell">
    <main class="page-grid">
-<section id="home"><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn</strong><small>Chọn theo ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>Tính BMI</strong><small>Vùng cân đích</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile r" href="#trieuchung"><span class="ic">🩺</span><strong>Triệu chứng</strong><small>Gặp gì, làm gì</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Tra thực phẩm</strong><small>Ăn gì, tránh gì</small></a><a class="tile f" href="#raplan"><span class="ic">🥣</span><strong>Ra plan</strong><small>Ăn lại an toàn</small></a><a class="tile b" href="#hangngay"><span class="ic">✅</span><strong>Mỗi ngày</strong><small>Cân, nhật ký</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Đọc trước</strong><small>Ai không nên, khi nào dừng</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Tiêu hoá</strong><small>Mô phỏng 6 trạm</small></a><a class="tile b" href="#chuong-2"><span class="ic">🔋</span><strong>3 kho</strong><small>Kéo thanh giờ</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>4 Plan</strong><small>So sánh, hình từng plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Ngày đầu</strong><small>Cơ thể ra sao</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Nguồn</strong><small>Lấy từ đâu</small></a></div>
+<section id="home"><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn</strong><small>Chọn theo ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>BMI &amp; cân nặng</strong><small>Ghi cân mỗi ngày</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile r" href="#trieuchung"><span class="ic">🩺</span><strong>Triệu chứng</strong><small>Gặp gì, làm gì</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Tra thực phẩm</strong><small>Ăn gì, tránh gì</small></a><a class="tile f" href="#raplan"><span class="ic">🥣</span><strong>Ra plan</strong><small>Ăn lại an toàn</small></a><a class="tile b" href="#hangngay"><span class="ic">✅</span><strong>Mỗi ngày</strong><small>Cân, nhật ký</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Đọc trước</strong><small>Ai không nên, khi nào dừng</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Tiêu hoá</strong><small>Mô phỏng 6 trạm</small></a><a class="tile b" href="#chuong-2"><span class="ic">🔋</span><strong>3 kho</strong><small>Kéo thanh giờ</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>4 Plan</strong><small>So sánh, hình từng plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Ngày đầu</strong><small>Cơ thể ra sao</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Nguồn</strong><small>Lấy từ đâu</small></a></div>
 <h2 class="nhom">🍵 Gợi ý thêm (ngoài chương trình)</h2><div class="tiles"><a class="tile a" href="#unimate"><span class="ic">🍵</span><strong>Unimate</strong><small>Hay đói vặt? Xem thử</small></a></div><div class="kpi-grid">
       <div class="status-card" data-status="info">
        <div class="kpi-label">Thời lượng một khóa</div>
@@ -1194,7 +1197,7 @@
 <div><label for="pl">Plan</label><select id="pl"><option value="1">Plan 1</option><option value="2">Plan 2</option></select></div>
 <div><label for="day">Ngày</label><select id="day"></select></div>
 </div>
-<div class="card" id="menu"></div>
+<p id="homnay" class="nk-hom"></p><div class="card" id="menu"></div>
 <p>Khối lượng tính khi đã nấu chín. Uống 2–2,5 lít nước mỗi ngày. Dị ứng món nào thì đổi món tương đương.</p>
 </section>
 <section class="old" id="bmi">
@@ -1204,6 +1207,9 @@
 <div id="bmiOut">Nhập 2 số để xem.</div>
 </div>
 <p>Vùng đích trong lớp là BMI 18,5–19,5. Đây là mức sát ngưỡng thiếu cân, không cần cố xuống thấp hơn. Số liệu bạn nhập chỉ nằm trên máy của bạn.</p>
+<div class="card" id="nhatky"><h3>📈 Nhật ký cân nặng</h3><p>Cân vào buổi sáng, ghi một số. Chỉ lưu trên máy này.</p>
+<div class="row"><div><label for="nk-ngay">Ngày</label><input id="nk-ngay" type="date"></div><div><label for="nk-can">Cân nặng (kg)</label><input id="nk-can" inputmode="decimal" placeholder="60"></div></div>
+<button type="button" class="nk-nut" id="nk-luu">Lưu cân hôm nay</button><div id="nk-bao" aria-live="polite"></div><div id="nk-ds"></div></div>
 </section>
 <section class="old" id="raplan">
 <h2>Ăn lại sau khi nhịn (ra plan)</h2>
@@ -2279,5 +2285,36 @@ $('h').oninput=bmi;$('c').oninput=bmi;
   })();
   </script>
    <script>document.querySelectorAll('.uni-toc button').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.den).scrollIntoView({behavior:'instant'}));</script>
- </body>
+ <script>
+/* Nhớ lựa chọn, tự mở đúng ngày, nhật ký cân: chỉ lưu trên máy người dùng, không gửi đi đâu */
+(function(){
+ const $=id=>document.getElementById(id),KEY='dhc-luu',D1=new Date(2026,11,21);
+ let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+ const ghi=()=>{try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){return false}};
+ const ban=(id,ev)=>$(id).dispatchEvent(new Event(ev,{bubbles:true}));
+ ['kieu','pl','h','c','water-target-select'].forEach(id=>{const el=$(id);if(!el)return;const ev=el.tagName==='SELECT'?'change':'input';
+  if(d[id]){el.value=d[id];ban(id,ev)}
+  el.addEventListener(ev,()=>{d[id]=el.value;ghi()})});
+ function homNay(){const t=new Date(),n=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-D1)/864e5)+1,o=$('homnay');
+  if(n<1){o.textContent='Chương trình bắt đầu ngày 21/12 (D1).';return}
+  if(n>$('day').options.length){o.textContent=n<=24?'Hôm nay là D'+n+'. Thực đơn chay chỉ có '+$('day').options.length+' ngày, bạn chọn ngày muốn xem.':'';return}
+  $('day').value=n;ban('day','change');o.textContent='Hôm nay là D'+n+'. Thực đơn đã mở đúng ngày.'}
+ homNay();$('kieu').addEventListener('change',homNay);document.addEventListener('visibilitychange',()=>{if(!document.hidden){homNay();$('nk-ngay').value=iso()}});
+ function iso(){const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+ const so=x=>x.toFixed(1).replace('.',','),ngay=k=>k.slice(8)+'/'+k.slice(5,7);
+ function ve(){const c=d.can||{},ks=Object.keys(c).sort();let h='';
+  if(ks.length){const a=c[ks[0]],b=c[ks[ks.length-1]],l=b-a;
+   h='<p class="nk-tong">Từ '+ngay(ks[0])+': <b>'+(l>0?'+':l<0?'−':'')+so(Math.abs(l))+' kg</b></p><ul class="nk-list">'+ks.slice().reverse().map(k=>'<li><span>'+ngay(k)+'</span><b>'+so(c[k])+' kg</b><button type="button" data-xoa="'+k+'" aria-label="Xoá ngày '+ngay(k)+'">✕</button></li>').join('')+'</ul>';
+   const cao=parseFloat(String(d.h||'').replace(',','.'))/100;
+   if(cao>0.5&&b/(cao*cao)<18.5)h='<div class="callout" data-status="alert"><strong>Cân của bạn đang dưới mức khoẻ mạnh (BMI dưới 18,5).</strong> Ngừng nhịn ăn, ăn lại bình thường và hỏi bác sĩ.</div>'+h}
+  $('nk-ds').innerHTML=h}
+ $('nk-ngay').value=iso();
+ $('nk-luu').onclick=()=>{const k=$('nk-ngay').value,v=parseFloat($('nk-can').value.replace(',','.'));
+  if(!k||!(v>=25&&v<=250)){$('nk-bao').textContent='Bạn nhập ngày và cân nặng (25–250 kg) nhé.';return}
+  (d.can=d.can||{})[k]=v;$('nk-bao').textContent=ghi()?'Đã lưu '+so(v)+' kg ngày '+ngay(k)+'.':'Máy đang chặn lưu (chế độ ẩn danh), đóng trang sẽ mất.';$('nk-can').value='';ve()};
+ $('nk-ds').onclick=e=>{const k=e.target.dataset.xoa;if(k&&confirm('Xoá số cân ngày '+ngay(k)+'?')){delete d.can[k];ghi();ve()}};
+ $('h').addEventListener('input',ve);ve();
+})();
+</script>
+</body>
 </html>
