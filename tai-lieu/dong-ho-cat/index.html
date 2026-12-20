@@ -1,172 +1,1998 @@
 <!doctype html>
 <html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cẩm nang Đồng Hồ Cát</title>
-<meta name="robots" content="noindex">
-<meta property="og:title" content="Cẩm nang Đồng Hồ Cát">
-<meta property="og:description" content="Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#fbf7f1;--card:#fff;--ink:#23201c;--mut:#6b645b;--brand:#0f766e;--soft:#e6f3f1;--warn:#b42318;--warnbg:#fdecea;--line:#eadfce}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
-.w{max-width:720px;margin:0 auto;padding:0 16px}
-header{background:var(--brand);color:#fff;padding:36px 0 28px}
-header h1{font-size:34px;line-height:1.2;margin:0 0 8px;font-weight:800}
-header p{margin:0;opacity:.92}
-nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
-nav .w{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
-nav a{white-space:nowrap;text-decoration:none;color:var(--brand);background:var(--soft);padding:7px 14px;border-radius:99px;font-weight:600;font-size:15px}
-h2{font-size:25px;line-height:1.3;margin:40px 0 12px;font-weight:800}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.card h3{margin:0 0 4px;font-size:19px}
-.warn{background:var(--warnbg);border-color:#f3b8b2}
-.warn h2,.warn h3{color:var(--warn);margin-top:0}
-ul{padding-left:20px;margin:8px 0}li{margin:5px 0}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 16px}
-summary{cursor:pointer;font-weight:600;padding:14px 0}
-details[open]{padding-bottom:12px}
-.tag{display:inline-block;font-size:15px;font-weight:600;background:var(--soft);color:var(--brand);border-radius:8px;padding:2px 10px}
-.tag.r{background:var(--warnbg);color:var(--warn)}
-.num{display:flex;gap:12px;align-items:flex-start}
-.num b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center}
-.num div{flex:1}
-input,select{font:inherit;font-size:17px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
-.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
-label{font-size:15px;color:var(--mut)}
-#bmiOut{font-weight:600;margin-top:12px}
-.meal{border-top:1px solid var(--line);padding:10px 0}
-.meal .t{font-weight:800;color:var(--brand)}
-.food{display:flex;justify-content:space-between;gap:12px}
-.food span:last-child{white-space:nowrap;color:var(--mut);font-size:15px}
-footer{color:var(--mut);font-size:15px;padding:30px 0 50px}
-</style>
-</head>
-<body>
-<header><div class="w"><h1>Cẩm nang<br>Đồng Hồ Cát</h1><p>Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.</p></div></header>
-<nav><div class="w">
-<a href="#antoan">⚠️ Đọc trước</a><a href="#cothe">Cơ thể</a><a href="#plan">4 Plan</a><a href="#thucdon">Thực đơn</a><a href="#bmi">BMI</a><a href="#raplan">Ra plan</a><a href="#thucpham">Thực phẩm</a><a href="#hangngay">Mỗi ngày</a><a href="#nguon">Nguồn</a>
-</div></nav>
-<main class="w">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Cẩm nang Đồng Hồ Cát</title>
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="Cẩm nang Đồng Hồ Cát">
+  <meta property="og:description" content="Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.">
+  <meta property="og:image" content="https://hesinhthaihieu.com/tailieu/dong-ho-cat/img/bia.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Figtree:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
 
-<section id="antoan" class="card warn" style="margin-top:20px">
-<h2>⚠️ Đọc trước khi bắt đầu</h2>
-<p><b>Không tham gia nhịn ăn hay ăn kiêng này</b> nếu bạn: dưới 18 tuổi, mang thai hoặc cho con bú, thiếu cân, đang có bệnh, hoặc đã được bác sĩ dặn không ăn kiêng.</p>
-<p><b>Hỏi bác sĩ trước</b> nếu đang uống thuốc (nhất là tiểu đường, huyết áp, lợi tiểu), có bệnh tim, thận, dạ dày, gút, thiếu máu, hoặc từng rối loạn ăn uống. Không tự ngưng thuốc.</p>
-<p><b>Dừng ngay, ăn lại và đi khám</b> khi choáng, ngất, tim đập bất thường, lú lẫn, run nhiều, yếu lả hoặc nôn nhiều. Đừng cố chịu.</p>
-<p style="margin-bottom:0">Thực đơn chương trình có năng lượng rất thấp so với nhu cầu thông thường. Đây là tài liệu học, không thay lời khuyên y khoa.</p>
-</section>
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
 
-<section id="cothe">
-<h2>Cơ thể tích mỡ thế nào?</h2>
-<div class="card num"><b>1</b><div><h3>Ăn vào</h3>Cơm, bún, bánh, trà sữa, trái cây biến thành đường trong máu. Đồ lỏng và ngọt vào rất nhanh.</div></div>
-<div class="card num"><b>2</b><div><h3>Insulin lên tiếng</h3>Đường tăng thì insulin tăng. Lúc này cơ thể lo cất đường, tạm ngừng đốt mỡ.</div></div>
-<div class="card num"><b>3</b><div><h3>Dư thì cất</h3>Tế bào đã đầy mà vẫn nạp thêm, phần dư thành mỡ dự trữ, mỡ gan, mỡ máu.</div></div>
-<h2>3 kho năng lượng</h2>
-<div class="card"><span class="tag">Dùng đầu tiên</span><h3>Kho 1 · Đường trong máu</h3>Năng lượng từ bữa vừa ăn.</div>
-<div class="card"><span class="tag">Dùng kế tiếp</span><h3>Kho 2 · Glycogen</h3>Đường dự trữ ở gan và cơ, như tủ lạnh trong bếp.</div>
-<div class="card"><span class="tag">Dùng khi kho 2 vơi</span><h3>Kho 3 · Mỡ</h3>Mỡ dự trữ và nội tạng. Muốn giảm mỡ phải đi tới được kho này.</div>
-<details><summary>Theo bài giảng, fasting còn giúp gì?</summary>
-<ul><li>Giảm mỡ nội tạng, mỡ gan, cải thiện đường huyết.</li><li>Đỡ uể oải, đầu óc tỉnh hơn.</li><li>"Tự thực bào": cơ thể dọn và tái chế phần hư cũ.</li></ul>
-<p>Một số lợi ích nói về tế bào gốc, tuổi thọ mới dựa nhiều trên nghiên cứu động vật, còn đang được bàn.</p></details>
-</section>
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
 
-<section id="plan">
-<h2>4 Plan, khác nhau ở đâu?</h2>
-<p>Khoá kéo dài 24 ngày. Số kg là ước tính của Coach, mỗi người mỗi khác, không phải cam kết.</p>
-<div class="card"><span class="tag">Nhẹ nhất · khoảng 3 kg</span><h3>Plan 1</h3>2 cữ theo thực đơn (trưa và chiều tối). Dễ làm quen nhất.</div>
-<div class="card"><span class="tag">Vừa · khoảng 4–8 kg</span><h3>Plan 2</h3>1 bữa mỗi ngày đúng thực đơn. Không phải 1 bữa muốn ăn gì cũng được.</div>
-<div class="card warn"><span class="tag r">Cần bác sĩ theo dõi</span><h3>Plan 3</h3>Không ăn, chỉ uống nước. Nhịn nhiều ngày có thể gây rối loạn điện giải, nguy hiểm tính mạng. Không tự làm theo tài liệu này.</div>
-<div class="card warn"><span class="tag r">Cần bác sĩ theo dõi</span><h3>Plan ĐHC</h3>Cả ngày chỉ vài quả trứng luộc và nước. Năng lượng cực thấp, rủi ro gần giống nhịn hẳn.</div>
-<p>Người mới nên bắt đầu từ Plan 1 và trao đổi với tổ trưởng trước khi đổi plan.</p>
-</section>
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
 
-<section id="thucdon">
-<h2>Thực đơn từng ngày</h2>
-<div class="row">
-<div><label for="kieu">Kiểu ăn</label><select id="kieu"><option value="man">Mặn</option><option value="chay">Chay</option></select></div>
-<div><label for="pl">Plan</label><select id="pl"><option value="1">Plan 1</option><option value="2">Plan 2</option></select></div>
-<div><label for="day">Ngày</label><select id="day"></select></div>
-</div>
-<div class="card" id="menu"></div>
-<p>Khối lượng tính khi đã nấu chín. Uống 2–2,5 lít nước mỗi ngày. Dị ứng món nào thì đổi món tương đương.</p>
-</section>
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
 
-<section id="bmi">
-<h2>Kiểm tra BMI</h2>
-<div class="card">
-<div class="row"><div><label for="h">Chiều cao (cm)</label><input id="h" inputmode="decimal" placeholder="155"></div><div><label for="c">Cân nặng (kg)</label><input id="c" inputmode="decimal" placeholder="60"></div></div>
-<div id="bmiOut">Nhập 2 số để xem.</div>
-</div>
-<p>Vùng đích trong lớp là BMI 18,5–19,5. Đây là mức sát ngưỡng thiếu cân, không cần cố xuống thấp hơn. Số liệu bạn nhập chỉ nằm trên máy của bạn.</p>
-</section>
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
 
-<section id="raplan">
-<h2>Ăn lại sau khi nhịn (ra plan)</h2>
-<div class="card warn">Đã nhịn nhiều ngày thì việc ăn lại cũng nguy hiểm, cần bác sĩ theo dõi. Không ăn bù, không ăn tiệc ngay.</div>
-<details><summary>Ngày ra đầu tiên</summary><ul><li>1 chén canh cá nấu chín kỹ, ăn ấm: cá phi lê 200 g, rau xắt nhỏ 100 g, chút gừng (khoảng 250 cal).</li></ul></details>
-<details><summary>Ngày ra thứ hai</summary><ul><li>1 chén canh tôm bí xanh ăn ấm: tôm 200 g, bí non 150 g.</li><li>1 ly sữa đậu nành nhà làm không đường 150 ml.</li><li>Ăn chay: thay cá, tôm bằng đậu hũ, nấm xắt nhỏ.</li></ul></details>
-<p>Sau đó sang Plan 2, không nhảy thẳng về Plan 1.</p>
-</section>
+      /* Semantic & status tints */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+      --positive-tint: #e3f2e8;
+      --warning-tint: #fdf3e1;
+      --error-tint: #fbeae9;
+      --range-band: rgba(46, 125, 79, 0.14);
+      --shadow-color: rgba(27, 43, 51, 0.06);
 
-<section id="thucpham">
-<h2>Ăn gì để giữ dáng</h2>
-<details><summary>🥑 Trái cây</summary><p>Bơ, kiwi, berry, ổi, đu đủ, bưởi, chuối, lê, đào, mận. Ăn cả miếng, hạn chế ép và xay.</p></details>
-<details><summary>🐟 Đạm</summary><p>Trứng, cá, hải sản, thịt đỏ, thịt trắng, các loại đậu, nước hầm xương.</p></details>
-<details><summary>🥥 Chất béo</summary><p>Cá biển béo, bơ, dầu ép lạnh (olive, dừa, mè, mắc ca). Không dùng lại dầu đã chiên.</p></details>
-<details><summary>🥦 Rau, gia vị</summary><p>Rau củ đậm màu, cà chua, bí, mướp, nấm, rau thơm, gừng, nghệ, quế.</p></details>
-<details><summary>🍠 Tinh bột (nếu ăn)</summary><p>Gạo lứt, khoai ăn cả vỏ, hạt nguyên, bánh mì sourdough.</p></details>
-<details><summary>🚫 Nên bỏ hoặc giảm</summary><p>Nước ngọt, nước ép đóng chai, đồ hộp, đồ chế biến sẵn, đồ chiên bằng dầu rẻ.</p></details>
-</section>
+      /* Fonts: Be Vietnam Pro first for native Vietnamese diacritics, paired with Figtree & Atkinson */
+      --font-headline: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-body: 'Be Vietnam Pro', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Be Vietnam Pro', 'Figtree', sans-serif;
 
-<section id="hangngay">
-<h2>Việc làm mỗi ngày</h2>
-<div class="card num"><b>1</b><div><h3>Sáng</h3>Đi vệ sinh xong thì cân, chụp hình gửi nhóm, ghi mã học viên, ngày thứ mấy và ngày tháng.</div></div>
-<div class="card num"><b>2</b><div><h3>Trong ngày</h3>Uống đủ nước, ăn đúng thực đơn, ghi nhật ký ăn uống.</div></div>
-<div class="card num"><b>3</b><div><h3>Trước 19h (giờ VN)</h3>Gửi đủ hình cân và nhật ký. Thiếu thì mất điểm ngày đó.</div></div>
-<h2>Hay gặp những ngày đầu</h2>
-<details><summary>Đói cồn cào, bụng kêu</summary><p>Thường đến theo giờ ăn quen. Uống nước, làm việc khác. Đau rát, đau nhiều thì đừng cố, ăn lại và đi khám.</p></details>
-<details><summary>Mệt, nhức đầu, khó ngủ</summary><p>Nghỉ ngơi, báo tổ trưởng. Nặng lên hoặc kèm choáng, tim đập lạ thì dừng.</p></details>
-<details><summary>Táo bón, đổi chu kỳ kinh, nổi mẩn</summary><p>Ghi lại và báo tổ trưởng. Kéo dài thì đi khám.</p></details>
-</section>
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
 
-<section id="nguon">
-<h2>Nguồn từ đâu?</h2>
-<div class="card"><ul>
-<li><b>Bài giảng:</b> buổi học Đồng Hồ Cát K45 tối 19/12/2026 của Master Coach Tuấn Lê (2 bản ghi âm và slide).</li>
-<li><b>Thực đơn:</b> file thực đơn của chương trình Đồng Hồ Cát (bản 17/08/2025).</li>
-<li><b>Người tổng hợp bổ sung:</b> các cảnh báo an toàn, dấu hiệu phải dừng và ghi chú về Plan 3, Plan ĐHC. Đây không phải lời Coach.</li>
-</ul>
-<p>Lời giảng được chép bằng máy và tóm tắt lại, có thể còn sai sót. Con số giảm cân là ước tính trong lớp, chưa được kiểm chứng y khoa.</p></div>
-</section>
-<footer>Tổ 04 – Biệt đội Eo Thon Dáng Ngon tổng hợp.</footer>
-</main>
-<script>
-const M={"man":[{"d":1,"1":[["12:30","Sườn heo nướng (không ướp đường)",200,520],["12:30","Nấm nướng",100,35],["12:30","Dưa leo + cà chua",150,30],["18:30","2 quả trứng luộc",120,140],["18:30","Đậu bắp luôc",150,50],["18:30","1 trái ổi",100,68]],"2":[["12:30","Sườn heo nướng (không ướp đường)",200,520],["12:30","Nấm nướng",100,35],["12:30","Dưa leo + cà chua",150,30]]},{"d":2,"1":[["12:30","Bò xào củ hành",150,375],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ hịt bằm",200,100],["18:30","Cánh gà nướng",200,406],["18:30","Nấm nướng",100,35],["18:30","Bầu luộc",150,20]],"2":[["12:30","Bò xào củ hành",150,375],["12:30","Rau xà lách + cà chua",100,33],["12:30","1 Chén canh bí đỏ hịt bằm",200,100]]},{"d":3,"1":[["12:30","Tôm tươi luộc",200,200],["12:30","1 trái khổ qua dồn thịt",150,240],["12:30","Cà tím nướng",100,25],["18:30","Steak (thịt bò)",100,250],["18:30","Măng tây nướng",100,20],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Tôm tươi luộc",200,200],["12:30","1 trái khổ qua dồn thịt",150,240],["12:30","Cà tím nướng",100,25]]},{"d":4,"1":[["12:30","Cá hồi nướng",200,416],["12:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Chén canh măng giò (1 khoanh giò)",200,290],["18:30","2 trái cóc",100,40]],"2":[["12:30","Cá hồi nướng",200,416],["12:30","Salad trái bơ (1/2 trái bơ + rau xà lách)",200,160]]},{"d":5,"1":[["12:30","Chả cá thác lác nấu canh",250,212],["12:30","+ khổ qua",100,35],["12:30","1 trái xoài keo",150,80],["18:30","Đậu hũ non chưn tôm thịt (100g đậu + 50g thịt + 50g tôm)",200,195],["18:30","Rau muống luộc",150,30]],"2":[["12:30","Chả cá thác lác nấu canh",250,213],["12:30","+ khổ qua",100,35],["12:30","1 trái xoài keo",150,80]]},{"d":6,"1":[["12:30","1 nhân bánh bao thịt trứng cút (bỏ vỏ bánh)",150,300],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["18:30","2 trứng vịt lộn",160,290],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","1 nhân bánh bao thịt trứng cút (bỏ vỏ bánh)",150,300],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50]]},{"d":7,"1":[["12:30","Sườn nướng",200,520],["12:30","1 chén canh 100g bí đao + 50 tôm tươi",150,65],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",185,155],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Sườn nướng",200,520],["12:30","1 chén canh 100g bí đao + 50 tôm tươi",150,65]]},{"d":8,"1":[["12:30","Cá hồi nướng",200,416],["12:30","Salad tôm (100g xà lách + 50g tôm)",150,65],["12:30","1 trái ổi",100,68],["18:30","2 quả trứng vịt lộn",160,290],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Cá hồi nướng",200,216],["12:30","Salad tôm (100g xà lách + 50g tôm)",150,65],["12:30","1 trái ổi",100,68]]},{"d":9,"1":[["12:30","Thịt ba chỉ luộc",200,520],["12:30","Rau xà lách + dưa leo + rau thơm các loại",200,30],["18:30","2 trứng luôc",120,140],["18:30","1 trái xoài keo",150,80]],"2":[["12:30","Thịt ba chỉ luộc",200,520],["12:30","Rau xà lách + dưa leo + rau thơm các loại",200,30]]},{"d":10,"1":[["12:30","Gà luộc",250,600],["12:30","Salad bắp cải + rau thơm",200,50],["18:30","Đậu hủ chiên xả 2 miếng",100,250],["18:30","Rau muống luộc",150,45]],"2":[["12:30","Gà luộc",250,600],["12:30","Salad bắp cải + rau thơm",200,50]]},{"d":11,"1":[["12:30","Chả cá chiên",250,400],["12:30","1 chén canh 100g rau + 50g thịt bằm",150,170],["12:30","1 /2 trái chuối",50,50],["18:30","2 quả trứng luộc",120,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","Chả cá chiên",250,400],["12:30","1 chén canh 100g rau + 50g thịt bằm",150,170],["12:30","1 /2 trái chuối",50,50]]},{"d":12,"1":[["12:30","Tôm tươi luộc",250,250],["12:30","100g Nấm nướng + 50g phô mai",150,237],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",185,155],["18:30","2 quả trứng luộc",120,140]],"2":[["12:30","Tôm tươi luộc",250,250],["12:30","100g Nấm nướng + 50g phô mai",150,237]]},{"d":13,"1":[["12:30","200g bò xào+100g ớt chuông",300,576],["12:30","1 chén canh 100g rau tần ô + 50g tôm",150,85],["18:30","Đậu hủ kho",150,100],["18:30","1 trái dưa leo",100,15],["18:30","1 miếng đu đủ",50,21]],"2":[["12:30","200g bò xào+100g ớt chuông",300,576],["12:30","1 chén canh 100g rau tần ô + 50g tôm",150,85]]},{"d":14,"1":[["12:30","Cánh gà nướng",200,406],["12:30","1 trái dưa leo + 1 trái cà chua",150,23],["18:30","2 trứng luôc",120,140],["18:30","Bông cải luộc",100,35],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Cánh gà nướng",200,406],["12:30","1 trái dưa leo + 1 trái cà chua",150,23]]},{"d":15,"1":[["12:30","Sườn nướng",200,520],["12:30","Rau thập cẩm luộc",150,50],["12:30","1 trái ổi",100,68],["18:30","1 chén canh 100g gà + 50g lá vang",150,200],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Sườn nướng",200,520],["12:30","Rau thập cẩm luộc",150,50],["12:30","1 trái ổi",60,35]]},{"d":16,"1":[["12:30","Nghêu hấp xả",300,378],["12:30","1 trứng luộc",60,70],["18:30","1 trái ổi",100,68],["18:30","1 chén canh 100g rau mồng tơi + 50g tôm",150,64]],"2":[["12:30","Nghêu hấp xả",300,378],["12:30","1 trứng luộc",60,70]]},{"d":17,"1":[["12:30","1 chén canh 100g măng tươi + 200g chân giò",300,369],["12:30","1/2 trái bơ",85,140],["18:30","2 trứng luộc",120,140],["18:30","1 miếng đu đủ",50,21]],"2":[["12:30","1 chén canh 100g măng tươi + 200g chân giò",300,369],["12:30","1/2 trái bơ",85,140]]},{"d":18,"1":[["12:30","Bò nướng",200,500],["12:30","Măng tây nướng",100,20],["18:30","200g Bầu xào trứng 1 quả",260,150],["18:30","1 trái ổi",100,68]],"2":[["12:30","Bò nướng",200,500],["12:30","Măng tây nướng",100,20]]},{"d":19,"1":[["12:30","Cá điêu hồng nấu ngót",300,250],["12:30","1 trứng luộc",60,70],["18:30","Chén canh 100g xàlachson + 50g thit nạc bằm",150,90],["18:30","1 trái xoài keo",150,80]],"2":[["12:30","Cá điêu hồng nấu ngót",300,250],["12:30","1 trứng luộc",60,70]]},{"d":20,"1":[["12:30","Cá phile nướng",200,200],["12:30","Đậu bắp luôc",150,35],["12:30","1 miếng đậu hũ kho",70,100],["18:30","1 chén 100g canh cải + 50g tôm",150,65],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Cá phile nướng",200,200],["12:30","Đậu bắp luôc",150,35],["12:30","1 miếng đậu hũ kho",70,100]]},{"d":21,"1":[["12:30","Tôm tươi luộc",200,200],["12:30","1 chén canh 100g rau +50g thịt nạc bằm",150,90],["12:30","2 trái cóc",100,40],["18:30","2 trứng luộc",120,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","Tôm tươi luộc",200,200],["12:30","1 chén canh 100g rau +50g thịt nạc bằm",150,90],["12:30","2 trái cóc",100,40]]},{"d":22,"1":[["12:30","Ba chỉ nướng",200,416],["12:30","Cà chua + dua leo",200,40],["18:30","2 trứng chiên",120,200],["18:30","Rau luộc",100,40]],"2":[["12:30","Ba chỉ nướng",200,416],["12:30","Cà chua + dua leo",200,40]]},{"d":23,"1":[["12:30","Chén canh 200g đùi gà nấu + 100g măng",300,363],["12:30","Rau muống + rau xà lách ăn kèm",150,20],["18:30","2 quả trứng luộc",120,140],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Chén canh 200g đùi gà nấu + 100g măng",300,363],["12:30","Rau muống + rau xà lách ăn kèm",150,20]]},{"d":24,"1":[["12:30","Steak thịt bò",200,500],["12:30","Dưa leo + cà chua",200,40],["18:30","1 Chén canh bí xanh + tôm",150,80],["18:30","1 trứng luộc",60,70]],"2":[["12:30","Steak thịt bò",200,500],["12:30","Dưa leo + cà chua",200,40]]}],"chay":[{"d":1,"1":[["12:30","3 miếng đậu hủ + 50 gam nấm rơm kho tiêu",275,245],["12:30","1 chén canh chua chay (đậu bắp, thơn, cà chua, giá, đậu hũ)",150,150],["12:30","Dưa leo + cà chua",150,30],["18:30","Nấm thập cẩm nướng (có 50g nấm đùi gà)",150,130],["18:30","Đậu bắp luôc",150,50],["18:30","1 trái ổi",100,68]],"2":[["12:30","3 miếng đậu hủ + 50 gam nấm rơm kho tiêu",275,245],["12:30","1 chén canh chua chay (đậu bắp, thơn, cà chua, giá, đậu hũ)",200,150],["12:30","Dưa leo + cà chua",150,30],["18:30","1/2 trái chuối già",50,50]]},{"d":2,"1":[["12:30","100g Đậu que xào cùng 50g nấm rơm + 1 miếng đậu hũ",225,180],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ + 20g đậu phộng",150,150],["18:30","1 chén canh đu đủ mỏ vịt hầm với nấm rơm",200,65],["18:30","Nấm nướng",100,35],["18:30","Bầu luộc",150,20]],"2":[["12:30","100g Đậu que xào cùng 50g nấm rơm + 1 miếng đậu hũ",225,180],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ + 20g đậu phộng",150,150]]},{"d":3,"1":[["12:30","2 miếng đậu hũ chiên sả",150,150],["12:30","1 trái khổ qua dồn hầm chay (đậu hũ, nấm mèo)",175,95],["12:30","Cà tím nướng",100,25],["18:30","150g Nấm các loại đút lò với 50g phô mai",200,260],["18:30","Măng tây nướng",100,20],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","150g Nấm các loại đút lò với 50g phô mai",200,260],["12:30","Măng tây nướng",100,20],["12:30","1/2 trái bơ",85,140]]},{"d":4,"1":[["12:30","3 miếng đậu hũ non sốt cà chua",275,235],["12:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Chén canh bí xanh nấu nấm",200,45],["18:30","2 trái cóc",100,40],["18:30","20g hạt",20,120]],"2":[["12:30","3 miếng đậu hũ non sốt cà chua",275,235],["12:30","Salad trái bơ (1/2 trái bơ + rau xà lách)",200,160]]},{"d":5,"1":[["12:30","Kho chay thập cẩm (nấm, đậu que, cà rốt, đậu hũ..)",250,250],["12:30","Rau sống/hoặc rau luộc chấm",100,35],["12:30","1 trái xoài keo",150,80],["18:30","Đậu hũ non chưng nấm (150g đậu + 50g nấm)",200,170],["18:30","Rau muống luộc",150,30]],"2":[["12:30","Kho chay thập cẩm (nấm, đậu que, cà rốt, đậu hũ..)",250,250],["12:30","Rau sống/hoặc rau luộc chấm",100,35],["12:30","1 trái xoài keo",150,80]]},{"d":6,"1":[["12:30","2 trái khổ qua nhồi đậu hũ/ nấm, cắt khoanh kho",350,210],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["12:30","20g hạt",20,120],["18:30","100g rau xanh xào 50g nấm đùi gà",150,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","2 trái khổ qua nhồi đậu hũ/ nấm, cắt khoanh kho",350,210],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["12:30","20g hạt",20,120]]},{"d":7,"1":[["12:30","Rau muống xào nấm rơm tương hột",200,60],["12:30","1 chén canh 100g bí đao + 1 miếng đậu hũ",175,90],["12:30","20g hạt",20,120],["12:30","1/2 trái bơ",85,140],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Rau muống xào nấm rơm tương hột",200,60],["12:30","1 chén canh 100g bí đao + 1 miếng đậu hũ",175,90],["12:30","20g hạt",20,120],["12:30","1/2 trái bơ",85,140]]}]};
-const $=id=>document.getElementById(id);
-function days(){const k=$('kieu').value,old=+$('day').value||1;$('day').innerHTML=M[k].map(x=>`<option value="${x.d}">D${x.d}</option>`).join('');$('day').value=old<=M[k].length?old:1;show()}
-function show(){
- const x=M[$('kieu').value][$('day').value-1],items=x[$('pl').value];
- let html=`<h3>D${x.d} · Plan ${$('pl').value}</h3>`,last=null;
- for(const [t,f,g] of items){if(t!==last){if(last!==null)html+='</div>';html+=`<div class="meal"><div class="t">${t}</div>`;last=t}html+=`<div class="food"><span>${f.trim()}</span><span>${g?g+' g':''}</span></div>`}
- const cal=items.reduce((s,i)=>s+(i[3]||0),0);
- $('menu').innerHTML=html+`</div><div class="meal">Tổng khoảng <b>${cal} cal</b></div>`;
-}
-$('kieu').onchange=days;$('pl').onchange=show;$('day').onchange=show;days();
-function bmi(){
- const h=parseFloat($('h').value.replace(',','.'))/100,c=parseFloat($('c').value.replace(',','.')),o=$('bmiOut');
- if(!(h>1&&h<2.3&&c>25&&c<250)){o.textContent='Nhập 2 số để xem.';return}
- const b=c/h/h,f=n=>n.toFixed(1).replace('.',',');
- let s=`BMI của bạn: ${f(b)}. `;
- if(b<18.5)s+='Bạn đang thiếu cân: không nên nhịn hay ăn kiêng.';
- else if(b<=19.5)s+='Đã ở vùng đích: chuyển sang ăn giữ cân.';
- else s+=`Vùng đích: ${f(18.5*h*h)} – ${f(19.5*h*h)} kg.`;
- o.textContent=s;
-}
-$('h').oninput=bmi;$('c').oninput=bmi;
-</script>
-</body>
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px var(--shadow-color), 0 6px 16px var(--shadow-color);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+      max-width: 24ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.16;
+      max-width: 34ch;
+    }
+    .subhead {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .lede {
+      font-size: 1.08em;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: var(--space-md) 0 0;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-sm);
+    }
+    .prose-col {
+      max-width: 65ch;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.25;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--positive-tint);
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warning"] {
+      background: var(--warning-tint);
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Status cards (Treatment #1) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warning"] { border-left-color: var(--data-3); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .callout {
+      background: var(--primary-container);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout[data-status="alert"] {
+      background: var(--error-tint);
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+    .callout[data-status="ok"] {
+      background: var(--positive-tint);
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+
+    /* Hero & Key Figures */
+    .hero-block {
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      line-height: 1.15;
+    }
+    .kpi-caption {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Quick Jump Index Bar */
+    .toc-band {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* Section bands */
+    .chapter {
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--outline-variant);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .chapter-wash {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      border: var(--card-border);
+    }
+    .chapter-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Buttons & Interactive Pills */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    button, input, select {
+      font-family: inherit;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--on-primary-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-outline {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline);
+    }
+    .btn-outline:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-outline[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Two-column asymmetric splits */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout--balanced {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Card Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .white-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    /* Digestive Interactive Schematic */
+    .organ-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .organ-node {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .organ-node:hover {
+      background: var(--surface-container-low);
+    }
+    .organ-node[aria-selected="true"] {
+      background: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+    .organ-step {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+    .organ-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--on-surface);
+    }
+    .organ-tag {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Glucose Range Band (Treatment #5) */
+    .range-meter {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .range-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Reservoir Bars (Kho 1, 2, 3) */
+    .reservoir-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reservoir-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .reservoir-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .reservoir-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .reservoir-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Chart Container */
+    .chart-box {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      height: 320px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    thead th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+    tbody tr.highlight-row {
+      background: var(--surface-container-low);
+    }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Form Controls */
+    .input-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 1rem;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary);
+      outline-offset: 0;
+    }
+
+    /* Collapsible Details */
+    details.deep-dive {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.deep-dive summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 36px;
+    }
+    details.deep-dive summary::-webkit-details-marker { display: none; }
+    details.deep-dive[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Symptom Decoder */
+    .symptom-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Food List */
+    .food-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .food-card[data-kind="avoid"] {
+      border-left-color: var(--error);
+    }
+    .food-card[data-kind="watch"] {
+      border-left-color: var(--data-3);
+    }
+    .food-card[data-kind="info"] {
+      border-left-color: var(--primary);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-hidden {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .split-layout, .split-layout--balanced {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .chapter-wash {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .chart-canvas-wrap {
+        min-height: 260px;
+        height: 260px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    .ill{display:block;width:100%;height:clamp(200px,38vw,360px);object-fit:cover;border-radius:var(--rounded-lg)}
+  </style>
+ </head>
+ <body>
+  <div class="page-shell">
+   <main class="page-grid">
+    <!-- HERO -->
+    <header class="hero-block">
+     <div class="hero-meta-row">
+      <span class="chip" data-status="info">Cẩm nang tra cứu tương tác</span> <span class="chip">Tổng hợp từ 2 bài giảng Đồng Hồ Cát</span>
+     </div>
+     <h1 class="hero-title">Hệ thống kiến thức Chương trình Đồng Hồ Cát</h1>
+     <p class="lede">Cẩm nang giải thích trọn vẹn cơ chế sinh học đằng sau việc tăng cân và giảm mỡ: từ cách thức ăn đi qua ống tiêu hóa, phản ứng đường huyết và hormone insulin, trình tự đốt 3 kho năng lượng để kích hoạt tự thực bào, đến cách chọn 1 trong 4 Plan và làm chủ tâm lý trong những ngày đầu tiên.</p>
+     <img class="ill" src="img/bia.jpg" alt="Mâm cơm lành mạnh" loading="lazy">
+     <div class="callout" data-status="alert"><h3 class="subhead">Đọc trước khi bắt đầu</h3>
+      <p><strong>Không tham gia</strong> nếu bạn dưới 18 tuổi, mang thai hoặc cho con bú, thiếu cân, đang có bệnh, hoặc đã được bác sĩ dặn không ăn kiêng.</p>
+      <p><strong>Hỏi bác sĩ trước</strong> nếu đang uống thuốc (nhất là tiểu đường, huyết áp, lợi tiểu), có bệnh tim, thận, dạ dày, gút, thiếu máu, hoặc từng rối loạn ăn uống. Không tự ngưng thuốc.</p>
+      <p style="margin-bottom:0"><strong>Dừng ngay, ăn lại và đi khám</strong> khi choáng, ngất, tim đập bất thường, lú lẫn, run nhiều, yếu lả hoặc nôn nhiều.</p>
+     </div>
+     <div class="kpi-grid">
+      <div class="status-card" data-status="info">
+       <div class="kpi-label">Thời lượng một khóa</div>
+       <div class="kpi-value">24 ngày</div>
+       <div class="kpi-caption">Ước tính trong lớp: khoảng 3 kg (Plan 1), 4–8 kg (Plan 2). Mỗi người mỗi khác, không phải cam kết.</div>
+      </div>
+      <div class="status-card" data-status="ok">
+       <div class="kpi-label">Vùng BMI mục tiêu</div>
+       <div class="kpi-value">18,5 – 19,5</div>
+       <div class="kpi-caption">Đạt vùng này thì ngừng nhịn, chuyển sang ăn giữ cân. Không cố xuống thấp hơn.</div>
+      </div>
+      <div class="status-card" data-status="info">
+       <div class="kpi-label">Tỷ trọng quyết định</div>
+       <div class="kpi-value">~90% chuyển hóa</div>
+       <div class="kpi-caption">Tập gym chỉ đóng góp khoảng 10%. Giảm cân bền vững đến từ việc ngắt insulin và mở khóa kho mỡ thừa.</div>
+      </div>
+      <div class="status-card" data-status="ok">
+       <div class="kpi-label">Đường huyết lý tưởng</div>
+       <div class="kpi-value">70 – 90 mg/dL</div>
+       <div class="kpi-caption">Chỉ tương đương 3–5 g đường trong toàn bộ 5 lít máu của cơ thể khi không vận động nặng.</div>
+      </div>
+     </div>
+    </header>
+    <!-- QUICK JUMP TABLE OF CONTENTS -->
+    <nav class="toc-band" aria-label="Mục lục tra cứu nhanh">
+     <div class="toc-title">Mục lục tra cứu nhanh</div>
+     <ul class="toc-list">
+      <li><a class="toc-link" href="#chuong-1"><span class="toc-num">1</span>Tiêu hóa &amp; Đường / Insulin</a></li>
+      <li><a class="toc-link" href="#chuong-2"><span class="toc-num">2</span>3 Kho năng lượng &amp; Tự thực bào</a></li>
+      <li><a class="toc-link" href="#chuong-3"><span class="toc-num">3</span>So sánh 4 Plan &amp; Nước muối biển</a></li>
+      <li><a class="toc-link" href="#chuong-4"><span class="toc-num">4</span>Diễn biến 72h &amp; Tâm lý ngày đầu</a></li>
+      <li><a class="toc-link" href="#chuong-5"><span class="toc-num">5</span>Dinh dưỡng giữ cân &amp; Trường thọ</a></li>
+      <li><a class="toc-link" href="#thucdon"><span class="toc-num">6</span>Thực đơn từng ngày</a></li>
+      <li><a class="toc-link" href="#hangngay"><span class="toc-num">7</span>Ra plan &amp; việc mỗi ngày</a></li>
+     </ul>
+    </nav>
+    <!-- CHƯƠNG 1 -->
+    <section id="chuong-1" class="chapter reveal-item">
+     <div class="chapter-header">
+      <span class="kicker">Phần 1 · Sinh lý học tiêu hóa</span>
+      <h2 class="section-title">Cơ thể bạn không béo vì ăn mỡ — mà vì đường vào máu quá nhanh khiến insulin khóa chặt kho mỡ</h2>
+      <p class="lede">Mỗi bữa ăn đi qua 6 trạm kiểm soát sinh học. Khi hiểu điều gì xảy ra tại từng cơ quan, bạn sẽ nhận ra vì sao uống nước ép trái cây hay ăn cơm quá nhanh lại làm tăng cân, trào ngược dạ dày và mỡ máu.</p>
+     </div>
+     <img class="ill" src="img/tieuhoa.jpg" alt="Hệ tiêu hóa" loading="lazy">
+     <!-- Interactive Metabolic Simulator -->
+     <div class="chapter-wash">
+      <div style="display:grid; gap: var(--space-md);">
+       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <div>
+         <h3 class="subhead">Trình mô phỏng đường đi thực phẩm qua 6 trạm tiêu hóa</h3>
+         <p style="margin:0; color:var(--on-surface-variant); font-size:0.9375rem;">Chọn 1 kịch bản nạp năng lượng, sau đó bấm vào từng cơ quan để xem phản ứng chi tiết.</p>
+        </div>
+        <div class="btn-row" role="group" aria-label="Chọn kịch bản ăn uống">
+         <button type="button" class="btn btn-outline" id="scen-sugar" aria-pressed="true" onclick="setDigestScenario('sugar')">Đường nhanh / Nước ép / Trà sữa</button> <button type="button" class="btn btn-outline" id="scen-balanced" aria-pressed="false" onclick="setDigestScenario('balanced')">Đúng thực đơn (Đạm + Béo + Xơ chậm)</button> <button type="button" class="btn btn-outline" id="scen-fast" aria-pressed="false" onclick="setDigestScenario('fast')">Đang Fasting (Nhịn ăn)</button>
+        </div>
+       </div>
+       <!-- 6 Organ Nodes -->
+       <div class="organ-grid" role="tablist" aria-label="6 trạm tiêu hóa">
+        <button type="button" class="organ-node" id="org-1" role="tab" aria-selected="true" onclick="selectOrgan(1)"> <span class="organ-step">Trạm 01</span> <span class="organ-name">Miệng &amp; Nhai</span> <span class="organ-tag">Men Amylase · Tiết diện</span> </button> <button type="button" class="organ-node" id="org-2" role="tab" aria-selected="false" onclick="selectOrgan(2)"> <span class="organ-step">Trạm 02</span> <span class="organ-name">Dạ dày (Bao tử)</span> <span class="organ-tag">Axit HCl · pH 0,8–2,0</span> </button> <button type="button" class="organ-node" id="org-3" role="tab" aria-selected="false" onclick="selectOrgan(3)"> <span class="organ-step">Trạm 03</span> <span class="organ-name">Gan · Mật · Tụy</span> <span class="organ-tag">Mật 0,7–0,8L · Trung hòa</span> </button> <button type="button" class="organ-node" id="org-4" role="tab" aria-selected="false" onclick="selectOrgan(4)"> <span class="organ-step">Trạm 04</span> <span class="organ-name">Ruột non (6 m)</span> <span class="organ-tag">Hấp thu · Nguy cơ Leaky Gut</span> </button> <button type="button" class="organ-node" id="org-5" role="tab" aria-selected="false" onclick="selectOrgan(5)"> <span class="organ-step">Trạm 05</span> <span class="organ-name">Tĩnh mạch cửa → Gan</span> <span class="organ-tag">400 ml/phút · Chuyển hóa</span> </button> <button type="button" class="organ-node" id="org-6" role="tab" aria-selected="false" onclick="selectOrgan(6)"> <span class="organ-step">Trạm 06</span> <span class="organ-name">Máu · Insulin · Tế bào</span> <span class="organ-tag">Cánh cửa mở/khóa mỡ</span> </button>
+       </div>
+       <!-- Live Organ + Scenario Readout -->
+       <div class="split-layout">
+        <div class="status-card" id="organ-detail-card" data-status="alert">
+         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+          <span class="kicker" id="organ-detail-kicker" style="margin:0;">Trạm 01 · Miệng &amp; Nhai</span> <span class="chip" id="organ-detail-chip" data-status="alert">Tác động mạnh lên đường huyết</span>
+         </div>
+         <h4 class="subhead" id="organ-detail-title" style="margin-bottom:var(--space-sm);">Nước ngọt và nước ép bỏ qua bước nhai — đường xuống ruột trong vài phút</h4>
+         <p id="organ-detail-body"></p>
+         <p id="organ-detail-extra" style="color:var(--on-surface-variant); font-size:0.9375rem;"></p>
+        </div>
+        <div class="white-card" style="display:grid; gap:var(--space-md);">
+         <div class="kpi-label">Trạng thái hệ thống theo kịch bản</div>
+         <div>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant);">Tốc độ đường vào máu</div>
+          <div class="subhead" id="scen-metric-speed" style="color:var(--error);">Rất nhanh (5–45 phút)</div>
+         </div>
+         <div>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant);">Lệnh của Insulin tới Gan</div>
+          <div class="subhead" id="scen-metric-insulin" style="color:var(--error);">Khóa chặt kho mỡ — Cấm đốt</div>
+         </div>
+         <div>
+          <div style="font-size:0.875rem; color:var(--on-surface-variant);">Hệ quả dài hạn nếu lặp lại</div>
+          <div id="scen-metric-impact" style="font-size:0.9375rem; color:var(--on-surface);">Tế bào quá tải, kháng insulin, tích mỡ thừa, gan chuyển đường thành mỡ máu (Triglyceride).</div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Reference Range Band: Blood Sugar (Vitals Treatment #5) -->
+     <div class="range-meter">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm);">
+       <div>
+        <h3 class="subhead">Thước đo đường huyết trên toàn bộ ~5 lít máu cơ thể</h3>
+        <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">Cơ thể luôn giữ đường trong máu ở mức rất thấp. Vùng màu xanh là dải an toàn tự nhiên.</p>
+       </div>
+       <span class="chip">Ngưỡng tốt: 70–90 mg/dL</span>
+      </div>
+      <svg class="range-svg" viewBox="0 0 800 130" role="img" aria-label="Biểu đồ ngưỡng đường huyết an toàn từ 70 đến 90 mg/dL so với mức nguy hiểm 300 đến 500 mg/dL">
+       <!-- Base track -->
+       <rect x="40" y="42" width="720" height="28" rx="6" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1" /> <!-- Safe target reference band (70-90 out of 0-550) -->
+       <rect x="130" y="34" width="38" height="44" rx="4" fill="var(--range-band)" stroke="var(--tertiary)" stroke-width="1.5" /> <!-- Danger zone 300-500 -->
+       <rect x="432" y="42" width="262" height="28" rx="4" fill="var(--error-tint)" /> <!-- Markers -->
+       <circle cx="149" cy="56" r="6" fill="var(--tertiary)" /> <circle cx="432" cy="56" r="6" fill="var(--data-3)" /> <circle cx="694" cy="56" r="6" fill="var(--error)" /> <!-- Labels -->
+       <text x="40" y="24" font-family="var(--font-label)" font-size="12" font-weight="700" fill="var(--on-surface-variant)">0 mg/dL</text> <text x="149" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--secondary)">70–90 mg/dL (Tốt)</text> <text x="149" y="102" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--secondary)">Chỉ ~3–5 g đường / 5L máu</text> <text x="432" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--on-surface)">300 mg/dL (Nguy hiểm)</text> <text x="432" y="102" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">~15 g đường / 5L máu</text> <text x="694" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="13" font-weight="700" fill="var(--error)">500 mg/dL (Rất nặng)</text> <text x="694" y="102" text-anchor="middle" font-family="var(--font-body)" font-size="12" fill="var(--error)">~25 g đường — dễ ngất xỉu</text>
+      </svg>
+     </div>
+     <!-- Core Mechanisms Grid -->
+     <div class="card-grid">
+      <article class="status-card" data-status="warning">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Trào ngược dạ dày là do THIẾU axit, không phải thừa</h3>
+       <p style="font-size:0.95rem;">Khi bụng trống, pH dạ dày khoảng <strong>2,0–3,0</strong>. Khi ăn vào, tế bào thành phải tiết thật nhiều <strong>HCl</strong> để kéo pH xuống <strong>0,8–1,0 (tối đa 2,0)</strong> mới phân giải được đạm (qua men <strong>Pepsin</strong>). Nhai dối và ăn quá nhiều khiến dạ dày không đủ axit, thức ăn không được phép đi xuống ruột nên bị đẩy trào ngược lên thực quản gây bỏng rát và hỏng van lâu ngày.</p>
+      </article>
+      <article class="status-card" data-status="info">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Đạm, Béo và Đường đi 3 con đường hoàn toàn khác nhau</h3>
+       <p style="font-size:0.95rem;"><strong>Đường</strong> thấm thẳng ở đoạn đầu ruột non vào tĩnh mạch cửa, đẩy vọt đường huyết trong 10–45 phút. <strong>Đạm (Amino Acid)</strong> ưu tiên sửa chữa tế bào, dư lắm mới chuyển thành đường (tốn 20–30% năng lượng). <strong>Chất béo</strong> đi vòng qua <strong>hệ bạch huyết mất 8–12+ giờ</strong> mới về tim nên không gây vọt đường huyết và không làm mập nhanh.</p>
+      </article>
+      <article class="status-card" data-status="alert">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Thủ phạm thật sự của mỡ máu, tim mạch &amp; lão hóa da</h3>
+       <p style="font-size:0.95rem;"><strong>Mỡ máu (Triglyceride)</strong> do Gan biến đường thừa tạo thành khi tế bào đã kháng insulin, không phải do ăn mỡ động vật. Đường thừa còn bám vào protein qua quá trình <strong>Glycation</strong>: bám vào hồng cầu (tăng <strong>HbA1c</strong>), bám vào <strong>Collagen</strong> làm da nhăn nheo chảy xệ, và bám vào <strong>Lipoprotein/Cholesterol</strong> làm hư thành mạch.</p>
+      </article>
+      <article class="status-card" data-status="warning">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Nghịch lý Fructose, Sỏi mật &amp; Tập Gym giảm cân</h3>
+       <p style="font-size:0.95rem;">Đường <strong>Fructose</strong> chỉ duy nhất Gan xử lý được nên ăn nhiều chắc chắn gây <strong>mỡ gan</strong>. Người bị sỏi mật không nên kiêng chất béo (một trong 6 chất bắt buộc) mà cần xử lý sỏi. Tập gym chỉ quyết định ~10% giảm cân: ăn trước khi tập làm insulin tăng, khiến buổi tập chỉ đốt đường vừa ăn chứ không chạm tới kho mỡ thừa.</p>
+      </article>
+     </div>
+     <details class="deep-dive">
+      <summary> <span>Chi tiết thêm: Vai trò của Tuyến tụy, Túi mật và Hội chứng Ruột rò rỉ (Leaky Gut)</span> <span class="chip" data-status="info">Mở rộng</span> </summary>
+      <div class="prose-col" style="font-size:0.95rem;">
+       <p><strong>Qua van môn vị (Pyloric Valve):</strong> Khi thức ăn đã qua van này xuống ruột non thì không thể ói hay trào ngược lên dạ dày nữa. Lúc này có 3 cơ quan phối hợp:</p>
+       <ul>
+        <li><strong>Gan:</strong> Sản xuất liên tục <strong>0,7–0,8 lít mật/ngày</strong> và tổng hợp Cholesterol thiết yếu cho cơ thể.</li>
+        <li><strong>Túi mật:</strong> Kho dự trữ mật, co bóp tống mật vào ruột non ngay khi có chất béo đi xuống.</li>
+        <li><strong>Tuyến tụy:</strong> Tiết trực tiếp men tiêu hóa cả 3 nhóm chất (Protease cho đạm, Amylase cho đường, Lipase cho béo) kèm <strong>khoáng chất kiềm</strong> để trung hòa độ axit mạnh từ dạ dày, bảo vệ lớp niêm mạc ruột non.</li>
+       </ul>
+       <p><strong>Ruột rò rỉ (Leaky Gut):</strong> Thành ruột non dài ~6 m có lớp tế bào rất mỏng lọc dinh dưỡng. Khoảng <strong>88% người tại Hoa Kỳ</strong> bị hở màng lọc này: thức ăn chưa tiêu hóa xong đã lọt thẳng vào máu, kích hoạt trạng thái viêm mạn tính (<em>inflammation</em>), táo bón và cao huyết áp mà xét nghiệm thông thường khó phát hiện.</p>
+      </div>
+     </details>
+    </section>
+    <!-- CHƯƠNG 2 -->
+    <section id="chuong-2" class="chapter reveal-item">
+     <div class="chapter-header">
+      <span class="kicker">Phần 2 · Chuyển hóa năng lượng &amp; Trẻ hóa tế bào</span>
+      <h2 class="section-title">Cơ thể có 3 kho năng lượng: chỉ khi Kho 2 cạn kiệt, công tắc Tự Thực Bào mới bật sáng</h2>
+      <p class="lede">Hãy kéo thanh thời gian hoặc bấm vào các mốc giờ bên dưới để quan sát cách cơ thể rút cạn Kho 1, đốt sạch Kho 2 (Glycogen) và mở khóa Kho 3 (mỡ nội tạng &amp; tế bào hư hại).</p>
+     </div>
+     <img class="ill" src="img/kho.jpg" alt="Ăn chậm, thư thả" loading="lazy">
+     <div class="callout" data-status="alert">Phần dưới để hiểu cơ chế. <strong>Nhịn ăn nhiều ngày có thể nguy hiểm tính mạng</strong>, chỉ làm khi có bác sĩ theo dõi.</div>
+     <div class="chapter-wash">
+      <div style="display:grid; gap:var(--space-lg);">
+       <!-- Controls -->
+       <div style="display:grid; gap:var(--space-md);">
+        <div class="btn-row" role="group" aria-label="Các mốc thời gian nhịn ăn tiêu biểu">
+         <button type="button" class="btn btn-outline" id="ms-0" aria-pressed="true" onclick="setFastingHour(0)">0h · Vừa ăn xong</button> <button type="button" class="btn btn-outline" id="ms-12" aria-pressed="false" onclick="setFastingHour(12)">12h (7h sáng) · Bỏ bữa sáng</button> <button type="button" class="btn btn-outline" id="ms-17" aria-pressed="false" onclick="setFastingHour(17)">17h (12h trưa) · Bỏ bữa trưa</button> <button type="button" class="btn btn-outline" id="ms-26" aria-pressed="false" onclick="setFastingHour(26)">26h (Đêm 1) · Ngủ bụng đói</button> <button type="button" class="btn btn-outline" id="ms-40" aria-pressed="false" onclick="setFastingHour(40)">40h (Ngày 2) · Mở khóa Kho 3</button> <button type="button" class="btn btn-outline" id="ms-72" aria-pressed="false" onclick="setFastingHour(72)">72h+ (Ngày 3–4) · Sạch &amp; Hết đói</button>
+        </div>
+        <div class="input-row" style="grid-template-columns: minmax(0, 1fr) auto;">
+         <div class="field-group">
+          <label class="field-label" for="hour-slider">Kéo chọn mốc giờ nhịn ăn liên tục (0 – 96 giờ)</label> <input type="range" id="hour-slider" min="0" max="96" step="1" value="0" oninput="syncHourFromSlider(this.value)" style="width:100%; accent-color:var(--primary); min-height:36px;">
+         </div>
+         <div class="field-group" style="width: 120px;">
+          <label class="field-label" for="hour-number">Số giờ</label> <input type="number" class="field-input" id="hour-number" min="0" max="96" value="0" oninput="syncHourFromNumber(this.value)">
+         </div>
+        </div>
+       </div>
+       <!-- Live 3 Reservoirs + Narrative Readout -->
+       <div class="split-layout--balanced">
+        <div class="reservoir-list">
+         <div class="reservoir-item">
+          <div class="reservoir-head">
+           <strong>Kho 1 · Đường huyết tự do</strong> <span class="num-cell" id="res-1-val">~4–5 g (đang cao sau ăn)</span>
+          </div>
+          <div class="reservoir-track">
+           <div class="reservoir-fill" id="res-1-bar" style="width:95%; background:var(--data-3);"></div>
+          </div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant);">Nguồn dùng đầu tiên ngay sau ăn. Insulin đang tăng nếu mới nạp tinh bột/đường.</div>
+         </div>
+         <div class="reservoir-item">
+          <div class="reservoir-head">
+           <strong>Kho 2 · Glycogen tại gan &amp; tế bào</strong> <span class="num-cell" id="res-2-val">700 g (~2.800 kcal)</span>
+          </div>
+          <div class="reservoir-track">
+           <div class="reservoir-fill" id="res-2-bar" style="width:100%; background:var(--data-1);"></div>
+          </div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant);">Ví như “tủ lạnh trong bếp” chứa 500 g – 1 kg (tb ~700 g). Dùng cạn trong ~24–36 giờ đầu.</div>
+         </div>
+         <div class="reservoir-item">
+          <div class="reservoir-head">
+           <strong>Kho 3 · Mỡ thừa &amp; Tế bào hư (Autophagy)</strong> <span class="num-cell" id="res-3-val">Đang bị khóa (0%)</span>
+          </div>
+          <div class="reservoir-track">
+           <div class="reservoir-fill" id="res-3-bar" style="width:4%; background:var(--data-2);"></div>
+          </div>
+          <div style="font-size:0.85rem; color:var(--on-surface-variant);">Mở khóa mạnh mẽ khi Kho 2 cạn: đốt mỡ nội tạng, tế bào lỗi, mảng bám thành mạch.</div>
+         </div>
+        </div>
+        <div class="status-card" id="timeline-status-card" data-status="info" style="height:100%; display:grid; gap:var(--space-sm); align-content:start;">
+         <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+          <span class="kicker" id="tl-phase-label" style="margin:0;">Giờ thứ 0 · Pha nạp năng lượng</span> <span class="chip" id="tl-hormone-chip" data-status="info">Insulin chiếm ưu thế</span>
+         </div>
+         <h3 class="subhead" id="tl-headline">Cơ thể ưu tiên xử lý đường huyết vừa nạp và cất đầy Kho 2</h3>
+         <p id="tl-desc" style="font-size:0.95rem;"></p>
+         <div style="border-top:1px solid var(--outline-variant); padding-top:var(--space-sm); display:grid; grid-template-columns:1fr 1fr; gap:var(--space-sm); font-size:0.875rem;">
+          <div>
+           <span style="color:var(--on-surface-variant); display:block;">Hormone nổi bật</span> <strong id="tl-hormone-text">Insulin cao</strong>
+          </div>
+          <div>
+           <span style="color:var(--on-surface-variant); display:block;">Nhiên liệu chính</span> <strong id="tl-fuel-text">Glucose từ bữa ăn</strong>
+          </div>
+         </div>
+        </div>
+       </div>
+       <!-- Chart.js Metabolic Curve -->
+       <div class="chart-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:var(--space-sm); margin-bottom:var(--space-md);">
+         <div>
+          <h3 class="subhead">Biểu đồ chuyển đổi từ đốt Glycogen sang Ketone &amp; Tự thực bào (0–96 giờ)</h3>
+          <p style="margin:0; font-size:0.875rem; color:var(--on-surface-variant);">Mức Kho 2 (Glycogen) giảm dần về 0 mở đường cho Ketone và quá trình Tự thực bào (Autophagy) tăng vọt từ giờ 24–48 trở đi.</p>
+         </div>
+        </div>
+        <div class="chart-canvas-wrap" style="min-height: 320px;">
+         <canvas id="metabolicChart"></canvas>
+        </div>
+       </div>
+      </div>
+     </div>
+     <!-- Benefits of Ketone, Autophagy, Stem Cell & Anti-Inflammation -->
+     <div class="card-grid">
+      <article class="status-card" data-status="ok">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Tự thực bào (Autophagy) — “Dọn dẹp đồ thừa trong tủ lạnh”</h3>
+       <p style="font-size:0.95rem;">Khi Kho 2 cạn, tuyến yên ra lệnh gom toàn bộ tế bào yếu, protein xấu, ti lạp thể hỏng, tế bào khớp xương hư, hồng cầu/bạch cầu lỗi, đường bám A1c và mảng xơ vữa thành mạch đưa về Gan. Gan tháo rời từng viên gạch thành <strong>amino acid sạch</strong> để tái tạo hoặc đốt thành năng lượng (thải ra <strong>nước và CO2</strong>).</p>
+      </article>
+      <article class="status-card" data-status="ok">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Tạo Tế bào gốc (Stem Cell) mạnh nhất</h3>
+       <p style="font-size:0.95rem;">Ăn đủ polyphenol hay chạy bộ chỉ tạo một lượng nhỏ tế bào gốc. <strong>Fasting là phương pháp kích hoạt sản sinh tế bào gốc mạnh nhất</strong> tại tất cả các bộ phận trong cơ thể (không chỉ ở tủy xương) để thay thế ngay lập tức những tế bào cũ hỏng vừa bị dọn dẹp.</p>
+      </article>
+      <article class="status-card" data-status="info">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Tế bào não thích Ketone hơn Glucose</h3>
+       <p style="font-size:0.95rem;">Nhiều bác sĩ vẫn nói não cần glucose, nhưng thực tế <strong>tế bào não ưa thích Ketone hơn rất nhiều</strong> và chuyển hóa Ketone giúp bạn minh mẫn, tràn năng lượng, không uể oải. Một số rất ít tế bào bắt buộc dùng glucose vẫn được Gan tự biến từ mỡ sang glucose ở mức vừa đủ.</p>
+      </article>
+      <article class="status-card" data-status="ok">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Hạ viêm mạn tính (Inflammation) &amp; Chậm lão hóa</h3>
+       <p style="font-size:0.95rem;">Viêm mạn tính là trạng thái “đấu tranh sinh tồn” âm ỉ của tế bào — gây uể oải, đau nhức răng nướu/lưng và tạo môi trường thuận lợi cho tế bào ung thư. Fasting làm giảm oxidative stress (quá trình lão hóa do chuyển hóa quá nhiều thức ăn), củng cố lợi khuẩn đường ruột và kéo dài tuổi thọ.</p>
+      </article>
+     </div>
+    </section>
+    <!-- CHƯƠNG 3 -->
+    <section id="chuong-3" class="chapter reveal-item">
+     <div class="chapter-header">
+      <span class="kicker">Phần 3 · Chiến lược thực hành &amp; Khoáng chất</span>
+      <h2 class="section-title">So sánh 4 Plan Đồng Hồ Cát</h2>
+      <p class="lede">Chương trình kéo dài 24 ngày với 4 lựa chọn có thể phối hợp linh hoạt. Điểm mấu chốt: đây là <strong>Fasting có kiểm soát và thực đơn tính chuẩn vi chất</strong> — hoàn toàn không phải nhịn ăn gián đoạn thông thường.</p>
+     </div>
+     <img class="ill" src="img/plan.jpg" alt="Đĩa ăn đủ chất" loading="lazy">
+     <div class="callout" data-status="info">
+      <strong>Phân biệt quan trọng:</strong> Nhịn ăn gián đoạn (ăn 1 bữa/ngày không kiểm soát) vẫn có thể tăng cân như thường. Ở Plan 1 và Plan 2, bạn bắt buộc ăn đúng <strong>Menu 4 trang đã ghim trong nhóm Zalo</strong> (nhiều người chỉ mở trang đầu không thấy menu của Plan 2 — hãy kéo đủ 4 trang).
+     </div>
+     <!-- 4 Plan Comparison Table -->
+     <div class="table-wrap">
+      <table>
+       <thead>
+        <tr>
+         <th>Lộ trình</th>
+         <th>Quy tắc ăn uống / ngày</th>
+         <th>Giảm dự kiến (24 ngày)</th>
+         <th>Ưu điểm &amp; Đối tượng phù hợp</th>
+         <th>Lưu ý quan trọng</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td><strong>Plan 1</strong></td>
+         <td>Ăn <strong>1,5 cữ/ngày</strong> (1 bữa chính + 1 bữa phụ nhẹ) đúng Menu Zalo</td>
+         <td class="num-cell">~3 kg <span style="font-weight:400; color:var(--on-surface-variant);">(2–4 kg)</span></td>
+         <td>Dễ thích nghi nhất. Tự chọn bỏ bữa sáng, trưa hoặc tối (nên ăn tối ít để ngủ ngon).</td>
+         <td>Phải ăn đúng menu, không ăn bù ngoài thực đơn.</td>
+        </tr>
+        <tr>
+         <td><strong>Plan 2</strong></td>
+         <td>Ăn <strong>1 lần duy nhất/ngày</strong> đúng chuẩn Menu trong bảng 4 trang</td>
+         <td class="num-cell">4 – 8 kg</td>
+         <td>Cân bằng giữa tốc độ giảm mỡ và cảm giác thoải mái; đủ vitamin, khoáng, chất xơ.</td>
+         <td>Không phải ăn 1 lần muốn ăn gì cũng được; cũng là cửa ra an toàn sau Plan 3.</td>
+        </tr>
+        <tr>
+         <td><strong>Plan 3</strong></td>
+         <td><strong>Không ăn gì cả</strong> — Chỉ uống nước lọc + <strong>Nước muối biển</strong></td>
+         <td class="num-cell">&gt; 10 kg <span style="font-weight:400; color:var(--on-surface-variant);">(15–18 kg/30 ngày)</span></td>
+         <td><span class="chip" data-status="alert">Cần bác sĩ theo dõi</span> Nhịn nhiều ngày có thể rối loạn điện giải, nguy hiểm tính mạng. Không tự làm theo tài liệu này.</td>
+         <td><span class="chip" data-status="alert">Khi thoát Plan 3: Về Menu thoát Plan 3 hoặc Plan 2, KHÔNG nhảy thẳng về Plan 1</span></td>
+        </tr>
+        <tr class="highlight-row">
+         <td><strong>Plan Đồng Hồ Cát</strong>
+          <br>
+          </td>
+         <td>Mỗi ngày ăn tối đa <strong>1 – 2 quả trứng gà luộc chấm muối biển</strong> + uống đủ nước</td>
+         <td class="num-cell">8 – 10+ kg <span style="font-weight:400; color:var(--on-surface-variant);">(gần bằng Plan 3)</span></td>
+         <td><span class="chip" data-status="alert">Cần bác sĩ theo dõi</span> Năng lượng cực thấp, rủi ro gần giống nhịn hẳn.</td>
+         <td>Người mới nên bắt đầu từ Plan 1. Trao đổi với tổ trưởng trước khi đổi plan.</td>
+        </tr>
+       </tbody>
+      </table>
+     </div>
+     <!-- BMI Calculator & Plan Recommender -->
+     <div class="chapter-wash">
+      <div class="split-layout">
+       <div style="display:grid; gap:var(--space-md);">
+        <div>
+         <h3 class="subhead">Công cụ kiểm tra vùng BMI mục tiêu (18,5 – 19,5) &amp; gợi ý Plan</h3>
+         <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">Nhập chiều cao và cân nặng hiện tại để xem vị trí của bạn so với chuẩn đích của chương trình.</p>
+        </div>
+        <div class="input-row">
+         <div class="field-group">
+          <label class="field-label" for="bmi-height">Chiều cao (cm)</label> <input type="number" class="field-input" id="bmi-height" min="120" max="220" value="160" oninput="updateBmiTool()">
+         </div>
+         <div class="field-group">
+          <label class="field-label" for="bmi-weight">Cân nặng hiện tại (kg)</label> <input type="number" class="field-input" id="bmi-weight" min="35" max="200" step="0.5" value="65" oninput="updateBmiTool()">
+         </div>
+         <div class="field-group">
+          <label class="field-label" for="bmi-medical">Tình trạng y khoa</label> <select class="field-select" id="bmi-medical" onchange="updateBmiTool()"> <option value="normal">Bình thường, không thiếu máu/bệnh cấp</option> <option value="anemia">Đang thiếu máu / thiếu sắt / bệnh lý cần theo dõi</option> </select>
+         </div>
+        </div>
+       </div>
+       <div class="status-card" id="bmi-result-card" data-status="info" style="display:grid; gap:var(--space-sm);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+         <span class="kpi-label">Chỉ số BMI hiện tại</span> <span class="chip" id="bmi-status-chip" data-status="warning">Đang thừa cân</span>
+        </div>
+        <div style="display:flex; align-items:baseline; gap:var(--space-md); flex-wrap:wrap;">
+         <span class="kpi-value" id="bmi-val">25,4</span> <span style="font-size:0.9375rem; color:var(--on-surface-variant);" id="bmi-target-kg">Mục tiêu chuẩn (BMI 18,5–19,5): 47,4 – 49,9 kg</span>
+        </div>
+        <p id="bmi-advice" style="font-size:0.9375rem; margin:0;"></p>
+       </div>
+      </div>
+     </div>
+     </section>
+    <!-- CHƯƠNG 4 -->
+    <section id="chuong-4" class="chapter reveal-item">
+     <div class="chapter-header">
+      <span class="kicker">Phần 4 · Trải nghiệm thực tế &amp; Tâm lý chiến</span>
+      <h2 class="section-title">Những ngày đầu thường thấy gì, và khi nào phải dừng</h2>
+      <p class="lede">Theo bài giảng, ngày 1–2 khó nhất, từ ngày 3–4 nhiều người thấy dễ chịu hơn. Hết đói không có nghĩa là an toàn: vẫn phải để ý dấu hiệu của cơ thể.</p>
+     </div>
+     <img class="ill" src="img/ngaydau.jpg" alt="Cảm giác mệt ngày đầu" loading="lazy">
+     <!-- 72h Emotional & Physical Curve -->
+     <div class="card-grid">
+      <div class="status-card" data-status="warning">
+       <div class="kpi-label">Ngày 1 · Sáng &amp; Trưa</div>
+       <p style="font-size:0.9375rem; margin-top:var(--space-xs);">7h sáng và 12h trưa hormone <strong>Ghrelin</strong> tiết ra báo đói theo thói quen giờ ăn cũ. Uống nước lọc để làm dịu dạ dày. Cơ thể rút Kho 2 đốt ~1.000 kcal, cân nặng giảm ~250–300 g ngay trong ngày.</p>
+      </div>
+      <div class="status-card" data-status="alert">
+       <div class="kpi-label">Đêm Ngày 1 · Ngủ bụng đói</div>
+       <p style="font-size:0.9375rem; margin-top:var(--space-xs);">Tuyến thượng thận tiết <strong>Epinephrine &amp; Cortisol</strong> tăng cao khiến bạn trằn trọc, khó ngủ — đây là “tiếng nói nhỏ” của tiềm thức xúi bạn đi ăn. Hãy nhắm mắt ngủ hoặc nhắn ngay lên nhóm nhờ tổ trưởng tiếp sức.</p>
+      </div>
+      <div class="status-card" data-status="warning">
+       <div class="kpi-label">Sáng &amp; Trong Ngày 2</div>
+       <p style="font-size:0.9375rem; margin-top:var(--space-xs);">Bước lên cân thấy giảm ~1 kg (cả nước/phân), <strong>Dopamine</strong> tăng lên giúp bạn phấn chấn. Nhưng Ngày 2 thường thấy nặng người nhất vì Kho 2 vừa cạn, cơ thể đang chuyển giao sang Kho 3 (đốt mỡ + tế bào lỗi ~600–800 g/ngày).</p>
+      </div>
+      <div class="status-card" data-status="ok">
+       <div class="kpi-label">Ngày 3 – Ngày 4 trở đi</div>
+       <p style="font-size:0.9375rem; margin-top:var(--space-xs);">Nhiều người thấy nhẹ nhõm, bớt cồn cào. Nếu vẫn run, choáng hay yếu lả thì dừng, ăn lại và đi khám.</p>
+      </div>
+     </div>
+     <!-- Interactive Symptom Decoder -->
+     <div class="chapter-wash" style="display:grid; gap:var(--space-md);">
+      <div>
+       <h3 class="subhead">Giải mã 7 triệu chứng ngắn hạn thường gặp trong những ngày đầu</h3>
+       <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">Không phải ai cũng gặp đủ. Bấm vào từng triệu chứng để xem nên làm gì.</p>
+      </div>
+      <div class="symptom-pills" role="group" aria-label="Chọn triệu chứng để giải mã">
+       <button type="button" class="btn btn-outline" id="sym-0" aria-pressed="true" onclick="selectSymptom(0)">Đói cồn cào</button> <button type="button" class="btn btn-outline" id="sym-1" aria-pressed="false" onclick="selectSymptom(1)">Bủn rủn, mệt mỏi, uể oải</button> <button type="button" class="btn btn-outline" id="sym-2" aria-pressed="false" onclick="selectSymptom(2)">Khó ngủ, trằn trọc ban đêm</button> <button type="button" class="btn btn-outline" id="sym-3" aria-pressed="false" onclick="selectSymptom(3)">Nhức đầu, buồn ngủ</button> <button type="button" class="btn btn-outline" id="sym-4" aria-pressed="false" onclick="selectSymptom(4)">Không đi đại tiện được</button> <button type="button" class="btn btn-outline" id="sym-5" aria-pressed="false" onclick="selectSymptom(5)">Chậm kinh / nhanh kinh</button> <button type="button" class="btn btn-outline" id="sym-6" aria-pressed="false" onclick="selectSymptom(6)">Nổi mẩn ngứa / nhiều nước bọt</button>
+      </div>
+      <div class="status-card" id="symptom-card" data-status="info">
+       <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-xs);">
+        <h4 class="subhead" id="sym-title">Đói cồn cào lầm tưởng là đau bao tử</h4>
+        <span class="chip" id="sym-chip" data-status="info">Phản ứng hormone ngắn hạn</span>
+       </div>
+       <p id="sym-body" style="margin-bottom:var(--space-xs);"></p>
+       <p id="sym-action" style="margin:0; font-size:0.9375rem; color:var(--on-primary-container); font-weight:600;"></p>
+      </div>
+     </div>
+     <!-- Group Accountability, Movement & Medical Safety -->
+     <div class="card-grid">
+      <div class="callout" data-status="ok">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Sức mạnh kỷ luật từ Tổ nhóm &amp; Tổ trưởng</h3>
+       <p style="font-size:0.95rem;">Người tự làm một mình rất dễ bỏ cuộc vì thiếu niềm tin và sợ hãi khi cơ thể có triệu chứng lạ. Hãy <strong>nộp bài tập cân nặng mỗi ngày vào nhóm Zalo</strong> (tổng hợp công khai theo mã số — từng có ngày đầu 100+ học viên giảm tổng cộng hơn 300 kg). Đừng ngại nhắn hỏi các <strong>Tổ trưởng</strong> — họ cũng đóng học phí 399k như bạn, đã đi qua hành trình này và luôn nhiệt tình đồng hành.</p>
+      </div>
+      <div class="callout" data-status="info">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Vận động thế nào khi đang Fasting?</h3>
+       <p style="font-size:0.95rem;">Bạn hoàn toàn có thể <strong>sinh hoạt và lao động tay chân bình thường</strong> (đường huyết sẽ tự điều chỉnh theo mức vận động để đốt mỡ nhanh hơn đôi chút), nhưng <strong>không bắt buộc tập gym nặng</strong>. Hãy tự lắng nghe cảm nhận của cơ thể để chọn cường độ vừa sức.</p>
+      </div>
+      <div class="callout" data-status="alert">
+       <h3 class="subhead" style="margin-bottom:var(--space-xs);">Cảnh báo An toàn Y khoa (Từ phần Hỏi – Đáp)</h3>
+       <p style="font-size:0.95rem;">Nếu bạn có kết quả khám sức khỏe bất thường cần can thiệp y khoa — điển hình như trường hợp học viên <strong>thiếu máu nhẹ, thiếu sắt</strong> dù BMI đã dưới 20 — chương trình <strong>không tự ý chỉ định</strong> tiếp tục fasting. Bạn cần <strong>hỏi trực tiếp bác sĩ điều trị</strong> để nhận câu trả lời an toàn nhất cho thể trạng của mình.</p>
+      </div>
+     </div>
+    </section>
+    <!-- CHƯƠNG 5 -->
+    <section id="chuong-5" class="chapter reveal-item">
+     <div class="chapter-header">
+      <span class="kicker">Phần 5 · Dinh dưỡng sau về đích</span>
+      <h2 class="section-title">Cẩm nang ăn giữ cân &amp; trường thọ: Chọn thực phẩm toàn phần, tránh đường lỏng và dầu độc</h2>
+      <p class="lede">Sau khi đã chạm BMI 18,5–19,5, chìa khóa để không tái béo, không tiểu đường và giữ khớp xương khỏe mạnh nằm ở chất lượng từng nhóm chất bạn nạp mỗi ngày.</p>
+     </div>
+     <img class="ill" src="img/thucpham.jpg" alt="Salad đạm và rau" loading="lazy">
+     <!-- Filterable Food Explorer -->
+     <div class="chapter-wash" style="display:grid; gap:var(--space-md);">
+      <div class="input-row">
+       <div class="field-group">
+        <label class="field-label" for="food-search">Tìm kiếm nhanh tên thực phẩm hoặc từ khóa</label> <input type="search" class="field-input" id="food-search" placeholder="Ví dụ: cherry, dầu dừa, đậu xanh, nước ép, mỡ heo…" oninput="filterFoods()">
+       </div>
+       <div class="field-group">
+        <label class="field-label" for="food-category">Lọc theo nhóm chất</label> <select class="field-select" id="food-category" onchange="filterFoods()"> <option value="all">Tất cả các nhóm thực phẩm</option> <option value="fruit">Trái cây ít đường &amp; Polyphenol</option> <option value="protein">Chất đạm (Protein)</option> <option value="fat">Chất béo tốt (Omega-3 &amp; Ép lạnh)</option> <option value="veg">Rau củ đậm màu &amp; Gia vị</option> <option value="carb">Tinh bột chậm (Polysaccharide)</option> <option value="avoid">Danh sách CẦN TRÁNH tuyệt đối</option> </select>
+       </div>
+      </div>
+      <div class="card-grid" id="food-grid"></div>
+      <div id="food-empty" class="callout" data-status="info" style="display:none;">Không tìm thấy thực phẩm khớp với từ khóa của bạn. Hãy xóa bộ lọc hoặc thử từ khóa khác như “trứng”, “dầu”, “bơ”, “gạo lứt”.</div>
+     </div>
+    </section>
+    <section id="thucdon" class="chapter">
+     <div class="chapter-header"><span class="kicker">Phần 6 · Thực đơn chương trình</span><h2 class="section-title">Thực đơn từng ngày: chọn kiểu ăn, plan và ngày</h2>
+      <p class="lede">Khối lượng tính khi đã nấu chín. Uống 2–2,5 lít nước mỗi ngày. Thực đơn có năng lượng rất thấp so với nhu cầu thông thường.</p></div>
+     <img class="ill" src="img/thucdon.jpg" alt="Đĩa trứng, đậu hũ và bông cải" loading="lazy">
+     <div class="chapter-wash" style="display:grid;gap:var(--space-md);">
+      <div class="input-row">
+       <div class="field-group"><label class="field-label" for="kieu">Kiểu ăn</label><select class="field-select" id="kieu"><option value="man">Mặn</option><option value="chay">Chay</option></select></div>
+       <div class="field-group"><label class="field-label" for="pl">Plan</label><select class="field-select" id="pl"><option value="1">Plan 1</option><option value="2">Plan 2</option></select></div>
+       <div class="field-group"><label class="field-label" for="day">Ngày</label><select class="field-select" id="day"></select></div>
+      </div>
+      <div class="white-card" id="menu"></div>
+     </div>
+    </section>
+    <section id="hangngay" class="chapter">
+     <div class="chapter-header"><span class="kicker">Phần 7 · Thực hành</span><h2 class="section-title">Ra plan an toàn và việc cần làm mỗi ngày</h2></div>
+     <div class="callout" data-status="alert">Đã nhịn nhiều ngày thì việc ăn lại cũng nguy hiểm, cần bác sĩ theo dõi. Không ăn bù, không ăn tiệc ngay.</div>
+     <div class="card-grid">
+      <div class="status-card" data-status="warning"><div class="kpi-label">Ngày ra đầu tiên</div><p>1 chén canh cá nấu kỹ, ăn ấm: cá phi lê 200 g, rau xắt nhỏ 100 g, chút gừng.</p></div>
+      <div class="status-card" data-status="warning"><div class="kpi-label">Ngày ra thứ hai</div><p>Canh tôm bí xanh (tôm 200 g, bí 150 g) và 1 ly sữa đậu nành không đường. Ăn chay thay bằng đậu hũ, nấm. Sau đó sang Plan 2.</p></div>
+      <div class="status-card" data-status="info"><div class="kpi-label">Buổi sáng</div><p>Đi vệ sinh xong thì cân, chụp hình gửi nhóm, ghi mã học viên, ngày thứ mấy và ngày tháng.</p></div>
+      <div class="status-card" data-status="ok"><div class="kpi-label">Trước 19h (giờ VN)</div><p>Gửi đủ hình cân và nhật ký ăn uống. Thiếu thì mất điểm ngày đó.</p></div>
+     </div>
+    </section>
+    <footer class="source-footer">
+     <p style="margin:0 0 8px"><strong>Nguồn:</strong> buổi học Đồng Hồ Cát K45 tối 19/12/2026 của Master Coach Tuấn Lê (2 bản ghi âm và slide), và file thực đơn của chương trình (bản 17/08/2025). Trình bày dựa trên bản cẩm nang tạo bằng NotebookLM.</p>
+     <p style="margin:0 0 8px">Cảnh báo an toàn và ghi chú về Plan 3, Plan Đồng Hồ Cát do người tổng hợp bổ sung, không phải lời Coach. Số liệu trong bài giảng chưa được kiểm chứng y khoa. Ảnh chỉ để minh hoạ.</p>
+     <p style="margin:0">Tổ 04 – Biệt đội Eo Thon Dáng Ngon tổng hợp.</p>
+    </footer>
+   </main>
+  </div>
+  <script>
+    /* ============================================================
+       DATA: CHAPTER 1 — DIGESTIVE ORGAN & SCENARIO SIMULATOR
+       ============================================================ */
+    var currentScenario = 'sugar';
+    var currentOrgan = 1;
+
+    var scenarioMeta = {
+      sugar: {
+        speed: `Rất nhanh (5–45 phút)`,
+        speedStatus: `alert`,
+        insulin: `Tăng vọt — Cấm Gan đốt mỡ`,
+        impact: `Tế bào nhanh chóng quá tải đường, dẫn tới kháng insulin, glycation (già hóa da/mạch máu), và gan biến đường thừa thành mỡ máu (Triglyceride).`
+      },
+      balanced: {
+        speed: `Chậm & Ổn định (nhiều giờ)`,
+        speedStatus: `ok`,
+        insulin: `Ở mức thấp, êm dịu`,
+        impact: `Đạm ưu tiên sửa chữa mô, chất béo đi đường bạch huyết 8–12h không vọt đường huyết, chất xơ nuôi lợi khuẩn ruột.`
+      },
+      fast: {
+        speed: `0 g nạp mới (Kho 1–2 cạn dần)`,
+        speedStatus: `info`,
+        insulin: `Hạ xuống mức đáy — Mở khóa Kho 3`,
+        impact: `Glucagon và Ketone tăng lên; gan kích hoạt Tự thực bào (Autophagy) dọn dẹp mỡ nội tạng và tế bào hư hại.`
+      }
+    };
+
+    var organData = {
+      1: {
+        kicker: `Trạm 01 · Miệng & Nhai`,
+        sugar: {
+          chip: `Bỏ qua bước nhai`,
+          status: `alert`,
+          title: `Nước ngọt, nước ép & ăn nhanh làm mất hoàn toàn men Amylase`,
+          body: `Khi uống nước trái cây ép, sinh tố hoặc nuốt vội, tuyến nước bọt không kịp tiết men Amylase (tiêu hóa tinh bột/đường) và không gửi tín hiệu báo xuống dạ dày chuẩn bị axit. Thực phẩm không được nghiền nát để tăng tiết diện.`,
+          extra: `Hệ quả: Nước ép trái cây lỏng đi thẳng xuống ruột non gần như ngay lập tức; chỉ 5 phút sau đo máu ở đầu ngón tay đã thấy đường huyết tăng.`
+        },
+        balanced: {
+          chip: `Kích hoạt tiêu hóa chuẩn`,
+          status: `ok`,
+          title: `Nhai kỹ tăng tiết diện bề mặt và đánh thức dạ dày`,
+          body: `Nhai kỹ nghiền nhỏ chất xơ, đạm và tinh bột chậm, trộn đều men Amylase trong nước bọt. Tín hiệu nhai đồng thời báo xuống dạ dày bắt đầu sản xuất axit HCl chuẩn bị đón thức ăn.`,
+          extra: `Mẹo giữ cân: Ăn trái cây nguyên trái thay vì ép hay xay sinh tố để buộc cơ thể phải nhai và giữ lại chất xơ.`
+        },
+        fast: {
+          chip: `Nghỉ ngơi hoàn toàn`,
+          status: `info`,
+          title: `Chỉ uống nước lọc và nước muối biển (không nhai thức ăn)`,
+          body: `Khi không có thao tác nhai thức ăn đặc, tuyến tiêu hóa trên nghỉ ngơi. Nếu chọn Plan Đồng Hồ Cát, bạn chỉ nhai kỹ 1–2 quả trứng gà luộc chấm muối biển trong ngày.`,
+          extra: `Lưu ý: Một số người cảm thấy tiết nước bọt nhiều hơn trong những ngày đầu nhịn ăn — đó là phản ứng điều tiết tự nhiên.`
+        }
+      },
+      2: {
+        kicker: `Trạm 02 · Dạ dày (Bao tử)`,
+        sugar: {
+          chip: `Nguy cơ trào ngược`,
+          status: `warning`,
+          title: `Ăn quá nhiều & nuốt vội gây thiếu axit HCl (pH không xuống được 0,8–2,0)`,
+          body: `Bình thường bụng trống pH khoảng 2,0–3,0; khi ăn cần đẩy pH xuống 0,8–1,0 để phân giải thức ăn. Vì ăn quá nhanh và nhiều, tế bào thành tiết không kịp HCl, dạ dày không cho thức ăn sống xuống ruột mà đẩy trào ngược lên thực quản gây bỏng rát.`,
+          extra: `Trái cây, nước ngọt xuống dạ dày sẽ lướt qua rất nhanh trong khi thịt đạm bị kẹt lại vì thiếu HCl kích hoạt men Pepsin.`
+        },
+        balanced: {
+          chip: `Đủ axit HCl & Pepsin`,
+          status: `ok`,
+          title: `Giữ pH chuẩn 0,8–2,0 phân giải trọn vẹn đạm & collagen`,
+          body: `Lượng thức ăn vừa phải theo Menu giúp dạ dày đủ HCl để kích hoạt Pepsin tách nhỏ đạm (thịt, cá, trứng) và hấp thu khoáng chất, vitamin đi kèm. Sau 2–3 giờ thức ăn được đưa xuống ruột non êm ái.`,
+          extra: `Gân sụn thịt tự nhiên chứa collagen thật tốt hơn hẳn thực phẩm chức năng collagen miễn là bạn nhai kỹ và đủ HCl.`
+        },
+        fast: {
+          chip: `Ghrelin co bóp báo đói`,
+          status: `info`,
+          title: `Dạ dày trống ở pH 2,0–3,0; tiếng kêu cồn cào là Ghrelin chứ không phải đau bao tử`,
+          body: `Khi bụng rỗng qua giờ ăn quen thuộc, hormone đói (Ghrelin) kích thích dạ dày co bóp nhẹ khiến nhiều người lầm tưởng bị đau bao tử. Không có thức ăn đọng nên dạ dày được nghỉ ngơi hoàn toàn.`,
+          extra: `Cách xử lý ngay: Uống một ngụm nước lọc hoặc nước muối biển loãng để làm dịu dạ dày.`
+        }
+      },
+      3: {
+        kicker: `Trạm 03 · Gan · Túi mật · Tuyến tụy`,
+        sugar: {
+          chip: `Tụy quá tải tiết Insulin`,
+          status: `alert`,
+          title: `Đường đơn dội xuống tá tràng ép tuyến tụy làm việc kiệt sức`,
+          body: `Ngay khi thực phẩm qua van môn vị (không thể trào ngược nữa), tuyến tụy phải tiết men tiêu hóa (Amylase, Protease, Lipase) kèm khoáng chất kiềm trung hòa axit, đồng thời chuẩn bị tiết ồ ạt Insulin vào máu để cứu nguy đường huyết.`,
+          extra: `Nếu đường Fructose cao (nước ngọt, trái cây ép), gan bị quá tải vì chỉ mình gan chuyển hóa được fructose.`
+        },
+        balanced: {
+          chip: `Phối hợp nhịp nhàng`,
+          status: `ok`,
+          title: `Gan tiết 0,7–0,8 L mật/ngày · Túi mật bóp đều xử lý chất béo tốt`,
+          body: `Khi có chất béo lành mạnh xuống ruột non, túi mật co bóp tống dịch mật dự trữ kết hợp cùng mật từ gan để nhũ hóa chất béo. Tuyến tụy tiết men vừa đủ và khoáng kiềm đưa pH ruột non về mức an toàn.`,
+          extra: `Lưu ý về sỏi mật: Đau khi ăn béo là do sỏi cọ khi túi mật bóp; giải pháp đúng là xử lý sỏi chứ không phải cắt bỏ chất béo thiết yếu.`
+        },
+        fast: {
+          chip: `Chuyển sang vai trò đốt kho`,
+          status: `info`,
+          title: `Tụy giảm Insulin về đáy · Gan chuyển từ tích trữ sang phân giải`,
+          body: `Không có đường mới đổ xuống, tuyến tụy được nghỉ ngơi hoàn toàn (rất tốt cho người tiền tiểu đường). Gan nhận lệnh từ tuyến yên bắt đầu rút Glycogen và chuẩn bị mở Kho 3.`,
+          extra: `Nếu đi Plan Đồng Hồ Cát, 1–2 lòng đỏ trứng vẫn kích thích túi mật co bóp nhẹ nhàng mỗi ngày.`
+        }
+      },
+      4: {
+        kicker: `Trạm 04 · Ruột non (6 m) & Thành ruột`,
+        sugar: {
+          chip: `Hấp thu tức thì ở đoạn đầu`,
+          status: `alert`,
+          title: `Đoạn đầu ruột non hút sạch đường trong 1–1,5 giờ`,
+          body: `Đường lỏng, cơm mềm, bún phở, bánh mì… được hấp thu ào ạt ngay vài tấc đầu tiên của ruột non. Chế độ ăn nhiều đường tinh chế và dầu công nghiệp lâu ngày còn làm hỏng màng lọc mỏng của thành ruột (hội chứng Leaky Gut).`,
+          extra: `Tại Mỹ có khoảng 88% người gặp tình trạng Leaky Gut — khiến tạp chất chưa tiêu hóa lọt thẳng vào máu gây viêm toàn thân.`
+        },
+        balanced: {
+          chip: `Hấp thu chậm & nuôi lợi khuẩn`,
+          status: `ok`,
+          title: `Tinh bột chậm & chất xơ bảo vệ lớp màng lọc 6 mét ruột non`,
+          body: `Chất xơ giữ đường thấm từ từ qua thành ruột, đạm đi sâu xuống các đoạn sau mới tách thành amino acid. Phần chất xơ còn lại làm thức ăn nuôi hệ vi sinh vật có lợi (Microbiome) giúp lành đường ruột.`,
+          extra: `Cấu trúc Polysaccharide (Amylose) trong hạt, củ còn vỏ giúp đường huyết đi ngang, không dựng đứng.`
+        },
+        fast: {
+          chip: `Phục hồi niêm mạc ruột`,
+          status: `info`,
+          title: `Không còn rác thực phẩm — Thành ruột có cơ hội tự sửa chữa`,
+          body: `Khi ngừng nạp thức ăn liên tục, lớp tế bào mỏng của thành ruột non không còn bị kích ứng hay căng giãn bởi thức ăn chưa tiêu. Tế bào gốc đường ruột bắt đầu sửa chữa các lỗ hở Leaky Gut.`,
+          extra: `Hệ lợi khuẩn đường ruột cũng được thanh lọc và cân bằng lại trong quá trình fasting.`
+        }
+      },
+      5: {
+        kicker: `Trạm 05 · Tĩnh mạch cửa (Portal Vein) → Gan`,
+        sugar: {
+          chip: `Quá tải Gan & Mỡ gan`,
+          status: `alert`,
+          title: `400 ml máu/phút đổ dồn Glucose và Fructose về Gan`,
+          body: `Mọi đường, đạm từ ruột non đều đổ vào Tĩnh mạch cửa (Portal Vein) về Gan trước khi ra Tim. Gan không cần chế biến Glucose mà đẩy thẳng vào máu; còn Fructose dư thừa không cơ quan nào xài được nên bị Gan biến thẳng thành Mỡ gan.`,
+          extra: `Khi tế bào đã từ chối nhận đường, Gan buộc phải đóng gói đường thừa thành Mỡ máu (Triglyceride) để giữ bạn khỏi ngộ độc đường.`
+        },
+        balanced: {
+          chip: `Phân bổ 2 dòng tách biệt`,
+          status: `ok`,
+          title: `Đạm đi sửa nhà · Chất béo đi vòng qua hệ bạch huyết`,
+          body: `Amino acid về gan được ưu tiên đi xây dựng, sửa chữa cơ thể. Trong khi đó, chất béo tốt không dội qua Tĩnh mạch cửa mà đi lòng vòng qua hệ bạch huyết mất 8–12+ tiếng mới tới tim nên hoàn toàn êm dịu.`,
+          extra: `Đạm chỉ biến thành đường khi bạn ăn quá dư (như lạm dụng protein shake 200–300 g/ngày), gây thêm độc tố Amoniac cho thận.`
+        },
+        fast: {
+          chip: `Gan làm “nhà máy tái chế”`,
+          status: `info`,
+          title: `Gan thu gom tế bào hỏng qua đường máu để bẻ gãy thành năng lượng`,
+          body: `Khi tĩnh mạch cửa không còn thức ăn mới, 400 ml máu/phút từ tim bơm qua gan mang theo tế bào lỗi, mỡ thừa, mảng bám mạch máu. Gan phá vỡ chúng thành amino acid sạch và Ketone bơm ngược lại nuôi cơ thể.`,
+          extra: `Quá trình này giúp làm sạch mỡ gan và giảm chỉ số mỡ máu cực nhanh.`
+        }
+      },
+      6: {
+        kicker: `Trạm 06 · Máu · Insulin · Tế bào`,
+        sugar: {
+          chip: `Khóa mỡ & Kháng Insulin`,
+          status: `alert`,
+          title: `Insulin gõ cửa tế bào quá tải và ra lệnh: “Cấm đốt mỡ!”`,
+          body: `Để đường huyết không vọt lên ngưỡng nguy hiểm (300–500 mg/dL), tuyến tụy bơm Insulin ép đường vào tế bào và đồng thời khóa chặt lệnh đốt mỡ tại Gan. Đường thừa bám vào protein (Glycation) phá hủy da, hồng cầu (HbA1c) và thành mạch.`,
+          extra: `Sau 20–30 năm bị ép, tế bào đề kháng Insulin — bạn rơi vào trạng thái uể oải sau ăn (“trạng thái con trăn ăn no”).`
+        },
+        balanced: {
+          chip: `Đường huyết 70–90 mg/dL`,
+          status: `ok`,
+          title: `Tế bào nhận đủ dưỡng chất mà không bị ngập đường`,
+          body: `Mức đường trong toàn bộ 5 lít máu giữ ổn định quanh 3–5 g (70–90 mg/dL). Bạn ăn xong thấy tỉnh táo, sẵn sàng vận động nhẹ thay vì buồn ngủ rũ rượi.`,
+          extra: `Cholesterol trong máu giữ được cấu trúc nguyên vẹn, không bị đường oxy hóa bám vào thành mạch.`
+        },
+        fast: {
+          chip: `Ketone & Stem Cell`,
+          status: `info`,
+          title: `Insulin chạm đáy · Glucagon & Ketone nuôi não minh mẫn`,
+          body: `Không còn rào cản Insulin, tế bào nhận Ketone sạch sẽ hơn Glucose, giảm hẳn stress oxy hóa và viêm mạn tính. Tế bào gốc mới được sinh ra thay thế cho lớp tế bào yếu vừa bị đào thải.`,
+          extra: `Kết quả: Người nhẹ nhõm, giảm mỡ vùng eo, nách, vai, lưng, mặt và giảm sưng đau khớp.`
+        }
+      }
+    };
+
+    function renderDigestPanel() {
+      var meta = scenarioMeta[currentScenario];
+      var data = organData[currentOrgan][currentScenario];
+      var orgBase = organData[currentOrgan];
+
+      var elKicker = document.getElementById('organ-detail-kicker');
+      var elChip = document.getElementById('organ-detail-chip');
+      var elTitle = document.getElementById('organ-detail-title');
+      var elBody = document.getElementById('organ-detail-body');
+      var elExtra = document.getElementById('organ-detail-extra');
+      var elCard = document.getElementById('organ-detail-card');
+
+      if (elKicker) elKicker.textContent = orgBase.kicker;
+      if (elChip) {
+        elChip.textContent = data.chip;
+        elChip.setAttribute('data-status', data.status);
+      }
+      if (elCard) elCard.setAttribute('data-status', data.status);
+      if (elTitle) elTitle.textContent = data.title;
+      if (elBody) elBody.textContent = data.body;
+      if (elExtra) elExtra.textContent = data.extra;
+
+      var elSpeed = document.getElementById('scen-metric-speed');
+      var elIns = document.getElementById('scen-metric-insulin');
+      var elImp = document.getElementById('scen-metric-impact');
+      if (elSpeed) {
+        elSpeed.textContent = meta.speed;
+        elSpeed.style.color = meta.speedStatus === 'alert' ? 'var(--error)' : (meta.speedStatus === 'ok' ? 'var(--tertiary)' : 'var(--primary)');
+      }
+      if (elIns) {
+        elIns.textContent = meta.insulin;
+        elIns.style.color = meta.speedStatus === 'alert' ? 'var(--error)' : (meta.speedStatus === 'ok' ? 'var(--tertiary)' : 'var(--primary)');
+      }
+      if (elImp) elImp.textContent = meta.impact;
+    }
+
+    function setDigestScenario(scen) {
+      currentScenario = scen;
+      var ids = ['sugar', 'balanced', 'fast'];
+      for (var i = 0; i < ids.length; i++) {
+        var btn = document.getElementById('scen-' + ids[i]);
+        if (btn) btn.setAttribute('aria-pressed', ids[i] === scen ? 'true' : 'false');
+      }
+      renderDigestPanel();
+    }
+
+    function selectOrgan(num) {
+      currentOrgan = num;
+      for (var i = 1; i <= 6; i++) {
+        var node = document.getElementById('org-' + i);
+        if (node) node.setAttribute('aria-selected', i === num ? 'true' : 'false');
+      }
+      renderDigestPanel();
+    }
+
+    /* ============================================================
+       DATA: CHAPTER 2 — 3 ENERGY RESERVOIRS & 96H TIMELINE
+       ============================================================ */
+    var metabolicChartInstance = null;
+
+    function getTimelineSnapshot(hour) {
+      var h = Math.max(0, Math.min(96, Number(hour) || 0));
+
+      // Compute reservoir levels
+      var res1Pct = h <= 4 ? Math.max(18, 95 - h * 18) : (h <= 12 ? 15 : 10);
+      var res1Text = h <= 4 ? `~10–15 g (đang cao sau ăn)` : `3–5 g (duy trì ổn định 70–90 mg/dL)`;
+
+      var res2Pct = 100;
+      if (h > 4 && h <= 36) {
+        res2Pct = Math.max(0, Math.round(100 - ((h - 4) / 32) * 100));
+      } else if (h > 36) {
+        res2Pct = 0;
+      }
+      var gramsLeft = Math.round((res2Pct / 100) * 700);
+      var kcalLeft = Math.round((res2Pct / 100) * 2800);
+      var res2Text = gramsLeft + ` g (~` + kcalLeft.toLocaleString('vi-VN') + ` kcal)`;
+
+      var res3Pct = 4;
+      if (h >= 18 && h < 36) {
+        res3Pct = Math.round(4 + ((h - 18) / 18) * 36);
+      } else if (h >= 36) {
+        res3Pct = Math.min(100, Math.round(40 + ((h - 36) / 60) * 60));
+      }
+      var res3Text = h < 18 ? `Đang bị khóa (0–5%)` : (h < 36 ? `Đang khởi động (` + res3Pct + `%)` : `Kích hoạt mạnh (` + res3Pct + `%)`);
+
+      var phase, chipText, chipStatus, headline, desc, hormone, fuel;
+      if (h < 6) {
+        phase = `Giờ thứ ` + h + ` · Pha tiêu hóa & tích trữ`;
+        chipText = `Insulin chiếm ưu thế`;
+        chipStatus = `info`;
+        headline = `Cơ thể xử lý đường từ bữa ăn và lấp đầy Kho 2`;
+        desc = `Đường huyết từ ruột non vừa vào máu. Insulin tăng để đẩy đường vào tế bào và đổ đầy kho dự trữ tạm Glycogen (~700 g) tại gan và cơ. Kho mỡ thừa chưa được đụng tới.`;
+        hormone = `Insulin cao`;
+        fuel = `Glucose từ thức ăn`;
+      } else if (h < 18) {
+        phase = `Giờ thứ ` + h + ` · Ngày 1 (Bỏ bữa sáng / trưa)`;
+        chipText = `Đốt Kho 2 (Glycogen)`;
+        chipStatus = `info`;
+        headline = `Ghrelin báo đói theo giờ cũ · Gan bắt đầu rút “tủ lạnh” Glycogen`;
+        desc = `Sau một đêm ngủ, đường huyết hạ thấp. Đến 7h sáng và 12h trưa, Ghrelin tiết ra nhắc bạn ăn, nhưng nếu uống nước và tiếp tục nhịn, tuyến yên ra lệnh gan rút Glycogen (~120–130 g mỗi 500 kcal + 20 g tiêu hao để đốt).`;
+        hormone = `Ghrelin tăng theo cữ · Insulin hạ`;
+        fuel = `Glycogen (~2.800 kcal)`;
+      } else if (h < 34) {
+        phase = `Giờ thứ ` + h + ` · Đêm Ngày 1 (Ngủ bụng đói)`;
+        chipText = `Thử thách tâm lý đầu tiên`;
+        chipStatus = `warning`;
+        headline = `Epinephrine & Cortisol tăng khiến trằn trọc — Kho 2 sắp chạm đáy`;
+        desc = `Tới tối Ngày 1 bạn đã đốt >1.000 kcal (~250–300 g). Lúc đi ngủ bụng đói, tuyến thượng thận tiết Epinephrine & Cortisol kêu gọi nạp năng lượng, gây cảm giác khó ngủ. Kho 2 đã vơi ~500 g và tuyến yên chuẩn bị mở Kho 3.`;
+        hormone = `Cortisol & Epinephrine tăng`;
+        fuel = `Glycogen cạn dần + Mỡ chớm đốt`;
+      } else if (h < 56) {
+        phase = `Giờ thứ ` + h + ` · Ngày 2 (Chuyển giao sang Kho 3)`;
+        chipText = `Mở khóa Tự thực bào`;
+        chipStatus = `ok`;
+        headline = `Kho 2 gần cạn — Gan thu gom mỡ nội tạng & tế bào lỗi về tái chế`;
+        desc = `Sáng Ngày 2 cân giảm rõ (~1 kg) giúp Dopamine tăng vọt tạo động lực, nhưng cảm giác thân thể có thể nặng nhất lúc chuyển kho. Gan gom tế bào ung thư/yếu, khớp hư, mảng bám mạch máu tháo thành amino acid và đốt ~2.000–3.000 kcal (~600–800 g mô thừa thành nước & CO2).`;
+        hormone = `Dopamine · Glucagon tăng`;
+        fuel = `Mỡ thừa + Ketone + Protein lỗi`;
+      } else {
+        phase = `Giờ thứ ` + h + ` · Ngày 3–4+ (Vận hành thuần Ketone)`;
+        chipText = `Hết đói · Tỉnh táo cao độ`;
+        chipStatus = `ok`;
+        headline = `Cơ thể trong suốt, hết hẳn cảm giác đói · Tế bào gốc tái tạo`;
+        desc = `Từ Ngày 3–4 trở đi, cảm giác đói cồn cào biến mất khiến chính bạn cũng bất ngờ. Não sử dụng Ketone êm ái, giảm viêm toàn thân, tế bào gốc (Stem Cell) được kích hoạt mạnh mẽ tại mọi cơ quan. (Nếu đi Plan Đồng Hồ Cát, 1–2 trứng luộc/ngày giúp giai đoạn này rất êm).`;
+        hormone = `Ketone & Stem Cell đỉnh cao`;
+        fuel = `Ketone & Mỡ dự trữ`;
+      }
+
+      return {
+        h: h,
+        res1Pct: res1Pct, res1Text: res1Text,
+        res2Pct: res2Pct, res2Text: res2Text,
+        res3Pct: res3Pct, res3Text: res3Text,
+        phase: phase, chipText: chipText, chipStatus: chipStatus,
+        headline: headline, desc: desc, hormone: hormone, fuel: fuel
+      };
+    }
+
+    function updateTimelineUI(hour) {
+      var snap = getTimelineSnapshot(hour);
+
+      var r1v = document.getElementById('res-1-val');
+      var r1b = document.getElementById('res-1-bar');
+      var r2v = document.getElementById('res-2-val');
+      var r2b = document.getElementById('res-2-bar');
+      var r3v = document.getElementById('res-3-val');
+      var r3b = document.getElementById('res-3-bar');
+
+      if (r1v) r1v.textContent = snap.res1Text;
+      if (r1b) r1b.style.width = snap.res1Pct + '%';
+      if (r2v) r2v.textContent = snap.res2Text;
+      if (r2b) r2b.style.width = snap.res2Pct + '%';
+      if (r3v) r3v.textContent = snap.res3Text;
+      if (r3b) r3b.style.width = snap.res3Pct + '%';
+
+      var card = document.getElementById('timeline-status-card');
+      var lbl = document.getElementById('tl-phase-label');
+      var chip = document.getElementById('tl-hormone-chip');
+      var hd = document.getElementById('tl-headline');
+      var desc = document.getElementById('tl-desc');
+      var hm = document.getElementById('tl-hormone-text');
+      var fl = document.getElementById('tl-fuel-text');
+
+      if (card) card.setAttribute('data-status', snap.chipStatus);
+      if (lbl) lbl.textContent = snap.phase;
+      if (chip) {
+        chip.textContent = snap.chipText;
+        chip.setAttribute('data-status', snap.chipStatus);
+      }
+      if (hd) hd.textContent = snap.headline;
+      if (desc) desc.textContent = snap.desc;
+      if (hm) hm.textContent = snap.hormone;
+      if (fl) fl.textContent = snap.fuel;
+
+      // Update milestone active state
+      var milestones = [0, 12, 17, 26, 40, 72];
+      for (var i = 0; i < milestones.length; i++) {
+        var btn = document.getElementById('ms-' + milestones[i]);
+        if (btn) btn.setAttribute('aria-pressed', snap.h === milestones[i] ? 'true' : 'false');
+      }
+
+      // Highlight vertical marker on Chart if available
+      if (metabolicChartInstance) {
+        var idx = Math.round(snap.h / 6);
+        metabolicChartInstance.data.datasets[2].data = metabolicChartInstance.data.labels.map(function(_, i) {
+          return i === idx ? 100 : null;
+        });
+        metabolicChartInstance.update('none');
+      }
+    }
+
+    function setFastingHour(h) {
+      var slider = document.getElementById('hour-slider');
+      var num = document.getElementById('hour-number');
+      if (slider) slider.value = h;
+      if (num) num.value = h;
+      updateTimelineUI(h);
+    }
+
+    function syncHourFromSlider(val) {
+      var num = document.getElementById('hour-number');
+      if (num) num.value = val;
+      updateTimelineUI(val);
+    }
+
+    function syncHourFromNumber(val) {
+      var clamped = Math.max(0, Math.min(96, Number(val) || 0));
+      var slider = document.getElementById('hour-slider');
+      if (slider) slider.value = clamped;
+      updateTimelineUI(clamped);
+    }
+
+    function initMetabolicChart() {
+      var canvas = document.getElementById('metabolicChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      var styles = getComputedStyle(document.documentElement);
+      var cTeal = styles.getPropertyValue('--data-1').trim();
+      var cGreen = styles.getPropertyValue('--data-2').trim();
+      var cAmber = styles.getPropertyValue('--data-3').trim();
+      var cGrid = styles.getPropertyValue('--outline-variant').trim();
+      var cText = styles.getPropertyValue('--on-surface-variant').trim();
+
+      var hours = [0, 6, 12, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96];
+      var labels = hours.map(function(h) { return h + 'h'; });
+      var glycogenSeries = hours.map(function(h) {
+        if (h <= 4) return 100;
+        if (h >= 36) return 0;
+        return Math.round(100 - ((h - 4) / 32) * 100);
+      });
+      var autophagySeries = hours.map(function(h) {
+        if (h < 18) return 4;
+        if (h < 36) return Math.round(4 + ((h - 18) / 18) * 36);
+        return Math.min(100, Math.round(40 + ((h - 36) / 60) * 60));
+      });
+      var markerSeries = hours.map(function(_, i) { return i === 0 ? 100 : null; });
+
+      metabolicChartInstance = new Chart(canvas, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `Kho 2 · Glycogen còn lại (%)`,
+              data: glycogenSeries,
+              borderColor: cTeal,
+              backgroundColor: cTeal,
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 2
+            },
+            {
+              label: `Kho 3 · Ketone & Tự thực bào (%)`,
+              data: autophagySeries,
+              borderColor: cGreen,
+              backgroundColor: cGreen,
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 2
+            },
+            {
+              label: `Mốc giờ đang chọn`,
+              data: markerSeries,
+              borderColor: cAmber,
+              backgroundColor: cAmber,
+              pointRadius: 7,
+              pointHoverRadius: 8,
+              showLine: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: { color: cText, usePointStyle: true, boxWidth: 8 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  if (ctx.datasetIndex === 2) return `Mốc đang xem: ` + ctx.label;
+                  return ctx.dataset.label + `: ` + ctx.parsed.y + `%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cText }
+            },
+            y: {
+              min: 0,
+              max: 105,
+              border: { display: false },
+              grid: { color: cGrid },
+              ticks: {
+                color: cText,
+                callback: function(v) { return v <= 100 ? v + '%' : ''; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       DATA: CHAPTER 3 — BMI TOOL & SALT MIXING
+       ============================================================ */
+    function updateBmiTool() {
+      var hEl = document.getElementById('bmi-height');
+      var wEl = document.getElementById('bmi-weight');
+      var mEl = document.getElementById('bmi-medical');
+
+      var hCm = hEl ? Math.max(120, Math.min(220, Number(hEl.value) || 160)) : 160;
+      var wKg = wEl ? Math.max(30, Math.min(250, Number(wEl.value) || 60)) : 60;
+      var med = mEl ? mEl.value : 'normal';
+
+      var hM = hCm / 100;
+      var bmi = wKg / (hM * hM);
+      var minKg = 18.5 * hM * hM;
+      var maxKg = 19.5 * hM * hM;
+
+      var elVal = document.getElementById('bmi-val');
+      var elTarget = document.getElementById('bmi-target-kg');
+      var elChip = document.getElementById('bmi-status-chip');
+      var elAdvice = document.getElementById('bmi-advice');
+      var elCard = document.getElementById('bmi-result-card');
+
+      if (elVal) elVal.textContent = bmi.toFixed(1).replace('.', ',');
+      if (elTarget) elTarget.textContent = `Mục tiêu chuẩn (BMI 18,5–19,5): ` + minKg.toFixed(1).replace('.', ',') + ` – ` + maxKg.toFixed(1).replace('.', ',') + ` kg`;
+
+      if (med === 'anemia') {
+        if (elChip) { elChip.textContent = `Cần tham vấn bác sĩ`; elChip.setAttribute('data-status', 'alert'); }
+        if (elCard) elCard.setAttribute('data-status', 'alert');
+        if (elAdvice) elAdvice.textContent = `Khi đang thiếu máu, thiếu sắt hoặc có chỉ định y khoa, chương trình khuyến cáo hỏi trực tiếp bác sĩ điều trị xem có phù hợp tiếp tục fasting hay không trước khi chọn Plan.`;
+        return;
+      }
+
+      if (bmi > 23) {
+        var excess = (wKg - maxKg).toFixed(1).replace('.', ',');
+        if (elChip) { elChip.textContent = `Cần giảm ~` + excess + ` kg`; elChip.setAttribute('data-status', 'warning'); }
+        if (elCard) elCard.setAttribute('data-status', 'warning');
+        if (elAdvice) elAdvice.textContent = `Bạn đang thừa cân. Người mới nên bắt đầu từ Plan 1, quen rồi mới cân nhắc Plan 2. Plan 3 và Plan Đồng Hồ Cát cần bác sĩ theo dõi.`;
+      } else if (bmi > 19.5) {
+        var excessLow = (wKg - maxKg).toFixed(1).replace('.', ',');
+        if (elChip) { elChip.textContent = `Sát đích (dư ~` + excessLow + ` kg)`; elChip.setAttribute('data-status', 'info'); }
+        if (elCard) elCard.setAttribute('data-status', 'info');
+        if (elAdvice) elAdvice.textContent = `Bạn đã gần vùng chuẩn 18,5–19,5. Có thể chọn Plan 2 (ăn 1 bữa đúng Menu, giảm 4–8 kg) hoặc Plan 1 (1,5 cữ đúng Menu, giảm ~3 kg) để về đích nhẹ nhàng.`;
+      } else if (bmi >= 18.5) {
+        if (elChip) { elChip.textContent = `Trong vùng chuẩn (18,5–19,5)`; elChip.setAttribute('data-status', 'ok'); }
+        if (elCard) elCard.setAttribute('data-status', 'ok');
+        if (elAdvice) elAdvice.textContent = `Chúc mừng, bạn đã chạm vùng BMI lý tưởng của chương trình! Không đi Plan 3 nữa — hãy chuyển sang Plan 1 hoặc áp dụng kiến thức dinh dưỡng Phần 5 để giữ cân và sống thọ.`;
+      } else {
+        if (elChip) { elChip.textContent = `Dưới chuẩn 18,5`; elChip.setAttribute('data-status', 'alert'); }
+        if (elCard) elCard.setAttribute('data-status', 'alert');
+        if (elAdvice) elAdvice.textContent = `Bạn đang dưới ngưỡng 18,5 (không thừa cân). Tuyệt đối không thực hiện Plan 3; hãy tập trung ăn đủ đạm, chất béo tốt và tinh bột chậm theo Phần 5.`;
+      }
+    }
+
+    function updateSaltMix() {
+      var sel = document.getElementById('water-target-select');
+      var total = sel ? Number(sel.value) : 2.5;
+      var extra = (total - 1.0).toFixed(1).replace('.', ',');
+      var totalStr = total.toFixed(1).replace('.', ',');
+      var el = document.getElementById('salt-extra-water');
+      if (el) {
+        el.innerHTML = `Ngoài <strong>1,0 lít nước muối lợ</strong>, uống thêm <strong>` + extra + ` lít nước lọc thường</strong> để đạt tổng <strong>` + totalStr + ` lít/ngày</strong>.`;
+      }
+    }
+
+    /* ============================================================
+       DATA: CHAPTER 4 — SYMPTOM DECODER
+       ============================================================ */
+    var symptomList = [
+      {
+        title: `Đói cồn cào hay đau bao tử?`,
+        chip: `Theo dõi kỹ`,
+        status: `info`,
+        body: `Cảm giác xót, cồn cào trong bụng thực chất là hormone đói Ghrelin (chương trình gọi vui là tiếng báo của bao tử) kích thích co bóp theo giờ ăn quen thuộc thường không phải vết loét. Nhưng đau rát hoặc đau kéo dài thì không nên coi là bình thường.`,
+        action: `Cách xử lý: Uống nước, chờ 15–30 phút. Đau rát hoặc đau nhiều thì ăn lại và đi khám.`
+      },
+      {
+        title: `Đói lả, bủn rủn, mệt mỏi, uể oải`,
+        chip: `Dấu hiệu chuyển kho bình thường`,
+        status: `warning`,
+        body: `Thường xuất hiện trong 1–2 ngày đầu tiên khi Kho 1 & Kho 2 đang cạn dần nhưng cơ thể chưa kịp mở hoàn toàn nhà máy đốt mỡ Kho 3. Đừng cố chịu nếu triệu chứng nặng lên.`,
+        action: `Cách xử lý: Nghỉ ngơi, báo tổ trưởng. Choáng, run nhiều, tim đập lạ: dừng, ăn lại và đi khám.`
+      },
+      {
+        title: `Khó ngủ, trằn trọc ban đêm (đặc biệt Đêm 1)`,
+        chip: `Do Cortisol & Epinephrine`,
+        status: `warning`,
+        body: `Khi đi ngủ với chiếc bụng đói, tuyến thượng thận tiết Epinephrine và Cortisol cao hơn bình thường để thúc giục tiềm thức đi tìm đồ ăn. Đây là rào cản tâm lý lớn nhất của ngày đầu.`,
+        action: `Cách xử lý: Nghỉ ngơi, nhắn tổ trưởng. Mất ngủ kéo dài thì ngưng và ăn lại.`
+      },
+      {
+        title: `Nhức đầu nhẹ hoặc buồn ngủ`,
+        chip: `Thích nghi nhiên liệu mới`,
+        status: `info`,
+        body: `Não bộ đang chuyển từ thói quen đốt đường Glucose sang làm quen với Ketone tinh khiết, đồng thời cơ thể mất bớt nước và khoáng chất tích tụ cùng Glycogen.`,
+        action: `Cách xử lý: Uống đủ nước, nghỉ ngơi. Đau đầu nhiều hoặc kèm choáng thì dừng và đi khám.`
+      },
+      {
+        title: `Không đi đại tiện được`,
+        chip: `Do ruột trống, không phải táo bón bệnh`,
+        status: `ok`,
+        body: `Thực tế rất đơn giản: khi bạn không ăn gì (hoặc chỉ ăn 1–2 quả trứng được hấp thu gần như hoàn toàn) thì không có bã thức ăn trong đường ruột để tạo thành phân.`,
+        action: `Cách xử lý: Ghi lại và theo dõi. Đau bụng hoặc kéo dài thì đi khám.`
+      },
+      {
+        title: `Chậm kinh hoặc nhanh kinh nhẹ`,
+        chip: `Điều chỉnh nội tiết ngắn hạn`,
+        status: `info`,
+        body: `Quá trình đốt mỡ thừa và thay đổi insulin/hormone mạnh mẽ trong thời gian ngắn có thể làm chu kỳ kinh nguyệt dịch chuyển sớm hoặc muộn tạm thời ở một số phụ nữ.`,
+        action: `Cách xử lý: Theo dõi. Kéo dài bất thường thì đi khám.`
+      },
+      {
+        title: `Nổi mẩn ngứa nhẹ hoặc tiết nhiều nước bọt`,
+        chip: `Phản ứng thải lọc ngắn hạn`,
+        status: `info`,
+        body: `Nước bọt tiết nhiều là phản xạ chờ ăn tự nhiên của hệ tiêu hóa; một số người có thể nổi mẩn ngứa ngắn hạn khi cơ thể tăng cường chuyển hóa và dọn dẹp qua Tự thực bào.`,
+        action: `Cách xử lý: Giữ da sạch thoáng. Mẩn lan rộng, sưng hoặc khó thở thì đi khám ngay.`
+      }
+    ];
+
+    function selectSymptom(idx) {
+      var item = symptomList[idx];
+      if (!item) return;
+      for (var i = 0; i < symptomList.length; i++) {
+        var btn = document.getElementById('sym-' + i);
+        if (btn) btn.setAttribute('aria-pressed', i === idx ? 'true' : 'false');
+      }
+      var card = document.getElementById('symptom-card');
+      var title = document.getElementById('sym-title');
+      var chip = document.getElementById('sym-chip');
+      var body = document.getElementById('sym-body');
+      var action = document.getElementById('sym-action');
+
+      if (card) card.setAttribute('data-status', item.status);
+      if (chip) {
+        chip.textContent = item.chip;
+        chip.setAttribute('data-status', item.status);
+      }
+      if (title) title.textContent = item.title;
+      if (body) body.textContent = item.body;
+      if (action) action.textContent = item.action;
+    }
+
+    /* ============================================================
+       DATA: CHAPTER 5 — NUTRITION & LONGEVITY EXPLORER
+       ============================================================ */
+    var foodItems = [
+      {
+        cat: `fruit`,
+        kind: `ok`,
+        badge: `Trái cây ưu tiên #1`,
+        title: `Bơ, Kiwi, Chuối, Gấc, Dâu (Blueberry / Blackberry)`,
+        desc: `Nhóm đứng đầu danh sách nhờ giàu vitamin, khoáng chất, polyphenol chống oxy hóa và ít đường. Trái gấc Việt Nam và các loại dâu sẫm màu rất giàu hoạt chất bảo vệ tế bào.`
+      },
+      {
+        cat: `fruit`,
+        kind: `ok`,
+        badge: `Đặc trị Gút & Chống viêm`,
+        title: `Cherry & Quả Lựu`,
+        desc: `Cả lựu và cherry đều cực tốt. Người bị bệnh Gút hãy ăn cherry đều đặn kết hợp bỏ đường — bệnh gút giảm cực nhanh mà không cần phải kiêng đạm theo lời khuyên cũ.`
+      },
+      {
+        cat: `fruit`,
+        kind: `info`,
+        badge: `Trái cây tốt kèm chất xơ`,
+        title: `Lê, Đào, Mận, Ổi, Roi (trái voi), Bưởi`,
+        desc: `Nên ăn nguyên trái, nhai kỹ để giữ trọn chất xơ nuôi lợi khuẩn đường ruột (Microbiome). Ăn cả múi cam/bưởi giúp no nhanh, không thể ăn quá lượng đường cho phép.`
+      },
+      {
+        cat: `protein`,
+        kind: `ok`,
+        badge: `Đạm chuẩn nhất`,
+        title: `Trứng gà thả vườn (Pasture-raised), Thịt đỏ, Hải sản`,
+        desc: `Lòng đỏ trứng gà nuôi thả tự nhiên rất giàu Omega-3. Thịt đỏ tốt hơn thịt trắng; gân sụn chứa collagen tự nhiên vượt trội hơn thực phẩm chức năng. Ăn thực phẩm tự nhiên cơ thể có cơ chế “ngán” tự động báo đủ đạm.`
+      },
+      {
+        cat: `protein`,
+        kind: `info`,
+        badge: `Đạm thực vật`,
+        title: `Đậu đỏ, Đậu đen, Đậu thận (Kidney bean) đậm màu`,
+        desc: `Các loại đậu có màu sẫm mang hàm lượng đạm thực vật cao hơn hẳn, phù hợp để bổ sung xen kẽ cùng đạm động vật.`
+      },
+      {
+        cat: `protein`,
+        kind: `watch`,
+        badge: `Cần lưu ý`,
+        title: `Đậu xanh & Bột đạm cô đặc (Protein Shake)`,
+        desc: `Đậu xanh chỉ có ~6–8% đạm, phần lớn là đường/tinh bột (như xôi đậu xanh nước cốt dừa rất dễ tích mỡ). Người thường chỉ cần ~40–50 g đạm/ngày (tập nhiều 100–140 g); uống protein shake dễ vọt 200–300 g sinh độc tố Amoniac hại thận.`
+      },
+      {
+        cat: `fat`,
+        kind: `ok`,
+        badge: `Chất béo tốt #1`,
+        title: `Dầu dừa ép lạnh & Nước cốt dừa (chế biến dưới 100°C)`,
+        desc: `Nghiên cứu mới xác nhận chất béo chuỗi trung bình (MCT) trong dầu dừa/nước cốt dừa ép lạnh (hoặc nấu còn nước không vượt 100°C) còn vượt trội hơn dầu ô-liu cho sức khỏe chuyển hóa.`
+      },
+      {
+        cat: `fat`,
+        kind: `ok`,
+        badge: `Bù Omega-3`,
+        title: `Cá biển đánh bắt tự nhiên, Bò ăn cỏ, Mỡ heo / Mỡ bò`,
+        desc: `Cá biển tự nhiên ăn rong tảo nên cực giàu Omega-3 (khác hẳn cá hồi nuôi trang trại cho ăn cám gia súc). Mỡ heo/bò là chất béo tự nhiên tốt; khi cần chiên áp chảo nhiệt cao nên dùng mỡ heo vì ổn định hơn dầu thực vật.`
+      },
+      {
+        cat: `fat`,
+        kind: `info`,
+        badge: `Dầu hạt phải Ép lạnh`,
+        title: `Dầu Ô-liu, Dầu Bơ, Dầu Mè, Dầu Macca (Cold-Pressed)`,
+        desc: `Bắt buộc chọn loại ép lạnh (Cold-pressed). Dầu hạt tốt nhưng vẫn thiếu hụt Omega-3 so với cá biển tự nhiên hay trứng thả vườn, nên cần kết hợp cả hai.`
+      },
+      {
+        cat: `veg`,
+        kind: `ok`,
+        badge: `Polyphenol cô đặc`,
+        title: `Rau đậm màu & Gia vị (Quế, Hồi, Nghệ, Gừng, Tỏi, Hành)`,
+        desc: `Rau dền, rau lang, củ dền, cà rốt, bí, mướp, bầu, su hào, cà chua, rau mùi (ngò) giàu vi chất. Chính tinh dầu tạo mùi thơm trong quế, hồi, nghệ, gừng, hành, tỏi là Polyphenol cô đặc cực quý.`
+      },
+      {
+        cat: `carb`,
+        kind: `info`,
+        badge: `Tinh bột chậm`,
+        title: `Hạt, Gạo lứt/nâu ít chà, Củ để vỏ, Bánh mì chua (Sourdough)`,
+        desc: `Đây là tinh bột cấu trúc Polysaccharide (Amylose) đi kèm nhiều chất xơ nên thấm vào máu chậm, không dựng đứng đường huyết. Phần tinh bột và dinh dưỡng tốt nhất của khoai tây sạch nằm ở lớp vỏ. Gạo trắng, nếp, lúa mì thực chất là dòng “cỏ” vào máu siêu nhanh.`
+      },
+      {
+        cat: `avoid`,
+        kind: `avoid`,
+        badge: `Cấm tuyệt đối`,
+        title: `Nước ngọt, Nước ép trái cây & Sinh tố`,
+        desc: `Gạch bỏ hoàn toàn nước ngọt khỏi thực đơn. Nước ép và sinh tố làm mất chất xơ, mất men nhai và dội lượng đường khổng lồ vào thẳng ruột non chỉ trong vài phút.`
+      },
+      {
+        cat: `avoid`,
+        kind: `avoid`,
+        badge: `Cấm tuyệt đối`,
+        title: `99,9% Dầu ăn công nghiệp, Dầu chiên lại & Đồ đóng hộp`,
+        desc: `Dầu rẻ tiền chiết xuất bằng hóa chất Hexane và hydro hóa; khi chiên xào nóng 180–300°C biến thành chất độc Trans-fat gây tim mạch, tiểu đường. Tránh đồ đóng hộp và thực phẩm chế biến sẵn.`
+      }
+    ];
+
+    function filterFoods() {
+      var qEl = document.getElementById('food-search');
+      var cEl = document.getElementById('food-category');
+      var grid = document.getElementById('food-grid');
+      var empty = document.getElementById('food-empty');
+
+      if (!grid) return;
+      var query = qEl ? qEl.value.trim().toLowerCase() : '';
+      var cat = cEl ? cEl.value : 'all';
+
+      var filtered = foodItems.filter(function(item) {
+        var matchCat = (cat === 'all') || (item.cat === cat);
+        var hay = (item.title + ' ' + item.desc + ' ' + item.badge).toLowerCase();
+        var matchQ = !query || hay.indexOf(query) !== -1;
+        return matchCat && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        if (empty) empty.style.display = 'block';
+        return;
+      }
+      if (empty) empty.style.display = 'none';
+
+      var html = filtered.map(function(item) {
+        var chipStatus = item.kind === 'avoid' ? 'alert' : (item.kind === 'watch' ? 'warning' : (item.kind === 'info' ? 'info' : 'ok'));
+        return `
+          <article class="food-card" data-kind="` + item.kind + `">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+              <span class="chip" data-status="` + chipStatus + `">` + item.badge + `</span>
+            </div>
+            <h3 class="subhead" style="font-size:1.05rem; margin-top:var(--space-xs);">` + item.title + `</h3>
+            <p style="font-size:0.9375rem; color:var(--on-surface-variant); margin:0;">` + item.desc + `</p>
+          </article>
+        `;
+      }).join('');
+
+      grid.innerHTML = html;
+    }
+
+    /* ============================================================
+       SCROLL REVEAL & INITIALIZATION
+       ============================================================ */
+    function setupScrollReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      var items = document.querySelectorAll('.reveal-item');
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.add('is-hidden');
+      }
+      var obs = new IntersectionObserver(function(entries, observer) {
+        for (var j = 0; j < entries.length; j++) {
+          if (entries[j].isIntersecting) {
+            entries[j].target.classList.remove('is-hidden');
+            observer.unobserve(entries[j].target);
+          }
+        }
+      }, { threshold: 0.08 });
+
+      for (var k = 0; k < items.length; k++) {
+        obs.observe(items[k]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      renderDigestPanel();
+      initMetabolicChart();
+      updateTimelineUI(0);
+      updateBmiTool();
+      updateSaltMix();
+      selectSymptom(0);
+      filterFoods();
+      setupScrollReveal();
+    });
+  </script>
+   <script>
+  (function(){const M={"man":[{"d":1,"1":[["12:30","Sườn heo nướng (không ướp đường)",200,520],["12:30","Nấm nướng",100,35],["12:30","Dưa leo + cà chua",150,30],["18:30","2 quả trứng luộc",120,140],["18:30","Đậu bắp luôc",150,50],["18:30","1 trái ổi",100,68]],"2":[["12:30","Sườn heo nướng (không ướp đường)",200,520],["12:30","Nấm nướng",100,35],["12:30","Dưa leo + cà chua",150,30]]},{"d":2,"1":[["12:30","Bò xào củ hành",150,375],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ hịt bằm",200,100],["18:30","Cánh gà nướng",200,406],["18:30","Nấm nướng",100,35],["18:30","Bầu luộc",150,20]],"2":[["12:30","Bò xào củ hành",150,375],["12:30","Rau xà lách + cà chua",100,33],["12:30","1 Chén canh bí đỏ hịt bằm",200,100]]},{"d":3,"1":[["12:30","Tôm tươi luộc",200,200],["12:30","1 trái khổ qua dồn thịt",150,240],["12:30","Cà tím nướng",100,25],["18:30","Steak (thịt bò)",100,250],["18:30","Măng tây nướng",100,20],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Tôm tươi luộc",200,200],["12:30","1 trái khổ qua dồn thịt",150,240],["12:30","Cà tím nướng",100,25]]},{"d":4,"1":[["12:30","Cá hồi nướng",200,416],["12:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Chén canh măng giò (1 khoanh giò)",200,290],["18:30","2 trái cóc",100,40]],"2":[["12:30","Cá hồi nướng",200,416],["12:30","Salad trái bơ (1/2 trái bơ + rau xà lách)",200,160]]},{"d":5,"1":[["12:30","Chả cá thác lác nấu canh",250,212],["12:30","+ khổ qua",100,35],["12:30","1 trái xoài keo",150,80],["18:30","Đậu hũ non chưn tôm thịt (100g đậu + 50g thịt + 50g tôm)",200,195],["18:30","Rau muống luộc",150,30]],"2":[["12:30","Chả cá thác lác nấu canh",250,213],["12:30","+ khổ qua",100,35],["12:30","1 trái xoài keo",150,80]]},{"d":6,"1":[["12:30","1 nhân bánh bao thịt trứng cút (bỏ vỏ bánh)",150,300],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["18:30","2 trứng vịt lộn",160,290],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","1 nhân bánh bao thịt trứng cút (bỏ vỏ bánh)",150,300],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50]]},{"d":7,"1":[["12:30","Sườn nướng",200,520],["12:30","1 chén canh 100g bí đao + 50 tôm tươi",150,65],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",185,155],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Sườn nướng",200,520],["12:30","1 chén canh 100g bí đao + 50 tôm tươi",150,65]]},{"d":8,"1":[["12:30","Cá hồi nướng",200,416],["12:30","Salad tôm (100g xà lách + 50g tôm)",150,65],["12:30","1 trái ổi",100,68],["18:30","2 quả trứng vịt lộn",160,290],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Cá hồi nướng",200,216],["12:30","Salad tôm (100g xà lách + 50g tôm)",150,65],["12:30","1 trái ổi",100,68]]},{"d":9,"1":[["12:30","Thịt ba chỉ luộc",200,520],["12:30","Rau xà lách + dưa leo + rau thơm các loại",200,30],["18:30","2 trứng luôc",120,140],["18:30","1 trái xoài keo",150,80]],"2":[["12:30","Thịt ba chỉ luộc",200,520],["12:30","Rau xà lách + dưa leo + rau thơm các loại",200,30]]},{"d":10,"1":[["12:30","Gà luộc",250,600],["12:30","Salad bắp cải + rau thơm",200,50],["18:30","Đậu hủ chiên xả 2 miếng",100,250],["18:30","Rau muống luộc",150,45]],"2":[["12:30","Gà luộc",250,600],["12:30","Salad bắp cải + rau thơm",200,50]]},{"d":11,"1":[["12:30","Chả cá chiên",250,400],["12:30","1 chén canh 100g rau + 50g thịt bằm",150,170],["12:30","1 /2 trái chuối",50,50],["18:30","2 quả trứng luộc",120,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","Chả cá chiên",250,400],["12:30","1 chén canh 100g rau + 50g thịt bằm",150,170],["12:30","1 /2 trái chuối",50,50]]},{"d":12,"1":[["12:30","Tôm tươi luộc",250,250],["12:30","100g Nấm nướng + 50g phô mai",150,237],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",185,155],["18:30","2 quả trứng luộc",120,140]],"2":[["12:30","Tôm tươi luộc",250,250],["12:30","100g Nấm nướng + 50g phô mai",150,237]]},{"d":13,"1":[["12:30","200g bò xào+100g ớt chuông",300,576],["12:30","1 chén canh 100g rau tần ô + 50g tôm",150,85],["18:30","Đậu hủ kho",150,100],["18:30","1 trái dưa leo",100,15],["18:30","1 miếng đu đủ",50,21]],"2":[["12:30","200g bò xào+100g ớt chuông",300,576],["12:30","1 chén canh 100g rau tần ô + 50g tôm",150,85]]},{"d":14,"1":[["12:30","Cánh gà nướng",200,406],["12:30","1 trái dưa leo + 1 trái cà chua",150,23],["18:30","2 trứng luôc",120,140],["18:30","Bông cải luộc",100,35],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Cánh gà nướng",200,406],["12:30","1 trái dưa leo + 1 trái cà chua",150,23]]},{"d":15,"1":[["12:30","Sườn nướng",200,520],["12:30","Rau thập cẩm luộc",150,50],["12:30","1 trái ổi",100,68],["18:30","1 chén canh 100g gà + 50g lá vang",150,200],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Sườn nướng",200,520],["12:30","Rau thập cẩm luộc",150,50],["12:30","1 trái ổi",60,35]]},{"d":16,"1":[["12:30","Nghêu hấp xả",300,378],["12:30","1 trứng luộc",60,70],["18:30","1 trái ổi",100,68],["18:30","1 chén canh 100g rau mồng tơi + 50g tôm",150,64]],"2":[["12:30","Nghêu hấp xả",300,378],["12:30","1 trứng luộc",60,70]]},{"d":17,"1":[["12:30","1 chén canh 100g măng tươi + 200g chân giò",300,369],["12:30","1/2 trái bơ",85,140],["18:30","2 trứng luộc",120,140],["18:30","1 miếng đu đủ",50,21]],"2":[["12:30","1 chén canh 100g măng tươi + 200g chân giò",300,369],["12:30","1/2 trái bơ",85,140]]},{"d":18,"1":[["12:30","Bò nướng",200,500],["12:30","Măng tây nướng",100,20],["18:30","200g Bầu xào trứng 1 quả",260,150],["18:30","1 trái ổi",100,68]],"2":[["12:30","Bò nướng",200,500],["12:30","Măng tây nướng",100,20]]},{"d":19,"1":[["12:30","Cá điêu hồng nấu ngót",300,250],["12:30","1 trứng luộc",60,70],["18:30","Chén canh 100g xàlachson + 50g thit nạc bằm",150,90],["18:30","1 trái xoài keo",150,80]],"2":[["12:30","Cá điêu hồng nấu ngót",300,250],["12:30","1 trứng luộc",60,70]]},{"d":20,"1":[["12:30","Cá phile nướng",200,200],["12:30","Đậu bắp luôc",150,35],["12:30","1 miếng đậu hũ kho",70,100],["18:30","1 chén 100g canh cải + 50g tôm",150,65],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Cá phile nướng",200,200],["12:30","Đậu bắp luôc",150,35],["12:30","1 miếng đậu hũ kho",70,100]]},{"d":21,"1":[["12:30","Tôm tươi luộc",200,200],["12:30","1 chén canh 100g rau +50g thịt nạc bằm",150,90],["12:30","2 trái cóc",100,40],["18:30","2 trứng luộc",120,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","Tôm tươi luộc",200,200],["12:30","1 chén canh 100g rau +50g thịt nạc bằm",150,90],["12:30","2 trái cóc",100,40]]},{"d":22,"1":[["12:30","Ba chỉ nướng",200,416],["12:30","Cà chua + dua leo",200,40],["18:30","2 trứng chiên",120,200],["18:30","Rau luộc",100,40]],"2":[["12:30","Ba chỉ nướng",200,416],["12:30","Cà chua + dua leo",200,40]]},{"d":23,"1":[["12:30","Chén canh 200g đùi gà nấu + 100g măng",300,363],["12:30","Rau muống + rau xà lách ăn kèm",150,20],["18:30","2 quả trứng luộc",120,140],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","Chén canh 200g đùi gà nấu + 100g măng",300,363],["12:30","Rau muống + rau xà lách ăn kèm",150,20]]},{"d":24,"1":[["12:30","Steak thịt bò",200,500],["12:30","Dưa leo + cà chua",200,40],["18:30","1 Chén canh bí xanh + tôm",150,80],["18:30","1 trứng luộc",60,70]],"2":[["12:30","Steak thịt bò",200,500],["12:30","Dưa leo + cà chua",200,40]]}],"chay":[{"d":1,"1":[["12:30","3 miếng đậu hủ + 50 gam nấm rơm kho tiêu",275,245],["12:30","1 chén canh chua chay (đậu bắp, thơn, cà chua, giá, đậu hũ)",150,150],["12:30","Dưa leo + cà chua",150,30],["18:30","Nấm thập cẩm nướng (có 50g nấm đùi gà)",150,130],["18:30","Đậu bắp luôc",150,50],["18:30","1 trái ổi",100,68]],"2":[["12:30","3 miếng đậu hủ + 50 gam nấm rơm kho tiêu",275,245],["12:30","1 chén canh chua chay (đậu bắp, thơn, cà chua, giá, đậu hũ)",200,150],["12:30","Dưa leo + cà chua",150,30],["18:30","1/2 trái chuối già",50,50]]},{"d":2,"1":[["12:30","100g Đậu que xào cùng 50g nấm rơm + 1 miếng đậu hũ",225,180],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ + 20g đậu phộng",150,150],["18:30","1 chén canh đu đủ mỏ vịt hầm với nấm rơm",200,65],["18:30","Nấm nướng",100,35],["18:30","Bầu luộc",150,20]],"2":[["12:30","100g Đậu que xào cùng 50g nấm rơm + 1 miếng đậu hũ",225,180],["12:30","Rau xà lách + cà chua",100,35],["12:30","1 Chén canh bí đỏ + 20g đậu phộng",150,150]]},{"d":3,"1":[["12:30","2 miếng đậu hũ chiên sả",150,150],["12:30","1 trái khổ qua dồn hầm chay (đậu hũ, nấm mèo)",175,95],["12:30","Cà tím nướng",100,25],["18:30","150g Nấm các loại đút lò với 50g phô mai",200,260],["18:30","Măng tây nướng",100,20],["18:30","1/2 trái chuối già",50,50]],"2":[["12:30","150g Nấm các loại đút lò với 50g phô mai",200,260],["12:30","Măng tây nướng",100,20],["12:30","1/2 trái bơ",85,140]]},{"d":4,"1":[["12:30","3 miếng đậu hũ non sốt cà chua",275,235],["12:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Chén canh bí xanh nấu nấm",200,45],["18:30","2 trái cóc",100,40],["18:30","20g hạt",20,120]],"2":[["12:30","3 miếng đậu hũ non sốt cà chua",275,235],["12:30","Salad trái bơ (1/2 trái bơ + rau xà lách)",200,160]]},{"d":5,"1":[["12:30","Kho chay thập cẩm (nấm, đậu que, cà rốt, đậu hũ..)",250,250],["12:30","Rau sống/hoặc rau luộc chấm",100,35],["12:30","1 trái xoài keo",150,80],["18:30","Đậu hũ non chưng nấm (150g đậu + 50g nấm)",200,170],["18:30","Rau muống luộc",150,30]],"2":[["12:30","Kho chay thập cẩm (nấm, đậu que, cà rốt, đậu hũ..)",250,250],["12:30","Rau sống/hoặc rau luộc chấm",100,35],["12:30","1 trái xoài keo",150,80]]},{"d":6,"1":[["12:30","2 trái khổ qua nhồi đậu hũ/ nấm, cắt khoanh kho",350,210],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["12:30","20g hạt",20,120],["18:30","100g rau xanh xào 50g nấm đùi gà",150,140],["18:30","1 trái dưa leo",100,15]],"2":[["12:30","2 trái khổ qua nhồi đậu hũ/ nấm, cắt khoanh kho",350,210],["12:30","1 trái dưa leo",100,15],["12:30","1/2 trái chuối già",50,50],["12:30","20g hạt",20,120]]},{"d":7,"1":[["12:30","Rau muống xào nấm rơm tương hột",200,60],["12:30","1 chén canh 100g bí đao + 1 miếng đậu hũ",175,90],["12:30","20g hạt",20,120],["12:30","1/2 trái bơ",85,140],["18:30","1 đĩa salad bơ (1/2 trái bơ + 100g rau xà lách)",200,160],["18:30","Trái sơ-ri",100,68]],"2":[["12:30","Rau muống xào nấm rơm tương hột",200,60],["12:30","1 chén canh 100g bí đao + 1 miếng đậu hũ",175,90],["12:30","20g hạt",20,120],["12:30","1/2 trái bơ",85,140]]}]};
+  const $=id=>document.getElementById(id);
+  function days(){const k=$('kieu').value,old=+$('day').value||1;$('day').innerHTML=M[k].map(x=>'<option value="'+x.d+'">D'+x.d+'</option>').join('');$('day').value=old<=M[k].length?old:1;show()}
+  function show(){const x=M[$('kieu').value][$('day').value-1],it=x[$('pl').value];let h='<h3 class="subhead">D'+x.d+' · Plan '+$('pl').value+'</h3>',last=null;
+   for(const [t,f,g] of it){if(t!==last){h+='<p style="margin:14px 0 4px"><strong style="color:var(--primary)">'+t+'</strong></p>';last=t}h+='<div style="display:flex;justify-content:space-between;gap:12px"><span>'+f.trim()+'</span><span style="white-space:nowrap;color:var(--on-surface-variant)">'+(g?g+' g':'')+'</span></div>'}
+   $('menu').innerHTML=h+'<p style="margin:14px 0 0">Tổng khoảng <strong>'+it.reduce((a,i)=>a+(i[3]||0),0)+' cal</strong></p>'}
+  $('kieu').onchange=days;$('pl').onchange=show;$('day').onchange=show;days();})();
+  </script>
+ </body>
 </html>
