@@ -888,6 +888,8 @@
    table.the td:first-child{font-size:18px;font-weight:800;color:#0f7c8a}
    table.the td[data-nhan]:not(:first-child)::before{content:attr(data-nhan);display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6b7280}
   }
+  .ra{margin-top:22px}.ra h3{margin:0 0 10px}.ra-buoc{list-style:none;padding:0;margin:12px 0}.ra-buoc li{border:1px solid #dbe5e8;border-radius:14px;background:#fff;padding:12px 14px;margin-bottom:8px}.ra-buoc b{display:block;color:#0f7c8a}.ra-buoc li.nay{border:2px solid #d9b25a;background:#fffaf0}.ra-buoc li.nay b::after{content:' · hôm nay';color:#a66b00}
+  .ra-che{background:#f0f7f8;border-radius:16px;padding:14px}.ra-che label{display:block;font-weight:700;margin-bottom:6px}#ra-ngay{box-sizing:border-box;width:100%;min-width:0;-webkit-appearance:none;appearance:none;min-height:46px;background:#fff;border:1px solid #d1d5db;border-radius:10px;padding:8px 10px;font:inherit;font-size:16px}#ra-hom{margin-top:10px;font-weight:700}.ra-tat{width:100%;margin-top:8px;border:0;background:none;text-decoration:underline;font:inherit;color:#6b7280;cursor:pointer}.nk-nut[hidden],.ra-tat[hidden]{display:none}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -910,13 +912,13 @@
   <a class="th-bar" href="https://hesinhthaihieu.com/"><img src="img/logo-hieu-cay.jpg" alt="Logo Hệ Sinh Thái HIỂU" width="40" height="40"><span><small>Hệ Sinh Thái</small><b>HIỂU</b></span></a>
 <header class="oldhead"><div class="w"><h1>Cẩm nang<br>Đồng Hồ Cát</h1><p>Hiểu cơ thể, chọn plan, xem thực đơn từng ngày.</p><a class="nguon-nho" href="#nguon">Nguồn: bài giảng Coach Tuấn Lê · ĐHC K45</a></div></header>
 <nav class="oldnav" aria-label="Mục lục"><div class="w">
-<a href="#home">🏠 Trang chủ</a><a href="#antoan">⚠️ Đọc trước</a><a href="#chuong-1">Tiêu hoá</a><a href="#chuong-2">3 kho</a><a href="#chuong-3">4 Plan</a><a href="#chuong-4">Ngày đầu</a><a href="#thucdon">Thực đơn</a><a href="#bmi">BMI</a><a href="#muoi">Nước muối</a><a href="#trieuchung">Triệu chứng</a><a href="#chuong-5">Thực phẩm</a><a href="#raplan">Ra plan</a><a href="#hangngay">Mỗi ngày</a><a href="#unimate">Unimate</a><a href="#nguon">Nguồn</a>
+<a href="#home">🏠 Trang chủ</a><a href="#antoan">⚠️ Ai không nên</a><a href="#chuong-1">Vì sao giảm cân</a><a href="#chuong-3">Chọn plan</a><a href="#chuong-4">Ngày đầu khó chịu</a><a href="#thucdon">Thực đơn</a><a href="#bmi">Cân mỗi ngày</a><a href="#muoi">Pha nước muối</a><a href="#chuong-5">Ăn gì, tránh gì</a><a href="#unimate">Unimate</a><a href="#nguon">Nguồn</a>
 </div></nav>
   <div class="page-shell">
    <main class="page-grid">
 <section id="home">
 <div class="toi"><label class="toi-anh" aria-label="Chọn ảnh đại diện"><img id="toi-img" alt="Ảnh đại diện của bạn" hidden><span id="toi-trong">📷</span><input type="file" id="toi-file" accept="image/*" hidden></label>
-<div class="toi-chu"><b id="toi-chao">Chào bạn 👋</b><input id="toi-ten" maxlength="30" placeholder="Điền tên của bạn" aria-label="Tên của bạn" autocomplete="given-name"><button type="button" id="toi-luu" class="toi-luu">Lưu</button><small id="toi-bao">Bấm vào vòng tròn để chọn ảnh. Chỉ lưu trên máy này.</small><span id="toi-ngay" class="toi-ngay" hidden></span></div></div><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn</strong><small>Chọn theo ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>BMI &amp; cân nặng</strong><small>Ghi cân mỗi ngày</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile r" href="#trieuchung"><span class="ic">🩺</span><strong>Triệu chứng</strong><small>Gặp gì, làm gì</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Tra thực phẩm</strong><small>Ăn gì, tránh gì</small></a><a class="tile f" href="#raplan"><span class="ic">🥣</span><strong>Ra plan</strong><small>Ăn lại an toàn</small></a><a class="tile b" href="#hangngay"><span class="ic">✅</span><strong>Mỗi ngày</strong><small>Cân, nhật ký</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Đọc trước</strong><small>Ai không nên, khi nào dừng</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Tiêu hoá</strong><small>Mô phỏng 6 trạm</small></a><a class="tile b" href="#chuong-2"><span class="ic">🔋</span><strong>3 kho</strong><small>Kéo thanh giờ</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>4 Plan</strong><small>So sánh, hình từng plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Ngày đầu</strong><small>Cơ thể ra sao</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Nguồn</strong><small>Lấy từ đâu</small></a></div>
+<div class="toi-chu"><b id="toi-chao">Chào bạn 👋</b><input id="toi-ten" maxlength="30" placeholder="Điền tên của bạn" aria-label="Tên của bạn" autocomplete="given-name"><button type="button" id="toi-luu" class="toi-luu">Lưu</button><small id="toi-bao">Bấm vào vòng tròn để chọn ảnh. Chỉ lưu trên máy này.</small><span id="toi-ngay" class="toi-ngay" hidden></span></div></div><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn hôm nay</strong><small>Tự mở đúng ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>Cân mỗi ngày</strong><small>Việc cần làm, ghi cân</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Ăn gì, tránh gì</strong><small>Tra tên thực phẩm</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Ai không nên tham gia</strong><small>Đọc trước khi làm</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Vì sao giảm được cân</strong><small>Ăn vào đi đâu, mỡ đốt khi nào</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>Chọn plan</strong><small>4 cách ăn và cách ra plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Những ngày đầu</strong><small>Đói, mệt thì làm sao</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Nguồn</strong><small>Lấy từ đâu</small></a></div>
 <h2 class="nhom">🍵 Gợi ý thêm (ngoài chương trình)</h2><div class="tiles"><a class="tile a" href="#unimate"><span class="ic">🍵</span><strong>Unimate</strong><small>Hay đói vặt? Xem thử</small></a></div><div class="kpi-grid">
       <div class="status-card" data-status="info">
        <div class="kpi-label">Thời lượng một khóa</div>
@@ -950,7 +952,7 @@
 </section>
 <section id="chuong-1" class="chapter reveal-item">
      <div class="chapter-header">
-      <span class="kicker">Phần 1 · Sinh lý học tiêu hóa</span>
+      <span class="kicker">Sinh lý học tiêu hóa</span>
       <h2 class="section-title">Cơ thể bạn không béo vì ăn mỡ — mà vì đường vào máu quá nhanh khiến insulin khóa chặt kho mỡ</h2>
       <p class="lede">Mỗi bữa ăn đi qua 6 trạm kiểm soát sinh học. Khi hiểu điều gì xảy ra tại từng cơ quan, bạn sẽ nhận ra vì sao uống nước ép trái cây hay ăn cơm quá nhanh lại làm tăng cân, trào ngược dạ dày và mỡ máu.</p>
      </div>
@@ -1048,10 +1050,10 @@
        <p><strong>Ruột rò rỉ (Leaky Gut):</strong> Thành ruột non dài ~6 m có lớp tế bào rất mỏng lọc dinh dưỡng. Khoảng <strong>88% người tại Hoa Kỳ</strong> bị hở màng lọc này: thức ăn chưa tiêu hóa xong đã lọt thẳng vào máu, kích hoạt trạng thái viêm mạn tính (<em>inflammation</em>), táo bón và cao huyết áp mà xét nghiệm thông thường khó phát hiện.</p>
       </div>
      </details>
-    </section>
-<section id="chuong-2" class="chapter reveal-item">
+    
+<div class="chapter reveal-item" id="chuong-2">
      <div class="chapter-header">
-      <span class="kicker">Phần 2 · Chuyển hóa năng lượng &amp; Trẻ hóa tế bào</span>
+      <span class="kicker">Chuyển hóa năng lượng &amp; Trẻ hóa tế bào</span>
       <h2 class="section-title">Cơ thể có 3 kho năng lượng: chỉ khi Kho 2 cạn kiệt, công tắc Tự Thực Bào mới bật sáng</h2>
       <p class="lede">Hãy kéo thanh thời gian hoặc bấm vào các mốc giờ bên dưới để quan sát cách cơ thể rút cạn Kho 1, đốt sạch Kho 2 (Glycogen) và mở khóa Kho 3 (mỡ nội tạng &amp; tế bào hư hại).</p>
      </div>
@@ -1153,10 +1155,12 @@
        <p style="font-size:0.95rem;">Viêm mạn tính là trạng thái “đấu tranh sinh tồn” âm ỉ của tế bào — gây uể oải, đau nhức răng nướu/lưng và tạo môi trường thuận lợi cho tế bào ung thư. Fasting làm giảm oxidative stress (quá trình lão hóa do chuyển hóa quá nhiều thức ăn), củng cố lợi khuẩn đường ruột và kéo dài tuổi thọ.</p>
       </article>
      </div>
-    </section>
+    </div>
+</section>
+
 <section id="chuong-3" class="chapter reveal-item">
      <div class="chapter-header">
-      <span class="kicker">Phần 3 · Chiến lược thực hành &amp; Khoáng chất</span>
+      <span class="kicker">Chiến lược thực hành &amp; Khoáng chất</span>
       <h2 class="section-title">Bảng so sánh 4 Plan Đồng Hồ Cát và công thức pha Nước Muối Biển đúng chuẩn</h2>
       <p class="lede">Chương trình kéo dài 24 ngày với 4 lựa chọn có thể phối hợp linh hoạt. Điểm mấu chốt: đây là <strong>Fasting có kiểm soát và thực đơn tính chuẩn vi chất</strong> — hoàn toàn không phải nhịn ăn gián đoạn thông thường.</p>
      </div>
@@ -1211,7 +1215,23 @@
        </tbody>
       </table>
      </div>
-     </section>
+     
+<div id="raplan" class="ra">
+ <h3>🥣 Ra Plan 3 (ăn lại)</h3>
+ <div class="callout" data-status="alert"><strong>Ăn lại sau nhiều ngày nhịn cũng nguy hiểm</strong>, cần bác sĩ theo dõi. Không ăn bù, không ăn tiệc.</div>
+ <ol class="ra-buoc">
+  <li data-b="1"><b>Ngày ra 1</b><span>1 chén canh cá nấu kỹ, ăn ấm: cá phi lê 200 g, rau xắt nhỏ 100 g, chút gừng (khoảng 250 cal).</span></li>
+  <li data-b="2"><b>Ngày ra 2</b><span>1 chén canh tôm bí xanh ăn ấm: tôm 200 g, bí non 150 g. Thêm 1 ly sữa đậu nành nhà làm không đường 150 ml. Ăn chay: thay cá, tôm bằng đậu hũ, nấm.</span></li>
+  <li data-b="3"><b>Sau 2 ngày canh: bắt buộc Plan 2</b><span>Ngày đầu tiên quay lại thực đơn phải ăn Plan 2, không nhảy thẳng về Plan 1.</span></li>
+  <li data-b="4"><b>Từ ngày tiếp theo</b><span>Ăn theo plan nào cũng được.</span></li>
+ </ol>
+ <div class="ra-che"><label for="ra-ngay">Ngày bạn bắt đầu ăn lại</label><input id="ra-ngay" type="date">
+  <button type="button" class="nk-nut" id="ra-bat">Tôi đang ra Plan 3</button>
+  <div id="ra-hom" aria-live="polite"></div>
+  <button type="button" class="nk-nut" id="ra-menu" hidden>Xem thực đơn Plan 2</button>
+  <button type="button" class="ra-tat" id="ra-tat" hidden>Tắt chế độ ra plan</button></div>
+</div>
+</section>
 <section class="old" id="thucdon">
 <h2>Thực đơn từng ngày</h2>
 <img class="ill" src="img/mon.jpg" alt="Các món trong thực đơn" loading="lazy">
@@ -1224,6 +1244,13 @@
 <p>Khối lượng tính khi đã nấu chín. Uống 2–2,5 lít nước mỗi ngày. Dị ứng món nào thì đổi món tương đương.</p>
 </section>
 <section class="old" id="bmi">
+<div class="old" id="hangngay">
+<h2>Việc làm mỗi ngày</h2>
+<div class="card num"><b>1</b><div><h3>Sáng</h3>Đi vệ sinh xong thì cân, chụp hình gửi nhóm, ghi mã học viên, ngày thứ mấy và ngày tháng.</div></div>
+<div class="card num"><b>2</b><div><h3>Trong ngày</h3>Uống đủ nước, ăn đúng thực đơn, ghi nhật ký ăn uống.</div></div>
+<div class="card num"><b>3</b><div><h3>Trước 19h (giờ VN)</h3>Gửi đủ hình cân và nhật ký. Thiếu thì mất điểm ngày đó.</div></div>
+</div>
+
 <h2>Kiểm tra BMI</h2>
 <div class="card">
 <div class="row"><div><label for="h">Chiều cao (cm)</label><input id="h" inputmode="decimal" placeholder="155"></div><div><label for="c">Cân nặng (kg)</label><input id="c" inputmode="decimal" placeholder="60"></div></div>
@@ -1234,16 +1261,10 @@
 <div class="row"><div><label for="nk-ngay">Ngày</label><input id="nk-ngay" type="date"></div><div><label for="nk-can">Cân nặng (kg)</label><input id="nk-can" inputmode="decimal" placeholder="60"></div></div>
 <button type="button" class="nk-nut" id="nk-luu">Lưu cân hôm nay</button><div id="nk-bao" aria-live="polite"></div><div id="nk-ds"></div></div>
 </section>
-<section class="old" id="raplan">
-<h2>Ăn lại sau khi nhịn (ra plan)</h2>
-<div class="card warn">Đã nhịn nhiều ngày thì việc ăn lại cũng nguy hiểm, cần bác sĩ theo dõi. Không ăn bù, không ăn tiệc ngay.</div>
-<details><summary>Ngày ra đầu tiên</summary><ul><li>1 chén canh cá nấu chín kỹ, ăn ấm: cá phi lê 200 g, rau xắt nhỏ 100 g, chút gừng (khoảng 250 cal).</li></ul></details>
-<details><summary>Ngày ra thứ hai</summary><ul><li>1 chén canh tôm bí xanh ăn ấm: tôm 200 g, bí non 150 g.</li><li>1 ly sữa đậu nành nhà làm không đường 150 ml.</li><li>Ăn chay: thay cá, tôm bằng đậu hũ, nấm xắt nhỏ.</li></ul></details>
-<p>Sau đó sang Plan 2, không nhảy thẳng về Plan 1.</p>
-</section>
+
 <section id="chuong-4" class="chapter reveal-item">
      <div class="chapter-header">
-      <span class="kicker">Phần 4 · Trải nghiệm thực tế &amp; Tâm lý chiến</span>
+      <span class="kicker">Trải nghiệm thực tế &amp; Tâm lý chiến</span>
       <h2 class="section-title">Ngày 1–2 là thử thách lớn nhất; từ Ngày 3–4 cơn đói tan biến, nhường chỗ cho sự nhẹ nhõm</h2>
       <p class="lede">Trực giác thông thường khiến bạn nghĩ nhịn càng lâu sẽ càng đói lả. Thực tế sinh học hoàn toàn ngược lại: khi cơ thể đã chuyển hẳn sang đốt Kho 3, cảm giác khó chịu tự rút lui.</p>
      </div>
@@ -1283,13 +1304,30 @@
        <p style="font-size:0.95rem;">Nếu bạn có kết quả khám sức khỏe bất thường cần can thiệp y khoa — điển hình như trường hợp học viên <strong>thiếu máu nhẹ, thiếu sắt</strong> dù BMI đã dưới 20 — chương trình <strong>không tự ý chỉ định</strong> tiếp tục fasting. Bạn cần <strong>hỏi trực tiếp bác sĩ điều trị</strong> để nhận câu trả lời an toàn nhất cho thể trạng của mình.</p>
       </div>
      </div>
-    </section>
-<section class="old" id="hangngay">
-<h2>Việc làm mỗi ngày</h2>
-<div class="card num"><b>1</b><div><h3>Sáng</h3>Đi vệ sinh xong thì cân, chụp hình gửi nhóm, ghi mã học viên, ngày thứ mấy và ngày tháng.</div></div>
-<div class="card num"><b>2</b><div><h3>Trong ngày</h3>Uống đủ nước, ăn đúng thực đơn, ghi nhật ký ăn uống.</div></div>
-<div class="card num"><b>3</b><div><h3>Trước 19h (giờ VN)</h3>Gửi đủ hình cân và nhật ký. Thiếu thì mất điểm ngày đó.</div></div>
+    
+<div class="chapter" id="trieuchung">
+<div class="chapter-header"><span class="kicker">Tra cứu</span><h2 class="section-title">Đang thấy khó chịu? Bấm vào triệu chứng</h2></div><div class="callout" data-status="alert"><strong>Cảnh báo (người tổng hợp bổ sung):</strong> choáng, ngất, tim đập bất thường, lú lẫn, run nhiều, yếu lả, nôn hoặc đau bụng nhiều thì dừng nhịn, ăn lại và đi khám ngay.</div>
+<!-- Interactive Symptom Decoder -->
+     <div class="chapter-wash" style="display:grid; gap:var(--space-md);">
+      <div>
+       <h3 class="subhead">Giải mã 7 triệu chứng ngắn hạn thường gặp trong những ngày đầu</h3>
+       <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">Không phải ai cũng gặp đủ, nhưng nếu xuất hiện bạn đừng hoảng sợ — bấm vào từng triệu chứng để biết bản chất thật sự.</p>
+      </div>
+      <div class="symptom-pills" role="group" aria-label="Chọn triệu chứng để giải mã">
+       <button type="button" class="btn btn-outline" id="sym-0" aria-pressed="true" onclick="selectSymptom(0)">Đói cồn cào tưởng đau bao tử</button> <button type="button" class="btn btn-outline" id="sym-1" aria-pressed="false" onclick="selectSymptom(1)">Bủn rủn, mệt mỏi, uể oải</button> <button type="button" class="btn btn-outline" id="sym-2" aria-pressed="false" onclick="selectSymptom(2)">Khó ngủ, trằn trọc ban đêm</button> <button type="button" class="btn btn-outline" id="sym-3" aria-pressed="false" onclick="selectSymptom(3)">Nhức đầu, buồn ngủ</button> <button type="button" class="btn btn-outline" id="sym-4" aria-pressed="false" onclick="selectSymptom(4)">Không đi đại tiện được</button> <button type="button" class="btn btn-outline" id="sym-5" aria-pressed="false" onclick="selectSymptom(5)">Chậm kinh / nhanh kinh</button> <button type="button" class="btn btn-outline" id="sym-6" aria-pressed="false" onclick="selectSymptom(6)">Nổi mẩn ngứa / nhiều nước bọt</button>
+      </div>
+      <div class="status-card" id="symptom-card" data-status="info">
+       <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-xs);">
+        <h4 class="subhead" id="sym-title">Đói cồn cào lầm tưởng là đau bao tử</h4>
+        <span class="chip" id="sym-chip" data-status="info">Phản ứng hormone ngắn hạn</span>
+       </div>
+       <p id="sym-body" style="margin-bottom:var(--space-xs);"></p>
+       <p id="sym-action" style="margin:0; font-size:0.9375rem; color:var(--on-primary-container); font-weight:600;"></p>
+      </div>
+     </div>
+     </div>
 </section>
+
 <section id="muoi" class="chapter">
 <div class="chapter-header"><span class="kicker">Thực hành</span><h2 class="section-title">Pha nước muối biển</h2></div><div class="callout" data-status="alert"><strong>Cảnh báo (người tổng hợp bổ sung):</strong> chỉ dùng khi có bác sĩ theo dõi việc nhịn ăn. Người bệnh tim, thận, huyết áp phải hỏi bác sĩ về lượng muối.</div>
 <!-- Sea Salt Mixing Calculator & Guide -->
@@ -1330,30 +1368,10 @@
       </div>
      </div>
     </section>
-<section id="trieuchung" class="chapter">
-<div class="chapter-header"><span class="kicker">Tra cứu</span><h2 class="section-title">Đang thấy khó chịu? Bấm vào triệu chứng</h2></div><div class="callout" data-status="alert"><strong>Cảnh báo (người tổng hợp bổ sung):</strong> choáng, ngất, tim đập bất thường, lú lẫn, run nhiều, yếu lả, nôn hoặc đau bụng nhiều thì dừng nhịn, ăn lại và đi khám ngay.</div>
-<!-- Interactive Symptom Decoder -->
-     <div class="chapter-wash" style="display:grid; gap:var(--space-md);">
-      <div>
-       <h3 class="subhead">Giải mã 7 triệu chứng ngắn hạn thường gặp trong những ngày đầu</h3>
-       <p style="margin:0; font-size:0.9375rem; color:var(--on-surface-variant);">Không phải ai cũng gặp đủ, nhưng nếu xuất hiện bạn đừng hoảng sợ — bấm vào từng triệu chứng để biết bản chất thật sự.</p>
-      </div>
-      <div class="symptom-pills" role="group" aria-label="Chọn triệu chứng để giải mã">
-       <button type="button" class="btn btn-outline" id="sym-0" aria-pressed="true" onclick="selectSymptom(0)">Đói cồn cào tưởng đau bao tử</button> <button type="button" class="btn btn-outline" id="sym-1" aria-pressed="false" onclick="selectSymptom(1)">Bủn rủn, mệt mỏi, uể oải</button> <button type="button" class="btn btn-outline" id="sym-2" aria-pressed="false" onclick="selectSymptom(2)">Khó ngủ, trằn trọc ban đêm</button> <button type="button" class="btn btn-outline" id="sym-3" aria-pressed="false" onclick="selectSymptom(3)">Nhức đầu, buồn ngủ</button> <button type="button" class="btn btn-outline" id="sym-4" aria-pressed="false" onclick="selectSymptom(4)">Không đi đại tiện được</button> <button type="button" class="btn btn-outline" id="sym-5" aria-pressed="false" onclick="selectSymptom(5)">Chậm kinh / nhanh kinh</button> <button type="button" class="btn btn-outline" id="sym-6" aria-pressed="false" onclick="selectSymptom(6)">Nổi mẩn ngứa / nhiều nước bọt</button>
-      </div>
-      <div class="status-card" id="symptom-card" data-status="info">
-       <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-xs);">
-        <h4 class="subhead" id="sym-title">Đói cồn cào lầm tưởng là đau bao tử</h4>
-        <span class="chip" id="sym-chip" data-status="info">Phản ứng hormone ngắn hạn</span>
-       </div>
-       <p id="sym-body" style="margin-bottom:var(--space-xs);"></p>
-       <p id="sym-action" style="margin:0; font-size:0.9375rem; color:var(--on-primary-container); font-weight:600;"></p>
-      </div>
-     </div>
-     </section>
+
 <section id="chuong-5" class="chapter reveal-item">
      <div class="chapter-header">
-      <span class="kicker">Phần 5 · Dinh dưỡng sau về đích</span>
+      <span class="kicker">Dinh dưỡng sau về đích</span>
       <h2 class="section-title">Cẩm nang ăn giữ cân &amp; trường thọ: Chọn thực phẩm toàn phần, tránh đường lỏng và dầu độc</h2>
       <p class="lede">Sau khi đã chạm BMI 18,5–19,5, chìa khóa để không tái béo, không tiểu đường và giữ khớp xương khỏe mạnh nằm ở chất lượng từng nhóm chất bạn nạp mỗi ngày.</p>
      </div>
@@ -2296,8 +2314,8 @@ $('h').oninput=bmi;$('c').oninput=bmi;
     bmi:'M4 4h16v16H4zM8 10a5 5 0 0 1 8 0M12 10.500l2-2',muoi:'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11zM9.500 14.500h.01M13 17h.01M14 13h.01',
     trieuchung:'M3 12h4l2-6 4 12 2-6h6','chuong-5':'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5M8 11c0-2 2-3 3-3',raplan:'M4 12h16M5 12a7 7 0 0 0 14 0M12 8V3M9 6l3-3 3 3',
     hangngay:'M4 5h16v15H4zM4 9h16M8 3v4M16 3v4M8.500 14.500l2.500 2.500 4.500-4.500',nguon:'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4zM5 17a3 3 0 0 1 3-3h11'};
-   const C={unimate:['#3f6212','#84a328'],antoan:['#d33a2c','#f26b4e'],'chuong-1':['#0f7c8a','#17aeb4'],'chuong-2':['#5b4bc4','#8b7ae6'],'chuong-3':['#c97400','#eea020'],'chuong-4':['#2c3e73','#5468b0'],
-    thucdon:['#23804a','#45b26b'],bmi:['#1f6fc4','#3f9be6'],muoi:['#0b7f9e','#33b6cf'],trieuchung:['#c23d6b','#e86f95'],'chuong-5':['#4d8a1f','#7bb83b'],raplan:['#c4561d','#ec8445'],hangngay:['#00796b','#26a69a'],nguon:['#55646b','#7e9199']};
+   const C={unimate:['#3f6212','#84a328'],antoan:['#d33a2c','#f26b4e'],'chuong-1':['#0f7c8a','#17aeb4'],'chuong-3':['#c97400','#eea020'],'chuong-4':['#2c3e73','#5468b0'],
+    thucdon:['#23804a','#45b26b'],bmi:['#1f6fc4','#3f9be6'],muoi:['#0b7f9e','#33b6cf'],'chuong-5':['#4d8a1f','#7bb83b'],nguon:['#55646b','#7e9199']};
    const ICON=(id,cls)=>'<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+P[id]+'"/></svg>';
    const info={};
    document.querySelectorAll('.tile').forEach((t,i)=>{const id=t.hash.slice(1);info[id]=[t.querySelector('strong').textContent,t.querySelector('small').textContent];
@@ -2358,6 +2376,24 @@ $('h').oninput=bmi;$('c').oninput=bmi;
 document.querySelectorAll('.page-grid table').forEach(t=>{const rows=[...t.rows];if(rows.length<2)return;const h=rows[0];if(!h.querySelector('th'))return;
  const ten=[...h.cells].map(c=>c.textContent.trim());h.classList.add('dau');t.classList.add('the');
  rows.slice(1).forEach(r=>[...r.cells].forEach((c,i)=>{if(ten[i])c.dataset.nhan=ten[i]}))});
+</script>
+<script>
+/* Chế độ ra Plan 3: 2 ngày canh, 1 ngày bắt buộc Plan 2, sau đó tự do. Lưu trên máy */
+(function(){
+ const $=id=>document.getElementById(id),K='dhc-ra';
+ const ngayNay=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+ let ra='';try{ra=localStorage.getItem(K)||''}catch(e){}
+ function ve(){const n=ra?Math.round((Date.parse(ngayNay())-Date.parse(ra))/864e5)+1:0,b=n>=4?4:n;
+  document.querySelectorAll('.ra-buoc li').forEach(li=>li.classList.toggle('nay',+li.dataset.b===b));
+  $('ra-hom').textContent=!ra?'':n<1?'Bạn sẽ bắt đầu ăn lại ngày '+ra.slice(8)+'/'+ra.slice(5,7)+'.':n<3?'Hôm nay là ngày ra '+n+'. Chỉ ăn đúng món canh được ghi ở trên.':n===3?'Hôm nay bắt buộc ăn Plan 2.':'Bạn đã ra plan xong, ăn theo plan nào cũng được.';
+  $('ra-menu').hidden=n!==3;$('ra-tat').hidden=!ra}
+ $('ra-ngay').value=ra||ngayNay();
+ $('ra-bat').onclick=()=>{ra=$('ra-ngay').value||ngayNay();try{localStorage.setItem(K,ra)}catch(e){}ve()};
+ $('ra-tat').onclick=()=>{ra='';try{localStorage.removeItem(K)}catch(e){}$('ra-ngay').value=ngayNay();ve()};
+ $('ra-menu').onclick=()=>{$('pl').value='2';$('pl').dispatchEvent(new Event('change',{bubbles:true}));location.hash='thucdon'};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)ve()});
+ ve();
+})();
 </script>
 </body>
 </html>
