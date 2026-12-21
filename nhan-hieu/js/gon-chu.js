@@ -52,7 +52,7 @@
     if(!root.dataset.t0) root.dataset.t0 = String(Date.now());
     else if(Date.now() - Number(root.dataset.t0) > 2500) root.classList.add('no-anim');
     reveal(root); flow(root);
-    root.querySelectorAll('.page-head p, .hint-box').forEach(el=>{
+    root.querySelectorAll('.page-head p, .hint-box, .card > div[style*="ink-soft"], .card > p, .section > p').forEach(el=>{
       if(el.dataset.gon) return;
       if(el.closest('.error-box')) return;
       if(el.querySelector('input,textarea,select,button')) return;

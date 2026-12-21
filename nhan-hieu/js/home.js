@@ -304,10 +304,10 @@ function render(container, ctx){
   function upgradeBannerHtml(){
     if(!ctx.profile || ctx.profile.has_paid) return '';
     return `
-      <div class="card" style="margin-top:16px;margin-bottom:24px;background:var(--accent);color:#fff;">
-        <div style="font-weight:700;font-size:16.5px;margin-bottom:6px;">Dùng quen tay rồi đúng không? 🚀</div>
-        <div style="font-size:15px;line-height:1.6;margin-bottom:14px;opacity:.95;">Nâng cấp ngay để dùng không giới hạn thời gian dùng thử, không lo hết lượt giữa chừng.</div>
-        <span class="btn-ghost btn btn-sm" style="background:#fff;color:var(--accent);border:none;font-weight:600;" data-key="nang-cap">Xem bảng giá →</span>
+      <div class="up-banner">
+        <span class="up-rocket">🚀</span>
+        <div class="up-txt"><b>Dùng quen tay rồi?</b><small>Không giới hạn thời gian, không lo hết lượt</small></div>
+        <span class="up-btn" data-key="nang-cap">Xem giá →</span>
       </div>
     `;
   }

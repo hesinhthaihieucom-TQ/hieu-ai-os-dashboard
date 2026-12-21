@@ -35,19 +35,16 @@ function render(container, ctx){
   }
   function reviewsBlockHtml(){
     if(!reviewsLoading && reviews.length===0) return '';
+    if(reviewsLoading) return `<div style="margin-bottom:20px;color:var(--ink-soft);">Đang tải…</div>`;
     return `
-      <div class="card" style="margin-bottom:20px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;">⭐ Mọi người đang nói gì</h3>
-        ${reviewsLoading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải…</div>`
-          : (showAllReviews ? reviews : reviews.slice(0, REVIEWS_COLLAPSED_COUNT)).map(r=>`
-            <div class="section">
-              <div class="body" style="white-space:pre-wrap;">${esc(r.comment)}</div>
-              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;">${esc(r.display_name||'Ẩn danh')} · ${esc(new Date(r.created_at).toLocaleDateString('vi-VN'))}</div>
-            </div>
-          `).join('')}
-        ${!showAllReviews && reviews.length > REVIEWS_COLLAPSED_COUNT ? `
-          <div class="btn-row" style="justify-content:flex-start;"><span class="btn-ghost btn btn-sm" data-action="show-all-reviews">Xem thêm ${reviews.length - REVIEWS_COLLAPSED_COUNT} đánh giá →</span></div>
-        ` : ''}
+      <div style="margin-bottom:20px;">
+        <div class="rv-head"><h3>⭐ Mọi người nói gì</h3><small>${reviews.length} đánh giá · vuốt →</small></div>
+        <div class="rv-swipe">${reviews.map(r=>{ const nm=r.display_name||'Ẩn danh'; const long=(r.comment||'').length>220; return `
+          <div class="rv-card">
+            <div class="rv-top"><span class="rv-av">${esc(nm.trim().charAt(0).toUpperCase()||'?')}</span><span><b>${esc(nm)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('vi-VN'))}</small></span><span class="rv-stars">★★★★★</span></div>
+            <div class="rv-q">${esc(r.comment)}</div>
+            ${long?`<button class="rv-more" data-action="rv-more">Đọc thêm</button>`:''}
+          </div>`; }).join('')}</div>
       </div>
     `;
   }
@@ -78,8 +75,7 @@ function render(container, ctx){
     container.querySelectorAll('[data-nc-tab]').forEach(el=>{
       el.onclick = ()=>{ tab = el.getAttribute('data-nc-tab'); draw(); };
     });
-    const showAllRvBtn = container.querySelector('[data-action="show-all-reviews"]');
-    if(showAllRvBtn) showAllRvBtn.onclick = ()=>{ showAllReviews = true; draw(); };
+    container.querySelectorAll('[data-action="rv-more"]').forEach(btn=>{ btn.onclick=()=>{ const c=btn.closest('.rv-card'); const o=c.classList.toggle('open'); btn.textContent=o?'Thu gọn':'Đọc thêm'; }; });
   }
   draw();
   loadReviews();

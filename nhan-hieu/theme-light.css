@@ -541,3 +541,22 @@ ol.flow > li:last-child::before{ background:#EA580C!important; box-shadow:0 0 0 
 .sidebar-foot .signout{ display:inline-block; margin-top:8px; padding:5px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.25); color:#fff!important; font-weight:700; font-size:12.5px; }
 .sidebar-overlay{ backdrop-filter:blur(2px); }
 body:has(.sidebar.open) .tour-trigger{ display:none!important; }
+
+/* ---- Banner nâng cấp (trước đây bị nền trắng che mất chữ) ---- */
+.up-banner{ display:flex; align-items:center; gap:12px; margin:16px 0 24px; padding:16px; border-radius:20px; background:radial-gradient(70% 120% at 100% 0%,rgba(234,88,12,.55),transparent 70%),#111827; color:#fff; box-shadow:0 10px 26px rgba(17,24,39,.25); }
+.up-rocket{ font-size:34px; } .up-txt{ flex:1; } .up-txt b{ display:block; font-size:17px; } .up-txt small{ color:#D1D5DB; font-size:13.5px; }
+.up-btn{ background:#EA580C; color:#fff; font-weight:800; padding:10px 16px; border-radius:999px; cursor:pointer; white-space:nowrap; font-size:14.5px; box-shadow:0 6px 14px rgba(234,88,12,.4); }
+/* khung nào còn nền cam inline thì giữ chữ trắng đọc được */
+.card[style*="background:var(--accent)"],.section[style*="background:var(--accent)"]{ background:#111827!important; color:#fff!important; } .card[style*="background:var(--accent)"] *{ color:inherit; }
+
+/* ---- Chọn gói: thẻ giá ---- */
+#plan-chips{ display:grid!important; grid-template-columns:1fr; gap:12px; }
+.plan-card{ position:relative; display:grid; grid-template-columns:1fr auto; align-items:center; gap:2px 12px; padding:16px 16px 14px; border-radius:18px; background:#fff; border:2px solid #E5E7EB; cursor:pointer; transition:transform .15s, border-color .2s, box-shadow .2s; }
+.plan-card:active{ transform:scale(.98); }
+.pc-l{ font-weight:800; font-size:17px; color:#111827; } .pc-p{ text-align:right; line-height:1.1; } .pc-p b{ font-size:23px; font-weight:800; color:#EA580C; } .pc-p s{ display:block; font-size:13px; color:#9CA3AF; }
+.pc-s{ justify-self:start; font-size:12.5px; font-weight:800; color:#15803D; background:#DCFCE7; padding:3px 10px; border-radius:999px; }
+.pc-hot{ position:absolute; top:-10px; left:14px; background:#111827; color:#F0C24B; font-size:11px; font-weight:800; letter-spacing:.1em; padding:3px 10px; border-radius:999px; }
+.pc-tick{ position:absolute; right:12px; bottom:10px; font-weight:800; color:#fff; }
+.plan-card.selected{ background:#111827; border-color:#111827; box-shadow:0 12px 26px rgba(17,24,39,.3); } .plan-card.selected .pc-l{ color:#fff; } .plan-card.selected .pc-p b{ color:#FB923C; } .plan-card.selected .pc-p s{ color:#9CA3AF; }
+.plan-card.selected .pc-tick{ background:#EA580C; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; }
+.pc-s{ white-space:nowrap; grid-column:1; width:max-content; } .plan-card{ margin-top:4px; }

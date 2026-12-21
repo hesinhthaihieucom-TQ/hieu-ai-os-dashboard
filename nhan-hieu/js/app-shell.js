@@ -831,7 +831,15 @@ function paymentCardHtml(){
         // (khái niệm khác — gói được đề xuất, có thể không phải ưu đãi có hạn).
         const flashTag = pl.flash ? `<span style="display:inline-block;background:#E5484D;color:#fff;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.03em;margin-right:6px;vertical-align:middle;">FLASH SALE</span>` : '';
         const urgentTag = pl.urgent ? `<span style="display:inline-block;background:#E5484D;color:#fff;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:4px;letter-spacing:.03em;margin-right:6px;vertical-align:middle;">ƯU ĐÃI 15 PHÚT</span>` : '';
-        return `<div class="chip ${pl.key===selectedPaymentPlanKey?'selected':''}" data-plan="${pl.key}">${flashTag}${urgentTag}${esc(pl.label)} — ${priceHtml}${savings?` <span style="opacity:.72;font-size:13px;">(${savings})</span>`:''}</div>`;
+        const pct = savings && (savings.match(/~(\d+)%/)||[])[1];
+        const sel = pl.key===selectedPaymentPlanKey;
+        return `<div class="plan-card ${sel?'selected':''}" data-plan="${pl.key}">
+          ${pl.recommended?'<span class="pc-hot">PHỔ BIẾN</span>':''}
+          <div class="pc-l">${flashTag}${urgentTag}${esc(pl.label)}</div>
+          <div class="pc-p">${originalPlan?`<s>${originalPlan.amount.toLocaleString('vi-VN')}đ</s>`:''}<b>${pl.amount.toLocaleString('vi-VN')}đ</b></div>
+          ${pct?`<span class="pc-s">Tiết kiệm ${pct}%</span>`:''}
+          <span class="pc-tick">${sel?'✓':''}</span>
+        </div>`;
       }
       const urgentPlans = plans.filter(pl => pl.urgent);
       const flashPlans = plans.filter(pl => pl.flash);
