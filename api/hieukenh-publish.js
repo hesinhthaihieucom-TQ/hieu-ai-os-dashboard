@@ -144,6 +144,9 @@ const handler = async (req, res) => {
     const bytes = Buffer.byteLength(JSON.stringify(data), 'utf8');
     if (bytes > MAX_PAGE_BYTES) { res.status(413).json({ error: `Bảng "${k}" quá lớn (${Math.round(bytes / 1024)}KB, tối đa ${MAX_PAGE_BYTES / 1024}KB).` }); return; }
     total += bytes;
+    // Admin sửa hộ thì đóng dấu giờ vào bảng (Quỳnh 21/12: "tự cập nhật lên bộ kit của chị Chi"): Claude bên máy học viên
+    // đầu mỗi lệnh đọc dấu này, thấy mới hơn lần đồng bộ trước thì chép phần chị sửa trên trang về máy, khỏi dán câu lệnh.
+    if (siteHo) data.sua_ho = { luc: new Date().toISOString() };
     rows.push({ user_id: target.id, page_key: k, data, updated_at: new Date().toISOString() });
   }
   if (total > MAX_TOTAL_BYTES) { res.status(413).json({ error: 'Tổng dữ liệu gửi lên quá lớn.' }); return; }
