@@ -1299,6 +1299,7 @@ function renderApp(){
   maybeShowPushPrompt().then(maybeShowReviewPrompt);
 
   const content = root.querySelector('#main-content');
+  content.dataset.route = AppState.route; // để theme-light.css tô màu banner riêng cho từng trang
   const mod = window.Modules && window.Modules[AppState.route];
   if(mod && mod.render){
     mod.render(content, { supabase: supabaseClient, user: AppState.user, profile: AppState.profile });
