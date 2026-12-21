@@ -284,11 +284,11 @@ function render(container, ctx){
         <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">🔥 Đà đăng bài của bạn</h3>
         <div style="display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px;">
           <div>
-            <div style="font-size:32px;font-weight:800;color:var(--accent);line-height:1;">${state.streak}</div>
+            <div data-count="${state.streak}" style="font-size:32px;font-weight:800;color:var(--accent);line-height:1;">${state.streak}</div>
             <div style="font-size:14px;color:var(--ink-soft);margin-top:4px;">tuần liên tục có đăng bài</div>
           </div>
           <div>
-            <div style="font-size:32px;font-weight:800;line-height:1;">${state.monthlyViews.toLocaleString('vi-VN')}</div>
+            <div data-count="${state.monthlyViews}" style="font-size:32px;font-weight:800;line-height:1;">${state.monthlyViews.toLocaleString('vi-VN')}</div>
             <div style="font-size:14px;color:var(--ink-soft);margin-top:4px;">tổng view tháng này</div>
           </div>
         </div>

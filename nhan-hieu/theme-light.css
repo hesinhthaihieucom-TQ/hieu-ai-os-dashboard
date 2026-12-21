@@ -269,9 +269,8 @@ input:focus,textarea:focus,select:focus{ outline:none; border-color:var(--accent
 @keyframes nhGlow{ 0%,100%{ box-shadow:0 6px 16px rgba(11,90,104,.32) } 50%{ box-shadow:0 6px 26px rgba(20,160,176,.65) } }
 @keyframes nhGrad{ 0%{ background-position:0% 50% } 100%{ background-position:100% 50% } }
 
-#main-content > *,#main-content > div > .card,#main-content > div > .section,#main-content > div > .list-item{ animation:nhUp .55s cubic-bezier(.2,.8,.2,1) both; }
-#main-content > :nth-child(2){ animation-delay:.07s } #main-content > :nth-child(3){ animation-delay:.14s } #main-content > :nth-child(4){ animation-delay:.21s }
-#main-content > :nth-child(5){ animation-delay:.28s } #main-content > :nth-child(n+6){ animation-delay:.34s }
+.rv{ opacity:0; transform:translateY(26px) scale(.98); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); } .rv.in{ opacity:1; transform:none; }
+#main-content > .page-head{ animation:nhUp .55s both; }
 
 /* banner: nền chuyển sắc trôi + vòng tròn nổi + biểu tượng nảy vào */
 #main-content > .page-head,#main-content > div > .page-head:first-child{ background-size:180% 180%; animation:nhUp .55s both, nhGrad 9s ease-in-out infinite alternate; }
