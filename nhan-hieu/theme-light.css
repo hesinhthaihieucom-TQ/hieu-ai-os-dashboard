@@ -206,3 +206,39 @@ input:focus,textarea:focus,select:focus{ outline:none; border-color:var(--accent
 #main-content .page-head [style*="background"]:not([style*="border-radius:50%"]){ background:rgba(255,255,255,.18)!important; border-radius:12px; padding:8px 10px; }
 .topbar-mobile .topbar-title{ font-family:'Be Vietnam Pro',sans-serif!important; font-weight:800; color:var(--accent-deep); letter-spacing:.01em; }
 .topbar-mobile .menu-toggle{ background:var(--accent-soft); color:var(--accent-deep); }
+
+/* ---- Trang chủ nhiều hình hơn chữ (2026-12-21) ---- */
+.hero-home{ display:flex!important; align-items:center; justify-content:space-between; gap:12px; }
+.hero-home .hh-txt{ flex:1; position:relative; } .hero-home h1{ font-size:28px!important; } .hero-home p{ margin-top:6px; }
+.hero-home .hh-ring{ position:relative; flex-shrink:0; filter:drop-shadow(0 4px 8px rgba(0,0,0,.2)); }
+.vs-duo{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 16px; }
+.vs-mini{ border-radius:18px; padding:12px 12px 12px; display:grid; gap:2px; box-shadow:0 5px 14px rgba(0,0,0,.07); }
+.vs-mini .vm-ic{ width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; margin-bottom:4px; }
+.vs-mini b{ font-size:15.5px; } .vs-mini small{ font-size:13px; line-height:1.35; color:var(--ink-soft); }
+.vs-mini.bad{ background:linear-gradient(160deg,#FFF1F0,#FFE0DD); border-left:5px solid #D6453D; } .vs-mini.bad .vm-ic{ background:#D6453D; } .vs-mini.bad b{ color:#9B2C25; }
+.vs-mini.good{ background:linear-gradient(160deg,#EDFBF1,#D6F4E0); border-left:5px solid #2E9F5B; } .vs-mini.good .vm-ic{ background:#2E9F5B; } .vs-mini.good b{ color:#176B3A; }
+.map-card{ padding:16px 10px 8px!important; } .map-title{ font-size:15px!important; font-weight:800!important; margin:0 6px 8px!important; display:block!important; background:none!important; padding:0!important; color:var(--accent-deep)!important; text-transform:none!important; letter-spacing:0!important; }
+.map-title small{ font-weight:600; color:var(--ink-soft); font-size:12.5px; }
+.journey-map{ display:block; width:100%; height:auto; }
+.map-pulse{ transform-box:fill-box; transform-origin:center; animation:mapPulse 1.8s ease-out infinite; }
+@keyframes mapPulse{ 0%{ transform:scale(1); opacity:.9 } 100%{ transform:scale(1.7); opacity:0 } }
+.why-d summary{ cursor:pointer; color:var(--accent); font-weight:700; font-size:13.5px; list-style:none; margin-top:4px; } .why-d summary::-webkit-details-marker{ display:none; } .why-d summary::before{ content:"ⓘ "; } .why-d[open] summary{ margin-bottom:4px; }
+.notes-wrap{ margin-top:20px; }
+.notes-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.note-d{ border-radius:16px; background:linear-gradient(160deg,#FFFFFF,#EAF5F7); border:1px solid #CFE6EA; box-shadow:0 4px 12px rgba(15,124,138,.08); overflow:hidden; }
+.note-d[open]{ grid-column:1 / -1; }
+.note-d summary{ list-style:none; cursor:pointer; padding:12px; display:grid; gap:6px; justify-items:start; } .note-d summary::-webkit-details-marker{ display:none; }
+.nd-ic{ width:38px; height:38px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; background:var(--accent-soft); }
+.nd-t{ font-size:13.5px; font-weight:700; line-height:1.3; color:var(--ink); text-wrap:balance; }
+.nd-b{ padding:0 14px 14px; font-size:14.5px; line-height:1.55; color:var(--ink-soft); }
+@media (prefers-reduced-motion:reduce){ .map-pulse{ animation:none } }
+
+/* ---- Gập chữ dài (js/gon-chu.js) ---- */
+.gon-chu:not(.gon-mo){ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; }
+.page-head .gon-chu:not(.gon-mo){ -webkit-line-clamp:2; }
+.gon-nut{ border:0; background:none; font:inherit; font-weight:800; font-size:14px; color:var(--accent); cursor:pointer; padding:4px 0 2px; margin:2px 0 8px; }
+#main-content .page-head + .gon-nut{ color:var(--accent-deep); }
+.page-head .gon-chu ~ .gon-nut{ color:#fff; }
+/* khung gợi ý bị gập: bỏ đệm dưới để dòng thứ 4 không lòi ra trong phần đệm */
+.hint-box.gon-chu:not(.gon-mo){ padding-bottom:0!important; border-bottom-left-radius:0; border-bottom-right-radius:0; margin-bottom:0!important; }
+.hint-box.gon-chu:not(.gon-mo) + .gon-nut{ display:block; width:100%; text-align:left; background:#D9EEF2; margin:0 0 12px; padding:6px 16px 10px; border-radius:0 0 16px 16px; border-left:5px solid var(--accent); }

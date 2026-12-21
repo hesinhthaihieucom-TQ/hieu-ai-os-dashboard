@@ -53,6 +53,39 @@ const EXPLORE = [
 // thấy công sức ra kết quả thật) — tính theo TUẦN (không phải ngày), vì nhịp lên lịch của app vốn
 // đã theo tuần (postsPerDay 1-3/ngày, không phải ai cũng đăng đúng 7/7 ngày) — chuỗi theo ngày sẽ
 // bị "gãy oan" quá dễ, nản hơn là tạo động lực.
+
+// Vòng tròn % tiến độ + bản đồ hành trình dạng SVG (Quỳnh 2026-12-21: "nhiều chữ quá, muốn có sơ đồ,
+// biểu đồ, hiệu ứng thay cho chữ") — nút bấm trên bản đồ dùng chung data-key với các nút khác nên
+// bind() không cần sửa.
+function ringSvg(pct, done, total){
+  const r=30, c=2*Math.PI*r, off=c*(1-pct/100);
+  return `<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${done}/${total}</text><text x="40" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(255,255,255,.9)">bước</text></svg>`;
+}
+function journeyMapSvg(nextIdx, doneMap){
+  const pos=[[85,78],[215,78],[255,200],[155,200],[55,200]];
+  const nodes=STEPS.map((s,i)=>{
+    const [x,y]=pos[i]; const done=doneMap[s.key]; const next=i===nextIdx;
+    const fill=done?'#16A34A':(next?'url(#mapg)':'#fff'); const stroke=done?'#15803D':(next?'#0B5A68':'#9FD3DC');
+    const ico=PAGE_ICON_SVG[s.key]||''; const col=(done||next)?'#fff':'#0B5A68';
+    return `<g data-key="${s.key}" style="cursor:pointer;">
+      ${next?`<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#14A0B0" stroke-width="3" class="map-pulse"/>`:''}
+      <circle cx="${x}" cy="${y}" r="27" fill="${fill}" stroke="${stroke}" stroke-width="3" filter="url(#maps)"/>
+      ${done?`<path d="M${x-10} ${y+1} l7 7 l13 -15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`:`<svg x="${x-13}" y="${y-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ico}</svg>`}
+      <circle cx="${x+22}" cy="${y-22}" r="10" fill="#F2C94C" stroke="#fff" stroke-width="2"/><text x="${x+22}" y="${y-18}" text-anchor="middle" font-size="12" font-weight="800" fill="#4a3300">${i+1}</text>
+      <text x="${x}" y="${y+46}" text-anchor="middle" font-size="13" font-weight="800" fill="#1B2B33">${esc(s.roadmapLabel)}</text>
+      <text x="${x}" y="${y+61}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5b7a82">${esc(s.time)}</text>
+    </g>`;}).join('');
+  return `<svg class="journey-map" viewBox="0 0 340 300" role="img" aria-label="Bản đồ 5 bước: Định Vị, Sửa Kênh, Lên Lịch, Viết Content, Đẩy Bài">
+    <defs><linearGradient id="mapg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A0B0"/><stop offset="1" stop-color="#0B5A68"/></linearGradient>
+    <filter id="maps" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0B5A68" flood-opacity=".28"/></filter>
+    <marker id="mapa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9A441"/></marker></defs>
+    <rect x="6" y="26" width="328" height="104" rx="18" fill="#E3F1F3"/><rect x="6" y="150" width="328" height="124" rx="18" fill="#FFF4D6"/>
+    <text x="18" y="46" font-size="11" font-weight="800" fill="#0B5A68" letter-spacing=".5">NỀN TẢNG · LÀM 1 LẦN</text><text x="18" y="170" font-size="11" font-weight="800" fill="#9A6B0B" letter-spacing=".5">LẶP LẠI MỖI TUẦN</text>
+    <path d="M30 78 H262 C312 78 312 200 262 200 H40" fill="none" stroke="#9FD3DC" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 14"/>
+    <path d="M60 262 Q155 296 250 262" fill="none" stroke="#D9A441" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#mapa)"/><text x="155" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A6B0B">quay lại tuần sau</text>
+    ${nodes}
+  </svg>`;
+}
 function startOfWeekMon(d){
   const x = new Date(d); const day = (x.getDay()+6)%7; x.setDate(x.getDate()-day); x.setHours(0,0,0,0);
   return x;
@@ -162,40 +195,24 @@ function render(container, ctx){
     const doneCount = STEPS.filter(s=>state.done[s.key]).length;
     const donePct = Math.round((doneCount/STEPS.length)*100);
     return `
-      <div class="page-head">
-        <h1>Chào mừng${name?` ${esc(name)}`:''} đến với Xây Nhân Hiệu 👋</h1>
-        <p>Đây là nơi bạn đi qua từng bước để xây dựng thương hiệu cá nhân: định vị đúng trục nội dung, tối ưu kênh, để AI viết bài đều đặn theo đúng giọng văn của bạn, và lên lịch đăng không bị đứt quãng. Đi lần lượt theo checklist bên dưới nếu chưa biết bắt đầu từ đâu.</p>
+      <div class="page-head hero-home">
+        <div class="hh-txt">
+          <h1>Chào${name?` ${esc(name)}`:''} 👋</h1>
+          <p>5 bước để có thương hiệu cá nhân và content đăng đều.</p>
+        </div>
+        <div class="hh-ring" title="${donePct}% hoàn thành">${ringSvg(donePct, doneCount, STEPS.length)}</div>
       </div>
 
       ${!state.loading && doneCount < STEPS.length ? `
-      <div class="vs-row" style="margin-bottom:20px;">
-        ${WHY_FOLLOW_ORDER.map(r=>`
-          <div class="vs-card bad"><span class="mark">✕</span><span>${esc(r.bad)}</span></div>
-          <div class="vs-card good"><span class="mark">✓</span><span>${esc(r.good)}</span></div>
-        `).join('')}
+      <div class="vs-duo">
+        <div class="vs-mini bad"><span class="vm-ic">✕</span><b>Mở app viết liền</b><small>Không định vị, viết xong không biết đúng trục chưa</small></div>
+        <div class="vs-mini good"><span class="vm-ic">✓</span><b>Đi đúng thứ tự</b><small>Tiến trình tự lưu, quay lại vẫn còn nguyên</small></div>
       </div>` : ''}
 
+      ${!state.loading ? `<div class="card map-card"><h3 class="map-title">🗺️ Bản đồ hành trình</h3>${journeyMapSvg(nextIdx, state.done)}</div>` : ''}
+
       <div class="card">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">📋 Quy trình dùng app hiệu quả nhất</h3>
-        ${!state.loading ? `
-        <div class="progress-bar-wrap">
-          <span>${donePct}%</span>
-          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${donePct}%;"></div></div>
-          <span class="progress-bar-count">${doneCount}/${STEPS.length} bước</span>
-        </div>
-        <div class="roadmap">
-          ${STEPS.map((s,i)=>{
-            const isDone = state.done[s.key];
-            const isNext = i===nextIdx;
-            return `
-            <div class="roadmap-step ${isDone?'is-done':''} ${isNext?'is-next':''}">
-              <div class="roadmap-line"></div>
-              <div class="roadmap-dot">${isDone?'✓':(i+1)}</div>
-              <div class="roadmap-label">${esc(s.roadmapLabel)}</div>
-            </div>
-          `;}).join('')}
-        </div>
-        ` : ''}
+        <h3 class="map-title">📋 Việc cần làm</h3>
         ${state.loading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div>` : STEPS.map((s,i)=>{
           const isDone = state.done[s.key];
           const isNext = i===nextIdx;
@@ -213,7 +230,7 @@ function render(container, ctx){
               </div>
               <div class="txt">
                 <b>${esc(s.label)}</b> <span class="time-chip">⏱ ${esc(s.time)}</span><br>
-                <span style="color:var(--ink-soft);font-size:14.5px;">${esc(s.why)}</span>
+                <details class="why-d"><summary>Vì sao?</summary><span style="color:var(--ink-soft);font-size:14.5px;">${esc(s.why)}</span></details>
               </div>
             </div>
             <button class="${isNext?'btn':'btn-ghost btn'} btn-sm" data-key="${s.key}">${isDone?'Xem lại →':(isNext?'Bắt đầu →':'→')}</button>
@@ -225,14 +242,12 @@ function render(container, ctx){
 
       ${isProminent ? reviewSectionHtml() + upgradeBannerHtml() : ''}
 
-      <div class="card" style="margin-top:20px;background:var(--accent-soft);">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">Lưu ý quan trọng</h3>
-        ${IMPORTANT_NOTES.map(n=>`
-          <div style="display:flex;gap:10px;padding:8px 0;font-size:15px;line-height:1.55;">
-            <span style="flex-shrink:0;">${n.icon}</span>
-            <span>${n.text}</span>
-          </div>
-        `).join('')}
+      <div class="notes-wrap">
+        <h3 class="map-title">💡 Lưu ý nhanh <small>(bấm để đọc)</small></h3>
+        <div class="notes-grid">
+        ${IMPORTANT_NOTES.map(n=>{ const m=n.text.match(/^<b>(.*?)<\/b>([\s\S]*)$/); const t=m?m[1]:n.text; const rest=m?m[2]:''; return `
+          <details class="note-d"><summary><span class="nd-ic">${n.icon}</span><span class="nd-t">${t}</span></summary><div class="nd-b">${rest.replace(/^\s*[—–-]\s*/,'')}</div></details>`; }).join('')}
+        </div>
       </div>
 
       <div style="margin-top:24px;">
