@@ -13,8 +13,7 @@ ${FORMAT_GUIDE}
 NGUYÊN TẮC:
 - Dựa vào định vị đã chốt (ngành, trục nội dung, hình ảnh nên xây, style) để chọn ra 2-3 dạng phù hợp NHẤT — không phải liệt kê hết.
 - Ưu tiên dạng khớp cả ngành lẫn mức độ thoải mái xuất hiện trước camera của người dùng nếu có trong dữ liệu.
-- Giải thích ngắn gọn, cụ thể vì sao dạng đó phù hợp với đúng định vị này — không nói chung chung.
-- Trong đoạn giải thích (ly_do), bọc 2-4 cụm từ khoá quan trọng nhất trong dấu **...** (ví dụ: **talking head kết hợp storytelling**) để người đọc lướt nhanh vẫn nắm được ý chính — không bọc cả câu, chỉ bọc đúng cụm từ cốt lõi.`;
+- Giải thích vì sao dạng đó phù hợp với đúng định vị này bằng 2-3 Ý NGẮN RIÊNG BIỆT (diem_manh), KHÔNG viết thành 1 đoạn văn dài — mỗi ý tối đa 12 từ, đi thẳng vào 1 lý do cụ thể (vd: "Giọng tâm linh cần nói trực diện mới đủ sức nặng"), không nói chung chung, không lặp ý giữa các câu.`;
 
 const TOOL_GOI_Y = {
   name: 'xuat_goi_y_dinh_dang',
@@ -30,9 +29,9 @@ const TOOL_GOI_Y = {
           type: 'object',
           properties: {
             dinh_dang: { type: 'string', enum: SUGGESTABLE_FORMAT_NAMES },
-            ly_do: { type: 'string' },
+            diem_manh: { type: 'array', minItems: 2, maxItems: 3, items: { type: 'string' }, description: 'Mỗi phần tử là 1 lý do ngắn (tối đa 12 từ), không phải đoạn văn.' },
           },
-          required: ['dinh_dang', 'ly_do'],
+          required: ['dinh_dang', 'diem_manh'],
         },
       },
     },

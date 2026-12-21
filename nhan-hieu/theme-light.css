@@ -740,3 +740,9 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 .fmt-col.ok .fmt-col-ic{ background:#16A34A; } .fmt-col.no .fmt-col-ic{ background:#DC2626; }
 .fmt-col.ok .fmt-chips span{ background:#fff!important; border:0!important; box-shadow:0 2px 6px rgba(22,163,74,.18)!important; }
 .fmt-col.no .fmt-chips span{ background:#fff!important; border:0!important; box-shadow:0 2px 6px rgba(220,38,38,.18)!important; }
+
+/* ---- Gợi ý Dạng Content (suggestBlock): thay đoạn văn dài bằng 2-3 ý ngắn có icon, dễ lướt
+   (Quỳnh 21/12: "ít chữ hơn, thêm minh hoạ, người ta không thích đọc chữ dài"). ---- */
+.sug-points{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:9px; }
+.sug-points li{ position:relative; padding-left:28px; font-size:15px; line-height:1.4; font-weight:600; color:#111827; }
+.sug-points li::before{ content:"✓"; position:absolute; left:0; top:0; width:19px; height:19px; border-radius:50%; background:#111827; color:#fff; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; }
