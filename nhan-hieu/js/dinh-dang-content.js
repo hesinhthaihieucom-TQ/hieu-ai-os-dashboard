@@ -242,7 +242,7 @@ function render(container, ctx){
         <input type="text" id="fmt-search" placeholder="Tìm theo tên dạng content hoặc ngành, ví dụ: sức khoẻ, coach, video..." value="${esc(state.query)}"
           style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
       </div>
-      ${list.length>1 ? `<div class="chip-links" style="margin-top:-8px;">${list.map(f=>`<a class="chip-link" href="#fmt-${f.id}" data-jump="${f.id}">${esc(f.name)}</a>`).join('')}</div>` : ''}
+      ${list.length>1 ? `<select id="fmt-jump-select" style="width:100%;margin:-10px 0 16px;padding:11px 14px;border-radius:999px;border:2px solid #1C1410;background:#1C1410;color:#FDBA74;font-weight:800;font-size:15px;"><option value="">↕ Nhảy nhanh tới 1 trong ${list.length} dạng…</option>${list.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>` : ''}
       ${list.length===0 ? `<div style="color:var(--ink-soft);">Không tìm thấy dạng content phù hợp với từ khoá này.</div>` : ''}
       ${list.map(f=>{
         const isChosen = state.chosen.includes(f.id);
@@ -296,14 +296,19 @@ function render(container, ctx){
     }
     const retry = container.querySelector('[data-action="retry-suggest"]');
     if(retry) retry.onclick = fetchSuggestions;
+    function jumpToFormat(id){
+      const target = container.querySelector(`#fmt-${id}`);
+      if(!target) return;
+      const body = target.querySelector('details.fmt-body');
+      if(body) body.open = true;
+      target.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    const jumpSelect = container.querySelector('#fmt-jump-select');
+    if(jumpSelect) jumpSelect.onchange = () => { if(jumpSelect.value) jumpToFormat(jumpSelect.value); jumpSelect.value=''; };
     container.querySelectorAll('[data-jump]').forEach(el=>{
       el.onclick = (e) => {
         e.preventDefault();
-        const target = container.querySelector(`#fmt-${el.getAttribute('data-jump')}`);
-        if(!target) return;
-        const body = target.querySelector('details.fmt-body');
-        if(body) body.open = true;
-        target.scrollIntoView({ behavior:'smooth', block:'start' });
+        jumpToFormat(el.getAttribute('data-jump'));
       };
     });
     container.querySelectorAll('[data-choose]').forEach(el=>{
