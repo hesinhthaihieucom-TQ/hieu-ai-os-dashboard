@@ -9,6 +9,7 @@ const TOUR_STEPS = [
 const CANVAS_W = 1080, CANVAS_H = 1350;
 const DEMO_TITLE = 'Facebook đang **trả lương** ảnh\ncao gấp đôi video?';
 const DEMO_HANDLE = '@tenban';
+const DEMO_BODY = '1. Một **ý đầu tiên** ngắn gọn.\n2. Một **ý thứ hai** dễ nhớ.\n\nCâu chốt kèm lời mời **bình luận ngay**.';
 
 // Kích thước ảnh xuất ra — chiều rộng giữ cố định 1080 (chuẩn Instagram/Facebook), chỉ đổi chiều
 // cao theo tỉ lệ khung mong muốn, để không phải tính lại scale riêng cho từng kích thước.
@@ -19,11 +20,20 @@ const SIZES = [
 ];
 
 // Bố cục chữ — vị trí/căn lề/kiểu nền, tổng hợp từ các mẫu Canva thực tế.
+// 6 mẫu dưới lấy trực tiếp từ các template Canva thật của chị Quỳnh (link chị gửi 21/12, 7 trang —
+// trang 1 là hướng dẫn dùng file, bỏ qua): bottom-center/top-center/quote-left/caption-bar đã có từ
+// trước khớp đúng 4/6 mẫu (ảnh có chữ hook + handle). 2 mẫu mới thêm: plain-center (chữ nổi trực
+// tiếp lên ảnh, KHÔNG có lớp mờ/thanh nền — mẫu "Sung túc về vật chất...") và listicle-dark (thẻ dài
+// nền tối, tiêu đề + nội dung nhiều dòng kiểu liệt kê — mẫu "Điểm báo đầu năm..."). Mẫu còn lại (ảnh
+// chụp màn hình thống kê/doanh thu ghép lên ảnh) KHÔNG đưa vào đây vì là ảnh chụp thật mỗi lần khác
+// nhau, không phải bố cục lặp lại được.
 const LAYOUTS = [
   { key:'bottom-center', label:'Chữ dưới - căn giữa', desc:'Chữ đè lên ảnh, căn giữa phía dưới, nền mờ dần — giống mẫu ảnh thời trang/ảnh nói chuyện.', textPos:'bottom', align:'center', decor:'gradient-bottom' },
   { key:'top-center', label:'Chữ trên - căn giữa', desc:'Chữ nằm phía trên ảnh, căn giữa — hợp ảnh có phần trên tối/rộng như ảnh bàn thờ, không gian, phong cảnh.', textPos:'top', align:'center', decor:'gradient-top' },
   { key:'quote-left', label:'Trích dẫn - lề trái', desc:'Chữ lề trái có vạch nhấn bên cạnh, kiểu trích dẫn/quan điểm — giống mẫu ảnh triết lý, thông điệp sâu.', textPos:'middle', align:'left', decor:'accent-bar' },
   { key:'caption-bar', label:'Thanh chú thích dưới', desc:'Thanh nền tối liền khối ở đáy ảnh, chữ nằm gọn trong đó — giống mẫu ảnh chân dung, phỏng vấn.', textPos:'bottom', align:'center', decor:'solid-bar' },
+  { key:'plain-center', label:'Chữ nổi trực tiếp', desc:'Chữ in thẳng lên ảnh, không có lớp mờ hay thanh nền — hợp ảnh đã đủ tương phản (trời, ảnh chân dung sáng).', textPos:'middle', align:'center', decor:'none' },
+  { key:'listicle-dark', label:'Thẻ dài - nền tối', desc:'Cả thẻ nền tối (không bắt buộc có ảnh), tiêu đề lớn + nội dung nhiều dòng kiểu liệt kê — hợp bài dài, đầu năm, checklist, lời khuyên nhiều ý.', textPos:'middle', align:'center', decor:'card-list' },
 ];
 
 // Font chữ — 3 kiểu, đều hỗ trợ tiếng Việt có dấu.
@@ -140,7 +150,7 @@ function drawLines(ctx, lines, opts){
   ctx.shadowBlur = 0;
 }
 
-function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY }){
+function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY }){
   const layout = LAYOUTS.find(l=>l.key===layoutKey) || LAYOUTS[0];
   const font = FONTS.find(f=>f.key===fontKey) || FONTS[0];
   const color = COLORS.find(c=>c.key===colorKey) || COLORS[0];
@@ -153,6 +163,47 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
   if(bgImage) drawImageCover(cx, bgImage, 0, 0, W, H, { zoom: imgZoom, offsetX: imgOffsetX, offsetY: imgOffsetY });
   else { cx.fillStyle = '#2F6F62'; cx.fillRect(0,0,W,H); }
   cx.textBaseline = 'alphabetic';
+
+  // Thẻ dài - nền tối (mẫu "Điểm báo đầu năm..."): tự vẽ hết eyebrow/tiêu đề/nội dung rồi dừng, không
+  // chạy chung với logic bottom/top/quote/caption-bar bên dưới (khác hẳn shape dữ liệu: 2 khối chữ cỡ
+  // khác nhau thay vì 1 khối title + handle).
+  if(layout.decor === 'card-list'){
+    cx.fillStyle = bgImage ? 'rgba(8,8,6,0.82)' : '#15130F';
+    cx.fillRect(0,0,W,H);
+
+    const padX = 72*scale, maxW = W - padX*2;
+    const topPad = 64*scale, bottomPad = 56*scale;
+    const eyebrowSize = Math.round(26*scale);
+
+    let cursorY = topPad;
+    if(handle && handle.trim()){
+      cx.font = `italic 500 ${eyebrowSize}px 'Be Vietnam Pro', sans-serif`;
+      cx.fillStyle = '#FFFFFF';
+      const hw = cx.measureText(handle).width;
+      cx.fillText(handle, W/2 - hw/2, cursorY + eyebrowSize*0.8);
+      cursorY += eyebrowSize + 22*scale;
+    }
+
+    const titleFit = fitTitle(cx, title, {
+      maxWidth: maxW, maxHeight: (H - topPad - bottomPad) * 0.42,
+      baseFontSize: 46*scale, minFontSize: 24*scale, lineHeightRatio: 1.22,
+      fontFamily: font.family, fontWeight: font.weight,
+    });
+    const titleStartY = cursorY + titleFit.fontSize*0.85;
+    cx.font = `${font.weight} ${titleFit.fontSize}px '${font.family}', sans-serif`;
+    drawLines(cx, titleFit.lines, { align:'center', x: W/2, startY: titleStartY, lineHeight: titleFit.lineHeight, highlightColor: color.hex });
+    cursorY = titleStartY + (titleFit.lines.length-1)*titleFit.lineHeight + titleFit.lineHeight*0.62 + 28*scale;
+
+    const bodyFit = fitTitle(cx, body||'', {
+      maxWidth: maxW, maxHeight: Math.max(H - bottomPad - cursorY, 24*scale),
+      baseFontSize: 30*scale, minFontSize: 16*scale, lineHeightRatio: 1.45,
+      fontFamily: 'Be Vietnam Pro', fontWeight: 500,
+    });
+    const bodyStartY = cursorY + bodyFit.fontSize*0.85;
+    cx.font = `500 ${bodyFit.fontSize}px 'Be Vietnam Pro', sans-serif`;
+    drawLines(cx, bodyFit.lines, { align:'center', x: W/2, startY: bodyStartY, lineHeight: bodyFit.lineHeight, highlightColor: color.hex });
+    return;
+  }
 
   const maxTextWidth = W - marginX*2 - (isAccent ? 24*scale : 0);
   const handleFontSize = Math.round((layout.decor==='solid-bar' ? 24 : 30) * scale);
@@ -172,6 +223,7 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
   if(layout.key === 'bottom-center'){ zoneTop = 0.40*H; zoneBottom = 0.86*H; baseFontSize = 58*scale; minFontSize = 24*scale; }
   else if(layout.key === 'top-center'){ zoneTop = 0.07*H; zoneBottom = 0.46*H; baseFontSize = 54*scale; minFontSize = 22*scale; }
   else if(layout.key === 'quote-left'){ zoneTop = 0.26*H; zoneBottom = 0.74*H; baseFontSize = 46*scale; minFontSize = 20*scale; }
+  else if(layout.key === 'plain-center'){ zoneTop = 0.44*H; zoneBottom = 0.80*H; baseFontSize = 52*scale; minFontSize = 22*scale; }
   else { zoneTop = 0.60*H; zoneBottom = 0.97*H; baseFontSize = 44*scale; minFontSize = 18*scale; } // caption-bar
 
   const availableHeight = Math.max((zoneBottom - zoneTop) - bottomExtra, minFontSize*1.2);
@@ -254,7 +306,7 @@ function render(container, ctx){
   // thường — coi như "làm lại" từ ảnh cũ, không phải sửa từng chữ trong ảnh gốc.
   const pendingImageBg = window.PendingImageBg;
   window.PendingImageBg = null;
-  const state = { bgImage:null, bgImageDataUrl:null, layout:'bottom-center', font:'oswald', color:'yellow', title:pendingTitle || DEMO_TITLE, subtitle:'', handle:DEMO_HANDLE, size:'doc',
+  const state = { bgImage:null, bgImageDataUrl:null, layout:'bottom-center', font:'oswald', color:'yellow', title:pendingTitle || DEMO_TITLE, subtitle:'', body:'', handle:DEMO_HANDLE, size:'doc',
     imgZoom:1, imgOffsetX:0, imgOffsetY:0, titleSavedAsHook:false };
 
   if(pendingImageBg){
@@ -269,7 +321,7 @@ function render(container, ctx){
   function persistDraft(){
     saveModuleDraft(ctx, DRAFT_KEY, {
       bgImageDataUrl: state.bgImageDataUrl, layout: state.layout, font: state.font, color: state.color,
-      title: state.title, subtitle: state.subtitle, handle: state.handle, size: state.size,
+      title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, size: state.size,
       imgZoom: state.imgZoom, imgOffsetX: state.imgOffsetX, imgOffsetY: state.imgOffsetY,
     });
   }
@@ -349,9 +401,15 @@ function render(container, ctx){
             <button class="btn-ghost btn btn-sm" data-action="save-title-as-hook" ${state.titleSavedAsHook?'disabled':''}>${state.titleSavedAsHook?'Đã lưu vào Kho Hook ✓':'Lưu tiêu đề này vào Kho Hook'}</button>
           </div>
 
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;">Tiêu đề phụ <span style="font-weight:400;color:var(--ink-soft);">(không bắt buộc)</span></label>
-          <div style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">1 dòng ngắn bổ sung ý, hiện trắng nghiêng dưới tiêu đề chính. Để trống nếu không cần.</div>
-          <input type="text" id="ta-subtitle" value="${esc(state.subtitle)}" placeholder="Ví dụ: Dựa trên số liệu nội bộ 2026" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
+          ${state.layout==='listicle-dark' ? `
+            <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;">Nội dung (liệt kê)</label>
+            <div style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">Mỗi dòng 1 ý, dòng trống để ngắt đoạn. Bọc từ khoá muốn tô màu nhấn trong dấu **...**.</div>
+            <textarea id="ta-body" placeholder="${esc('Điểm 1: Một khoản tiền cũ bất ngờ quay về tay bạn.\nĐiểm 2: Một người lâu không gặp chủ động tìm đến.\n\nGặp đủ, vận đã chuyển — bấm lưu và cmt ĐÃ ĐỌC để đón nhận.')}" style="min-height:140px;">${esc(state.body)}</textarea>
+          ` : `
+            <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;">Tiêu đề phụ <span style="font-weight:400;color:var(--ink-soft);">(không bắt buộc)</span></label>
+            <div style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">1 dòng ngắn bổ sung ý, hiện trắng nghiêng dưới tiêu đề chính. Để trống nếu không cần.</div>
+            <input type="text" id="ta-subtitle" value="${esc(state.subtitle)}" placeholder="Ví dụ: Dựa trên số liệu nội bộ 2026" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
+          `}
 
           <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 6px;">Handle thương hiệu</label>
           <input type="text" id="ta-handle" value="${esc(state.handle)}" placeholder="@tenban" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
@@ -370,11 +428,11 @@ function render(container, ctx){
 
   function paintAll(){
     const main = container.querySelector('#ta-canvas');
-    if(main) paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, title: state.title, subtitle: state.subtitle, handle: state.handle, bgImage: state.bgImage, ...imgTransform() });
+    if(main) paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, ...imgTransform() });
 
     container.querySelectorAll('.ta-thumb-layout').forEach(c=>{
       const key = c.getAttribute('data-thumb-layout');
-      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: state.font, colorKey: state.color, title: DEMO_TITLE, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
+      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: state.font, colorKey: state.color, title: DEMO_TITLE, body: DEMO_BODY, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
     });
     container.querySelectorAll('.ta-thumb-font').forEach(c=>{
       const key = c.getAttribute('data-thumb-font');
@@ -450,6 +508,9 @@ function render(container, ctx){
     const subtitleInput = container.querySelector('#ta-subtitle');
     if(subtitleInput) subtitleInput.oninput = () => { state.subtitle = subtitleInput.value; paintAll(); persistDraft(); };
 
+    const bodyInput = container.querySelector('#ta-body');
+    if(bodyInput) bodyInput.oninput = () => { state.body = bodyInput.value; paintAll(); persistDraft(); };
+
     const handleInput = container.querySelector('#ta-handle');
     if(handleInput) handleInput.oninput = () => { state.handle = handleInput.value; paintAll(); persistDraft(); };
 
@@ -503,7 +564,7 @@ function render(container, ctx){
       if(!draft) return;
       Object.assign(state, {
         layout: draft.layout || state.layout, font: draft.font || state.font, color: draft.color || state.color,
-        title: draft.title || state.title, subtitle: draft.subtitle || state.subtitle, handle: draft.handle || state.handle, size: draft.size || state.size,
+        title: draft.title || state.title, subtitle: draft.subtitle || state.subtitle, body: draft.body || state.body, handle: draft.handle || state.handle, size: draft.size || state.size,
         imgZoom: draft.imgZoom != null ? draft.imgZoom : state.imgZoom,
         imgOffsetX: draft.imgOffsetX != null ? draft.imgOffsetX : state.imgOffsetX,
         imgOffsetY: draft.imgOffsetY != null ? draft.imgOffsetY : state.imgOffsetY,
