@@ -27,10 +27,31 @@
     });
     root.querySelectorAll('[data-count]').forEach(c=>{ if(c.dataset.cd) return; c.dataset.cd='1'; const to=+c.dataset.count||0; c.textContent='0'; let n=0; const st=Math.max(1,Math.ceil(to/30)); const t=setInterval(()=>{ n=Math.min(to,n+st); c.textContent=n.toLocaleString('vi-VN'); if(n>=to) clearInterval(t); },30); });
   }
+
+  // Danh sách bước (ol) thành SƠ ĐỒ DÒNG CHẢY: trục dọc nối các nút tròn màu, mỗi bước có biểu tượng đoán
+  // theo từ khoá + thẻ nổi; bước cuối là cờ đích. Không đổi nội dung chữ, chỉ thêm class + 1 span biểu
+  // tượng, nên module nào vẽ lại cũng được áp lại (Quỳnh 2026-12-21: "bước 1, 2, 4 đừng toàn chữ, làm sơ đồ").
+  const ICONS=[[/\bai\b|gemini|chatgpt|prompt|câu lệnh|midjourney/i,'🤖'],[/canva|capcut|công cụ|app/i,'🧰'],[/chụp/i,'📸'],[/quay|video|reel/i,'🎬'],[/viết|soạn|caption|nội dung|tiêu đề|chữ/i,'✍️'],[/dán|chép|copy|paste/i,'📋'],[/chọn|bấm|nhấn|mở/i,'👆'],[/đăng|gửi|xuất bản/i,'📤'],[/lưu|tải/i,'💾'],[/chờ|đợi|phút|giây/i,'⏳'],[/kiểm|đọc lại|xem lại|sửa/i,'🔍'],[/hook|mở đầu|câu đầu/i,'🪝'],[/phong cách|nhất quán|thương hiệu|nhận diện/i,'⭐'],[/ý tưởng|ý/i,'💡']];
+  function flow(root){
+    root.querySelectorAll('ol').forEach(ol=>{
+      if(ol.dataset.flow) return;
+      const lis=[...ol.children].filter(x=>x.tagName==='LI');
+      if(lis.length<2 || lis.length>12) return;
+      if(ol.closest('.error-box')) return;
+      ol.dataset.flow='1'; ol.classList.add('flow');
+      lis.forEach((li,i)=>{
+        li.dataset.n = li.dataset.n || String(i+1);
+        li.style.setProperty('--fc', ['#14A0B0','#8B5CF6','#F59E0B','#EC4899','#34B26B','#3B82F6'][i%6]);
+        const hit=ICONS.find(x=>x[0].test(li.textContent)); 
+        const ic=document.createElement('span'); ic.className='fl-ic'; ic.textContent = (i===lis.length-1 && lis.length>2) ? '🏁' : (hit?hit[1]:'▪️');
+        li.insertBefore(ic, li.firstChild);
+      });
+    });
+  }
   function apply(root){
     if(!root.dataset.t0) root.dataset.t0 = String(Date.now());
     else if(Date.now() - Number(root.dataset.t0) > 2500) root.classList.add('no-anim');
-    reveal(root);
+    reveal(root); flow(root);
     root.querySelectorAll('.page-head p, .hint-box').forEach(el=>{
       if(el.dataset.gon) return;
       if(el.closest('.error-box')) return;
