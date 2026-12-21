@@ -898,7 +898,11 @@
   .an-vid{grid-column:1/-1;border:2px dashed #9ec7cd;border-radius:12px;background:#f3f9fa;padding:12px;text-align:center}.an-vt{font-weight:700;color:#0f7c8a;cursor:pointer;display:block;padding:10px}.an-vid video{width:100%;max-height:300px;border-radius:10px}.an-x{margin-top:8px;border:0;background:#fee2e2;color:#991b1b;border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}.an-vt[hidden],.an-vid video[hidden],.an-x[hidden]{display:none}
   .an-ra{width:100%;border-radius:14px;margin-top:12px}.an-lk{display:block;border:2px solid #0f7c8a;border-radius:14px;padding:12px;text-decoration:none;font-weight:800;color:#0f7c8a}.an-g{font-size:14px;color:#6b7280}#an-bao{margin-top:8px;font-weight:700}.an-lon{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:12px}.an-lon img{max-width:100%;max-height:100%;border-radius:10px}
   .muoi-ill{display:block;width:100%;max-width:240px;margin:8px auto 4px}.muoi-ngay{background:#f3f9fa;border-radius:16px;padding:14px}.muoi-bar{display:flex;gap:4px;border-radius:14px;overflow:hidden;margin:8px 0 12px;font-weight:800;font-size:15px;text-align:center;line-height:1.3}.muoi-bar>div{padding:14px 6px;min-width:0}.mb-m{flex:1;background:#f4d58d;color:#7a5a12}.mb-l{background:#bfe6ee;color:#0b5a68}.muoi-hoi b{display:block;margin-bottom:4px}.muoi-hoi p{margin:0}
-  .nhac summary{cursor:pointer;padding:6px 0;font-size:18px}.nh-ds{display:grid;gap:8px;margin:10px 0}.nh-d{display:grid;grid-template-columns:auto 96px 1fr;gap:10px;align-items:center;background:#f3f9fa;border-radius:12px;padding:10px}.nh-d input[type=checkbox]{width:22px;height:22px}.nh-d input[type=time]{box-sizing:border-box;min-width:0;width:100%;font:inherit;font-size:16px;border:1px solid #d1d5db;border-radius:8px;padding:6px;background:#fff}.nh-d span{font-size:15px;line-height:1.35}
+  .nhac{margin-top:14px;border-radius:24px;padding:18px 16px 16px;background:linear-gradient(145deg,#062f38,#0b5a68 60%,#0f7c8a);color:#fff;box-shadow:0 10px 26px rgba(6,47,56,.28);position:relative;overflow:hidden}.nhac::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(231,196,111,.45),transparent 70%)}
+  .nh-dau{display:flex;align-items:center;gap:12px;position:relative;z-index:1;margin-bottom:14px}.nh-chuong{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#e7c46f,#d9a441);font-size:26px;box-shadow:0 4px 12px rgba(0,0,0,.25)}.nh-dau b{display:block;font-size:20px}.nh-dau small{display:block;font-size:14.5px;color:rgba(255,255,255,.8);line-height:1.35}
+  .nh-ds{display:grid;gap:10px;position:relative;z-index:1}.nh-d{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;background:#fff;color:#1b2b33;border-radius:18px;padding:12px;position:relative;cursor:pointer;transition:opacity .2s}.nh-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--bg);font-size:23px}.nh-tx{display:grid;gap:6px;min-width:0}.nh-tx b{font-size:15px;line-height:1.3}
+  .nh-tx input[type=time]{box-sizing:border-box;width:112px;min-width:0;font:inherit;font-weight:800;font-size:17px;color:#0f7c8a;border:0;border-radius:10px;padding:6px 10px;background:#eef7f8}.nh-cb{position:absolute;opacity:0;pointer-events:none}.nh-sw{width:50px;height:30px;border-radius:15px;background:#cfd8dc;position:relative;transition:background .2s;flex:none}.nh-sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .2s}.nh-cb:checked~.nh-sw{background:#0f9d7a}.nh-cb:checked~.nh-sw::after{transform:translateX(20px)}.nh-d:has(.nh-cb:not(:checked)){opacity:.55}
+  .nh-nut{position:relative;z-index:1;width:100%;margin-top:14px;border:0;border-radius:16px;padding:15px;font:inherit;font-weight:800;font-size:17px;color:#062f38;background:linear-gradient(135deg,#f2d98a,#d9a441);box-shadow:0 6px 16px rgba(0,0,0,.3);cursor:pointer}.nh-ghi{position:relative;z-index:1;margin:10px 2px 0;font-size:13.5px;color:rgba(255,255,255,.75);line-height:1.45}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -929,11 +933,10 @@
 <div class="toi"><label class="toi-anh" aria-label="Chọn ảnh đại diện"><img id="toi-img" alt="Ảnh đại diện của bạn" hidden><span id="toi-trong">📷</span><input type="file" id="toi-file" accept="image/*" hidden></label>
 <div class="toi-chu"><b id="toi-chao">Chào bạn 👋</b><input id="toi-ten" maxlength="30" placeholder="Điền tên của bạn" aria-label="Tên của bạn" autocomplete="given-name"><button type="button" id="toi-luu" class="toi-luu">Lưu</button><small id="toi-bao">Bấm vào vòng tròn để chọn ảnh. Chỉ lưu trên máy này.</small><span id="toi-ngay" class="toi-ngay" hidden></span></div></div>
 <div class="hn" id="hn"><div id="hn-tt"></div><div class="hn-chon" id="hn-chon"></div><div class="hn-nut"><button type="button" id="hn-menu" class="nk-nut">Xem thực đơn hôm nay</button><button type="button" id="hn-doi" class="hn-doi">Đổi plan</button></div></div>
-<details class="card nhac" id="nhac"><summary><b>⏰ Nhắc lịch mỗi ngày</b></summary>
-<p>Bấm 1 nút, điện thoại sẽ thêm lịch nhắc cho các ngày còn lại của chương trình vào ứng dụng Lịch, có chuông báo đúng giờ. Bỏ tick mục nào bạn không cần, đổi giờ nếu muốn.</p>
+<section class="nhac" id="nhac"><div class="nh-dau"><span class="nh-chuong">🔔</span><div><b>Nhắc lịch mỗi ngày</b><small>Điện thoại báo đúng giờ, không bỏ sót việc nào</small></div></div>
 <div class="nh-ds" id="nh-ds"></div>
-<button type="button" class="nk-nut" id="nh-tao">Thêm nhắc lịch vào điện thoại</button>
-<p class="an-g" id="nh-bao">Khi máy hỏi, chọn "Thêm tất cả" (Add All). Muốn tắt nhắc thì xoá các lịch "Đồng Hồ Cát" trong ứng dụng Lịch.</p></details><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn</strong><small>Món ăn từng ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>Theo dõi chỉ số</strong><small>Việc mỗi ngày, cân, BMI</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Dinh dưỡng</strong><small>Ăn gì, tránh gì</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Chống chỉ định</strong><small>Ai không nên làm</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Tiêu hoá và đốt mỡ</strong><small>Ăn vào đi đâu, đốt mỡ khi nào</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>4 Plan</strong><small>So sánh và cách ra plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Triệu chứng</strong><small>Những ngày đầu khó chịu</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Tài liệu gốc</strong><small>Lấy từ đâu</small></a></div>
+<button type="button" class="nh-nut" id="nh-tao"><span>🔔</span> Bật nhắc lịch trên điện thoại</button>
+<p class="nh-ghi" id="nh-bao">Máy sẽ hỏi thêm lịch, bạn chọn "Thêm tất cả". Muốn tắt thì xoá các lịch "Đồng Hồ Cát" trong ứng dụng Lịch.</p></section><img class="ill bia" src="img/bia-ai.jpg" alt="Ảnh minh hoạ: cô gái mặc đồ tập đứng cạnh đồng hồ cát"><h2 class="nhom">🛠️ Thực hành & tra cứu</h2><div class="tiles"><a class="tile d" href="#thucdon"><span class="ic">🥗</span><strong>Thực đơn</strong><small>Món ăn từng ngày</small></a><a class="tile e" href="#bmi"><span class="ic">⚖️</span><strong>Theo dõi chỉ số</strong><small>Việc mỗi ngày, cân, BMI</small></a><a class="tile g" href="#muoi"><span class="ic">🧂</span><strong>Pha nước muối</strong><small>Theo lượng nước</small></a><a class="tile a" href="#chuong-5"><span class="ic">🔎</span><strong>Dinh dưỡng</strong><small>Ăn gì, tránh gì</small></a></div><h2 class="nhom">📖 Kiến thức</h2><div class="tiles"><a class="tile r" href="#antoan"><span class="ic">⚠️</span><strong>Chống chỉ định</strong><small>Ai không nên làm</small></a><a class="tile a" href="#chuong-1"><span class="ic">🍽️</span><strong>Tiêu hoá và đốt mỡ</strong><small>Ăn vào đi đâu, đốt mỡ khi nào</small></a><a class="tile c" href="#chuong-3"><span class="ic">⏳</span><strong>4 Plan</strong><small>So sánh và cách ra plan</small></a><a class="tile g" href="#chuong-4"><span class="ic">🌙</span><strong>Triệu chứng</strong><small>Những ngày đầu khó chịu</small></a><a class="tile d" href="#nguon"><span class="ic">📚</span><strong>Tài liệu gốc</strong><small>Lấy từ đâu</small></a></div>
 <h2 class="nhom">🍵 Gợi ý thêm (ngoài chương trình)</h2><div class="tiles"><a class="tile a" href="#unimate"><span class="ic">🍵</span><strong>Unimate</strong><small>Hay đói vặt? Xem thử</small></a></div><div class="kpi-grid">
       <div class="status-card" data-status="info">
        <div class="kpi-label">Thời lượng một khóa</div>
@@ -1275,7 +1278,7 @@
 <div class="card" id="nhatky"><h3>📈 Nhật ký cân nặng</h3><p>Cân vào buổi sáng, ghi một số. Chỉ lưu trên máy này.</p>
 <div class="row"><div><label for="nk-ngay">Ngày</label><input id="nk-ngay" type="date"></div><div><label for="nk-can">Cân nặng (kg)</label><input id="nk-can" inputmode="decimal" placeholder="60"></div></div>
 <label class="nk-anh" for="nk-anh">📷 Thêm ảnh chụp cân (không bắt buộc)</label><input id="nk-anh" type="file" accept="image/*" hidden><img id="nk-xem" alt="Ảnh cân" hidden>
-<button type="button" class="nk-nut" id="nk-luu">Lưu cân hôm nay</button><div id="nk-bao" aria-live="polite"></div><div id="nk-ds"></div></div>
+<button type="button" class="nk-nut" id="nk-luu">Lưu cân hôm nay</button><div id="nk-bao" aria-live="polite"></div><div id="nk-ds"></div><button type="button" class="nk-nut nk-phu" id="nk-tao">Tạo ảnh tổng hợp cân theo ngày</button><div id="nk-kq"></div></div>
 <details class="card" id="anh"><summary><b>📸 Ảnh và video trước – sau</b></summary>
 <p>Chụp 4 góc: trước, trái, phải, sau. Cùng chỗ đứng, cùng ánh sáng, cùng quần áo. Ảnh chỉ lưu trên máy này, không gửi đi đâu.</p>
 <h4>Ban đầu (trước khi bắt đầu)</h4><div class="an-luoi" id="an-dau"></div>
@@ -2516,8 +2519,8 @@ document.querySelectorAll('.page-grid table').forEach(t=>{const rows=[...t.rows]
 /* Nhắc lịch: tạo file lịch .ics có chuông báo, lặp mỗi ngày. App web không tự bật thông báo khi đang đóng nếu không có máy chủ, nên dùng ứng dụng Lịch của máy */
 (function(){
  const $=id=>document.getElementById(id),D1=new Date(2026,11,21);
- const M=[['can','06:30','Cân buổi sáng, chụp hình gửi nhóm',1],['n1','10:00','Uống nước (nước muối 1 lít và nước lọc)',1],['n2','15:00','Uống nước, nhớ uống hết 1 lít nước muối',1],['gui','18:00','Gửi hình cân và nhật ký lên nhóm (hạn 19h)',1],['an','12:30','Đến giờ ăn theo thực đơn',0]];
- $('nh-ds').innerHTML=M.map(m=>'<label class="nh-d"><input type="checkbox" data-i="'+m[0]+'"'+(m[3]?' checked':'')+'><input type="time" value="'+m[1]+'" data-t="'+m[0]+'"><span>'+m[2]+'</span></label>').join('');
+ const M=[['can','06:30','Cân buổi sáng, chụp hình gửi nhóm',1,'⚖️','#e8f4ff'],['n1','10:00','Uống nước (nước muối 1 lít và nước lọc)',1,'💧','#e3f6f4'],['n2','15:00','Uống nước, nhớ uống hết 1 lít nước muối',1,'💧','#e3f6f4'],['gui','18:00','Gửi hình cân và nhật ký lên nhóm (hạn 19h)',1,'📤','#fff1e3'],['an','12:30','Đến giờ ăn theo thực đơn',0,'🍽️','#f3ecff']];
+ $('nh-ds').innerHTML=M.map(m=>'<label class="nh-d" style="--bg:'+m[5]+'"><span class="nh-ic">'+m[4]+'</span><span class="nh-tx"><b>'+m[2]+'</b><input type="time" value="'+m[1]+'" data-t="'+m[0]+'" aria-label="Giờ nhắc"></span><input class="nh-cb" type="checkbox" data-i="'+m[0]+'"'+(m[3]?' checked':'')+'><span class="nh-sw"></span></label>').join('');
  const p2=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate());
  window.dhcIcs=()=>{const t=new Date(),h=new Date(t.getFullYear(),t.getMonth(),t.getDate()),n=Math.round((h-D1)/864e5)+1,st=n>=1?h:D1,cnt=n>=1?Math.max(1,24-n+1):24,dt=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
   const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hieu//Dong Ho Cat//VI','CALSCALE:GREGORIAN','X-WR-CALNAME:Đồng Hồ Cát'];let dem=0;
@@ -2527,6 +2530,44 @@ document.querySelectorAll('.page-grid table').forEach(t=>{const rows=[...t.rows]
  $('nh-tao').onclick=()=>{const ics=window.dhcIcs();if(!ics){$('nh-bao').textContent='Bạn tick ít nhất 1 mục nhé.';return}
   const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='nhac-dong-ho-cat.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   $('nh-bao').textContent='Đã tạo lịch. Nếu máy hỏi, chọn "Thêm tất cả" (Add All). Muốn tắt thì xoá các lịch "Đồng Hồ Cát" trong ứng dụng Lịch.'};
+})();
+</script>
+<script>
+/* Ảnh tổng hợp cân theo từng ngày: ảnh mặt cân + số kg + chênh so với ngày đầu */
+(function(){
+ const $=id=>document.getElementById(id),H=window.DHC,F='Be Vietnam Pro, Arial, sans-serif';
+ const so=x=>x.toFixed(1).replace('.',','),ng=k=>k.slice(8)+'/'+k.slice(5,7);
+ const nap=u=>new Promise(ok=>{if(!u)return ok(null);const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=u});
+ const rr=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+ $('nk-tao').onclick=async()=>{const bao=$('nk-bao'),kq=$('nk-kq');kq.innerHTML='';
+  let cn={},ten='';try{const a=JSON.parse(localStorage.getItem('dhc-luu'))||{};cn=a.can||{};ten=(a.ten||'').trim()}catch(e){}
+  const ks=Object.keys(cn).sort();if(ks.length<2){bao.textContent='Bạn ghi cân ít nhất 2 ngày thì mới tạo được ảnh tổng hợp nhé.';return}
+  bao.textContent='Đang tạo ảnh...';
+  try{const im={};for(const k of ks)try{im[k]=await nap(await H.get('can:'+k))}catch(e){}
+  const n=ks.length,cols=n<=4?2:n<=9?3:4,m=24,W=1080,tw=Math.floor((W-m*(cols+1))/cols),th=tw+96,rows=Math.ceil(n/cols),top=300,Hh=top+rows*(th+m)+m+90;
+  await(document.fonts&&document.fonts.ready);
+  const c=document.createElement('canvas');c.width=W;c.height=Hh;const g=c.getContext('2d');
+  let bg=g.createLinearGradient(0,0,W*.4,Hh);bg.addColorStop(0,'#062f38');bg.addColorStop(.55,'#0b5a68');bg.addColorStop(1,'#0f7c8a');g.fillStyle=bg;g.fillRect(0,0,W,Hh);
+  let gl=g.createRadialGradient(W-60,60,10,W-60,60,520);gl.addColorStop(0,'rgba(217,178,90,.38)');gl.addColorStop(1,'rgba(217,178,90,0)');g.fillStyle=gl;g.fillRect(0,0,W,Hh);
+  const A=cn[ks[0]],B=cn[ks[n-1]],l=B-A;
+  g.fillStyle='#e7c46f';g.font='700 28px '+F;if('letterSpacing'in g)g.letterSpacing='6px';g.fillText('ĐỒNG HỒ CÁT · K45',m+6,84);if('letterSpacing'in g)g.letterSpacing='0px';
+  g.fillStyle='#fff';g.font='800 76px '+F;g.fillText('CÂN NẶNG MỖI NGÀY',m+4,170);
+  g.fillStyle='rgba(255,255,255,.88)';g.font='500 32px '+F;g.fillText((ten?ten+' · ':'')+n+' ngày ghi cân',m+6,222);
+  g.fillStyle=l<0?'#e7c46f':'#fff';g.font='800 56px '+F;g.textAlign='right';g.fillText(l<0?'−'+so(Math.abs(l))+' kg':so(A)+' → '+so(B)+' kg',W-m-6,222);g.textAlign='left';
+  ks.forEach((k,i)=>{const x=m+(i%cols)*(tw+m),y=top+Math.floor(i/cols)*(th+m),w=cn[k],d=w-A;
+   g.save();g.shadowColor='rgba(0,0,0,.4)';g.shadowBlur=22;g.shadowOffsetY=8;rr(g,x,y,tw,th,22);g.fillStyle='#0a3f4a';g.fill();g.restore();
+   g.save();rr(g,x,y,tw,th,22);g.clip();
+   const i0=im[k];if(i0){const r=Math.max(tw/i0.width,tw/i0.height),a=i0.width*r,b=i0.height*r;g.drawImage(i0,x+(tw-a)/2,y+(tw-b)/2,a,b)}else{g.fillStyle='#14707f';g.fillRect(x,y,tw,tw);g.fillStyle='#fff';g.font='800 '+Math.round(tw/4)+'px '+F;g.textAlign='center';g.fillText(so(w),x+tw/2,y+tw/2+tw/12);g.textAlign='left'}
+   g.fillStyle='rgba(6,47,56,.88)';g.fillRect(x,y+tw-50,tw,50);g.fillStyle='#fff';g.font='700 '+(cols>3?22:26)+'px '+F;g.fillText('Ngày '+ng(k),x+14,y+tw-16);
+   g.restore();
+   g.fillStyle='#fff';g.font='800 '+(cols>3?34:42)+'px '+F;g.fillText(so(w)+' kg',x+16,y+tw+52);
+   if(i>0){g.fillStyle=d<0?'#e7c46f':'rgba(255,255,255,.7)';g.font='700 '+(cols>3?22:26)+'px '+F;g.textAlign='right';g.fillText((d>0?'+':d<0?'−':'')+so(Math.abs(d)),x+tw-14,y+tw+52);g.textAlign='left'}
+   else{g.fillStyle='rgba(255,255,255,.7)';g.font='600 '+(cols>3?20:24)+'px '+F;g.textAlign='right';g.fillText('Ngày đầu',x+tw-14,y+tw+52);g.textAlign='left'}});
+  g.fillStyle='rgba(255,255,255,.5)';g.font='500 22px '+F;g.textAlign='center';g.fillText('HỆ SINH THÁI HIỂU · Cẩm nang Đồng Hồ Cát',W/2,Hh-30);g.textAlign='left';
+  const url=c.toDataURL('image/jpeg',.9);
+  kq.innerHTML='<img src="'+url+'" alt="Ảnh tổng hợp cân theo ngày" class="an-ra"><div class="hn-nut"><button type="button" class="nk-nut" id="nk-chia">Chia sẻ / gửi nhóm</button><a class="hn-doi an-lk" id="nk-luuanh" download="can-moi-ngay-dong-ho-cat.jpg" href="'+url+'">Lưu ảnh</a></div>';
+  $('nk-chia').onclick=()=>c.toBlob(b=>{const f=new File([b],'can-moi-ngay-dong-ho-cat.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Cân nặng mỗi ngày'}).catch(()=>{});else $('nk-luuanh').click()},'image/jpeg',.9);
+  bao.textContent=''}catch(e){bao.textContent='Không tạo được ảnh, bạn thử lại nhé.'}};
 })();
 </script>
 </body>
