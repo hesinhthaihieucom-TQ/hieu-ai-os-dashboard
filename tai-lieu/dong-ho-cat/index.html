@@ -916,6 +916,19 @@
   #nguon .card ul{list-style:none;padding:0;margin:0 0 12px}#nguon .card li{position:relative;padding:12px 12px 12px 52px;margin:0 0 10px;border-radius:16px;background:linear-gradient(160deg,#f4fafb,#e9f4f6);border:1px solid #d6ebee}#nguon .card li::before{content:attr(data-i);position:absolute;left:12px;top:10px;font-size:26px}
   .page-grid>section>h2{position:relative;padding-bottom:10px}.page-grid>section>h2::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,#e7c46f,#d9a441)}
   #bmi .card,#bmi .step,#thucdon .card{border:1px solid #d6ebee;box-shadow:0 8px 20px rgba(15,124,138,.1);border-radius:20px}
+  .hn-chon{gap:10px}.hn-chon button.pc{display:grid;gap:3px;justify-items:center;text-align:center;padding:14px 8px 12px;border:0;border-radius:18px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);position:relative;overflow:hidden;transition:transform .15s}.hn-chon button.pc:active{transform:scale(.97)}.hn-chon button.pc::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .pc .pc-i{font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}.pc b{font-size:16.5px;font-weight:800}.pc small{font-size:12.5px;font-weight:600;opacity:.92;line-height:1.25}
+  .pc.pc1{background:linear-gradient(145deg,#3fae6b,#1f7f4d)}.pc.pc2{background:linear-gradient(145deg,#2fa3c4,#1a6f8f)}.pc.pc3{background:linear-gradient(145deg,#f0a53a,#d9741a)}.pc.pcdhc{background:linear-gradient(145deg,#8a5cc7,#5a3a96)}
+  .hn-chon button.pc.on{outline:4px solid #e7c46f;outline-offset:2px}.hn-chon button.pc1.on{background:linear-gradient(145deg,#3fae6b,#1f7f4d)}.hn-chon button.pc2.on{background:linear-gradient(145deg,#2fa3c4,#1a6f8f)}.hn-chon button.pc3.on{background:linear-gradient(145deg,#f0a53a,#d9741a)}.hn-chon button.pcdhc.on{background:linear-gradient(145deg,#8a5cc7,#5a3a96)}.hn-chon button.pc.on::before{content:"✓ Đang chọn";position:absolute;left:8px;top:6px;font-size:11px;font-weight:800;background:#fff;color:#0b5a68;border-radius:8px;padding:1px 6px;z-index:1}
+  /* khung nhạt -> khung có màu, bóng, viền vàng nhẹ */
+  .old .card,.old.card{background:linear-gradient(160deg,#ffffff,#f3fafb);border:1px solid #cfe6ea;border-left:5px solid #0f7c8a;border-radius:20px;box-shadow:0 8px 20px rgba(15,124,138,.12)}
+  .old .card.warn,.old.warn{border-left-color:#d6453d;background:linear-gradient(160deg,#fff,#fff3f1)}
+  .old table th{background:linear-gradient(135deg,#0f7c8a,#0b5a68);color:#fff}
+  .old h3{color:#0b5a68}
+  /* chữ xuống dòng gọn: không để từ lẻ một mình cuối dòng */
+  h1,h2,h3,h4,button,summary,figcaption,.dai strong,.dai small,.pc b,.pc small,.mau-dau b,.mau-nut,.tile b,.oldnav a{text-wrap:balance}
+  p,li,small,span,td{text-wrap:pretty}
+  .pc b{white-space:nowrap;font-size:15.5px}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -2459,8 +2472,9 @@ document.querySelectorAll('.page-grid table').forEach(t=>{const rows=[...t.rows]
  let pl='';try{pl=localStorage.getItem(KP)||''}catch(e){}if(!P[pl])pl='';
  let mo=!pl;
  const ngayD=()=>{const t=new Date();return Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-D1)/864e5)+1};
+ const PI={'1':['🥗','Ăn 1,5 cữ<br>mỗi ngày'],'2':['🍽️','Ăn 1 lần<br>mỗi ngày'],'3':['💧','Chỉ uống nước<br>Cần bác sĩ theo dõi'],'dhc':['⏳','Trứng luộc<br>Cần bác sĩ theo dõi']};
  function hn(){const n=ngayD(),c=$('hn-chon'),tt=$('hn-tt'),x=P[pl];
-  c.hidden=!mo;c.innerHTML=mo?Object.keys(P).map(k=>'<button type="button" data-p="'+k+'"'+(k===pl?' class="on"':'')+'>'+P[k].t+'</button>').join(''):'';
+  c.hidden=!mo;c.innerHTML=mo?Object.keys(P).map(k=>'<button type="button" data-p="'+k+'" class="pc pc'+k+(k===pl?' on':'')+'"><span class="pc-i" data-p="'+k+'">'+PI[k][0]+'</span><b data-p="'+k+'">'+P[k].t+'</b><small data-p="'+k+'">'+PI[k][1]+'</small></button>').join(''):'';
   let h='';
   if(mo&&!pl)h='<b>Bạn đang theo plan nào?</b><span>Chọn một plan, hôm nào trang cũng nhắc đúng việc của bạn.</span>';
   else if(mo)h='<b>Đổi sang plan nào?</b>';
@@ -2586,5 +2600,6 @@ document.querySelectorAll('.page-grid table').forEach(t=>{const rows=[...t.rows]
   bao.textContent=''}catch(e){bao.textContent='Không tạo được ảnh, bạn thử lại nhé.'}};
 })();
 </script>
+<script>/* chữ ngắn thì cân đều các dòng, không rớt từ lẻ */(function(){function b(){document.querySelectorAll('li,p,label,b,span,td,th,div.row,.nh-ds div').forEach(function(e){if(e.children.length>3||e.closest('.pc'))return;var n=(e.textContent||'').trim().length;if(n>=8&&n<=130)e.style.textWrap='balance'})}b();window.addEventListener('hashchange',function(){setTimeout(b,50)});setTimeout(b,1500)})()</script>
 </body>
 </html>
