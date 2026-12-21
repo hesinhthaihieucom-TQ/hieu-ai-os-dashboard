@@ -72,16 +72,16 @@ function journeyMapSvg(nextIdx, doneMap){
       <circle cx="${x}" cy="${y}" r="27" fill="${fill}" stroke="${stroke}" stroke-width="3" filter="url(#maps)"/>
       ${done?`<path d="M${x-10} ${y+1} l7 7 l13 -15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`:`<svg x="${x-13}" y="${y-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ico}</svg>`}
       <circle cx="${x+22}" cy="${y-22}" r="10" fill="#F2C94C" stroke="#fff" stroke-width="2"/><text x="${x+22}" y="${y-18}" text-anchor="middle" font-size="12" font-weight="800" fill="#4a3300">${i+1}</text>
-      <text x="${x}" y="${y+46}" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">${esc(s.roadmapLabel)}</text>
-      <text x="${x}" y="${y+61}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7C6A5C">${esc(s.time)}</text>
+      <text x="${x}" y="${y+46}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${esc(s.roadmapLabel)}</text>
+      <text x="${x}" y="${y+61}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#D1C7BF">${esc(s.time)}</text>
     </g>`;}).join('');
   return `<svg class="journey-map" viewBox="0 0 340 300" role="img" aria-label="Bản đồ 5 bước: Định Vị, Sửa Kênh, Lên Lịch, Viết Content, Đẩy Bài">
     <defs><linearGradient id="mapg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#C2410C"/></linearGradient>
     <filter id="maps" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#C2410C" flood-opacity=".28"/></filter>
     <marker id="mapa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F0C24B"/></marker></defs>
-    <rect x="6" y="26" width="328" height="104" rx="18" fill="#FFEDD5"/><rect x="6" y="150" width="328" height="124" rx="18" fill="#FFF4D6"/>
-    <text x="18" y="46" font-size="11" font-weight="800" fill="#C2410C" letter-spacing=".5">NỀN TẢNG · LÀM 1 LẦN</text><text x="18" y="170" font-size="11" font-weight="800" fill="#9A6B0B" letter-spacing=".5">LẶP LẠI MỖI TUẦN</text>
-    <path d="M30 78 H262 C312 78 312 200 262 200 H40" fill="none" stroke="#FDBA74" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 14"/>
+    <rect x="6" y="26" width="328" height="104" rx="18" fill="rgba(255,255,255,.07)"/><rect x="6" y="150" width="328" height="124" rx="18" fill="rgba(240,194,75,.1)"/>
+    <text x="18" y="46" font-size="11" font-weight="800" fill="#FB923C" letter-spacing=".5">NỀN TẢNG · LÀM 1 LẦN</text><text x="18" y="170" font-size="11" font-weight="800" fill="#F0C24B" letter-spacing=".5">LẶP LẠI MỖI TUẦN</text>
+    <path d="M30 78 H262 C312 78 312 200 262 200 H40" fill="none" stroke="#FB923C" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 14" opacity=".7"/>
     <path d="M60 262 Q155 296 250 262" fill="none" stroke="#F0C24B" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#mapa)"/><text x="155" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A6B0B">quay lại tuần sau</text>
     ${nodes}
   </svg>`;
@@ -314,34 +314,29 @@ function render(container, ctx){
 
   function reviewSectionHtml(){
     const alreadyRewarded = !!(ctx.profile && ctx.profile.review_reward_given);
+    const list = state.reviews || [];
+    const form = state.reviewJustSubmitted
+      ? `<div class="rv-form" style="background:#F0FDF4;color:#14532D;border:1px solid #BBF7D0;"><b>✓ Cảm ơn bạn đã gửi đánh giá!</b></div>`
+      : `<details class="rv-form" ${state.reviewComment||state.reviewError?'open':''}>
+          <summary><span style="font-size:26px;">🎁</span><span><b>${alreadyRewarded?'Chia sẻ trải nghiệm của bạn':'Viết đánh giá, nhận 20 lượt AI'}</b>${!alreadyRewarded?'<small>từ 50 từ trở lên</small>':''}</span></summary>
+          <div class="rv-tip">Kể 3–5 điều bạn thích nhất: viết nhanh hơn bao nhiêu, tự tin hơn thế nào, tiết kiệm mấy tiếng mỗi tuần…</div>
+          <textarea id="rv-comment" placeholder="Ví dụ: 1. Viết bài nhanh hơn hẳn  2. AI bám đúng giọng văn của mình  3. Lên lịch cả tuần chỉ 5 phút…">${esc(state.reviewComment||'')}</textarea>
+          ${state.reviewError?`<div class="error-box" style="margin-top:10px;">${esc(state.reviewError)}</div>`:''}
+          <div class="btn-row" style="margin-top:10px;justify-content:flex-start;"><button class="btn btn-sm" data-action="submit-review" ${state.reviewSubmitting?'disabled':''}>${state.reviewSubmitting?'Đang gửi…':'Gửi đánh giá'}</button></div>
+        </details>`;
+    const cards = state.reviewsLoading ? `<div style="color:var(--ink-soft);">Đang tải…</div>`
+      : list.length===0 ? `<div style="color:var(--ink-soft);">Chưa có đánh giá nào được duyệt.</div>`
+      : `<div class="rv-swipe">${list.map((r,i)=>{ const nm=r.display_name||'Ẩn danh'; const long=(r.comment||'').length>220; return `
+          <div class="rv-card" data-rvc="${i}">
+            <div class="rv-top"><span class="rv-av">${esc(nm.trim().charAt(0).toUpperCase()||'?')}</span><span><b>${esc(nm)}</b><small>${esc(new Date(r.created_at).toLocaleDateString('vi-VN'))}</small></span><span class="rv-stars">★★★★★</span></div>
+            <div class="rv-q">${esc(r.comment)}</div>
+            ${long?`<button class="rv-more" data-action="rv-more">Đọc thêm</button>`:''}
+          </div>`; }).join('')}</div>`;
     return `
       <div style="margin-top:28px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;">⭐ Đánh giá từ mọi người</h3>
-        <div class="card" style="margin-bottom:16px;background:var(--accent-soft);border:1px solid var(--accent);">
-          ${state.reviewJustSubmitted
-            ? `<div style="color:var(--accent);font-weight:600;font-size:15.5px;">✓ Cảm ơn bạn đã gửi đánh giá!</div>`
-            : `
-            ${!alreadyRewarded ? `<div style="font-size:16.5px;font-weight:700;color:var(--danger);margin-bottom:10px;">🎁 Tặng ngay 20 lượt AI miễn phí khi viết từ 50 từ trở lên!</div>` : ''}
-            <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Khoe trải nghiệm của bạn — kể thoải mái 3-5 điều bạn thích nhất</label>
-            <div style="font-size:13.5px;color:var(--ink-soft);margin-bottom:8px;">Viết nhanh hơn bao nhiêu, tự tin hơn thế nào, tiết kiệm được bao nhiêu thời gian mỗi tuần... Viết càng thật, càng chi tiết càng tốt, cảm nhận của bạn sẽ truyền cảm hứng cho rất nhiều người sau này.</div>
-            <textarea id="rv-comment" placeholder="Ví dụ: 1. Viết bài nhanh hơn hẳn trước đây, mỗi tuần tiết kiệm được vài tiếng 2. AI bám đúng giọng văn của mình, đọc lên như chính mình viết 3. Lên lịch tuần không còn phải nghĩ, cứ theo AI gợi ý là xong..." style="min-height:70px;">${esc(state.reviewComment)}</textarea>
-            ${state.reviewError?`<div class="error-box" style="margin-top:10px;">${esc(state.reviewError)}</div>`:''}
-            <div class="btn-row" style="margin-top:10px;justify-content:flex-start;">
-              <button class="btn btn-sm" data-action="submit-review" ${state.reviewSubmitting?'disabled':''}>${state.reviewSubmitting?'Đang gửi…':'Gửi đánh giá'}</button>
-            </div>
-          `}
-        </div>
-        ${state.reviewsLoading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải…</div>`
-          : state.reviews.length===0 ? `<div style="color:var(--ink-soft);font-size:15.5px;">Chưa có đánh giá nào được duyệt.</div>`
-          : (state.showAllReviews ? state.reviews : state.reviews.slice(0, REVIEWS_COLLAPSED_COUNT)).map(r=>`
-            <div class="section">
-              <div class="body" style="white-space:pre-wrap;">${esc(r.comment)}</div>
-              <div style="font-size:13.5px;color:var(--ink-soft);margin-top:8px;">${esc(r.display_name||'Ẩn danh')} · ${esc(new Date(r.created_at).toLocaleDateString('vi-VN'))}</div>
-            </div>
-          `).join('')}
-        ${!state.showAllReviews && state.reviews.length > REVIEWS_COLLAPSED_COUNT ? `
-          <div class="btn-row" style="justify-content:flex-start;"><span class="btn-ghost btn btn-sm" data-action="show-all-reviews">Xem thêm ${state.reviews.length - REVIEWS_COLLAPSED_COUNT} đánh giá →</span></div>
-        ` : ''}
+        <div class="rv-head"><h3>⭐ Mọi người nói gì</h3>${list.length?`<small>${list.length} đánh giá · vuốt →</small>`:''}</div>
+        ${cards}
+        ${form}
       </div>
     `;
   }
@@ -354,8 +349,7 @@ function render(container, ctx){
     if(rvComment) rvComment.oninput = ()=>{ state.reviewComment = rvComment.value; };
     const rvSubmit = container.querySelector('[data-action="submit-review"]');
     if(rvSubmit) rvSubmit.onclick = submitReview;
-    const showAllRvBtn = container.querySelector('[data-action="show-all-reviews"]');
-    if(showAllRvBtn) showAllRvBtn.onclick = ()=>{ state.showAllReviews = true; draw(); };
+    container.querySelectorAll('[data-action="rv-more"]').forEach(btn=>{ btn.onclick=()=>{ const c=btn.closest('.rv-card'); const o=c.classList.toggle('open'); btn.textContent=o?'Thu gọn':'Đọc thêm'; }; });
   }
 
   boot();
