@@ -43,10 +43,10 @@ const IMPORTANT_NOTES = [
 ];
 
 const EXPLORE = [
-  { key:'kho-content', label:'Kho Content' },
-  { key:'kho-hook', label:'Kho Hook' },
-  { key:'tao-anh', label:'Tạo Ảnh Thương Hiệu' },
-  { key:'tro-giup', label:'Hỏi & Trợ Giúp' },
+  { key:'kho-content', icon:'📚', label:'Kho Content' },
+  { key:'kho-hook', icon:'🪝', label:'Kho Hook' },
+  { key:'tao-anh', icon:'🖼️', label:'Tạo Ảnh Thương Hiệu' },
+  { key:'tro-giup', icon:'💬', label:'Hỏi & Trợ Giúp' },
 ];
 
 // "Momentum" thấy được (2026-08-29, theo yêu cầu chị Quỳnh: giữ chân bằng tâm lý sợ mất chuỗi +
@@ -213,29 +213,20 @@ function render(container, ctx){
 
       <div class="card">
         <h3 class="map-title">📋 Việc cần làm</h3>
-        ${state.loading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div>` : STEPS.map((s,i)=>{
+        ${state.loading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div>` : `<div class="tl">${STEPS.map((s,i)=>{
           const isDone = state.done[s.key];
           const isNext = i===nextIdx;
-          const groupHeader = (i===0 || STEPS[i-1].group!==s.group)
-            ? `<div style="font-size:12.5px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin:${i===0?'0':'16px'} 0 8px;">${esc(STEP_GROUP_LABEL[s.group])}</div>`
-            : '';
-          return `
-          ${groupHeader}
-          <div class="list-item">
-            <div style="display:flex;align-items:flex-start;gap:12px;">
-              <div style="flex-shrink:0;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;
-                background:${isDone?'var(--accent)':'var(--accent-soft)'};color:${isDone?'#fff':'var(--accent)'};">
-                ${isDone?'<span style="font-size:17px;font-weight:700;">✓</span>':stepIconSvg(s.key)}
-                <span style="position:absolute;bottom:-4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--ink-soft);">${i+1}</span>
-              </div>
-              <div class="txt">
-                <b>${esc(s.label)}</b> <span class="time-chip">⏱ ${esc(s.time)}</span><br>
-                <details class="why-d"><summary>Vì sao?</summary><span style="color:var(--ink-soft);font-size:14.5px;">${esc(s.why)}</span></details>
-              </div>
+          const gh = (i===0 || STEPS[i-1].group!==s.group) ? `<div class="tl-g">${esc(STEP_GROUP_LABEL[s.group])}</div>` : '';
+          return `${gh}
+          <div class="tl-row ${isDone?'done':''} ${isNext?'next':''}">
+            <span class="tl-n">${isDone?'✓':(i+1)}</span>
+            <div class="tl-b" data-key="${s.key}">
+              <span class="tl-ic">${stepIconSvg(s.key)}</span>
+              <span class="tl-t"><b>${esc(s.label)}</b><small>⏱ ${esc(s.time)}</small></span>
+              <span class="tl-go">${isDone?'Xem lại':(isNext?'Bắt đầu':'')}<i>→</i></span>
             </div>
-            <button class="${isNext?'btn':'btn-ghost btn'} btn-sm" data-key="${s.key}">${isDone?'Xem lại →':(isNext?'Bắt đầu →':'→')}</button>
-          </div>
-        `;}).join('')}
+            <details class="why-d"><summary>Vì sao?</summary><span>${esc(s.why)}</span></details>
+          </div>`;}).join('')}</div>`}
       </div>
 
       ${momentumSectionHtml()}
@@ -251,9 +242,9 @@ function render(container, ctx){
       </div>
 
       <div style="margin-top:24px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;">Khám phá thêm</h3>
-        <div class="chips">
-          ${EXPLORE.map(e=>`<div class="chip" data-key="${e.key}">${esc(e.label)}</div>`).join('')}
+        <h3 class="map-title">🧭 Khám phá thêm</h3>
+        <div class="ex-grid">
+          ${EXPLORE.map(e=>`<div class="ex-t" data-key="${e.key}"><span class="ex-ic">${e.icon||'•'}</span><b>${esc(e.label)}</b><i>→</i></div>`).join('')}
         </div>
       </div>
 
@@ -280,23 +271,15 @@ function render(container, ctx){
       return `<div style="flex:1;min-width:2px;height:${h}px;background:${v>0?'var(--accent)':'var(--line)'};border-radius:2px;" title="${d}/${now.getMonth()+1}: ${v} view"></div>`;
     }).join('');
     return `
-      <div class="card" style="margin-top:20px;">
-        <h3 style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:14px;">🔥 Đà đăng bài của bạn</h3>
-        <div style="display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px;">
-          <div>
-            <div data-count="${state.streak}" style="font-size:32px;font-weight:800;color:var(--accent);line-height:1;">${state.streak}</div>
-            <div style="font-size:14px;color:var(--ink-soft);margin-top:4px;">tuần liên tục có đăng bài</div>
-          </div>
-          <div>
-            <div data-count="${state.monthlyViews}" style="font-size:32px;font-weight:800;line-height:1;">${state.monthlyViews.toLocaleString('vi-VN')}</div>
-            <div style="font-size:14px;color:var(--ink-soft);margin-top:4px;">tổng view tháng này</div>
-          </div>
+      <div class="streak-d">
+        <div class="sd-top"><span class="sd-fire">🔥</span><b>Đà đăng bài của bạn</b></div>
+        <div class="sd-nums">
+          <div><div class="sd-n" data-count="${state.streak}">${state.streak}</div><small>tuần liên tục<br>có đăng bài</small></div>
+          <div class="sd-line"></div>
+          <div><div class="sd-n w" data-count="${state.monthlyViews}">${state.monthlyViews.toLocaleString('vi-VN')}</div><small>view<br>tháng này</small></div>
         </div>
-        ${!state.thisWeekHasPost && state.streak>0 ? `<div class="hint-box" style="margin-bottom:14px;">Tuần này chưa có bài nào được đánh dấu đã đăng — đăng ngay để giữ chuỗi <b>${state.streak} tuần liên tục</b>!</div>` : ''}
-        ${state.monthlyViews>0 ? `
-          <div style="display:flex;gap:3px;align-items:flex-end;height:48px;">${bars}</div>
-          <div style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;">Số view theo ngày trong tháng này (bài đã đăng, tính theo view bạn tự điền ở Lịch Đăng Bài)</div>
-        ` : `<div style="font-size:14px;color:var(--ink-soft);">Chưa có view nào ghi nhận tháng này — điền view thật ở Lịch Đăng Bài sau khi đăng bài để theo dõi hiệu quả theo thời gian.</div>`}
+        ${!state.thisWeekHasPost && state.streak>0 ? `<div class="sd-warn">⚠️ Tuần này chưa đăng — đăng ngay để giữ chuỗi <b>${state.streak} tuần</b></div>` : ''}
+        ${state.monthlyViews>0 ? `<div class="sd-bars">${bars}</div>` : `<div class="sd-empty">📈 Điền view thật ở Lịch Đăng Bài để xem biểu đồ ở đây</div>`}
       </div>
     `;
   }

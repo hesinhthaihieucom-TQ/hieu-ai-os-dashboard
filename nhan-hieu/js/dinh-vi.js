@@ -144,13 +144,12 @@ function render(container, ctx){
         </div>
       `;
     }
+    const KI={san_pham_so:'💻',khoa_hoc:'🎓',aff_nguoi_khac:'🔗',aff_cua_toi:'🛒',cong_dong:'👥',khac:'📌'};
     return `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;">
-        <div><b>${esc(a.label)}</b>${a.kind!=='cong_dong'?` <span style="color:var(--ink-soft);">(${esc(ASSET_KINDS[a.kind]||a.kind||'')})</span>`:''}${a.url?`<br><span style="color:var(--ink-soft);font-size:13.5px;">${esc(a.url)}</span>`:''}${a.cta_mau?`<br><span style="color:var(--ink-soft);font-size:13.5px;font-style:italic;">CTA mẫu: "${esc(a.cta_mau)}"</span>`:''}</div>
-        <div style="display:flex;gap:12px;">
-          <span style="color:var(--accent);cursor:pointer;font-size:13.5px;" data-edit-asset="${a.id}">Sửa</span>
-          <span style="color:var(--danger);cursor:pointer;font-size:13.5px;" data-del-asset="${a.id}">Xoá</span>
-        </div>
+      <div class="as-card">
+        <span class="as-ic">${KI[a.kind]||'📌'}</span>
+        <div class="as-b"><b>${esc(a.label)}</b>${a.kind!=='cong_dong'?`<em>${esc(ASSET_KINDS[a.kind]||a.kind||'')}</em>`:''}${a.url?`<small>${esc(a.url.replace(/^https?:\/\//,''))}</small>`:''}</div>
+        <span class="as-x" data-edit-asset="${a.id}" title="Sửa">✏️</span><span class="as-x" data-del-asset="${a.id}" title="Xoá">✕</span>
       </div>
     `;
   }
@@ -423,7 +422,7 @@ function render(container, ctx){
     const serif = opts && opts.serif;
     return `<div class="section${highlight?' highlight':''}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin-bottom:0;">${esc(field.title)}</h3>
+        <h3 style="margin-bottom:0;"><span class="sec-ic">${({ket_luan:"🎯",tong_quan:"🧭",ho_so:"🪪",loi_the:"💎",hinh_anh:"🖼️",ban_sac:"✨",giong_dieu:"🎙️",khong_theo_duoi:"🚫"})[fieldKey]||"📌"}</span>${esc(field.title)}</h3>
         ${!isEditing ? `<span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-edit-section="${fieldKey}">✏️ Sửa</span>` : ''}
       </div>
       ${isEditing ? `
@@ -521,22 +520,21 @@ function render(container, ctx){
       </div>
       ${state.saveError?`<div class="error-box" style="margin-bottom:14px;">${esc(state.saveError)}</div>`:''}
       ${incompleteCount>0 ? `
-      <div class="card" style="margin-bottom:14px;border-color:var(--gold);">
+      <div class="card dv-prog" style="margin-bottom:14px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap;">
           <b style="font-size:15px;">📝 Định vị mới trả lời ${answeredCount}/${QUESTIONS.length} câu</b>
           <span style="font-size:12.5px;color:var(--ink-soft);">${Math.round(answeredCount/QUESTIONS.length*100)}%</span>
         </div>
-        <div style="height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-bottom:10px;">
-          <div style="height:100%;background:var(--gold);width:${Math.round(answeredCount/QUESTIONS.length*100)}%;"></div>
+        <div class="dvp-bar">
+          <div style="height:100%;width:${Math.round(answeredCount/QUESTIONS.length*100)}%;"></div>
         </div>
         <div style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Còn ${incompleteCount} câu chưa trả lời — AI càng hiểu bạn kỹ thì content viết ra sau này càng đúng chất giọng và câu chuyện thật của bạn. Trả lời tiếp lúc nào rảnh — không cần gõ lại các câu đã trả lời, nhưng khi bấm "Xem kết quả" ở cuối sẽ chạy lại AI để ra bản đầy đủ hơn (tính thêm 8 lượt, giống "Sửa lại câu trả lời").</div>
         <button class="btn btn-sm" data-action="continue-unanswered">Trả lời tiếp câu còn thiếu →</button>
       </div>
       ` : ''}
-      <div class="card" style="margin-bottom:14px;background:var(--accent-soft);text-align:center;">
-        <h3 style="margin-bottom:6px;">✅ Định vị xong rồi — bước tiếp theo</h3>
-        <div style="font-size:14.5px;color:var(--ink-soft);margin-bottom:12px;">Qua mục Lịch Đăng Bài để bắt đầu lên lịch — bấm "❓ Hướng dẫn" ở đó để xem cách dùng từng bước.</div>
-        <button class="btn" data-action="go-lich-dang">Sang Lịch Đăng Bài →</button>
+      <div class="dv-done">
+        <span class="dvd-ic">✅</span><div class="dvd-t"><b>Định vị xong rồi</b><small>Bước tiếp: lên lịch đăng bài</small></div>
+        <button class="btn btn-sm" data-action="go-lich-dang">Lịch Đăng →</button>
       </div>
       <div class="card">
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Tên kênh Facebook/TikTok</label>
@@ -562,38 +560,32 @@ function render(container, ctx){
             `;
           }
           return `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;">
-            <b>${esc(b.name)}</b>
-            <div style="display:flex;gap:12px;">
-              <span style="color:var(--accent);cursor:pointer;font-size:13.5px;" data-edit-brand="${b.id}">Sửa</span>
-              <span style="color:var(--danger);cursor:pointer;font-size:13.5px;" data-del-brand="${b.id}">Xoá</span>
-            </div>
-          </div>
+          <div class="bd-chip"><b>${esc(b.name)}</b><span data-edit-brand="${b.id}" title="Sửa">✏️</span><span data-del-brand="${b.id}" title="Xoá">✕</span></div>
         `;
         }).join('')}
-        <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+        <details class="add-d"${state.newBrandName?' open':''}><summary>＋ Thêm thương hiệu</summary><div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
           <textarea id="new-brand-input" style="min-height:auto;height:40px;flex:1;min-width:200px;" placeholder="Ví dụ: Hiểu Hạnh">${esc(state.newBrandName)}</textarea>
           <button class="btn btn-sm" data-action="add-brand">Thêm thương hiệu</button>
-        </div>
+        </div></details>
       </div>
       <div class="card" style="margin-top:14px;">
         <h3 style="margin-bottom:6px;">Cộng đồng / Group</h3>
         <div style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Group/cộng đồng riêng (Facebook, Zalo, Telegram...) — lưu 1 lần ở đây kèm link đầy đủ, để Viết Content/Đẩy Bài tự gợi ý mời đúng người vào đúng group.</div>
         ${communityAssets().length===0?`<div style="color:var(--ink-soft);font-size:15px;margin-bottom:10px;">Chưa có cộng đồng/group nào.</div>`:''}
         ${communityAssets().map(a=>assetRowHtml(a)).join('')}
-        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+        <details class="add-d"${state.newGroup.label?' open':''}><summary>＋ Thêm group</summary><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
           <textarea id="ng-label" style="min-height:auto;height:40px;" placeholder="Tên group, ví dụ: Cộng Đồng Tâm Thức Thịnh Vượng">${esc(state.newGroup.label)}</textarea>
           <textarea id="ng-url" style="min-height:auto;height:40px;" placeholder="Link group">${esc(state.newGroup.url)}</textarea>
           <textarea id="ng-cta-mau" style="min-height:auto;height:48px;" placeholder="Câu CTA mẫu mời vào group này (không bắt buộc)">${esc(state.newGroup.cta_mau)}</textarea>
           <div class="btn-row" style="margin-top:2px;"><button class="btn btn-sm" data-action="add-group">Thêm group</button></div>
-        </div>
+        </div></details>
       </div>
       <div class="card" style="margin-top:14px;">
         <h3 style="margin-bottom:10px;">Tài sản quảng bá</h3>
         <div style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Sản phẩm số, khoá học, link aff — lưu 1 lần ở đây, dùng lại ở Viết Content và Đẩy Bài &amp; CTA Comment.</div>
         ${promoAssets().length===0?`<div style="color:var(--ink-soft);font-size:15px;margin-bottom:10px;">Chưa có tài sản nào.</div>`:''}
         ${promoAssets().map(a=>assetRowHtml(a)).join('')}
-        <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+        <details class="add-d"${state.newAsset.label?' open':''}><summary>＋ Thêm tài sản</summary><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
           <textarea id="na-label" style="min-height:auto;height:40px;" placeholder="Tên tài sản, ví dụ: Khoá học Sổ Dòng Tiền">${esc(state.newAsset.label)}</textarea>
           <textarea id="na-url" style="min-height:auto;height:40px;" placeholder="Link (không bắt buộc)">${esc(state.newAsset.url)}</textarea>
           <select id="na-kind">
@@ -601,7 +593,7 @@ function render(container, ctx){
           </select>
           <textarea id="na-cta-mau" style="min-height:auto;height:48px;" placeholder="Câu CTA mẫu cho tài sản này (không bắt buộc) — AI sẽ ưu tiên bám theo giọng điệu câu này">${esc(state.newAsset.cta_mau)}</textarea>
           <div class="btn-row" style="margin-top:2px;"><button class="btn btn-sm" data-action="add-asset">Thêm tài sản</button></div>
-        </div>
+        </div></details>
       </div>
       ${editableSectionHtml('ket_luan', { highlight:true, serif:true })}
       ${editableSectionHtml('tong_quan')}

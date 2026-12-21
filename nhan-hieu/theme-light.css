@@ -560,3 +560,78 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 .plan-card.selected{ background:#111827; border-color:#111827; box-shadow:0 12px 26px rgba(17,24,39,.3); } .plan-card.selected .pc-l{ color:#fff; } .plan-card.selected .pc-p b{ color:#FB923C; } .plan-card.selected .pc-p s{ color:#9CA3AF; }
 .plan-card.selected .pc-tick{ background:#EA580C; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px; }
 .pc-s{ white-space:nowrap; grid-column:1; width:max-content; } .plan-card{ margin-top:4px; }
+
+/* ============ LẦN 5 — Trang chủ + Định Vị: lộ trình, ô khám phá, thẻ đà đăng bài, thẻ tài sản ============ */
+/* Việc cần làm = đường đi dọc có nút số */
+.tl{ position:relative; padding-left:6px; }
+.tl-g{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#EA580C; margin:18px 0 10px 44px; }
+.tl-g:first-child{ margin-top:0; }
+.tl-row{ position:relative; padding:0 0 12px 44px; }
+.tl-row::before{ content:""; position:absolute; left:15px; top:30px; bottom:-4px; width:2px; background:repeating-linear-gradient(#D1D5DB 0 4px,transparent 4px 8px); }
+.tl-row.done::before{ background:#EA580C; }
+.tl-row:last-child::before{ display:none; }
+.tl-n{ position:absolute; left:0; top:6px; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; background:#fff; border:2px solid #D1D5DB; color:#6B7280; z-index:1; }
+.tl-row.done .tl-n{ background:#EA580C; border-color:#EA580C; color:#fff; }
+.tl-row.next .tl-n{ background:#111827; border-color:#111827; color:#fff; box-shadow:0 0 0 5px rgba(234,88,12,.25); animation:nhGlow 2s infinite; }
+.tl-b{ display:flex; align-items:center; gap:10px; padding:11px 12px; border-radius:16px; background:#F9FAFB; border:1px solid #E5E7EB; cursor:pointer; transition:transform .15s; }
+.tl-b:active{ transform:scale(.98); }
+.tl-row.next .tl-b{ background:#111827; border-color:#111827; color:#fff; box-shadow:0 10px 22px rgba(17,24,39,.22); }
+.tl-ic{ width:34px; height:34px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; color:#EA580C; flex:none; }
+.tl-ic svg{ width:20px; height:20px; }
+.tl-t{ flex:1; min-width:0; } .tl-t b{ display:block; font-size:15.5px; line-height:1.25; } .tl-t small{ font-size:12.5px; color:#6B7280; }
+.tl-row.next .tl-t small{ color:#9CA3AF; }
+.tl-go{ font-size:13px; font-weight:800; color:#EA580C; white-space:nowrap; } .tl-go i{ font-style:normal; margin-left:4px; }
+.tl-row.next .tl-go{ color:#FB923C; }
+.tl-row .why-d{ margin:4px 0 0 4px; font-size:13.5px; }
+
+/* Lưu ý nhanh = danh sách gọn có biểu tượng */
+.notes-grid{ display:flex!important; flex-direction:column; gap:8px; }
+.note-d{ border-radius:14px!important; padding:0!important; }
+.note-d summary{ display:flex!important; flex-direction:row!important; align-items:center; gap:12px; padding:11px 14px; font-size:15px; }
+.note-d .nd-ic{ width:34px; height:34px; border-radius:10px; font-size:18px; flex:none; margin:0; }
+.note-d .nd-t{ flex:1; font-weight:700; }
+.note-d summary::after{ content:"＋"; margin-left:auto; color:#EA580C; font-weight:800; }
+.note-d[open] summary::after{ content:"－"; }
+.note-d .nd-b{ padding:0 14px 12px 60px; font-size:14.5px; color:#4B5563; }
+
+/* Khám phá thêm = ô vuông có biểu tượng */
+.ex-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ex-t{ position:relative; display:flex; flex-direction:column; gap:8px; padding:14px; border-radius:18px; background:#fff; border:1px solid #E5E7EB; box-shadow:0 6px 18px rgba(17,24,39,.06); cursor:pointer; min-height:92px; }
+.ex-t:nth-child(1),.ex-t:nth-child(4){ background:#111827; border-color:#111827; color:#fff; }
+.ex-ic{ font-size:26px; } .ex-t b{ font-size:15px; line-height:1.25; } .ex-t i{ position:absolute; right:12px; top:12px; font-style:normal; color:#EA580C; font-weight:800; }
+
+/* Đà đăng bài = thẻ tối, số to, cột view */
+.streak-d{ margin-top:20px; padding:18px; border-radius:22px; color:#fff; background:radial-gradient(70% 90% at 100% 0%,rgba(234,88,12,.5),transparent 70%),#111827; box-shadow:0 12px 28px rgba(17,24,39,.25); }
+.sd-top{ display:flex; align-items:center; gap:8px; font-size:15px; letter-spacing:.04em; } .sd-fire{ font-size:24px; }
+.sd-nums{ display:flex; align-items:center; gap:16px; margin:14px 0; }
+.sd-nums > div{ flex:1; } .sd-n{ font-size:44px; font-weight:800; line-height:1; color:#FB923C; } .sd-n.w{ color:#fff; }
+.sd-nums small{ color:#9CA3AF; font-size:13px; line-height:1.3; display:block; margin-top:4px; } .sd-line{ flex:none!important; width:1px; height:56px; background:rgba(255,255,255,.18); }
+.sd-warn{ background:rgba(240,194,75,.15); border:1px solid rgba(240,194,75,.5); color:#F0C24B; border-radius:12px; padding:9px 12px; font-size:14px; margin-bottom:12px; }
+.sd-bars{ display:flex; gap:3px; align-items:flex-end; height:48px; } .sd-bars div{ background:#FB923C!important; }
+.sd-empty{ font-size:14px; color:#D1D5DB; background:rgba(255,255,255,.08); border-radius:12px; padding:10px 12px; }
+
+/* Định Vị: thanh tiến độ, xong rồi, thẻ nhỏ */
+.dv-prog{ background:#111827!important; color:#fff!important; border-color:#111827!important; }
+.dv-prog b,.dv-prog span{ color:#fff!important; } .dv-prog div{ color:#D1D5DB; }
+.dv-prog .btn{ background:#EA580C!important; color:#fff!important; }
+.dvp-bar{ height:8px; border-radius:4px; background:rgba(255,255,255,.18); overflow:hidden; margin-bottom:12px; } .dvp-bar > div{ background:linear-gradient(90deg,#EA580C,#FBBF24)!important; }
+.dv-done{ display:flex; align-items:center; gap:12px; padding:14px; margin-bottom:14px; border-radius:18px; background:#ECFDF5; border:1px solid #BBF7D0; }
+.dvd-ic{ font-size:28px; } .dvd-t{ flex:1; } .dvd-t b{ display:block; font-size:16px; color:#14532D; } .dvd-t small{ color:#4B5563; font-size:13.5px; }
+.bd-chip{ display:inline-flex; align-items:center; gap:10px; margin:0 8px 8px 0; padding:8px 12px 8px 16px; border-radius:999px; background:#111827; color:#fff; font-size:15px; }
+.bd-chip span{ cursor:pointer; font-size:13px; opacity:.85; padding:2px 4px; } .bd-chip span[data-del-brand]{ color:#FCA5A5; }
+.add-d{ margin-top:10px; border:2px dashed #D1D5DB; border-radius:16px; padding:2px 12px 12px; }
+.add-d summary{ cursor:pointer; padding:11px 0 4px; font-weight:800; color:#EA580C; font-size:15px; list-style:none; } .add-d summary::-webkit-details-marker{ display:none; }
+.add-d[open] summary{ margin-bottom:4px; }
+.as-card{ display:flex; align-items:center; gap:12px; padding:12px; margin-bottom:8px; border-radius:16px; background:#F9FAFB; border:1px solid #E5E7EB; }
+.as-ic{ width:40px; height:40px; border-radius:12px; background:#111827; display:flex; align-items:center; justify-content:center; font-size:20px; flex:none; }
+.as-b{ flex:1; min-width:0; } .as-b b{ display:block; font-size:15.5px; line-height:1.25; } .as-b em{ display:inline-block; margin-top:3px; font-style:normal; font-size:12px; font-weight:700; color:#9A3412; background:#FFF7ED; border:1px solid #FED7AA; padding:1px 9px; border-radius:999px; }
+.as-b small{ display:block; font-size:12.5px; color:#6B7280; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px; }
+.as-x{ cursor:pointer; padding:6px; font-size:14px; color:#9CA3AF; }
+.section .sec-ic{ display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-right:8px; border-radius:9px; background:#FFF7ED; font-size:16px; }
+.section.highlight{ background:#111827!important; border-color:#111827!important; color:#fff; position:relative; overflow:hidden; background-image:radial-gradient(60% 80% at 100% 0%,rgba(234,88,12,.45),transparent 70%)!important; }
+.section.highlight h3{ color:#FB923C!important; } .section.highlight .body{ color:#fff!important; } .section.highlight .body em,.section.highlight .body b{ color:#F0C24B; }
+.section.highlight [data-edit-section]{ color:#FB923C!important; }
+.section.highlight::after{ content:"”"; position:absolute; right:14px; bottom:-34px; font-size:120px; color:rgba(255,255,255,.07); font-family:serif; }
+
+/* thẻ tài khoản ở menu: chữ sáng hơn */
+.sidebar-foot, .sidebar-foot *{ color:#E5E7EB; } .sidebar-foot b{ color:#fff; }
