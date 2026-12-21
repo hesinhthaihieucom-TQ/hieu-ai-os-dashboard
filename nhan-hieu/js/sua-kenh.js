@@ -134,6 +134,54 @@ function render(container, ctx){
 
   const PRIORITY_LABEL = { do:'🔴 Sửa ngay', vang:'🟡 Sửa sớm', xanh:'🟢 Cải thiện dần' };
 
+  const PRI_CLS = { do:'red', vang:'gold', xanh:'green' };
+  function scoreColor(p){ return p<40?'#EF4444':(p<65?'#F59E0B':(p<82?'#84CC16':'#22C55E')); }
+  function auditHeroHtml(r, hm){
+    const sc = Math.max(0, Math.min(100, Number(r.tong_diem)||0));
+    const verdict = sc<40?'Cần làm lại kỹ':(sc<60?'Cần sửa nhiều':(sc<80?'Khá ổn, chỉnh thêm':'Rất tốt'));
+    const L = Math.PI*80, col = scoreColor(sc);
+    const n = hm.length;
+    let radar = '';
+    if(n>=3){
+      const cx=150, cy=120, R=78, pt=(i,f)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [cx+Math.cos(a)*R*f, cy+Math.sin(a)*R*f]; };
+      const ring = f=>hm.map((_,i)=>pt(i,f).map(v=>v.toFixed(1)).join(',')).join(' ');
+      const poly = hm.map((h,i)=>pt(i,Math.max(.05,Math.min(1,(Number(h.diem)||0)/20))).map(v=>v.toFixed(1)).join(',')).join(' ');
+      radar = `<svg class="ad-radar" viewBox="-40 0 380 250" role="img" aria-label="Biểu đồ mạng nhện 5 hạng mục">
+        ${[.25,.5,.75,1].map(f=>`<polygon points="${ring(f)}" fill="none" stroke="rgba(255,255,255,.14)"/>`).join('')}
+        ${hm.map((_,i)=>{ const p=pt(i,1); return `<line x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="rgba(255,255,255,.1)"/>`; }).join('')}
+        <polygon class="ad-rpoly" points="${poly}" fill="rgba(251,146,60,.35)" stroke="#FB923C" stroke-width="2.5" stroke-linejoin="round"/>
+        ${hm.map((h,i)=>{ const p=pt(i,Math.max(.05,Math.min(1,(Number(h.diem)||0)/20))); const q=pt(i,1.28); const anc=q[0]<cx-8?'end':(q[0]>cx+8?'start':'middle'); const nm=String(h.ten||'').replace(/\s*[\/(].*$/,'').slice(0,16);
+          return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#fff" stroke="#EA580C" stroke-width="2"/><text x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" text-anchor="${anc}" font-size="12.5" font-weight="700" fill="#E5E7EB">${esc(nm)}</text><text x="${q[0].toFixed(1)}" y="${(q[1]+19).toFixed(1)}" text-anchor="${anc}" font-size="12" font-weight="800" fill="#FB923C">${Number(h.diem)||0}/20</text>`; }).join('')}
+      </svg>`;
+    }
+    return `<div class="ad-hero">
+      <div class="ad-gwrap"><svg viewBox="0 0 200 118" class="ad-gauge"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="16" stroke-linecap="round"/><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${(L*sc/100).toFixed(1)} ${L.toFixed(1)}" class="ad-garc"/></svg>
+      <div class="ad-gnum"><b data-count="${sc}">${sc}</b><small>/100</small></div></div>
+      <div class="ad-verdict" style="color:${col}">${verdict}</div>
+      ${radar}
+    </div>`;
+  }
+  function flipCardHtml(hm,i,n){
+    const p = Math.max(0,Math.min(20,Number(hm.diem)||0)), col = scoreColor(p*5), C = 2*Math.PI*26;
+    return `<div class="ad-flip" data-flip>
+      <div class="ad-in">
+        <div class="ad-face front">
+          <div class="ad-top"><span class="ad-no">${i+1}/${n}</span><span class="ad-pri ${PRI_CLS[hm.uu_tien]||''}">${PRIORITY_LABEL[hm.uu_tien]||''}</span></div>
+          <div class="ad-ring"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E5E7EB" stroke-width="7"/><circle cx="32" cy="32" r="26" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C*p/20).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/></svg><b>${p}<small>/20</small></b></div>
+          <h4>${esc(hm.ten)}</h4>
+          <div class="ad-lbl">Hiện tại</div><p>${esc(hm.hien_tai)}</p>
+          <div class="ad-hint">Chạm để lật xem cách sửa ↻</div>
+        </div>
+        <div class="ad-face back">
+          <div class="ad-top"><span class="ad-no">${esc(hm.ten)}</span><span class="ad-hint2">↻ lật lại</span></div>
+          <div class="ad-lbl">Lệch định vị</div><p>${esc(hm.lech_dinh_vi)}</p>
+          <div class="ad-lbl">Cần sửa</div><p>${esc(hm.can_sua)}</p>
+          <div class="ad-new"><div class="ad-lbl">✍️ Viết lại</div><p>${esc(hm.viet_lai)}</p></div>
+        </div>
+      </div>
+    </div>`;
+  }
+
   function resultHtml(){
     const r = state.result;
     // AI đôi khi bỏ sót 1 field dù schema đánh dấu required (API không ép buộc điều này), hoặc trả về
@@ -148,19 +196,15 @@ function render(container, ctx){
         <a class="chip-link" href="#tao-anh">🖼️ Tạo Ảnh Thương Hiệu</a>
         <a class="chip-link" href="#lich-dang">🗓️ Lịch Đăng Bài</a>
       </div>
-      <div class="section highlight"><h3>Tổng điểm</h3><div class="body" style="font-size:32px;font-weight:700;">${r.tong_diem}<span style="font-size:17px;">/100</span></div></div>
-      <div class="section"><h3>Điểm mạnh</h3><ul>${(Array.isArray(r.top_diem_manh)?r.top_diem_manh:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="section"><h3>Điểm nghẽn</h3><ul>${(Array.isArray(r.top_diem_nghen)?r.top_diem_nghen:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-      <div class="section"><h3>Thứ tự ưu tiên sửa</h3><ol>${(Array.isArray(r.thu_tu_uu_tien)?r.thu_tu_uu_tien:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
-      ${hangMuc.map(hm=>`
-        <div class="section">
-          <h3>${esc(hm.ten)} — ${hm.diem}/20 · ${PRIORITY_LABEL[hm.uu_tien]||''}</h3>
-          <div class="body"><b>Hiện tại:</b> ${esc(hm.hien_tai)}</div>
-          <div class="body" style="margin-top:8px;"><b>Lệch định vị:</b> ${esc(hm.lech_dinh_vi)}</div>
-          <div class="body" style="margin-top:8px;"><b>Cần sửa:</b> ${esc(hm.can_sua)}</div>
-          <div class="body" style="margin-top:8px;background:var(--accent-soft);padding:12px;border-radius:8px;"><b>Viết lại:</b> ${esc(hm.viet_lai)}</div>
-        </div>
-      `).join('')}
+      ${auditHeroHtml(r, hangMuc)}
+      <div class="ad-pair">
+        <div class="ad-box ok"><div class="ad-h"><span>✓</span>Điểm mạnh</div><ul>${(Array.isArray(r.top_diem_manh)?r.top_diem_manh:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="ad-box bad"><div class="ad-h"><span>!</span>Điểm nghẽn</div><ul>${(Array.isArray(r.top_diem_nghen)?r.top_diem_nghen:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div>
+      <div class="ad-title">🎴 5 hạng mục <small>— chạm thẻ để lật, vuốt ngang để xem tiếp</small></div>
+      <div class="ad-deck">${hangMuc.map((hm,i)=>flipCardHtml(hm,i,hangMuc.length)).join('')}</div>
+      <div class="ad-title">🧭 Làm theo thứ tự này</div>
+      <div class="section"><ol>${(Array.isArray(r.thu_tu_uu_tien)?r.thu_tu_uu_tien:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
       ${cover.prompt_anh_bia ? `
         <div class="section">
           <h3>Gợi ý ảnh bìa phù hợp</h3>
@@ -182,6 +226,7 @@ function render(container, ctx){
   }
 
   function bind(){
+    container.querySelectorAll('[data-flip]').forEach(c=>{ c.onclick=()=>c.classList.toggle('flipped'); });
     const step = STEPS[state.qIndex];
 
     const tourBtn = container.querySelector('#sk-start-tour');
