@@ -711,7 +711,7 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 
 /* ---- Việc cần làm (Trang chủ): mỗi bước 1 màu riêng, thẻ bóng đổ cứng đồng bộ .chip mới, đường nối
    gradient nhiều màu thay vạch chấm xám đơn điệu (Quỳnh 21/12: "mờ nhạt... phải thật khác biệt"). ---- */
-.tl-row::before{ background:linear-gradient(180deg,#F97316,#EC4899,#3B82F6,#16A34A,#8B5CF6)!important; opacity:.35; width:3px!important; }
+.tl-row::before{ background:linear-gradient(180deg,#FDBA74,#F97316,#C2410C)!important; opacity:.35; width:3px!important; }
 .tl-row.done::before{ opacity:1; }
 .tl-n{ background:#fff!important; border:2.5px solid var(--c,#D1D5DB)!important; color:var(--c,#6B7280)!important; font-weight:900!important; }
 .tl-row.done .tl-n{ background:var(--c,#EA580C)!important; border-color:var(--c,#EA580C)!important; color:#fff!important; }
@@ -742,7 +742,20 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 .fmt-col.no .fmt-chips span{ background:#fff!important; border:0!important; box-shadow:0 2px 6px rgba(220,38,38,.18)!important; }
 
 /* ---- Gợi ý Dạng Content (suggestBlock): thay đoạn văn dài bằng 2-3 ý ngắn có icon, dễ lướt
-   (Quỳnh 21/12: "ít chữ hơn, thêm minh hoạ, người ta không thích đọc chữ dài"). ---- */
+   (Quỳnh 21/12: "ít chữ hơn, thêm minh hoạ, người ta không thích đọc chữ dài"). Vuốt ngang dạng thẻ
+   thay vì xếp dọc phải cuộn qua (Quỳnh 21/12: "làm thành cái dạng thẻ, không phải vuốt xuống"). ---- */
+.sug-card{ flex:0 0 82%; max-width:340px; scroll-snap-align:start; }
+.rv-swipe-note{ text-align:center; font-size:13px; font-weight:700; color:#9CA3AF; margin:-2px 0 18px; }
+
+/* ---- Nhãn nhảy nhanh tới từng dạng content (.chip-link): bỏ dạng viền mỏng trắng "nhà quê" thừa
+   hưởng từ luật .chip dẹt cũ (dòng 406) — đổi sang nền tối chữ vàng, bo méo nhẹ xen kẽ, giống thẻ
+   chọn ngành của ladipage (Quỳnh 21/12: "trông rất là nhà quê... phải style khác biệt lên"). ---- */
+.chip-link{ background:#1C1410!important; border:0!important; color:#FDBA74!important; font-weight:800!important;
+  padding:9px 16px!important; border-radius:999px!important; box-shadow:2px 3px 0 #FDBA74!important;
+  transition:transform .12s ease,box-shadow .12s ease!important; }
+.chip-link:nth-child(3n+2){ transform:rotate(-1deg); } .chip-link:nth-child(3n+3){ transform:rotate(1deg); }
+.chip-link:hover{ background:#EA580C!important; color:#fff!important; box-shadow:2px 3px 0 #111827!important; }
+.chip-link:active{ transform:scale(.96) rotate(0)!important; box-shadow:1px 1px 0 #FDBA74!important; }
 .sug-points{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:9px; }
 .sug-points li{ position:relative; padding-left:28px; font-size:15px; line-height:1.4; font-weight:600; color:#111827;
   opacity:0; transform:translateX(-18px); transition:opacity .5s ease var(--d,0s), transform .5s ease var(--d,0s); }

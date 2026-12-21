@@ -154,11 +154,15 @@ function render(container, ctx){
     const { data: pos } = await ctx.supabase.from('positioning_results').select('*').eq('user_id', ctx.user.id).maybeSingle();
     state.positioning = pos || null;
     state.chosen = (pos && pos.chosen_formats) || [];
-    if(pos && pos.format_suggestions){
+    // Dữ liệu cache cũ (trước khi API đổi sang trả diem_manh dạng mảng) có thể thiếu cả diem_manh lẫn
+    // ly_do — tính lại cho chắc, tránh thẻ gợi ý hiện trống trơn (Quỳnh 21/12: "sao nó trắng trơn vậy").
+    const suggestionsValid = pos && Array.isArray(pos.format_suggestions) && pos.format_suggestions.length > 0
+      && pos.format_suggestions.every(s => (Array.isArray(s.diem_manh) && s.diem_manh.length) || (s.ly_do && s.ly_do.trim()));
+    if(suggestionsValid){
       state.suggestions = pos.format_suggestions;
     }
     draw();
-    if(pos && pos.luot1 && !pos.format_suggestions) fetchSuggestions();
+    if(pos && pos.luot1 && !suggestionsValid) fetchSuggestions();
     // Đến từ nút "Xem cách làm dạng này" ở Viết Content (đã chọn đúng dạng cụ thể) — cuộn thẳng
     // tới đúng dạng đó thay vì luôn về dạng đầu tiên của danh sách.
     if(window.PendingFormatJump){
@@ -212,17 +216,19 @@ function render(container, ctx){
     if(!state.suggestions) return '';
     return `
       <div class="page-head" style="margin-bottom:14px;"><div class="tag">Gợi ý riêng cho bạn</div><h1 style="font-size:20px;">2-3 dạng phù hợp nhất với trục nội dung của bạn</h1></div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px;">
+      <div class="rv-swipe" style="margin-bottom:10px;">
         ${state.suggestions.map(s=>{
           const f = FORMATS.find(x=>x.name===s.dinh_dang);
-          const points = Array.isArray(s.diem_manh) ? s.diem_manh : (s.ly_do ? [s.ly_do.replace(/\*\*/g,'')] : []);
-          return `<div class="section highlight-dark sug-card" style="flex:1;min-width:240px;margin-bottom:0;">
+          const points = Array.isArray(s.diem_manh) && s.diem_manh.length ? s.diem_manh
+            : (s.ly_do && s.ly_do.trim() ? [s.ly_do.replace(/\*\*/g,'')] : ['Phù hợp với trục nội dung bạn đã định vị.']);
+          return `<div class="section highlight-dark sug-card" style="margin-bottom:0;">
             <h3>${esc(s.dinh_dang)}</h3>
             <ul class="sug-points">${points.map((p,i)=>`<li style="--d:${(i*0.14).toFixed(2)}s">${esc(p)}</li>`).join('')}</ul>
             ${f?`<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" style="background:#fff;" href="#fmt-${f.id}" data-jump="${f.id}">Xem cách làm →</a></div>`:''}
           </div>`;
         }).join('')}
       </div>
+      <div class="rv-swipe-note">← vuốt xem các dạng khác →</div>
     `;
   }
 

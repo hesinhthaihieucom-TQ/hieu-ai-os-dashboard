@@ -205,7 +205,7 @@ function render(container, ctx){
           const isDone = state.done[s.key];
           const isNext = i===nextIdx;
           const gh = (i===0 || STEPS[i-1].group!==s.group) ? `<div class="tl-g">${esc(STEP_GROUP_LABEL[s.group])}</div>` : '';
-          const TL_COLORS = ['#F97316','#EC4899','#3B82F6','#16A34A','#8B5CF6'];
+          const TL_COLORS = ['#FDBA74','#FB923C','#F97316','#EA580C','#C2410C'];
           return `${gh}
           <div class="tl-row ${isDone?'done':''} ${isNext?'next':''}" style="--c:${TL_COLORS[i%TL_COLORS.length]}">
             <span class="tl-n">${isDone?'✓':(i+1)}</span>
