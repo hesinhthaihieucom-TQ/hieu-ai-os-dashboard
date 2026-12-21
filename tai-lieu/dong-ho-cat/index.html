@@ -912,6 +912,10 @@
   #nhatky{border-radius:22px;border:1px solid #d6ebee;box-shadow:0 8px 22px rgba(15,124,138,.12)}#nhatky h3{font-size:20px}#nhatky .nk-nut{background:linear-gradient(135deg,#0f7c8a,#0b5a68);box-shadow:0 5px 14px rgba(11,90,104,.3)}
   #anh{border-radius:22px;border:1px solid #ecd9a8;background:linear-gradient(160deg,#fffdf6,#fff7e0);box-shadow:0 8px 22px rgba(150,110,20,.14)}#anh .nk-nut{background:linear-gradient(135deg,#e7c46f,#d9a441);color:#062f38;box-shadow:0 5px 14px rgba(150,110,20,.3)}#anh summary b{color:#5b3d05}
   .ra{border:1px solid #d6ebee;border-radius:22px;padding:16px;background:linear-gradient(160deg,#fff,#f4fafb)}.ra-buoc li{box-shadow:0 3px 10px rgba(15,124,138,.08)}
+  .an-the{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:14px;margin:12px 0;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.07);border-left:5px solid #d6453d}.an-the.cam{border-left-color:#e8912d;background:#fffaf1}.an-the.do{background:#fff6f5}.an-the.xam{border-left-color:#7d8a93;background:#f5f7f8}.an-the i{font-style:normal;font-size:26px;line-height:1;flex:none}.an-the p{margin:0!important}
+  #nguon .card ul{list-style:none;padding:0;margin:0 0 12px}#nguon .card li{position:relative;padding:12px 12px 12px 52px;margin:0 0 10px;border-radius:16px;background:linear-gradient(160deg,#f4fafb,#e9f4f6);border:1px solid #d6ebee}#nguon .card li::before{content:attr(data-i);position:absolute;left:12px;top:10px;font-size:26px}
+  .page-grid>section>h2{position:relative;padding-bottom:10px}.page-grid>section>h2::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:4px;border-radius:4px;background:linear-gradient(90deg,#e7c46f,#d9a441)}
+  #bmi .card,#bmi .step,#thucdon .card{border:1px solid #d6ebee;box-shadow:0 8px 20px rgba(15,124,138,.1);border-radius:20px}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -975,10 +979,10 @@
 
 <section id="antoan" class="old card warn">
 <h2>⚠️ Đọc trước khi bắt đầu</h2>
-<p><b>Không tham gia nhịn ăn hay ăn kiêng này</b> nếu bạn: dưới 18 tuổi, mang thai hoặc cho con bú, thiếu cân, đang có bệnh, hoặc đã được bác sĩ dặn không ăn kiêng.</p>
-<p><b>Hỏi bác sĩ trước</b> nếu đang uống thuốc (nhất là tiểu đường, huyết áp, lợi tiểu), có bệnh tim, thận, dạ dày, gút, thiếu máu, hoặc từng rối loạn ăn uống. Không tự ngưng thuốc.</p>
-<p><b>Dừng ngay, ăn lại và đi khám</b> khi choáng, ngất, tim đập bất thường, lú lẫn, run nhiều, yếu lả hoặc nôn nhiều. Đừng cố chịu.</p>
-<p style="margin-bottom:0">Thực đơn chương trình có năng lượng rất thấp so với nhu cầu thông thường. Đây là tài liệu học, không thay lời khuyên y khoa.</p>
+<div class="an-the do"><i>🚫</i><p><b>Không tham gia nhịn ăn hay ăn kiêng này</b> nếu bạn: dưới 18 tuổi, mang thai hoặc cho con bú, thiếu cân, đang có bệnh, hoặc đã được bác sĩ dặn không ăn kiêng.</p></div>
+<div class="an-the cam"><i>🩺</i><p><b>Hỏi bác sĩ trước</b> nếu đang uống thuốc (nhất là tiểu đường, huyết áp, lợi tiểu), có bệnh tim, thận, dạ dày, gút, thiếu máu, hoặc từng rối loạn ăn uống. Không tự ngưng thuốc.</p></div>
+<div class="an-the do"><i>🛑</i><p><b>Dừng ngay, ăn lại và đi khám</b> khi choáng, ngất, tim đập bất thường, lú lẫn, run nhiều, yếu lả hoặc nôn nhiều. Đừng cố chịu.</p></div>
+<div class="an-the xam"><i>📖</i><p style="margin-bottom:0">Thực đơn chương trình có năng lượng rất thấp so với nhu cầu thông thường. Đây là tài liệu học, không thay lời khuyên y khoa.</p></div>
 </section>
 <section id="chuong-1" class="chapter reveal-item">
      <div class="chapter-header">
@@ -1469,9 +1473,9 @@
 <section class="old" id="nguon">
 <h2>Nguồn từ đâu?</h2>
 <div class="card"><ul>
-<li><b>Bài giảng:</b> buổi học Đồng Hồ Cát K45 tối 19/12/2026 của Master Coach Tuấn Lê (2 bản ghi âm và slide).</li>
-<li><b>Thực đơn:</b> file thực đơn của chương trình (bản 17/08/2025).</li>
-<li><b>Người tổng hợp bổ sung:</b> cảnh báo an toàn, dấu hiệu phải dừng, ghi chú về Plan 3 và Plan ĐHC. Đây không phải lời Coach.</li>
+<li data-i="🎓"><b>Bài giảng:</b> buổi học Đồng Hồ Cát K45 tối 19/12/2026 của Master Coach Tuấn Lê (2 bản ghi âm và slide).</li>
+<li data-i="🍽️"><b>Thực đơn:</b> file thực đơn của chương trình (bản 17/08/2025).</li>
+<li data-i="🛡️"><b>Người tổng hợp bổ sung:</b> cảnh báo an toàn, dấu hiệu phải dừng, ghi chú về Plan 3 và Plan ĐHC. Đây không phải lời Coach.</li>
 </ul>
 <p>Phần trình bày kiến thức dựa trên bản cẩm nang tạo bằng NotebookLM. Số liệu trong bài giảng chưa được kiểm chứng y khoa. Ảnh chỉ để minh hoạ.</p></div>
 <p style="font-size:14px">Mục Unimate: <a href="https://www.mdpi.com/2072-6643/9/8/882" target="_blank" rel="noopener">Alkhatib &amp; Atcheson, Nutrients 2017</a>; <a href="https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2025.1641592/full" target="_blank" rel="noopener">tổng quan yerba mate 2025</a>; <a href="https://unicitystatic.s3.amazonaws.com/materials/Unimate_Product_Profile_2025_ENG_js_v1.pdf" target="_blank" rel="noopener">hồ sơ sản phẩm Unicity</a>.</p></section>
