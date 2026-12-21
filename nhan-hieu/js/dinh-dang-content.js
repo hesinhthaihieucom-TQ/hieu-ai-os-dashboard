@@ -218,7 +218,7 @@ function render(container, ctx){
           const points = Array.isArray(s.diem_manh) ? s.diem_manh : (s.ly_do ? [s.ly_do.replace(/\*\*/g,'')] : []);
           return `<div class="section highlight-dark sug-card" style="flex:1;min-width:240px;margin-bottom:0;">
             <h3>${esc(s.dinh_dang)}</h3>
-            <ul class="sug-points">${points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>
+            <ul class="sug-points">${points.map((p,i)=>`<li style="--d:${(i*0.14).toFixed(2)}s">${esc(p)}</li>`).join('')}</ul>
             ${f?`<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" style="background:#fff;" href="#fmt-${f.id}" data-jump="${f.id}">Xem cách làm →</a></div>`:''}
           </div>`;
         }).join('')}
@@ -255,8 +255,8 @@ function render(container, ctx){
           <details class="fmt-body">
             <summary>Xem hợp với ai, khi nào dùng &amp; cách làm</summary>
             <div class="fmt-fit">
-              <div class="fmt-col ok"><div class="fmt-h"><span class="fmt-col-ic">✓</span>Hợp với</div><div class="fmt-chips">${f.nganh_phu_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
-              <div class="fmt-col no"><div class="fmt-h"><span class="fmt-col-ic">✕</span>Không hợp</div><div class="fmt-chips">${f.nganh_khong_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
+              <div class="fmt-col ok"><div class="fmt-h"><span class="fmt-col-ic">✓</span>Hợp với</div><div class="fmt-chips">${f.nganh_phu_hop.map((n,i)=>`<span style="--d:${(i*0.1).toFixed(2)}s">${esc(n)}</span>`).join('')}</div></div>
+              <div class="fmt-col no"><div class="fmt-h"><span class="fmt-col-ic">✕</span>Không hợp</div><div class="fmt-chips">${f.nganh_khong_hop.map((n,i)=>`<span style="--d:${(i*0.1).toFixed(2)}s">${esc(n)}</span>`).join('')}</div></div>
             </div>
             <div class="fmt-when"><span class="fmt-ic">🕒</span><div><b>Khi nào dùng</b><div>${esc(f.khi_nao_dung)}</div></div></div>
             <details class="fmt-how"><summary>Cách làm · ${f.cach_lam.length} bước</summary>

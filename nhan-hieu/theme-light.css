@@ -744,5 +744,17 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 /* ---- Gợi ý Dạng Content (suggestBlock): thay đoạn văn dài bằng 2-3 ý ngắn có icon, dễ lướt
    (Quỳnh 21/12: "ít chữ hơn, thêm minh hoạ, người ta không thích đọc chữ dài"). ---- */
 .sug-points{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:9px; }
-.sug-points li{ position:relative; padding-left:28px; font-size:15px; line-height:1.4; font-weight:600; color:#111827; }
-.sug-points li::before{ content:"✓"; position:absolute; left:0; top:0; width:19px; height:19px; border-radius:50%; background:#111827; color:#fff; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+.sug-points li{ position:relative; padding-left:28px; font-size:15px; line-height:1.4; font-weight:600; color:#111827;
+  opacity:0; transform:translateX(-18px); transition:opacity .5s ease var(--d,0s), transform .5s ease var(--d,0s); }
+.sug-points li::before{ content:"✓"; position:absolute; left:0; top:0; width:19px; height:19px; border-radius:50%; background:#111827; color:#fff; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; transform:scale(0); }
+.sug-card.in .sug-points li{ opacity:1; transform:none; }
+.sug-card.in .sug-points li::before{ animation:kPop .5s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:calc(var(--d,0s) + .22s); }
+@keyframes kPop{ to{ transform:scale(1); } }
+
+/* ---- Hợp với/Không hợp (fmt-chips): mỗi chip trượt vào + icon bật nảy, so le theo thứ tự —
+   giống hệt khối so sánh .k-vsx-row của ladipage Edit Video AI (Quỳnh 21/12: "làm giống ladipage"). ---- */
+.fmt-chips span{ opacity:0; transform:translateX(-18px); transition:opacity .45s ease var(--d,0s), transform .45s ease var(--d,0s); }
+.fmt-col.in .fmt-chips span{ opacity:1; transform:none; }
+.fmt-col .fmt-col-ic{ transform:scale(0); }
+.fmt-col.in .fmt-col-ic{ animation:kPop .5s cubic-bezier(.3,1.6,.5,1) forwards; animation-delay:.1s; }
+@media (prefers-reduced-motion:reduce){ .sug-points li,.fmt-chips span,.fmt-col-ic{ opacity:1!important; transform:none!important; animation:none!important; transition:none!important; } }

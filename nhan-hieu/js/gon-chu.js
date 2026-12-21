@@ -20,7 +20,7 @@
   }),{ rootMargin:'0px 0px -6% 0px' }) : null;
   function reveal(root){
     if(!io || root.classList.contains('no-anim')) return;
-    root.querySelectorAll('.card,.section,.list-item,.idea-item,.source-card,.note-d,.vs-mini,.fmt-vid').forEach(el=>{
+    root.querySelectorAll('.card,.section,.list-item,.idea-item,.source-card,.note-d,.vs-mini,.fmt-vid,.sug-card,.fmt-col').forEach(el=>{
       if(el.dataset.rv) return; el.dataset.rv='1';
       const r=el.getBoundingClientRect(); if(r.top < innerHeight*0.9 && r.bottom > 0) return; // đang thấy sẵn thì khỏi ẩn
       el.classList.add('rv'); io.observe(el);
