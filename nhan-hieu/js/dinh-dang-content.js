@@ -235,6 +235,7 @@ function render(container, ctx){
         <input type="text" id="fmt-search" placeholder="Tìm theo tên dạng content hoặc ngành, ví dụ: sức khoẻ, coach, video..." value="${esc(state.query)}"
           style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
       </div>
+      ${list.length>1 ? `<div class="chip-links" style="margin-top:-8px;">${list.map(f=>`<a class="chip-link" href="#fmt-${f.id}" data-jump="${f.id}">${esc(f.name)}</a>`).join('')}</div>` : ''}
       ${list.length===0 ? `<div style="color:var(--ink-soft);">Không tìm thấy dạng content phù hợp với từ khoá này.</div>` : ''}
       ${list.map(f=>{
         const isChosen = state.chosen.includes(f.id);
@@ -250,17 +251,20 @@ function render(container, ctx){
               <div class="body">${esc(f.ban_chat)}</div>
             </div>
           </div>
-          <div class="fmt-fit">
-            <div class="fmt-col ok"><div class="fmt-h">✓ Hợp với</div><div class="fmt-chips">${f.nganh_phu_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
-            <div class="fmt-col no"><div class="fmt-h">✕ Không hợp</div><div class="fmt-chips">${f.nganh_khong_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
-          </div>
-          <div class="fmt-when"><span class="fmt-ic">🕒</span><div><b>Khi nào dùng</b><div>${esc(f.khi_nao_dung)}</div></div></div>
-          <details class="fmt-how"><summary>Cách làm · ${f.cach_lam.length} bước</summary>
-            <ol class="fmt-steps">${f.cach_lam.map((st,i)=>`<li data-n="${i+1}">${esc(st)}</li>`).join('')}</ol>
+          <details class="fmt-body">
+            <summary>Xem hợp với ai, khi nào dùng &amp; cách làm</summary>
+            <div class="fmt-fit">
+              <div class="fmt-col ok"><div class="fmt-h"><span class="fmt-col-ic">✓</span>Hợp với</div><div class="fmt-chips">${f.nganh_phu_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
+              <div class="fmt-col no"><div class="fmt-h"><span class="fmt-col-ic">✕</span>Không hợp</div><div class="fmt-chips">${f.nganh_khong_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
+            </div>
+            <div class="fmt-when"><span class="fmt-ic">🕒</span><div><b>Khi nào dùng</b><div>${esc(f.khi_nao_dung)}</div></div></div>
+            <details class="fmt-how"><summary>Cách làm · ${f.cach_lam.length} bước</summary>
+              <ol class="fmt-steps">${f.cach_lam.map((st,i)=>`<li data-n="${i+1}">${esc(st)}</li>`).join('')}</ol>
+            </details>
+            ${huongDanHtml(f)}
+            <div class="fmt-end">💡 <span>${esc(f.ket_luan)}</span></div>
+            ${(f.id==='text-anh-ai' || f.id==='text-anh-that') ? `<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" href="#tao-anh">Tạo ảnh ngay →</a></div>` : ''}
           </details>
-          ${huongDanHtml(f)}
-          <div class="fmt-end">💡 <span>${esc(f.ket_luan)}</span></div>
-          ${(f.id==='text-anh-ai' || f.id==='text-anh-that') ? `<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" href="#tao-anh">Tạo ảnh ngay →</a></div>` : ''}
         </div>
       `;
       }).join('')}
@@ -289,7 +293,10 @@ function render(container, ctx){
       el.onclick = (e) => {
         e.preventDefault();
         const target = container.querySelector(`#fmt-${el.getAttribute('data-jump')}`);
-        if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
+        if(!target) return;
+        const body = target.querySelector('details.fmt-body');
+        if(body) body.open = true;
+        target.scrollIntoView({ behavior:'smooth', block:'start' });
       };
     });
     container.querySelectorAll('[data-choose]').forEach(el=>{

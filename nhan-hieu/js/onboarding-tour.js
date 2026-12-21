@@ -11,8 +11,6 @@ const STEPS = [
   { key:'kho-content', text:'Kho bài mẫu theo trục nội dung — chọn 1 bài phù hợp để viết bài đầu tiên, đỡ phải nghĩ từ đầu.' },
   { key:'kho-hook', text:'Cần câu mở đầu hay? Nhập chủ đề, chọn mục tiêu (viral/uy tín/case study), AI sinh hook ngay.' },
   { key:'viet-content', text:'Viết bài hoàn chỉnh từ 1 ý tưởng — AI tự chấm điểm và gợi ý bản tối ưu hơn ngay sau khi viết xong.' },
-  { key:'tai-che-viral', text:'Thấy bài viral của người khác? Dán vào đây để phân tích và tái chế đúng giọng văn của bạn.' },
-  { key:'cham-diem-hub', text:'Dán bài viết hoặc riêng câu hook vào — AI chấm điểm chi tiết, chỉ ra chỗ yếu và cách sửa (2 tab Content/Hook).' },
   { key:'lich-dang', text:'Xếp lịch đăng cả tuần — AI tự gợi ý, ưu tiên dùng luôn các bài bạn đã viết.' },
   { key:'day-bai', text:'Sau khi đăng, quay lại đây để biết nên bình luận gì và gắn tài sản nào theo từng mốc lượt xem.' },
   { key:'tao-anh', text:'Tạo ảnh có chữ để đăng content (không phải ảnh bìa) — chọn bố cục, font, màu ngay trên web.' },

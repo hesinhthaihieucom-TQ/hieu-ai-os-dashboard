@@ -149,7 +149,6 @@ function render(container, ctx){
       <div class="chip-links">
         <a class="chip-link" href="#kho-content">📚 Kho Content</a>
         <a class="chip-link" href="#kho-hook">🪝 Kho Hook</a>
-        <a class="chip-link" href="#cham-diem-hub">📊 Chấm Điểm</a>
         <a class="chip-link" href="#lich-dang">🗓️ Lịch Đăng Bài</a>
       </div>
       ${!state.positioning ? `<div class="hint-box">Chưa có Định Vị đã lưu — vẫn viết được bình thường, nhưng nếu <a href="#dinh-vi">làm Định Vị trước</a>, bài viết sẽ đúng giọng văn và đối tượng của bạn hơn.</div>` : ''}
@@ -300,7 +299,6 @@ function render(container, ctx){
         </div>
       `).join('')}
       <div class="section"><h3>Bản sửa đề xuất (tối ưu hơn)</h3><div class="body">${esc(breakSentences(s.ban_sua_de_xuat))}</div></div>
-      <div class="btn-row no-print"><a class="btn-ghost btn" href="#cham-diem-hub">Xem chi tiết đầy đủ ở Chấm Điểm →</a></div>
     `;
   }
 
@@ -320,7 +318,6 @@ function render(container, ctx){
         </div>
       </div>
       <div class="section"><h3>Điểm yếu của hook</h3><div class="body">${esc(h.diem_yeu)}</div></div>
-      <div class="btn-row no-print"><span class="btn-ghost btn" data-action="full-hook-score">Xem 3 bản cải thiện &amp; phân tích đầy đủ ở Chấm Điểm Hook →</span></div>
     `;
   }
 
@@ -523,13 +520,6 @@ function render(container, ctx){
 
     const saveBtn = container.querySelector('[data-action="save"]');
     if(saveBtn) saveBtn.onclick = save;
-
-    const fullHookScoreBtn = container.querySelector('[data-action="full-hook-score"]');
-    if(fullHookScoreBtn) fullHookScoreBtn.onclick = ()=>{
-      window.PendingHookText = state.result.hook;
-      window.PendingChamDiemTab = 'hook';
-      location.hash = 'cham-diem-hub';
-    };
 
     const retryExtrasBtn = container.querySelector('[data-action="retry-extras"]');
     if(retryExtrasBtn) retryExtrasBtn.onclick = loadExtras;

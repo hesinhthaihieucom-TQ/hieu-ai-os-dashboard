@@ -627,6 +627,40 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 .as-b{ flex:1; min-width:0; } .as-b b{ display:block; font-size:15.5px; line-height:1.25; } .as-b em{ display:inline-block; margin-top:3px; font-style:normal; font-size:12px; font-weight:700; color:#9A3412; background:#FFF7ED; border:1px solid #FED7AA; padding:1px 9px; border-radius:999px; }
 .as-b small{ display:block; font-size:12.5px; color:#6B7280; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-top:2px; }
 .as-x{ cursor:pointer; padding:6px; font-size:14px; color:#9CA3AF; }
+
+/* ---- Bộ nhận diện thương hiệu (Định Vị > Tài khoản): 1 thẻ tối gộp 4 mục, thay cho 4 thẻ trắng rời rạc nhàm
+   chán (Quỳnh 21/12: "trông vẫn rất nhàm chán, không có gì đặc biệt") ---- */
+.id-card{ position:relative; overflow:hidden; border-radius:22px; background:#0E0B0A; padding:26px 22px 8px; margin-top:14px; box-shadow:0 18px 40px rgba(17,24,39,.18); }
+.id-glow{ position:absolute; inset:0; background:radial-gradient(85% 45% at 100% 0%,rgba(234,88,12,.38),transparent 70%); pointer-events:none; }
+.id-head{ position:relative; display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+.id-head-ic{ width:48px; height:48px; border-radius:14px; background:linear-gradient(145deg,#F97316,#C2410C); display:flex; align-items:center; justify-content:center; font-size:23px; flex:none; box-shadow:0 8px 18px rgba(234,88,12,.4); }
+.id-head b{ color:#fff; font-size:17.5px; display:block; } .id-head small{ color:#D1C7BF; font-size:13px; }
+.id-sec{ position:relative; padding:18px 0; border-top:1px solid rgba(255,255,255,.1); }
+.id-sec:first-of-type{ border-top:0; padding-top:0; }
+.id-sec-h{ display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; font-size:15.5px; margin-bottom:5px; }
+.id-sec-h small{ color:#FB923C; font-weight:700; }
+.id-sec-ic{ width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:15px; background:color-mix(in srgb, var(--c,#F97316) 22%, transparent); flex:none; }
+.id-sub{ color:#B7ADA5; font-size:13.5px; line-height:1.5; margin-bottom:14px; }
+.id-handle{ display:flex; align-items:center; gap:0; background:#fff; border-radius:999px; padding:4px 4px 4px 18px; }
+.id-at{ color:#9CA3AF; font-weight:800; font-size:15px; }
+.id-handle textarea{ flex:1; min-height:auto!important; height:34px!important; border:0!important; background:none!important; resize:none; padding:0 8px!important; font-size:15.5px!important; font-weight:700; color:#111827; }
+.id-handle .btn{ border-radius:999px!important; padding:9px 18px!important; }
+.id-saved{ color:#4ADE80; font-size:13.5px; font-weight:700; margin-top:8px; }
+.id-grid{ display:flex; flex-wrap:wrap; gap:9px; align-items:flex-start; }
+.id-tag{ display:inline-flex; align-items:center; gap:8px; padding:9px 8px 9px 16px; border-radius:999px; background:linear-gradient(135deg,color-mix(in srgb, var(--c,#F97316) 85%, #000 10%),color-mix(in srgb, var(--c,#F97316) 60%, #000 35%)); color:#fff; font-size:14.5px; box-shadow:0 6px 14px color-mix(in srgb, var(--c,#F97316) 35%, transparent); }
+.id-tag span{ cursor:pointer; font-size:12.5px; opacity:.85; background:rgba(255,255,255,.2); border-radius:50%; width:20px; height:20px; display:inline-flex; align-items:center; justify-content:center; }
+.id-card .as-card{ background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); width:100%; margin-bottom:0; }
+.id-card .as-b b{ color:#fff; } .id-card .as-b small{ color:#B7ADA5; }
+.id-card .as-ic{ background:rgba(255,255,255,.12); }
+.id-card .as-x{ color:#D1C7BF; }
+.id-edit{ width:100%; background:rgba(255,255,255,.07); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+.id-edit textarea{ background:#fff!important; }
+.id-add{ flex:1; min-width:160px; border:1.5px dashed rgba(251,146,60,.5); border-radius:999px; }
+.id-add[open]{ width:100%; border-radius:16px; }
+.id-add summary{ cursor:pointer; padding:10px 18px; font-weight:800; color:#FB923C; font-size:14.5px; list-style:none; text-align:center; }
+.id-add summary::-webkit-details-marker{ display:none; }
+.id-add-b{ padding:4px 14px 14px; display:flex; flex-direction:column; gap:8px; }
+.id-add-b textarea,.id-add-b select{ background:#fff!important; }
 .section .sec-ic{ display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin-right:8px; border-radius:9px; background:#FFF7ED; font-size:16px; }
 .section.highlight{ background:#111827!important; border-color:#111827!important; color:#fff; position:relative; overflow:hidden; background-image:radial-gradient(60% 80% at 100% 0%,rgba(234,88,12,.45),transparent 70%)!important; }
 .section.highlight h3{ color:#FB923C!important; } .section.highlight .body{ color:#fff!important; } .section.highlight .body em,.section.highlight .body b{ color:#F0C24B; }
@@ -665,3 +699,44 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 .ad-hint{ margin-top:14px; font-size:13px; font-weight:700; color:#EA580C; } .ad-hint2{ font-size:12.5px; color:#FB923C; font-weight:700; }
 .ad-new{ margin-top:12px; padding:12px; border-radius:14px; background:rgba(234,88,12,.18); border:1px solid rgba(251,146,60,.5); } .ad-new .ad-lbl{ margin-top:0; } .ad-new p{ color:#fff; }
 @media (min-width:760px){ .ad-pair{ grid-template-columns:1fr 1fr; } .ad-flip{ flex-basis:340px; } }
+
+/* ---- LẦN 6 — chip chọn lựa (Mục tiêu content, Loại hook...): thay pill phẳng trắng/đen nhàm chán
+   bằng thẻ có ô tick vuông riêng + nhấc lên khi chọn (Quỳnh 21/12: "trông nó dễ nhìn, phong cách lạ
+   lùng"). !important để thắng mọi lớp phối màu cũ ở trên (LẦN 1-5) vì cùng selector, đứng sau cùng thắng. ---- */
+.chip{ position:relative!important; display:inline-flex!important; align-items:center!important; gap:0!important; padding:11px 16px 11px 38px!important; border-radius:12px!important; background:#fff!important; border:1.5px solid #E5E7EB!important; color:#1F2937!important; font-weight:700!important; box-shadow:0 2px 0 #E5E7EB!important; transition:transform .12s ease,box-shadow .12s ease!important; }
+.chip::before{ content:""; position:absolute; left:11px; top:50%; transform:translateY(-50%); width:15px; height:15px; border-radius:5px; border:2px solid #D1D5DB; background:#fff; transition:all .15s ease; }
+.chip.selected,.chip.active{ background:#fff!important; border-color:#111827!important; color:#111827!important; transform:translateY(-2px)!important; box-shadow:3px 5px 0 #111827!important; }
+.chip.selected::before,.chip.active::before{ content:"✓"; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:900; color:#fff; background:linear-gradient(135deg,#FB923C,#EA580C); border-color:#EA580C; box-shadow:0 2px 6px rgba(234,88,12,.5); }
+.chip:active{ transform:translateY(0)!important; box-shadow:1px 2px 0 #111827!important; }
+
+/* ---- Việc cần làm (Trang chủ): mỗi bước 1 màu riêng, thẻ bóng đổ cứng đồng bộ .chip mới, đường nối
+   gradient nhiều màu thay vạch chấm xám đơn điệu (Quỳnh 21/12: "mờ nhạt... phải thật khác biệt"). ---- */
+.tl-row::before{ background:linear-gradient(180deg,#F97316,#EC4899,#3B82F6,#16A34A,#8B5CF6)!important; opacity:.35; width:3px!important; }
+.tl-row.done::before{ opacity:1; }
+.tl-n{ background:#fff!important; border:2.5px solid var(--c,#D1D5DB)!important; color:var(--c,#6B7280)!important; font-weight:900!important; }
+.tl-row.done .tl-n{ background:var(--c,#EA580C)!important; border-color:var(--c,#EA580C)!important; color:#fff!important; }
+.tl-row.next .tl-n{ background:var(--c,#111827)!important; border-color:var(--c,#111827)!important; color:#fff!important; box-shadow:0 0 0 5px color-mix(in srgb, var(--c,#EA580C) 25%, transparent)!important; animation:nhGlow 2s infinite; }
+.tl-b{ border:2px solid #111827!important; border-radius:14px!important; background:#fff!important; box-shadow:3px 4px 0 var(--c,#111827)!important; transition:transform .12s ease,box-shadow .12s ease!important; }
+.tl-b:active{ transform:translate(2px,3px)!important; box-shadow:1px 1px 0 var(--c,#111827)!important; }
+.tl-row.next .tl-b{ background:linear-gradient(135deg,#1F1A17,#0E0B0A)!important; border-color:#0E0B0A!important; box-shadow:3px 4px 0 var(--c,#EA580C)!important; }
+.tl-ic{ background:color-mix(in srgb, var(--c,#F97316) 16%, #fff)!important; color:var(--c,#C2410C)!important; }
+.tl-row.next .tl-ic{ background:rgba(255,255,255,.12)!important; color:var(--c,#FB923C)!important; }
+.tl-go{ color:var(--c,#EA580C)!important; }
+
+/* ---- Dạng Content: mỗi dạng thu gọn mặc định (chỉ hiện ảnh + tên + "bản chất"), bấm mới mở phần
+   Hợp/Không hợp - Khi nào dùng - Cách làm, đỡ phải kéo rất dài qua 12 dạng mới tìm được 1 dạng cần
+   xem (Quỳnh 21/12). Khối Hợp với/Không hợp làm lại đậm + bo viền trái màu như khối ✕/✓ ladipage
+   (.vs-mini gốc), thay bản phẳng nhạt của LẦN 4/5. ---- */
+.fmt-body{ margin-top:14px; }
+.fmt-body > summary{ list-style:none; cursor:pointer; padding:12px 16px; border-radius:999px; background:#111827; color:#fff; font-weight:800; font-size:14.5px; display:flex; align-items:center; gap:8px; }
+.fmt-body > summary::-webkit-details-marker{ display:none; }
+.fmt-body > summary::before{ content:"▾"; transition:transform .25s; }
+.fmt-body[open] > summary::before{ transform:rotate(180deg); }
+.fmt-body[open] > summary{ background:#F3F4F6; color:#111827; margin-bottom:14px; }
+.fmt-col.ok{ background:linear-gradient(160deg,#ECFDF5,#D1FAE5)!important; border:0!important; border-left:5px solid #16A34A!important; box-shadow:0 4px 14px rgba(22,163,74,.12)!important; }
+.fmt-col.no{ background:linear-gradient(160deg,#FEF2F2,#FEE2E2)!important; border:0!important; border-left:5px solid #DC2626!important; box-shadow:0 4px 14px rgba(220,38,38,.12)!important; }
+.fmt-h{ display:flex!important; align-items:center; gap:8px; }
+.fmt-col-ic{ width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-weight:900; flex:none; }
+.fmt-col.ok .fmt-col-ic{ background:#16A34A; } .fmt-col.no .fmt-col-ic{ background:#DC2626; }
+.fmt-col.ok .fmt-chips span{ background:#fff!important; border:0!important; box-shadow:0 2px 6px rgba(22,163,74,.18)!important; }
+.fmt-col.no .fmt-chips span{ background:#fff!important; border:0!important; box-shadow:0 2px 6px rgba(220,38,38,.18)!important; }

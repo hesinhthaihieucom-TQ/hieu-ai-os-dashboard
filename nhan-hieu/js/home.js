@@ -13,17 +13,11 @@ const STEPS = [
   { key:'dinh-vi', label:'Định Vị', roadmapLabel:'Định Vị', time:'~15 phút', group:'once', why:'Nền tảng cho mọi bước sau — trục nội dung, chân dung khách hàng, giọng văn AI dùng lại xuyên suốt đều lấy từ đây. Không cần trả lời hết 16 câu ngay lần đầu — trả lời 3 câu đầu (lĩnh vực/mục tiêu/vấn đề) là đủ để bấm "Xem kết quả ngay", phần còn lại bổ sung dần sau bằng nút "✏️ Sửa" ở từng mục, miễn phí.' },
   { key:'sua-kenh', label:'Sửa Kênh khớp định vị', roadmapLabel:'Sửa Kênh', time:'~10 phút', group:'once', why:'Đồng bộ ảnh đại diện/ảnh bìa/bio khớp với định vị vừa chốt. Chỉ cần làm 1 lần, nhưng nên làm trước khi đẩy content ra ngoài — bài viral kéo người lạ vào trang mà kênh chưa khớp định vị thì phí mất khách.' },
   { key:'lich-dang', label:'Lịch Đăng Bài → AI gợi ý lịch tuần', roadmapLabel:'Lên Lịch', time:'~5 phút/tuần', group:'weekly', why:'Lên khung trục nội dung + định dạng cho cả 7 ngày TRƯỚC khi viết bất kỳ bài nào — tránh viết lan man rồi không biết nhét vào đâu. Nhập mục tiêu tuần này (ra mắt sản phẩm, tăng follow...) để AI ưu tiên đúng chỗ.' },
-  { key:'viet-content', label:'Viết từng ô lịch từ Kho Content/Kho Hook', roadmapLabel:'Viết Content', time:'~20 phút/tuần', group:'weekly', why:'Ô nào AI đã khớp sẵn 1 bài bạn từng viết — Chấm Điểm Content/Hook nhanh trước khi dùng (1 lượt) để chắc bài đủ chuẩn trước khi lên lịch thật. Ô chưa có bài — bấm "Chọn bài mẫu đúng trục" vào Kho Content/Kho Hook đúng trục để viết; nếu vừa thấy 1 bài viral ở nơi khác thì qua Tái Chế Content Viral thay vì viết từ đầu.' },
+  { key:'viet-content', label:'Viết từng ô lịch từ Kho Content/Kho Hook', roadmapLabel:'Viết Content', time:'~20 phút/tuần', group:'weekly', why:'Ô nào AI đã khớp sẵn 1 bài bạn từng viết — dùng luôn cho chắc bài đủ chuẩn trước khi lên lịch thật. Ô chưa có bài — bấm "Chọn bài mẫu đúng trục" vào Kho Content/Kho Hook đúng trục để viết.' },
   { key:'day-bai', label:'Đẩy Bài khi bài đạt view tốt', roadmapLabel:'Đẩy Bài', time:'~5 phút/bài', group:'weekly', why:'Gợi ý mốc trên 1000 view. App cũng tự nhắc theo giờ (3h/6h/24h sau khi đăng) để không quên vào kiểm tra — 2 cái bổ trợ nhau, đừng bỏ qua bước này vì đây là lúc tối ưu hoá đúng bài đang viral, không phải lúc để yên.' },
 ];
 const STEP_GROUP_LABEL = { once:'Làm 1 lần đầu tiên (nền tảng)', weekly:'Lặp lại mỗi khi sản xuất content mới' };
 
-// So sánh "làm lung tung" vs "đi theo checklist" — học từ khối ✕/✓ của ladipage checklist-3-thang,
-// chị Quỳnh 2026-11-28: "chỗ nào có gì hay thì học hết".
-const WHY_FOLLOW_ORDER = [
-  { bad:'Mở app là viết content luôn, chưa định vị gì cả — viết xong không biết có đúng trục không.', good:'Đi đúng thứ tự checklist bên dưới — mục nào cũng dựa trên kết quả mục trước đó.' },
-  { bad:'Làm được vài hôm, bỏ dở, tuần sau quay lại không nhớ tới đâu rồi.', good:'Tiến trình tự lưu lại hết — quay lại vẫn còn nguyên, cứ thế đi tiếp.' },
-];
 
 // Icon minh hoạ cho từng bước — chị Quỳnh 2026-11-28: "thêm hình ảnh minh hoạ cho trực quan dễ nhìn
 // dễ học dễ làm", sau đó mở rộng "làm hết" ra mọi màn — dùng chung bộ icon PAGE_ICON_SVG/pageIconHtml
@@ -203,12 +197,6 @@ function render(container, ctx){
         <div class="hh-ring" title="${donePct}% hoàn thành">${ringSvg(donePct, doneCount, STEPS.length)}</div>
       </div>
 
-      ${!state.loading && doneCount < STEPS.length ? `
-      <div class="vs-duo">
-        <div class="vs-mini bad"><span class="vm-ic">✕</span><b>Mở app viết liền</b><small>Không định vị, viết xong không biết đúng trục chưa</small></div>
-        <div class="vs-mini good"><span class="vm-ic">✓</span><b>Đi đúng thứ tự</b><small>Tiến trình tự lưu, quay lại vẫn còn nguyên</small></div>
-      </div>` : ''}
-
       ${!state.loading ? `<div class="card map-card"><h3 class="map-title">🗺️ Bản đồ hành trình</h3>${journeyMapSvg(nextIdx, state.done)}</div>` : ''}
 
       <div class="card">
@@ -217,8 +205,9 @@ function render(container, ctx){
           const isDone = state.done[s.key];
           const isNext = i===nextIdx;
           const gh = (i===0 || STEPS[i-1].group!==s.group) ? `<div class="tl-g">${esc(STEP_GROUP_LABEL[s.group])}</div>` : '';
+          const TL_COLORS = ['#F97316','#EC4899','#3B82F6','#16A34A','#8B5CF6'];
           return `${gh}
-          <div class="tl-row ${isDone?'done':''} ${isNext?'next':''}">
+          <div class="tl-row ${isDone?'done':''} ${isNext?'next':''}" style="--c:${TL_COLORS[i%TL_COLORS.length]}">
             <span class="tl-n">${isDone?'✓':(i+1)}</span>
             <div class="tl-b" data-key="${s.key}">
               <span class="tl-ic">${stepIconSvg(s.key)}</span>

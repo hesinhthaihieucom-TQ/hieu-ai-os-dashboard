@@ -536,64 +536,71 @@ function render(container, ctx){
         <span class="dvd-ic">✅</span><div class="dvd-t"><b>Định vị xong rồi</b><small>Bước tiếp: lên lịch đăng bài</small></div>
         <button class="btn btn-sm" data-action="go-lich-dang">Lịch Đăng →</button>
       </div>
-      <div class="card">
-        <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Tên kênh Facebook/TikTok</label>
-        <div style="font-size:14px;color:var(--ink-soft);margin-bottom:8px;">Lưu 1 lần ở đây — Viết Content sẽ tự lấy tên kênh này để ghép hashtag, khỏi phải nhập lại mỗi bài.</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <textarea id="channel-handle-input" style="min-height:auto;height:40px;flex:1;min-width:200px;" placeholder="Ví dụ: Tú Quỳnh">${esc(state.channelHandle)}</textarea>
-          <button class="btn btn-sm" data-action="save-channel-handle" ${state.channelSaving?'disabled':''}>${state.channelSaving?'Đang lưu…':'Lưu'}</button>
+      <div class="id-card">
+        <div class="id-glow"></div>
+        <div class="id-head"><span class="id-head-ic">🪪</span><div><b>Bộ nhận diện thương hiệu</b><small>Kênh, thương hiệu phụ, cộng đồng &amp; tài sản — AI dùng lại ở mọi bài viết</small></div></div>
+
+        <div class="id-sec">
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#F97316">📛</span>Tên kênh Facebook/TikTok</div>
+          <div class="id-sub">Viết Content tự lấy tên này để ghép hashtag, khỏi nhập lại mỗi bài.</div>
+          <div class="id-handle">
+            <span class="id-at">@</span>
+            <textarea id="channel-handle-input" placeholder="Tú Quỳnh">${esc(state.channelHandle)}</textarea>
+            <button class="btn btn-sm" data-action="save-channel-handle" ${state.channelSaving?'disabled':''}>${state.channelSaving?'…':'Lưu'}</button>
+          </div>
+          ${state.channelSaved?`<div class="id-saved">✓ Đã lưu</div>`:''}
         </div>
-        ${state.channelSaved?`<div style="margin-top:8px;font-size:14px;color:var(--accent);">Đã lưu ✓</div>`:''}
-      </div>
-      <div class="card" style="margin-top:14px;">
-        <h3 style="margin-bottom:6px;">Thương hiệu</h3>
-        <div style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Nếu bạn có nhiều thương hiệu khác tên kênh (ví dụ: Hiểu Hạnh, Hiểu Mạnh, Hiểu Kênh tuỳ content) — thêm hết ở đây, mỗi bài Viết Content sẽ cho chọn dùng đúng thương hiệu nào.</div>
-        ${state.brands.length===0?`<div style="color:var(--ink-soft);font-size:15px;margin-bottom:10px;">Chưa có thương hiệu nào.</div>`:''}
-        ${state.brands.map(b=>{
-          if(state.editingBrandId===b.id){
-            return `
-              <div style="padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                <textarea id="eb-name" style="min-height:auto;height:40px;flex:1;min-width:160px;">${esc(state.editBrandName)}</textarea>
-                <button class="btn btn-sm" data-action="save-edit-brand">Lưu</button>
-                <span class="btn-ghost btn btn-sm" data-action="cancel-edit-brand">Huỷ</span>
-              </div>
-            `;
-          }
-          return `
-          <div class="bd-chip"><b>${esc(b.name)}</b><span data-edit-brand="${b.id}" title="Sửa">✏️</span><span data-del-brand="${b.id}" title="Xoá">✕</span></div>
-        `;
-        }).join('')}
-        <details class="add-d"${state.newBrandName?' open':''}><summary>＋ Thêm thương hiệu</summary><div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">
-          <textarea id="new-brand-input" style="min-height:auto;height:40px;flex:1;min-width:200px;" placeholder="Ví dụ: Hiểu Hạnh">${esc(state.newBrandName)}</textarea>
-          <button class="btn btn-sm" data-action="add-brand">Thêm thương hiệu</button>
-        </div></details>
-      </div>
-      <div class="card" style="margin-top:14px;">
-        <h3 style="margin-bottom:6px;">Cộng đồng / Group</h3>
-        <div style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Group/cộng đồng riêng (Facebook, Zalo, Telegram...) — lưu 1 lần ở đây kèm link đầy đủ, để Viết Content/Đẩy Bài tự gợi ý mời đúng người vào đúng group.</div>
-        ${communityAssets().length===0?`<div style="color:var(--ink-soft);font-size:15px;margin-bottom:10px;">Chưa có cộng đồng/group nào.</div>`:''}
-        ${communityAssets().map(a=>assetRowHtml(a)).join('')}
-        <details class="add-d"${state.newGroup.label?' open':''}><summary>＋ Thêm group</summary><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
-          <textarea id="ng-label" style="min-height:auto;height:40px;" placeholder="Tên group, ví dụ: Cộng Đồng Tâm Thức Thịnh Vượng">${esc(state.newGroup.label)}</textarea>
-          <textarea id="ng-url" style="min-height:auto;height:40px;" placeholder="Link group">${esc(state.newGroup.url)}</textarea>
-          <textarea id="ng-cta-mau" style="min-height:auto;height:48px;" placeholder="Câu CTA mẫu mời vào group này (không bắt buộc)">${esc(state.newGroup.cta_mau)}</textarea>
-          <div class="btn-row" style="margin-top:2px;"><button class="btn btn-sm" data-action="add-group">Thêm group</button></div>
-        </div></details>
-      </div>
-      <div class="card" style="margin-top:14px;">
-        <h3 style="margin-bottom:10px;">Tài sản quảng bá</h3>
-        <div style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Sản phẩm số, khoá học, link aff — lưu 1 lần ở đây, dùng lại ở Viết Content và Đẩy Bài &amp; CTA Comment.</div>
-        ${promoAssets().length===0?`<div style="color:var(--ink-soft);font-size:15px;margin-bottom:10px;">Chưa có tài sản nào.</div>`:''}
-        ${promoAssets().map(a=>assetRowHtml(a)).join('')}
-        <details class="add-d"${state.newAsset.label?' open':''}><summary>＋ Thêm tài sản</summary><div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
-          <textarea id="na-label" style="min-height:auto;height:40px;" placeholder="Tên tài sản, ví dụ: Khoá học Sổ Dòng Tiền">${esc(state.newAsset.label)}</textarea>
-          <textarea id="na-url" style="min-height:auto;height:40px;" placeholder="Link (không bắt buộc)">${esc(state.newAsset.url)}</textarea>
-          <select id="na-kind">
-            ${Object.entries(ASSET_KINDS).filter(([k])=>k!=='cong_dong').map(([k,v])=>`<option value="${k}" ${state.newAsset.kind===k?'selected':''}>${esc(v)}</option>`).join('')}
-          </select>
-          <textarea id="na-cta-mau" style="min-height:auto;height:48px;" placeholder="Câu CTA mẫu cho tài sản này (không bắt buộc) — AI sẽ ưu tiên bám theo giọng điệu câu này">${esc(state.newAsset.cta_mau)}</textarea>
-          <div class="btn-row" style="margin-top:2px;"><button class="btn btn-sm" data-action="add-asset">Thêm tài sản</button></div>
-        </div></details>
+
+        <div class="id-sec">
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#EC4899">⭐</span>Thương hiệu phụ${state.brands.length?` <small>(${state.brands.length})</small>`:''}</div>
+          <div class="id-sub">Dùng tên khác tên kênh (vd: Hiểu Hạnh, Hiểu Mạnh) — mỗi bài Viết Content sẽ cho chọn đúng thương hiệu.</div>
+          <div class="id-grid">
+            ${state.brands.map((b,i)=>{
+              if(state.editingBrandId===b.id){
+                return `<div class="id-edit">
+                  <textarea id="eb-name" style="min-height:auto;height:40px;">${esc(state.editBrandName)}</textarea>
+                  <div class="btn-row"><button class="btn btn-sm" data-action="save-edit-brand">Lưu</button><span class="btn-ghost btn btn-sm" data-action="cancel-edit-brand">Huỷ</span></div>
+                </div>`;
+              }
+              return `<div class="id-tag" style="--c:${DV_COLORS[i%DV_COLORS.length]}"><b>${esc(b.name)}</b><span data-edit-brand="${b.id}" title="Sửa">✏️</span><span data-del-brand="${b.id}" title="Xoá">✕</span></div>`;
+            }).join('')}
+            <details class="id-add"${state.newBrandName?' open':''}><summary>＋ Thêm</summary><div class="id-add-b">
+              <textarea id="new-brand-input" placeholder="Ví dụ: Hiểu Hạnh">${esc(state.newBrandName)}</textarea>
+              <button class="btn btn-sm" data-action="add-brand">Thêm thương hiệu</button>
+            </div></details>
+          </div>
+        </div>
+
+        <div class="id-sec">
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#3B82F6">👥</span>Cộng đồng / Group${communityAssets().length?` <small>(${communityAssets().length})</small>`:''}</div>
+          <div class="id-sub">Group riêng (Facebook, Zalo, Telegram...) kèm link đầy đủ — để Viết Content/Đẩy Bài tự gợi ý mời đúng người.</div>
+          <div class="id-grid">
+            ${communityAssets().map(a=>assetRowHtml(a)).join('')}
+            <details class="id-add"${state.newGroup.label?' open':''}><summary>＋ Thêm group</summary><div class="id-add-b">
+              <textarea id="ng-label" placeholder="Tên group, ví dụ: Cộng Đồng Tâm Thức Thịnh Vượng">${esc(state.newGroup.label)}</textarea>
+              <textarea id="ng-url" placeholder="Link group">${esc(state.newGroup.url)}</textarea>
+              <textarea id="ng-cta-mau" placeholder="Câu CTA mẫu mời vào group này (không bắt buộc)">${esc(state.newGroup.cta_mau)}</textarea>
+              <div class="btn-row"><button class="btn btn-sm" data-action="add-group">Thêm group</button></div>
+            </div></details>
+          </div>
+        </div>
+
+        <div class="id-sec">
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#16A34A">💎</span>Tài sản quảng bá${promoAssets().length?` <small>(${promoAssets().length})</small>`:''}</div>
+          <div class="id-sub">Sản phẩm số, khoá học, link aff — dùng lại ở Viết Content và Đẩy Bài &amp; CTA Comment.</div>
+          <div class="id-grid">
+            ${promoAssets().map(a=>assetRowHtml(a)).join('')}
+            <details class="id-add"${state.newAsset.label?' open':''}><summary>＋ Thêm tài sản</summary><div class="id-add-b">
+              <textarea id="na-label" placeholder="Tên tài sản, ví dụ: Khoá học Sổ Dòng Tiền">${esc(state.newAsset.label)}</textarea>
+              <textarea id="na-url" placeholder="Link (không bắt buộc)">${esc(state.newAsset.url)}</textarea>
+              <select id="na-kind">
+                ${Object.entries(ASSET_KINDS).filter(([k])=>k!=='cong_dong').map(([k,v])=>`<option value="${k}" ${state.newAsset.kind===k?'selected':''}>${esc(v)}</option>`).join('')}
+              </select>
+              <textarea id="na-cta-mau" placeholder="Câu CTA mẫu cho tài sản này (không bắt buộc) — AI sẽ ưu tiên bám theo giọng điệu câu này">${esc(state.newAsset.cta_mau)}</textarea>
+              <div class="btn-row"><button class="btn btn-sm" data-action="add-asset">Thêm tài sản</button></div>
+            </div></details>
+          </div>
+        </div>
       </div>
       ${editableSectionHtml('ket_luan', { highlight:true, serif:true })}
       ${editableSectionHtml('tong_quan')}

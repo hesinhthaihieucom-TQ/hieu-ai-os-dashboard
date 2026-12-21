@@ -6,8 +6,6 @@ const NAV = [
   { key:'kho-content', title:'Kho Content' },
   { key:'kho-hook', title:'Kho Hook' },
   { key:'viet-content', title:'Viết Content' },
-  { key:'tai-che-viral', title:'Tái Chế Content Viral' },
-  { key:'cham-diem-hub', title:'Chấm Điểm' },
   { key:'lich-dang', title:'Lịch Đăng Bài' },
   { key:'day-bai', title:'Đẩy Bài & CTA Comment' },
   { key:'tao-anh', title:'Tạo Ảnh Thương Hiệu' },
@@ -1268,13 +1266,13 @@ function renderApp(){
   // theo thứ tự cũ để học viên vẫn gọi "bước 1, bước 4" như trước.
   const NAV_META = {
     'dinh-vi':['🎯','Định Vị'], 'sua-kenh':['🛠️','Sửa Kênh'], 'dinh-dang-content':['🧩','Dạng Content'], 'kho-content':['📚','Kho Content'],
-    'kho-hook':['🪝','Kho Hook'], 'viet-content':['✍️','Viết Content'], 'tai-che-viral':['🔁','Tái Chế Viral'], 'cham-diem-hub':['📊','Chấm Điểm'],
+    'kho-hook':['🪝','Kho Hook'], 'viet-content':['✍️','Viết Content'],
     'lich-dang':['🗓️','Lịch Đăng'], 'day-bai':['🚀','Đẩy Bài & CTA'], 'tao-anh':['🖼️','Tạo Ảnh'], 'tro-giup':['💬','Hỏi & Trợ Giúp'],
     'nang-cap':['🔥','Nâng cấp'], 'quan-tri-hub':['🛡️','Quản trị']
   };
   const NAV_GROUPS = [
     { t:'Nền tảng', keys:['dinh-vi','sua-kenh'] },
-    { t:'Làm content', keys:['dinh-dang-content','kho-content','kho-hook','viet-content','tai-che-viral','cham-diem-hub'] },
+    { t:'Làm content', keys:['dinh-dang-content','kho-content','kho-hook','viet-content'] },
     { t:'Đăng & tăng trưởng', keys:['lich-dang','day-bai','tao-anh'] },
     { t:'Hỗ trợ', keys:['tro-giup','nang-cap','quan-tri-hub'] },
   ];
