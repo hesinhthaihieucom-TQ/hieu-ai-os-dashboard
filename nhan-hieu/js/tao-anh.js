@@ -36,16 +36,22 @@ const LAYOUTS = [
   { key:'listicle-dark', label:'Thẻ dài - nền tối', desc:'Cả thẻ nền tối (không bắt buộc có ảnh), tiêu đề lớn + nội dung nhiều dòng kiểu liệt kê — hợp bài dài, đầu năm, checklist, lời khuyên nhiều ý.', textPos:'middle', align:'center', decor:'card-list' },
 ];
 
-// Font chữ — 3 kiểu, đều hỗ trợ tiếng Việt có dấu.
+// Font chữ — đều hỗ trợ tiếng Việt có dấu.
+// 'anton' lấy đúng từ các template Canva thật của chị Quỳnh (21/12: kiểm bằng cách bấm vào chữ trong
+// Canva, toolbar hiện đúng tên font "Anton" — dùng ở MỌI mẫu chữ-khối chị có, không phải Oswald như
+// trước). 'bevietnam-black' (800) thêm cho mẫu "Tuyệt chiêu Dư Âm Cảm Xúc..." chị gửi sau đó — chữ
+// tròn đậm, không viền/không tô màu từ khoá, chỉ IN HOA để nhấn.
 const FONTS = [
-  { key:'oswald', label:'Đậm, gọn', family:'Oswald', weight:700 },
+  { key:'anton', label:'Chữ khối (giống mẫu Canva)', family:'Anton', weight:400 },
+  { key:'bevietnam-black', label:'Tròn, rất đậm', family:'Be Vietnam Pro', weight:800 },
   { key:'playfair', label:'Thanh lịch', family:'Playfair Display', weight:800 },
   { key:'bevietnam', label:'Tròn, gần gũi', family:'Be Vietnam Pro', weight:700 },
 ];
 
-// Màu nhấn — áp cho từ khoá tô nổi bật (**...**) và vạch trang trí.
+// Màu nhấn — áp cho từ khoá tô nổi bật (**...**) và vạch trang trí. "Vàng cam" lấy đúng hex #FFC100
+// từ chữ tô màu trong các template Canva thật (trước đây #FFC93C chỉ là màu gần đúng áng chừng).
 const COLORS = [
-  { key:'yellow', label:'Vàng cam', hex:'#FFC93C' },
+  { key:'yellow', label:'Vàng cam', hex:'#FFC100' },
   { key:'pink', label:'Hồng', hex:'#FF7FAE' },
   { key:'blue', label:'Xanh dương', hex:'#4FC3F7' },
   { key:'orange', label:'Đỏ cam', hex:'#FF6B4A' },
@@ -150,7 +156,7 @@ function drawLines(ctx, lines, opts){
   ctx.shadowBlur = 0;
 }
 
-function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY }){
+function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY, textOffsetY }){
   const layout = LAYOUTS.find(l=>l.key===layoutKey) || LAYOUTS[0];
   const font = FONTS.find(f=>f.key===fontKey) || FONTS[0];
   const color = COLORS.find(c=>c.key===colorKey) || COLORS[0];
@@ -175,7 +181,8 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
     const topPad = 64*scale, bottomPad = 56*scale;
     const eyebrowSize = Math.round(26*scale);
 
-    let cursorY = topPad;
+    // Dịch cả khối chữ lên/xuống theo "Vị trí chữ" (chị Quỳnh 21/12: tránh chữ đè lên mặt trong ảnh).
+    let cursorY = Math.max(24*scale, topPad + (typeof textOffsetY === 'number' ? textOffsetY : 0) * H * 0.10);
     if(handle && handle.trim()){
       cx.font = `italic 500 ${eyebrowSize}px 'Be Vietnam Pro', sans-serif`;
       cx.fillStyle = '#FFFFFF';
@@ -234,11 +241,19 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
   });
   const blockHeight = Math.max(lines.length,1) * lineHeight;
 
+  // Dịch khối chữ lên/xuống trong đúng vùng an toàn đã tính cho bố cục này — "Vị trí chữ" (chị Quỳnh
+  // 21/12: "nhỡ đâu chữ nó đè lên trên mặt mình thì làm thế nào?"). Giới hạn theo nửa khoảng trống còn
+  // lại của vùng, để kéo hết cỡ cũng không đẩy chữ ra khỏi vùng an toàn hay đè lên handle/tiêu đề phụ.
+  // Bỏ qua ở caption-bar (decor solid-bar) — khối chữ ở đó neo cứng theo thanh nền, dịch sẽ đẩy chữ ra
+  // khỏi thanh.
+  const textShiftRange = layout.decor === 'solid-bar' ? 0 : Math.max(0, ((zoneBottom - zoneTop) - blockHeight - bottomExtra) / 2);
+  const textShift = (typeof textOffsetY === 'number' ? textOffsetY : 0) * textShiftRange;
+
   // startY = baseline của dòng đầu tiên.
   let startY;
-  if(layout.textPos === 'bottom') startY = (zoneBottom - bottomExtra) - (lines.length-1)*lineHeight;
-  else if(layout.textPos === 'top') startY = zoneTop + fontSize*0.85;
-  else startY = zoneTop + ((zoneBottom - zoneTop) - blockHeight)/2 + fontSize*0.75;
+  if(layout.textPos === 'bottom') startY = (zoneBottom - bottomExtra) - (lines.length-1)*lineHeight + textShift;
+  else if(layout.textPos === 'top') startY = zoneTop + fontSize*0.85 + textShift;
+  else startY = zoneTop + ((zoneBottom - zoneTop) - blockHeight)/2 + fontSize*0.75 + textShift;
 
   if(layout.decor === 'gradient-bottom'){
     const gradStart = H * 0.42;
@@ -306,8 +321,8 @@ function render(container, ctx){
   // thường — coi như "làm lại" từ ảnh cũ, không phải sửa từng chữ trong ảnh gốc.
   const pendingImageBg = window.PendingImageBg;
   window.PendingImageBg = null;
-  const state = { bgImage:null, bgImageDataUrl:null, layout:'bottom-center', font:'oswald', color:'yellow', title:pendingTitle || DEMO_TITLE, subtitle:'', body:'', handle:DEMO_HANDLE, size:'doc',
-    imgZoom:1, imgOffsetX:0, imgOffsetY:0, titleSavedAsHook:false };
+  const state = { bgImage:null, bgImageDataUrl:null, layout:'bottom-center', font:'anton', color:'yellow', title:pendingTitle || DEMO_TITLE, subtitle:'', body:'', handle:DEMO_HANDLE, size:'doc',
+    imgZoom:1, imgOffsetX:0, imgOffsetY:0, textOffsetY:0, titleSavedAsHook:false };
 
   if(pendingImageBg){
     const img = new Image();
@@ -322,7 +337,7 @@ function render(container, ctx){
     saveModuleDraft(ctx, DRAFT_KEY, {
       bgImageDataUrl: state.bgImageDataUrl, layout: state.layout, font: state.font, color: state.color,
       title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, size: state.size,
-      imgZoom: state.imgZoom, imgOffsetX: state.imgOffsetX, imgOffsetY: state.imgOffsetY,
+      imgZoom: state.imgZoom, imgOffsetX: state.imgOffsetX, imgOffsetY: state.imgOffsetY, textOffsetY: state.textOffsetY,
     });
   }
 
@@ -332,9 +347,10 @@ function render(container, ctx){
 
   async function ensureFontsThenPaint(){
     try{ await Promise.all([
-      document.fonts.load("700 50px 'Oswald'"),
+      document.fonts.load("400 50px 'Anton'"),
       document.fonts.load("800 50px 'Playfair Display'"),
       document.fonts.load("700 50px 'Be Vietnam Pro'"),
+      document.fonts.load("800 50px 'Be Vietnam Pro'"),
     ]); } catch(e){}
     paintAll();
   }
@@ -385,6 +401,12 @@ function render(container, ctx){
           `)}
           <div style="font-size:14px;color:var(--ink-soft);margin-top:8px;">${esc((LAYOUTS.find(l=>l.key===state.layout)||{}).desc||'')} Xem full ở khung ảnh xem trước phía trên. ⬆</div>
 
+          ${state.layout!=='caption-bar' ? `
+            <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:16px 0 4px;">Vị trí chữ (lên / xuống)</label>
+            <div style="font-size:14px;color:var(--ink-soft);margin-bottom:6px;">Kéo để tránh chữ đè lên mặt hoặc chi tiết quan trọng trong ảnh.</div>
+            <input type="range" id="ta-text-offset-y" min="-1" max="1" step="0.05" value="${state.textOffsetY}" style="width:100%;">
+          ` : ''}
+
           ${pickerRow('Kiểu chữ (font)', FONTS, state.font, 'font', (it, active)=>`
             <canvas class="ta-thumb-font" data-thumb-font="${it.key}" width="150" height="60"
               style="width:100px;height:auto;border-radius:8px;border:2px solid ${active?'var(--accent)':'var(--line)'};display:block;background:#1E2420;"></canvas>
@@ -428,7 +450,7 @@ function render(container, ctx){
 
   function paintAll(){
     const main = container.querySelector('#ta-canvas');
-    if(main) paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, ...imgTransform() });
+    if(main) paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, textOffsetY: state.textOffsetY, ...imgTransform() });
 
     container.querySelectorAll('.ta-thumb-layout').forEach(c=>{
       const key = c.getAttribute('data-thumb-layout');
@@ -486,6 +508,9 @@ function render(container, ctx){
     if(offsetYInput) offsetYInput.oninput = () => { state.imgOffsetY = Number(offsetYInput.value); paintAll(); persistDraft(); };
     const resetTransformBtn = container.querySelector('[data-action="reset-image-transform"]');
     if(resetTransformBtn) resetTransformBtn.onclick = () => { state.imgZoom = 1; state.imgOffsetX = 0; state.imgOffsetY = 0; draw(); persistDraft(); };
+
+    const textOffsetYInput = container.querySelector('#ta-text-offset-y');
+    if(textOffsetYInput) textOffsetYInput.oninput = () => { state.textOffsetY = Number(textOffsetYInput.value); paintAll(); persistDraft(); };
 
     container.querySelectorAll('[data-size]').forEach(el=>{ el.onclick = () => { state.size = el.getAttribute('data-size'); draw(); persistDraft(); }; });
     container.querySelectorAll('[data-layout]').forEach(el=>{ el.onclick = () => { state.layout = el.getAttribute('data-layout'); draw(); persistDraft(); }; });
@@ -568,6 +593,7 @@ function render(container, ctx){
         imgZoom: draft.imgZoom != null ? draft.imgZoom : state.imgZoom,
         imgOffsetX: draft.imgOffsetX != null ? draft.imgOffsetX : state.imgOffsetX,
         imgOffsetY: draft.imgOffsetY != null ? draft.imgOffsetY : state.imgOffsetY,
+        textOffsetY: draft.textOffsetY != null ? draft.textOffsetY : state.textOffsetY,
       });
       if(draft.bgImageDataUrl){
         const img = new Image();
