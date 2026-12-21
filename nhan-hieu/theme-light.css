@@ -514,3 +514,30 @@ ol.flow > li:last-child::before{ background:#EA580C!important; box-shadow:0 0 0 
 .rv-form[open] summary::after{ content:"Đóng ▴"; background:#374151; }
 .rv-form textarea{ margin-top:12px; width:100%; min-height:120px; background:#fff; color:#111827; }
 .rv-form .rv-tip{ color:#D1D5DB; font-size:13.5px; margin-top:10px; line-height:1.5; }
+
+/* ============================================================================================
+   MENU BÊN — thiết kế lại (2026-12-21): ngăn kéo ĐEN có quầng cam, chia 4 nhóm theo hành trình,
+   mỗi mục là 1 ô vuông có biểu tượng + số thứ tự nhỏ; mục đang mở = ô cam đặc. Thẻ tài khoản ở đáy.
+   ============================================================================================ */
+.sidebar{ background:radial-gradient(90% 40% at 0% 0%,rgba(234,88,12,.35),transparent 70%),#0E0B0A!important; color:#E5E7EB!important; width:268px!important; border-right:0!important; }
+@media (max-width:820px){ .sidebar{ width:290px!important; max-width:88vw!important; } }
+.sidebar-brand{ padding:6px 4px 14px!important; border-bottom:1px solid rgba(255,255,255,.1); }
+.sidebar-brand .brand-text{ font-family:'Be Vietnam Pro',sans-serif!important; color:#fff!important; font-weight:800!important; font-size:19px!important; letter-spacing:.01em; }
+.sidebar-brand .brand-text small{ color:#FB923C!important; font-family:'Be Vietnam Pro',sans-serif!important; font-weight:700; letter-spacing:.12em; font-size:10px!important; }
+.sidebar-nav{ margin-top:12px!important; gap:14px!important; scrollbar-width:none; } .sidebar-nav::-webkit-scrollbar{ display:none; }
+.nv-gh{ display:flex; align-items:center; gap:8px; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#FB923C; margin:2px 2px 8px; }
+.nv-gh::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(251,146,60,.5),transparent); }
+.nv-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.sidebar .sidebar-nav .sidebar-item.nv-tile{ position:relative; display:flex!important; flex-direction:column; align-items:flex-start; gap:6px; padding:12px 10px 10px!important; margin:0!important; min-height:78px; border-radius:16px!important; background:rgba(255,255,255,.06)!important; border:1px solid rgba(255,255,255,.1); color:#fff!important; box-shadow:none!important; transition:transform .15s, background .2s, border-color .2s; }
+.sidebar .sidebar-nav .sidebar-item.nv-tile:hover{ background:rgba(255,255,255,.12)!important; border-color:rgba(251,146,60,.6); transform:translateY(-2px); }
+.sidebar .sidebar-nav .sidebar-item.nv-tile:active{ transform:scale(.97); }
+.nv-ic{ font-size:24px; line-height:1; } .nv-lb{ font-size:13.5px; font-weight:700; line-height:1.2; text-wrap:balance; }
+.sidebar .sidebar-nav .sidebar-item.nv-tile .num{ position:absolute; top:8px; right:8px; width:20px!important; height:20px!important; font-size:11px!important; background:rgba(255,255,255,.12)!important; color:#D1D5DB!important; border:0; }
+.sidebar .sidebar-nav .sidebar-item.nv-tile.active{ background:linear-gradient(145deg,#F97316,#C2410C)!important; border-color:transparent; box-shadow:0 10px 22px rgba(234,88,12,.45)!important; }
+.sidebar .sidebar-nav .sidebar-item.nv-tile.active .num{ background:#fff!important; color:#C2410C!important; }
+.sidebar-foot{ margin-top:12px!important; padding:12px!important; border-radius:16px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1)!important; color:#D1D5DB!important; font-size:13px!important; line-height:1.5; }
+.sidebar-foot *{ color:inherit; } .sidebar-foot b{ color:#fff; }
+.sidebar-foot #sidebar-foot-info > div:first-child > div{ color:#fff!important; }
+.sidebar-foot .signout{ display:inline-block; margin-top:8px; padding:5px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.25); color:#fff!important; font-weight:700; font-size:12.5px; }
+.sidebar-overlay{ backdrop-filter:blur(2px); }
+body:has(.sidebar.open) .tour-trigger{ display:none!important; }

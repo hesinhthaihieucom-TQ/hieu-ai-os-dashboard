@@ -1255,12 +1255,30 @@ function renderApp(){
   const isAdmin = AppState.profile && AppState.profile.role === 'admin';
   const visibleNav = NAV.filter(n=> !n.hidden && (!n.adminOnly || isAdmin));
   const nav = root.querySelector('#sidebar-nav');
-  nav.innerHTML = visibleNav.map((n,i)=>{
-    return `
-    <div class="sidebar-item ${AppState.route===n.key?'active':''}" data-key="${n.key}">
-      <span class="num">${i+1}</span><span>${esc(n.title)}</span>
-    </div>
-  `;}).join('');
+  // Menu bên dạng NHÓM + Ô LƯỚI có biểu tượng (Quỳnh 2026-12-21: "thiết kế lại cho style, lạ hơn"). Vẫn giữ
+  // class .sidebar-item + data-key nên đoạn gắn sự kiện bấm bên dưới không phải sửa. Số thứ tự giữ nguyên
+  // theo thứ tự cũ để học viên vẫn gọi "bước 1, bước 4" như trước.
+  const NAV_META = {
+    'dinh-vi':['🎯','Định Vị'], 'sua-kenh':['🛠️','Sửa Kênh'], 'dinh-dang-content':['🧩','Dạng Content'], 'kho-content':['📚','Kho Content'],
+    'kho-hook':['🪝','Kho Hook'], 'viet-content':['✍️','Viết Content'], 'tai-che-viral':['🔁','Tái Chế Viral'], 'cham-diem-hub':['📊','Chấm Điểm'],
+    'lich-dang':['🗓️','Lịch Đăng'], 'day-bai':['🚀','Đẩy Bài & CTA'], 'tao-anh':['🖼️','Tạo Ảnh'], 'tro-giup':['💬','Hỏi & Trợ Giúp'],
+    'nang-cap':['🔥','Nâng cấp'], 'quan-tri-hub':['🛡️','Quản trị']
+  };
+  const NAV_GROUPS = [
+    { t:'Nền tảng', keys:['dinh-vi','sua-kenh'] },
+    { t:'Làm content', keys:['dinh-dang-content','kho-content','kho-hook','viet-content','tai-che-viral','cham-diem-hub'] },
+    { t:'Đăng & tăng trưởng', keys:['lich-dang','day-bai','tao-anh'] },
+    { t:'Hỗ trợ', keys:['tro-giup','nang-cap','quan-tri-hub'] },
+  ];
+  const navNum = {}; visibleNav.forEach((n,i)=>{ navNum[n.key]=i+1; });
+  nav.innerHTML = NAV_GROUPS.map(g=>{
+    const items = g.keys.filter(k=>navNum[k]);
+    if(!items.length) return '';
+    return `<div class="nv-group"><div class="nv-gh">${esc(g.t)}</div><div class="nv-grid">${items.map(k=>{
+      const m = NAV_META[k] || ['•', k];
+      return `<div class="sidebar-item nv-tile ${AppState.route===k?'active':''}" data-key="${k}"><span class="nv-ic">${m[0]}</span><span class="nv-lb">${esc(m[1])}</span><span class="num">${navNum[k]}</span></div>`;
+    }).join('')}</div></div>`;
+  }).join('');
 
   const sidebar = root.querySelector('#sidebar');
   const overlay = root.querySelector('#sidebar-overlay');
