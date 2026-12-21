@@ -6,7 +6,11 @@
 // tự áp lại sau mỗi lần vẽ).
 (function(){
   const MIN_CHARS = 170;
+  // Hiệu ứng trượt-hiện chỉ cho lần vẽ đầu của mỗi trang (~2,5 giây đầu); sau đó mỗi lần module vẽ lại
+  // (gõ ô tìm kiếm, bấm tab...) thì KHÔNG chạy lại, tránh nhấp nháy khi đang gõ.
   function apply(root){
+    if(!root.dataset.t0) root.dataset.t0 = String(Date.now());
+    else if(Date.now() - Number(root.dataset.t0) > 2500) root.classList.add('no-anim');
     root.querySelectorAll('.page-head p, .hint-box').forEach(el=>{
       if(el.dataset.gon) return;
       if(el.closest('.error-box')) return;

@@ -1,4 +1,41 @@
 (function(){
+
+  // Video hướng dẫn cho 12 dạng bài — DÙNG CHUNG danh sách đã chọn sẵn của bộ kit Xây Kênh Tự Động
+  // (lo-trinh-90-ngay/kit-view.js, DANG_HD) để học viên 2 nơi thấy cùng 1 bộ video (Quỳnh 2026-12-21).
+  // Cùng id dạng bài. Nếu sửa danh sách bên kit thì chép lại sang đây. Không có video chọn sẵn thì
+  // vẫn có 3 nút tìm sẵn trên Facebook / TikTok / YouTube.
+  var CC={anh:{t:'Tạo Ảnh Thương Hiệu',u:'#tao-anh'},canva:{t:'Canva',u:'https://www.canva.com/'},capcut:{t:'CapCut',u:'https://www.capcut.com/'},gemini:{t:'Gemini (tạo ảnh, video AI)',u:'https://gemini.google.com/'},gpt:{t:'ChatGPT',u:'https://chatgpt.com/'},trend:{t:'Xem trend đang lên (TikTok)',u:'https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/vi'}};
+  var DANG_HD={
+    'text-anh-ai':{cc:[CC.gemini,CC.anh,CC.canva],v:[['UobMloNFe00','Gemini tạo ảnh AI, chữ tiếng Việt ít sai','6 phút'],['-OHDkOirM94','Tạo ảnh bằng AI ngay trong Canva','4 phút']]},
+    'text-anh-that':{cc:[CC.canva,CC.anh],v:[['Sug7cq4sCao','Canva trên điện thoại: thêm chữ lên ảnh','10 phút'],['i5qNvze5p6c','Dùng Canva trên điện thoại từ đầu','19 phút']]},
+    'text-video-ai':{cc:[CC.gemini,CC.capcut],tim:'cách tạo video AI miễn phí rồi chèn chữ bằng capcut',v:[['eZkiZW3aEkM','Tạo video AI trên Gemini bằng 1 câu lệnh','3 phút'],['vT2UHpmlS4Y','Tạo video AI miễn phí trên điện thoại','4 phút'],['JQQ2GgwV2WI','Chèn chữ vào video bằng CapCut','7 phút']]},
+    'text-video-that':{cc:[CC.capcut],v:[['JQQ2GgwV2WI','Chèn chữ vào video bằng CapCut','7 phút'],['GvkEX61VTe4','Dựng video bằng CapCut trên điện thoại cho người mới','9 phút']]},
+    'video-ngoi-noi':{cc:[CC.capcut],v:[['OXBLMcXoJ84','3 mẹo quay điện thoại đẹp hơn','5 phút'],['XjdbyRLYOik','5 mẹo quay video sắc nét bằng điện thoại','4 phút'],['57Sai3h2uaw','Lồng tiếng, chỉnh tiếng bằng CapCut','10 phút']]},
+    'pov':{cc:[CC.capcut],tim:'cách quay video POV góc nhìn thứ nhất bằng điện thoại',v:[['hddp7zu2KOY','Quay góc nhìn thứ nhất (POV) mượt bằng điện thoại','2 phút'],['6Vo2IG4j3UA','Quay video tay đang làm (nấu ăn) bằng điện thoại','5 phút']]},
+    'vlog':{cc:[CC.capcut],v:[['Z-zHtvgjTX8','Tự quay vlog một mình như thế nào','9 phút'],['1B_J5MJ0Po0','9 mẹo làm phim điện thoại cho người mới','9 phút']]},
+    'take-note-ai':{cc:[CC.gpt,CC.canva,CC.anh],tim:'cách làm bài carousel nhiều ảnh bằng canva và chatgpt',v:[['2sJSpVMovQI','Cách làm bài nhiều ảnh (carousel) trên Facebook','4 phút'],['ZSceozT5Vck','Dùng Gemini + Canva làm slide tóm tắt kiến thức','13 phút']]},
+    'ghi-chu-viet-tay-ai':{cc:[CC.gemini,CC.gpt],tim:'cách tạo ảnh chữ viết tay sổ tay bằng AI',v:[['zAsNMzJQCXw','Tạo ảnh viết tay, ảnh minh hoạ bằng ChatGPT, Gemini','13 phút'],['UobMloNFe00','Gemini tạo ảnh, chữ tiếng Việt ít sai','6 phút']]},
+    'case-study':{cc:[CC.capcut,CC.canva],tim:'cách làm video trước và sau bằng capcut trên điện thoại',v:[['bCE5ipwCfwE','Chuyển cảnh trước/sau bằng CapCut trên điện thoại','4 phút'],['Aoc1jhV8K_o','Hiệu ứng Trước và Sau trong CapCut','2 phút']]},
+    'livestream':{cc:[],tim:'hướng dẫn livestream facebook trên điện thoại cho người mới',v:[['hKTDecfv77Y','Phát trực tiếp Facebook bằng điện thoại','5 phút'],['L2Hs1JzOYww','Livestream Facebook trên điện thoại cho người mới','3 phút']]},
+    'meme-trend':{cc:[CC.trend,CC.capcut],tim:'cách bắt trend làm video reels tiktok bằng capcut',v:[['GtNF3X_gHjA','Chèn đoạn video hài minh hoạ vào video','2 phút'],['Z50pgJ0M6ek','Làm video hài hước bắt trend bằng CapCut (máy tính)','7 phút']]}
+  };
+  var KENH_QUAY={t:'100 Ngày Học Quay Vlog',u:'https://www.facebook.com/profile.php?id=61590365654797&sk=reels_tab',ghi:'mỗi Reel dạy 1 góc quay: trên là thành quả, dưới là cách kê máy'};
+
+  var KENH_HD={'vlog':{t:'100 Ngày Học Quay Vlog',u:'https://www.facebook.com/profile.php?id=61590365654797&sk=reels_tab',ghi:'mỗi Reel dạy 1 góc quay: trên là thành quả, dưới là cách kê máy'}};
+  function huongDanHtml(f){
+    const d = DANG_HD[f.id] || {};
+    const q = d.tim || ('cách làm '+f.name+' bằng điện thoại');
+    const enc = encodeURIComponent(q);
+    const vids = (d.v||[]).map(x=>`<a class="vid-row" href="https://www.youtube.com/watch?v=${esc(x[0])}" target="_blank" rel="noopener noreferrer"><span class="vid-play">▶</span><span class="vid-t"><b>${esc(x[1])}</b><small>YouTube · ${esc(x[2])}</small></span></a>`).join('');
+    const kenh = KENH_HD[f.id] ? `<a class="vid-row" href="${esc(KENH_HD[f.id].u)}" target="_blank" rel="noopener noreferrer"><span class="vid-play" style="background:#1877F2">f</span><span class="vid-t"><b>${esc(KENH_HD[f.id].t)}</b><small>Facebook · ${esc(KENH_HD[f.id].ghi)}</small></span></a>` : '';
+    const tools = (d.cc||[]).map(t=>`<a class="vid-tool" href="${esc(t.u)}" ${t.u.startsWith('#')?'':'target="_blank" rel="noopener noreferrer"'}>🛠 ${esc(t.t)}</a>`).join('');
+    return `<div class="fmt-vid"><div class="fmt-vid-h">🎥 Chưa biết làm? Xem video hướng dẫn</div>${vids}${kenh}
+      <div class="vid-find"><span>Tìm thêm cách làm:</span>
+        <a class="vf yt" href="https://www.youtube.com/results?search_query=${enc}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+        <a class="vf fb" href="https://www.facebook.com/search/videos/?q=${enc}" target="_blank" rel="noopener noreferrer">f Facebook</a>
+        <a class="vf tt" href="https://www.tiktok.com/search?q=${enc}" target="_blank" rel="noopener noreferrer">♪ TikTok</a></div>
+      ${tools?`<div class="vid-tools">${tools}</div>`:''}</div>`;
+  }
 const FORMATS = [
   { id:'text-anh-ai', name:'Text trên ảnh AI',
     ban_chat: 'Dùng hình ảnh AI để truyền tải ý tưởng/cảm xúc trừu tượng. Người xem dừng lại vì ý tưởng được hình ảnh hoá.',
@@ -213,15 +250,16 @@ function render(container, ctx){
               <div class="body">${esc(f.ban_chat)}</div>
             </div>
           </div>
-          <div class="sub-grid" style="margin-top:14px;">
-            <div><div class="k">Ngành phù hợp</div><div class="v">${f.nganh_phu_hop.map(n=>`<b>${esc(n)}</b>`).join('<br>')}</div></div>
-            <div><div class="k">Không phù hợp</div><div class="v">${f.nganh_khong_hop.map(n=>`<b>${esc(n)}</b>`).join('<br>')}</div></div>
+          <div class="fmt-fit">
+            <div class="fmt-col ok"><div class="fmt-h">✓ Hợp với</div><div class="fmt-chips">${f.nganh_phu_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
+            <div class="fmt-col no"><div class="fmt-h">✕ Không hợp</div><div class="fmt-chips">${f.nganh_khong_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
           </div>
-          <div class="k" style="margin-top:14px;">Khi nào dùng</div>
-          <div class="v">${esc(f.khi_nao_dung)}</div>
-          <div class="k" style="margin-top:14px;">Cách làm</div>
-          <ul>${f.cach_lam.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
-          <div class="body" style="margin-top:10px;background:var(--accent-soft);padding:12px;border-radius:8px;"><b>Kết luận:</b> ${esc(f.ket_luan)}</div>
+          <div class="fmt-when"><span class="fmt-ic">🕒</span><div><b>Khi nào dùng</b><div>${esc(f.khi_nao_dung)}</div></div></div>
+          <details class="fmt-how"><summary>Cách làm · ${f.cach_lam.length} bước</summary>
+            <ol class="fmt-steps">${f.cach_lam.map((st,i)=>`<li data-n="${i+1}">${esc(st)}</li>`).join('')}</ol>
+          </details>
+          ${huongDanHtml(f)}
+          <div class="fmt-end">💡 <span>${esc(f.ket_luan)}</span></div>
           ${(f.id==='text-anh-ai' || f.id==='text-anh-that') ? `<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" href="#tao-anh">Tạo ảnh ngay →</a></div>` : ''}
         </div>
       `;
