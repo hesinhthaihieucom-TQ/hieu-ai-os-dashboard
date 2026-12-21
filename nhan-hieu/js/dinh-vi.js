@@ -112,7 +112,8 @@ function render(container, ctx){
     // field nhỏ (Dấu ấn hình ảnh thương hiệu/Nỗi đau & rào cản) có state riêng vì shape khác hẳn.
     editingSectionKey:null, editSectionText:'', editSectionSaving:false, editSectionError:null,
     editingDauAn:false, editDauAn:null, editDauAnSaving:false, editDauAnError:null,
-    editingNoiDau:false, editNoiDau:null, editNoiDauSaving:false, editNoiDauError:null };
+    editingNoiDau:false, editNoiDau:null, editNoiDauSaving:false, editNoiDauError:null,
+    kitHoSo:null };
   let stopHeavyProgress = null; // dừng vòng tròn % + nhả wake lock khi tác vụ AI nặng xong (thành công hoặc lỗi)
 
   // Giữ lại câu trả lời đang làm dở (16 câu, dễ mất công gõ) khi chuyển trang rồi quay lại — khác
@@ -177,7 +178,7 @@ function render(container, ctx){
     draw();
     try {
       state.channelHandle = (ctx.profile && ctx.profile.channel_handle) || '';
-      await Promise.all([loadAssets(), loadBrands()]);
+      await Promise.all([loadAssets(), loadBrands(), loadKitHoSo()]);
       const { data, error } = await ctx.supabase.from('positioning_results').select('*').eq('user_id', ctx.user.id).maybeSingle();
       if(error){ state.error = error.message; state.screen='intro'; draw(); return; }
       const isComplete = data && data.luot1 && data.luot1.ket_luan_dinh_vi;
@@ -239,8 +240,24 @@ function render(container, ctx){
         ${!state.reconstructingAnswers?`<span style="font-size:12.5px;color:var(--ink-soft);">(tốn 8 lượt AI)</span>`:''}
       </div>
       ${state.error?`<div class="error-box" style="margin-top:14px;">${esc(state.error)}</div>`:''}
+      ${kitHoSoBannerHtml()}
       <div style="text-align:center;margin-top:18px;">
         <span style="color:var(--ink-soft);font-size:15px;cursor:pointer;text-decoration:underline;" data-action="go-paste">Có bản kết quả Định Vị khác muốn dùng thay? Dán vào đây thay vì trả lời lại 16 câu →</span>
+      </div>
+    `;
+  }
+
+  // Chỉ hiện khi khách có hồ sơ từ Bộ Kit Xây Kênh Tự Động VÀ hồ sơ đó có khối dùng được (ngách/tệp
+  // khách/bio) — tránh hiện banner rồi bấm vào lại ra ô trống (xem kitHoSoSummaryText()).
+  function kitHoSoBannerHtml(){
+    if(!state.kitHoSo) return '';
+    const text = kitHoSoSummaryText(state.kitHoSo);
+    if(!text) return '';
+    return `
+      <div class="hint-box" style="margin-top:16px;border-color:#FDBA74;background:#FFF7ED;">
+        <b>🔗 Phát hiện hồ sơ kênh từ Bộ Kit Xây Kênh Tự Động</b> (đã quét Facebook thật + hỏi trắc nghiệm).
+        Dùng dữ liệu đó điền sẵn thay vì tự trả lời 16 câu — bạn vẫn xem lại và sửa được trước khi chạy.
+        <div class="btn-row" style="margin-top:10px;"><button class="btn" data-action="use-kit-ho-so">Dùng hồ sơ Kit →</button></div>
       </div>
     `;
   }
@@ -297,6 +314,7 @@ function render(container, ctx){
         ${!state.reconstructingAnswers?`<span style="font-size:12.5px;color:var(--ink-soft);">(tốn 8 lượt AI)</span>`:''}
         ${hasSaved?`<button class="btn-ghost btn" data-action="view-saved">Xem định vị đã lưu</button>`:''}
       </div>
+      ${kitHoSoBannerHtml()}
       <div style="text-align:center;margin-top:18px;">
         <span style="color:var(--ink-soft);font-size:15px;cursor:pointer;text-decoration:underline;" data-action="go-paste">Đã có kết quả Định Vị rồi? Dán vào đây thay vì làm lại →</span>
       </div>
@@ -856,6 +874,12 @@ function render(container, ctx){
     const goPaste = container.querySelector('[data-action="go-paste"]');
     if(goPaste) goPaste.onclick = ()=>{ state.screen='paste'; state.pasteError=null; draw(); };
 
+    const useKitHoSo = container.querySelector('[data-action="use-kit-ho-so"]');
+    if(useKitHoSo) useKitHoSo.onclick = ()=>{
+      state.pasteText = kitHoSoSummaryText(state.kitHoSo);
+      state.screen = 'paste'; state.pasteError = null; draw();
+    };
+
     const backToIntro = container.querySelector('[data-action="back-to-intro"]');
     if(backToIntro) backToIntro.onclick = ()=>{ state.screen = state.luot1 ? 'done' : 'intro'; draw(); };
 
@@ -1295,6 +1319,47 @@ function render(container, ctx){
   async function loadBrands(){
     const { data } = await ctx.supabase.from('brands').select('*').eq('user_id', ctx.user.id).order('created_at', { ascending:true });
     state.brands = data || [];
+  }
+
+  // Hồ sơ kênh từ Bộ Kit Xây Kênh Tự Động (lệnh /hieukenh-1-phan-tich-kenh, học viên tự đẩy lên qua
+  // api/hieukenh-publish.js) — CÙNG 1 Supabase/auth.users với Nhân Hiệu nên đọc thẳng được nếu khách
+  // dùng CHUNG tài khoản ở cả 2 nơi. Chị Quỳnh 21/12: "khách tự làm Định Vị đôi khi dở hơi", dữ liệu
+  // Kit đã quét Facebook + hỏi trắc nghiệm nên thường đúng hơn — không tự ghi đè, chỉ gợi ý điền sẵn
+  // vào màn "dán kết quả có sẵn" (submitPaste tốn 6 lượt AI) để khách tự xem lại rồi mới bấm chạy.
+  async function loadKitHoSo(){
+    try{
+      const { data } = await ctx.supabase.from('hieukenh_pages').select('data').eq('user_id', ctx.user.id).eq('page_key','ho-so').maybeSingle();
+      state.kitHoSo = (data && data.data && Array.isArray(data.data.muc)) ? data.data : null;
+    } catch(e){ state.kitHoSo = null; }
+  }
+
+  // Ghép các khối "bang"/"the" của hồ sơ Kit thành văn bản tiếng Việt thường, giống hệt kiểu khách tự
+  // gõ dán vào — để dùng lại NGUYÊN api/dinh-vi-parse.js (đã có sẵn, không viết API mới). Tìm khối
+  // theo chữ trong "tieu" (không khoá cứng tên field) vì cấu trúc muc là mảng khối trình bày chung
+  // (kpi/bang/the), không phải field định vị đặt tên sẵn.
+  function kitHoSoSummaryText(data){
+    const lines = [];
+    (data.muc||[]).forEach(m=>{
+      const tieu = (m.tieu||'').toLowerCase();
+      if(m.loai==='bang' && tieu.includes('ngách') && Array.isArray(m.hang)){
+        lines.push('NGÁCH TỪ HỒ SƠ KÊNH (Bộ Kit Xây Kênh Tự Động, đã quét Facebook thật):');
+        m.hang.forEach(h=>{
+          const vai = h.vai && h.vai.t ? h.vai.t : '';
+          const bc = h.bc || '';
+          lines.push(`- ${vai ? vai+': ' : ''}${h.nganh||''}${bc ? ' ('+bc+')' : ''}`);
+        });
+      }
+      if(m.loai==='the' && (tieu.includes('tệp khách') || tieu.includes('khách hàng')) && Array.isArray(m.the)){
+        lines.push('\nTỆP KHÁCH HÀNG (từ hồ sơ Kit):');
+        m.the.forEach(c=>{ lines.push(`- ${c.tieu||''}: ${(c.dong||[]).join('; ')}`); });
+      }
+      if(m.loai==='the' && tieu.includes('bio') && Array.isArray(m.the)){
+        lines.push('\nCÂU BIO ĐỀ XUẤT (từ hồ sơ Kit):');
+        m.the.forEach(c=>{ (c.dong||[]).forEach(d=>lines.push(`- ${d}`)); });
+      }
+    });
+    if(!lines.length) return '';
+    return 'Dữ liệu dưới đây lấy từ hồ sơ kênh của Bộ Kit Xây Kênh Tự Động (đã quét Facebook thật + hỏi trắc nghiệm), dùng làm nguyên liệu để điền Định Vị:\n\n' + lines.join('\n');
   }
 
   async function addBrand(){
