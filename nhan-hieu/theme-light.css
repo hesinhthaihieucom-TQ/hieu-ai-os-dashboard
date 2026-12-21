@@ -242,3 +242,16 @@ input:focus,textarea:focus,select:focus{ outline:none; border-color:var(--accent
 /* khung gợi ý bị gập: bỏ đệm dưới để dòng thứ 4 không lòi ra trong phần đệm */
 .hint-box.gon-chu:not(.gon-mo){ padding-bottom:0!important; border-bottom-left-radius:0; border-bottom-right-radius:0; margin-bottom:0!important; }
 .hint-box.gon-chu:not(.gon-mo) + .gon-nut{ display:block; width:100%; text-align:left; background:#D9EEF2; margin:0 0 12px; padding:6px 16px 10px; border-radius:0 0 16px 16px; border-left:5px solid var(--accent); }
+
+/* ---- Hàng tab thành ô lưới có biểu tượng (Quỳnh 2026-12-21: "dạng liệt kê, không style") ----
+   :has(> .tab-btn) = bất kỳ hàng nào chứa tab, không cần sửa từng module. Biểu tượng gắn theo data-tab. */
+.tab-row:has(> .tab-btn){ display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:0 0 16px; padding:6px; background:#E3F1F3; border-radius:22px; }
+.tab-row:has(> .tab-btn):has(> .tab-btn:nth-child(4)){ grid-template-columns:1fr 1fr; }
+.tab-row > .tab-btn{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; min-height:70px; padding:10px 8px; border-radius:16px; border:0; background:#fff; color:var(--accent-deep); font-weight:700; font-size:14.5px; line-height:1.25; box-shadow:0 3px 8px rgba(15,124,138,.12); text-wrap:balance; transition:transform .15s; }
+.tab-row > .tab-btn:active{ transform:scale(.97); }
+.tab-row > .tab-btn::before{ content:"📄"; font-size:22px; line-height:1; }
+.tab-row > .tab-btn.active{ background:var(--accent-grad); color:#fff; box-shadow:0 8px 18px rgba(11,90,104,.38); }
+.tab-btn[data-tab="da-viet"]::before{ content:"✍️"; } .tab-btn[data-tab="kho-toi"]::before{ content:"🔒"; } .tab-btn[data-tab="kho-chung"]::before{ content:"🔥"; }
+.tab-btn[data-tab="case-study"]::before,.tab-btn[data-photo-subtab="case-study"]::before{ content:"📚"; } .tab-btn[data-tab="tao-hook"]::before{ content:"🪝"; }
+.tab-btn[data-tab="lich"]::before{ content:"🗓️"; } .tab-btn[data-tab="thong-bao"]::before{ content:"🔔"; }
+.tab-btn[data-nc-tab="goi"]::before{ content:"💎"; } .tab-btn[data-nc-tab="topup"]::before{ content:"⚡"; } .tab-btn[data-photo-subtab="personal"]::before{ content:"🧑"; }
