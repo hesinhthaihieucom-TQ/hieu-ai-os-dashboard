@@ -926,10 +926,12 @@
   .old table th{background:linear-gradient(135deg,#0f7c8a,#0b5a68);color:#fff}
   .old h3{color:#0b5a68}
   /* chữ xuống dòng gọn: không để từ lẻ một mình cuối dòng */
-  h1,h2,h3,h4,button,summary,figcaption,.dai strong,.dai small,.pc b,.pc small,.mau-dau b,.mau-nut,.tile b,.oldnav a{text-wrap:balance}
+  h1,h2,h3,h4,button,summary,figcaption,.dai strong,.dai small,.pc b,.pc small,.mau-dau b,.mau-nut,.tile b{text-wrap:balance}
+  .oldnav a{white-space:nowrap}
   p,li,small,span,td{text-wrap:pretty}
   .pc b{white-space:nowrap;font-size:15.5px}
   .nh-nut.xong{background:linear-gradient(135deg,#5fd39a,#2fa56f);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3),0 0 0 3px rgba(255,255,255,.55)}
+  .muoi-anh{margin:8px 0 4px;text-align:center;background:linear-gradient(160deg,#eaf6f8,#d7eef2);border-radius:14px;padding:12px 12px 8px}.muoi-anh img{display:block;height:150px;width:auto;max-width:100%;margin:0 auto;mix-blend-mode:multiply}.muoi-anh figcaption{font-size:13.5px;font-weight:700;color:#0b5a68;margin-top:6px}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -1399,7 +1401,7 @@
       <div class="split-layout">
        <div class="card-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));">
         <div class="status-card" data-status="info">
-         <div class="kpi-label">Bước 1 · Tạo nước bão hòa</div><svg class="muoi-ill" viewBox="0 0 200 112" role="img" aria-label="Ly nhỏ đựng nước, thìa muối đổ vào, muối đọng dưới đáy không tan nữa"><rect width="200" height="112" rx="14" fill="#eaf6f8"/><path d="M64 40h56l-7 54a6 6 0 0 1-6 5H77a6 6 0 0 1-6-5z" fill="#fff" stroke="#0f7c8a" stroke-width="3"/><path d="M67 52h50l-5 41a4 4 0 0 1-4 3H76a4 4 0 0 1-4-3z" fill="#bfe6ee"/><g fill="#fff" stroke="#8aa5ab" stroke-width="1.5"><circle cx="82" cy="91" r="3.5"/><circle cx="92" cy="93" r="3.5"/><circle cx="102" cy="91" r="3.5"/><circle cx="110" cy="93" r="3.5"/><circle cx="87" cy="86" r="3"/><circle cx="98" cy="87" r="3"/></g><g fill="#fff" stroke="#8aa5ab" stroke-width="1.5"><circle cx="128" cy="30" r="2.6"/><circle cx="136" cy="40" r="2.6"/><circle cx="124" cy="44" r="2.6"/></g><ellipse cx="150" cy="22" rx="17" ry="8" transform="rotate(-25 150 22)" fill="#d9b25a"/><path d="M160 16l26-12" stroke="#b8923f" stroke-width="5" stroke-linecap="round"/></svg>
+         <div class="kpi-label">Bước 1 · Tạo nước bão hòa</div><figure class="muoi-anh"><img src="img/chung-ruou.jpg" alt="Ly nhỏ cỡ chung rượu, loại bạn dùng để pha nước muối bão hoà" loading="lazy"><figcaption>Ly nhỏ cỡ chung rượu</figcaption></figure>
          <p style="font-size:0.9375rem; margin-top:var(--space-xs);">Lấy <strong>1 ly nhỏ</strong> (cỡ chung rượu), rót nước gần đầy. Cho khoảng <strong>½ muỗng cà phê muối biển</strong> vào khuấy đến khi muối <strong>không tan được nữa</strong> (bão hòa).</p>
         </div>
         <div class="status-card" data-status="ok">
