@@ -929,6 +929,7 @@
   h1,h2,h3,h4,button,summary,figcaption,.dai strong,.dai small,.pc b,.pc small,.mau-dau b,.mau-nut,.tile b,.oldnav a{text-wrap:balance}
   p,li,small,span,td{text-wrap:pretty}
   .pc b{white-space:nowrap;font-size:15.5px}
+  .nh-nut.xong{background:linear-gradient(135deg,#5fd39a,#2fa56f);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3),0 0 0 3px rgba(255,255,255,.55)}
   </style>
    <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" href="icon-192.png">
@@ -2559,7 +2560,11 @@ document.querySelectorAll('.page-grid table').forEach(t=>{const rows=[...t.rows]
   L.push('END:VCALENDAR');return dem?L.join('\r\n')+'\r\n':''};
  $('nh-tao').onclick=()=>{const ics=window.dhcIcs();if(!ics){$('nh-bao').textContent='Bạn tick ít nhất 1 mục nhé.';return}
   const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='nhac-dong-ho-cat.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
-  $('nh-bao').textContent='Đã tạo lịch. Nếu máy hỏi, chọn "Thêm tất cả" (Add All). Muốn tắt thì xoá các lịch "Đồng Hồ Cát" trong ứng dụng Lịch.'};
+  $('nh-bao').textContent='Đã tạo lịch. Nếu máy hỏi, chọn "Thêm tất cả" (Add All). Muốn tắt thì xoá các lịch "Đồng Hồ Cát" trong ứng dụng Lịch.';
+  try{localStorage.setItem('dhc-nhac',String(Date.now()))}catch(_){}nhOn(true)};
+ function nhOn(on){const b=$('nh-tao');b.classList.toggle('xong',on);b.innerHTML=on?'<span>✅</span> Đã bật nhắc lịch · bấm để tạo lại':'<span>🔔</span> Bật nhắc lịch trên điện thoại'}
+ try{if(localStorage.getItem('dhc-nhac'))nhOn(true)}catch(_){}
+ document.querySelectorAll('#nhac input').forEach(i=>i.addEventListener('change',()=>{try{if(localStorage.getItem('dhc-nhac')){nhOn(false);$('nh-bao').textContent='Bạn vừa đổi giờ hoặc mục nhắc. Bấm nút để tạo lại lịch (nhớ xoá lịch cũ trong ứng dụng Lịch).'}}catch(_){}}));
 })();
 </script>
 <script>
