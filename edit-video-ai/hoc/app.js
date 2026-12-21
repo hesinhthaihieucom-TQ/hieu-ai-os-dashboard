@@ -285,7 +285,7 @@
       (sh.marks || []).forEach(m => wrap.appendChild(el('div', { class:'mark ' + m.t, style:'left:' + m.x + '%;top:' + m.y + '%;width:' + m.w + '%;height:' + m.h + '%', 'data-label':m.label || '' })));
       main.appendChild(el('figure', { class:'shot' }, [ wrap, el('figcaption', { text:sh.cap }) ]));
     });
-    if (l.copy) main.appendChild(copyBox(l.copy));
+    [].concat(l.copy || []).forEach(c => main.appendChild(copyBox(c)));
     main.appendChild(el('h3', { class:'sec', text:'Làm theo ' + l.steps.length + ' bước' }));
     const sc = el('div', { class:'steps-cards' }); l.steps.forEach((s, k) => sc.appendChild(stepCard(s, k + 1))); main.appendChild(sc);
     if (l.sample) main.appendChild(el('div', { class:'box' }, [ el('h3', { text:'🖥️ ' + l.sample.title }), el('pre', { class:'term', text:l.sample.text }), l.sample.note ? el('p', { class:'meta', text:l.sample.note }) : el('span') ]));
