@@ -23,6 +23,8 @@ const QUESTIONS = [
 // chi phí ngoài kiểm soát, theo quyết định của chị Quỳnh (2026-08-20).
 const SUGGEST_LIMIT_PER_QUESTION = 1;
 
+const DV_COLORS=['#F97316','#111827','#F59E0B','#EC4899','#3B82F6'];
+const DV_ICONS=['💼','🧬','🔥','🔭','🎨'];
 const GROUPS = [
   {key:'A', title:'Công Việc & Mục Tiêu'},
   {key:'B', title:'Chất Liệu Con Người'},
@@ -274,8 +276,12 @@ function render(container, ctx){
         <p>Trả lời thật 16 câu hỏi trong 5 nhóm — mất khoảng 9-11 phút. AI sẽ phân tích và trả về bản định vị đầy đủ, dùng được ngay.</p>
         <p style="color:var(--accent);font-size:15px;font-weight:600;margin-top:6px;">💡 Nên trả lời kỹ, thật ngay từ đầu — mỗi lần bấm "Sửa lại câu trả lời" để làm lại sẽ tính thêm 8 lượt AI trong số lượt dùng thử của bạn.</p>
       </div>
-      <div class="source-grid">
-        ${GROUPS.map((g,i)=>`<div class="source-card"><div class="ic">${i+1}</div><div class="label">${esc(g.title)}</div></div>`).join('')}
+      <div class="dv-stats">
+        <div><b>16</b><span>câu hỏi</span></div><div><b>5</b><span>nhóm</span></div><div><b>~10</b><span>phút</span></div>
+      </div>
+      <div class="dv-path">
+        ${GROUPS.map((g,i)=>{ const n=QUESTIONS.filter(q=>q.group===g.key).length; return `<div class="dv-node" style="--c:${DV_COLORS[i]}"><span class="dv-dot">${DV_ICONS[i]}</span><div class="dv-txt"><b>${esc(g.title)}</b><small>${n} câu · nhóm ${i+1}</small></div></div>`; }).join('')}
+        <div class="dv-node dv-end" style="--c:#16A34A"><span class="dv-dot">🏁</span><div class="dv-txt"><b>AI viết bản định vị</b><small>dùng được ngay</small></div></div>
       </div>
 
       <div class="section" style="margin-top:20px;">
@@ -354,13 +360,11 @@ function render(container, ctx){
     }
 
     return `
-      <div class="progress-groups" style="display:flex;gap:6px;margin-bottom:10px;">
-        ${GROUPS.map((g,i)=>`<span style="flex:1;height:5px;border-radius:3px;background:${i<groupIndex?'var(--accent)':i===groupIndex?'var(--gold)':'var(--line)'};"></span>`).join('')}
+      <div class="dv-stepper">
+        ${GROUPS.map((g,i)=>{ const st=i<groupIndex?'done':i===groupIndex?'cur':''; return `<div class="dv-st ${st}" style="--c:${DV_COLORS[i]}"><span class="dv-st-dot">${i<groupIndex?'✓':DV_ICONS[i]}</span><small>${esc(g.title.split(' ')[0])}</small></div>`; }).join('<i class="dv-st-line"></i>')}
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:13.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;margin-bottom:18px;">
-        <span>NHÓM ${groupIndex+1}/5 · ${esc(GROUPS[groupIndex].title)}</span>
-        <span>Câu ${state.qIndex+1}/${QUESTIONS.length}</span>
-      </div>
+      <div class="dv-qbar"><span>${esc(GROUPS[groupIndex].title)}</span><b>Câu ${state.qIndex+1}/${QUESTIONS.length}</b></div>
+      <div class="progress-bar-track" style="margin:6px 0 18px;"><div class="progress-bar-fill" style="width:${Math.round((state.qIndex+1)/QUESTIONS.length*100)}%;"></div></div>
       <div class="card">
         <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--gold);margin-bottom:10px;">CÂU ${state.qIndex+1}</div>
         <h2 style="font-size:21px;line-height:1.4;">${esc(q.q)}</h2>

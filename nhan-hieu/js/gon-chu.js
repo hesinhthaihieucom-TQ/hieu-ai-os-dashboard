@@ -41,7 +41,7 @@
       ol.dataset.flow='1'; ol.classList.add('flow');
       lis.forEach((li,i)=>{
         li.dataset.n = li.dataset.n || String(i+1);
-        li.style.setProperty('--fc', ['#14A0B0','#8B5CF6','#F59E0B','#EC4899','#34B26B','#3B82F6'][i%6]);
+        li.style.setProperty('--fc', ['#F97316','#111827','#F0C24B','#EA580C','#34B26B','#C2410C'][i%6]);
         const hit=ICONS.find(x=>x[0].test(li.textContent)); 
         const ic=document.createElement('span'); ic.className='fl-ic'; ic.textContent = (i===lis.length-1 && lis.length>2) ? '🏁' : (hit?hit[1]:'▪️');
         li.insertBefore(ic, li.firstChild);

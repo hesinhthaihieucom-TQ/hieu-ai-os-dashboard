@@ -141,6 +141,11 @@ function render(container, ctx){
       <p>Nhập chủ đề/ý tưởng, hoặc bấm "Viết →" từ 1 ý tưởng ở bước khác — AI sẽ viết bài đầy đủ.</p>
       ${(state.result || state.ideaText || state.khoGocSource) ? `<span class="btn-ghost btn btn-sm" data-action="reset-draft" style="margin-top:8px;">Reset, làm bài mới</span>` : ''}
       </div>
+      <div class="vc-flow">
+        <div class="vc-st ${(state.ideaText||state.khoGocSource)?'done':'cur'}"><span>💡</span><b>Nhập ý tưởng</b></div><i></i>
+        <div class="vc-st ${state.result?'done':((state.ideaText||state.khoGocSource)?'cur':'')}"><span>🤖</span><b>AI viết bài</b></div><i></i>
+        <div class="vc-st ${state.savedId?'done':(state.result?'cur':'')}"><span>💾</span><b>Chấm &amp; lưu</b></div>
+      </div>
       <div class="chip-links">
         <a class="chip-link" href="#kho-content">📚 Kho Content</a>
         <a class="chip-link" href="#kho-hook">🪝 Kho Hook</a>

@@ -65,24 +65,24 @@ function journeyMapSvg(nextIdx, doneMap){
   const pos=[[85,78],[215,78],[255,200],[155,200],[55,200]];
   const nodes=STEPS.map((s,i)=>{
     const [x,y]=pos[i]; const done=doneMap[s.key]; const next=i===nextIdx;
-    const fill=done?'#16A34A':(next?'url(#mapg)':'#fff'); const stroke=done?'#15803D':(next?'#0B5A68':'#9FD3DC');
-    const ico=PAGE_ICON_SVG[s.key]||''; const col=(done||next)?'#fff':'#0B5A68';
+    const fill=done?'#16A34A':(next?'url(#mapg)':'#fff'); const stroke=done?'#15803D':(next?'#C2410C':'#FDBA74');
+    const ico=PAGE_ICON_SVG[s.key]||''; const col=(done||next)?'#fff':'#C2410C';
     return `<g data-key="${s.key}" style="cursor:pointer;">
-      ${next?`<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#14A0B0" stroke-width="3" class="map-pulse"/>`:''}
+      ${next?`<circle cx="${x}" cy="${y}" r="27" fill="none" stroke="#F97316" stroke-width="3" class="map-pulse"/>`:''}
       <circle cx="${x}" cy="${y}" r="27" fill="${fill}" stroke="${stroke}" stroke-width="3" filter="url(#maps)"/>
       ${done?`<path d="M${x-10} ${y+1} l7 7 l13 -15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`:`<svg x="${x-13}" y="${y-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ico}</svg>`}
       <circle cx="${x+22}" cy="${y-22}" r="10" fill="#F2C94C" stroke="#fff" stroke-width="2"/><text x="${x+22}" y="${y-18}" text-anchor="middle" font-size="12" font-weight="800" fill="#4a3300">${i+1}</text>
-      <text x="${x}" y="${y+46}" text-anchor="middle" font-size="13" font-weight="800" fill="#1B2B33">${esc(s.roadmapLabel)}</text>
-      <text x="${x}" y="${y+61}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#5b7a82">${esc(s.time)}</text>
+      <text x="${x}" y="${y+46}" text-anchor="middle" font-size="13" font-weight="800" fill="#111827">${esc(s.roadmapLabel)}</text>
+      <text x="${x}" y="${y+61}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7C6A5C">${esc(s.time)}</text>
     </g>`;}).join('');
   return `<svg class="journey-map" viewBox="0 0 340 300" role="img" aria-label="Bản đồ 5 bước: Định Vị, Sửa Kênh, Lên Lịch, Viết Content, Đẩy Bài">
-    <defs><linearGradient id="mapg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A0B0"/><stop offset="1" stop-color="#0B5A68"/></linearGradient>
-    <filter id="maps" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0B5A68" flood-opacity=".28"/></filter>
-    <marker id="mapa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9A441"/></marker></defs>
-    <rect x="6" y="26" width="328" height="104" rx="18" fill="#E3F1F3"/><rect x="6" y="150" width="328" height="124" rx="18" fill="#FFF4D6"/>
-    <text x="18" y="46" font-size="11" font-weight="800" fill="#0B5A68" letter-spacing=".5">NỀN TẢNG · LÀM 1 LẦN</text><text x="18" y="170" font-size="11" font-weight="800" fill="#9A6B0B" letter-spacing=".5">LẶP LẠI MỖI TUẦN</text>
-    <path d="M30 78 H262 C312 78 312 200 262 200 H40" fill="none" stroke="#9FD3DC" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 14"/>
-    <path d="M60 262 Q155 296 250 262" fill="none" stroke="#D9A441" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#mapa)"/><text x="155" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A6B0B">quay lại tuần sau</text>
+    <defs><linearGradient id="mapg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#C2410C"/></linearGradient>
+    <filter id="maps" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#C2410C" flood-opacity=".28"/></filter>
+    <marker id="mapa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F0C24B"/></marker></defs>
+    <rect x="6" y="26" width="328" height="104" rx="18" fill="#FFEDD5"/><rect x="6" y="150" width="328" height="124" rx="18" fill="#FFF4D6"/>
+    <text x="18" y="46" font-size="11" font-weight="800" fill="#C2410C" letter-spacing=".5">NỀN TẢNG · LÀM 1 LẦN</text><text x="18" y="170" font-size="11" font-weight="800" fill="#9A6B0B" letter-spacing=".5">LẶP LẠI MỖI TUẦN</text>
+    <path d="M30 78 H262 C312 78 312 200 262 200 H40" fill="none" stroke="#FDBA74" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 14"/>
+    <path d="M60 262 Q155 296 250 262" fill="none" stroke="#F0C24B" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#mapa)"/><text x="155" y="289" text-anchor="middle" font-size="10.5" font-weight="700" fill="#9A6B0B">quay lại tuần sau</text>
     ${nodes}
   </svg>`;
 }
