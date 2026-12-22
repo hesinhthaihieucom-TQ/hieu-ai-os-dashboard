@@ -181,40 +181,59 @@ function render(container, ctx){
 
   // Hành trình dạng gọn (Quỳnh 22/12: bản đồ SVG + dòng thời gian "rối mắt"): 1 thẻ "Bước tiếp theo" to rõ
   // chỉ MỘT nút bấm, bên dưới là danh sách phẳng 5 bước chia 2 nhóm — không đường nối, không bản đồ, không bóng đổ lệch.
-  // Bản đồ hành trình v2 (Quỳnh 22/12: "vẫn phải là bản đồ hành trình"): 1 con đường uốn lượn duy nhất, 5 trạm
-  // luân phiên trái/phải, nhãn nằm NGOÀI vòng tròn ở phía trống nên không đè lên nhau như bản cũ.
+  // Bản đồ hành trình v3 (Quỳnh 22/12: v2 "còn xấu hơn bản cũ" → làm kiểu BẢN ĐỒ KHO BÁU/đường đi thật):
+  // trời + mặt trời + đồi, con đường nhựa có vạch trắng, đoạn đã đi tô cam (đo bằng pathLength), mỗi trạm là
+  // ghim tròn có icon riêng của bước, thẻ tên trắng nổi bên cạnh, cờ đích ở cuối.
   function journeyMapHtml(nextIdx){
-    const X=[78,282,78,282,78]; // trạm 1..5 (trái/phải xen kẽ)
-    const Y=[86,196,336,446,556];
+    const X=[92,268,92,268,92], Y=[132,262,392,522,652];
     const done = i => !!state.done[STEPS[i].key];
-    let segs='';
-    for(let i=0;i<4;i++){
-      const x1=X[i],y1=Y[i],x2=X[i+1],y2=Y[i+1],my=(y1+y2)/2;
-      const d=`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
-      segs += `<path d="${d}" fill="none" stroke="${done(i)?'#EA580C':'#D6D3D1'}" stroke-width="${done(i)?6:5}" stroke-linecap="round" ${done(i)?'':'stroke-dasharray="1 11"'}/>`;
-    }
-    const nodes = STEPS.map((s,i)=>{
-      const left = X[i] < 180, tx = left ? X[i]+46 : X[i]-46, anchor = left ? 'start' : 'end';
+    let d = `M${X[0]},${Y[0]}`;
+    for(let i=0;i<4;i++){ const my=(Y[i]+Y[i+1])/2; d += ` C${X[i]},${my} ${X[i+1]},${my} ${X[i+1]},${Y[i+1]}`; }
+    // Tiến độ = đến trạm đang làm (hoặc hết đường nếu xong cả 5), mỗi đoạn dài gần bằng nhau.
+    const prog = nextIdx < 0 ? 100 : Math.round(nextIdx/4*100);
+    const road = `
+      <path d="${d}" pathLength="100" fill="none" stroke="#000" stroke-opacity=".10" stroke-width="40" stroke-linecap="round" transform="translate(0,4)"/>
+      <path d="${d}" pathLength="100" fill="none" stroke="#E9DCCB" stroke-width="36" stroke-linecap="round"/>
+      ${prog>0?`<path d="${d}" pathLength="100" fill="none" stroke="#F97316" stroke-width="36" stroke-linecap="round" stroke-dasharray="${prog} 100"/>`:''}
+      <path d="${d}" pathLength="100" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3" stroke-linecap="round" stroke-dasharray="1.6 2.2"/>`;
+    const nodes = STEPS.map((st,i)=>{
+      const left = X[i] < 180, cx0 = X[i], cy0 = Y[i];
       const isD = done(i), isN = i===nextIdx;
-      const fill = isD ? '#16A34A' : (isN ? '#EA580C' : '#fff');
-      const stroke = isD ? '#16A34A' : (isN ? '#EA580C' : '#D6D3D1');
-      const inner = isD ? `<path d="M${X[i]-12},${Y[i]+1} l8,8 l16,-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
-        : `<text x="${X[i]}" y="${Y[i]+8}" text-anchor="middle" font-size="22" font-weight="800" fill="${isN?'#fff':'#9CA3AF'}">${i+1}</text>`;
-      const tag = isN ? `<text x="${tx}" y="${Y[i]+37}" text-anchor="${anchor}" font-size="13" font-weight="800" fill="#EA580C">BẤM ĐỂ BẮT ĐẦU →</text>` : '';
-      return `<g data-key="${s.key}" style="cursor:pointer;">
-        ${isN?`<circle class="map-pulse" cx="${X[i]}" cy="${Y[i]}" r="32" fill="#EA580C" opacity=".35"/>`:''}
-        <circle cx="${X[i]}" cy="${Y[i]}" r="32" fill="${fill}" stroke="${stroke}" stroke-width="4"/>${inner}
-        <text x="${tx}" y="${Y[i]-4}" text-anchor="${anchor}" font-size="19" font-weight="800" fill="${isD?'#6B7280':'#111827'}">${esc(s.roadmapLabel)}</text>
-        <text x="${tx}" y="${Y[i]+16}" text-anchor="${anchor}" font-size="13" fill="#6B7280">${esc(s.time)}</text>
-        ${tag}
+      const cardW = 168, cardH = 58, cardX = left ? cx0+44 : cx0-44-cardW, cardY = cy0-cardH/2-4;
+      const ring = isD ? '#16A34A' : (isN ? '#EA580C' : '#A8A29E');
+      const icon = `<svg x="${cx0-13}" y="${cy0-13}" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="${isD||isN?'#fff':'#78716C'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PAGE_ICON_SVG[st.key]||''}</svg>`;
+      const badge = isD ? `<circle cx="${cx0+22}" cy="${cy0-22}" r="11" fill="#fff"/><circle cx="${cx0+22}" cy="${cy0-22}" r="8.5" fill="#16A34A"/><path d="M${cx0+18},${cy0-22} l3,3 l5,-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<circle cx="${cx0+22}" cy="${cy0-22}" r="11" fill="#1C1917"/><text x="${cx0+22}" y="${cy0-17.5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${i+1}</text>`;
+      const tag = st.group==='once' ? 'LÀM 1 LẦN' : 'MỖI TUẦN';
+      const tx = cardX+14;
+      return `<g data-key="${st.key}" style="cursor:pointer;">
+        ${isN?`<circle class="map-pulse" cx="${cx0}" cy="${cy0}" r="30" fill="#F97316" opacity=".4"/>`:''}
+        <rect x="${cardX}" y="${cardY+3}" width="${cardW}" height="${cardH}" rx="14" fill="#000" opacity=".08"/>
+        <rect x="${cardX}" y="${cardY}" width="${cardW}" height="${cardH}" rx="14" fill="#fff" stroke="${isN?'#F97316':'#F1E4D3'}" stroke-width="${isN?2:1}"/>
+        <text x="${tx}" y="${cardY+17}" font-size="9.5" font-weight="800" letter-spacing="1.3" fill="${st.group==='once'?'#C2410C':'#57534E'}">${tag}</text>
+        <text x="${tx}" y="${cardY+37}" font-size="17" font-weight="800" fill="${isD?'#78716C':'#1C1917'}">${esc(st.roadmapLabel)}</text>
+        <text x="${tx}" y="${cardY+52}" font-size="11.5" fill="#78716C">${isN?'<tspan font-weight="800" fill="#EA580C">Bấm để bắt đầu →</tspan>':esc(st.time)}</text>
+        <circle cx="${cx0}" cy="${cy0}" r="30" fill="#fff"/>
+        <circle cx="${cx0}" cy="${cy0}" r="26" fill="${isD?'#16A34A':(isN?'#EA580C':'#F5F5F4')}" stroke="${ring}" stroke-width="${isD||isN?0:2}"/>
+        ${icon}${badge}
       </g>`;
     }).join('');
-    return `<svg class="journey-map" viewBox="0 0 360 620" role="img" aria-label="Bản đồ hành trình 5 bước">
-      ${segs}
-      <rect x="4" y="14" width="352" height="30" rx="15" fill="#FFEDD5"/><text x="180" y="34" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1.6" fill="#C2410C">NỀN TẢNG · LÀM 1 LẦN</text>
-      <rect x="4" y="254" width="352" height="30" rx="15" fill="#E5E7EB"/><text x="180" y="274" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1.6" fill="#4B5563">LẶP LẠI MỖI TUẦN</text>
-      ${nodes}
-      <text x="180" y="610" text-anchor="middle" font-size="13" fill="#9CA3AF" font-style="italic">↻ rồi quay lại tuần sau</text>
+    const flag = `<g transform="translate(${X[4]-6},${Y[4]+44})"><line x1="0" y1="0" x2="0" y2="-26" stroke="#78350F" stroke-width="3" stroke-linecap="round"/><path d="M1.5,-26 L24,-20 L1.5,-12 Z" fill="#EA580C"/></g>
+      <text x="${X[4]+34}" y="${Y[4]+36}" font-size="11.5" font-weight="700" fill="#9A3412">Rồi quay lại tuần sau ↻</text>`;
+    return `<svg class="journey-map" viewBox="0 0 360 740" role="img" aria-label="Bản đồ hành trình 5 bước">
+      <defs>
+        <linearGradient id="hjSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C7"/><stop offset=".55" stop-color="#FFF4E4"/><stop offset="1" stop-color="#FFF9F2"/></linearGradient>
+        <radialGradient id="hjSun"><stop offset="0" stop-color="#FDBA74" stop-opacity=".95"/><stop offset="1" stop-color="#FDBA74" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="360" height="740" rx="20" fill="url(#hjSky)"/>
+      <circle cx="300" cy="46" r="62" fill="url(#hjSun)"/><circle cx="300" cy="46" r="17" fill="#FB923C"/>
+      <path d="M0,690 C70,655 130,700 200,672 C260,650 320,690 360,668 L360,740 L0,740 Z" fill="#FED7AA" opacity=".7"/>
+      <path d="M0,712 C80,688 150,725 230,700 C290,684 330,706 360,696 L360,740 L0,740 Z" fill="#FDBA74" opacity=".65"/>
+      <g fill="#fff" opacity=".85"><ellipse cx="58" cy="52" rx="26" ry="9"/><ellipse cx="78" cy="46" rx="18" ry="8"/><ellipse cx="206" cy="84" rx="20" ry="7"/></g>
+      <text x="180" y="46" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2" fill="#C2410C" opacity="0">.</text>
+      <g transform="translate(${X[0]-6},${Y[0]-50})"><line x1="0" y1="0" x2="0" y2="-24" stroke="#78350F" stroke-width="3" stroke-linecap="round"/><path d="M1.5,-24 L22,-18 L1.5,-10 Z" fill="#16A34A"/></g>
+      <text x="${X[0]+22}" y="${Y[0]-64}" font-size="11.5" font-weight="800" letter-spacing="1.2" fill="#9A3412">XUẤT PHÁT</text>
+      ${road}${nodes}${flag}
     </svg>`;
   }
 

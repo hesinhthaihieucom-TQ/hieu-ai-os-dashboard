@@ -808,3 +808,5 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 .hj-map .hj-head{ flex-wrap:nowrap; gap:8px; align-items:center; }
 .hj-map .hj-head .map-title{ font-size:16px!important; white-space:nowrap; font-family:'Be Vietnam Pro',sans-serif!important; text-transform:none!important; letter-spacing:0!important; }
 .hj-map .hj-count{ white-space:nowrap; }
+.hj-map{ padding:14px 10px 10px!important; background:#FFF9F2!important; }
+.hj-map .journey-map{ max-width:440px; border-radius:20px; }
