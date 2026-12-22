@@ -142,7 +142,7 @@ const TOUR_STEPS = [
 ];
 
 function render(container, ctx){
-  const state = { query:'', positioning:null, suggestLoading:false, suggestions:null, suggestError:null, chosen:[] };
+  const state = { query:'', positioning:null, suggestLoading:false, suggestions:null, suggestError:null, chosen:[], readerId:null, readerScroll:0 };
 
   function draw(){ container.innerHTML = html(); bind(); }
 
@@ -167,10 +167,7 @@ function render(container, ctx){
     // tới đúng dạng đó thay vì luôn về dạng đầu tiên của danh sách.
     if(window.PendingFormatJump){
       const id = window.PendingFormatJump; window.PendingFormatJump = null;
-      setTimeout(()=>{
-        const target = container.querySelector(`#fmt-${id}`);
-        if(target) target.scrollIntoView({ behavior:'smooth', block:'start' });
-      }, 50);
+      setTimeout(()=>openFormat(id), 50);
     }
   }
 
@@ -242,41 +239,57 @@ function render(container, ctx){
         <input type="text" id="fmt-search" placeholder="Tìm theo tên dạng content hoặc ngành, ví dụ: sức khoẻ, coach, video..." value="${esc(state.query)}"
           style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
       </div>
-      ${list.length>1 ? `<select id="fmt-jump-select" style="width:100%;margin:-10px 0 16px;padding:11px 14px;border-radius:999px;border:2px solid #1C1410;background:#1C1410;color:#FDBA74;font-weight:800;font-size:15px;"><option value="">↕ Nhảy nhanh tới 1 trong ${list.length} dạng…</option>${list.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>` : ''}
-      ${list.length===0 ? `<div style="color:var(--ink-soft);">Không tìm thấy dạng content phù hợp với từ khoá này.</div>` : ''}
-      ${list.map(f=>{
-        const isChosen = state.chosen.includes(f.id);
-        return `
-        <div class="section" id="fmt-${f.id}" style="${isChosen?'border-color:var(--accent);':''}">
-          <div style="display:flex;gap:18px;flex-wrap:wrap;">
-            <img src="${imgSrc(f.id)}" alt="Ví dụ ${esc(f.name)}" data-zoom-src="${imgSrc(f.id)}" data-zoom-alt="Ví dụ ${esc(f.name)}" title="Bấm để xem ảnh lớn" style="width:130px;border-radius:8px;border:1px solid var(--line);flex-shrink:0;object-fit:cover;cursor:zoom-in;">
-            <div style="flex:1;min-width:200px;">
-              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
-                <h3>${esc(f.name)}</h3>
-                <span class="${isChosen?'btn':'btn-ghost btn'} btn-sm" style="white-space:nowrap;" data-choose="${f.id}">${isChosen?'✓ Đã chọn':'Chọn dạng này'}</span>
-              </div>
-              <div class="body">${esc(f.ban_chat)}</div>
-            </div>
-          </div>
-          <details class="fmt-body">
-            <summary>Xem hợp với ai, khi nào dùng &amp; cách làm</summary>
-            <div class="fmt-fit">
-              <div class="fmt-col ok"><div class="fmt-h"><span class="fmt-col-ic">✓</span>Hợp với</div><div class="fmt-chips">${f.nganh_phu_hop.map((n,i)=>`<span style="--d:${(i*0.1).toFixed(2)}s">${esc(n)}</span>`).join('')}</div></div>
-              <div class="fmt-col no"><div class="fmt-h"><span class="fmt-col-ic">✕</span>Không hợp</div><div class="fmt-chips">${f.nganh_khong_hop.map((n,i)=>`<span style="--d:${(i*0.1).toFixed(2)}s">${esc(n)}</span>`).join('')}</div></div>
-            </div>
-            <div class="fmt-when"><span class="fmt-ic">🕒</span><div><b>Khi nào dùng</b><div>${esc(f.khi_nao_dung)}</div></div></div>
-            <details class="fmt-how"><summary>Cách làm · ${f.cach_lam.length} bước</summary>
-              <ol class="fmt-steps">${f.cach_lam.map((st,i)=>`<li data-n="${i+1}">${esc(st)}</li>`).join('')}</ol>
-            </details>
-            ${huongDanHtml(f)}
-            <div class="fmt-end">💡 <span>${esc(f.ket_luan)}</span></div>
-            ${(f.id==='text-anh-ai' || f.id==='text-anh-that') ? `<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" href="#tao-anh">Tạo ảnh ngay →</a></div>` : ''}
-          </details>
-        </div>
-      `;
-      }).join('')}
+      ${list.length===0 ? `<div style="color:var(--ink-soft);">Không tìm thấy dạng content phù hợp với từ khoá này.</div>` : `
+        <div class="fd-title">🃏 12 dạng content <small>— vuốt ngang, bấm thẻ để đọc cách làm</small></div>
+        <div class="fd-cards">${list.map((f,i)=>fmtCardHtml(f,i,list.length)).join('')}</div>`}
+      ${fmtReaderHtml()}
     `;
   }
+
+  // 12 dạng content = thẻ vuốt ngang có ảnh ví dụ; bấm thẻ → trang đọc riêng (← Quay lại), như Kho Content (chị Quỳnh 22/12).
+  function fmtCardHtml(f,i,n){
+    const chosen = state.chosen.includes(f.id);
+    return `<div class="fd-card${chosen?' chosen':''}" data-open-fmt="${f.id}">
+      <div class="fd-img"><img src="${imgSrc(f.id)}" alt="Ví dụ ${esc(f.name)}" loading="lazy"><span class="fd-no">${i+1}/${n}</span>${chosen?'<span class="fd-ok">✓ Đã chọn</span>':''}</div>
+      <div class="fd-b"><h3>${esc(f.name)}</h3><p>${esc(f.ban_chat)}</p>
+        <div class="fd-row"><span class="fd-more">Xem cách làm →</span><span class="fd-pick ${chosen?'on':''}" data-choose="${f.id}">${chosen?'✓ Đã chọn':'Chọn'}</span></div></div>
+    </div>`;
+  }
+  function fmtReaderHtml(){
+    const id = state.readerId; if(!id) return '';
+    const list = filtered(); const i = list.findIndex(x=>x.id===id); const f = FORMATS.find(x=>x.id===id); if(!f) return '';
+    const chosen = state.chosen.includes(f.id);
+    const prev = i>0 ? list[i-1].id : null, next = (i>=0 && i<list.length-1) ? list[i+1].id : null;
+    return `<div class="fd-sheet" role="dialog">
+      <div class="fd-sheet-bar"><span class="fd-sheet-back" data-fmt-close>← Quay lại</span><span class="fd-sheet-nav">${prev?`<span data-open-fmt="${prev}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${list.length}</small>${next?`<span data-open-fmt="${next}">›</span>`:'<span class="off">›</span>'}</span></div>
+      <div class="fd-sheet-b">
+        <img class="fd-sheet-img" src="${imgSrc(f.id)}" alt="Ví dụ ${esc(f.name)}" data-zoom-src="${imgSrc(f.id)}" data-zoom-alt="Ví dụ ${esc(f.name)}">
+        <div class="fd-eye">DẠNG CONTENT ${i+1}</div><h2 class="fd-h2">${esc(f.name)}</h2>
+        <p class="fd-lead">${esc(f.ban_chat)}</p>
+        <span class="${chosen?'btn':'btn-ghost btn'}" style="margin:4px 0 6px;" data-choose="${f.id}">${chosen?'✓ Đã chọn dạng này':'Chọn dạng này'}</span>
+        <div class="fmt-fit">
+          <div class="fmt-col ok"><div class="fmt-h"><span class="fmt-col-ic">✓</span>Hợp với</div><div class="fmt-chips">${f.nganh_phu_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
+          <div class="fmt-col no"><div class="fmt-h"><span class="fmt-col-ic">✕</span>Không hợp</div><div class="fmt-chips">${f.nganh_khong_hop.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>
+        </div>
+        <div class="fmt-when"><span class="fmt-ic">🕒</span><div><b>Khi nào dùng</b><div>${esc(f.khi_nao_dung)}</div></div></div>
+        <div class="fd-sub">Cách làm · ${f.cach_lam.length} bước</div>
+        <ol class="fmt-steps">${f.cach_lam.map((st,k)=>`<li data-n="${k+1}">${esc(st)}</li>`).join('')}</ol>
+        ${huongDanHtml(f)}
+        <div class="fmt-end">💡 <span>${esc(f.ket_luan)}</span></div>
+        ${(f.id==='text-anh-ai' || f.id==='text-anh-that') ? `<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" href="#tao-anh">Tạo ảnh ngay →</a></div>` : ''}
+      </div></div>`;
+  }
+  function openFormat(id){
+    if(!state.readerId){ state.readerScroll = window.scrollY; try{ history.pushState({ fmtReader:true }, ''); }catch(e){} }
+    state.readerId = id; draw();
+    const sh = container.querySelector('.fd-sheet'); if(sh) sh.scrollTop = 0;
+  }
+  function closeFormat(fromPop){
+    if(!state.readerId) return;
+    state.readerId = null; draw(); window.scrollTo(0, state.readerScroll||0);
+    if(!fromPop && history.state && history.state.fmtReader){ try{ history.back(); }catch(e){} }
+  }
+  window.addEventListener('popstate', ()=>{ if(state.readerId && document.body.contains(container)) closeFormat(true); });
 
   function bind(){
     const tourBtn = container.querySelector('#ddc-start-tour');
@@ -296,23 +309,11 @@ function render(container, ctx){
     }
     const retry = container.querySelector('[data-action="retry-suggest"]');
     if(retry) retry.onclick = fetchSuggestions;
-    function jumpToFormat(id){
-      const target = container.querySelector(`#fmt-${id}`);
-      if(!target) return;
-      const body = target.querySelector('details.fmt-body');
-      if(body) body.open = true;
-      target.scrollIntoView({ behavior:'smooth', block:'start' });
-    }
-    const jumpSelect = container.querySelector('#fmt-jump-select');
-    if(jumpSelect) jumpSelect.onchange = () => { if(jumpSelect.value) jumpToFormat(jumpSelect.value); jumpSelect.value=''; };
-    container.querySelectorAll('[data-jump]').forEach(el=>{
-      el.onclick = (e) => {
-        e.preventDefault();
-        jumpToFormat(el.getAttribute('data-jump'));
-      };
-    });
+    container.querySelectorAll('[data-open-fmt]').forEach(el=>{ el.onclick = (e)=>{ e.preventDefault(); openFormat(el.getAttribute('data-open-fmt')); }; });
+    container.querySelectorAll('[data-fmt-close]').forEach(el=>{ el.onclick = ()=>closeFormat(false); });
+    container.querySelectorAll('[data-jump]').forEach(el=>{ el.onclick = (e)=>{ e.preventDefault(); openFormat(el.getAttribute('data-jump')); }; });
     container.querySelectorAll('[data-choose]').forEach(el=>{
-      el.onclick = () => toggleChosen(el.getAttribute('data-choose'));
+      el.onclick = (e) => { e.stopPropagation(); toggleChosen(el.getAttribute('data-choose')); };
     });
     container.querySelectorAll('[data-zoom-src]').forEach(img=>{
       img.onclick = () => openImageLightbox(img.getAttribute('data-zoom-src'), img.getAttribute('data-zoom-alt'));
