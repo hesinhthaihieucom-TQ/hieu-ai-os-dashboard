@@ -1360,3 +1360,18 @@ html body #main-content .dvq-nav .btn:disabled{ opacity:.45; box-shadow:none!imp
 .jm-scroll::-webkit-scrollbar{ display:none; }
 .hj-map .journey-map.jm-h{ max-width:none!important; width:960px!important; height:300px!important; margin:0!important; }
 .jm-hint{ margin-top:10px; text-align:center; font-size:13.5px; font-weight:700; color:#9A6A12; letter-spacing:.02em; }
+
+/* ===== Màn "Đang tải…": vòng vàng xoay quanh chấm sáng đập nhịp + khung xương lấp lánh (áp cho mọi trang dùng .loading/.spinner) ===== */
+.loading{ display:flex; flex-direction:column; align-items:center; padding:54px 20px 40px!important; }
+.spinner{ position:relative; width:84px!important; height:84px!important; border:0!important; border-radius:50%; margin:0 auto 22px!important; animation:none!important; }
+.spinner::before{ content:""; position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 0deg,rgba(246,215,124,0),#F6D77C 55%,#EA580C); -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px)); mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px)); animation:ldSpin 1.05s linear infinite; }
+.spinner::after{ content:""; position:absolute; inset:24px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#FFF1BF,#F6D77C 45%,#EA580C); box-shadow:0 0 0 8px rgba(246,215,124,.18), 0 0 26px rgba(234,88,12,.5); animation:ldPulse 1.4s ease-in-out infinite; }
+@keyframes ldSpin{ to{ transform:rotate(360deg); } }
+@keyframes ldPulse{ 0%,100%{ transform:scale(.72); opacity:.85; } 50%{ transform:scale(1); opacity:1; } }
+.loading p{ font-weight:800!important; font-size:17px!important; color:#5B3A12!important; animation:ldText 1.6s ease-in-out infinite; }
+@keyframes ldText{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+.loading::after{ content:""; display:block; width:min(340px,88%); height:112px; margin:30px auto 0; border-radius:22px; background:linear-gradient(100deg,#F3E7CC 30%,#FFF8E6 50%,#F3E7CC 70%) 100% 0/220% 100%; box-shadow:0 14px 26px -20px rgba(154,106,18,.6); animation:ldShimmer 1.5s linear infinite; }
+@keyframes ldShimmer{ to{ background-position:-120% 0; } }
+.loading:has(.error-box)::after, .loading:has(.error-box) p{ animation:none; }
+.loading:has(.error-box)::after{ display:none; }
+@media (prefers-reduced-motion:reduce){ .spinner::before,.spinner::after,.loading p,.loading::after{ animation:none!important; } }
