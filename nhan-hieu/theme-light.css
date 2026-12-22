@@ -1045,3 +1045,10 @@ html body #main-content .ad-vs{ position:absolute; left:50%; top:50%; transform:
 .ad-sp-h{ font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:800; letter-spacing:.18em; } .ad-sp.l .ad-sp-h{ color:#9A3412; } .ad-sp.r .ad-sp-h{ color:#F6D77C; }
 .ad-sheet .ad-vs{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:36px; height:36px; border-radius:50%; background:#F6D77C; color:#1B1511; font-weight:800; font-size:17px; display:flex; align-items:center; justify-content:center; border:3px solid #FFFDF8; box-shadow:0 6px 14px rgba(0,0,0,.3); }
 .ad-mini{ display:grid; gap:10px; } .ad-mini>div{ background:#fff; border:1.5px solid #EBDDC6; border-radius:16px; padding:12px 14px; } .ad-mini span{ font-size:12px; font-weight:800; letter-spacing:.08em; color:#9A3412; text-transform:uppercase; } .ad-mini p{ margin:4px 0 0; font-size:16px; line-height:1.55; }
+
+/* Gợi ý dạng content + chip Hợp/Không hợp: trước đây ẩn (opacity:0) tới khi gon-chu.js gắn class .in — nếu observer không bắt được (thẻ vuốt ngang, render lại) thì chữ trống trơn cả thẻ (Quỳnh 22/12 gửi ảnh).
+   Chuyển sang animation chạy ngay khi hiện, không phụ thuộc observer; chữ luôn đọc được. */
+@keyframes kSlideIn{ from{ opacity:0; transform:translateX(-18px); } to{ opacity:1; transform:none; } }
+.sug-points li, .fmt-chips span{ opacity:1 !important; transform:none !important; transition:none !important; animation:kSlideIn .5s ease both; animation-delay:var(--d,0s); }
+.sug-points li::before{ transform:scale(1) !important; animation:none !important; }
+.fmt-col .fmt-col-ic{ transform:scale(1) !important; animation:none !important; }
