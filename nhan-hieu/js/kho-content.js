@@ -498,11 +498,10 @@ function render(container, ctx){
     return hint + filterBar + khCountHtml(items.length, dvTotal, 'bài') + bulkBarHtml(state.selectedPosts, 'posts', items.map(p=>p.id)) + khAbc(items, p=>p.title, p=>{
       const isEditing = state.editingPostId === p.id;
       return `
-      <div class="section" id="post-card-${p.id}">
-        ${isEditing ? '' : `<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" data-select-post="${p.id}" ${state.selectedPosts.has(p.id)?'checked':''} style="margin-top:4px;flex-shrink:0;"><h3 style="margin:0;">${esc(khClean(p.title)||'(không tiêu đề)')}${p.posted?` <span style="color:var(--danger);font-size:13.5px;font-weight:600;vertical-align:middle;">✓ Đã đăng</span>`:''}</h3></label>`}
-        ${isEditing ? '' : (p.posted ? postMetricsHtml(p) : '')}
-        ${isEditing ? editPostHtml(p) : titleOnlyBodyHtml('post:'+p.id, p.content)}
-        ${isEditing ? '' : postOptionsPanelHtml(p)}
+      <div class="section kh-card" id="post-card-${p.id}">
+        ${isEditing ? '' : `<label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-post="${p.id}" ${state.selectedPosts.has(p.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(khClean(p.title)||'(không tiêu đề)')}</h3></span></label>`}
+        ${isEditing ? '' : postChipsHtml(p)}
+        ${isEditing ? editPostHtml(p) : postFootHtml(p)}
       </div>
     `;});
   }
@@ -545,11 +544,27 @@ function render(container, ctx){
         </select>
       </div>`;
   }
+  // Thẻ "Bài đã viết" gọn: nhãn trạng thái + số liệu thành chip nhỏ (sửa số liệu nằm trong Tuỳ chọn), 1 hàng 2 nút Đọc full / Tuỳ chọn.
+  function postChipsHtml(p){
+    const pl = PILLARS.filter(x=>pillarsForItem(p).includes(x.key)).map(x=>khChip(esc(x.label))).join('');
+    const nums = [['👁',p.views],['❤',p.likes],['💬',p.comments],['↗',p.shares]].filter(x=>x[1]).map(x=>x[0]+' '+esc(x[1])).join('  ');
+    return `<div class="kh-chips">${p.posted?khChip('✓ Đã đăng','ok'):''}${pl}${nums?khChip(nums):''}</div>`;
+  }
+  function postFootHtml(p){
+    const isOpen = state.expandedOptionsIds.has(p.id);
+    return `
+      <div class="kh-foot">
+        <span class="kh-read" data-toggle-full="post:${p.id}">📖 Đọc full</span>
+        <span class="kh-opts-btn" data-toggle-options="${p.id}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>
+      </div>
+      ${isOpen ? `<div class="kh-opts">${postOptionsBodyHtml(p)}</div>` : ''}
+    `;
+  }
   function postOptionsPanelHtml(p){
     const isOpen = state.expandedOptionsIds.has(p.id);
     return `
       <div class="kh-opts">
-        <span class="kh-opts-btn" data-toggle-options="${p.id}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'sửa, copy, lên lịch, xoá ▾'}</span>
+        <span class="kh-opts-btn" data-toggle-options="${p.id}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>
         ${isOpen ? postOptionsBodyHtml(p) : ''}
       </div>
     `;
@@ -639,6 +654,7 @@ function render(container, ctx){
     }
     return `
       <div style="margin-top:10px;display:flex;flex-direction:column;gap:12px;">
+        ${p.posted ? postMetricsHtml(p) : ''}
         <div class="btn-row" style="justify-content:flex-start;margin-top:0;">
           <span class="btn-ghost btn btn-sm" data-copy-value="${esc(p.title||'')}">📋 Copy tiêu đề</span>
           <span class="btn-ghost btn btn-sm" data-copy-value="${esc(p.content||'')}">📋 Copy bài</span>
@@ -778,7 +794,7 @@ function render(container, ctx){
     const isOpen = state.expandedOptionsIds.has(key);
     return `
       <div class="kh-opts">
-        <span class="kh-opts-btn" data-toggle-options="${key}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'sửa, copy, lên lịch, xoá ▾'}</span>
+        <span class="kh-opts-btn" data-toggle-options="${key}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>
         ${isOpen ? khoToiOptionsBodyHtml(b) : ''}
       </div>
     `;
@@ -851,7 +867,7 @@ function render(container, ctx){
     const currentPillar = (b.tags && b.tags[0]) || '';
     return `
       <div>
-        <span class="kh-opts-btn" data-admin-menu-toggle="${b.id}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'đổi trục, xoá ▾'}</span>
+        <span class="kh-opts-btn" data-admin-menu-toggle="${b.id}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>
         ${isOpen ? `
           <div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px;background:var(--panel);">
             <div>

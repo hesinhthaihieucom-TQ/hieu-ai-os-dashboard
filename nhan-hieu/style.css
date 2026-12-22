@@ -365,3 +365,8 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
 
 .kh-opts{ margin-top:10px; }
 .kh-opts-btn{ display:block; text-align:center; font-weight:700; font-size:14px; color:#6B5B4B; background:#FBF6EE; border:1.5px dashed #E0CDB1; border-radius:12px; padding:10px; cursor:pointer; }
+
+.kh-foot{ display:flex; gap:8px; margin-top:12px; }
+.kh-read{ flex:1; text-align:center; font-weight:800; font-size:14.5px; color:#C2410C; background:#FFF1E6; border-radius:12px; padding:11px 8px; cursor:pointer; }
+.kh-foot .kh-opts-btn{ flex:1; margin:0; }
+.kh-opts-btn{ border-style:solid; }

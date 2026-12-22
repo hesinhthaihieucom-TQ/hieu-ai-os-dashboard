@@ -487,7 +487,7 @@ function render(container, ctx){
     const isOpen = state.expandedOptionsIds.has(h.id);
     return `
       <div class="kh-opts">
-        <span class="kh-opts-btn" data-toggle-options="${h.id}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'sửa, copy, lên lịch, xoá ▾'}</span>
+        <span class="kh-opts-btn" data-toggle-options="${h.id}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>
         ${isOpen ? khoToiOptionsBodyHtml(h) : ''}
       </div>
     `;
@@ -554,7 +554,7 @@ function render(container, ctx){
     const currentPillar = (h.tags && h.tags[0]) || '';
     return `
       <div>
-        <span class="kh-opts-btn" data-admin-menu-toggle="${key}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'đổi trục, xoá ▾'}</span>
+        <span class="kh-opts-btn" data-admin-menu-toggle="${key}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>
         ${isOpen ? `
           <div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px;background:var(--panel);">
             <div>
