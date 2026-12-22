@@ -355,3 +355,10 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
 .kh-actions{ display:flex; gap:8px; align-items:stretch; margin-top:12px; }
 .kh-primary{ flex:1; text-align:center; background:#1B1511; color:#FFC100; font-weight:800; font-size:15px; padding:11px 10px; border-radius:12px; cursor:pointer; }
 .kh-secondary{ text-align:center; border:1.5px solid #E7D9C6; color:#4B5563; font-weight:700; font-size:13.5px; padding:10px 12px; border-radius:12px; cursor:pointer; background:#fff; display:flex; align-items:center; }
+
+/* Trang đọc full 1 bài */
+.kh-reader{ max-width:720px; margin:0 auto; }
+.kh-reader-bar{ position:sticky; top:0; z-index:5; background:var(--bg,#fff); padding:10px 0; }
+.kh-reader-back{ display:inline-block; font-weight:800; font-size:15px; color:#1B1511; background:#fff; border:1.5px solid #E7D9C6; border-radius:999px; padding:9px 16px; cursor:pointer; }
+#main-content .kh-reader-title{ font-family:'Playfair Display',serif; font-size:24px; line-height:1.3; font-weight:800; margin:10px 0 14px; color:var(--ink); }
+.kh-reader-body{ font-size:17px; line-height:1.75; white-space:pre-wrap; color:var(--ink); }

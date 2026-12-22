@@ -313,7 +313,40 @@ function render(container, ctx){
     return [];
   }
 
+  // Trang đọc full riêng (chị Quỳnh 22/12): bấm "Đọc full" mở sang 1 trang chỉ có bài, bấm Quay lại (hoặc nút back của điện thoại) là về đúng chỗ đang lướt.
+  function readerHtml(){
+    const key = state.readerKey;
+    const title = khClean(findSourceTitle(key)) || '(không tiêu đề)';
+    const text = findSourceText(key);
+    const isShared = key.startsWith('shared:');
+    const prot = isShared ? ' protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;' : '';
+    return `
+      <div class="kh-reader">
+        <div class="kh-reader-bar"><span class="kh-reader-back" data-reader-back>← Quay lại</span></div>
+        <h2 class="kh-reader-title">${esc(title)}</h2>
+        <div class="kh-reader-body${prot}">${esc(text)}</div>
+        ${writeActionHtml(key)}
+      </div>
+    `;
+  }
+  function openReader(key){
+    state.readerScroll = window.scrollY;
+    state.readerKey = key;
+    try{ history.pushState({ khReader:true }, ''); }catch(e){}
+    draw();
+    window.scrollTo(0, 0);
+  }
+  function closeReader(fromPop){
+    if(!state.readerKey) return;
+    state.readerKey = null;
+    draw();
+    window.scrollTo(0, state.readerScroll || 0);
+    if(!fromPop && history.state && history.state.khReader){ try{ history.back(); }catch(e){} }
+  }
+  window.addEventListener('popstate', ()=>{ if(state.readerKey && document.body.contains(container)) closeReader(true); });
+
   function html(){
+    if(state.readerKey) return readerHtml();
     return `
       <span class="tour-trigger" id="kc-start-tour">❓ Hướng dẫn</span>
       <div class="page-head"><div style="display:flex;align-items:center;gap:14px;">${pageIconHtml('kho-content')}<h1>Kho Content</h1></div><p>Bài đã viết, tư liệu bạn tự sưu tầm, và Kho Content Viral do đội ngũ tuyển chọn.</p></div>
@@ -341,7 +374,7 @@ function render(container, ctx){
     const protectAttrs = isProtected ? ' oncontextmenu="return false;" oncopy="return false;" oncut="return false;"' : '';
     return `
       <div class="${bodyClass} kh-body${isExpanded?' expanded':''}"${protectAttrs}>${esc(isExpanded ? text : preview)}</div>
-      ${needsToggle ? `<span class="kh-toggle" data-toggle-full="${key}">${isExpanded?'Thu gọn ↑':'Đọc full →'}</span>` : ''}
+      ${needsToggle ? `<span class="kh-toggle" data-toggle-full="${key}">Đọc full →</span>` : ''}
     `;
   }
 
@@ -351,14 +384,7 @@ function render(container, ctx){
   // dồn lại rất dài, tiêu đề đã đủ để nhận ra đúng bài cần tìm). Dùng chung state.expandedIds/
   // data-toggle-full với contentBodyHtml nên không cần thêm binding riêng.
   function titleOnlyBodyHtml(key, content){
-    const isExpanded = state.expandedIds.has(key);
-    if(!isExpanded){
-      return `<span style="color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;" data-toggle-full="${key}">Đọc full →</span>`;
-    }
-    return `
-      <div class="body">${esc(content||'')}</div>
-      <span style="display:inline-block;margin-top:6px;color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;" data-toggle-full="${key}">Thu gọn ↑</span>
-    `;
+    return `<span class="kh-toggle" data-toggle-full="${key}">Đọc full →</span>`;
   }
 
   // Thanh chip lọc theo trục — LUÔN hiển thị cùng danh sách đầy đủ ngay bên dưới, không còn là
@@ -1094,11 +1120,10 @@ function render(container, ctx){
 
     container.querySelectorAll('[data-toggle-full]').forEach(el=>{
       el.onclick = ()=>{
-        const key = el.getAttribute('data-toggle-full');
-        if(state.expandedIds.has(key)) state.expandedIds.delete(key); else state.expandedIds.add(key);
-        draw();
+        openReader(el.getAttribute('data-toggle-full'));
       };
     });
+    container.querySelectorAll('[data-reader-back]').forEach(el=>{ el.onclick = ()=>closeReader(false); });
     container.querySelectorAll('[data-toggle-options]').forEach(el=>{
       el.onclick = ()=>{
         const id = el.getAttribute('data-toggle-options');
