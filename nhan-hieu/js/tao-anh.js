@@ -31,6 +31,8 @@ const SIZES = [
 // chữ ký/nội dung dùng Montserrat (chữ ký nghiêng), nhấn vàng #FFC100 / #FFBD59.
 // zone = [đỉnh, đáy] vùng an toàn cho khối chữ (tỉ lệ theo chiều cao), size = cỡ chữ gốc (trên canvas 1080).
 const LAYOUTS = [
+  { key:'big-white', label:'Chữ trắng to - Phụ đề nghiêng', desc:'Tiêu đề trắng cực đậm, to, chữ ôm sát nhau; phụ đề nghiêng mảnh ngay dưới; chữ ký nhỏ góc dưới bên phải; đáy ảnh tối dần. Kiểu ảnh viral tâm lý, tình cảm.',
+    textPos:'bottom', align:'center', decor:'gradient-bottom', shade:0.92, gradFrom:0.40, font:'bevietnam-black', caps:false, color:'yellow', zone:[0.42,0.88], size:60, widthFrac:0.92, tracking:-0.04, subSize:44, subWeight:400, handleWeight:400, handleItalic:false, handlePos:'bottom-right' },
   { key:'bottom-center', label:'Chữ đáy - Căn giữa', desc:'Chữ lớn căn giữa phía dưới, nền tối mờ dần từ đáy lên. Hợp ảnh chân dung, thời trang, ảnh nói chuyện.',
     textPos:'bottom', align:'center', decor:'gradient-bottom', shade:0.8, font:'anton', caps:true, color:'yellow', zone:[0.40,0.86], size:60 },
   { key:'top-band', label:'Thanh chữ trên đầu', desc:'Dải nền tối ở đầu ảnh chứa tiêu đề + chữ ký, phần ảnh bên dưới để trống cho mặt người.',
@@ -104,27 +106,36 @@ function parseParagraphs(text){
 
 // fontOf(từ) trả chuỗi font đúng cho TỪNG TỪ: chữ nghiêng đo/vẽ bằng font italic (rộng khác chữ thẳng);
 // mẫu "chữ nghiêng sang trọng" vẽ từ khoá bằng serif nghiêng cong (accentSerif).
-function makeFontOf(fontFamily, fontWeight, fontSize, accentSerif){
-  return w => {
+function makeFontOf(fontFamily, fontWeight, fontSize, accentSerif, track){
+  const f = w => {
     if(accentSerif && w && w.highlight) return `italic 700 ${Math.round(fontSize*1.08)}px 'Playfair Display', serif`;
     return `${w && w.italic ? 'italic ' : ''}${fontWeight} ${fontSize}px '${fontFamily}', sans-serif`;
   };
+  f.track = track || 0; f.size = fontSize;
+  return f;
+}
+
+// Đặt font + giãn chữ (letterSpacing, tính theo em) cho từng từ — mẫu "Chữ trắng to" ôm sát chữ như Canva.
+// Trình duyệt chưa hỗ trợ ctx.letterSpacing thì bỏ qua giãn chữ (chữ rộng hơn chút, không lỗi).
+function applyFont(ctx, fontOf, w){
+  ctx.font = fontOf(w);
+  if('letterSpacing' in ctx) ctx.letterSpacing = fontOf.track ? (fontOf.track * fontOf.size).toFixed(2) + 'px' : '0px';
 }
 
 function lineWidthOf(ctx, line, fontOf){
-  ctx.font = fontOf(null);
+  applyFont(ctx, fontOf, null);
   const sp = ctx.measureText(' ').width;
-  return line.reduce((sum, w, i) => { ctx.font = fontOf(w); return sum + ctx.measureText(w.text).width + (i>0 && !w.noSpace ? sp : 0); }, 0);
+  return line.reduce((sum, w, i) => { applyFont(ctx, fontOf, w); return sum + ctx.measureText(w.text).width + (i>0 && !w.noSpace ? sp : 0); }, 0);
 }
 
 function wrapWords(ctx, words, maxWidth, fontOf){
-  ctx.font = fontOf(null);
+  applyFont(ctx, fontOf, null);
   const spaceWidth = ctx.measureText(' ').width;
   const lines = [];
   let current = [];
   let currentWidth = 0;
   words.forEach(w => {
-    ctx.font = fontOf(w);
+    applyFont(ctx, fontOf, w);
     const wWidth = ctx.measureText(w.text).width;
     const addWidth = current.length ? (w.noSpace ? 0 : spaceWidth) + wWidth : wWidth;
     if(currentWidth + addWidth > maxWidth && current.length && !w.noSpace){
@@ -151,11 +162,11 @@ function wrapTitle(ctx, title, maxWidth, fontOf){
 }
 
 // Tự co cỡ chữ để khối chữ luôn nằm vừa trong vùng cao tối đa cho phép — tránh chữ tràn ra ngoài/đè lên vùng khác.
-function fitTitle(ctx, title, { maxWidth, maxHeight, baseFontSize, minFontSize, lineHeightRatio, fontFamily, fontWeight, accentSerif, grow }){
+function fitTitle(ctx, title, { maxWidth, maxHeight, baseFontSize, minFontSize, lineHeightRatio, fontFamily, fontWeight, accentSerif, grow, tracking }){
   let fontSize = baseFontSize;
   let lines, lineHeight, fontOf;
   while(true){
-    fontOf = makeFontOf(fontFamily, fontWeight, fontSize, accentSerif);
+    fontOf = makeFontOf(fontFamily, fontWeight, fontSize, accentSerif, tracking);
     lines = wrapTitle(ctx, title, maxWidth, fontOf);
     lineHeight = Math.round(fontSize * lineHeightRatio);
     const blockHeight = Math.max(lines.length, 1) * lineHeight;
@@ -167,7 +178,7 @@ function fitTitle(ctx, title, { maxWidth, maxHeight, baseFontSize, minFontSize, 
   if(grow && fontSize >= baseFontSize){
     const nLines = lines.length;
     while(fontSize + 2 <= baseFontSize * 1.3){
-      const f2 = makeFontOf(fontFamily, fontWeight, fontSize + 2, accentSerif);
+      const f2 = makeFontOf(fontFamily, fontWeight, fontSize + 2, accentSerif, tracking);
       const l2 = wrapTitle(ctx, title, maxWidth, f2);
       const lh2 = Math.round((fontSize + 2) * lineHeightRatio);
       if(l2.length !== nLines || Math.max(l2.length,1) * lh2 > maxHeight) break;
@@ -208,7 +219,7 @@ function drawLines(ctx, lines, opts){
   ctx.shadowBlur = opts.shadowBlur != null ? opts.shadowBlur : 8;
   ctx.shadowOffsetY = opts.noShadow ? 0 : (opts.shadowBlur != null ? opts.shadowBlur : 8) * 0.3;
   let maxLineW = 0;
-  ctx.font = opts.fontOf(null);
+  applyFont(ctx, opts.fontOf, null);
   const spaceWidth = ctx.measureText(' ').width;
   lines.forEach((line, i) => {
     const y = opts.startY + i * opts.lineHeight;
@@ -216,7 +227,7 @@ function drawLines(ctx, lines, opts){
     if(lw > maxLineW) maxLineW = lw;
     let x = opts.align === 'center' ? opts.x - lw / 2 : opts.x;
     line.forEach(w => {
-      ctx.font = opts.fontOf(w);
+      applyFont(ctx, opts.fontOf, w);
       ctx.fillStyle = w.highlight ? opts.highlightColor : (opts.baseColor || '#FFFFFF');
       ctx.fillText(w.text, x, y);
       x += ctx.measureText(w.text).width + spaceWidth;
@@ -224,6 +235,7 @@ function drawLines(ctx, lines, opts){
     });
   });
   ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  if('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   return maxLineW;
 }
 
@@ -258,7 +270,8 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
   function drawHandleAt(pos2, size){
     if(!hasHandle) return;
     const o = off('handle');
-    cx.font = `${handleStyle}500 ${size}px 'Montserrat', sans-serif`;
+    if('letterSpacing' in cx) cx.letterSpacing = '0px';
+    cx.font = `${handleStyle}${layout.handleWeight || 500} ${size}px 'Montserrat', sans-serif`;
     cx.fillStyle = handleColor;
     cx.shadowColor = noShadow ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.6)'; cx.shadowBlur = 8*scale;
     const hw = cx.measureText(handle).width;
@@ -282,6 +295,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
     cx.fillStyle = rg; cx.fillRect(0,0,W,H);
   }
   cx.textBaseline = 'alphabetic';
+  if('letterSpacing' in cx) cx.letterSpacing = '0px';
   const rgb = layout.boxRGB || '0,0,0';
 
   // Thẻ dài - nền tối: tự vẽ hết tiêu đề/nội dung/chữ ký rồi dừng (khác shape dữ liệu: tiêu đề + nội dung).
@@ -333,7 +347,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
   const maxTextWidth = W * widthFrac - (layout.decor === 'accent-bar' ? 24*scale : 0);
   const handleFontSize = Math.round((layout.decor==='solid-bar' ? 26 : 30) * scale);
   const subtitleGap = 10 * scale;
-  const subtitleFontSize = Math.round(handleFontSize * 1.2);
+  const subtitleFontSize = layout.subSize ? Math.round(layout.subSize * scale) : Math.round(handleFontSize * 1.2);
   const hasSubtitle = !!(subtitle && subtitle.trim());
   const bottomExtra = (handleDetached ? 0 : (hasHandle ? handleFontSize + handleGap : 0)) + (hasSubtitle ? subtitleFontSize + subtitleGap : 0);
 
@@ -343,7 +357,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
   const { fontSize, lineHeight, lines, fontOf } = fitTitle(cx, T(title), {
     maxWidth: maxTextWidth, maxHeight: availableHeight,
     baseFontSize, minFontSize, lineHeightRatio: 1.2,
-    fontFamily: font.family, fontWeight: font.weight, accentSerif: layout.accentSerif, grow: true,
+    fontFamily: font.family, fontWeight: font.weight, accentSerif: layout.accentSerif, grow: true, tracking: layout.tracking,
   });
   const blockHeight = Math.max(lines.length,1) * lineHeight;
   const alignX = layout.align === 'center' ? W/2 : marginX + insetX;
@@ -368,7 +382,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
 
   const D = layout.decor;
   if(D === 'gradient-bottom'){
-    const gradStart = H * 0.42;
+    const gradStart = H * (layout.gradFrom || 0.42);
     const grad = cx.createLinearGradient(0, gradStart, 0, H);
     grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(1, `rgba(0,0,0,${shadeA})`);
     cx.fillStyle = grad; cx.fillRect(0, gradStart, W, H - gradStart);
@@ -447,7 +461,8 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
 
   let cursorY = startY + (lines.length-1)*lineHeight + nextGap;
   if(hasSubtitle){
-    cx.font = `${subStyle}600 ${subtitleFontSize}px 'Montserrat', sans-serif`;
+    if('letterSpacing' in cx) cx.letterSpacing = '0px';
+    cx.font = `${subStyle}${layout.subWeight || 600} ${subtitleFontSize}px '${layout.subFont || 'Montserrat'}', sans-serif`;
     cx.fillStyle = layout.light ? '#F59E0B' : baseColor;
     cx.shadowColor = noShadow ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.5)'; cx.shadowBlur = 6*scale;
     const oS = off('subtitle');
@@ -461,7 +476,8 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
 
   if(handleDetached){ drawHandleAt(hp, handleFontSize); return { rects }; }
   if(hasHandle){
-    cx.font = `${handleStyle}500 ${handleFontSize}px 'Montserrat', sans-serif`;
+    if('letterSpacing' in cx) cx.letterSpacing = '0px';
+    cx.font = `${handleStyle}${layout.handleWeight || 500} ${handleFontSize}px 'Montserrat', sans-serif`;
     cx.fillStyle = handleColor;
     cx.shadowColor = noShadow ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,0.5)'; cx.shadowBlur = 6*scale;
     const oH = off('handle');
@@ -672,7 +688,7 @@ function render(container, ctx){
     container.querySelectorAll('.ta-thumb-layout').forEach(c=>{
       const key = c.getAttribute('data-thumb-layout');
       const lay = LAYOUTS.find(l=>l.key===key);
-      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: lay.font, colorKey: lay.color, caps: lay.caps, title: DEMO_TITLE, subtitle: '', body: DEMO_BODY, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
+      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: lay.font, colorKey: lay.color, caps: lay.caps, handleItalic: lay.handleItalic, subtitleItalic: lay.subtitleItalic, title: DEMO_TITLE, subtitle: key==='big-white' ? 'Phụ đề nghiêng mảnh' : '', body: DEMO_BODY, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
     });
     container.querySelectorAll('.ta-thumb-font').forEach(c=>{
       const key = c.getAttribute('data-thumb-font');
@@ -802,6 +818,7 @@ function render(container, ctx){
       // Chọn mẫu = nhận luôn bộ mặc định của mẫu (font, IN HOA, màu nhấn, chỗ chữ ký, độ đậm nền) giống Canva.
       const lay = LAYOUTS.find(l=>l.key===el.getAttribute('data-layout'));
       state.layout = lay.key; state.font = lay.font; state.caps = !!lay.caps; state.color = lay.color;
+      state.handleItalic = lay.handleItalic !== false; state.subtitleItalic = lay.subtitleItalic !== false;
       state.shade = null; state.pos = {}; state.handlePos = null;
       draw(); persistDraft();
     }; });
