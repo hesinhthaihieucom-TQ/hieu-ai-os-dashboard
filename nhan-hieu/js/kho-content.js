@@ -37,7 +37,9 @@ function khToolbarHtml(searchAttr, searchVal, selectsHtml, placeholder){
   return `<div class="kh-toolbar"><input type="text" ${searchAttr} value="${esc(searchVal)}" placeholder="${esc(placeholder||'🔍 Tìm theo tiêu đề hoặc nội dung…')}">${selectsHtml||''}</div>`;
 }
 // Xếp A→Z theo tiếng Việt (số đứng trước chữ, "10 cách" sau "9 cách"), chèn dải chữ cái A/B/C… để lướt tìm (chị Quỳnh 22/12).
-function khAbcKey(t){ return (t||'').trim(); }
+// Bỏ sticker/emoji/dấu đầu tiêu đề (🔥, ✅, "…) khi xếp A→Z và khi hiển thị — chị Quỳnh 22/12: sticker đầu bài làm lệch thứ tự chữ.
+function khClean(t){ return (t||'').replace(/^[^\p{L}\p{N}]+/u, '').trim(); }
+function khAbcKey(t){ return khClean(t); }
 function khSortAbc(items, titleFn){
   return items.slice().sort((a,b)=>khAbcKey(titleFn(a)).localeCompare(khAbcKey(titleFn(b)), 'vi', { numeric:true, sensitivity:'base' }));
 }
@@ -469,7 +471,7 @@ function render(container, ctx){
       const isEditing = state.editingPostId === p.id;
       return `
       <div class="section" id="post-card-${p.id}">
-        ${isEditing ? '' : `<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" data-select-post="${p.id}" ${state.selectedPosts.has(p.id)?'checked':''} style="margin-top:4px;flex-shrink:0;"><h3 style="margin:0;">${esc(p.title||'(không tiêu đề)')}${p.posted?` <span style="color:var(--danger);font-size:13.5px;font-weight:600;vertical-align:middle;">✓ Đã đăng</span>`:''}</h3></label>`}
+        ${isEditing ? '' : `<label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" data-select-post="${p.id}" ${state.selectedPosts.has(p.id)?'checked':''} style="margin-top:4px;flex-shrink:0;"><h3 style="margin:0;">${esc(khClean(p.title)||'(không tiêu đề)')}${p.posted?` <span style="color:var(--danger);font-size:13.5px;font-weight:600;vertical-align:middle;">✓ Đã đăng</span>`:''}</h3></label>`}
         ${isEditing ? '' : (p.posted ? postMetricsHtml(p) : '')}
         ${isEditing ? editPostHtml(p) : titleOnlyBodyHtml('post:'+p.id, p.content)}
         ${isEditing ? '' : postOptionsPanelHtml(p)}
@@ -715,7 +717,7 @@ function render(container, ctx){
       const sh = b.share_status==='approved' ? khChip('✓ Đã lên Kho chung','ok') : (b.share_status==='pending' ? khChip('Đang chờ duyệt','warn') : '');
       return `
       <div class="section kh-card">
-        <label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-personal="${b.id}" ${state.selectedPersonal.has(b.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(b.title)}</h3></span></label>
+        <label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-personal="${b.id}" ${state.selectedPersonal.has(b.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(khClean(b.title))}</h3></span></label>
         <div class="kh-chips">${src?khChip(esc(src),'src'):''}${b.is_viral?khChip('VIRAL','hot'):''}${vv?khChip(vv):''}${pl}${sh}</div>
         ${contentBodyHtml('personal:'+b.id, b.content)}
         ${b.viral_screenshot ? `<img src="${b.viral_screenshot}" style="max-width:140px;max-height:140px;border-radius:8px;border:1px solid var(--line);margin-top:8px;">` : ''}
@@ -853,7 +855,7 @@ function render(container, ctx){
       const used = usageCountFor('shared:'+b.id);
       return `
       <div class="section kh-card">
-        <div class="kh-card-head"><h3>${esc(b.title)}</h3>${adminMenuHtml(b)}</div>
+        <div class="kh-card-head"><h3>${esc(khClean(b.title))}</h3>${adminMenuHtml(b)}</div>
         <div class="kh-chips">${src?khChip(esc(src),'src'):''}${pl}${isVoice?khChip('✓ Giọng mẫu','ok'):''}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${contentBodyHtml('shared:'+b.id, b.content, { protected:true })}
         ${writeActionHtml('shared:'+b.id)}

@@ -332,9 +332,10 @@ function render(container, ctx){
     return `<div class="kh-more" data-kh-more="${kind}">Xem thêm ${Math.min(KH_PAGE, rest)} hook <span>(còn ${rest})</span> ▾</div>`;
   }
   // Xếp A→Z + dải chữ cái (cùng mẫu kho-content.js).
-  function khSortAbc(items, fn){ return items.slice().sort((a,b)=>(fn(a)||'').trim().localeCompare((fn(b)||'').trim(), 'vi', { numeric:true, sensitivity:'base' })); }
+  function khClean(t){ return (t||'').replace(/^[^\p{L}\p{N}]+/u, '').trim(); }
+  function khSortAbc(items, fn){ return items.slice().sort((a,b)=>khClean(fn(a)).localeCompare(khClean(fn(b)), 'vi', { numeric:true, sensitivity:'base' })); }
   function khLetter(t){
-    const c = (t||'').trim().charAt(0).toUpperCase();
+    const c = khClean(t).charAt(0).toUpperCase();
     if(!c) return '0-9';
     if(c==='Đ') return 'Đ';
     const base = c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -471,7 +472,7 @@ function render(container, ctx){
       const used = usageCountFor('personal:'+h.id);
       return `
       <div class="section kh-card">
-        <label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-personal="${h.id}" ${state.selectedPersonal.has(h.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(h.hook_text)}</h3></span></label>
+        <label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-personal="${h.id}" ${state.selectedPersonal.has(h.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(khClean(h.hook_text))}</h3></span></label>
         <div class="kh-chips">${khChip(esc(categoryLabel(h.category)),'src')}${h.is_viral?khChip('VIRAL','hot'):''}${vv?khChip(vv):''}${sh}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${h.note?`<div class="kh-body expanded" style="color:var(--ink-soft);font-size:14.5px!important;">${esc(h.note)}</div>`:''}
         ${khoToiOptionsPanelHtml(h)}
@@ -586,7 +587,7 @@ function render(container, ctx){
       const used = usageCountFor(h._src+':'+h.id);
       return `
       <div class="section kh-card">
-        <div class="kh-card-head"><h3 class="protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">${esc(h.hook_text)}</h3>${adminMenuHtml(h)}</div>
+        <div class="kh-card-head"><h3 class="protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">${esc(khClean(h.hook_text))}</h3>${adminMenuHtml(h)}</div>
         <div class="kh-chips">${khChip(h._src==='content' ? 'Từ Kho Content' : esc(categoryLabel(h.category)),'src')}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${h.note?`<div class="kh-body expanded protected" style="color:var(--ink-soft);font-size:14.5px!important;" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">${esc(h.note)}</div>`:''}
         ${writeActionHtml(h._src+':'+h.id)}
