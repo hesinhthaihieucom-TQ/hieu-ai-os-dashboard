@@ -559,16 +559,83 @@ function render(container, ctx){
     </svg>`;
   }
   // Trang đọc đầy đủ: không đổ nguyên khối chữ — tách theo ý: "Nhãn: nội dung" thành chip + dòng, đoạn dài thành danh sách ◆ từng câu (chị Quỳnh 22/12: "làm tương tự").
+  // DV-VIZ-START
+  // Trang đọc từng thẻ: biến đoạn văn AI viết thành HÌNH để dễ nhớ (chị Quỳnh 22/12: "vẽ để hình dung cũng được"):
+  //  - chuỗi "A → B → C → D" thành dãy trạm đánh số nối bằng mũi tên;
+  //  - "gồm 3 nhánh: X (…), Y (…), Z (…)" thành các thẻ nhánh có số;
+  //  - câu mở đầu thành câu trích nổi bật; con số kèm đơn vị (9 năm, 30–40 triệu…) được tô vàng.
+  // Nhận diện bằng quy tắc trên chữ AI viết, KHÔNG gọi AI thêm; không khớp mẫu nào thì rơi về đoạn văn/danh sách như cũ.
+  function dvNum(h){
+    return h.replace(/(\d[\d.,]*(?:\s?[–-]\s?\d[\d.,]*)?\s?(?:năm|tháng|tuần|ngày|giờ|phút|triệu|tỷ|tr|%|người|khách|học viên|view|lượt|bài|video)(?![\p{L}]))/giu,'<mark class="dv-num">$1</mark>');
+  }
+  function dvRich(t){ return dvNum(escBold(t)); }
+  function dvSplitTop(str){
+    const out=[]; let depth=0, cur='';
+    for(const ch of String(str)){
+      if(ch==='(') depth++; else if(ch===')') depth=Math.max(0,depth-1);
+      if(ch===',' && depth===0){ out.push(cur); cur=''; } else cur+=ch;
+    }
+    if(cur.trim()) out.push(cur);
+    return out.map(x=>x.trim()).filter(Boolean);
+  }
+  function dvFindChain(s){
+    const m = /((?:[^→,;:.]{1,40}→\s*){2,}[^→,;:.]{1,44})/.exec(s);
+    if(!m) return null;
+    const nodes = m[1].split('→').map(x=>x.replace(/\*\*/g,'').trim()).filter(Boolean);
+    if(nodes.length<3) return null;
+    return { pre: s.slice(0,m.index).replace(/[:\s]+$/,''), nodes, post: s.slice(m.index+m[0].length).replace(/^[\s,.;:]+/,'') };
+  }
+  function dvFindBranches(s){
+    const i = s.indexOf(':'); if(i<0) return null;
+    const items = dvSplitTop(s.slice(i+1)); if(items.length<2) return null;
+    const out = [];
+    for(const it of items){
+      const m = /^\**\s*([^()]{2,40}?)\s*\*{0,2}\s*\(([\s\S]+)\)\.?\s*$/.exec(it);
+      if(!m) return null;
+      out.push({ name:m[1].replace(/\*\*/g,'').trim(), desc:m[2].replace(/\*\*/g,'').trim() });
+    }
+    return { lead: s.slice(0,i).trim(), items: out };
+  }
+  function dvChainHtml(nodes){
+    return `<div class="dv-chain">${nodes.map((n,i)=>`<span class="dv-cn${i===nodes.length-1?' last':''}"><b>${i+1}</b>${esc(n)}</span>`).join('<i class="dv-ca">→</i>')}</div>`;
+  }
+  function dvBranchHtml(br){
+    return (br.lead?`<p class="dv-lead">${dvRich(br.lead)}</p>`:'')+`<div class="dv-br">${br.items.map((it,i)=>`<div class="dv-bc" style="--k:${i%4}"><span class="dv-bn">${i+1}</span><b>${esc(it.name)}</b><small>${esc(it.desc)}</small></div>`).join('')}</div>`;
+  }
+  function dvBlockHtml(b, isFirst){
+    let label = '', rest = b;
+    const m = /^([^:\n→]{2,30}):\s*([\s\S]+)$/.exec(b); if(m){ label = m[1]; rest = m[2]; }
+    const sen = rest.split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);
+    let out = '', para = [];
+    const flush = ()=>{
+      if(!para.length) return;
+      out += para.length>=3 ? `<ul class="dv-sb-list">${para.map(x=>`<li>${dvRich(x)}</li>`).join('')}</ul>` : para.map(x=>`<p>${dvRich(x)}</p>`).join('');
+      para = [];
+    };
+    if(isFirst && sen.length>=2 && sen[0].length>=40 && sen[0].length<=220 && !/→/.test(sen[0]) && !label){
+      out += `<blockquote class="dv-pull">${dvRich(sen.shift())}</blockquote>`;
+    }
+    sen.forEach(sn=>{
+      const ch = dvFindChain(sn);
+      if(ch){
+        flush();
+        if(ch.pre) out += `<p>${dvRich(ch.pre)}</p>`;
+        out += dvChainHtml(ch.nodes);
+        if(ch.post){ const br = dvFindBranches(ch.post); if(br) out += dvBranchHtml(br); else para.push(ch.post); }
+        return;
+      }
+      const br = dvFindBranches(sn);
+      if(br){ flush(); out += dvBranchHtml(br); return; }
+      para.push(sn);
+    });
+    flush();
+    return `<div class="dv-sb">${label?`<span class="dv-sb-label">${esc(label)}</span>`:''}${out}</div>`;
+  }
   function dvSheetBody(text){
     const blocks = String(text||'').split(/\n{2,}/).map(x=>x.trim()).filter(Boolean);
-    return blocks.map(b=>{
-      let label = '', rest = b;
-      const m = /^([^:\n]{2,30}):\s*([\s\S]+)$/.exec(b); if(m){ label = m[1]; rest = m[2]; }
-      const sen = rest.replace(/\*\*/g,'').split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);
-      const body = sen.length>=3 ? `<ul class="dv-sb-list">${sen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${escBold(rest)}</p>`;
-      return `<div class="dv-sb">${label?`<span class="dv-sb-label">${esc(label)}</span>`:''}${body}</div>`;
-    }).join('');
+    return blocks.map((b,i)=>dvBlockHtml(b, i===0)).join('');
   }
+  // DV-VIZ-END
   function deckSheetHtml(){
     const key = state.deckOpen; if(!key) return '';
     if(key.startsWith('truc:')){

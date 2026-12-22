@@ -1409,3 +1409,27 @@ html body #main-content .id-handle input, html body #main-content .id-handle tex
 .ml-skel.s2{ width:70%; height:34px; }
 .hint-box .ml-pill{ background:#fff; }
 @media (prefers-reduced-motion:reduce){ .ml-dots i,.ml-skel{ animation:none!important; } }
+
+/* ===== Trang đọc thẻ Định Vị — hình hoá nội dung: câu trích, dãy trạm →, thẻ nhánh, con số tô vàng ===== */
+.dv-sb .dv-pull{ position:relative; margin:4px 0 16px; padding:18px 18px 16px 20px; border-radius:20px; background:radial-gradient(300px 180px at 100% 0%,rgba(240,194,75,.30),transparent 62%),#1B1511; color:#FBF3E4; font:italic 800 21px/1.45 'Playfair Display',serif; box-shadow:0 18px 32px -20px rgba(27,21,17,.7); }
+.dv-sb .dv-pull::before{ content:"“"; position:absolute; top:-8px; left:12px; font:800 64px/1 'Playfair Display',serif; color:#F6D77C; opacity:.85; }
+.dv-sb .dv-pull{ padding-top:30px; }
+.dv-sb .dv-pull strong{ color:#F6D77C; }
+.dv-num{ background:linear-gradient(transparent 55%,#F6D77C 55%); padding:0 3px; border-radius:3px; font-weight:800; color:#1B1511; }
+.dv-pull .dv-num{ background:none; color:#F6D77C; }
+.dv-chain{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 4px; margin:12px 0 16px; padding:14px 12px; border-radius:20px; background:#F6EBD2; border:1px dashed #D9B76A; }
+.dv-cn{ display:inline-flex; align-items:center; gap:8px; padding:7px 14px 7px 8px; border-radius:999px; background:#1B1511; color:#FBF3E4; font-size:14.5px; font-weight:700; line-height:1.25; }
+.dv-cn b{ flex:0 0 24px; width:24px; height:24px; border-radius:50%; background:#F6D77C; color:#1B1511; display:flex; align-items:center; justify-content:center; font:italic 800 13px 'Playfair Display',serif; }
+.dv-cn.last{ background:linear-gradient(135deg,#F6D77C,#EA580C); color:#1B1511; } .dv-cn.last b{ background:#1B1511; color:#F6D77C; }
+.dv-ca{ font-style:normal; font-weight:900; color:#C2410C; font-size:18px; }
+.dv-lead{ margin:6px 0 10px; font-weight:700; }
+.dv-br{ display:grid; gap:10px; margin:6px 0 16px; counter-reset:br; }
+.dv-bc{ position:relative; padding:16px 16px 16px 62px; border-radius:20px; color:#FBF3E4; box-shadow:0 14px 26px -18px rgba(27,21,17,.7); background:#1B1511; }
+.dv-bc[style*="--k:1"]{ background:linear-gradient(135deg,#5B3A12,#3A2410); } .dv-bc[style*="--k:2"]{ background:linear-gradient(135deg,#9A3412,#6F2209); } .dv-bc[style*="--k:3"]{ background:linear-gradient(135deg,#C2410C,#8F2F08); }
+.dv-bn{ position:absolute; left:14px; top:16px; width:36px; height:36px; border-radius:50%; background:#F6D77C; color:#1B1511; display:flex; align-items:center; justify-content:center; font:italic 800 18px 'Playfair Display',serif; }
+.dv-bc b{ display:block; font:800 17px/1.25 'Be Vietnam Pro',sans-serif; letter-spacing:.04em; color:#F6D77C; text-transform:uppercase; }
+.dv-bc small{ display:block; margin-top:5px; font-size:14.5px; line-height:1.5; color:#F0E3C6; }
+/* chuỗi → dựng DỌC (mũi tên ↓ nối các trạm) — dãy ngang bị mũi tên mồ côi ở cuối dòng khi xuống hàng */
+.dv-chain{ flex-direction:column; align-items:flex-start; gap:0; padding:16px 14px; }
+.dv-ca{ display:block; margin:1px 0 1px 20px; transform:rotate(90deg); line-height:1; }
+.dv-cn{ font-size:15.5px; }
