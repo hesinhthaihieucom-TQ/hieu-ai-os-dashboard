@@ -429,6 +429,21 @@ function render(container, ctx){
     khao_khat: { title:'Khao khát & mục tiêu', get:()=>state.luot2 && state.luot2.khao_khat_muc_tieu, set:v=>{ state.luot2 = { ...state.luot2, khao_khat_muc_tieu:v }; } },
     insight: { title:'Insight cốt lõi', get:()=>state.luot2 && state.luot2.insight_cot_loi, set:v=>{ state.luot2 = { ...state.luot2, insight_cot_loi:v }; } },
   };
+  // Hình minh hoạ nét vẽ cho từng mục (chị Quỳnh 22/12: "cần có hình ảnh/minh hoạ cho dễ nhìn") — ô tròn gradient vàng + icon trắng.
+  const SEC_ILLO = {
+    ket_luan:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>',
+    tong_quan:'<circle cx="12" cy="12" r="9"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z"/>',
+    ho_so:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.7-1.6 2-2.4 3.2-2.4s2.5.8 3.2 2.4M15 10h3.5M15 13.5h3.5"/>',
+    loi_the:'<path d="M6.5 3h11L22 9l-10 12L2 9z"/><path d="M2 9h20M9 3L7.5 9 12 21l4.5-12L15 3"/>',
+    hinh_anh:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3 17l5-5 4 4 3-3 6 6"/>',
+    ban_sac:'<path d="M12 3l2.2 6.3L20.5 11.5 14.2 13.7 12 20l-2.2-6.3L3.5 11.5 9.8 9.3z"/>',
+    giong_dieu:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+    khong_theo_duoi:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+  };
+  function secIllo(key){
+    const p = SEC_ILLO[key] || '<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>';
+    return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  }
   function editableSectionHtml(fieldKey, opts){
     const field = EDITABLE_SECTIONS[fieldKey];
     const body = field.get();
@@ -440,7 +455,7 @@ function render(container, ctx){
     const serif = opts && opts.serif;
     return `<div class="section${highlight?' highlight':''}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin-bottom:0;"><span class="sec-ic">${({ket_luan:"🎯",tong_quan:"🧭",ho_so:"🪪",loi_the:"💎",hinh_anh:"🖼️",ban_sac:"✨",giong_dieu:"🎙️",khong_theo_duoi:"🚫"})[fieldKey]||"📌"}</span>${esc(field.title)}</h3>
+        <h3 style="margin-bottom:0;"><span class="sec-ic">${secIllo(fieldKey)}</span>${esc(field.title)}</h3>
         ${!isEditing ? `<span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-edit-section="${fieldKey}">✏️ Sửa</span>` : ''}
       </div>
       ${isEditing ? `
