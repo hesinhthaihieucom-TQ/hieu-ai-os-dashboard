@@ -137,7 +137,7 @@ function render(container, ctx){
   function limitLabel(){
     const { used, limit, isTrial } = remainingInfo();
     const trialLimit = (ctx.profile && ctx.profile.trial_ai_limit) || TRIAL_AI_LIMIT;
-    const totalNote = `<div style="margin-top:6px;font-size:13.5px;opacity:.85;">Tổng lượt bạn có thể dùng qua cả 2 giai đoạn: <b>${trialLimit} lượt dùng thử</b> (trọn đời) + <b>${PAID_MONTHLY_AI_LIMIT} lượt/tháng</b> khi mua gói.</div>`;
+    const totalNote = `<div style="margin-top:6px;font-size:13.5px;opacity:.85;">Tối đa: <b>${trialLimit}</b> dùng thử + <b>${PAID_MONTHLY_AI_LIMIT}/tháng</b> khi mua gói.</div>`;
     return (isTrial
       ? `Đã dùng <b>${used}/${limit}</b> lượt AI dùng thử (trọn đời) — còn <b>${Math.max(0,limit-used)}</b> lượt.`
       : `Đã dùng <b>${used}/${limit}</b> lượt AI (chu kỳ ${currentCycleRangeLabel(paidCycleAnchor(ctx.profile))}) — còn <b>${Math.max(0,limit-used)}</b> lượt.`) + totalNote;
@@ -149,7 +149,7 @@ function render(container, ctx){
 
   function html(){
     return `
-      <div class="page-head"><div style="display:flex;align-items:center;gap:14px;">${pageIconHtml('tai-khoan')}<h1>Tài khoản</h1></div><p>Thông tin đăng nhập, ảnh đại diện, và cách lượt AI được tính để bạn tự lên kế hoạch dùng trong tháng.</p></div>
+      <div class="page-head"><div style="display:flex;align-items:center;gap:14px;">${pageIconHtml('tai-khoan')}<h1>Tài khoản</h1></div><p>Hồ sơ, mật khẩu, giới thiệu bạn bè và lượt AI.</p></div>
 
       ${(()=>{
         const ri = remainingInfo();
@@ -209,7 +209,11 @@ function render(container, ctx){
 
       <div class="card tk-card tk-ref">
         <h3 class="tk-h"><span class="tk-hn">3</span>Giới thiệu bạn bè</h3>
-        <div class="hint-box" style="margin-bottom:14px;">Chia sẻ link dưới đây — bạn bè bấm vào đăng ký sẽ được <b>giảm 15%</b> khi mua gói giá thường (không áp dụng gói ưu đãi/flash-sale), còn bạn được <b>tặng lượt AI</b> tương đương 15% giá trị đơn hàng của họ ngay khi họ thanh toán thành công lần đầu${ctx.profile&&ctx.profile.is_vip_partner?' (VIP Partner: 25%)':''}.<br><br>🌟 Giới thiệu thành công từ <b>${PARTNER_REFERRAL_THRESHOLD} người trở lên</b> — cộng dồn cả Xây Nhân Hiệu lẫn Sổ Dòng Tiền Tâm Thức — bạn sẽ được coi là <b>Hiểu Partner</b> của hệ sinh thái — từ đó thay vì tặng lượt AI, bạn sẽ được thưởng bằng <b>hoa hồng tiền mặt</b> — liên hệ để nhận sau khi đạt mốc.</div>
+        <ul class="tk-check">
+          <li>Bạn bè bấm link đăng ký → <b>giảm 15%</b> gói giá thường <small>(không áp dụng flash-sale)</small></li>
+          <li>Bạn được <b>tặng lượt AI</b> = 15% giá trị đơn của họ${ctx.profile&&ctx.profile.is_vip_partner?' <small>(VIP Partner: 25%)</small>':''}</li>
+          <li>Đủ <b>${PARTNER_REFERRAL_THRESHOLD} người</b> → thành <b>Hiểu Partner</b>, nhận <b>hoa hồng tiền mặt</b> <small>(cộng dồn mọi sản phẩm, liên hệ để nhận)</small></li>
+        </ul>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input readonly value="${esc(referralLink())}" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;background:var(--panel);" onclick="this.select()">
           <button class="btn btn-sm" data-action="copy-referral-link">${state.referralLinkCopied?'✓ Đã copy':'Copy link'}</button>
@@ -239,7 +243,11 @@ function render(container, ctx){
         `).join('')}
 
         <label style="display:block;font-family:'IBM Plex Mono',monospace;font-size:13.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:var(--accent);margin:20px 0 4px;padding-top:16px;border-top:1px solid var(--line);">Đặt mục tiêu cho chu kỳ này — tự tính xem có đủ lượt không</label>
-        <div style="font-size:14px;color:var(--ink-soft);margin-bottom:10px;">Ô bên dưới điền <b>số LẦN</b> bạn dự định làm (không phải số lượt) — hệ thống tự nhân theo trọng số để ra tổng lượt cần, rồi báo ngay nếu vượt quá số lượt bạn còn. "Thực tế" hiện cả số lần đã thực sự làm và số lượt AI thật đã tiêu cho đúng nhóm đó${remainingInfo().isTrial?' (tính trọn đời dùng thử)':` (tính trong chu kỳ ${currentCycleRangeLabel(paidCycleAnchor(ctx.profile))})`}, để tự đối chiếu với kế hoạch.</div>
+        <ul class="tk-check">
+          <li>Điền <b>số LẦN</b> bạn định làm <small>(không phải số lượt)</small></li>
+          <li>Hệ thống tự ra <b>tổng lượt cần</b>, báo nếu vượt số còn</li>
+          <li>"Thực tế" = số lần và lượt đã dùng ${remainingInfo().isTrial?'<small>(trọn đời dùng thử)</small>':`<small>(chu kỳ ${currentCycleRangeLabel(paidCycleAnchor(ctx.profile))})</small>`}</li>
+        </ul>
         ${GOAL_ITEMS.map(g=>`
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;flex-wrap:wrap;">
             <span style="font-size:15px;">${esc(g.label)} <span style="color:var(--ink-soft);font-size:13.5px;">(${g.weight} lượt/lần)</span></span>

@@ -1255,3 +1255,11 @@ html body #main-content .tk-card div[style*="72px"]{ width:84px!important; heigh
 html body #main-content .tk-ref b, html body #main-content .tk-ref strong{ color:#F6D77C!important; }
 html body #main-content .tk-ref .tk-stat b{ color:#F6D77C!important; }
 html body #main-content .tk-ref .btn{ margin-top:2px; }
+/* Danh sách tick thay đoạn chữ dài (Tài khoản) */
+html body #main-content .tk-check{ list-style:none; margin:0 0 16px; padding:0; display:grid; gap:10px; }
+html body #main-content .tk-check li{ position:relative; padding:12px 14px 12px 46px; border-radius:16px; background:#F6EBD2; color:#1B1511; font-size:15.5px; line-height:1.45; }
+html body #main-content .tk-check li::before{ content:"✓"; position:absolute; left:12px; top:50%; transform:translateY(-50%); width:24px; height:24px; border-radius:50%; background:#1B1511; color:#F6D77C; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; }
+html body #main-content .tk-check small{ display:block; margin-top:2px; font-size:13px; color:#7A5A2B; }
+html body #main-content .tk-ref .tk-check li{ background:rgba(255,255,255,.08); color:#F3E6C9; }
+html body #main-content .tk-ref .tk-check li::before{ background:#F6D77C; color:#1B1511; }
+html body #main-content .tk-ref .tk-check small{ color:#D9C8A6; }
