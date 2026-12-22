@@ -370,3 +370,5 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
 .kh-read{ flex:1; text-align:center; font-weight:800; font-size:14.5px; color:#C2410C; background:#FFF1E6; border-radius:12px; padding:11px 8px; cursor:pointer; }
 .kh-foot .kh-opts-btn{ flex:1; margin:0; }
 .kh-opts-btn{ border-style:solid; }
+
+.kh-foot .kh-primary{ margin:0; }

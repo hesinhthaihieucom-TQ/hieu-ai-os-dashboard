@@ -475,7 +475,9 @@ function render(container, ctx){
         <label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-personal="${h.id}" ${state.selectedPersonal.has(h.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(khClean(h.hook_text))}</h3></span></label>
         <div class="kh-chips">${khChip(esc(categoryLabel(h.category)),'src')}${h.is_viral?khChip('VIRAL','hot'):''}${vv?khChip(vv):''}${sh}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${h.note?`<div class="kh-body expanded" style="color:var(--ink-soft);font-size:14.5px!important;">${esc(h.note)}</div>`:''}
-        ${khoToiOptionsPanelHtml(h)}
+        ${(()=>{ const k='personal:'+h.id, isOpen=state.expandedOptionsIds.has(h.id);
+          return `<div class="kh-foot"><span class="kh-primary" data-write-toggle="${k}">${state.writeFor===k?'✕ Đóng':'✍️ Viết bài'}</span><span class="kh-opts-btn" data-toggle-options="${h.id}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span></div>`
+            + (state.writeFor===k ? writePanelHtml() : '') + (isOpen ? `<div class="kh-opts">${khoToiOptionsBodyHtml(h)}</div>` : ''); })()}
       </div>`;
     });
   }
@@ -503,7 +505,6 @@ function render(container, ctx){
           <span class="btn-ghost btn btn-sm" ${state.promotingId===h.id?'disabled':''} data-promote-schedule="${h.id}">${state.promotingId===h.id?'Đang xử lý…':'→ Thêm vào lịch luôn'}</span>
         </div>
         ${state.promoteErrorFor===h.id?`<div class="error-box">${esc(state.promoteError)}</div>`:''}
-        ${writeActionHtml('personal:'+h.id)}
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--line);">
           ${h.share_status==='pending'?'<span style="font-size:13.5px;color:var(--gold);">Đang chờ admin duyệt lên Kho chung</span>'
             :h.share_status==='approved'?'<span style="font-size:13.5px;color:var(--accent);">Đã lên Kho chung ✓</span>'
@@ -547,15 +548,14 @@ function render(container, ctx){
   // admin (xoá + đổi trục) vào 1 nút "⋯" duy nhất, mở ra mới thấy, đỡ chiếm chỗ trên mỗi thẻ khi
   // phần lớn người dùng (không phải admin) không thấy gì cả. Item có thể từ 2 bảng gốc khác nhau
   // (combinedShared() gộp hooks_bank_shared + content_bank_shared) — dispatch đúng bảng theo _src.
-  function adminMenuHtml(h){
-    if(!isAdmin) return '';
+  function adminMenuParts(h){
+    if(!isAdmin) return { btn:'', body:'' };
     const key = h._src+':'+h.id;
     const isOpen = state.adminMenuFor === key;
     const currentPillar = (h.tags && h.tags[0]) || '';
-    return `
-      <div>
-        <span class="kh-opts-btn" data-admin-menu-toggle="${key}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>
-        ${isOpen ? `
+    return {
+      btn: `<span class="kh-opts-btn" data-admin-menu-toggle="${key}">⚙️ Tuỳ chọn ${isOpen?'▴':'▾'}</span>`,
+      body: `${isOpen ? `
           <div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px;background:var(--panel);">
             <div>
               <label style="display:block;font-size:12.5px;color:var(--ink-soft);margin-bottom:4px;">Đổi trục nội dung (khi thấy phân loại chưa chuẩn)</label>
@@ -566,10 +566,10 @@ function render(container, ctx){
             </div>
             <span style="color:var(--danger);cursor:pointer;font-size:14px;" data-admin-del="${key}">Xoá khỏi Kho chung</span>
           </div>
-        ` : ''}
-      </div>
-    `;
+        ` : ''}`
+    };
   }
+  function adminMenuHtml(h){ const q = adminMenuParts(h); return q.btn ? `<div>${q.btn}${q.body}</div>` : ''; }
 
   function khoChungTab(){
     const all = combinedShared();
@@ -590,8 +590,9 @@ function render(container, ctx){
         <div class="kh-card-head"><h3>${esc(khClean(h.hook_text))}</h3></div>
         <div class="kh-chips">${khChip(h._src==='content' ? 'Từ Kho Content' : esc(categoryLabel(h.category)),'src')}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${h.note?`<div class="kh-body expanded" style="color:var(--ink-soft);font-size:14.5px!important;">${esc(h.note)}</div>`:''}
-        ${writeActionHtml(h._src+':'+h.id)}
-        ${isAdmin ? `<div class="kh-opts">${adminMenuHtml(h)}</div>` : ''}
+        ${(()=>{ const k=h._src+':'+h.id, q=adminMenuParts(h);
+          return `<div class="kh-foot"><span class="kh-primary" data-write-toggle="${k}">${state.writeFor===k?'✕ Đóng':'✍️ Viết bài'}</span>${q.btn}</div>`
+            + (state.writeFor===k ? writePanelHtml() : '') + (q.body ? `<div class="kh-opts">${q.body}</div>` : ''); })()}
       </div>`;
     });
   }
