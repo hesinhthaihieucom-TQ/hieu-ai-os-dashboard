@@ -9,6 +9,8 @@
     { ic:'🚀', nhom:'Bắt đầu', key:'bat-dau',    ten:'Bắt đầu', tinh:true },
     // Quỳnh 22/12: học viên "chưa biết lúc nào nên làm gì", chưa biết cài trả lời bình luận tự động: một tab riêng chỉ để chỉ cách dùng.
     { ic:'🗓️', nhom:'Bắt đầu', key:'cach-dung',  ten:'Dùng mỗi ngày', tinh:true },
+    // Quỳnh 22/12: dạy học viên tự huấn luyện Claude (giọng viết, tìm video mẫu...), để không chỉ phụ thuộc vào bộ kit
+    { ic:'🎓', nhom:'Bắt đầu', key:'huan-luyen', ten:'Tự huấn luyện Claude', tinh:true },
     { ic:'🧰', nhom:'Bắt đầu', key:'cong-cu',    ten:'Bộ công cụ', tinh:true },
     { ic:'👤', nhom:'Mỗi tháng và khi cần', key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
     { ic:'🔗', nhom:'Mỗi tháng và khi cần', key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
@@ -22,7 +24,7 @@
     // Lịch KHÔNG phải làm 1 lần (Quỳnh 04/12): lệnh 2 lập lịch lần đầu, rồi mỗi tuần lệnh 6 làm lịch tuần sau, chạy mãi không giới hạn tuần
   ];
   // Mỗi mục dùng để làm gì, 1 dòng ngắn dưới tên mục trong menu (Quỳnh 04/12: học viên không phân biệt được các mục)
-  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cach-dung':'Lúc nào làm gì, cài tự động', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Mỗi tuần đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
+  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cach-dung':'Lúc nào làm gì, cài tự động', 'huan-luyen':'Câu mẫu để dạy Claude', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Mỗi tuần đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 
@@ -1356,6 +1358,52 @@
     root.appendChild(el('p','kvmo','Vẫn kẹt thì chụp màn hình gửi <a href="'+esc(z)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a>.'));
   }
 
+  // Tự huấn luyện Claude (Quỳnh 22/12): câu mẫu theo từng việc, chép rồi sửa chỗ [ngoặc vuông]. Tên file khớp bộ kit:
+  // giong-cua-toi.md, kho-chuyen-that.md, kho-viral.md, ho-so-kenh.md, cong-cu/chep_reel.py --loi. Quy tắc học viên tự dạy ghi vào
+  // giong-cua-toi.md, KHÔNG ghi quy-tac-rieng.md: file đó bộ kit chép đè bằng phần chị Quỳnh sửa hộ trên trang.
+  function renderHuanLuyen(root){
+    root.appendChild(el('p','kvsub','Bộ kit làm sẵn phần lớn việc. Nhưng nói đúng cách thì bạn tự dạy được Claude làm thêm: viết đúng giọng mình, tìm video mẫu, học từ một kênh bất kỳ. Chép câu mẫu, sửa chỗ trong <b>[ngoặc vuông]</b>, dán vào Claude (mở đúng thư mục bộ kit).'));
+    var nt=el('div','kvcard kvhl-nt'); nt.style.cssText='padding:14px 16px;margin:0 0 12px';
+    nt.innerHTML='<h3 style="margin:0 0 6px">💡 4 cách nói để Claude hiểu đúng ý</h3><ol style="margin:0;padding-left:22px;font-size:15.5px;line-height:1.65">'+
+      '<li><b>Nói rõ một việc, kèm ví dụ.</b> "Viết hay hơn" thì Claude không biết hay là sao. Dán một bài bạn thích và nói "viết giống bài này".</li>'+
+      '<li><b>Chê đúng một chỗ mỗi lần.</b> "Mở bài chán quá, cho mình 5 câu mở khác" dễ sửa hơn "bài dở".</li>'+
+      '<li><b>Bảo Claude ghi lại.</b> Thêm câu "Ghi điều này vào [tên file] để lần sau nhớ". Không ghi thì sang cuộc trò chuyện mới Claude quên.</li>'+
+      '<li><b>Cho Claude hỏi lại.</b> Thêm "Thiếu thông tin thì hỏi mình tối đa 3 câu, đừng bịa". Claude sẽ hỏi thay vì đoán.</li></ol>';
+    root.appendChild(nt);
+    var G=[
+      ['🗣️','Dạy Claude viết đúng giọng bạn',[
+        ['Học giọng từ bài cũ','Đây là 3 bài mình tự viết mà mình thích nhất: [dán 3 bài]. Đọc kỹ và tìm ra giọng của mình: cách xưng hô, độ dài câu, từ hay dùng, cách mở bài, cách kết. Ghi vào giong-cua-toi.md. Rồi viết thử 1 đoạn ngắn theo giọng đó để mình xem đúng chưa.'],
+        ['Thêm chuyện thật','Mình kể bạn nghe một chuyện thật: [kể chuyện, càng nhiều chi tiết càng tốt: ở đâu, ai nói câu gì, con số cụ thể]. Ghi vào kho-chuyen-that.md, đặt tên ngắn cho chuyện này, để sau viết bài thì dùng.'],
+        ['Cấm từ mình không bao giờ nói','Từ giờ không bao giờ dùng các từ và kiểu câu này khi viết cho mình: [ví dụ: "Bạn có biết", "hành trình", "chữa lành", câu hỏi tu từ đầu bài]. Ghi vào giong-cua-toi.md mục "Không bao giờ dùng".'],
+        ['Kiểm bài có đúng giọng không','Đọc bài này: [dán bài]. So với giong-cua-toi.md, chỉ ra 3 chỗ chưa giống giọng mình và sửa lại 3 chỗ đó. Không viết lại cả bài.']]],
+      ['🔎','Dạy Claude tìm video và bài mẫu viral',[
+        ['Tìm Reel viral cùng chủ đề','Dùng Chrome, tìm trên Facebook các Reel về [chủ đề, ví dụ: tiền bạc trong gia đình có con nhỏ] có từ 100 nghìn lượt xem trở lên, đăng trong 3 tháng gần đây, của kênh cá nhân người Việt. Lấy 10 Reel, ghi link, lượt xem, câu mở đầu vào kho-viral.md. Chỉ đọc, không bấm thích hay bình luận.'],
+        ['Lấy video hay nhất của một kênh','Mở tab Reels của kênh này: [dán link kênh]. Cuộn lấy 30 Reel, xếp theo lượt xem, cho mình 5 Reel nhiều lượt xem nhất kèm link và lượt xem. Ghi vào kho-viral.md.'],
+        ['Chép lời một Reel','Chép lời Reel này bằng công cụ trên máy: [dán link Reel]. Chạy python3 cong-cu/chep_reel.py [link] thu-reel --loi, rồi đưa mình lời nói đầy đủ, chia theo từng đoạn.'],
+        ['Tìm kênh nên học','Tìm cho mình 5 kênh Facebook cá nhân người Việt cùng chủ đề [chủ đề], mỗi kênh có nhiều Reel từ 50 nghìn lượt xem trở lên, cùng giai đoạn với kênh mình (không lấy người nổi tiếng). Mỗi kênh ghi: tên, link, số theo dõi, họ hay làm dạng bài gì. Thêm vào bảng kênh viral trong ho-so-kenh.md.']]],
+      ['🧩','Học công thức từ một bài hay kênh bất kỳ',[
+        ['Mổ xẻ một bài viral','Mổ xẻ bài này: [dán link hoặc nội dung]. Chỉ ra: câu mở giữ người xem thế nào, bài chia mấy đoạn, mỗi đoạn làm gì, câu kết và lời kêu gọi ra sao, vì sao nhiều người chia sẻ. Viết thành một khuôn mình dùng lại được.'],
+        ['Viết bài theo khuôn bài mẫu','Viết cho mình một bài theo đúng khuôn của bài mẫu này: [dán bài mẫu]. Giữ nhịp, độ dài và cách chuyển ý, nhưng nội dung là chuyện thật của mình trong kho-chuyen-that.md, đúng giọng trong giong-cua-toi.md. Viết 3 bản khác nhau.'],
+        ['Học cả một kênh','Học cách làm content của kênh này: [dán link kênh]. Xem 20 bài nhiều tương tác nhất: họ làm dạng bài gì (Reel, ảnh, chữ), mở bài kiểu gì, đăng giờ nào, bao nhiêu bài một ngày. Tóm lại thành 5 điều mình nên học theo.']]],
+      ['🎬','Nhờ Claude chuẩn bị quay và làm ảnh',[
+        ['Kịch bản quay Reel','Biến bài này thành kịch bản Reel 60 giây: [dán bài]. Chia từng cảnh: lời nói, chữ hiện trên màn hình, mình làm gì trước máy. 3 giây đầu phải giữ được người xem.'],
+        ['Câu lệnh tạo ảnh','Viết cho mình câu lệnh để dán vào ChatGPT tạo ảnh cho bài này: [dán bài]. Ảnh dọc 4:5, có chỗ trống phía trên để ghi tiêu đề, phong cách [ví dụ: ấm áp, đời thường, ánh sáng tự nhiên].'],
+        ['Chữ trên ảnh','Bài này cần làm ảnh có chữ: [dán bài]. Cho mình 5 câu tiêu đề ngắn, mỗi câu dưới 10 chữ, để ghi to trên ảnh.']]],
+      ['🧠','Dạy Claude nhớ lâu, áp dụng mọi lần',[
+        ['Nhớ một quy tắc riêng','Từ giờ nhớ quy tắc này của mình: [ví dụ: bài nào cũng kết bằng câu hỏi về chuyện của người đọc]. Ghi vào giong-cua-toi.md mục "Quy tắc riêng của mình" và áp dụng cho mọi bài từ nay.'],
+        ['Xem Claude đang nhớ gì','Đọc giong-cua-toi.md, kho-chuyen-that.md và quy-tac-rieng.md (nếu có), tóm tắt cho mình Claude đang nhớ những gì về giọng viết và quy tắc của mình. Chỗ nào cũ hay sai thì hỏi mình để sửa.'],
+        ['Bỏ một điều đã dạy sai','Điều này mình dạy sai, bỏ đi: [điều cần bỏ]. Xoá khỏi giong-cua-toi.md và nói mình biết đã xoá ở đâu.']]]];
+    G.forEach(function(g,gi){
+      var d=el('details','kvcard kvhl-g'); d.style.cssText='padding:12px 16px;margin:0 0 12px'; if(gi===0) d.open=true;
+      d.appendChild(el('summary','','<span style="font-weight:800;font-size:17px;cursor:pointer">'+g[0]+' '+esc(g[1])+'</span> <span class="kvmo">('+g[2].length+' câu)</span>'));
+      g[2].forEach(function(x){ var r=el('div'); r.style.cssText='border-top:1px solid var(--line);padding:10px 0';
+        r.appendChild(el('b','',esc(x[0]))); var t=el('div','lkx',esc(x[1])); t.style.cssText='display:block;margin:6px 0;font-size:15px';
+        var b=el('button','hnbtn','📋 Chép câu này'); b.type='button'; b.onclick=function(){ copyBtn(b,x[1],t); }; r.appendChild(t); r.appendChild(b); d.appendChild(r); });
+      root.appendChild(d); });
+    var sb=hopHuanLuyen(); sb.classList.add('kvcard'); sb.style.cssText='padding:12px 16px;margin:0 0 12px'; root.appendChild(sb);
+    root.appendChild(el('p','kvmo','Câu mẫu nào dùng hay, bạn sửa lại theo ý mình và lưu vào ghi chú điện thoại để dùng nhiều lần.'));
+  }
+
   // Bộ công cụ xây kênh (Quỳnh 04/12): đúng mục "Tài liệu và công cụ" của lộ trình 1:1 chị Hạnh, bản dùng chung cho mọi học viên
   // (API lo-trinh-content gửi kèm congcu). Mỗi mục thu gọn, bấm mới mở, cho trang khỏi dài.
   function renderCongCu(root){
@@ -1393,7 +1441,7 @@
     nhom('🎒 Đồ nghề tối thiểu','Đèn, giá đỡ, mic, ứng dụng miễn phí. Có rồi thì bỏ qua', '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left">Món</th><th style="text-align:left">Giá</th><th style="text-align:left">Dùng để</th></tr>'+(C.do_nghe||[]).map(function(g){ return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0"><b>'+esc(g.n)+'</b>'+(g.must?' <span class="kvb warn">nên có</span>':'')+'</td><td style="padding:6px 8px">'+esc(g.p)+'</td><td style="padding:6px 0">'+esc(g.note||'')+(g.u?'<br><a href="'+esc(safeUrl(g.u))+'" target="_blank" rel="noopener sponsored">Mua ở Shopee ↗</a>':'')+'</td></tr>'; }).join('')+'</table></div><p class="kvmo">Link Shopee là link giới thiệu của Quỳnh: mua qua link Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>');
     nhom('📚 Học thêm (link)','Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva…', (C.hoc||[]).map(function(l){ return '<div style="border-top:1px solid var(--line);padding:8px 0"><a href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800">'+esc(l.n)+' ↗</a><div class="kvmo" style="margin:2px 0 0">'+esc(l.d||'')+'</div></div>'; }).join(''));
   }
-  var RENDER = { 'bat-dau':renderBatDau, 'cach-dung':renderCachDung, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ var ch=0; renderBang(r,D,{hoSo:1,chen:function(x){ ch=1; winCards(x); }}); if(!ch) winCards(r); deckify(r,'ho-so'); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':function(r,D){ renderHomNay(r,D); if(!CTX.demo) r.appendChild(hopHuanLuyen()); }, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':function(r,D){ renderBang(r,D); deckify(r,'tuan'); } };
+  var RENDER = { 'bat-dau':renderBatDau, 'cach-dung':renderCachDung, 'huan-luyen':renderHuanLuyen, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ var ch=0; renderBang(r,D,{hoSo:1,chen:function(x){ ch=1; winCards(x); }}); if(!ch) winCards(r); deckify(r,'ho-so'); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':function(r,D){ renderHomNay(r,D); if(!CTX.demo) r.appendChild(hopHuanLuyen()); }, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':function(r,D){ renderBang(r,D); deckify(r,'tuan'); } };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
@@ -1404,6 +1452,7 @@
       if(a.charAt(0)==='~'){ var pr=a.slice(1).split('|'), re=new RegExp(pr[1],'i'); list=[].slice.call(document.querySelectorAll('#kit '+pr[0])).filter(function(e){ return re.test(e.textContent); }); } else list=document.querySelectorAll('#kit '+a); for(var j=0;j<list.length;j++){ var r=list[j].getBoundingClientRect(); if(r.width>0&&r.height>0) return list[j]; } } return null; }
   var TOURS={
     'cach-dung':[['.kvcd-ngay','Một ngày dùng bộ kit','Đọc từ trên xuống: việc nào bạn tự làm, việc nào Claude tự chạy, làm lúc mấy giờ.'],['.kvcd-bl','Trả lời bình luận tự động','Cài một lần theo 4 bước này là Claude tự trả lời khách mỗi giờ.'],['.kvcd-hong','Tự động không chạy?','Kiểm 4 điều này trước khi nhắn hỏi.']],
+    'huan-luyen':[['.kvhl-nt','4 cách nói để Claude hiểu','Đọc 4 điều này trước, rồi mới chép câu mẫu bên dưới.'],['.kvhl-g','Câu mẫu theo từng việc','Bấm mở một nhóm, bấm chép câu, sửa chỗ trong ngoặc vuông rồi dán vào Claude.']],
     'bat-dau':[['.kvbd','Các bước làm lần đầu','Làm lần lượt từ trên xuống: tải bộ kit, cài, rồi chạy lệnh đầu tiên.'],['.kvbdcau .hnbtn','Bấm để chép','Bấm nút này, rồi mở Claude và dán vào. Claude sẽ tự cài giúp bạn.'],['.kvbdt','Làm xong thì tick','Xong bước nào, bấm vòng tròn số để tick. Trang nhớ giúp bạn.'],['~summary|kiểm 5 điều','Kiểm trước khi cài','Thiếu một trong 5 điều này thì Claude chạy chậm hoặc ra kết quả kém.'],['~h3|Dùng mỗi ngày','Cài xong thì sang đây','Tab Dùng mỗi ngày chỉ rõ lệnh nào gõ trước, mỗi sáng làm gì.'],['.kvbar','.kvside','Đổi sang mục khác','Dùng thanh này để vào Lịch, Hôm nay, Đăng, Bình luận. Mục nào cũng có nút "Hướng dẫn".']],
     'ho-so':[['.kvdn','.kvside','Các mục của hồ sơ','Bấm tên mục để chuyển. Trên điện thoại cũng có thể vuốt ngang.'],['~h2|một nhìn','Số của kênh bạn','Các ô to này là số hiện tại của kênh: người theo dõi, lượt xem bài bình thường, giờ đăng tốt nhất.'],['~h2|ngách','Ngách của bạn','Đây là chủ đề kênh bạn nên làm. Mọi bài sau này đi theo ngách này.'],['~h2|bio','Câu bio','Chọn 1 câu, chép rồi dán vào phần giới thiệu trang Facebook của bạn.'],['.kvkf','Học từ kênh viral','Bấm Theo dõi để mở kênh viral cùng ngách, xem họ làm gì rồi học theo.'],['~h2|việc còn lại','Việc còn lại','Những việc bạn chưa làm, làm dần từng cái.'],['.kvdnx','Sang mục kế tiếp','Xem xong một mục thì bấm Tiếp.']],
     'lich':[['.kvgvl','Giờ vàng','Đăng đúng các giờ này thì bài được nhiều người xem hơn. Mỗi tuần chỉnh lại theo số liệu thật của bạn.'],['.kvpr','Bạn đang ở tuần mấy','Thanh này cho biết bạn đang ở tuần nào trong 13 tuần và chặng nào.'],['.kvsobai','.kvmix','Số bài mỗi ngày','Chọn số bài vừa sức bạn làm đều mỗi ngày. Lịch tự thêm hoặc bớt khung giờ.'],['.kvdchips','.kvgrid','Chọn ngày','Bấm ngày để xem các bài cần đăng ngày đó, xếp theo giờ.'],['.kvday .kvcell[data-r]','.kvgrid .kvcell[data-r]','Mỗi thẻ là một bài','Bấm thẻ để xem câu mở, bố cục và 5 bản viết sẵn. Ưng bản nào bấm "Chọn bài này".'],['.kvmix','Tỷ lệ loại bài','Thanh màu này cho biết tuần này đăng bao nhiêu phần bài kiến thức, chuyện, bình luận, bán hàng.']],
@@ -1476,7 +1525,7 @@
       if(bt) bt.onclick=function(){ on=!on; try{ localStorage.setItem('kv-dark',on?'1':'0'); }catch(e){} ap(on); }; })();
     var head=el('div','kvh','<h1>Xây Kênh Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
-    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cach-dung','cong-cu'].indexOf(t.key)<0; });
+    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cach-dung','huan-luyen','cong-cu'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     // Nút nổi luôn thấy khi cuộn (Quỳnh 04/12: trang xem thử phải có đường về ladipage để khách mua), trên điện thoại nằm trên thanh tab dưới
     if(CTX.demo&&!document.getElementById('kvbuy')){ var by=el('a','kvbuy','Xem giá & đăng ký ›'); by.id='kvbuy'; by.href='https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/'; by.target='_top'; document.body.appendChild(by); }
