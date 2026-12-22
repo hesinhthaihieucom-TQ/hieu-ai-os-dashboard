@@ -865,3 +865,13 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 #main-content[data-route] > div > .page-head:first-child:not(.hero-home):not(.ta-head) h1 em{ font-style:italic; font-weight:700; color:#FFC100; }
 #main-content[data-route] > .page-head:not(.hero-home):not(.ta-head) p,
 #main-content[data-route] > div > .page-head:first-child:not(.hero-home):not(.ta-head) p{ color:rgba(255,244,226,.78); font-size:15.5px; margin-top:12px; }
+
+/* Định Vị: thẻ từng mục bớt nhàm — vạch màu bên trái đổi theo mục, tiêu đề serif chữ thường, nút Sửa dạng viên thuốc (Quỳnh 22/12) */
+#main-content[data-route="dinh-vi"] .section{ border-left:5px solid var(--c,#F97316)!important; padding-left:16px; }
+#main-content[data-route="dinh-vi"] .section:nth-of-type(4n+1){ --c:#F97316; }
+#main-content[data-route="dinh-vi"] .section:nth-of-type(4n+2){ --c:#16A34A; }
+#main-content[data-route="dinh-vi"] .section:nth-of-type(4n+3){ --c:#E2A93B; }
+#main-content[data-route="dinh-vi"] .section:nth-of-type(4n+4){ --c:#6D5BD0; }
+#main-content[data-route="dinh-vi"] .section > div:first-child h3{ font-family:'Playfair Display',serif!important; font-size:20px!important; font-weight:800!important; letter-spacing:0!important; text-transform:none!important; color:var(--ink)!important; display:flex; align-items:center; }
+#main-content[data-route="dinh-vi"] .section .sec-ic{ width:36px; height:36px; font-size:18px; background:color-mix(in srgb, var(--c,#F97316) 16%, #fff); }
+#main-content[data-route="dinh-vi"] .section [data-edit-section]{ background:#FBF6EE; border:1.5px solid #E7D9C6; border-radius:999px; padding:6px 12px; color:#6B5B4B!important; font-weight:700; }

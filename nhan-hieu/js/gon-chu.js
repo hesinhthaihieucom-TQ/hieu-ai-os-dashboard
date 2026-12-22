@@ -57,6 +57,8 @@
       if(el.closest('.error-box')) return;
       // Kho Content/Kho Hook đã tự gập (hộp ℹ️ + "Đọc full" mở trang riêng) — thêm "Đọc thêm" nữa là thừa (Quỳnh 22/12).
       if(el.closest('.kh-hint, .kh-card, .kh-reader')) return;
+      // Khối đã có nút "Đọc thêm" riêng của module (data-toggle-full, vd Định Vị) — không gắn thêm nút thứ 2 (Quỳnh 22/12: "bị dư chữ đọc thêm").
+      if(el.querySelector('[data-toggle-full]') || (el.parentElement && el.parentElement.querySelector(':scope > [data-toggle-full]'))) return;
       if(el.querySelector('input,textarea,select,button')) return;
       if((el.textContent||'').trim().length < MIN_CHARS) return;
       el.dataset.gon = '1';
