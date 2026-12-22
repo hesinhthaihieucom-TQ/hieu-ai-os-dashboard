@@ -705,8 +705,8 @@ function render(container, ctx){
           const dateStr = isoDate(d);
           const thu = (d.getDay()+6)%7; // 0=Mon..6=Sun, matches AI schema
           const isPast = dateStr < todayStr;
-          return `<div class="week-col">
-            <div class="day">${DAY_NAMES[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}</div>
+          return `<div class="week-col ${dateStr===todayStr?'is-today':''} ${isPast?'is-past':''}">
+            <div class="day"><span class="dw">${DAY_NAMES[d.getDay()]}</span><span class="dn">${d.getDate()}</span><span class="dm">/${d.getMonth()+1}</span>${dateStr===todayStr?'<span class="dt">HÔM NAY</span>':''}</div>
             ${SLOTS.map(s=>{
               const e = entryFor(dateStr, s.key);
               const suggestion = (!e && state.channel==='ca_nhan') ? suggestionFor(thu, s.key) : null;
