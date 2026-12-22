@@ -484,3 +484,30 @@ function pageIconHtml(key, size){
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:${svgPx}px;height:${svgPx}px;">${path}</svg>
   </div>`;
 }
+
+
+// Ảnh chụp kênh DÙNG CHUNG giữa Định Vị và Sửa Kênh (chị Quỳnh 22/12: tải 1 lần, 2 chỗ cùng dùng) — lưu trong
+// module_drafts với key riêng 'kenh-anh', không cần bảng mới. data: { anh_dai_dien, anh_bia, profile_day_du:[..], bai_ghim, bio, platform }.
+const KENH_ANH_KEY = 'kenh-anh';
+async function loadKenhAnh(ctx){
+  try{ const d = await loadModuleDraft(ctx, KENH_ANH_KEY); return d && typeof d==='object' ? d : {}; }catch(e){ return {}; }
+}
+function saveKenhAnh(ctx, data){ return saveModuleDraft(ctx, KENH_ANH_KEY, data); }
+// Nén ảnh về JPEG ≤1000px ngang — y hệt cách Sửa Kênh vẫn làm, để payload gửi AI không quá nặng.
+function kenhAnhCompress(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const scale = Math.min(1, 1000 / img.width);
+        const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        c.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = reject; img.src = reader.result;
+    };
+    reader.onerror = reject; reader.readAsDataURL(file);
+  });
+}

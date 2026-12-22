@@ -116,7 +116,7 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const { luot, answers, luot1 } = req.body || {};
+  const { luot, answers, luot1, channel_images } = req.body || {};
 
   // Lượt 1 + Lượt 2 tính GỘP CHUNG thành 1 lượt dùng — Lượt 2 chạy ngầm ngay sau Lượt 1, cùng 1
   // hành động "làm Định Vị" trong mắt người dùng, không phải 2 việc tách rời. Chỉ trừ/hoàn lượt ở
@@ -145,7 +145,25 @@ module.exports = async (req, res) => {
       return;
     }
 
-    const userContent = `${buildUserBlock(answers)}\n\nHãy xuất Định Vị Cốt Lõi (Lượt 1) dựa trên dữ liệu trên.`;
+    let userContent = `${buildUserBlock(answers)}\n\nHãy xuất Định Vị Cốt Lõi (Lượt 1) dựa trên dữ liệu trên.`;
+    // Ảnh chụp kênh thật (không bắt buộc, dùng chung với Sửa Kênh): đọc kênh hiện tại để định vị bám đúng thực tế, tối đa 5 ảnh.
+    const imgFields = [['anh_dai_dien','Ảnh đại diện'],['anh_bia','Ảnh bìa'],['profile_day_du','Profile đầy đủ'],['bai_ghim','Bài ghim']];
+    const imgBlocks = [];
+    let imgCount = 0;
+    imgFields.forEach(([key, label]) => {
+      const raw = channel_images && channel_images[key];
+      const urls = Array.isArray(raw) ? raw : (raw ? [raw] : []);
+      urls.forEach((dataUrl) => {
+        const m = /^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/.exec(dataUrl || '');
+        if (!m || imgCount >= 5) return;
+        imgCount++;
+        imgBlocks.push({ type: 'text', text: `Ảnh chụp kênh hiện tại — ${label}:` });
+        imgBlocks.push({ type: 'image', source: { type: 'base64', media_type: m[1], data: m[2] } });
+      });
+    });
+    if (imgBlocks.length) {
+      userContent = [{ type: 'text', text: userContent + '\n\nDưới đây là ảnh chụp thật kênh hiện tại của người dùng — dùng để hiểu họ đang thể hiện mình thế nào (tên, ảnh, bio, nội dung đã đăng) và đối chiếu với câu trả lời; không bịa chi tiết không thấy trong ảnh.' }, ...imgBlocks];
+    }
     const result = await callClaude({ apiKey, system: SYSTEM_PROMPT, userContent, tool: TOOL_LUOT1 });
     res.status(200).json({ luot: 1, result });
   } catch (err) {

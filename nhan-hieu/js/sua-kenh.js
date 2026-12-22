@@ -25,7 +25,13 @@ function render(container, ctx){
   // Giữ lại ảnh/câu trả lời đang làm dở (chụp màn hình lại rất mất công nếu bị mất) khi chuyển
   // trang rồi quay lại — chỉ áp dụng lúc CHƯA audit xong (đã xong thì channel_audits là nguồn thật).
   const DRAFT_KEY = 'sua-kenh-wizard';
-  function persistDraft(){ saveModuleDraft(ctx, DRAFT_KEY, { qIndex: state.qIndex, answers: state.answers, quickContext: state.quickContext }); }
+  function persistDraft(){
+    saveModuleDraft(ctx, DRAFT_KEY, { qIndex: state.qIndex, answers: state.answers, quickContext: state.quickContext });
+    // Ảnh/bio cũng ghi vào kho dùng chung với Định Vị (cùng 1 bộ ảnh kênh, tải ở đâu cũng được).
+    const a = state.answers; const shared = {};
+    ['anh_dai_dien','anh_bia','profile_day_du','bai_ghim','bio'].forEach(k=>{ if(a[k] && (!Array.isArray(a[k]) || a[k].length)) shared[k] = a[k]; });
+    if(Object.keys(shared).length) loadKenhAnh(ctx).then(old=>saveKenhAnh(ctx, { ...old, ...shared })).catch(()=>{});
+  }
 
   function draw(){ container.innerHTML = html(); bind(); }
 
@@ -44,6 +50,12 @@ function render(container, ctx){
         state.qIndex = Math.min(draft.qIndex||0, STEPS.length-1);
         state.quickContext = draft.quickContext || '';
       }
+      // Ảnh đã tải ở Định Vị (hoặc lần Sửa Kênh trước) → điền sẵn, khỏi tải lại; chỉ lấp chỗ còn trống.
+      const shared = await loadKenhAnh(ctx);
+      ['anh_dai_dien','anh_bia','profile_day_du','bai_ghim','bio'].forEach(k=>{
+        const cur = state.answers[k]; const empty = !cur || (Array.isArray(cur) && !cur.length);
+        if(empty && shared[k]) state.answers[k] = shared[k];
+      });
     }
     draw();
   }

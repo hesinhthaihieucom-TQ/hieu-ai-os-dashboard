@@ -182,6 +182,7 @@ function render(container, ctx){
 
   async function boot(){
     draw();
+    loadKenhAnh(ctx).then(d=>{ state.kenhAnh = { anh_dai_dien:d.anh_dai_dien||null, anh_bia:d.anh_bia||null, profile_day_du:Array.isArray(d.profile_day_du)?d.profile_day_du:[], bai_ghim:d.bai_ghim||null }; state.kenhAnhRaw = d; if(state.screen==='intro') draw(); });
     try {
       state.channelHandle = (ctx.profile && ctx.profile.channel_handle) || '';
       await Promise.all([loadAssets(), loadBrands(), loadKitHoSo()]);
@@ -287,6 +288,29 @@ function render(container, ctx){
     stopHeavyProgress = ()=>{ stopRing(); releaseWakeLock(); stopHeavyProgress = null; };
   }
 
+  // Ảnh chụp kênh (không bắt buộc) — dùng chung với Sửa Kênh, tải 1 lần ở đây thì bên Sửa Kênh tự có sẵn.
+  const KA_SLOTS = [
+    { key:'anh_dai_dien', label:'Ảnh đại diện', ic:'🙂' }, { key:'anh_bia', label:'Ảnh bìa', ic:'🖼️' },
+    { key:'profile_day_du', label:'Phần giới thiệu / profile (tối đa 2 ảnh)', ic:'🪪', multi:true }, { key:'bai_ghim', label:'Bài ghim', ic:'📌' },
+  ];
+  function kenhAnhCardHtml(){
+    const ka = state.kenhAnh || {};
+    const slot = sl => {
+      const v = ka[sl.key]; const arr = sl.multi ? (Array.isArray(v)?v:[]) : (v?[v]:[]);
+      const full = sl.multi ? arr.length>=2 : arr.length>=1;
+      return `<div class="ka-slot"><div class="ka-t"><span>${sl.ic}</span>${esc(sl.label)}</div>
+        <div class="ka-th">${arr.map((u,i)=>`<span class="ka-img"><img src="${u}" alt=""><b data-ka-del="${sl.key}:${i}">✕</b></span>`).join('')}
+        ${full?'':`<label class="ka-add">＋ Tải ảnh<input type="file" accept="image/*" data-ka-up="${sl.key}" hidden></label>`}</div></div>`;
+    };
+    const n = KA_SLOTS.reduce((a,sl)=>{ const v=ka[sl.key]; return a + (Array.isArray(v)?v.length:(v?1:0)); },0);
+    return `<details class="ka-card"${n?' open':''}><summary>📸 Ảnh chụp kênh của bạn <small>(không bắt buộc${n?` · đã có ${n} ảnh`:''})</small></summary>
+      <div class="ka-note">AI đọc ảnh kênh thật để định vị sát thực tế hơn. Ảnh này <b>dùng chung với Sửa Kênh</b> — tải 1 lần, bên Sửa Kênh không phải tải lại.</div>
+      ${KA_SLOTS.map(slot).join('')}</details>`;
+  }
+  async function kenhAnhSave(){
+    state.kenhAnhRaw = { ...(state.kenhAnhRaw||{}), ...state.kenhAnh };
+    try{ await saveKenhAnh(ctx, state.kenhAnhRaw); }catch(e){}
+  }
   function introHtml(){
     const hasSaved = !!state.luot1;
     return `
@@ -314,6 +338,8 @@ function render(container, ctx){
         </div>
         <div style="font-size:14.5px;color:var(--ink-soft);line-height:1.6;">"Nếu tóm gọn, kênh của bạn nên được định vị là <b style="color:var(--ink);">Tài chính gia đình</b>" — và AI sẽ trả về đầy đủ: chân dung khách hàng, nỗi đau 4 tầng, 3-5 việc cần sửa ngay, lộ trình dẫn về dòng tiền... tất cả dựa đúng trên câu trả lời thật của bạn, không áp công thức chung.</div>
       </div>
+
+      ${kenhAnhCardHtml()}
 
       <div class="btn-row" style="align-items:center;margin-top:20px;">
         <button class="btn" data-action="start" ${state.reconstructingAnswers?'disabled':''}>${state.reconstructingAnswers?'Đang khôi phục câu trả lời…':(hasSaved?'Sửa lại câu trả lời':'Bắt đầu')}</button>
@@ -450,14 +476,59 @@ function render(container, ctx){
     const p = SEC_ILLO[key] || '<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>';
     return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   }
-  // Xem nhanh dạng thẻ vuốt ngang (chị Quỳnh 22/12: "đọc chữ chả nhớ, chỉ nhớ hình minh hoạ"): mỗi mục 1 thẻ = hình minh hoạ lớn + 1 câu chốt + vài ý ngắn; muốn đọc đủ bấm xuống phần chi tiết bên dưới.
-  const DECK_KEYS = ['ket_luan','tong_quan','ho_so','loi_the','hinh_anh','ban_sac','giong_dieu','khong_theo_duoi'];
+  // Xem nhanh dạng thẻ vuốt ngang (chị Quỳnh 22/12: "đọc chữ chả nhớ, chỉ nhớ hình minh hoạ"): MỖI mục của kết quả Định Vị = 1 thẻ (hình minh hoạ + câu chốt + vài ý);
+  // bấm thẻ → mở trang đọc riêng (có ← Quay lại như Kho Content), không bắt kéo xuống rồi kéo lên.
+  Object.assign(SEC_ILLO, {
+    chan_dung:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/>',
+    khao_khat:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    insight:'<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/>',
+    cau_chuyen:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 002 2h13"/><path d="M9 8h6M9 12h6"/>',
+    dau_an:'<path d="M4 8h3l1.5-2.5h7L17 8h3a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13" r="3.5"/>',
+    noi_dau:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/>',
+    truc:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" opacity=".7"/>',
+    dong_tien:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6v1.5M12 16.5V18"/>',
+    lo_trinh:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 000-6h-4a3 3 0 010-6h5.5"/>',
+    can_sua:'<path d="M14.7 6.3a4 4 0 00-5 5L3 18l3 3 6.7-6.7a4 4 0 005-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  });
   const DECK_PAL = {
     ket_luan:['#1B1511','#5B3A12'], tong_quan:['#F97316','#C2410C'], ho_so:['#16A34A','#0F766E'], loi_the:['#7C3AED','#4C1D95'],
     hinh_anh:['#EC4899','#9D174D'], ban_sac:['#E2A93B','#B45309'], giong_dieu:['#0EA5E9','#1D4ED8'], khong_theo_duoi:['#DC2626','#7F1D1D'],
+    chan_dung:['#14B8A6','#0F766E'], khao_khat:['#F59E0B','#B45309'], insight:['#6366F1','#3730A3'], cau_chuyen:['#D946EF','#86198F'],
+    dau_an:['#0891B2','#155E75'], noi_dau:['#E11D48','#881337'], truc:['#1B1511','#5B3A12'], dong_tien:['#16A34A','#14532D'],
+    lo_trinh:['#F97316','#9A3412'], can_sua:['#475569','#1E293B'],
   };
+  // Danh sách mọi thẻ theo đúng thứ tự trang kết quả; mục nào chưa có dữ liệu thì bỏ qua.
+  function deckItems(){
+    const r = state.luot1 || {}, r2 = state.luot2 || {};
+    const items = [];
+    const edit = key => { const f = EDITABLE_SECTIONS[key]; const t = f && f.get(); if(t && String(t).trim()) items.push({ id:key, scene:key, title:f.title, text:String(t) }); };
+    ['ket_luan','tong_quan','ho_so','loi_the','hinh_anh','ban_sac','giong_dieu','khong_theo_duoi'].forEach(edit);
+    const cc = r.cau_chuyen_ca_nhan; if(cc && cc.cau_chuyen) items.push({ id:'cau_chuyen', scene:'cau_chuyen', title:'Câu chuyện cá nhân', text:String(cc.cau_chuyen) });
+    const d = r.dau_an_hinh_anh || {};
+    const dauAn = [['Hành động đặc trưng', d.hanh_dong_dac_trung], ['Đồ vật/prop', d.do_vat_prop], ['Không gian', d.khong_gian_signature], ['Phong cách', d.phong_cach_xuat_hien], ['Góc quay POV', d.goc_quay_pov]].filter(x=>x[1]&&String(x[1]).trim()).map(x=>`${x[0]}: ${x[1]}`);
+    const canh = (Array.isArray(d.canh_mo_dau)?d.canh_mo_dau:[]).filter(Boolean).map((c,i)=>`Cảnh mở đầu ${i+1}: ${c}`);
+    if(dauAn.length || canh.length) items.push({ id:'dau_an', scene:'dau_an', title:'Dấu ấn hình ảnh', text:[...dauAn, ...canh].join('\n\n') });
+    edit('chan_dung');
+    const n = r2.noi_dau_rao_can || {};
+    const nd = [['Bề mặt', n.be_mat], ['Sâu bên trong', n.sau_ben_trong], ['Nỗi sợ', n.noi_so], ['Rào cản', n.rao_can_chua_hanh_dong]].filter(x=>x[1]&&String(x[1]).trim()).map(x=>`${x[0]}: ${x[1]}`);
+    if(nd.length) items.push({ id:'noi_dau', scene:'noi_dau', title:'Nỗi đau & rào cản', text:nd.join('\n\n') });
+    edit('khao_khat'); edit('insight');
+    const tr = r2.he_truc_noi_dung;
+    if(tr && tr.truc_chinh){
+      const phu = (Array.isArray(tr.tru_phu)?tr.tru_phu:[]).filter(t=>t&&t.ten).map(t=>`${t.ten}: ${t.vai_tro||''}`);
+      items.push({ id:'truc', scene:'truc', title:'Hệ trục nội dung', text:[`Trục chính: ${tr.truc_chinh}`, tr.cong_thuc||'', ...phu].filter(Boolean).join('\n\n') });
+    }
+    const dt = r2.dong_tien_phu_hop || {};
+    const dtl = (Array.isArray(dt.danh_sach)?dt.danh_sach:[]).filter(x=>x&&x.ten).map(x=>`${x.ten}${x.thoi_han?` (${x.thoi_han})`:''}${x.ly_do?` — ${x.ly_do}`:''}`);
+    if(dt.uu_tien || dtl.length) items.push({ id:'dong_tien', scene:'dong_tien', title:'Dòng tiền phù hợp', text:[dt.uu_tien||'', ...dtl].filter(Boolean).join('\n\n') });
+    const lt = (Array.isArray(r2.lo_trinh_dan_ve_dong_tien)?r2.lo_trinh_dan_ve_dong_tien:[]).filter(b=>b&&b.buoc).map((b,i)=>`Bước ${i+1}: ${b.buoc}${b.mo_ta?` — ${b.mo_ta}`:''}`);
+    if(lt.length) items.push({ id:'lo_trinh', scene:'lo_trinh', title:'Lộ trình dẫn về dòng tiền', text:lt.join('\n\n') });
+    const cs = (Array.isArray(r2.can_sua_ngay)?r2.can_sua_ngay:(r2.can_sua_ngay?[r2.can_sua_ngay]:[])).filter(x=>x&&String(x).trim());
+    if(cs.length) items.push({ id:'can_sua', scene:'can_sua', title:'Cần sửa ngay', text:cs.join('\n\n') });
+    return items;
+  }
   function deckSentences(text){
-    return String(text||'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim().split(/(?<=[.!?…])\s+/).filter(x=>x.length>3);
+    return String(text||'').replace(/\*\*/g,'').replace(/[ \t]+/g,' ').trim().split(/\n+|(?<=[.!?…])\s+/).map(x=>x.trim()).filter(x=>x.length>3);
   }
   function deckClip(t, n){ t = String(t||''); return t.length>n ? t.slice(0,n-1).replace(/[\s,;:–-]+\S*$/,'')+'…' : t; }
   function deckScene(key){
@@ -473,25 +544,57 @@ function render(container, ctx){
       <svg x="126" y="44" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${c2}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>
     </svg>`;
   }
+  function deckSheetHtml(){
+    const key = state.deckOpen; if(!key) return '';
+    if(key.startsWith('truc:')){
+      const tr = (state.luot2 && state.luot2.he_truc_noi_dung) || { truc_chinh:'', tru_phu:[] };
+      const isMain = key==='truc:main';
+      const t = isMain ? null : (tr.tru_phu||[])[Number(key.slice(5))];
+      const name = isMain ? tr.truc_chinh : (t && t.ten);
+      const detail = isMain ? (tr.cong_thuc||'') : (t && t.vai_tro);
+      return `<div class="dv-sheet" role="dialog">
+        <div class="dv-sheet-bar"><span class="dv-sheet-back" data-dv-close>← Quay lại</span></div>
+        ${deckScene(isMain?'ban_sac':'tong_quan')}
+        <div class="dv-sheet-b"><div class="dv-card-eye">${isMain?'TRỤC CHÍNH':'TRỤC PHỤ'}</div><div class="dv-card-main" style="font-size:24px;margin-top:6px;">${esc(name||'')}</div>${detail?`<div class="dv-sheet-body">${escBold(detail)}</div>`:''}</div>
+      </div>`;
+    }
+    const items = deckItems(); const i = items.findIndex(x=>x.id===key); if(i<0) return '';
+    const it = items[i];
+    return `<div class="dv-sheet" role="dialog">
+      <div class="dv-sheet-bar"><span class="dv-sheet-back" data-dv-close>← Quay lại</span><span class="dv-sheet-nav">${i>0?`<span data-dv-open="${items[i-1].id}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${items.length}</small>${i<items.length-1?`<span data-dv-open="${items[i+1].id}">›</span>`:'<span class="off">›</span>'}</span></div>
+      ${deckScene(it.scene)}
+      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div><div class="dv-sheet-body">${escBold(it.text)}</div></div>
+    </div>`;
+  }
+  function openDeck(key){
+    if(!state.deckOpen){ state.deckScroll = window.scrollY; try{ history.pushState({ dvDeck:true }, ''); }catch(e){} }
+    state.deckOpen = key; draw();
+    const sh = container.querySelector('.dv-sheet'); if(sh) sh.scrollTop = 0;
+  }
+  function closeDeck(fromPop){
+    if(!state.deckOpen) return;
+    state.deckOpen = null; draw(); window.scrollTo(0, state.deckScroll||0);
+    if(!fromPop && history.state && history.state.dvDeck){ try{ history.back(); }catch(e){} }
+  }
+  window.addEventListener('popstate', ()=>{ if(state.deckOpen && document.body.contains(container)) closeDeck(true); });
   function deckHtml(){
-    const cards = DECK_KEYS.map((key,i)=>{
-      const f = EDITABLE_SECTIONS[key]; if(!f) return '';
-      const body = f.get(); if(!body || !String(body).trim()) return '';
-      const sen = deckSentences(body);
-      const main = deckClip(sen[0]||String(body), 150);
+    const items = deckItems();
+    if(!items.length) return '';
+    const cards = items.map((it,i)=>{
+      const sen = deckSentences(it.text);
+      const main = deckClip(sen[0]||it.text, 150);
       const pts = sen.slice(1,4).map(x=>`<li>${esc(deckClip(x, 88))}</li>`).join('');
-      return `<div class="dv-card">
-        ${deckScene(key)}
+      return `<div class="dv-card" data-dv-open="${it.id}">
+        ${deckScene(it.scene)}
         <div class="dv-card-b">
-          <div class="dv-card-eye">THẺ ${i+1} · ${esc(f.title).toUpperCase()}</div>
+          <div class="dv-card-eye">THẺ ${i+1}/${items.length} · ${esc(it.title).toUpperCase()}</div>
           <div class="dv-card-main">${esc(main)}</div>
           ${pts?`<ul class="dv-card-pts">${pts}</ul>`:''}
-          <a class="dv-card-more" data-dv-goto="dv-sec-${key}">Đọc đầy đủ ↓</a>
+          <span class="dv-card-more">Đọc đầy đủ →</span>
         </div>
       </div>`;
     }).join('');
-    if(!cards.trim()) return '';
-    return `<div class="dv-deck-wrap"><div class="dv-deck-h"><b>🃏 Xem nhanh theo thẻ</b><small>vuốt ngang →</small></div><div class="dv-deck">${cards}</div></div>
+    return `<div class="dv-deck-wrap"><div class="dv-deck-h"><b>🃏 Xem nhanh theo thẻ</b><small>${items.length} thẻ · vuốt ngang →</small></div><div class="dv-deck">${cards}</div></div>
       <div class="dv-deck-sub">Chi tiết đầy đủ</div>`;
   }
 
@@ -690,6 +793,7 @@ function render(container, ctx){
         </div>
       </div>
       ${deckHtml()}
+      ${deckSheetHtml()}
       ${editableSectionHtml('ket_luan', { highlight:true, serif:true })}
       ${editableSectionHtml('tong_quan')}
       ${editableSectionHtml('ho_so')}
@@ -839,18 +943,10 @@ function render(container, ctx){
             // không trả về đủ) sẽ có r2.he_truc_noi_dung undefined — cùng fallback với saveTruc() ở
             // dưới (state.editingTruc), tránh "undefined is not an object" làm sập cả trang Định Vị.
             const truc = r2.he_truc_noi_dung || { truc_chinh:'', tru_phu:[] };
+            const phu = Array.isArray(truc.tru_phu) ? truc.tru_phu : [];
             return `
-            ${truc.cong_thuc?`<div class="body" style="margin-bottom:14px;color:var(--ink-soft);font-style:italic;">${escBold(truc.cong_thuc)}</div>`:''}
-            <div style="padding:14px 16px;background:var(--accent);border-radius:10px;margin-bottom:12px;">
-              <div style="font-size:12.5px;font-weight:700;color:#DCEAE4;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">Trục chính</div>
-              <div style="color:#fff;font-size:17px;font-weight:700;">${esc(truc.truc_chinh)}</div>
-            </div>
-            <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;">Trục phụ (bổ trợ)</div>
-            ${(Array.isArray(truc.tru_phu)?truc.tru_phu:[]).map(t=>`
-              <div style="padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;">
-                <b>${esc(t.ten)}</b><br><span style="font-size:14.5px;color:var(--ink-soft);">${esc(t.vai_tro)}</span>
-              </div>
-            `).join('')}
+            <div class="dv-truc-main" data-dv-open="truc:main"><span class="dv-truc-ic">${secIllo('ban_sac')}</span><div><div class="dv-card-eye" style="color:#F6D77C;">TRỤC CHÍNH</div><div class="dv-truc-name">${esc(truc.truc_chinh)}</div></div><span class="dv-truc-go">→</span></div>
+            ${phu.length?`<div class="dv-truc-sub">TRỤC PHỤ BỔ TRỢ · ${phu.length}</div><div class="dv-truc-grid">${phu.map((t,i)=>`<div class="dv-truc-tile" data-dv-open="truc:${i}" style="--c:${['#F97316','#16A34A','#7C3AED','#0EA5E9','#EC4899','#E2A93B'][i%6]}"><span class="dv-truc-n">${i+1}</span><b>${esc(t.ten)}</b><small>${esc(t.vai_tro)}</small></div>`).join('')}</div>`:''}
           `;})()}
         </div>
         ${(()=>{
@@ -903,6 +999,23 @@ function render(container, ctx){
       };
     });
 
+    container.querySelectorAll('[data-ka-up]').forEach(inp=>{
+      inp.onchange = async ()=>{
+        const file = inp.files[0]; if(!file) return;
+        const key = inp.getAttribute('data-ka-up');
+        try{
+          const url = await kenhAnhCompress(file);
+          state.kenhAnh = state.kenhAnh || {};
+          if(key==='profile_day_du') state.kenhAnh[key] = [...(state.kenhAnh[key]||[]), url].slice(0,2); else state.kenhAnh[key] = url;
+          await kenhAnhSave(); draw();
+        }catch(e){ state.error = 'Không đọc được ảnh này, thử ảnh khác giúp mình.'; draw(); }
+      };
+    });
+    container.querySelectorAll('[data-ka-del]').forEach(el=>{
+      el.onclick = async (e)=>{ e.preventDefault(); const [key,i] = el.getAttribute('data-ka-del').split(':');
+        if(key==='profile_day_du') state.kenhAnh[key] = (state.kenhAnh[key]||[]).filter((_,j)=>j!==Number(i)); else state.kenhAnh[key] = null;
+        await kenhAnhSave(); draw(); };
+    });
     const startBtn = container.querySelector('[data-action="start"]');
     // Giữ nguyên state.answers khi bấm lại — người dùng đang SỬA câu trả lời cũ, không phải xoá
     // trắng làm lại từ đầu; mỗi câu hỏi tự hiện lại đúng câu trả lời trước đó để điền thêm/sửa.
@@ -999,7 +1112,8 @@ function render(container, ctx){
     if(saveTrucBtn) saveTrucBtn.onclick = saveTruc;
 
     // Sửa trực tiếp mọi section đơn-đoạn-văn ở Định Vị (EDITABLE_SECTIONS) — miễn phí, không gọi AI.
-    container.querySelectorAll('[data-dv-goto]').forEach(el=>{ el.onclick = ()=>{ const t = container.querySelector('#'+el.getAttribute('data-dv-goto')); if(t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }; });
+    container.querySelectorAll('[data-dv-open]').forEach(el=>{ el.onclick = ()=>openDeck(el.getAttribute('data-dv-open')); });
+    container.querySelectorAll('[data-dv-close]').forEach(el=>{ el.onclick = ()=>closeDeck(false); });
     container.querySelectorAll('[data-edit-section]').forEach(el=>{
       el.onclick = ()=>{
         const key = el.getAttribute('data-edit-section');
@@ -1494,7 +1608,7 @@ function render(container, ctx){
 
   async function runLuot1(){
     try{
-      const data = await callApi('/api/dinh-vi', { luot:1, answers: flattenAnswers() }, 280000);
+      const data = await callApi('/api/dinh-vi', { luot:1, answers: flattenAnswers(), channel_images: state.kenhAnh || {} }, 280000);
       state.luot1 = data.result;
       await persist({ luot1: data.result, luot2: null, format_suggestions: null });
       clearModuleDraft(ctx, WIZARD_DRAFT_KEY);
