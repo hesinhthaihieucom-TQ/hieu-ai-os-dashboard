@@ -7,6 +7,8 @@
     // chung bảng duyet-dang (các mục tiêu đề "Bình luận: ..."), để khỏi thêm khoá bảng mới phải chạy lại SQL.
     // Tab Bắt đầu luôn có, không cần dữ liệu: hướng dẫn tự cài bộ kit cho người mới mua (Quỳnh 03/12, giống khoá Edit Video AI)
     { ic:'🚀', nhom:'Bắt đầu', key:'bat-dau',    ten:'Bắt đầu', tinh:true },
+    // Quỳnh 22/12: học viên "chưa biết lúc nào nên làm gì", chưa biết cài trả lời bình luận tự động: một tab riêng chỉ để chỉ cách dùng.
+    { ic:'🗓️', nhom:'Bắt đầu', key:'cach-dung',  ten:'Dùng mỗi ngày', tinh:true },
     { ic:'🧰', nhom:'Bắt đầu', key:'cong-cu',    ten:'Bộ công cụ', tinh:true },
     { ic:'👤', nhom:'Làm 1 lần đầu', key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
     { ic:'🔗', nhom:'Làm 1 lần đầu', key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
@@ -20,7 +22,7 @@
     // Lịch KHÔNG phải làm 1 lần (Quỳnh 04/12): lệnh 2 lập lịch lần đầu, rồi mỗi tuần lệnh 6 làm lịch tuần sau, chạy mãi không giới hạn tuần
   ];
   // Mỗi mục dùng để làm gì, 1 dòng ngắn dưới tên mục trong menu (Quỳnh 04/12: học viên không phân biệt được các mục)
-  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Mỗi tuần đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
+  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cach-dung':'Lúc nào làm gì, cài tự động', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Mỗi tuần đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 
@@ -1267,6 +1269,63 @@
     root.appendChild(el('p','kvmo','Kẹt ở bước nào, chụp màn hình gửi <a href="'+esc(zalo)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a>. Tick các bước lưu trên trình duyệt này.'));
   }
 
+  // Cách dùng hằng ngày (Quỳnh 22/12): bộ kit đủ lệnh nhưng học viên không biết lúc nào làm gì, việc nào tự chạy, việc nào phải tự tay.
+  // Giờ giấc khớp mục LỊCH TỰ CHẠY trong CLAUDE.md của bộ kit (bình luận mỗi giờ 7h-22h, báo cáo 20h CN, lịch tuần sau 21h CN,
+  // bài hôm nay KHÔNG đặt lịch). Đổi lịch trong bộ kit thì sửa cả ở đây.
+  function renderCachDung(root){
+    function cau(txt, nhan){ var w=el('div'); var t=el('div','lkx'); t.style.cssText='display:block;margin:8px 0 6px;font-size:15px'; t.textContent=txt;
+      var b=el('button','hnbtn',nhan||'📋 Chép câu này'); b.type='button'; b.onclick=function(){ copyBtn(b,txt,t); }; w.appendChild(t); w.appendChild(b); return w; }
+    function di(key, chu){ var a=el('a','',chu); a.href='#'+key; a.style.cssText='color:#C2410C;font-weight:700'; a.onclick=function(e){ e.preventDefault(); if(CTX.go) CTX.go(key); }; return a; }
+    root.appendChild(el('p','kvsub','Bộ kit có 2 loại việc: việc <b>Claude tự chạy</b> trên máy tính theo giờ, và việc <b>bạn tự tay làm</b> (chọn bài, quay, đăng). Trang này chỉ rõ lúc nào làm gì.'));
+
+    // 1. Một ngày, một tuần
+    var NGAY=[
+      ['🟢','Tuần đầu, làm 1 lần','Bạn','Ngày 1: gõ <code>/hieukenh-1-phan-tich-kenh</code> (khoảng 40 phút, Claude hỏi vài câu bấm chọn). Ngày 2: gõ <code>/hieukenh-3-bo-link</code> rồi <code>/hieukenh-2-lap-lich-chu-de</code>. Xong thì cài lịch tự chạy ở mục bên dưới.'],
+      ['☀️','Mỗi sáng, khoảng 15 phút','Bạn','Trên máy tính, gõ <code>/hieukenh-4-hom-nay</code>. Claude viết sẵn bài hôm nay. Mở tab <b>Bài hôm nay</b> trên điện thoại, chọn bản ưng, rồi quay video hay làm ảnh theo thẻ "Cách làm".'],
+      ['⏰','Đến giờ vàng','Bạn (hoặc Claude)','Đăng bài đúng giờ ghi ở tab <b>Lịch đăng tuần</b>, bấm "Sao chép bài" để dán. Đăng xong dán bình luận ghim. Muốn Claude đăng giúp thì bấm <b>Duyệt</b> trong tab <b>Đăng tự động</b>.'],
+      ['💬','Cả ngày, 7h đến 22h','Claude tự chạy','Mỗi giờ Claude đọc bình luận mới, trả lời theo cài đặt của bạn, gửi link cho người hỏi mua. Câu nhạy cảm (buồn, bệnh, khiếu nại, tiền) Claude để lại cho bạn ở tab <b>Bình luận</b>.'],
+      ['📱','Tối, 5 phút','Bạn','Mở tab <b>Bình luận</b> trả lời những câu Claude để lại. Tick "Đã đăng" ở tab <b>Bài hôm nay</b> để báo cáo tuần đếm đúng.'],
+      ['🌙','Chủ nhật 20h và 21h','Claude tự chạy','20h: báo cáo tuần (đọc số liệu, bài nào đã đăng, bài nào chưa). 21h: làm lịch tuần sau, bài tuần này chưa đăng được giữ lại dùng tiếp.'],
+      ['📊','Sáng thứ 2, 10 phút','Bạn','Mở tab <b>Báo cáo tuần</b> đọc 3 việc cần sửa. Mở tab <b>Lịch đăng tuần</b> xem tuần mới, bấm chọn bài cho từng ô.']];
+    var c1=el('div','kvcard kvcd-ngay'); c1.style.cssText='padding:14px 16px;margin:0 0 12px';
+    c1.innerHTML='<h3 style="margin:0 0 10px">🗓️ Lúc nào làm gì</h3>'+NGAY.map(function(x){
+      var tu=/Claude tự/.test(x[2]);
+      return '<div style="display:flex;gap:10px;border-top:1px solid var(--line);padding:10px 0"><div style="font-size:22px;line-height:1.2">'+x[0]+'</div><div style="flex:1"><div style="font-weight:800;font-size:16px">'+x[1]+' <span style="font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:'+(tu?'#DCFCE7;color:#166534':'#FFEDD5;color:#9A3412')+'">'+x[2]+'</span></div><div style="font-size:15.5px;line-height:1.6;margin-top:3px">'+x[3]+'</div></div></div>'; }).join('');
+    root.appendChild(c1);
+
+    // 2. Trả lời bình luận tự động
+    var c2=el('div','kvcard kvcd-bl'); c2.style.cssText='padding:14px 16px;margin:0 0 12px';
+    c2.innerHTML='<h3 style="margin:0 0 6px">💬 Cài trả lời bình luận tự động (làm 1 lần, 5 phút)</h3>'+
+      '<ol style="margin:0;padding-left:22px;font-size:15.5px;line-height:1.65">'+
+      '<li><b>Chuẩn bị máy tính:</b> app Claude đang mở, Chrome có tiện ích Claude và đã đăng nhập Facebook của bạn. Tắt chế độ tự ngủ của máy (Mac: Cài đặt hệ thống › Pin hoặc Màn hình khoá, chọn không cho máy ngủ khi cắm sạc. Windows: Settings › Power, chọn Sleep: Never). Máy ngủ hay tắt thì Claude không chạy được.</li>'+
+      '<li><b>Chọn cách trả lời</b> ở tab <span class="kvcd-go"></span>: bao lâu kiểm một lần (mỗi 1, 2, 3 giờ hoặc sau mỗi giờ đăng), tự trả lời luôn hay chờ bạn duyệt, khung giờ, có gửi link sản phẩm không, trả lời ở bài nào.</li>'+
+      '<li><b>Gõ lệnh đặt lịch</b> trong Claude trên máy tính, đúng thư mục bộ kit:<div class="kvcd-c1"></div></li>'+
+      '<li><b>Kiểm tra:</b> ở thanh bên trái app Claude, mục <b>Scheduled</b> có việc bình luận. Sau lần chạy đầu, tab Bình luận ghi "Lần chạy gần nhất" và giờ lần tới.</li></ol>'+
+      '<p class="kvmo" style="margin:10px 0 0">Đổi cài đặt ở tab Bình luận thì gõ lại lệnh trên. Muốn tắt: chọn "Chỉ khi mình gõ lệnh" ở tab Bình luận rồi gõ lại lệnh trên.</p>';
+    c2.querySelector('.kvcd-go').appendChild(di('binh-luan','Bình luận ›'));
+    c2.querySelector('.kvcd-c1').appendChild(cau('/hieukenh-7-binh-luan đặt lịch','📋 Chép lệnh'));
+    root.appendChild(c2);
+
+    // 3. Cài hết lịch tự chạy một lần
+    var c3=el('div','kvcard'); c3.style.cssText='padding:14px 16px;margin:0 0 12px';
+    c3.innerHTML='<h3 style="margin:0 0 6px">⚙️ Muốn cài hết việc tự chạy một lần?</h3><p style="margin:0;font-size:15.5px">Dán câu này vào Claude. Claude đặt cả 3 lịch: bình luận theo cài đặt của bạn, báo cáo tuần 20h Chủ nhật, lịch tuần sau 21h Chủ nhật. Bài hôm nay không đặt lịch, vì bạn cần tự chọn bài mỗi sáng.</p>';
+    c3.appendChild(cau('Đặt giúp mình các lịch tự chạy theo mục LỊCH TỰ CHẠY trong CLAUDE.md: bình luận theo cài đặt ở tab Bình luận, báo cáo tuần 20h Chủ nhật, lịch tuần sau 21h Chủ nhật. Không đặt lịch bài hôm nay. Đặt xong liệt kê các lịch đang có cho mình xem.'));
+    root.appendChild(c3);
+
+    // 4. Không chạy thì kiểm gì
+    var c4=el('div','kvcard kvcd-hong'); c4.style.cssText='padding:14px 16px;margin:0 0 12px';
+    c4.innerHTML='<h3 style="margin:0 0 6px">🔧 Việc tự chạy không chạy? Kiểm 4 điều</h3><ol style="margin:0;padding-left:22px;font-size:15.5px;line-height:1.65">'+
+      '<li><b>Máy tính đang ngủ hoặc tắt.</b> Lịch chỉ chạy khi máy bật.</li>'+
+      '<li><b>App Claude đã đóng.</b> Thu nhỏ thì được, đừng thoát hẳn.</li>'+
+      '<li><b>Chrome mất kết nối với Claude.</b> Bấm biểu tượng Claude trên thanh công cụ Chrome, đăng nhập lại đúng tài khoản Claude. Vẫn không được thì tắt Chrome mở lại.</li>'+
+      '<li><b>Hết lượt dùng Claude.</b> Gói Pro có giới hạn mỗi vài giờ. Đợi lượt mở lại là lịch chạy tiếp, không cần làm gì.</li></ol>'+
+      '<p class="kvmo" style="margin:10px 0 0">Facebook hiện cảnh báo (chặn bình luận, nghi spam) thì Claude tự dừng cả ngày để giữ an toàn cho tài khoản. Hôm sau tự chạy lại.</p>';
+    root.appendChild(c4);
+
+    var z=CTX.zalo||'https://zalo.me/0866849193';
+    root.appendChild(el('p','kvmo','Vẫn kẹt thì chụp màn hình gửi <a href="'+esc(z)+'" target="_blank" rel="noopener">Zalo 0866 849 193</a>.'));
+  }
+
   // Bộ công cụ xây kênh (Quỳnh 04/12): đúng mục "Tài liệu và công cụ" của lộ trình 1:1 chị Hạnh, bản dùng chung cho mọi học viên
   // (API lo-trinh-content gửi kèm congcu). Mỗi mục thu gọn, bấm mới mở, cho trang khỏi dài.
   function renderCongCu(root){
@@ -1304,7 +1363,7 @@
     nhom('🎒 Đồ nghề tối thiểu','Đèn, giá đỡ, mic, ứng dụng miễn phí. Có rồi thì bỏ qua', '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left">Món</th><th style="text-align:left">Giá</th><th style="text-align:left">Dùng để</th></tr>'+(C.do_nghe||[]).map(function(g){ return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0"><b>'+esc(g.n)+'</b>'+(g.must?' <span class="kvb warn">nên có</span>':'')+'</td><td style="padding:6px 8px">'+esc(g.p)+'</td><td style="padding:6px 0">'+esc(g.note||'')+(g.u?'<br><a href="'+esc(safeUrl(g.u))+'" target="_blank" rel="noopener sponsored">Mua ở Shopee ↗</a>':'')+'</td></tr>'; }).join('')+'</table></div><p class="kvmo">Link Shopee là link giới thiệu của Quỳnh: mua qua link Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>');
     nhom('📚 Học thêm (link)','Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva…', (C.hoc||[]).map(function(l){ return '<div style="border-top:1px solid var(--line);padding:8px 0"><a href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800">'+esc(l.n)+' ↗</a><div class="kvmo" style="margin:2px 0 0">'+esc(l.d||'')+'</div></div>'; }).join(''));
   }
-  var RENDER = { 'bat-dau':renderBatDau, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ var ch=0; renderBang(r,D,{hoSo:1,chen:function(x){ ch=1; winCards(x); }}); if(!ch) winCards(r); deckify(r,'ho-so'); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':function(r,D){ renderBang(r,D); deckify(r,'tuan'); } };
+  var RENDER = { 'bat-dau':renderBatDau, 'cach-dung':renderCachDung, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ var ch=0; renderBang(r,D,{hoSo:1,chen:function(x){ ch=1; winCards(x); }}); if(!ch) winCards(r); deckify(r,'ho-so'); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':renderHomNay, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':function(r,D){ renderBang(r,D); deckify(r,'tuan'); } };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
@@ -1314,6 +1373,7 @@
   function kvVis(){ for(var i=0;i<arguments.length;i++){ var a=arguments[i], list;
       if(a.charAt(0)==='~'){ var pr=a.slice(1).split('|'), re=new RegExp(pr[1],'i'); list=[].slice.call(document.querySelectorAll('#kit '+pr[0])).filter(function(e){ return re.test(e.textContent); }); } else list=document.querySelectorAll('#kit '+a); for(var j=0;j<list.length;j++){ var r=list[j].getBoundingClientRect(); if(r.width>0&&r.height>0) return list[j]; } } return null; }
   var TOURS={
+    'cach-dung':[['.kvcd-ngay','Một ngày dùng bộ kit','Đọc từ trên xuống: việc nào bạn tự làm, việc nào Claude tự chạy, làm lúc mấy giờ.'],['.kvcd-bl','Trả lời bình luận tự động','Cài một lần theo 4 bước này là Claude tự trả lời khách mỗi giờ.'],['.kvcd-hong','Tự động không chạy?','Kiểm 4 điều này trước khi nhắn hỏi.']],
     'bat-dau':[['.kvbd','Các bước làm lần đầu','Làm lần lượt từ trên xuống: tải bộ kit, cài, rồi chạy lệnh đầu tiên.'],['.kvbdcau .hnbtn','Bấm để chép','Bấm nút này, rồi mở Claude và dán vào. Claude sẽ tự cài giúp bạn.'],['.kvbdt','Làm xong thì tick','Xong bước nào, bấm vòng tròn số để tick. Trang nhớ giúp bạn.'],['.lkc','Lệnh để gõ trong Claude','Cài xong, gõ lần lượt các lệnh này. Mỗi lệnh ghi rõ kết quả hiện ở mục nào.'],['~summary|chưa ưng','Bài chưa ưng thì sao?','Bấm vào đây để lấy câu nói với Claude, dạy nó viết lại đúng ý bạn.'],['.kvbar','.kvside','Đổi sang mục khác','Dùng thanh này để vào Lịch, Hôm nay, Đăng, Bình luận. Mục nào cũng có nút "Hướng dẫn".']],
     'ho-so':[['.kvdn','.kvside','Các mục của hồ sơ','Bấm tên mục để chuyển. Trên điện thoại cũng có thể vuốt ngang.'],['~h2|một nhìn','Số của kênh bạn','Các ô to này là số hiện tại của kênh: người theo dõi, lượt xem bài bình thường, giờ đăng tốt nhất.'],['~h2|ngách','Ngách của bạn','Đây là chủ đề kênh bạn nên làm. Mọi bài sau này đi theo ngách này.'],['~h2|bio','Câu bio','Chọn 1 câu, chép rồi dán vào phần giới thiệu trang Facebook của bạn.'],['.kvkf','Học từ kênh viral','Bấm Theo dõi để mở kênh viral cùng ngách, xem họ làm gì rồi học theo.'],['~h2|việc còn lại','Việc còn lại','Những việc bạn chưa làm, làm dần từng cái.'],['.kvdnx','Sang mục kế tiếp','Xem xong một mục thì bấm Tiếp.']],
     'lich':[['.kvgvl','Giờ vàng','Đăng đúng các giờ này thì bài được nhiều người xem hơn. Mỗi tuần chỉnh lại theo số liệu thật của bạn.'],['.kvpr','Bạn đang ở tuần mấy','Thanh này cho biết bạn đang ở tuần nào trong 13 tuần và chặng nào.'],['.kvsobai','.kvmix','Số bài mỗi ngày','Chọn số bài vừa sức bạn làm đều mỗi ngày. Lịch tự thêm hoặc bớt khung giờ.'],['.kvdchips','.kvgrid','Chọn ngày','Bấm ngày để xem các bài cần đăng ngày đó, xếp theo giờ.'],['.kvday .kvcell[data-r]','.kvgrid .kvcell[data-r]','Mỗi thẻ là một bài','Bấm thẻ để xem câu mở, bố cục và 5 bản viết sẵn. Ưng bản nào bấm "Chọn bài này".'],['.kvmix','Tỷ lệ loại bài','Thanh màu này cho biết tuần này đăng bao nhiêu phần bài kiến thức, chuyện, bình luận, bán hàng.']],
@@ -1361,7 +1421,7 @@
       if(bt) bt.onclick=function(){ on=!on; try{ localStorage.setItem('kv-dark',on?'1':'0'); }catch(e){} ap(on); }; })();
     var head=el('div','kvh','<h1>Xây Kênh Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
-    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cong-cu'].indexOf(t.key)<0; });
+    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cach-dung','cong-cu'].indexOf(t.key)<0; });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     // Nút nổi luôn thấy khi cuộn (Quỳnh 04/12: trang xem thử phải có đường về ladipage để khách mua), trên điện thoại nằm trên thanh tab dưới
     if(CTX.demo&&!document.getElementById('kvbuy')){ var by=el('a','kvbuy','Xem giá & đăng ký ›'); by.id='kvbuy'; by.href='https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/'; by.target='_top'; document.body.appendChild(by); }
