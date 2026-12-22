@@ -6,10 +6,10 @@ const TOUR_STEPS = [
 ];
 
 const TABS = [
-  { key:'mau', label:'① Chọn mẫu' },
-  { key:'nen', label:'② Ảnh nền' },
-  { key:'noidung', label:'③ Nội dung' },
-  { key:'kieu', label:'④ Kiểu chữ' },
+  { key:'mau', n:1, label:'Chọn mẫu' },
+  { key:'nen', n:2, label:'Ảnh nền' },
+  { key:'noidung', n:3, label:'Nội dung' },
+  { key:'kieu', n:4, label:'Kiểu chữ' },
 ];
 
 const CANVAS_W = 1080, CANVAS_H = 1350;
@@ -151,7 +151,7 @@ function wrapTitle(ctx, title, maxWidth, fontOf){
 }
 
 // Tự co cỡ chữ để khối chữ luôn nằm vừa trong vùng cao tối đa cho phép — tránh chữ tràn ra ngoài/đè lên vùng khác.
-function fitTitle(ctx, title, { maxWidth, maxHeight, baseFontSize, minFontSize, lineHeightRatio, fontFamily, fontWeight, accentSerif }){
+function fitTitle(ctx, title, { maxWidth, maxHeight, baseFontSize, minFontSize, lineHeightRatio, fontFamily, fontWeight, accentSerif, grow }){
   let fontSize = baseFontSize;
   let lines, lineHeight, fontOf;
   while(true){
@@ -161,6 +161,18 @@ function fitTitle(ctx, title, { maxWidth, maxHeight, baseFontSize, minFontSize, 
     const blockHeight = Math.max(lines.length, 1) * lineHeight;
     if(blockHeight <= maxHeight || fontSize <= minFontSize) break;
     fontSize -= 2;
+  }
+  // Tiêu đề ngắn thì phóng chữ to lên (tối đa 1,3 lần cỡ gốc) miễn là không thêm dòng và vẫn vừa vùng —
+  // chữ quá bé trên ảnh là lỗi chị Quỳnh báo 23/12 (câu 1 dòng chỉ chiếm 65% bề ngang).
+  if(grow && fontSize >= baseFontSize){
+    const nLines = lines.length;
+    while(fontSize + 2 <= baseFontSize * 1.3){
+      const f2 = makeFontOf(fontFamily, fontWeight, fontSize + 2, accentSerif);
+      const l2 = wrapTitle(ctx, title, maxWidth, f2);
+      const lh2 = Math.round((fontSize + 2) * lineHeightRatio);
+      if(l2.length !== nLines || Math.max(l2.length,1) * lh2 > maxHeight) break;
+      fontSize += 2; fontOf = f2; lines = l2; lineHeight = lh2;
+    }
   }
   return { fontSize, lineHeight, lines, fontOf };
 }
@@ -331,7 +343,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
   const { fontSize, lineHeight, lines, fontOf } = fitTitle(cx, T(title), {
     maxWidth: maxTextWidth, maxHeight: availableHeight,
     baseFontSize, minFontSize, lineHeightRatio: 1.2,
-    fontFamily: font.family, fontWeight: font.weight, accentSerif: layout.accentSerif,
+    fontFamily: font.family, fontWeight: font.weight, accentSerif: layout.accentSerif, grow: true,
   });
   const blockHeight = Math.max(lines.length,1) * lineHeight;
   const alignX = layout.align === 'center' ? W/2 : marginX + insetX;
@@ -555,13 +567,14 @@ function render(container, ctx){
   function nextBtn(){
     const i = TABS.findIndex(t=>t.key===state.tab);
     const nx = TABS[i+1];
-    return nx ? `<div style="margin-top:22px;text-align:right;"><button class="btn btn-sm" data-tab="${nx.key}">Tiếp: ${esc(nx.label.slice(2))} →</button></div>` : '';
+    return nx ? `<div class="ta-next"><button class="btn-ghost btn" data-tab="${nx.key}">Tiếp: ${esc(nx.label)} →</button></div>` : '';
   }
   function layoutDefaultShade(){ const l = LAYOUTS.find(x=>x.key===state.layout); return l && l.shade != null ? l.shade : null; }
 
   function tabNen(){ return `
     ${lbl('Ảnh nền','margin-top:0;')}
-    <input type="file" accept="image/*" id="ta-upload">
+    <label class="ta-upload-btn" for="ta-upload">📷 ${state.bgImage ? 'Đổi ảnh nền' : 'Chọn ảnh nền từ máy'}</label>
+    <input type="file" accept="image/*" id="ta-upload" style="display:none;">
     ${state.bgImage ? `
       ${hint('Kéo ảnh nền ngay trên ảnh xem trước để dời; lăn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ.')}
       <span style="display:inline-block;font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-image-transform">Đặt lại vị trí và cỡ ảnh nền</span>
@@ -636,7 +649,7 @@ function render(container, ctx){
       <div class="ta-layout">
         <div class="card ta-panel">
           <div class="ta-tabs" id="ta-tabs">
-            ${TABS.map(t=>`<div class="ta-tab ${state.tab===t.key?'active':''}" data-tab="${t.key}">${esc(t.label)}</div>`).join('')}
+            ${TABS.map(t=>`<div class="ta-tab ${state.tab===t.key?'active':''}" data-tab="${t.key}"><span class="ta-tab-n">${t.n}</span><span class="ta-tab-l">${esc(t.label)}</span></div>`).join('')}
           </div>
           <div class="ta-tabbody">${body}</div>
           <div class="btn-row ta-dl-mobile"><button class="btn" data-action="download">Tải ảnh PNG</button></div>
