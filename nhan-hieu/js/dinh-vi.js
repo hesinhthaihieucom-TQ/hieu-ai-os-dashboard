@@ -560,6 +560,17 @@ function render(container, ctx){
       <svg x="126" y="44" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${c2}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>
     </svg>`;
   }
+  // Trang đọc đầy đủ: không đổ nguyên khối chữ — tách theo ý: "Nhãn: nội dung" thành chip + dòng, đoạn dài thành danh sách ◆ từng câu (chị Quỳnh 22/12: "làm tương tự").
+  function dvSheetBody(text){
+    const blocks = String(text||'').split(/\n{2,}/).map(x=>x.trim()).filter(Boolean);
+    return blocks.map(b=>{
+      let label = '', rest = b;
+      const m = /^([^:\n]{2,30}):\s*([\s\S]+)$/.exec(b); if(m){ label = m[1]; rest = m[2]; }
+      const sen = rest.replace(/\*\*/g,'').split(/(?<=[.!?…])\s+/).map(x=>x.trim()).filter(Boolean);
+      const body = sen.length>=3 ? `<ul class="dv-sb-list">${sen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>` : `<p>${escBold(rest)}</p>`;
+      return `<div class="dv-sb">${label?`<span class="dv-sb-label">${esc(label)}</span>`:''}${body}</div>`;
+    }).join('');
+  }
   function deckSheetHtml(){
     const key = state.deckOpen; if(!key) return '';
     if(key.startsWith('truc:')){
@@ -579,7 +590,7 @@ function render(container, ctx){
     return `<div class="dv-sheet" role="dialog">
       <div class="dv-sheet-bar"><span class="dv-sheet-back" data-dv-close>← Quay lại</span><span class="dv-sheet-nav">${i>0?`<span data-dv-open="${items[i-1].id}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${items.length}</small>${i<items.length-1?`<span data-dv-open="${items[i+1].id}">›</span>`:'<span class="off">›</span>'}</span></div>
       ${deckScene(it.scene)}
-      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div><div class="dv-sheet-body">${escBold(it.text)}</div></div>
+      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div><div class="dv-sheet-body">${dvSheetBody(it.text)}</div></div>
     </div>`;
   }
   function openDeck(key){
