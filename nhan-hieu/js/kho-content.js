@@ -319,12 +319,13 @@ function render(container, ctx){
     const title = khClean(findSourceTitle(key)) || '(không tiêu đề)';
     const text = findSourceText(key);
     const isShared = key.startsWith('shared:');
-    const prot = isShared ? ' protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;' : '';
+    const prot = '';
     return `
       <div class="kh-reader">
         <div class="kh-reader-bar"><span class="kh-reader-back" data-reader-back>← Quay lại</span></div>
         <h2 class="kh-reader-title">${esc(title)}</h2>
         <div class="kh-reader-body${prot}">${esc(text)}</div>
+        <div class="kh-actions"><span class="kh-secondary" style="flex:1;justify-content:center;" data-copy-value="${esc(text)}">📋 Copy bài</span></div>
         ${writeActionHtml(key)}
       </div>
     `;
@@ -370,8 +371,8 @@ function render(container, ctx){
     const preview = excerpt(flat, 200);
     const needsToggle = text.length > preview.length;
     const isProtected = opts && opts.protected;
-    const bodyClass = isProtected ? 'body protected' : 'body';
-    const protectAttrs = isProtected ? ' oncontextmenu="return false;" oncopy="return false;" oncut="return false;"' : '';
+    const bodyClass = 'body';
+    const protectAttrs = '';
     return `
       <div class="${bodyClass} kh-body${isExpanded?' expanded':''}"${protectAttrs}>${esc(isExpanded ? text : preview)}</div>
       ${needsToggle ? `<span class="kh-toggle" data-toggle-full="${key}">Đọc full →</span>` : ''}

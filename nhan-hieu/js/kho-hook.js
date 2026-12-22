@@ -587,9 +587,9 @@ function render(container, ctx){
       const used = usageCountFor(h._src+':'+h.id);
       return `
       <div class="section kh-card">
-        <div class="kh-card-head"><h3 class="protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">${esc(khClean(h.hook_text))}</h3>${adminMenuHtml(h)}</div>
+        <div class="kh-card-head"><h3>${esc(khClean(h.hook_text))}</h3>${adminMenuHtml(h)}</div>
         <div class="kh-chips">${khChip(h._src==='content' ? 'Từ Kho Content' : esc(categoryLabel(h.category)),'src')}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
-        ${h.note?`<div class="kh-body expanded protected" style="color:var(--ink-soft);font-size:14.5px!important;" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">${esc(h.note)}</div>`:''}
+        ${h.note?`<div class="kh-body expanded" style="color:var(--ink-soft);font-size:14.5px!important;">${esc(h.note)}</div>`:''}
         ${writeActionHtml(h._src+':'+h.id)}
       </div>`;
     });

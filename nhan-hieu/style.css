@@ -137,7 +137,7 @@ a{ color:inherit; }
 .section{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:24px; margin-bottom:16px; }
 .section h3{ font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--gold); font-family:'IBM Plex Mono',monospace; font-weight:600; margin-bottom:12px; }
 .section .body{ font-size:17px; line-height:1.7; color:var(--ink); white-space:pre-line; }
-.section .body.protected{ user-select:none; -webkit-user-select:none; -moz-user-select:none; }
+.section .body.protected{ user-select:text; -webkit-user-select:text; }
 .section.highlight, .section.highlight-dark{ background:#EDEBE3; color:var(--ink); border-color:#DCD8C9; }
 .section.highlight h3, .section.highlight-dark h3{ color:var(--ink-soft); }
 .section.highlight .body, .section.highlight-dark .body{ color:var(--ink); }
