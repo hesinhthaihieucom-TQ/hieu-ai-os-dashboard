@@ -69,6 +69,7 @@ const LAYOUTS = [
 const BACKDROPS = [
   { key:'#000000', label:'Đen' }, { key:'#0C1840', label:'Xanh navy' }, { key:'#0A3C5A', label:'Xanh biển' },
   { key:'#0A3830', label:'Xanh ngọc' }, { key:'#461224', label:'Đỏ rượu' }, { key:'#281654', label:'Tím' }, { key:'#38220F', label:'Nâu' },
+  { key:'#8A3B12', label:'Cam cháy' }, { key:'#6B4A1E', label:'Vàng đất' }, { key:'#FFF4E2', label:'Kem' }, { key:'#FFFFFF', label:'Trắng' },
 ];
 function hexToRgbStr(h){ const n = parseInt(h.slice(1),16); return `${(n>>16)&255},${(n>>8)&255},${n&255}`; }
 
@@ -271,8 +272,13 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
   const scale = W / CANVAS_W;
   const marginX = 64 * scale;
   const handleGap = 14 * scale;
-  const baseColor = layout.invert ? color.hex : (layout.textColor || '#FFFFFF');
-  const hlColor = layout.invert ? '#FFFFFF' : color.hex;
+  // Nền dưới chữ sáng (kem/trắng) thì chữ phải đổi sang tối, không thì chữ trắng chìm mất.
+  const bdOn = !!(backdrop && /^#[0-9a-f]{6}$/i.test(backdrop));
+  const bdLum = bdOn ? (()=>{ const n=parseInt(backdrop.slice(1),16); return 0.299*((n>>16)&255)+0.587*((n>>8)&255)+0.114*(n&255); })() : 0;
+  const bdLight = bdOn && bdLum > 165 && layout.decor !== 'card-list';
+  // Có chọn màu nền dưới chữ thì chữ tự đổi theo độ sáng của nền (kể cả mẫu thẻ trắng/kính vốn dùng chữ tối).
+  const baseColor = bdLight ? '#111827' : (bdOn && layout.decor !== 'card-list' ? '#FFFFFF' : (layout.invert ? color.hex : (layout.textColor || '#FFFFFF')));
+  const hlColor = bdLight ? '#C2410C' : (bdOn ? color.hex : (layout.invert ? '#FFFFFF' : color.hex));
   const handleColor = layout.handleColor || baseColor;
   const noShadow = !!layout.light || layout.decor === 'glass';
   const subStyle = subtitleItalic === false ? '' : 'italic ';
@@ -330,7 +336,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
 
   // Thẻ dài - nền tối: tự vẽ hết tiêu đề/nội dung/chữ ký rồi dừng (khác shape dữ liệu: tiêu đề + nội dung).
   if(layout.decor === 'card-list'){
-    cx.fillStyle = bgImage ? `rgba(8,8,6,${shadeA})` : '#15130F';
+    cx.fillStyle = (bdOn && bdLum <= 165) ? `rgba(${hexToRgbStr(backdrop)},${bgImage ? shadeA : 1})` : (bgImage ? `rgba(8,8,6,${shadeA})` : '#15130F');
     cx.fillRect(0,0,W,H);
 
     const padX = 72*scale, maxW = W - padX*2;
@@ -437,7 +443,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
     const padY = 34*scale, padLeft = 34*scale, padRight = 28*scale;
     const boxTop = startY - capAscent - padY + oT.y;
     const boxLeft = marginX - padLeft + oT.x;
-    cx.fillStyle = `rgba(8,10,8,${shadeA})`;
+    cx.fillStyle = `rgba(${backdrop ? rgb : '8,10,8'},${shadeA})`;
     cx.fillRect(boxLeft, boxTop, (marginX + maxTextWidth + padRight) - boxLeft, contentHeight + padY*2);
     cx.fillStyle = color.hex;
     cx.fillRect(boxLeft, boxTop, 8*scale, contentHeight + padY*2);
@@ -475,10 +481,10 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
   } else if(D === 'glass'){
     const padX = 54*scale, padY = 50*scale;
     const cardW = Math.min(W - 2*marginX, textW + padX*2), cardH = contentHeight + padY*2;
-    cx.fillStyle = `rgba(255,255,255,${shadeA})`;
+    cx.fillStyle = `rgba(${backdrop ? rgb : '255,255,255'},${shadeA})`;
     cx.fillRect(W/2 - cardW/2 + oT.x, startY - capAscent - padY + oT.y, cardW, cardH);
   } else if(D === 'light-card'){
-    cx.fillStyle = `rgba(255,255,255,${shadeA})`; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = `rgba(${backdrop ? rgb : '255,255,255'},${shadeA})`; cx.fillRect(0, 0, W, H);
     // Vạch cam ngắn phía trên khối chữ làm điểm nhấn.
     cx.fillStyle = color.hex;
     cx.fillRect(W/2 - 36*scale + oT.x, startY - capAscent - 46*scale + oT.y, 72*scale, 6*scale);
