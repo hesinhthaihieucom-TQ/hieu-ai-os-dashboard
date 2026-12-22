@@ -179,6 +179,39 @@ function render(container, ctx){
     state.reviewSubmitting = false; draw();
   }
 
+  // Hành trình dạng gọn (Quỳnh 22/12: bản đồ SVG + dòng thời gian "rối mắt"): 1 thẻ "Bước tiếp theo" to rõ
+  // chỉ MỘT nút bấm, bên dưới là danh sách phẳng 5 bước chia 2 nhóm — không đường nối, không bản đồ, không bóng đổ lệch.
+  function journeyHtml(nextIdx){
+    const doneCount = STEPS.filter(s=>state.done[s.key]).length;
+    const next = nextIdx >= 0 ? STEPS[nextIdx] : null;
+    const hero = next ? `
+      <div class="hj-next" data-key="${next.key}">
+        <div class="hj-next-top"><span class="hj-pill">Bước tiếp theo · ${nextIdx+1}/${STEPS.length}</span><span class="hj-time">⏱ ${esc(next.time)}</span></div>
+        <div class="hj-next-row"><span class="hj-next-ic">${stepIconSvg(next.key)}</span><b>${esc(next.label)}</b></div>
+        <div class="hj-next-btn">Bắt đầu <i>→</i></div>
+      </div>` : `
+      <div class="hj-next hj-all">
+        <div class="hj-next-row"><span class="hj-next-ic">✓</span><b>Bạn đã đi hết 5 bước — giữ nhịp mỗi tuần nhé!</b></div>
+      </div>`;
+    const groups = ['once','weekly'].map(g=>{
+      const rows = STEPS.map((s,i)=>({s,i})).filter(x=>x.s.group===g).map(({s,i})=>{
+        const isDone = state.done[s.key], isNext = i===nextIdx;
+        return `<div class="hj-row ${isDone?'done':''} ${isNext?'next':''}" data-key="${s.key}">
+          <span class="hj-n">${isDone?'✓':(i+1)}</span>
+          <span class="hj-t"><b>${esc(s.label)}</b><small>${esc(s.time)}</small></span>
+          <span class="hj-go">${isDone?'Xem lại':(isNext?'Làm tiếp':'Mở')} →</span>
+        </div>
+        <details class="why-d hj-why"><summary>Vì sao?</summary><span>${esc(s.why)}</span></details>`;
+      }).join('');
+      return `<div class="hj-g">${esc(STEP_GROUP_LABEL[g])}</div>${rows}`;
+    }).join('');
+    return `${hero}
+      <div class="card hj-card">
+        <div class="hj-head"><h3 class="map-title">Việc cần làm</h3><span class="hj-count">${doneCount}/${STEPS.length} xong</span></div>
+        ${groups}
+      </div>`;
+  }
+
   function html(){
     const name = (ctx.profile && ctx.profile.full_name) ? ctx.profile.full_name.split(' ').slice(-1)[0] : '';
     const nextIdx = STEPS.findIndex(s => !state.done[s.key]);
@@ -197,26 +230,7 @@ function render(container, ctx){
         <div class="hh-ring" title="${donePct}% hoàn thành">${ringSvg(donePct, doneCount, STEPS.length)}</div>
       </div>
 
-      ${!state.loading ? `<div class="card map-card"><h3 class="map-title">🗺️ Bản đồ hành trình</h3>${journeyMapSvg(nextIdx, state.done)}</div>` : ''}
-
-      <div class="card">
-        <h3 class="map-title">📋 Việc cần làm</h3>
-        ${state.loading ? `<div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div>` : `<div class="tl">${STEPS.map((s,i)=>{
-          const isDone = state.done[s.key];
-          const isNext = i===nextIdx;
-          const gh = (i===0 || STEPS[i-1].group!==s.group) ? `<div class="tl-g">${esc(STEP_GROUP_LABEL[s.group])}</div>` : '';
-          const TL_COLORS = ['#FDBA74','#FB923C','#F97316','#EA580C','#C2410C'];
-          return `${gh}
-          <div class="tl-row ${isDone?'done':''} ${isNext?'next':''}" style="--c:${TL_COLORS[i%TL_COLORS.length]}">
-            <span class="tl-n">${isDone?'✓':(i+1)}</span>
-            <div class="tl-b" data-key="${s.key}">
-              <span class="tl-ic">${stepIconSvg(s.key)}</span>
-              <span class="tl-t"><b>${esc(s.label)}</b><small>⏱ ${esc(s.time)}</small></span>
-              <span class="tl-go">${isDone?'Xem lại':(isNext?'Bắt đầu':'')}<i>→</i></span>
-            </div>
-            <details class="why-d"><summary>Vì sao?</summary><span>${esc(s.why)}</span></details>
-          </div>`;}).join('')}</div>`}
-      </div>
+      ${state.loading ? `<div class="card"><div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div></div>` : journeyHtml(nextIdx)}
 
       ${momentumSectionHtml()}
 
