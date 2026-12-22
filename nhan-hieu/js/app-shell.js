@@ -1014,7 +1014,9 @@ function renderExpiredScreen(){
   if(btn) btn.onclick = async ()=>{ await supabaseClient.auth.signOut(); };
 }
 
-let signupIsStudent = null;
+// Đã bỏ câu hỏi "đã học khoá chưa" ở form đăng ký (chị Quỳnh 22/12) — mặc định false cho mọi tài khoản mới;
+// admin tự đánh dấu học viên ở Quản trị khi cần giá học viên.
+let signupIsStudent = false;
 // Giữ lại đúng những gì người dùng đã gõ (tên/email/mật khẩu) qua các lần renderAuthScreen() re-render
 // (đổi tab đăng nhập/đăng ký, chọn "đã học/chưa học", báo lỗi validate...) — TRƯỚC ĐÂY mỗi lần render
 // lại là các input bị XOÁ TRẮNG hoàn toàn (không có "value=" nào cả), nên chỉ cần bấm nhầm thứ tự (vd
@@ -1088,13 +1090,6 @@ function renderAuthScreen(err, successMsg){
         <label>Mật khẩu</label>
         <div class="af-field"><span class="af-ic"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg></span><input id="af-pass" type="password" placeholder="Ít nhất 6 ký tự" value="${esc(authFields.pass)}"></div>
         ${!isLogin ? `<label>Xác nhận mật khẩu</label><div class="af-field"><span class="af-ic"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg></span><input id="af-pass-confirm" type="password" placeholder="Nhập lại mật khẩu" value="${esc(authFields.passConfirm)}"></div>` : ''}
-        ${!isLogin ? `
-          <label>Bạn đã học khoá Xây Nhân Hiệu chưa?</label>
-          <div class="chips" id="af-student-chips" style="margin-bottom:14px;">
-            <div class="chip ${signupIsStudent===true?'selected':''}" data-student="yes">Đã học rồi</div>
-            <div class="chip ${signupIsStudent===false?'selected':''}" data-student="no">Chưa</div>
-          </div>
-        ` : ''}
         <button class="btn btn-full" id="af-submit">${isLogin?'Đăng nhập':'Tạo tài khoản'}</button>
         ${isLogin ? `<div style="text-align:center;margin-top:12px;"><span class="signout" id="af-forgot" style="cursor:pointer;font-size:13px;">Quên mật khẩu?</span></div>` : ''}
         ${err ? `<div class="error-box">${esc(err)}</div>` : ''}
@@ -1113,9 +1108,6 @@ function renderAuthScreen(err, successMsg){
   root.querySelector('#af-pass').oninput = (e)=>{ authFields.pass = e.target.value; };
   const confirmEl = root.querySelector('#af-pass-confirm'); if(confirmEl) confirmEl.oninput = ()=>{ authFields.passConfirm = confirmEl.value; };
 
-  root.querySelectorAll('#af-student-chips [data-student]').forEach(el=>{
-    el.onclick = ()=>{ signupIsStudent = (el.getAttribute('data-student') === 'yes'); renderAuthScreen(); };
-  });
 
   root.querySelector('#af-submit').onclick = async ()=>{
     const email = root.querySelector('#af-email').value.trim();
@@ -1130,7 +1122,6 @@ function renderAuthScreen(err, successMsg){
         const confirmPass = root.querySelector('#af-pass-confirm').value;
         if(!email){ renderAuthScreen('Vui lòng nhập email.'); return; }
         if(pass !== confirmPass){ renderAuthScreen('Mật khẩu xác nhận không khớp — kiểm tra lại.'); return; }
-        if(signupIsStudent === null){ renderAuthScreen('Vui lòng chọn bạn đã học khoá Xây Nhân Hiệu hay chưa.'); return; }
         btn.disabled = true; btn.textContent = 'Đang xử lý…';
         const full_name = root.querySelector('#af-name').value.trim();
         let referredByRefCode = null;

@@ -1340,3 +1340,7 @@ html body #main-content .dvq-nav .btn:disabled{ opacity:.45; box-shadow:none!imp
 .auth-shell .af-field:focus-within .af-ic{ background:linear-gradient(135deg,#F6D77C,#EA580C); }
 .auth-shell .af-field:focus-within .af-ic svg{ stroke:#1B1511; }
 .auth-shell .af-field input{ padding-left:60px!important; }
+
+/* Chữ nhận diện đăng nhập = đúng phông Hiểu Kênh (Be Vietnam Pro, không serif/mono) */
+.auth-shell h1.auth-title{ font-family:'Be Vietnam Pro',sans-serif!important; font-weight:900!important; letter-spacing:.02em; }
+.auth-shell .auth-eyebrow{ font-family:'Be Vietnam Pro',sans-serif!important; font-weight:800; letter-spacing:.1em; font-size:13px; }
