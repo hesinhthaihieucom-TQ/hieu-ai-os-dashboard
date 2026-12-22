@@ -514,7 +514,10 @@ function render(container, ctx){
     const arr = Array.isArray(items) ? items : (items ? [items] : []);
     const list = arr.filter(x=>x && String(x).trim());
     if(list.length===0) return '';
-    return `<div class="section${highlight?' highlight':''}"><h3>${esc(title)}</h3><ul>${list.map(x=>`<li>${escBold(x)}</li>`).join('')}</ul></div>`;
+    // Ít chữ (chị Quỳnh 22/12): chỉ hiện 3 ý đầu, phần còn lại gập sau "Xem thêm N ý".
+    const li = x=>`<li>${escBold(x)}</li>`;
+    const head = list.slice(0,3).map(li).join(''), rest = list.slice(3);
+    return `<div class="section${highlight?' highlight':''}"><h3>${esc(title)}</h3><ul>${head}</ul>${rest.length?`<details class="dv-more"><summary>Xem thêm ${rest.length} ý</summary><ul>${rest.map(li).join('')}</ul></details>`:''}</div>`;
   }
 
   // Ghép các cặp nhãn/giá trị, bỏ qua cặp nào rỗng — dùng cho các section gồm nhiều dòng con.
@@ -788,20 +791,13 @@ function render(container, ctx){
           const list = (Array.isArray(dt.danh_sach)?dt.danh_sach:[]).filter(d=>d && d.ten);
           if(!dt.uu_tien && list.length===0) return '';
           return `<div class="section"><h3>Dòng tiền phù hợp</h3>${dt.uu_tien?`<div class="body" style="margin-bottom:10px;">${esc(breakSentences(dt.uu_tien))}</div>`:''}
-          ${list.length?`<ul>${list.map(d=>`<li><b>${esc(d.ten)}</b>${d.thoi_han?` (${esc(d.thoi_han)})`:''}${d.ly_do?` — ${esc(d.ly_do)}`:''}</li>`).join('')}</ul>`:''}</div>`;
+          ${list.map(d=>`<details class="dv-item"><summary><b>${esc(d.ten)}</b>${d.thoi_han?`<span class="dv-chip">${esc(d.thoi_han)}</span>`:''}</summary>${d.ly_do?`<div class="dv-why">${esc(d.ly_do)}</div>`:''}</details>`).join('')}</div>`;
         })()}
         <div class="section">
           <h3>Lộ trình dẫn về dòng tiền</h3>
-          <div style="display:flex;flex-wrap:wrap;align-items:stretch;gap:0;">
-            ${(Array.isArray(r2.lo_trinh_dan_ve_dong_tien)?r2.lo_trinh_dan_ve_dong_tien:[]).map((b,i,arr)=>`
-              <div style="display:flex;align-items:center;">
-                <div style="min-width:140px;max-width:180px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);">
-                  <div style="font-size:12.5px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">Bước ${i+1}</div>
-                  <div style="font-weight:700;font-size:15px;margin-bottom:4px;">${esc(b.buoc)}</div>
-                  <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.4;">${esc(b.mo_ta)}</div>
-                </div>
-                ${i<arr.length-1?`<div style="padding:0 8px;color:var(--ink-soft);font-size:19px;">→</div>`:''}
-              </div>
+          <div class="dv-steps">
+            ${(Array.isArray(r2.lo_trinh_dan_ve_dong_tien)?r2.lo_trinh_dan_ve_dong_tien:[]).map((b,i)=>`
+              <details class="dv-step"><summary><span class="dv-n">${i+1}</span><span class="dv-t">${esc(b.buoc)}</span></summary>${b.mo_ta?`<div class="dv-why">${esc(b.mo_ta)}</div>`:''}</details>
             `).join('')}
           </div>
         </div>
