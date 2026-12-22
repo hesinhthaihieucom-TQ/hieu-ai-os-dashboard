@@ -151,8 +151,28 @@ function render(container, ctx){
     return `
       <div class="page-head"><div style="display:flex;align-items:center;gap:14px;">${pageIconHtml('tai-khoan')}<h1>Tài khoản</h1></div><p>Thông tin đăng nhập, ảnh đại diện, và cách lượt AI được tính để bạn tự lên kế hoạch dùng trong tháng.</p></div>
 
-      <div class="card" style="margin-bottom:20px;">
-        <h3 style="margin-bottom:12px;">Hồ sơ</h3>
+      ${(()=>{
+        const ri = remainingInfo();
+        const left = ri.remaining, pct = ri.limit ? Math.max(0,Math.min(100,Math.round(left/ri.limit*100))) : 0;
+        const nm = state.fullName || 'Chưa đặt tên';
+        const av = state.avatarPreview
+          ? `<img src="${state.avatarPreview}" alt="">`
+          : `<span>${esc(nm.charAt(0).toUpperCase())}</span>`;
+        return `<div class="tk-hero">
+          <div class="tk-hero-row">
+            <div class="tk-hero-av">${av}</div>
+            <div class="tk-hero-who"><div class="tk-hero-name">${esc(nm)}</div><div class="tk-hero-mail">${esc((ctx.user&&ctx.user.email)||'')}</div></div>
+          </div>
+          <div class="tk-meter">
+            <div class="tk-meter-top"><span class="tk-meter-k">Lượt AI còn lại</span><span class="tk-meter-v"><b>${left}</b> / ${ri.limit}</span></div>
+            <div class="tk-bar"><i style="width:${pct}%"></i></div>
+            <div class="tk-meter-s">${ri.isTrial ? 'Gói dùng thử · tính trọn đời' : 'Gói trả phí · tính theo chu kỳ tháng'}</div>
+          </div>
+        </div>`;
+      })()}
+
+      <div class="card tk-card">
+        <h3 class="tk-h"><span class="tk-hn">1</span>Hồ sơ</h3>
         <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
           ${state.avatarPreview
             ? `<img src="${state.avatarPreview}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;">`
@@ -174,8 +194,8 @@ function render(container, ctx){
         <div class="body" style="background:var(--accent-soft);padding:10px 12px;border-radius:8px;font-size:15px;">${esc((ctx.user&&ctx.user.email)||'')}</div>
       </div>
 
-      <div class="card" style="margin-bottom:20px;">
-        <h3 style="margin-bottom:12px;">Đổi mật khẩu</h3>
+      <div class="card tk-card">
+        <h3 class="tk-h"><span class="tk-hn">2</span>Đổi mật khẩu</h3>
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Mật khẩu mới (ít nhất 6 ký tự)</label>
         <input id="tk-pass" type="password" placeholder="Mật khẩu mới" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15.5px;margin-bottom:10px;">
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Nhập lại mật khẩu mới</label>
@@ -187,16 +207,16 @@ function render(container, ctx){
 
       <div class="hint-box" style="margin-bottom:20px;">🔔 Đặt giờ đăng bài mặc định và bật thông báo nhắc lịch ở tab <a href="#lich-dang">Lịch Đăng Bài → Thông báo &amp; giờ đăng</a>.</div>
 
-      <div class="card" style="margin-bottom:20px;">
-        <h3 style="margin-bottom:6px;">Giới thiệu bạn bè</h3>
+      <div class="card tk-card tk-ref">
+        <h3 class="tk-h"><span class="tk-hn">3</span>Giới thiệu bạn bè</h3>
         <div class="hint-box" style="margin-bottom:14px;">Chia sẻ link dưới đây — bạn bè bấm vào đăng ký sẽ được <b>giảm 15%</b> khi mua gói giá thường (không áp dụng gói ưu đãi/flash-sale), còn bạn được <b>tặng lượt AI</b> tương đương 15% giá trị đơn hàng của họ ngay khi họ thanh toán thành công lần đầu${ctx.profile&&ctx.profile.is_vip_partner?' (VIP Partner: 25%)':''}.<br><br>🌟 Giới thiệu thành công từ <b>${PARTNER_REFERRAL_THRESHOLD} người trở lên</b> — cộng dồn cả Xây Nhân Hiệu lẫn Sổ Dòng Tiền Tâm Thức — bạn sẽ được coi là <b>Hiểu Partner</b> của hệ sinh thái — từ đó thay vì tặng lượt AI, bạn sẽ được thưởng bằng <b>hoa hồng tiền mặt</b> — liên hệ để nhận sau khi đạt mốc.</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <input readonly value="${esc(referralLink())}" style="flex:1;min-width:220px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14.5px;background:var(--panel);" onclick="this.select()">
           <button class="btn btn-sm" data-action="copy-referral-link">${state.referralLinkCopied?'✓ Đã copy':'Copy link'}</button>
         </div>
-        <div style="display:flex;gap:24px;margin-top:14px;flex-wrap:wrap;">
-          <div><div style="font-size:20px;font-weight:700;color:var(--accent);">${state.hieuPartnerCount}</div><div style="font-size:13.5px;color:var(--ink-soft);">người đã giới thiệu thành công (mọi sản phẩm)</div></div>
-          <div><div style="font-size:20px;font-weight:700;color:var(--accent);">${state.referralLuotEarned}</div><div style="font-size:13.5px;color:var(--ink-soft);">lượt AI đã được tặng</div></div>
+        <div class="tk-stats">
+          <div class="tk-stat"><b>${state.hieuPartnerCount}</b><span>người đã giới thiệu thành công</span></div>
+          <div class="tk-stat"><b>${state.referralLuotEarned}</b><span>lượt AI đã được tặng</span></div>
         </div>
         ${state.hieuPartnerCount >= PARTNER_REFERRAL_THRESHOLD
           ? `<div style="margin-top:12px;padding:10px 14px;background:var(--accent-soft);border-radius:8px;font-size:14.5px;color:var(--accent);font-weight:600;">🌟 Bạn đã là Hiểu Partner của hệ sinh thái! Liên hệ để nhận hoa hồng tiền mặt.</div>`
@@ -206,15 +226,15 @@ function render(container, ctx){
           : `<div style="margin-top:10px;font-size:14px;color:var(--ink-soft);">Mua gói VIP Partner (55tr) để được +10 điểm % hoa hồng trên mọi sản phẩm — liên hệ Zalo để tìm hiểu.</div>`}
       </div>
 
-      <div class="card">
-        <h3 style="margin-bottom:6px;">Lượt AI — lên kế hoạch dùng trong tháng</h3>
+      <div class="card tk-card">
+        <h3 class="tk-h"><span class="tk-hn">4</span>Lượt AI — lên kế hoạch dùng trong tháng</h3>
         <div class="hint-box" style="margin-bottom:14px;">${limitLabel()}</div>
 
         <label style="display:block;font-family:'IBM Plex Mono',monospace;font-size:13.5px;text-transform:uppercase;letter-spacing:.04em;font-weight:700;color:var(--gold);margin-bottom:8px;">Mỗi hành động tốn bao nhiêu lượt</label>
         ${ACTION_WEIGHTS_DISPLAY.map(a=>`
-          <div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;">
+          <div class="tk-w">
             <span>${esc(a.label)}</span>
-            <span style="font-weight:700;color:var(--accent);white-space:nowrap;">${a.weight} lượt</span>
+            <span class="tk-w-n">${a.weight}<small>lượt</small></span>
           </div>
         `).join('')}
 

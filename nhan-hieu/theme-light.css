@@ -1196,3 +1196,62 @@ html body #main-content .fd-sheet .fmt-vid .vid-play{ background:#FF0000 !import
 .hk-res-act{ position:relative; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
 .hk-save{ border:none; border-radius:999px; padding:10px 16px; font-weight:800; font-size:14px; cursor:pointer; background:#1B1511; color:#F6D77C; } .hk-save.done{ background:#F3EBDD; color:#6B5B4B; }
 .hk-write{ font-weight:800; font-size:14px; color:#C2410C; cursor:pointer; }
+
+/* ===== Tài khoản + khung tên cuối thanh bên — kiểu tạp chí tối ánh vàng, cùng họ màu cam-nâu ===== */
+html body #main-content .tk-hero{ position:relative; overflow:hidden; border-radius:26px; padding:22px 20px 20px; margin:6px 0 22px; color:#FBF3E4; background:radial-gradient(520px 260px at 100% 0%,rgba(240,194,75,.34),transparent 62%),radial-gradient(380px 240px at 0% 110%,rgba(194,65,12,.30),transparent 60%),#1B1511; box-shadow:0 22px 44px -18px rgba(27,21,17,.65); }
+html body #main-content .tk-hero-row{ display:flex; align-items:center; gap:16px; }
+html body #main-content .tk-hero-av{ flex:0 0 76px; width:76px; height:76px; border-radius:50%; padding:3px; background:linear-gradient(145deg,#F6D77C,#C2410C); box-shadow:0 0 0 5px rgba(246,215,124,.16); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+html body #main-content .tk-hero-av img{ width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
+html body #main-content .tk-hero-av span{ width:100%; height:100%; border-radius:50%; background:#2A1F18; color:#F6D77C; display:flex; align-items:center; justify-content:center; font:italic 800 32px 'Playfair Display',serif; }
+html body #main-content .tk-hero-who{ min-width:0; }
+html body #main-content .tk-hero-name{ font:800 26px/1.15 'Playfair Display',serif; color:#fff; overflow-wrap:anywhere; }
+html body #main-content .tk-hero-mail{ margin-top:5px; font-size:14px; color:#E3D3B4; overflow-wrap:anywhere; }
+html body #main-content .tk-meter{ margin-top:20px; padding:14px 16px 13px; border-radius:18px; background:rgba(255,255,255,.07); border:1px solid rgba(246,215,124,.22); }
+html body #main-content .tk-meter-top{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+html body #main-content .tk-meter-k{ font:800 12.5px 'IBM Plex Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:#F6D77C; }
+html body #main-content .tk-meter-v{ font-size:15px; color:#E3D3B4; }
+html body #main-content .tk-meter-v b{ font:italic 800 34px/1 'Playfair Display',serif; color:#fff; margin-right:2px; }
+html body #main-content .tk-bar{ margin:10px 0 8px; height:10px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+html body #main-content .tk-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#F6D77C,#EA580C); }
+html body #main-content .tk-meter-s{ font-size:13.5px; color:#D9C8A6; }
+
+html body #main-content .tk-card{ position:relative; margin-bottom:20px!important; padding:22px 20px!important; border-radius:22px!important; background:#FFFDF8!important; border:1px solid #EBDDBF!important; border-top:5px solid #1B1511!important; box-shadow:0 16px 34px -22px rgba(27,21,17,.4)!important; }
+html body #main-content .tk-h{ display:flex; align-items:center; gap:12px; margin:0 0 16px!important; font:800 23px/1.2 'Playfair Display',serif!important; color:#1B1511!important; text-transform:none!important; letter-spacing:0!important; }
+html body #main-content .tk-hn{ flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:#1B1511; color:#F6D77C; display:flex; align-items:center; justify-content:center; font:italic 800 17px 'Playfair Display',serif; }
+html body #main-content .tk-card label{ font-family:'IBM Plex Mono',monospace!important; font-size:12.5px!important; letter-spacing:.1em; text-transform:uppercase; color:#9A6A12!important; }
+html body #main-content .tk-card input[type=text], html body #main-content .tk-card input[type=password], html body #main-content .tk-card input[type=number], html body #main-content .tk-card input[readonly]{ border:1.5px solid #E7D6B2!important; border-radius:14px!important; background:#FFFBF1!important; padding:12px 14px!important; font-size:16px!important; color:#1B1511; }
+html body #main-content .tk-card input[type=file]{ width:100%; padding:10px; border:1.5px dashed #D9B76A; border-radius:14px; background:#FFF7E3; font-size:14px; }
+html body #main-content .tk-card > div.body{ background:#F6EBD2!important; border-radius:14px!important; color:#5B3A12; }
+html body #main-content .tk-card .btn{ border-radius:999px!important; padding:11px 22px!important; font-weight:800!important; background:linear-gradient(135deg,#F6D77C,#EA580C)!important; color:#1B1511!important; box-shadow:0 10px 20px -10px rgba(234,88,12,.7)!important; border:0!important; }
+html body #main-content .tk-card img[style*="72px"]{ width:84px!important; height:84px!important; padding:3px; background:linear-gradient(145deg,#F6D77C,#C2410C); box-shadow:0 0 0 4px rgba(246,215,124,.2); }
+html body #main-content .tk-card .hint-box{ border-radius:16px!important; background:#F6EBD2!important; border:0!important; border-left:4px solid #C2410C!important; color:#4A2E10!important; }
+
+html body #main-content .tk-ref{ background:radial-gradient(420px 220px at 100% 0%,rgba(240,194,75,.30),transparent 62%),#1B1511!important; border:0!important; border-top:5px solid #F6D77C!important; color:#FBF3E4; }
+html body #main-content .tk-ref .tk-h{ color:#fff!important; }
+html body #main-content .tk-ref .tk-hn{ background:#F6D77C; color:#1B1511; }
+html body #main-content .tk-ref .hint-box{ background:rgba(255,255,255,.08)!important; border-left-color:#F6D77C!important; color:#F3E6C9!important; }
+html body #main-content .tk-ref input[readonly]{ background:rgba(255,255,255,.08)!important; border-color:rgba(246,215,124,.35)!important; color:#fff!important; }
+html body #main-content .tk-ref div{ color:inherit; }
+html body #main-content .tk-ref [style*="ink-soft"]{ color:#E3D3B4!important; }
+html body #main-content .tk-ref [style*="accent-soft"], html body #main-content .tk-ref [style*="gold-soft"]{ background:rgba(246,215,124,.14)!important; color:#F6D77C!important; }
+html body #main-content .tk-stats{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+html body #main-content .tk-stat{ padding:14px 14px 12px; border-radius:18px; background:rgba(255,255,255,.07); border:1px solid rgba(246,215,124,.22); }
+html body #main-content .tk-stat b{ display:block; font:italic 800 42px/1 'Playfair Display',serif; color:#F6D77C; }
+html body #main-content .tk-stat span{ display:block; margin-top:6px; font-size:13.5px; line-height:1.4; color:#E3D3B4; }
+
+html body #main-content .tk-w{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 0; border-bottom:1px dashed #E7D6B2; font-size:15px; color:#1B1511; }
+html body #main-content .tk-w:last-of-type{ border-bottom:0; }
+html body #main-content .tk-w-n{ flex:0 0 auto; min-width:58px; text-align:center; padding:5px 10px 4px; border-radius:14px; background:#1B1511; color:#F6D77C; font:italic 800 22px/1 'Playfair Display',serif; }
+html body #main-content .tk-w-n small{ display:block; margin-top:2px; font:700 10.5px 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; color:#E3D3B4; font-style:normal; }
+
+/* Khung tên cuối thanh bên: ảnh có viền vàng, hạn dùng + lượt thành 2 viên riêng, bớt dính chữ */
+.sidebar-foot .sf-top{ display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.sidebar-foot .sf-top img, .sidebar-foot .sf-top > div:first-child{ width:46px!important; height:46px!important; flex:0 0 46px; border-radius:50%!important; padding:2px; background:linear-gradient(145deg,#F6D77C,#C2410C)!important; box-shadow:0 0 0 3px rgba(246,215,124,.16); object-fit:cover; font:italic 800 20px 'Playfair Display',serif!important; color:#1B1511!important; }
+.sidebar-foot .sf-name{ min-width:0; font:800 19px/1.2 'Playfair Display',serif; color:#fff!important; white-space:normal; overflow-wrap:anywhere; }
+.sidebar-foot .sf-exp{ display:inline-block; margin-bottom:8px; padding:4px 11px; border-radius:999px; background:rgba(246,215,124,.14); border:1px solid rgba(246,215,124,.3); font-size:12.5px; color:#F6D77C!important; }
+.sidebar-foot .sf-exp b{ color:#F6D77C!important; }
+.sidebar-foot .sf-quota{ padding:9px 12px; border-radius:14px; background:rgba(255,255,255,.07); font-size:13px; line-height:1.45; color:#E7DCC4!important; }
+html body #main-content .tk-card div[style*="72px"]{ width:84px!important; height:84px!important; background:linear-gradient(145deg,#2A1F18,#1B1511)!important; color:#F6D77C!important; font:italic 800 34px 'Playfair Display',serif!important; box-shadow:0 0 0 3px #F6D77C, 0 0 0 7px rgba(246,215,124,.2); }
+html body #main-content .tk-ref b, html body #main-content .tk-ref strong{ color:#F6D77C!important; }
+html body #main-content .tk-ref .tk-stat b{ color:#F6D77C!important; }
+html body #main-content .tk-ref .btn{ margin-top:2px; }

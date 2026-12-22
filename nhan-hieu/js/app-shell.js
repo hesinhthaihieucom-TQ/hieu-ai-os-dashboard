@@ -112,13 +112,13 @@ function sidebarFootHtml(){
     ? `<img src="${p.avatar_url}" style="width:32px;height:32px;border-radius:50%;object-fit:cover;flex-shrink:0;">`
     : `<div style="width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15.5px;flex-shrink:0;">${esc(initial)}</div>`;
   return `
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+    <div class="sf-top">
       ${avatarHtml}
-      <div style="min-width:0;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(name)}</div>
+      <div class="sf-name">${esc(name)}</div>
     </div>
     ${(AppState.profile && AppState.profile.role !== 'admin' && AppState.profile.access_until)
-      ? `Hạn dùng: ${esc(new Date(AppState.profile.access_until).toLocaleDateString('vi-VN'))}<br>` : ''}
-    ${trialQuotaHint()}
+      ? `<div class="sf-exp">Hạn dùng · <b>${esc(new Date(AppState.profile.access_until).toLocaleDateString('vi-VN'))}</b></div>` : ''}
+    <div class="sf-quota">${trialQuotaHint()}</div>
   `;
 }
 // Danh sách đúng 13 endpoint có tính lượt (khớp checkAndConsumeTrialQuota ở từng file api/*.js) —
