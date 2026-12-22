@@ -10,8 +10,8 @@
     // Quỳnh 22/12: học viên "chưa biết lúc nào nên làm gì", chưa biết cài trả lời bình luận tự động: một tab riêng chỉ để chỉ cách dùng.
     { ic:'🗓️', nhom:'Bắt đầu', key:'cach-dung',  ten:'Dùng mỗi ngày', tinh:true },
     { ic:'🧰', nhom:'Bắt đầu', key:'cong-cu',    ten:'Bộ công cụ', tinh:true },
-    { ic:'👤', nhom:'Làm 1 lần đầu', key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
-    { ic:'🔗', nhom:'Làm 1 lần đầu', key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
+    { ic:'👤', nhom:'Mỗi tháng và khi cần', key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
+    { ic:'🔗', nhom:'Mỗi tháng và khi cần', key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
     { ic:'📅', nhom:'Mỗi tuần', key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
     { ic:'📊', nhom:'Mỗi tuần', key:'tuan',       ten:'Báo cáo tuần',   lenh:'/hieukenh-6-tuan' },
     { ic:'📝', nhom:'Mỗi ngày', key:'hom-nay',    ten:'Bài hôm nay',    lenh:'/hieukenh-4-hom-nay' },
@@ -1217,7 +1217,7 @@
   }
   // Danh sách lệnh: chuyển từ tab Bắt đầu sang tab Dùng mỗi ngày (Quỳnh 22/12), cho tab Bắt đầu chỉ còn việc cài
   function dsLenh(root){
-    var L=[['Làm 1 lần đầu (theo thứ tự)',[['/hieukenh-1-phan-tich-kenh','Claude đọc Facebook của bạn, hỏi vài câu bấm chọn, tìm chủ đề hợp với bạn, các kênh nên học, giờ đăng riêng, và học giọng viết của bạn.','Hồ sơ kênh'],['/hieukenh-2-lap-lich-chu-de','Lập lịch đăng tuần kèm giờ đăng tốt nhất. Từ đó mỗi Chủ nhật tự làm lịch tuần sau.','Lịch đăng tuần'],['/hieukenh-3-bo-link','Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời. Làm mới mỗi tháng.','Link & câu mời']]],
+    var L=[['Lần đầu làm theo thứ tự 1, 2, 3',[['/hieukenh-1-phan-tich-kenh','Mỗi tháng 1 lần. Claude đọc Facebook của bạn, tìm chủ đề hợp với bạn, các kênh nên học, giờ đăng riêng, học giọng viết của bạn. Các tháng sau chỉ cập nhật theo số liệu mới, không hỏi lại từ đầu.','Hồ sơ kênh'],['/hieukenh-2-lap-lich-chu-de','Mỗi tuần 1 lần. Lập lịch đăng tuần kèm giờ đăng tốt nhất. Đặt lịch rồi thì tự chạy 21h Chủ nhật.','Lịch đăng tuần'],['/hieukenh-3-bo-link','Khi nào cần thì làm: lần đầu, khi có sản phẩm mới hay đổi link. Gom link sản phẩm của bạn và món Shopee hợp kênh, viết sẵn câu mời.','Link & câu mời']]],
       ['Mỗi ngày',[['/hieukenh-4-hom-nay','Gõ mỗi sáng: bài cần đăng hôm nay, viết sẵn theo bài viral cùng chủ đề.','Bài hôm nay'],['/hieukenh-5-dang-va-tuong-tac','Claude đăng giúp bài bạn đã bấm Duyệt (từ tuần thứ 3 thêm Fanpage, TikTok, YouTube).','Đăng tự động'],['/hieukenh-7-binh-luan đặt lịch','Gõ một lần để Claude tự trả lời bình luận mỗi giờ, lọc người hỏi mua.','Bình luận']]],
       ['Mỗi tuần (tự chạy tối Chủ nhật)',[['/hieukenh-6-tuan','Đọc số liệu cả tuần, chỉnh giờ đăng theo bài đang chạy tốt, rồi làm lịch tuần sau.','Báo cáo tuần']]]];
     
@@ -1302,6 +1302,7 @@
       ['💬','Cả ngày, 7h đến 22h','Claude tự chạy','Mỗi giờ Claude đọc bình luận mới, trả lời theo cài đặt của bạn, gửi link cho người hỏi mua. Câu nhạy cảm (buồn, bệnh, khiếu nại, tiền) Claude để lại cho bạn ở tab <b>Bình luận</b>.'],
       ['📱','Tối, 5 phút','Bạn','Mở tab <b>Bình luận</b> trả lời những câu Claude để lại. Tick "Đã đăng" ở tab <b>Bài hôm nay</b> để báo cáo tuần đếm đúng.'],
       ['🌙','Chủ nhật 20h và 21h','Claude tự chạy','20h: báo cáo tuần (đọc số liệu, bài nào đã đăng, bài nào chưa). 21h: làm lịch tuần sau, bài tuần này chưa đăng được giữ lại dùng tiếp.'],
+      ['🔁','Mỗi tháng 1 lần','Bạn','Gõ <code>/hieukenh-1-phan-tich-kenh</code> để Claude phân tích lại kênh theo số liệu mới: bài nào đang thắng, giờ đăng, kênh viral mới. Không hỏi lại từ đầu. Có sản phẩm mới hay đổi link thì gõ <code>/hieukenh-3-bo-link</code>.'],
       ['📊','Sáng thứ 2, 10 phút','Bạn','Mở tab <b>Báo cáo tuần</b> đọc 3 việc cần sửa. Mở tab <b>Lịch đăng tuần</b> xem tuần mới, bấm chọn bài cho từng ô.']];
     var c1=el('div','kvcard kvcd-ngay'); c1.style.cssText='padding:14px 16px;margin:0 0 12px';
     c1.innerHTML='<h3 style="margin:0 0 10px">🗓️ Lúc nào làm gì</h3>'+NGAY.map(function(x){
@@ -1450,6 +1451,7 @@
     else if(!P['lich']) viec={t:'Tiếp theo: lập lịch đăng tuần.',l:'/hieukenh-2-lap-lich-chu-de'};
     else if(!P['bo-link']) viec={t:'Tiếp theo: gom link sản phẩm, để bài nào cũng gắn sẵn link.',l:'/hieukenh-3-bo-link'};
     else if(!hn||(!homNay(hn.updated_at)&&ng<hnIso)) viec={t:'Sáng nay chưa có bài. Gõ lệnh này trên máy tính để Claude viết bài hôm nay.',l:'/hieukenh-4-hom-nay',g:'hom-nay',gt:'Xem tab Bài hôm nay'};
+    else if(P['ho-so'].updated_at&&(now-new Date(P['ho-so'].updated_at))>30*864e5) viec={t:'Đã hơn 1 tháng chưa phân tích lại kênh. Gõ lệnh này để Claude cập nhật theo số liệu mới.',l:'/hieukenh-1-phan-tich-kenh'};
     else if(now.getDay()===1&&P['tuan']&&cur!=='tuan') viec={t:'Hôm nay thứ 2: đọc báo cáo tuần và xem lịch tuần mới.',g:'tuan',gt:'Mở Báo cáo tuần'};
     else if(!(dd.cai_dat_bl||{}).lan_cuoi) viec={t:'Chưa cài trả lời bình luận tự động. Cài một lần, 5 phút.',g:'cach-dung',gt:'Xem cách cài'};
     else viec={t:'Hôm nay đủ việc rồi. Đăng đúng giờ ở tab Lịch, tối nhớ xem tab Bình luận.',ok:1};
