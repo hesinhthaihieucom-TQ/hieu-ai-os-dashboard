@@ -532,6 +532,19 @@ function render(container, ctx){
   // nhiều bài (phản hồi chị Quỳnh 2026-08-24: "nhiều content nhìn rối mắt quá... sao vài cái có vài
   // cái không vậy"). Gộp hết vào ĐÚNG 1 khối "Tuỳ chọn ▾" duy nhất mỗi bài — mọi card giờ cùng 1
   // hình dạng ngoài (tiêu đề + preview + 1 nút Tuỳ chọn), khác nhau ở NỘI DUNG bên trong khi mở ra.
+  // "Đổi trục" cho bài của chính người dùng (chị Quỳnh 22/12: Tuỳ chọn phải có phần đổi, vd bài Tâm linh/Tài chính…).
+  function pillarChangeHtml(table, id, tags){
+    const cur = PILLARS.find(p=>(tags||[]).includes(p.key)) || PILLARS.find(p=>p.tags.some(t=>(tags||[]).includes(t)));
+    const cp = cur ? cur.key : '';
+    return `
+      <div>
+        <label style="display:block;font-size:13px;color:var(--ink-soft);margin-bottom:4px;font-weight:600;">🏷️ Đổi trục nội dung</label>
+        <select data-set-pillar="${table}:${id}" style="width:100%;font-size:15px;padding:8px;">
+          <option value="" ${!cp?'selected':''}>— Chưa phân loại —</option>
+          ${PILLARS.map(p=>`<option value="${p.key}" ${cp===p.key?'selected':''}>${esc(p.label)}</option>`).join('')}
+        </select>
+      </div>`;
+  }
   function postOptionsPanelHtml(p){
     const isOpen = state.expandedOptionsIds.has(p.id);
     return `
@@ -634,6 +647,7 @@ function render(container, ctx){
         </div>
         ${p.day_bai_plan ? dayBaiPlanCopyHtml(p) : ''}
         ${writeActionHtml(key)}
+        ${pillarChangeHtml('posts', p.id, p.tags)}
         ${ctaParts.length ? `
           <div style="display:flex;flex-direction:column;gap:8px;">
             ${ctaParts.map(part=>copyRowHtml(part.label, part.value)).join('')}
@@ -786,6 +800,7 @@ function render(container, ctx){
         </div>
         ${state.promoteErrorFor===b.id?`<div class="error-box">${esc(state.promoteError)}</div>`:''}
         ${writeActionHtml('personal:'+b.id)}
+        ${pillarChangeHtml('content_bank_personal', b.id, b.tags)}
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--line);">
           ${(b.share_status==='pending'||b.share_status==='approved')?'<span></span>'
             // "bài nào ở kho của tôi đã đề xuất lên kho chung xong và được duyệt thì phải hiển thị là
@@ -836,7 +851,7 @@ function render(container, ctx){
     const currentPillar = (b.tags && b.tags[0]) || '';
     return `
       <div>
-        <span style="cursor:pointer;font-size:14.5px;color:var(--ink-soft);font-weight:700;" data-admin-menu-toggle="${b.id}">⋯</span>
+        <span class="kh-opts-btn" data-admin-menu-toggle="${b.id}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'đổi trục, xoá ▾'}</span>
         ${isOpen ? `
           <div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px;background:var(--panel);">
             <div>
@@ -883,10 +898,11 @@ function render(container, ctx){
       const used = usageCountFor('shared:'+b.id);
       return `
       <div class="section kh-card">
-        <div class="kh-card-head"><h3>${esc(khClean(b.title))}</h3>${adminMenuHtml(b)}</div>
+        <div class="kh-card-head"><h3>${esc(khClean(b.title))}</h3></div>
         <div class="kh-chips">${src?khChip(esc(src),'src'):''}${pl}${isVoice?khChip('✓ Giọng mẫu','ok'):''}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${contentBodyHtml('shared:'+b.id, b.content, { protected:true })}
         ${writeActionHtml('shared:'+b.id)}
+        ${isAdmin ? `<div class="kh-opts">${adminMenuHtml(b)}</div>` : ''}
       </div>`;
     });
   }
@@ -1054,6 +1070,17 @@ function render(container, ctx){
     });
     // Menu admin "⋯" cho Kho Content Viral (2026-08-31 xoá + 2026-09-01 đổi trục, gộp chung 1 nút
     // theo yêu cầu chị Quỳnh) — chỉ admin thấy (isAdmin, khai báo đầu render()).
+    container.querySelectorAll('[data-set-pillar]').forEach(el=>{
+      el.onchange = async ()=>{
+        const [table, id] = el.getAttribute('data-set-pillar').split(':');
+        const v = el.value || null;
+        el.disabled = true;
+        const { error } = await ctx.supabase.from(table).update({ tags: v ? [v] : [] }).eq('id', id);
+        if(error){ alert('Chưa đổi được trục, thử lại nhé.'); el.disabled = false; return; }
+        if(table==='posts') await loadPosts(); else await loadPersonal();
+        draw();
+      };
+    });
     container.querySelectorAll('[data-admin-menu-toggle]').forEach(el=>{
       el.onclick = ()=>{
         const id = el.getAttribute('data-admin-menu-toggle');

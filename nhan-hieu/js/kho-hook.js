@@ -554,7 +554,7 @@ function render(container, ctx){
     const currentPillar = (h.tags && h.tags[0]) || '';
     return `
       <div>
-        <span style="cursor:pointer;font-size:14.5px;color:var(--ink-soft);font-weight:700;" data-admin-menu-toggle="${key}">⋯</span>
+        <span class="kh-opts-btn" data-admin-menu-toggle="${key}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'đổi trục, xoá ▾'}</span>
         ${isOpen ? `
           <div style="margin-top:8px;padding:10px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px;background:var(--panel);">
             <div>
@@ -587,10 +587,11 @@ function render(container, ctx){
       const used = usageCountFor(h._src+':'+h.id);
       return `
       <div class="section kh-card">
-        <div class="kh-card-head"><h3>${esc(khClean(h.hook_text))}</h3>${adminMenuHtml(h)}</div>
+        <div class="kh-card-head"><h3>${esc(khClean(h.hook_text))}</h3></div>
         <div class="kh-chips">${khChip(h._src==='content' ? 'Từ Kho Content' : esc(categoryLabel(h.category)),'src')}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${h.note?`<div class="kh-body expanded" style="color:var(--ink-soft);font-size:14.5px!important;">${esc(h.note)}</div>`:''}
         ${writeActionHtml(h._src+':'+h.id)}
+        ${isAdmin ? `<div class="kh-opts">${adminMenuHtml(h)}</div>` : ''}
       </div>`;
     });
   }
