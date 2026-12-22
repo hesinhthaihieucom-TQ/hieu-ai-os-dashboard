@@ -798,3 +798,13 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 .hj-row.done .hj-t b{ color:#6B7280; font-weight:600; }
 .hj-go{ font-size:13px; font-weight:700; color:#9CA3AF; white-space:nowrap; } .hj-row.next .hj-go{ color:#EA580C; }
 .hj-why{ margin:0 0 2px 46px; font-size:13.5px; }
+
+.hj-map{ background:#fff; border:1px solid #FBD9B5; border-radius:22px; padding:16px 14px 12px; margin-bottom:16px; box-shadow:0 6px 18px rgba(194,65,12,.08); }
+.hj-map .hj-head{ margin:0 4px 6px; }
+.hj-map .journey-map{ max-width:420px; margin:0 auto; }
+.hj-list summary{ cursor:pointer; font-weight:800; color:#EA580C; font-size:15px; list-style:none; }
+.hj-list summary::-webkit-details-marker{ display:none; }
+.hj-list[open] summary{ margin-bottom:6px; }
+.hj-map .hj-head{ flex-wrap:nowrap; gap:8px; align-items:center; }
+.hj-map .hj-head .map-title{ font-size:16px!important; white-space:nowrap; font-family:'Be Vietnam Pro',sans-serif!important; text-transform:none!important; letter-spacing:0!important; }
+.hj-map .hj-count{ white-space:nowrap; }

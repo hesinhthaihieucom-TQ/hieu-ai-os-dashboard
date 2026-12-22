@@ -181,6 +181,43 @@ function render(container, ctx){
 
   // Hành trình dạng gọn (Quỳnh 22/12: bản đồ SVG + dòng thời gian "rối mắt"): 1 thẻ "Bước tiếp theo" to rõ
   // chỉ MỘT nút bấm, bên dưới là danh sách phẳng 5 bước chia 2 nhóm — không đường nối, không bản đồ, không bóng đổ lệch.
+  // Bản đồ hành trình v2 (Quỳnh 22/12: "vẫn phải là bản đồ hành trình"): 1 con đường uốn lượn duy nhất, 5 trạm
+  // luân phiên trái/phải, nhãn nằm NGOÀI vòng tròn ở phía trống nên không đè lên nhau như bản cũ.
+  function journeyMapHtml(nextIdx){
+    const X=[78,282,78,282,78]; // trạm 1..5 (trái/phải xen kẽ)
+    const Y=[86,196,336,446,556];
+    const done = i => !!state.done[STEPS[i].key];
+    let segs='';
+    for(let i=0;i<4;i++){
+      const x1=X[i],y1=Y[i],x2=X[i+1],y2=Y[i+1],my=(y1+y2)/2;
+      const d=`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
+      segs += `<path d="${d}" fill="none" stroke="${done(i)?'#EA580C':'#D6D3D1'}" stroke-width="${done(i)?6:5}" stroke-linecap="round" ${done(i)?'':'stroke-dasharray="1 11"'}/>`;
+    }
+    const nodes = STEPS.map((s,i)=>{
+      const left = X[i] < 180, tx = left ? X[i]+46 : X[i]-46, anchor = left ? 'start' : 'end';
+      const isD = done(i), isN = i===nextIdx;
+      const fill = isD ? '#16A34A' : (isN ? '#EA580C' : '#fff');
+      const stroke = isD ? '#16A34A' : (isN ? '#EA580C' : '#D6D3D1');
+      const inner = isD ? `<path d="M${X[i]-12},${Y[i]+1} l8,8 l16,-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
+        : `<text x="${X[i]}" y="${Y[i]+8}" text-anchor="middle" font-size="22" font-weight="800" fill="${isN?'#fff':'#9CA3AF'}">${i+1}</text>`;
+      const tag = isN ? `<text x="${tx}" y="${Y[i]+37}" text-anchor="${anchor}" font-size="13" font-weight="800" fill="#EA580C">BẤM ĐỂ BẮT ĐẦU →</text>` : '';
+      return `<g data-key="${s.key}" style="cursor:pointer;">
+        ${isN?`<circle class="map-pulse" cx="${X[i]}" cy="${Y[i]}" r="32" fill="#EA580C" opacity=".35"/>`:''}
+        <circle cx="${X[i]}" cy="${Y[i]}" r="32" fill="${fill}" stroke="${stroke}" stroke-width="4"/>${inner}
+        <text x="${tx}" y="${Y[i]-4}" text-anchor="${anchor}" font-size="19" font-weight="800" fill="${isD?'#6B7280':'#111827'}">${esc(s.roadmapLabel)}</text>
+        <text x="${tx}" y="${Y[i]+16}" text-anchor="${anchor}" font-size="13" fill="#6B7280">${esc(s.time)}</text>
+        ${tag}
+      </g>`;
+    }).join('');
+    return `<svg class="journey-map" viewBox="0 0 360 620" role="img" aria-label="Bản đồ hành trình 5 bước">
+      ${segs}
+      <rect x="4" y="14" width="352" height="30" rx="15" fill="#FFEDD5"/><text x="180" y="34" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1.6" fill="#C2410C">NỀN TẢNG · LÀM 1 LẦN</text>
+      <rect x="4" y="254" width="352" height="30" rx="15" fill="#E5E7EB"/><text x="180" y="274" text-anchor="middle" font-size="12.5" font-weight="800" letter-spacing="1.6" fill="#4B5563">LẶP LẠI MỖI TUẦN</text>
+      ${nodes}
+      <text x="180" y="610" text-anchor="middle" font-size="13" fill="#9CA3AF" font-style="italic">↻ rồi quay lại tuần sau</text>
+    </svg>`;
+  }
+
   function journeyHtml(nextIdx){
     const doneCount = STEPS.filter(s=>state.done[s.key]).length;
     const next = nextIdx >= 0 ? STEPS[nextIdx] : null;
@@ -205,11 +242,11 @@ function render(container, ctx){
       }).join('');
       return `<div class="hj-g">${esc(STEP_GROUP_LABEL[g])}</div>${rows}`;
     }).join('');
-    return `${hero}
-      <div class="card hj-card">
-        <div class="hj-head"><h3 class="map-title">Việc cần làm</h3><span class="hj-count">${doneCount}/${STEPS.length} xong</span></div>
-        ${groups}
-      </div>`;
+    return `<div class="hj-map">
+        <div class="hj-head"><h3 class="map-title">🗺️ Bản đồ hành trình</h3><span class="hj-count">${doneCount}/${STEPS.length} xong</span></div>
+        ${journeyMapHtml(nextIdx)}
+      </div>
+      <details class="card hj-card hj-list"><summary>Xem lý do từng bước</summary>${groups}</details>`;
   }
 
   function html(){
