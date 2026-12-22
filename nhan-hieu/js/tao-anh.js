@@ -580,17 +580,21 @@ function render(container, ctx){
   function draw(){ container.innerHTML = html(); bind(); ensureFontsThenPaint(); }
 
   async function ensureFontsThenPaint(){
+    // Google Fonts cắt mỗi font thành nhiều gói theo bảng chữ (latin / vietnamese...), trình duyệt chỉ tải gói nào
+    // có chữ được hỏi tới. Hỏi bằng "50px" thì chỉ tải gói latin → canvas vẽ Ư Ơ Đ Ả... bằng font dự phòng (chữ
+    // lệch kiểu, tiêu đề Anton nhìn như lỗi font, chị Quỳnh báo 22/12). Phải kèm mẫu chữ tiếng Việt khi tải.
+    const VN_SAMPLE = 'AaĂăÂâĐđÊêÔôƠơƯưẠẢẤẦẨẪẬẮẰẲẴẶẸẺẼẾỀỂỄỆỈỊỌỎỐỒỔỖỘỚỜỞỠỢỤỦỨỪỬỮỰỲỴỶỸ';
     try{ await Promise.all([
-      document.fonts.load("400 50px 'Anton'"),
-      document.fonts.load("700 50px 'Montserrat'"),
-      document.fonts.load("800 50px 'Montserrat'"),
-      document.fonts.load("italic 500 50px 'Montserrat'"),
-      document.fonts.load("italic 600 50px 'Montserrat'"),
-      document.fonts.load("italic 700 50px 'Playfair Display'"),
-      document.fonts.load("900 50px 'Playfair Display'"),
-      document.fonts.load("800 50px 'Playfair Display'"),
-      document.fonts.load("700 50px 'Be Vietnam Pro'"),
-      document.fonts.load("800 50px 'Be Vietnam Pro'"),
+      document.fonts.load("400 50px 'Anton'", VN_SAMPLE),
+      document.fonts.load("700 50px 'Montserrat'", VN_SAMPLE),
+      document.fonts.load("800 50px 'Montserrat'", VN_SAMPLE),
+      document.fonts.load("italic 500 50px 'Montserrat'", VN_SAMPLE),
+      document.fonts.load("italic 600 50px 'Montserrat'", VN_SAMPLE),
+      document.fonts.load("italic 700 50px 'Playfair Display'", VN_SAMPLE),
+      document.fonts.load("900 50px 'Playfair Display'", VN_SAMPLE),
+      document.fonts.load("800 50px 'Playfair Display'", VN_SAMPLE),
+      document.fonts.load("700 50px 'Be Vietnam Pro'", VN_SAMPLE),
+      document.fonts.load("800 50px 'Be Vietnam Pro'", VN_SAMPLE),
     ]); } catch(e){}
     paintAll();
   }
