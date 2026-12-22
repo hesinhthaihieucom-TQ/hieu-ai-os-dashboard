@@ -185,54 +185,58 @@ function render(container, ctx){
   // trời + mặt trời + đồi, con đường nhựa có vạch trắng, đoạn đã đi tô cam (đo bằng pathLength), mỗi trạm là
   // ghim tròn có icon riêng của bước, thẻ tên trắng nổi bên cạnh, cờ đích ở cuối.
   function journeyMapHtml(nextIdx){
-    // Bản đồ kiểu "tuyến đường" nền tối ánh vàng (cùng ngôn ngữ đầu trang tạp chí): đường mảnh, trạm tròn, chữ serif — gọn, sang, không hoạt hình (chị Quỳnh 22/12: "trông cho chuyên nghiệp hơn").
-    const X=[74,286,74,286,74], Y=[112,238,392,518,644];
+    // Bản đồ NGANG (chị Quỳnh 22/12: "vẽ kiểu dạng ngang ngang"): đường uốn lượn trái → phải, các trạm so le
+    // lên/xuống, vuốt ngang để xem; tự cuộn sao cho "bước tiếp theo" nằm giữa màn hình (xem bind()).
+    const X=[96,270,444,618,792], Y=[168,104,168,104,168], W=960, H=300;
     const done = i => !!state.done[STEPS[i].key];
     let d = `M${X[0]},${Y[0]}`;
-    for(let i=0;i<4;i++){ const my=(Y[i]+Y[i+1])/2; d += ` C${X[i]},${my} ${X[i+1]},${my} ${X[i+1]},${Y[i+1]}`; }
+    for(let i=0;i<4;i++){ const mx=(X[i]+X[i+1])/2; d += ` C${mx},${Y[i]} ${mx},${Y[i+1]} ${X[i+1]},${Y[i+1]}`; }
     const prog = nextIdx < 0 ? 100 : Math.round(nextIdx/4*100);
     const route = `
       <path d="${d}" pathLength="100" fill="none" stroke="#6B5A45" stroke-width="2" stroke-linecap="round" stroke-dasharray="1.2 1.6"/>
       ${prog>0?`<path d="${d}" pathLength="100" fill="none" stroke="url(#hjGold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${prog} 100"/>`:''}`;
     const nodes = STEPS.map((st,i)=>{
-      const left = X[i] < 180, cx0 = X[i], cy0 = Y[i];
+      const cx0 = X[i], cy0 = Y[i];
       const isD = done(i), isN = i===nextIdx;
-      const tx = left ? cx0+46 : cx0-46, anchor = left ? 'start' : 'end';
       const fill = isD ? 'url(#hjGold)' : (isN ? '#FFF4E2' : '#2A211A');
       const stroke = isD ? '#F6D77C' : (isN ? '#F97316' : '#6B5A45');
       const ic = isD ? '#3B2A12' : (isN ? '#C2410C' : '#A8946F');
       const icon = `<svg x="${cx0-12}" y="${cy0-12}" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${ic}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PAGE_ICON_SVG[st.key]||''}</svg>`;
       const badge = isD ? `<circle cx="${cx0+21}" cy="${cy0-21}" r="9" fill="#16A34A" stroke="#1B1511" stroke-width="2"/><path d="M${cx0+17.5},${cy0-21} l2.6,2.8 l4.4,-5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : '';
       const sub = isN ? `<tspan font-weight="800" fill="#FDBA74">BẤM ĐỂ BẮT ĐẦU →</tspan>` : esc(st.time);
+      const ty = cy0 + 58;
       return `<g data-key="${st.key}" style="cursor:pointer;">
         ${isN?`<circle class="map-pulse" cx="${cx0}" cy="${cy0}" r="34" fill="#F97316" opacity=".35"/>`:''}
         <circle cx="${cx0}" cy="${cy0}" r="30" fill="#1B1511"/>
         <circle cx="${cx0}" cy="${cy0}" r="26" fill="${fill}" stroke="${stroke}" stroke-width="${isN?3:2}"/>
         ${icon}${badge}
-        <text x="${tx}" y="${cy0-14}" text-anchor="${anchor}" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#C9A66B">BƯỚC ${String(i+1).padStart(2,'0')}</text>
-        <text x="${tx}" y="${cy0+8}" text-anchor="${anchor}" font-family="'Playfair Display',Georgia,serif" font-size="21" font-weight="800" fill="${isD?'#CDBFA8':'#FBF3E4'}">${esc(st.roadmapLabel)}</text>
-        <text x="${tx}" y="${cy0+27}" text-anchor="${anchor}" font-size="12.5" fill="#B9A27A">${sub}</text>
-        <rect x="${left?cx0-30:cx0-120}" y="${cy0-36}" width="${150}" height="72" fill="transparent"/>
+        <text x="${cx0}" y="${ty}" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#C9A66B">BƯỚC ${String(i+1).padStart(2,'0')}</text>
+        <text x="${cx0}" y="${ty+24}" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="21" font-weight="800" fill="${isD?'#CDBFA8':'#FBF3E4'}">${esc(st.roadmapLabel)}</text>
+        <text x="${cx0}" y="${ty+44}" text-anchor="middle" font-size="12.5" fill="#B9A27A">${sub}</text>
+        <rect x="${cx0-80}" y="${cy0-36}" width="160" height="150" fill="transparent"/>
       </g>`;
     }).join('');
-    const midY = (Y[1]+Y[2])/2;
+    const divX = (X[1]+X[2])/2;
     const bands = `
-      <text x="26" y="44" font-size="10.5" font-weight="800" letter-spacing="2.4" fill="#C9A66B">NỀN TẢNG · LÀM 1 LẦN</text>
-      <line x1="26" y1="54" x2="334" y2="54" stroke="#6B5A45" stroke-width="1" stroke-opacity=".6"/>
-      <text x="26" y="${midY-6}" font-size="10.5" font-weight="800" letter-spacing="2.4" fill="#C9A66B">LẶP LẠI · MỖI TUẦN</text>
-      <line x1="26" y1="${midY+4}" x2="334" y2="${midY+4}" stroke="#6B5A45" stroke-width="1" stroke-opacity=".6"/>`;
-    const flag = `<g transform="translate(${X[4]-8},${Y[4]+78})"><line x1="0" y1="0" x2="0" y2="-24" stroke="#C9A66B" stroke-width="2.4" stroke-linecap="round"/><path d="M1.2,-24 L22,-18 L1.2,-10 Z" fill="#F97316"/></g>
-      <text x="${X[4]+22}" y="${Y[4]+64}" font-size="12.5" font-weight="700" fill="#FDBA74">Xong rồi quay lại tuần sau ↻</text>`;
-    return `<svg class="journey-map" viewBox="0 0 360 756" role="img" aria-label="Bản đồ hành trình 5 bước">
+      <text x="26" y="38" font-size="10.5" font-weight="800" letter-spacing="2.4" fill="#C9A66B">NỀN TẢNG · LÀM 1 LẦN</text>
+      <line x1="26" y1="48" x2="${divX-14}" y2="48" stroke="#6B5A45" stroke-width="1" stroke-opacity=".6"/>
+      <line x1="${divX}" y1="26" x2="${divX}" y2="${H-26}" stroke="#6B5A45" stroke-width="1" stroke-dasharray="3 5" stroke-opacity=".7"/>
+      <text x="${divX+16}" y="38" font-size="10.5" font-weight="800" letter-spacing="2.4" fill="#C9A66B">LẶP LẠI · MỖI TUẦN</text>
+      <line x1="${divX+16}" y1="48" x2="${W-26}" y2="48" stroke="#6B5A45" stroke-width="1" stroke-opacity=".6"/>`;
+    const flag = `<g transform="translate(${X[4]+78},${Y[4]+16})"><line x1="0" y1="0" x2="0" y2="-26" stroke="#C9A66B" stroke-width="2.4" stroke-linecap="round"/><path d="M1.2,-26 L22,-19 L1.2,-11 Z" fill="#F97316"/></g>
+      <text x="${X[4]+78}" y="${Y[4]+44}" font-size="12.5" font-weight="700" fill="#FDBA74">Xong rồi, quay lại</text>
+      <text x="${X[4]+78}" y="${Y[4]+62}" font-size="12.5" font-weight="700" fill="#FDBA74">tuần sau ↻</text>`;
+    return `<div class="jm-scroll" data-next-x="${nextIdx>=0?X[nextIdx]:X[4]}" data-w="${W}">
+      <svg class="journey-map jm-h" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Bản đồ hành trình 5 bước, vuốt ngang để xem">
       <defs>
         <linearGradient id="hjGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D77C"/><stop offset="1" stop-color="#E2A93B"/></linearGradient>
         <radialGradient id="hjGlow" cx=".85" cy="0" r=".9"><stop offset="0" stop-color="#F0C24B" stop-opacity=".28"/><stop offset="1" stop-color="#F0C24B" stop-opacity="0"/></radialGradient>
       </defs>
-      <rect width="360" height="756" rx="22" fill="#1B1511"/>
-      <rect width="360" height="756" rx="22" fill="url(#hjGlow)"/>
-      <rect x=".75" y=".75" width="358.5" height="754.5" rx="21.5" fill="none" stroke="#F0C24B" stroke-opacity=".25"/>
+      <rect width="${W}" height="${H}" rx="22" fill="#1B1511"/>
+      <rect width="${W}" height="${H}" rx="22" fill="url(#hjGlow)"/>
       ${bands}${route}${nodes}${flag}
-    </svg>`;
+    </svg></div>
+    <div class="jm-hint">← vuốt ngang để xem hết 5 bước →</div>`;
   }
 
   function journeyHtml(nextIdx){
@@ -384,6 +388,9 @@ function render(container, ctx){
   }
 
   function bind(){
+    // Cuộn bản đồ ngang sao cho bước tiếp theo nằm giữa khung (lần đầu mở trang).
+    const jm = container.querySelector('.jm-scroll');
+    if(jm){ const nx = Number(jm.getAttribute('data-next-x'))||0; jm.scrollLeft = Math.max(0, nx - jm.clientWidth/2); }
     container.querySelectorAll('[data-key]').forEach(el=>{
       el.onclick = ()=>{ location.hash = el.getAttribute('data-key'); };
     });
