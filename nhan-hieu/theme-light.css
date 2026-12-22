@@ -1378,3 +1378,22 @@ html body #main-content .dvq-nav .btn:disabled{ opacity:.45; box-shadow:none!imp
 
 /* Ô gõ @tên kênh nằm trong viên thuốc trắng: phải phẳng, không viền/đổ bóng/chiều cao riêng (lỗi lệch ảnh chị gửi 22/12) */
 html body #main-content .id-handle input, html body #main-content .id-handle textarea{ border:0!important; background:none!important; box-shadow:none!important; border-radius:0!important; min-height:0!important; height:34px!important; padding:6px 8px!important; line-height:22px!important; margin:0!important; font-size:15.5px!important; }
+
+/* ===== Màn chờ AI: thẻ tiến độ tối ánh vàng — số % lớn, thanh có vệt sáng, 4 chặng ✓, câu trấn an ===== */
+.aiw{ width:100%; max-width:340px; margin:0 auto; padding:20px 18px 16px; text-align:left; border-radius:26px; color:#FBF3E4; background:radial-gradient(360px 220px at 100% 0%,rgba(240,194,75,.30),transparent 62%),#1B1511; box-shadow:0 24px 44px -22px rgba(27,21,17,.75); }
+.aiw-top{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
+.aiw-pct{ font:900 58px/1 'Be Vietnam Pro',sans-serif; letter-spacing:-.03em; color:#F6D77C; } .aiw-pct small{ font-size:26px; margin-left:2px; color:#E3D3B4; }
+.aiw-tag{ padding:5px 11px; border-radius:999px; background:rgba(246,215,124,.14); border:1px solid rgba(246,215,124,.35); font:800 11px 'Be Vietnam Pro',sans-serif; letter-spacing:.14em; color:#F6D77C; animation:ldText 1.6s ease-in-out infinite; }
+.aiw-bar{ position:relative; margin:14px 0 16px; height:14px; border-radius:99px; background:rgba(255,255,255,.12); overflow:hidden; }
+.aiw-bar i{ position:relative; display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#F6D77C,#EA580C); transition:width .35s linear; overflow:hidden; }
+.aiw-bar i::after{ content:""; position:absolute; inset:0; background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%); transform:translateX(-100%); animation:aiwShine 1.3s linear infinite; }
+@keyframes aiwShine{ to{ transform:translateX(100%); } }
+.aiw-stages{ list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.aiw-stages li{ display:flex; align-items:center; gap:11px; font-size:15px; font-weight:600; color:#9C8B6C; }
+.aiw-stages li.done{ color:#E9DCC4; } .aiw-stages li.cur{ color:#fff; font-weight:800; }
+.aiw-dot{ flex:0 0 22px; width:22px; height:22px; border-radius:50%; border:2px solid #6B5A45; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; color:#1B1511; }
+.aiw-stages li.done .aiw-dot{ background:#F6D77C; border-color:#F6D77C; }
+.aiw-stages li.cur .aiw-dot{ border-color:#F6D77C; background:radial-gradient(circle,#F6D77C 38%,transparent 42%); animation:ldPulse 1.2s ease-in-out infinite; }
+.aiw-note{ margin-top:16px; padding-top:13px; border-top:1px dashed rgba(246,215,124,.3); font-size:13.5px; line-height:1.5; color:#E3D3B4; } .aiw-note b{ color:#F6D77C; }
+.loading:has(.aiw)::after{ display:none; } .loading:has(.aiw) .spinner{ display:none; }
+@media (prefers-reduced-motion:reduce){ .aiw-bar i::after,.aiw-tag,.aiw-stages li.cur .aiw-dot{ animation:none!important; } }

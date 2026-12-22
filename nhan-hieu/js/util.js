@@ -242,7 +242,8 @@ function animateProgressButton(btnEl, estimatedSeconds, baseLabel){
   const tick = ()=>{
     const elapsed = (Date.now() - startedAt) / 1000;
     const pct = Math.min(cap, (elapsed / estimatedSeconds) * cap);
-    btnEl.style.background = `linear-gradient(to right, var(--accent) ${pct}%, #DCD8C9 ${pct}%)`;
+    btnEl.style.background = `linear-gradient(to right, #EA580C ${pct}%, #3A2E24 ${pct}%)`;
+    btnEl.style.color = '#fff';
     // Số % đứng yên ở 96% khi AI mất lâu hơn ước tính (vẫn xảy ra bình thường, nhất là bài dài) dễ
     // bị hiểu nhầm là treo máy — sau khi vượt quá thời gian ước tính, đổi sang chữ chạy dấu chấm để
     // báo vẫn đang xử lý chứ không đứng yên.
@@ -282,12 +283,35 @@ function startWaitReassurance(el, stages){
 
 // progressBarHtml/animateProgressBar: thanh ngang cho các màn chờ toàn màn hình (không có nút nào
 // để bám vào lúc đó) — thay cho vòng xoay tĩnh, cũng chạy theo % ước lượng như trên.
-function progressBarHtml(percent){
+function progressBarHtml(percent, info){
+  // Màn chờ AI dạng "thẻ tiến độ" (chị Quỳnh 22/12: chờ AI phải hấp dẫn, người dùng không sốt ruột và biết đang tới đâu):
+  // số % lớn, thanh vàng cam có vệt sáng chạy, 4 chặng đánh dấu ✓ / đang làm / chưa tới, dòng "còn khoảng N giây" + nhắc đừng thoát trang.
+  // 4 chặng là ước lượng theo %, không phải tiến độ thật từ server (API không stream) — chỉ để người dùng thấy máy đang đi đúng hướng.
   const pct = Math.max(0, Math.min(100, percent));
-  return `<div style="width:100%;max-width:280px;margin:0 auto;height:8px;border-radius:999px;background:var(--line);overflow:hidden;">
-    <div style="height:100%;width:${pct}%;background:var(--accent);border-radius:999px;"></div>
-  </div>
-  <div style="margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:var(--accent);font-weight:600;">${Math.round(pct)}%</div>`;
+  const STAGES = [
+    { at:0,  t:'Đã nhận thông tin của bạn' },
+    { at:12, t:'AI đang đọc và phân tích' },
+    { at:42, t:'AI đang viết kết quả' },
+    { at:80, t:'Hoàn thiện và kiểm tra lại' },
+  ];
+  let cur = 0;
+  STAGES.forEach((st,i)=>{ if(pct >= st.at) cur = i; });
+  const rows = STAGES.map((st,i)=>{
+    const cls = i < cur ? 'done' : (i === cur ? 'cur' : '');
+    return `<li class="${cls}"><span class="aiw-dot">${i < cur ? '✓' : ''}</span>${st.t}</li>`;
+  }).join('');
+  let note = 'Đừng thoát trang nhé — xong là hiện ngay.';
+  if(info && typeof info.remaining === 'number'){
+    note = info.remaining > 0
+      ? `Còn khoảng <b>${info.remaining} giây</b> nữa · đừng thoát trang nhé`
+      : 'Lần này AI làm lâu hơn một chút — vẫn đang chạy, đừng thoát trang nhé';
+  }
+  return `<div class="aiw">
+    <div class="aiw-top"><span class="aiw-pct">${Math.round(pct)}<small>%</small></span><span class="aiw-tag">AI ĐANG LÀM VIỆC</span></div>
+    <div class="aiw-bar"><i style="width:${pct}%"></i></div>
+    <ul class="aiw-stages">${rows}</ul>
+    <div class="aiw-note">${note}</div>
+  </div>`;
 }
 function animateProgressBar(el, estimatedSeconds){
   if(!el) return ()=>{};
@@ -296,7 +320,7 @@ function animateProgressBar(el, estimatedSeconds){
   const tick = ()=>{
     const elapsed = (Date.now() - startedAt) / 1000;
     const pct = Math.min(cap, (elapsed / estimatedSeconds) * cap);
-    el.innerHTML = progressBarHtml(pct);
+    el.innerHTML = progressBarHtml(pct, { remaining: Math.max(0, Math.ceil(estimatedSeconds - elapsed)) });
   };
   tick();
   const timer = setInterval(tick, 350);
