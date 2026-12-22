@@ -1095,3 +1095,43 @@ html body #main-content .kh-toolbar select{ font-size:13.5px !important; padding
 .fd-lead{ font-size:17px; line-height:1.65; color:#1B1511; margin:0 0 10px; text-align:center; }
 .fd-sheet-b > .btn, .fd-sheet-b > .btn-ghost{ display:flex; justify-content:center; }
 .fd-sub{ font-family:'IBM Plex Mono',monospace; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#9A3412; margin:18px 0 8px; }
+
+/* Gợi ý riêng cho bạn — thẻ tối ánh vàng có ảnh dạng content, chỉ 2 ý ngắn */
+.sg-deck{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 12px; margin:0 -4px 6px; -webkit-overflow-scrolling:touch; scrollbar-width:none; } .sg-deck::-webkit-scrollbar{ display:none; }
+.sg-card{ flex:0 0 84%; max-width:330px; scroll-snap-align:center; border-radius:24px; overflow:hidden; cursor:pointer; color:#FBF3E4; background:radial-gradient(circle at 100% 0%,rgba(240,194,75,.3),transparent 55%),#1B1511; box-shadow:0 20px 32px -20px rgba(27,21,17,.75); display:flex; flex-direction:column; }
+.sg-img{ height:150px; overflow:hidden; position:relative; } .sg-img img{ width:100%; height:100%; object-fit:cover; object-position:top; display:block; opacity:.92; }
+.sg-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 40%,#1B1511); }
+.sg-b{ padding:4px 18px 18px; margin-top:-34px; position:relative; z-index:1; display:flex; flex-direction:column; gap:8px; flex:1; }
+.sg-rank{ display:inline-block; background:linear-gradient(135deg,#F6D77C,#D97706); color:#1B1511; font-weight:800; font-size:11px; letter-spacing:.14em; padding:5px 12px; border-radius:999px; }
+html body #main-content .sg-b h3{ font-family:'Playfair Display',Georgia,serif !important; font-size:23px !important; font-weight:800 !important; line-height:1.25; margin:2px 0 0 !important; color:#FBF3E4 !important; text-transform:none !important; letter-spacing:0 !important; }
+.sg-b ul{ list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.sg-b li{ position:relative; padding-left:20px; font-size:14.5px; line-height:1.45; color:#E9DCC4; } .sg-b li::before{ content:"◆"; position:absolute; left:0; top:1px; font-size:11px; color:#F6D77C; }
+.sg-cta{ margin-top:auto; padding-top:6px; font-weight:800; font-size:15px; color:#F6D77C; }
+
+/* Trang đọc Dạng Content — Hợp/Không hợp chia đôi kiểu tạp chí, Cách làm thành dòng thời gian số serif, khối video nền tối (một họ màu, bỏ xanh/đỏ) */
+html body #main-content .fd-sheet .fmt-fit{ position:relative; display:grid; grid-template-columns:1fr 1fr; gap:0; margin:16px 0; border-radius:24px; overflow:hidden; box-shadow:0 18px 30px -20px rgba(27,21,17,.65); }
+html body #main-content .fd-sheet .fmt-col{ border:none !important; border-radius:0 !important; box-shadow:none !important; padding:16px 12px 12px; }
+html body #main-content .fd-sheet .fmt-col.ok{ background:radial-gradient(circle at 100% 0%,rgba(240,194,75,.28),transparent 55%),#1B1511 !important; }
+html body #main-content .fd-sheet .fmt-col.no{ background:#FFF6E8 !important; }
+html body #main-content .fd-sheet .fmt-h{ display:flex; flex-direction:column; align-items:flex-start; gap:8px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; font-weight:800; margin-bottom:10px; }
+html body #main-content .fd-sheet .fmt-col.ok .fmt-h{ color:#F6D77C !important; } html body #main-content .fd-sheet .fmt-col.no .fmt-h{ color:#9A3412 !important; }
+html body #main-content .fd-sheet .fmt-col-ic{ width:28px !important; height:28px !important; border-radius:50% !important; display:flex; align-items:center; justify-content:center; font-weight:800; background:linear-gradient(135deg,#F6D77C,#D97706) !important; color:#1B1511 !important; }
+html body #main-content .fd-sheet .fmt-col.no .fmt-col-ic{ background:#1B1511 !important; color:#F6D77C !important; }
+html body #main-content .fd-sheet .fmt-chips{ display:grid; gap:8px; }
+html body #main-content .fd-sheet .fmt-chips span{ display:block; border-radius:12px !important; padding:9px 11px !important; font-size:14px !important; font-weight:700 !important; line-height:1.35; box-shadow:none !important; background:transparent !important; }
+html body #main-content .fd-sheet .fmt-col.ok .fmt-chips span{ color:#FBF3E4 !important; border:1.5px solid rgba(246,215,124,.45); }
+html body #main-content .fd-sheet .fmt-col.no .fmt-chips span{ color:#7C2D12 !important; border:1.5px dashed #E0B866; text-decoration:line-through; text-decoration-color:rgba(154,52,18,.4); }
+html body #main-content .fd-sheet .fmt-when{ background:#FFF8EA !important; border:1.5px solid #EBDDC6 !important; border-left:5px solid #D97706 !important; }
+html body #main-content .fd-sheet ol.fmt-steps{ position:relative; display:grid; gap:0; padding:4px 0 0 !important; margin:0; }
+html body #main-content .fd-sheet ol.fmt-steps::before{ content:""; position:absolute; left:21px; top:24px; bottom:24px; width:2px; background:repeating-linear-gradient(#D97706 0 6px,transparent 6px 11px); }
+html body #main-content .fd-sheet ol.fmt-steps > li{ position:relative; padding:6px 0 18px 62px !important; font-size:16.5px; line-height:1.55; background:none !important; border:none !important; box-shadow:none !important; min-height:44px; color:#1B1511; }
+html body #main-content .fd-sheet ol.fmt-steps > li::before{ content:attr(data-n) !important; position:absolute !important; left:0; top:0; width:44px !important; height:44px !important; border-radius:50% !important; background:#1B1511 !important; color:#F6D77C !important; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:800; font-size:22px !important; display:flex !important; align-items:center; justify-content:center; box-shadow:0 0 0 4px #FFFDF8, 0 8px 14px -8px rgba(27,21,17,.7) !important; }
+html body #main-content .fd-sheet ol.fmt-steps .fl-ic{ display:none !important; }
+html body #main-content .fd-sheet .fmt-vid{ border:none !important; border-radius:24px !important; padding:16px !important; background:radial-gradient(circle at 100% 0%,rgba(240,194,75,.28),transparent 55%),#1B1511 !important; color:#FBF3E4; margin-top:18px; }
+html body #main-content .fd-sheet .fmt-vid-h{ font-family:'Playfair Display',Georgia,serif; font-size:19px; font-weight:800; color:#F6D77C !important; margin-bottom:12px; }
+html body #main-content .fd-sheet .fmt-vid .vid-row{ background:rgba(255,255,255,.08) !important; box-shadow:none !important; border:1px solid rgba(246,215,124,.25); color:#FBF3E4 !important; }
+html body #main-content .fd-sheet .fmt-vid .vid-t b{ color:#FBF3E4 !important; } html body #main-content .fd-sheet .fmt-vid .vid-t small{ color:#CDBFA6 !important; }
+html body #main-content .fd-sheet .fmt-vid .vid-play{ background:linear-gradient(135deg,#F6D77C,#D97706) !important; color:#1B1511 !important; box-shadow:none !important; }
+html body #main-content .fd-sheet .vid-find > span{ color:#CDBFA6 !important; }
+html body #main-content .fd-sheet .vf{ background:transparent !important; color:#F6D77C !important; border:1.5px solid rgba(246,215,124,.5) !important; box-shadow:none !important; }
+html body #main-content .fd-sheet .vid-tool{ background:rgba(255,255,255,.08) !important; color:#FBF3E4 !important; border:1px solid rgba(246,215,124,.25) !important; }

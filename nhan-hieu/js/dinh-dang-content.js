@@ -213,15 +213,21 @@ function render(container, ctx){
     if(!state.suggestions) return '';
     return `
       <div class="page-head" style="margin-bottom:14px;"><div class="tag">Gợi ý riêng cho bạn</div><h1 style="font-size:20px;">2-3 dạng phù hợp nhất với trục nội dung của bạn</h1></div>
-      <div class="rv-swipe" style="margin-bottom:10px;">
-        ${state.suggestions.map(s=>{
+      <div class="sg-deck">
+        ${state.suggestions.map((s,i)=>{
           const f = FORMATS.find(x=>x.name===s.dinh_dang);
           const points = Array.isArray(s.diem_manh) && s.diem_manh.length ? s.diem_manh
             : (s.ly_do && s.ly_do.trim() ? [s.ly_do.replace(/\*\*/g,'')] : ['Phù hợp với trục nội dung bạn đã định vị.']);
-          return `<div class="section highlight-dark sug-card" style="margin-bottom:0;">
-            <h3>${esc(s.dinh_dang)}</h3>
-            <ul class="sug-points">${points.map((p,i)=>`<li style="--d:${(i*0.14).toFixed(2)}s">${esc(p)}</li>`).join('')}</ul>
-            ${f?`<div class="btn-row" style="margin-top:14px;"><a class="btn-ghost btn" style="background:#fff;" href="#fmt-${f.id}" data-jump="${f.id}">Xem cách làm →</a></div>`:''}
+          // Lý do AI viết dài — chỉ lấy câu đầu mỗi ý, tối đa 2 ý, phần đủ đọc ở trang "Xem cách làm" (chị Quỳnh 22/12: "trông hấp dẫn hơn, đỡ trữ chữ").
+          const short = points.slice(0,2).map(t=>{ t=String(t).replace(/\*\*/g,'').trim(); const m=t.split(/(?<=[.!?—–])\s+/)[0]||t; return m.length>96 ? m.slice(0,95).replace(/[\s,;:–-]+\S*$/,'')+'…' : m; });
+          return `<div class="sg-card"${f?` data-jump="${f.id}"`:''}>
+            ${f?`<div class="sg-img"><img src="${imgSrc(f.id)}" alt="" loading="lazy"></div>`:''}
+            <div class="sg-b">
+              <div class="sg-eye"><span class="sg-rank">${i===0?'PHÙ HỢP NHẤT':'GỢI Ý '+(i+1)}</span></div>
+              <h3>${esc(s.dinh_dang)}</h3>
+              <ul>${short.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+              ${f?`<span class="sg-cta">Xem cách làm →</span>`:''}
+            </div>
           </div>`;
         }).join('')}
       </div>
