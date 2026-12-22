@@ -1052,3 +1052,20 @@ html body #main-content .ad-vs{ position:absolute; left:50%; top:50%; transform:
 .sug-points li, .fmt-chips span{ opacity:1 !important; transform:none !important; transition:none !important; animation:kSlideIn .5s ease both; animation-delay:var(--d,0s); }
 .sug-points li::before{ transform:scale(1) !important; animation:none !important; }
 .fmt-col .fmt-col-ic{ transform:scale(1) !important; animation:none !important; }
+
+/* Kho Content + Kho Hook — thanh công cụ kiểu "bảng điều khiển" tạp chí (chị Quỳnh 22/12: "làm style hơn, phong cách hơn") */
+html body #main-content .kh-hint summary{ display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:999px; border:1.5px dashed #E0B866; background:#FFF8EA; color:#9A6B0B; font-size:14px; font-weight:800; }
+html body #main-content .kh-hint[open] summary{ background:#1B1511; color:#F6D77C; border-style:solid; border-color:#1B1511; }
+html body #main-content .kh-toolbar{ padding:12px; margin:8px 0 10px; border-radius:22px; background:linear-gradient(160deg,#FFFDF8,#FBF1DD); border:1.5px solid #EBDDC6; box-shadow:0 14px 24px -18px rgba(27,21,17,.55); gap:10px; }
+html body #main-content .kh-toolbar input[type=text]{ border:none !important; border-radius:14px; padding:13px 16px 13px 46px; font-size:16px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='%23C2410C' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E") no-repeat 15px center; box-shadow:inset 0 0 0 1.5px #E7D9C6, 0 6px 12px -8px rgba(27,21,17,.25); }
+html body #main-content .kh-toolbar input[type=text]:focus{ outline:none; box-shadow:inset 0 0 0 2px #C2410C, 0 6px 12px -8px rgba(27,21,17,.25); }
+html body #main-content .kh-toolbar select{ flex:1 1 130px; min-width:0; appearance:none; -webkit-appearance:none; border:none !important; border-radius:999px !important; padding:11px 34px 11px 16px !important; font-size:14.5px !important; font-weight:800 !important; background:#1B1511 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23F6D77C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center !important; color:#F6D77C !important; box-shadow:0 6px 12px -6px rgba(27,21,17,.6); text-overflow:ellipsis; }
+html body #main-content .kh-count{ display:flex; align-items:center; gap:10px; margin:6px 2px 12px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:#6B5B4B; }
+html body #main-content .kh-count b{ font-family:'Playfair Display',Georgia,serif; font-size:26px; letter-spacing:0; color:#1B1511; font-style:italic; line-height:1; }
+html body #main-content .kh-count::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,#E0B866,transparent); }
+html body #main-content .kh-selall{ display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px; border:1.5px solid #E7D9C6; background:#fff; font-size:13.5px; font-weight:700; color:#6B5B4B; cursor:pointer; }
+html body #main-content .kh-selall input{ accent-color:#C2410C; width:18px; height:18px; }
+html body #main-content .kh-letter{ display:flex; align-items:center; gap:12px; margin:24px 2px 10px; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:800; font-size:34px; line-height:1; color:#1B1511; }
+html body #main-content .kh-letter::before{ content:""; width:10px; height:10px; transform:rotate(45deg); background:#D97706; flex:0 0 auto; }
+html body #main-content .kh-letter::after{ background:linear-gradient(90deg,#1B1511,rgba(27,21,17,0)); height:2px; }
+html body #main-content .kh-toolbar select{ font-size:13.5px !important; padding:11px 30px 11px 14px !important; background-position:right 11px center !important; }

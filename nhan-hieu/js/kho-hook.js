@@ -440,7 +440,7 @@ function render(container, ctx){
     const allSelected = allIds.length > 0 && allIds.every(id=>selectedSet.has(id));
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-        <label style="display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft);cursor:pointer;">
+        <label class="kh-selall">
           <input type="checkbox" data-select-all="${listKey}" data-select-all-ids="${allIds.join(',')}" ${allSelected?'checked':''}>
           Chọn tất cả (${allIds.length})
         </label>

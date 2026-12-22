@@ -34,7 +34,7 @@ const KH_PAGE = 12;
 // đừng dài dòng"): 1 hàng = ô tìm + lọc trục (+ lọc trạng thái), dính ngay dưới thanh tab khi cuộn; dòng đếm
 // "Hiện x/y" và nút "Xem thêm" thay cho việc xổ cả trăm thẻ một lúc.
 function khToolbarHtml(searchAttr, searchVal, selectsHtml, placeholder){
-  return `<div class="kh-toolbar"><input type="text" ${searchAttr} value="${esc(searchVal)}" placeholder="${esc(placeholder||'🔍 Tìm theo tiêu đề hoặc nội dung…')}">${selectsHtml||''}</div>`;
+  return `<div class="kh-toolbar"><input type="text" ${searchAttr} value="${esc(searchVal)}" placeholder="${esc(String(placeholder||'Tìm theo tiêu đề hoặc nội dung…').replace(/^🔍\s*/,''))}">${selectsHtml||''}</div>`;
 }
 // Xếp A→Z theo tiếng Việt (số đứng trước chữ, "10 cách" sau "9 cách"), chèn dải chữ cái A/B/C… để lướt tìm (chị Quỳnh 22/12).
 // Bỏ sticker/emoji/dấu đầu tiêu đề (🔥, ✅, "…) khi xếp A→Z và khi hiển thị — chị Quỳnh 22/12: sticker đầu bài làm lệch thứ tự chữ.
@@ -580,7 +580,7 @@ function render(container, ctx){
     const allSelected = allIds.length > 0 && allIds.every(id=>selectedSet.has(id));
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-        <label style="display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft);cursor:pointer;">
+        <label class="kh-selall">
           <input type="checkbox" data-select-all="${listKey}" data-select-all-ids="${allIds.join(',')}" ${allSelected?'checked':''}>
           Chọn tất cả (${allIds.length})
         </label>
