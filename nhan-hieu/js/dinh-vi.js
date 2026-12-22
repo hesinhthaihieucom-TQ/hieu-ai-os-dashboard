@@ -128,6 +128,12 @@ function render(container, ctx){
   function communityAssets(){ return state.assets.filter(a=>a.kind==='cong_dong'); }
   function promoAssets(){ return state.assets.filter(a=>a.kind!=='cong_dong'); }
 
+  // Danh sách dài thì gọn lại (chị Quỳnh 22/12): hiện 3 mục đầu, còn lại gập sau "Xem thêm N" (đang sửa dở mục nào thì tự mở).
+  function foldAssets(list){
+    const head = list.slice(0,3), rest = list.slice(3);
+    const editingInRest = rest.some(a=>a.id===state.editingAssetId);
+    return head.map(assetRowHtml).join('') + (rest.length ? `<details class="id-fold"${editingInRest?' open':''}><summary>Xem thêm ${rest.length} mục</summary>${rest.map(assetRowHtml).join('')}</details>` : '');
+  }
   function assetRowHtml(a){
     if(state.editingAssetId===a.id){
       return `
@@ -611,7 +617,7 @@ function render(container, ctx){
           <div class="id-sec-h"><span class="id-sec-ic" style="--c:#3B82F6">👥</span>Cộng đồng / Group${communityAssets().length?` <small>(${communityAssets().length})</small>`:''}</div>
           <div class="id-sub">Group riêng (Facebook, Zalo, Telegram...) kèm link đầy đủ — để Viết Content/Đẩy Bài tự gợi ý mời đúng người.</div>
           <div class="id-grid">
-            ${communityAssets().map(a=>assetRowHtml(a)).join('')}
+            ${foldAssets(communityAssets())}
             <details class="id-add"${state.newGroup.label?' open':''}><summary>＋ Thêm group</summary><div class="id-add-b">
               <textarea id="ng-label" placeholder="Tên group, ví dụ: Cộng Đồng Tâm Thức Thịnh Vượng">${esc(state.newGroup.label)}</textarea>
               <textarea id="ng-url" placeholder="Link group">${esc(state.newGroup.url)}</textarea>
@@ -625,7 +631,7 @@ function render(container, ctx){
           <div class="id-sec-h"><span class="id-sec-ic" style="--c:#16A34A">💎</span>Tài sản quảng bá${promoAssets().length?` <small>(${promoAssets().length})</small>`:''}</div>
           <div class="id-sub">Sản phẩm số, khoá học, link aff — dùng lại ở Viết Content và Đẩy Bài &amp; CTA Comment.</div>
           <div class="id-grid">
-            ${promoAssets().map(a=>assetRowHtml(a)).join('')}
+            ${foldAssets(promoAssets())}
             <details class="id-add"${state.newAsset.label?' open':''}><summary>＋ Thêm tài sản</summary><div class="id-add-b">
               <textarea id="na-label" placeholder="Tên tài sản, ví dụ: Khoá học Sổ Dòng Tiền">${esc(state.newAsset.label)}</textarea>
               <textarea id="na-url" placeholder="Link (không bắt buộc)">${esc(state.newAsset.url)}</textarea>

@@ -921,3 +921,13 @@ html body #main-content .hero-home p{ color:rgba(255,244,226,.8)!important; font
 .hh-dots i{ width:26px; height:6px; border-radius:99px; background:rgba(255,244,226,.18); }
 .hh-dots i.on{ background:linear-gradient(90deg,#F6D77C,#F97316); }
 .hh-dots i.now{ background:rgba(249,115,22,.55); }
+
+/* Danh sách tài sản/group gọn: dòng 1 hàng, ẩn link dài, gập phần còn lại (Quỳnh 22/12) */
+.as-card{ padding:10px 12px!important; }
+.as-card .as-b{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; }
+.as-card .as-b small{ display:none; }
+.as-card .as-ic{ width:34px!important; height:34px!important; font-size:17px!important; }
+.id-fold{ margin-top:6px; } .id-fold summary{ cursor:pointer; text-align:center; font-weight:800; font-size:14.5px; color:#F6D77C; padding:10px; border:1.5px dashed rgba(246,215,124,.4); border-radius:14px; list-style:none; }
+.id-fold summary::-webkit-details-marker{ display:none; }
+.id-fold[open] summary{ margin-bottom:8px; }
+.id-fold[open] summary::after{ content:" ▴"; } .id-fold:not([open]) summary::after{ content:" ▾"; }
