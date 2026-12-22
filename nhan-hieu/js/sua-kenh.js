@@ -237,10 +237,8 @@ function render(container, ctx){
     if(it.kind==='hm'){
       const hm = it.hm, col = scoreColor(it.pt*5);
       body = `<div class="ad-sh-score"><b>${it.pt}</b><small>/20 điểm</small>${it.sub?`<span>${esc(it.sub)}</span>`:''}</div>
-        <div class="ad-lbl">Hiện tại</div><p>${esc(hm.hien_tai)}</p>
-        <div class="ad-lbl">Lệch định vị</div><p>${esc(hm.lech_dinh_vi)}</p>
-        <div class="ad-lbl">Cần sửa</div><p>${esc(hm.can_sua)}</p>
-        <div class="ad-new"><div class="ad-lbl">✍️ Viết lại</div><p>${esc(hm.viet_lai)}</p></div>`;
+        <div class="ad-split"><div class="ad-sp l"><div class="ad-sp-h">HIỆN TẠI</div><p>${esc(hm.hien_tai)}</p></div><span class="ad-vs">→</span><div class="ad-sp r"><div class="ad-sp-h">VIẾT LẠI</div><p>${esc(hm.viet_lai)}</p></div></div>
+        <div class="ad-mini"><div><span>⚠️ Lệch định vị</span><p>${esc(hm.lech_dinh_vi)}</p></div><div><span>🛠️ Cần sửa</span><p>${esc(hm.can_sua)}</p></div></div>`;
     } else if(it.kind==='list'){
       body = `<${it.ordered?'ol':'ul'} class="ad-sh-list">${it.list.map(x=>`<li>${esc(x)}</li>`).join('')}</${it.ordered?'ol':'ul'}>`;
     } else {
