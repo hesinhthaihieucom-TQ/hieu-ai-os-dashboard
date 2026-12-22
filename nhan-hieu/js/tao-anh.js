@@ -475,12 +475,14 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
     cx.fillStyle = `rgba(${rgb},${shadeA})`; cx.fillRect(0, 0, W, H);
     // Dấu ngoặc đặt theo hộp chữ THẬT (đo bằng actualBoundingBox), cách chữ đều nhau 24px ở cả đầu và cuối —
     // trước đây neo theo baseline nên dấu mở dính sát chữ trên, dấu đóng lơ lửng xa chữ dưới (chị Quỳnh 22/12).
-    const qs = 120*scale, gap = 26*scale;
+    const qs = 120*scale, gap = 12*scale;
     cx.font = `900 ${qs}px 'Playfair Display', serif`; cx.fillStyle = color.hex; cx.shadowBlur = 0;
     const mo = cx.measureText('\u201C'), mc = cx.measureText('\u201D');
-    const blockTop = startY - capAscent + oT.y, blockBottom = blockTop + contentHeight;
+    // Đáy chữ THẬT = dòng cuối (+ phụ đề nếu có) — contentHeight chừa dư chỗ cho chữ ký nên dùng nó thì dấu đóng bị trôi xa.
+    const lastBase = startY + (lines.length-1)*lineHeight;
+    const blockTop = startY - capAscent + oT.y, blockBottom = (hasSubtitle ? lastBase + nextGap + subtitleFontSize*0.25 : lastBase + fontSize*0.22) + oT.y;
     cx.fillText('\u201C', W/2 - textW/2 - 4*scale + oT.x, blockTop - gap - mo.actualBoundingBoxDescent);
-    cx.fillText('\u201D', W/2 + textW/2 - mc.width + 4*scale + oT.x, blockBottom + gap + mc.actualBoundingBoxAscent);
+    cx.fillText('\u201D', W/2 + textW/2 - mc.width + 4*scale + oT.x, blockBottom + gap*0.2 + mc.actualBoundingBoxAscent);
   } else if(D === 'glass'){
     const padX = 54*scale, padY = 50*scale;
     const cardW = Math.min(W - 2*marginX, textW + padX*2), cardH = contentHeight + padY*2;
