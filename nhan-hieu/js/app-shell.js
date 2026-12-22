@@ -78,6 +78,12 @@ function paidMonthlyUsage(p){
   const bonus = sameMonth ? (p.paid_ai_bonus||0) : 0;
   return { used, limit: PAID_MONTHLY_AI_LIMIT + bonus };
 }
+// Khung lượt ở chân thanh bên: số to nổi bật + thanh còn lại thay cho 1 dòng chữ dài (chị Quỳnh 22/12).
+// pct=0 + không có thanh khi không giới hạn (admin); low=true thì đổi sang màu cảnh báo.
+function quotaCardHtml(num, label, sub, pct, low){
+  const bar = pct > 0 ? `<div class="sfq-bar"><i style="width:${Math.max(4,Math.min(100,Math.round(pct)))}%"></i></div>` : '';
+  return `<div class="sfq${low?' low':''}"><div class="sfq-n"><b>${num}</b><span>${label}</span></div>${bar}<div class="sfq-s">${sub}</div></div>`;
+}
 function trialQuotaHint(){
   const p = AppState.profile;
   if(!p) return '';
@@ -86,21 +92,19 @@ function trialQuotaHint(){
   if(p.role==='admin'){
     const used = p.has_paid ? paidMonthlyUsage(p).used : (p.trial_ai_uses||0);
     const period = p.has_paid ? currentCycleRangeLabel(paidCycleAnchor(p)) : 'trọn đời';
-    return `<span style="color:#8A8F82;">🔥 Đã dùng ${used} lượt (${period}) — không giới hạn</span>`;
+    return quotaCardHtml(used, 'lượt đã dùng', `${period} · không giới hạn`, 0, false);
   }
   if(p.has_paid){
     const { used, limit } = paidMonthlyUsage(p);
     const remaining = Math.max(0, limit - used);
-    const color = remaining<=10 ? 'var(--danger)' : '#9CA396';
-    return `<span style="color:${color};">✨ Còn ${remaining}/${limit} lượt (${currentCycleRangeLabel(paidCycleAnchor(p))})</span>`;
+    return quotaCardHtml(remaining, `/ ${limit} lượt còn lại`, currentCycleRangeLabel(paidCycleAnchor(p)), limit ? remaining/limit*100 : 0, remaining<=10);
   }
   // trial_ai_limit chốt riêng lúc đăng ký (xem schema_full.sql) — người đăng ký trước/sau có thể
   // khác nhau, KHÔNG dùng chung 1 số TRIAL_AI_LIMIT cho mọi người nữa. Cột null (tài khoản có từ
   // trước cột này) coi như mức cũ, dùng TRIAL_AI_LIMIT làm dự phòng.
   const trialLimit = p.trial_ai_limit || TRIAL_AI_LIMIT;
   const remaining = Math.max(0, trialLimit - (p.trial_ai_uses||0));
-  const color = remaining<=3 ? 'var(--danger)' : '#9CA396';
-  return `<span style="color:${color};">🎁 Còn ${remaining}/${trialLimit} lượt dùng thử</span>`;
+  return quotaCardHtml(remaining, `/ ${trialLimit} lượt dùng thử còn lại`, 'tính trọn đời', trialLimit ? remaining/trialLimit*100 : 0, remaining<=3);
 }
 // Chỉ hiện ảnh đại diện + tên hiển thị ở đây (không hiện email nữa) — email/thông tin đăng nhập,
 // đổi mật khẩu, đổi ảnh... chuyển hết vào mục "Tài khoản" (bấm vào đúng khối này để vào).

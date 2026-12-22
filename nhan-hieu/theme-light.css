@@ -1344,3 +1344,13 @@ html body #main-content .dvq-nav .btn:disabled{ opacity:.45; box-shadow:none!imp
 /* Chữ nhận diện đăng nhập = đúng phông Hiểu Kênh (Be Vietnam Pro, không serif/mono) */
 .auth-shell h1.auth-title{ font-family:'Be Vietnam Pro',sans-serif!important; font-weight:900!important; letter-spacing:.02em; }
 .auth-shell .auth-eyebrow{ font-family:'Be Vietnam Pro',sans-serif!important; font-weight:800; letter-spacing:.1em; font-size:13px; }
+
+/* Số lượt ở chân thanh bên: số khổng lồ phông Hiểu Kênh (Be Vietnam Pro 900) + thanh còn lại */
+.sidebar-foot .sf-quota{ padding:12px 14px!important; }
+.sfq-n{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.sfq-n b{ font:900 34px/1 'Be Vietnam Pro',sans-serif; letter-spacing:-.02em; color:#F6D77C!important; }
+.sfq-n span{ font-size:13px; font-weight:700; color:#E9DCC4; }
+.sfq-bar{ margin:9px 0 7px; height:8px; border-radius:99px; background:rgba(255,255,255,.14); overflow:hidden; }
+.sfq-bar i{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#F6D77C,#EA580C); }
+.sfq-s{ margin-top:6px; font-size:12px; letter-spacing:.04em; color:#BFAE8C; }
+.sfq.low .sfq-n b{ color:#FCA5A5!important; } .sfq.low .sfq-bar i{ background:linear-gradient(90deg,#FCA5A5,#DC2626); }
