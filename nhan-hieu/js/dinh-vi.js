@@ -656,15 +656,7 @@ function render(container, ctx){
       <div class="dv-sheet-bar"><span class="dv-sheet-back" data-dv-close>← Quay lại</span><span class="dv-sheet-nav">${i>0?`<span data-dv-open="${items[i-1].id}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${items.length}</small>${i<items.length-1?`<span data-dv-open="${items[i+1].id}">›</span>`:'<span class="off">›</span>'}</span></div>
       ${deckScene(it.scene)}
       <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div>${(EDITABLE_SECTIONS[it.id] && state.editingSectionKey===it.id) ? `
-        <div class="dv-edit-box">
-          <textarea id="edit-section-text" class="dv-edit-ta">${esc(state.editSectionText)}</textarea>
-          ${state.editSectionError?`<div class="error-box" style="margin-top:10px;">${esc(state.editSectionError)}</div>`:''}
-          <div class="btn-row" style="margin-top:12px;justify-content:flex-start;">
-            <button class="btn btn-sm" data-action="save-section" ${state.editSectionSaving?'disabled':''}>${state.editSectionSaving?'Đang lưu…':'Lưu'}</button>
-            <span class="btn-ghost btn btn-sm" data-action="cancel-edit-section">Huỷ</span>
-          </div>
-          <div class="dv-edit-note">Sửa trực tiếp — miễn phí, không tốn lượt AI.</div>
-        </div>` : `<div class="dv-sheet-body">${dvSheetBody(it.text)}</div>${EDITABLE_SECTIONS[it.id]?`<span class="dv-sheet-edit" data-dv-edit="${it.id}">✏️ Sửa mục này</span>`:''}`}</div>
+        ${sectionEditorHtml(it.title)}` : `<div class="dv-sheet-body">${dvSheetBody(it.text)}</div>${EDITABLE_SECTIONS[it.id]?`<span class="dv-sheet-edit" data-dv-edit="${it.id}">✏️ Sửa mục này</span>`:''}`}</div>
     </div>`;
   }
   function openDeck(key){
@@ -698,6 +690,23 @@ function render(container, ctx){
     return `<div class="dv-deck-wrap"><div class="dv-deck-h"><b>🃏 Xem nhanh theo thẻ</b><small>${items.length} thẻ · vuốt ngang →</small></div><div class="dv-deck">${cards}</div></div>`;
   }
 
+  // Khung sửa văn bản dùng CHUNG cho trang đọc thẻ và phần chi tiết (chị Quỳnh 22/12: "phần sửa phải chuyên nghiệp"):
+  // nhãn ĐANG SỬA + tên mục, nút B in đậm (chữ **...** hiện thô trong ô gõ nên cần chỉ cách dùng), đếm ký tự, nút Lưu vàng cam.
+  function sectionEditorHtml(title){
+    const n = (state.editSectionText||'').length;
+    return `<div class="dv-ed">
+      <div class="dv-ed-top"><span class="dv-ed-tag">✏️ ĐANG SỬA</span><span class="dv-ed-title">${esc(title)}</span></div>
+      <div class="dv-ed-tools"><span class="dv-ed-b" data-ed-bold><b>B</b> In đậm</span><span class="dv-ed-tip">Bôi đen chữ rồi bấm B · chữ in đậm hiện là **như vầy** trong ô gõ</span></div>
+      <textarea id="edit-section-text" class="dv-edit-ta">${esc(state.editSectionText)}</textarea>
+      <div class="dv-ed-count"><span id="dv-ed-n">${n}</span> ký tự</div>
+      ${state.editSectionError?`<div class="error-box" style="margin-top:10px;">${esc(state.editSectionError)}</div>`:''}
+      <div class="dv-ed-act">
+        <button class="btn" data-action="save-section" ${state.editSectionSaving?'disabled':''}>${state.editSectionSaving?'Đang lưu…':'Lưu thay đổi'}</button>
+        <span class="dv-ed-cancel" data-action="cancel-edit-section">Huỷ</span>
+      </div>
+      <div class="dv-ed-note">🔒 Sửa trực tiếp · miễn phí, không tốn lượt AI</div>
+    </div>`;
+  }
   function editableSectionHtml(fieldKey, opts){
     const field = EDITABLE_SECTIONS[fieldKey];
     const body = field.get();
@@ -714,15 +723,7 @@ function render(container, ctx){
         ${!isEditing ? `<span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-edit-section="${fieldKey}">✏️ Sửa</span>` : ''}
       </div>
       ${isEditing ? `
-        <div style="margin-top:14px;">
-          <textarea id="edit-section-text" style="min-height:140px;">${esc(state.editSectionText)}</textarea>
-          ${state.editSectionError?`<div class="error-box" style="margin-top:10px;">${esc(state.editSectionError)}</div>`:''}
-          <div class="btn-row" style="margin-top:10px;justify-content:flex-start;">
-            <button class="btn btn-sm" data-action="save-section" ${state.editSectionSaving?'disabled':''}>${state.editSectionSaving?'Đang lưu…':'Lưu'}</button>
-            <span class="btn-ghost btn btn-sm" data-action="cancel-edit-section">Huỷ</span>
-            <span style="font-size:12.5px;color:var(--ink-soft);align-self:center;">Miễn phí, không tốn lượt AI.</span>
-          </div>
-        </div>
+        ${sectionEditorHtml(field.title)}
       ` : `<div style="margin-top:${highlight?'6':'10'}px;">${collapsibleTextHtml('sec:'+fieldKey, body, state.expandedIds, t=>`<div class="body"${serif?` style="font-family:'Playfair Display',serif;font-size:19px;font-style:italic;line-height:1.6;"`:''}>${escBold(breakSentences(t))}</div>`)}</div>`}
     </div>`;
   }
@@ -1240,7 +1241,20 @@ function render(container, ctx){
     const cancelEditSectionBtn = container.querySelector('[data-action="cancel-edit-section"]');
     if(cancelEditSectionBtn) cancelEditSectionBtn.onclick = ()=>{ state.editingSectionKey = null; draw(); };
     const editSectionTextInput = container.querySelector('#edit-section-text');
-    if(editSectionTextInput) editSectionTextInput.oninput = ()=>{ state.editSectionText = editSectionTextInput.value; };
+    if(editSectionTextInput) editSectionTextInput.oninput = ()=>{
+      state.editSectionText = editSectionTextInput.value;
+      const cn = container.querySelector('#dv-ed-n'); if(cn) cn.textContent = editSectionTextInput.value.length;
+    };
+    const edBold = container.querySelector('[data-ed-bold]');
+    if(edBold && editSectionTextInput) edBold.onclick = ()=>{
+      const ta = editSectionTextInput, a = ta.selectionStart, b = ta.selectionEnd;
+      if(a === b){ ta.focus(); return; }
+      const v = ta.value, sel = v.slice(a,b), already = sel.startsWith('**') && sel.endsWith('**') && sel.length>4;
+      const rep2 = already ? sel.slice(2,-2) : '**'+sel+'**';
+      ta.value = v.slice(0,a) + rep2 + v.slice(b);
+      state.editSectionText = ta.value; ta.focus(); ta.setSelectionRange(a, a + rep2.length);
+      const cn = container.querySelector('#dv-ed-n'); if(cn) cn.textContent = ta.value.length;
+    };
     const saveSectionBtn = container.querySelector('[data-action="save-section"]');
     if(saveSectionBtn) saveSectionBtn.onclick = saveSection;
 

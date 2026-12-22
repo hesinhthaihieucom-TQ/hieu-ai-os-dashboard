@@ -1447,3 +1447,20 @@ html body #main-content .id-handle input, html body #main-content .id-handle tex
 .dv-sheet .dv-edit-ta{ width:100%; min-height:300px!important; padding:16px 18px!important; font-size:17px!important; line-height:1.6!important; border-radius:20px!important; border:1.5px solid #E7D6B2!important; background:#FFFBF1!important; box-shadow:inset 0 3px 8px rgba(27,21,17,.08)!important; color:#1B1511; }
 .dv-sheet .dv-edit-ta:focus{ outline:none; border-color:#EA580C!important; box-shadow:0 0 0 4px rgba(234,88,12,.15)!important; }
 .dv-edit-note{ margin-top:10px; font-size:13px; color:#7A5A2B; }
+
+/* ===== Khung sửa văn bản Định Vị — kiểu biên tập: nhãn ĐANG SỬA, thanh công cụ B, giấy kẻ dòng, đếm ký tự, nút Lưu to ===== */
+.dv-ed{ margin:12px 0 6px; padding:16px 14px 14px; border-radius:22px; background:#F6EBD2; border:1.5px solid #E2C98F; box-shadow:0 16px 28px -22px rgba(154,106,18,.7); }
+.dv-ed-top{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.dv-ed-tag{ padding:5px 12px; border-radius:999px; background:#1B1511; color:#F6D77C; font:800 11.5px 'Be Vietnam Pro',sans-serif; letter-spacing:.14em; }
+.dv-ed-title{ font:800 18px/1.2 'Be Vietnam Pro',sans-serif; color:#1B1511; }
+.dv-ed-tools{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.dv-ed-b{ flex:0 0 auto; display:inline-flex; align-items:center; gap:7px; padding:8px 14px; border-radius:12px; background:#fff; border:1.5px solid #D9B76A; color:#1B1511; font-size:14px; font-weight:700; cursor:pointer; user-select:none; }
+.dv-ed-b b{ font-size:17px; font-weight:900; }
+.dv-ed-tip{ font-size:12.5px; line-height:1.4; color:#7A5A2B; }
+html body #main-content .dv-ed .dv-edit-ta{ display:block; width:100%; min-height:240px!important; padding:14px 16px!important; font-size:17px!important; line-height:32px!important; border-radius:16px!important; border:1.5px solid #E7D6B2!important; background:repeating-linear-gradient(#FFFDF8 0 31px,#EFE0BC 31px 32px)!important; box-shadow:inset 0 3px 8px rgba(27,21,17,.08)!important; color:#1B1511!important; font-family:'Be Vietnam Pro',sans-serif; }
+html body #main-content .dv-ed .dv-edit-ta:focus{ outline:none; border-color:#EA580C!important; box-shadow:0 0 0 4px rgba(234,88,12,.15), inset 0 3px 8px rgba(27,21,17,.06)!important; }
+.dv-ed-count{ margin-top:8px; text-align:right; font-size:12.5px; font-weight:700; color:#7A5A2B; }
+.dv-ed-act{ display:flex; align-items:center; gap:14px; margin-top:12px; }
+html body #main-content .dv-ed-act .btn{ flex:1; padding:14px 20px!important; border-radius:999px!important; font-size:16.5px!important; font-weight:800!important; background:linear-gradient(135deg,#F6D77C,#EA580C)!important; color:#1B1511!important; border:0!important; box-shadow:0 12px 22px -12px rgba(234,88,12,.85)!important; }
+.dv-ed-cancel{ flex:0 0 auto; padding:13px 18px; border-radius:999px; border:1.5px solid #1B1511; color:#1B1511; font-weight:800; font-size:15px; cursor:pointer; background:#fff; }
+.dv-ed-note{ margin-top:12px; text-align:center; font-size:12.5px; color:#7A5A2B; }
