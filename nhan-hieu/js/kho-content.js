@@ -327,6 +327,7 @@ function render(container, ctx){
         <div class="kh-reader-body${prot}">${esc(text)}</div>
         <div class="kh-actions"><span class="kh-secondary" style="flex:1;justify-content:center;" data-copy-value="${esc(text)}">📋 Copy bài</span></div>
         ${writeActionHtml(key)}
+        ${key.startsWith('post:') ? (state.posts.find(x=>x.id===key.slice(5)) ? postOptionsPanelHtml(state.posts.find(x=>x.id===key.slice(5))) : '') : key.startsWith('personal:') ? (state.personalBank.find(x=>x.id===key.slice(9)) ? khoToiOptionsPanelHtml(state.personalBank.find(x=>x.id===key.slice(9))) : '') : ''}
       </div>
     `;
   }
@@ -534,8 +535,8 @@ function render(container, ctx){
   function postOptionsPanelHtml(p){
     const isOpen = state.expandedOptionsIds.has(p.id);
     return `
-      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
-        <span style="color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;" data-toggle-options="${p.id}">${isOpen?'▾':'▸'} Tuỳ chọn</span>
+      <div class="kh-opts">
+        <span class="kh-opts-btn" data-toggle-options="${p.id}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'sửa, copy, lên lịch, xoá ▾'}</span>
         ${isOpen ? postOptionsBodyHtml(p) : ''}
       </div>
     `;
@@ -762,8 +763,8 @@ function render(container, ctx){
     const key = 'personal:'+b.id;
     const isOpen = state.expandedOptionsIds.has(key);
     return `
-      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
-        <span style="color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;" data-toggle-options="${key}">${isOpen?'▾':'▸'} Tuỳ chọn</span>
+      <div class="kh-opts">
+        <span class="kh-opts-btn" data-toggle-options="${key}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'sửa, copy, lên lịch, xoá ▾'}</span>
         ${isOpen ? khoToiOptionsBodyHtml(b) : ''}
       </div>
     `;

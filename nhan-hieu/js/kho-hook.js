@@ -486,8 +486,8 @@ function render(container, ctx){
   function khoToiOptionsPanelHtml(h){
     const isOpen = state.expandedOptionsIds.has(h.id);
     return `
-      <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line);">
-        <span style="color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;" data-toggle-options="${h.id}">${isOpen?'▾':'▸'} Tuỳ chọn</span>
+      <div class="kh-opts">
+        <span class="kh-opts-btn" data-toggle-options="${h.id}">⚙️ Tuỳ chọn · ${isOpen?'đóng ▴':'sửa, copy, lên lịch, xoá ▾'}</span>
         ${isOpen ? khoToiOptionsBodyHtml(h) : ''}
       </div>
     `;

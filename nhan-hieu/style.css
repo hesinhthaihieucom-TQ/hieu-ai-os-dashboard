@@ -362,3 +362,6 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
 .kh-reader-back{ display:inline-block; font-weight:800; font-size:15px; color:#1B1511; background:#fff; border:1.5px solid #E7D9C6; border-radius:999px; padding:9px 16px; cursor:pointer; }
 #main-content .kh-reader-title{ font-family:'Playfair Display',serif; font-size:24px; line-height:1.3; font-weight:800; margin:10px 0 14px; color:var(--ink); }
 .kh-reader-body{ font-size:17px; line-height:1.75; white-space:pre-wrap; color:var(--ink); }
+
+.kh-opts{ margin-top:10px; }
+.kh-opts-btn{ display:block; text-align:center; font-weight:700; font-size:14px; color:#6B5B4B; background:#FBF6EE; border:1.5px dashed #E0CDB1; border-radius:12px; padding:10px; cursor:pointer; }
