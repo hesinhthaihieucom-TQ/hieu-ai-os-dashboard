@@ -1441,3 +1441,9 @@ html body #main-content .id-handle input, html body #main-content .id-handle tex
 .dv-detail[open] > summary{ margin-bottom:14px; background:#1B1511; color:#F6D77C; border-style:solid; border-color:#1B1511; }
 .dv-detail > summary::after{ content:" ▾"; } .dv-detail[open] > summary::after{ content:" ▴"; }
 .dv-sheet-edit{ display:inline-block; margin:6px 0 24px; padding:11px 20px; border-radius:999px; background:#1B1511; color:#F6D77C; font-weight:800; font-size:15px; cursor:pointer; }
+
+/* Khung sửa ngay trong trang đọc thẻ Định Vị */
+.dv-edit-box{ margin:6px 0 24px; }
+.dv-sheet .dv-edit-ta{ width:100%; min-height:300px!important; padding:16px 18px!important; font-size:17px!important; line-height:1.6!important; border-radius:20px!important; border:1.5px solid #E7D6B2!important; background:#FFFBF1!important; box-shadow:inset 0 3px 8px rgba(27,21,17,.08)!important; color:#1B1511; }
+.dv-sheet .dv-edit-ta:focus{ outline:none; border-color:#EA580C!important; box-shadow:0 0 0 4px rgba(234,88,12,.15)!important; }
+.dv-edit-note{ margin-top:10px; font-size:13px; color:#7A5A2B; }

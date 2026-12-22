@@ -655,7 +655,16 @@ function render(container, ctx){
     return `<div class="dv-sheet" role="dialog">
       <div class="dv-sheet-bar"><span class="dv-sheet-back" data-dv-close>← Quay lại</span><span class="dv-sheet-nav">${i>0?`<span data-dv-open="${items[i-1].id}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${items.length}</small>${i<items.length-1?`<span data-dv-open="${items[i+1].id}">›</span>`:'<span class="off">›</span>'}</span></div>
       ${deckScene(it.scene)}
-      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div><div class="dv-sheet-body">${dvSheetBody(it.text)}</div>${EDITABLE_SECTIONS[it.id]?`<span class="dv-sheet-edit" data-dv-edit="${it.id}">✏️ Sửa mục này</span>`:''}</div>
+      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div>${(EDITABLE_SECTIONS[it.id] && state.editingSectionKey===it.id) ? `
+        <div class="dv-edit-box">
+          <textarea id="edit-section-text" class="dv-edit-ta">${esc(state.editSectionText)}</textarea>
+          ${state.editSectionError?`<div class="error-box" style="margin-top:10px;">${esc(state.editSectionError)}</div>`:''}
+          <div class="btn-row" style="margin-top:12px;justify-content:flex-start;">
+            <button class="btn btn-sm" data-action="save-section" ${state.editSectionSaving?'disabled':''}>${state.editSectionSaving?'Đang lưu…':'Lưu'}</button>
+            <span class="btn-ghost btn btn-sm" data-action="cancel-edit-section">Huỷ</span>
+          </div>
+          <div class="dv-edit-note">Sửa trực tiếp — miễn phí, không tốn lượt AI.</div>
+        </div>` : `<div class="dv-sheet-body">${dvSheetBody(it.text)}</div>${EDITABLE_SECTIONS[it.id]?`<span class="dv-sheet-edit" data-dv-edit="${it.id}">✏️ Sửa mục này</span>`:''}`}</div>
     </div>`;
   }
   function openDeck(key){
@@ -693,7 +702,8 @@ function render(container, ctx){
     const field = EDITABLE_SECTIONS[fieldKey];
     const body = field.get();
     if(!body || !String(body).trim()) return '';
-    const isEditing = state.editingSectionKey === fieldKey;
+    // Đang sửa ngay trong trang đọc thẻ (state.deckOpen) thì phần chi tiết bên dưới KHÔNG vẽ khung sửa nữa — tránh 2 ô sửa trùng id.
+    const isEditing = state.editingSectionKey === fieldKey && !state.deckOpen;
     const highlight = opts && opts.highlight;
     // Chỉ "Kết luận định vị" có kiểu chữ quote-serif đặc biệt (giữ y hệt style gốc trước khi sửa) —
     // "Insight cốt lõi" cũng nằm trong khung highlight nhưng body vẫn kiểu chữ thường như trước đây.
@@ -1210,14 +1220,13 @@ function render(container, ctx){
     container.querySelectorAll('[data-dv-close]').forEach(el=>{ el.onclick = ()=>closeDeck(false); });
     // Chi tiết đầy đủ gập sẵn (tránh lặp nội dung với bộ thẻ); nhớ trạng thái mở để vẽ lại không tự gập.
     container.querySelectorAll('[data-dv-detail]').forEach(el=>{ el.addEventListener('toggle', ()=>{ state.detailOpen = el.open; }); });
-    // "Sửa mục này" ngay trong trang đọc: đóng trang đọc, mở phần chi tiết và vào chế độ sửa đúng mục (sửa trực tiếp, không tốn lượt AI).
+    // "Sửa mục này": hiện khung sửa NGAY trong trang đọc thẻ (không nhảy sang bản dài bên dưới) — sửa trực tiếp, không tốn lượt AI.
     container.querySelectorAll('[data-dv-edit]').forEach(el=>{ el.onclick = ()=>{
       const key = el.getAttribute('data-dv-edit');
-      closeDeck(false);
-      state.detailOpen = true; state.editingSectionKey = key;
+      state.editingSectionKey = key;
       state.editSectionText = EDITABLE_SECTIONS[key].get() || ''; state.editSectionError = null;
       draw();
-      const ta = container.querySelector('#edit-section-text'); if(ta) ta.scrollIntoView({ block:'center' });
+      const ta = container.querySelector('#edit-section-text'); if(ta){ ta.focus(); }
     }; });
     container.querySelectorAll('[data-edit-section]').forEach(el=>{
       el.onclick = ()=>{
