@@ -655,7 +655,7 @@ function render(container, ctx){
     return `<div class="dv-sheet" role="dialog">
       <div class="dv-sheet-bar"><span class="dv-sheet-back" data-dv-close>← Quay lại</span><span class="dv-sheet-nav">${i>0?`<span data-dv-open="${items[i-1].id}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${items.length}</small>${i<items.length-1?`<span data-dv-open="${items[i+1].id}">›</span>`:'<span class="off">›</span>'}</span></div>
       ${deckScene(it.scene)}
-      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div><div class="dv-sheet-body">${dvSheetBody(it.text)}</div></div>
+      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div><div class="dv-sheet-body">${dvSheetBody(it.text)}</div>${EDITABLE_SECTIONS[it.id]?`<span class="dv-sheet-edit" data-dv-edit="${it.id}">✏️ Sửa mục này</span>`:''}</div>
     </div>`;
   }
   function openDeck(key){
@@ -686,8 +686,7 @@ function render(container, ctx){
         </div>
       </div>`;
     }).join('');
-    return `<div class="dv-deck-wrap"><div class="dv-deck-h"><b>🃏 Xem nhanh theo thẻ</b><small>${items.length} thẻ · vuốt ngang →</small></div><div class="dv-deck">${cards}</div></div>
-      <div class="dv-deck-sub">Chi tiết đầy đủ</div>`;
+    return `<div class="dv-deck-wrap"><div class="dv-deck-h"><b>🃏 Xem nhanh theo thẻ</b><small>${items.length} thẻ · vuốt ngang →</small></div><div class="dv-deck">${cards}</div></div>`;
   }
 
   function editableSectionHtml(fieldKey, opts){
@@ -886,6 +885,7 @@ function render(container, ctx){
       </div>
       ${deckHtml()}
       ${deckSheetHtml()}
+      <details class="dv-detail" data-dv-detail ${state.detailOpen?'open':''}><summary>📋 Xem &amp; sửa chi tiết từng mục</summary>
       ${editableSectionHtml('ket_luan', { highlight:true, serif:true })}
       ${editableSectionHtml('tong_quan')}
       ${editableSectionHtml('ho_so')}
@@ -973,6 +973,7 @@ function render(container, ctx){
           `}
         </div>`;
       })()}
+      ${r2 ? '' : '</details>'}
       ${r2 ? `
         <div style="text-align:center;margin:34px 0 18px;">
           <div class="tag">Chiến Lược &amp; Dòng Tiền</div>
@@ -1057,6 +1058,7 @@ function render(container, ctx){
           </div>
         </div>
         ${listSectionHtml('Cần sửa ngay', r2.can_sua_ngay)}
+      </details>
       ` : state.luot2Loading ? `
         <div class="section" style="text-align:center;color:var(--ink-soft);margin-top:24px;">
           Đang xây tiếp Chiến lược &amp; Dòng tiền…
@@ -1206,6 +1208,17 @@ function render(container, ctx){
     // Sửa trực tiếp mọi section đơn-đoạn-văn ở Định Vị (EDITABLE_SECTIONS) — miễn phí, không gọi AI.
     container.querySelectorAll('[data-dv-open]').forEach(el=>{ el.onclick = ()=>openDeck(el.getAttribute('data-dv-open')); });
     container.querySelectorAll('[data-dv-close]').forEach(el=>{ el.onclick = ()=>closeDeck(false); });
+    // Chi tiết đầy đủ gập sẵn (tránh lặp nội dung với bộ thẻ); nhớ trạng thái mở để vẽ lại không tự gập.
+    container.querySelectorAll('[data-dv-detail]').forEach(el=>{ el.addEventListener('toggle', ()=>{ state.detailOpen = el.open; }); });
+    // "Sửa mục này" ngay trong trang đọc: đóng trang đọc, mở phần chi tiết và vào chế độ sửa đúng mục (sửa trực tiếp, không tốn lượt AI).
+    container.querySelectorAll('[data-dv-edit]').forEach(el=>{ el.onclick = ()=>{
+      const key = el.getAttribute('data-dv-edit');
+      closeDeck(false);
+      state.detailOpen = true; state.editingSectionKey = key;
+      state.editSectionText = EDITABLE_SECTIONS[key].get() || ''; state.editSectionError = null;
+      draw();
+      const ta = container.querySelector('#edit-section-text'); if(ta) ta.scrollIntoView({ block:'center' });
+    }; });
     container.querySelectorAll('[data-edit-section]').forEach(el=>{
       el.onclick = ()=>{
         const key = el.getAttribute('data-edit-section');
