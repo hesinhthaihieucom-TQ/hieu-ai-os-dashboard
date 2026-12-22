@@ -315,3 +315,8 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
 .ta-sec::before{ content:"✦"; font-size:13px; color:#FFC100; background:#1B1511; width:24px; height:24px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
 .ta-sec::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,rgba(27,21,17,.25),rgba(27,21,17,0)); }
 .ta-sec.first{ margin-top:0; }
+
+.ta-bgp{ cursor:pointer; text-align:center; font-size:12.5px; font-weight:600; color:var(--ink-soft); width:74px; }
+.ta-bgp span{ display:block; width:58px; height:58px; margin:0 auto 6px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1.5px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.18); }
+.ta-bgp.active{ color:var(--accent); font-weight:700; }
+.ta-bgp.active span{ box-shadow:0 0 0 3px var(--accent), 0 3px 8px rgba(0,0,0,.2); }

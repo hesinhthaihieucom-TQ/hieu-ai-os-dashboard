@@ -62,6 +62,24 @@ const LAYOUTS = [
     textPos:'middle', align:'center', decor:'card-list', shade:0.82, font:'anton', caps:false, color:'yellow', zone:[0.1,0.9], size:46 },
 ];
 
+// Màu nền khi CHƯA có ảnh (chị Quỳnh 23/12: khoái nền hoàng hôn, muốn chọn thêm đen/xanh...).
+// stops = 3 nấc dọc từ trên xuống; glow = vầng sáng mềm (hoặc null).
+const BACKGROUNDS = [
+  { key:'sunset', label:'Hoàng hôn', stops:['#6E8CAA','#C8956A','#3A3A4A'], glow:'255,224,170' },
+  { key:'black', label:'Đen', stops:['#2B2B30','#131316','#000000'], glow:null },
+  { key:'night', label:'Xanh đêm', stops:['#22367A','#121E4A','#070B1F'], glow:'130,170,255' },
+  { key:'ocean', label:'Xanh biển', stops:['#2F9DB5','#17607A','#0A2B3A'], glow:'170,240,255' },
+  { key:'emerald', label:'Xanh ngọc', stops:['#3C8E7C','#235A4E','#0E2722'], glow:'190,255,230' },
+  { key:'wine', label:'Đỏ rượu', stops:['#9A2F44','#521628','#1E0910'], glow:'255,160,160' },
+  { key:'violet', label:'Tím', stops:['#7658C0','#40307E','#160F33'], glow:'210,190',  },
+  { key:'cream', label:'Kem', stops:['#F8EEDD','#EAD7B6','#CDB48A'], glow:'255,255,255' },
+];
+function shadeHex(hex, f){
+  const n = parseInt(hex.slice(1),16);
+  const c = k => Math.max(0, Math.min(255, Math.round(((n >> k) & 255) * f)));
+  return `rgb(${c(16)},${c(8)},${c(0)})`;
+}
+
 // Font chữ — đều hỗ trợ tiếng Việt có dấu. Anton + Montserrat lấy đúng từ 2 file Canva của chị Quỳnh.
 const FONTS = [
   { key:'anton', label:'Chữ khối (Anton)', family:'Anton', weight:400 },
@@ -238,7 +256,7 @@ function drawLines(ctx, lines, opts){
   return maxLineW;
 }
 
-function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY, subtitleItalic, handleItalic, handlePos, shade }){
+function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, bgPreset, bgCustom, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY, subtitleItalic, handleItalic, handlePos, shade }){
   const layout = LAYOUTS.find(l=>l.key===layoutKey) || LAYOUTS[0];
   const font = FONTS.find(f=>f.key===fontKey) || FONTS[0];
   const color = COLORS.find(c=>c.key===colorKey) || COLORS[0];
@@ -285,13 +303,18 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, t
   if(bgImage) drawImageCover(cx, bgImage, 0, 0, W, H, { zoom: imgZoom, offsetX: imgOffsetX, offsetY: imgOffsetY });
   else if(layout.light){ cx.fillStyle = '#FFFFFF'; cx.fillRect(0,0,W,H); }
   else {
-    // Chưa có ảnh: nền giả "ảnh" (trời chiều + vầng sáng) để thấy rõ lớp phủ/thanh nền của từng mẫu khi chọn.
+    // Chưa có ảnh: nền màu chọn từ bảng (mặc định hoàng hôn) để thấy rõ lớp phủ/thanh nền của từng mẫu.
     const g = cx.createLinearGradient(0,0,0,H);
-    g.addColorStop(0,'#6E8CAA'); g.addColorStop(0.55,'#C8956A'); g.addColorStop(1,'#3A3A4A');
+    let stops, glow;
+    if(bgPreset === 'custom' && /^#[0-9a-f]{6}$/i.test(bgCustom||'')){ stops = [shadeHex(bgCustom,1.15), shadeHex(bgCustom,0.85), shadeHex(bgCustom,0.45)]; glow = '255,255,255'; }
+    else { const bgp = BACKGROUNDS.find(x=>x.key===bgPreset) || BACKGROUNDS[0]; stops = bgp.stops; glow = bgp.glow; }
+    g.addColorStop(0,stops[0]); g.addColorStop(0.55,stops[1]); g.addColorStop(1,stops[2]);
     cx.fillStyle = g; cx.fillRect(0,0,W,H);
-    const rg = cx.createRadialGradient(W*0.7,H*0.28,0,W*0.7,H*0.28,W*0.45);
-    rg.addColorStop(0,'rgba(255,224,170,0.65)'); rg.addColorStop(1,'rgba(255,224,170,0)');
-    cx.fillStyle = rg; cx.fillRect(0,0,W,H);
+    if(glow){
+      const rg = cx.createRadialGradient(W*0.7,H*0.28,0,W*0.7,H*0.28,W*0.45);
+      rg.addColorStop(0,`rgba(${glow.indexOf(',')===glow.lastIndexOf(',')?glow+',255':glow},0.55)`); rg.addColorStop(1,`rgba(${glow.indexOf(',')===glow.lastIndexOf(',')?glow+',255':glow},0)`);
+      cx.fillStyle = rg; cx.fillRect(0,0,W,H);
+    }
   }
   cx.textBaseline = 'alphabetic';
   if('letterSpacing' in cx) cx.letterSpacing = '0px';
@@ -513,7 +536,7 @@ function render(container, ctx){
   const pendingImageBg = window.PendingImageBg;
   window.PendingImageBg = null;
   const state = { bgImage:null, bgImageDataUrl:null, layout:'bottom-center', font:'anton', color:'yellow', caps:true, title:pendingTitle || DEMO_TITLE, subtitle:'', body:'', handle:DEMO_HANDLE, size:'doc',
-    imgZoom:1, imgOffsetX:0, imgOffsetY:0, textOffsetY:0, subtitleItalic:true, handleItalic:true, handlePos:null, shade:null, tab:'mau', pos:{}, activeKey:null, titleSavedAsHook:false };
+    imgZoom:1, imgOffsetX:0, imgOffsetY:0, textOffsetY:0, subtitleItalic:true, handleItalic:true, handlePos:null, shade:null, bgPreset:'sunset', bgCustom:'#1f6feb', tab:'mau', pos:{}, activeKey:null, titleSavedAsHook:false };
 
   if(pendingImageBg){
     const img = new Image();
@@ -529,7 +552,7 @@ function render(container, ctx){
       bgImageDataUrl: state.bgImageDataUrl, layout: state.layout, font: state.font, color: state.color,
       title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, size: state.size,
       imgZoom: state.imgZoom, imgOffsetX: state.imgOffsetX, imgOffsetY: state.imgOffsetY, pos: state.pos,
-      subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, caps: state.caps,
+      subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, caps: state.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom,
     });
   }
 
@@ -592,10 +615,16 @@ function render(container, ctx){
     ${lbl('Ảnh nền','margin-top:0;')}
     <label class="ta-upload-btn" for="ta-upload">📷 ${state.bgImage ? 'Đổi ảnh nền' : 'Chọn ảnh nền từ máy'}</label>
     <input type="file" accept="image/*" id="ta-upload" style="display:none;">
+    ${lbl('Màu nền')}
+    ${hint(state.bgImage ? 'Đang dùng ảnh làm nền — màu nền chỉ hiện khi bạn chưa chọn ảnh.' : 'Chưa có ảnh thì chọn một màu nền cho đẹp.')}
+    <div class="ta-hscroll">
+      ${BACKGROUNDS.map(b=>`<div data-bgp="${b.key}" class="ta-bgp ${state.bgPreset===b.key?'active':''}"><span style="background:linear-gradient(180deg,${b.stops[0]},${b.stops[1]} 55%,${b.stops[2]});"></span>${esc(b.label)}</div>`).join('')}
+      <label class="ta-bgp ${state.bgPreset==='custom'?'active':''}"><span style="background:conic-gradient(#f43f5e,#f59e0b,#84cc16,#06b6d4,#6366f1,#d946ef,#f43f5e);position:relative;"><input type="color" id="ta-bg-custom" value="${esc(state.bgCustom)}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;"></span>Tự chọn màu</label>
+    </div>
     ${state.bgImage ? `
       ${hint('Kéo ảnh nền ngay trên ảnh xem trước để dời; lăn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ.')}
       <span style="display:inline-block;font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-image-transform">Đặt lại vị trí và cỡ ảnh nền</span>
-    ` : hint('Chưa có ảnh thì ảnh sẽ nền xanh trơn. Tải ảnh thật hoặc ảnh AI của bạn lên để làm nền.')}
+    ` : hint('Tải ảnh thật hoặc ảnh AI của bạn lên để làm nền.')}
     ${nextBtn()}`; }
 
   function tabNoiDung(){ return `
@@ -686,12 +715,12 @@ function render(container, ctx){
 
   function paintAll(){
     const main = container.querySelector('#ta-canvas');
-    if(main){ const info = paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, caps: state.caps, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, pos: state.pos, activeKey: state.activeKey, subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, ...imgTransform() }); state.rects = (info && info.rects) || {}; }
+    if(main){ const info = paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, caps: state.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, pos: state.pos, activeKey: state.activeKey, subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, ...imgTransform() }); state.rects = (info && info.rects) || {}; }
 
     container.querySelectorAll('.ta-thumb-layout').forEach(c=>{
       const key = c.getAttribute('data-thumb-layout');
       const lay = LAYOUTS.find(l=>l.key===key);
-      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: lay.font, colorKey: lay.color, caps: lay.caps, handleItalic: lay.handleItalic, subtitleItalic: lay.subtitleItalic, title: DEMO_TITLE, subtitle: key==='big-white' ? 'Phụ đề nghiêng mảnh' : '', body: DEMO_BODY, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
+      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: lay.font, colorKey: lay.color, caps: lay.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, handleItalic: lay.handleItalic, subtitleItalic: lay.subtitleItalic, title: DEMO_TITLE, subtitle: key==='big-white' ? 'Phụ đề nghiêng mảnh' : '', body: DEMO_BODY, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
     });
     container.querySelectorAll('.ta-thumb-font').forEach(c=>{
       const key = c.getAttribute('data-thumb-font');
@@ -780,6 +809,12 @@ function render(container, ctx){
 
     container.querySelectorAll('[data-tab]').forEach(el=>{ el.onclick = () => { state.tab = el.getAttribute('data-tab'); draw(); const t = container.querySelector('#ta-tabs'); if(t && t.scrollIntoView && window.innerWidth>820) {} }; });
     bindCanvasGestures();
+    container.querySelectorAll('[data-bgp]').forEach(el=>{ el.onclick = () => { state.bgPreset = el.getAttribute('data-bgp'); draw(); persistDraft(); }; });
+    const bgCustomInput = container.querySelector('#ta-bg-custom');
+    if(bgCustomInput){
+      bgCustomInput.oninput = () => { state.bgCustom = bgCustomInput.value; state.bgPreset = 'custom'; paintAll(); persistDraft(); };
+      bgCustomInput.onchange = () => { draw(); };
+    }
     const capsInput = container.querySelector('#ta-caps');
     if(capsInput) capsInput.onchange = () => { state.caps = capsInput.checked; paintAll(); persistDraft(); };
     const shadeInput = container.querySelector('#ta-shade');
@@ -961,6 +996,7 @@ function render(container, ctx){
         handleItalic: draft.handleItalic != null ? draft.handleItalic : state.handleItalic,
         handlePos: draft.handlePos != null ? draft.handlePos : state.handlePos,
         caps: draft.caps != null ? draft.caps : state.caps,
+        bgPreset: draft.bgPreset || state.bgPreset, bgCustom: draft.bgCustom || state.bgCustom,
         shade: draft.shade != null ? draft.shade : state.shade,
       });
       if(draft.bgImageDataUrl){
