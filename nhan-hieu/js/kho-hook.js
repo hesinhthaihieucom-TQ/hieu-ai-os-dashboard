@@ -233,43 +233,43 @@ function render(container, ctx){
     const hasPositioning = !!(state.positioning && state.positioning.luot1);
     return `
       <div class="hint-box" style="margin-bottom:14px;">Câu hook (câu mở đầu) quyết định người xem có dừng lại đọc tiếp hay lướt qua — quan trọng ngang bài viết. Nhập chủ đề + chọn đúng mục tiêu, AI sinh ngay 5 hook phù hợp, lưu lại vào <b>Kho của tôi</b> để dùng dần.</div>
-      <div class="card">
-        <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Chủ đề muốn viết hook</label>
-        <textarea id="gen-topic" style="min-height:auto;height:52px;" placeholder="Ví dụ: sai lầm khiến dòng tiền cá nhân bị nghẽn">${esc(state.genTopic)}</textarea>
-
+      <div class="hk-form">
+        <div class="hk-step"><span class="hk-n">1</span><div><b>Bạn muốn viết hook về chủ đề gì?</b><small>Một câu ngắn là đủ</small></div></div>
+        <textarea id="gen-topic" class="hk-topic" placeholder="Ví dụ: sai lầm khiến dòng tiền cá nhân bị nghẽn">${esc(state.genTopic)}</textarea>
         ${!hasPositioning ? `
-          <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Ngành/đối tượng (không bắt buộc)</label>
-          <textarea id="gen-quick-context" style="min-height:auto;height:44px;" placeholder="Ví dụ: Coach tài chính cá nhân, hướng tới người mới đi làm...">${esc(state.genQuickContext)}</textarea>
+          <div class="hk-sub">Ngành / đối tượng <small>(không bắt buộc)</small></div>
+          <textarea id="gen-quick-context" class="hk-topic" style="min-height:48px;" placeholder="Ví dụ: Coach tài chính cá nhân, hướng tới người mới đi làm...">${esc(state.genQuickContext)}</textarea>
         ` : ''}
 
-        <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Mục tiêu content này là gì?</label>
-        <div class="chips">
-          ${CONTENT_GOALS.map(g=>`<div class="chip ${state.genGoal===g.key?'selected':''}" data-gen-goal="${g.key}">${esc(g.label)}</div>`).join('')}
+        <div class="hk-step"><span class="hk-n">2</span><div><b>Video này để làm gì?</b><small>Chọn 1 mục tiêu</small></div></div>
+        <div class="hk-goals">
+          ${CONTENT_GOALS.map((g,gi)=>{ const on = state.genGoal===g.key; const ic = ['🔥','🏅','📈'][gi]||'✦'; const short = String(g.label).split(' (')[0];
+            return `<div class="hk-goal ${on?'on':''}" data-gen-goal="${g.key}"><span class="hk-goal-ic">${ic}</span><b>${esc(short)}</b><small>${esc(String(g.label).includes('(')?String(g.label).split('(')[1].replace(')',''):'')}</small></div>`; }).join('')}
         </div>
-        <div style="margin-top:6px;font-size:14px;color:var(--ink-soft);">${esc((CONTENT_GOALS.find(g=>g.key===state.genGoal)||{}).desc||'')}</div>
+        <div class="hk-goal-desc">${esc((CONTENT_GOALS.find(g=>g.key===state.genGoal)||{}).desc||'')}</div>
 
-        <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Loại hook phù hợp mục tiêu này</label>
-        <div class="chips">
+        <div class="hk-step"><span class="hk-n">3</span><div><b>Chọn kiểu hook</b><small>Gợi ý sẵn theo mục tiêu bạn vừa chọn</small></div></div>
+        <div class="hk-cats">
           ${(state.genShowAllCats ? HOOK_GEN_CATEGORIES : HOOK_GEN_CATEGORIES.filter(c=>(GOAL_RECOMMENDED_CATS[state.genGoal]||[]).includes(c.key)))
-            .map(c=>`<div class="chip ${state.genCategory===c.key?'selected':''}" data-gen-cat="${c.key}">${esc(c.label)}</div>`).join('')}
+            .map(c=>`<div class="hk-cat ${state.genCategory===c.key?'on':''}" data-gen-cat="${c.key}"><span class="hk-dot"></span>${esc(c.label)}</div>`).join('')}
         </div>
-        <div style="margin-top:6px;">
-          <span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="toggle-all-cats">${state.genShowAllCats?'Chỉ xem loại phù hợp mục tiêu này':'Xem tất cả 15 loại hook →'}</span>
-        </div>
+        <div class="hk-allcats"><span data-action="toggle-all-cats">${state.genShowAllCats?'← Chỉ xem kiểu phù hợp mục tiêu':'Xem tất cả 15 kiểu hook →'}</span></div>
 
-        <div class="btn-row" style="margin-top:14px;"><button class="btn" data-action="generate-hooks" ${state.genLoading?'disabled':''}>${state.genLoading?'Đang sinh hook…':'Tạo 5 hook'}</button> <span style="font-size:12.5px;color:var(--ink-soft);align-self:center;">(tốn 1 lượt AI)</span></div>
-        <div class="hint-box" style="margin-top:10px;">AI cần khoảng 30-40 giây để ra 5 hook + 3 tiêu đề thumbnail.</div>
+        <button class="hk-go" data-action="generate-hooks" ${state.genLoading?'disabled':''}>${state.genLoading?'Đang sinh hook…':'✨ Tạo 5 hook ngay'}</button>
+        <div class="hk-note">Tốn 1 lượt AI · mất khoảng 30–40 giây · ra 5 hook + 3 tiêu đề thumbnail</div>
         ${state.genError?`<div class="error-box">${esc(state.genError)}</div>`:''}
       </div>
 
       ${state.genResult ? `
-        <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
+        <div class="hk-res-h"><b>✨ 5 hook cho bạn</b><small>Chọn câu nào ưng thì lưu hoặc viết bài ngay</small></div>
+        <div class="hk-res">
           ${state.genResult.map((h,i)=>`
-            <div class="section">
-              <div class="body" style="font-weight:600;">${esc(h)}</div>
-              <div class="btn-row" style="margin-top:10px;justify-content:flex-start;">
-                <button class="btn btn-sm" data-save-gen="${i}" ${state.genSavedIdx[i]?'disabled':''}>${state.genSavedIdx[i]?'Đã lưu ✓':'Lưu vào Kho của tôi'}</button>
-                <span class="btn-ghost btn btn-sm" data-write-gen="${i}">Viết content từ hook này →</span>
+            <div class="hk-res-card">
+              <span class="hk-res-n">${String(i+1).padStart(2,'0')}</span>
+              <div class="hk-res-t">${esc(h)}</div>
+              <div class="hk-res-act">
+                <button class="hk-save ${state.genSavedIdx[i]?'done':''}" data-save-gen="${i}" ${state.genSavedIdx[i]?'disabled':''}>${state.genSavedIdx[i]?'✓ Đã lưu':'＋ Lưu vào kho'}</button>
+                <span class="hk-write" data-write-gen="${i}">Viết bài từ hook này →</span>
               </div>
             </div>
           `).join('')}

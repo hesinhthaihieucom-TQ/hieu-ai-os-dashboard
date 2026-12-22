@@ -1166,3 +1166,33 @@ html body #main-content .fd-sheet .vf.yt{ background:#FF0000 !important; }
 html body #main-content .fd-sheet .vf.fb{ background:#1877F2 !important; }
 html body #main-content .fd-sheet .vf.tt{ background:#000 !important; box-shadow:0 0 0 1.5px rgba(255,255,255,.55) !important; }
 html body #main-content .fd-sheet .fmt-vid .vid-play{ background:#FF0000 !important; color:#fff !important; }
+
+/* Tạo Hook — form 3 bước kiểu tạp chí: số bước tròn, 3 ô mục tiêu to có icon, kiểu hook dạng ô chọn, nút tạo to (chị Quỳnh 22/12: "dễ nhìn dễ hiểu và hấp dẫn") */
+.hk-form{ background:linear-gradient(160deg,#FFFDF8,#FBF1DD); border:1.5px solid #EBDDC6; border-radius:24px; padding:6px 16px 18px; box-shadow:0 16px 28px -20px rgba(27,21,17,.5); }
+.hk-step{ display:flex; align-items:center; gap:12px; margin:20px 0 10px; } .hk-step b{ display:block; font-size:16.5px; line-height:1.3; color:#1B1511; } .hk-step small{ display:block; font-size:13px; color:#6B5B4B; margin-top:1px; }
+.hk-n{ flex:0 0 34px; height:34px; border-radius:50%; background:#1B1511; color:#F6D77C; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 3px #FFFDF8, 0 6px 12px -6px rgba(27,21,17,.6); }
+.hk-topic{ width:100%; min-height:64px; padding:14px 16px; border:none; border-radius:16px; font-size:16.5px; line-height:1.45; background:#fff; box-shadow:inset 0 0 0 1.5px #E7D9C6; resize:vertical; box-sizing:border-box; } .hk-topic:focus{ outline:none; box-shadow:inset 0 0 0 2px #C2410C; }
+.hk-sub{ font-weight:700; font-size:14px; margin:14px 0 6px; color:#4B5563; } .hk-sub small{ font-weight:500; color:#6B7280; }
+.hk-goals{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.hk-goal{ position:relative; text-align:center; padding:14px 6px 12px; border-radius:18px; background:#fff; border:1.5px solid #E7D9C6; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.hk-goal-ic{ font-size:26px; line-height:1; } .hk-goal b{ font-size:15px; color:#1B1511; } .hk-goal small{ font-size:11.5px; line-height:1.3; color:#6B7280; }
+.hk-goal.on{ background:radial-gradient(circle at 100% 0%,rgba(240,194,75,.3),transparent 60%),#1B1511; border-color:#1B1511; box-shadow:0 14px 22px -14px rgba(27,21,17,.8); } .hk-goal.on b{ color:#F6D77C; } .hk-goal.on small{ color:#E9DCC4; }
+.hk-goal.on::after{ content:"✓"; position:absolute; top:6px; right:8px; width:20px; height:20px; border-radius:50%; background:#F6D77C; color:#1B1511; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.hk-goal-desc{ margin:10px 2px 0; padding:10px 14px; border-left:4px solid #D97706; background:#FFF8EA; border-radius:0 12px 12px 0; font-size:14.5px; line-height:1.5; color:#7C2D12; }
+.hk-cats{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.hk-cat{ display:flex; align-items:center; gap:9px; padding:12px 12px; border-radius:14px; background:#fff; border:1.5px solid #E7D9C6; font-size:14.5px; font-weight:700; line-height:1.3; color:#1B1511; cursor:pointer; }
+.hk-dot{ flex:0 0 18px; height:18px; border-radius:50%; border:2px solid #CDBFA6; background:#fff; }
+.hk-cat.on{ border-color:#C2410C; background:#FFF1E3; box-shadow:0 8px 16px -12px rgba(194,65,12,.7); } .hk-cat.on .hk-dot{ border-color:#C2410C; background:radial-gradient(circle,#C2410C 0 45%,#fff 50%); }
+.hk-allcats{ margin:10px 2px 0; } .hk-allcats span{ font-weight:800; font-size:14px; color:#C2410C; cursor:pointer; }
+.hk-go{ display:block; width:100%; margin-top:20px; padding:16px; border:none; border-radius:18px; background:linear-gradient(135deg,#F6D77C,#D97706); color:#1B1511; font-weight:800; font-size:18px; cursor:pointer; box-shadow:0 14px 22px -12px rgba(217,119,6,.8); } .hk-go:disabled{ opacity:.6; }
+.hk-note{ text-align:center; font-size:13px; color:#6B5B4B; margin-top:10px; }
+
+/* Tạo Hook — kết quả 5 hook: thẻ tạp chí, số serif lớn, câu hook là chữ chính, 2 nút gọn 1 hàng */
+.hk-res-h{ margin:22px 2px 10px; } .hk-res-h b{ display:block; font-family:'Playfair Display',Georgia,serif; font-size:21px; font-weight:800; color:#1B1511; } .hk-res-h small{ color:#6B5B4B; font-size:13.5px; }
+.hk-res{ display:grid; gap:12px; }
+.hk-res-card{ position:relative; background:#FFFDF8; border:1.5px solid #EBDDC6; border-top:4px solid #1B1511; border-radius:20px; padding:16px 16px 14px; overflow:hidden; box-shadow:0 14px 24px -18px rgba(27,21,17,.5); }
+.hk-res-n{ position:absolute; right:12px; top:4px; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-weight:800; font-size:56px; line-height:1; color:#D97706; opacity:.16; }
+.hk-res-t{ position:relative; font-family:'Playfair Display',Georgia,serif; font-size:19px; font-weight:700; line-height:1.5; color:#1B1511; margin-bottom:14px; padding-right:30px; }
+.hk-res-act{ position:relative; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.hk-save{ border:none; border-radius:999px; padding:10px 16px; font-weight:800; font-size:14px; cursor:pointer; background:#1B1511; color:#F6D77C; } .hk-save.done{ background:#F3EBDD; color:#6B5B4B; }
+.hk-write{ font-weight:800; font-size:14px; color:#C2410C; cursor:pointer; }
