@@ -1131,9 +1131,8 @@ html body #main-content .fd-sheet .fmt-vid{ border:none !important; border-radiu
 html body #main-content .fd-sheet .fmt-vid-h{ font-family:'Playfair Display',Georgia,serif; font-size:19px; font-weight:800; color:#F6D77C !important; margin-bottom:12px; }
 html body #main-content .fd-sheet .fmt-vid .vid-row{ background:rgba(255,255,255,.08) !important; box-shadow:none !important; border:1px solid rgba(246,215,124,.25); color:#FBF3E4 !important; }
 html body #main-content .fd-sheet .fmt-vid .vid-t b{ color:#FBF3E4 !important; } html body #main-content .fd-sheet .fmt-vid .vid-t small{ color:#CDBFA6 !important; }
-html body #main-content .fd-sheet .fmt-vid .vid-play{ background:linear-gradient(135deg,#F6D77C,#D97706) !important; color:#1B1511 !important; box-shadow:none !important; }
+html body #main-content .fd-sheet .fmt-vid .vid-play{ box-shadow:none !important; }
 html body #main-content .fd-sheet .vid-find > span{ color:#CDBFA6 !important; }
-html body #main-content .fd-sheet .vf{ background:transparent !important; color:#F6D77C !important; border:1.5px solid rgba(246,215,124,.5) !important; box-shadow:none !important; }
 html body #main-content .fd-sheet .vid-tool{ background:rgba(255,255,255,.08) !important; color:#FBF3E4 !important; border:1px solid rgba(246,215,124,.25) !important; }
 
 /* Định Vị — làm tương tự Dạng Content: trang đọc tách ý, lộ trình = dòng thời gian số serif, dòng tiền = thẻ tối ánh vàng */
@@ -1160,3 +1159,10 @@ html body #main-content .dv-item .dv-why{ color:#E9DCC4; padding:0 16px 16px; fo
 #main-content[data-route="dinh-vi"] .section:nth-of-type(4n+2){ --c:#9A3412; }
 #main-content[data-route="dinh-vi"] .section:nth-of-type(4n+3){ --c:#D97706; }
 #main-content[data-route="dinh-vi"] .section:nth-of-type(4n+4){ --c:#7C2D12; }
+
+/* Nút mạng xã hội giữ ĐÚNG màu thương hiệu (YouTube đỏ, Facebook xanh, TikTok đen) dù nằm trong khối tối (chị Quỳnh 22/12) */
+html body #main-content .fd-sheet .vf{ color:#fff !important; border:none !important; box-shadow:none !important; }
+html body #main-content .fd-sheet .vf.yt{ background:#FF0000 !important; }
+html body #main-content .fd-sheet .vf.fb{ background:#1877F2 !important; }
+html body #main-content .fd-sheet .vf.tt{ background:#000 !important; box-shadow:0 0 0 1.5px rgba(255,255,255,.55) !important; }
+html body #main-content .fd-sheet .fmt-vid .vid-play{ background:#FF0000 !important; color:#fff !important; }
