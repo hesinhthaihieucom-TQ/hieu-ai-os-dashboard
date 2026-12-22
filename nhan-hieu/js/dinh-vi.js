@@ -659,13 +659,13 @@ function render(container, ctx){
     </div>`;
   }
   function openDeck(key){
-    if(!state.deckOpen){ state.deckScroll = window.scrollY; try{ history.pushState({ dvDeck:true }, ''); }catch(e){} }
+    if(!state.deckOpen){ state.deckScroll = window.scrollY; state.deckHs = hscrollSave(container); try{ history.pushState({ dvDeck:true }, ''); }catch(e){} }
     state.deckOpen = key; draw();
     const sh = container.querySelector('.dv-sheet'); if(sh) sh.scrollTop = 0;
   }
   function closeDeck(fromPop){
     if(!state.deckOpen) return;
-    state.deckOpen = null; draw(); window.scrollTo(0, state.deckScroll||0);
+    state.deckOpen = null; draw(); hscrollRestore(container, state.deckHs); window.scrollTo(0, state.deckScroll||0);
     if(!fromPop && history.state && history.state.dvDeck){ try{ history.back(); }catch(e){} }
   }
   window.addEventListener('popstate', ()=>{ if(state.deckOpen && document.body.contains(container)) closeDeck(true); });

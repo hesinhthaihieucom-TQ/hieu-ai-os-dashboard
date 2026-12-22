@@ -286,13 +286,13 @@ function render(container, ctx){
       </div></div>`;
   }
   function openFormat(id){
-    if(!state.readerId){ state.readerScroll = window.scrollY; try{ history.pushState({ fmtReader:true }, ''); }catch(e){} }
+    if(!state.readerId){ state.readerScroll = window.scrollY; state.readerHs = hscrollSave(container); try{ history.pushState({ fmtReader:true }, ''); }catch(e){} }
     state.readerId = id; draw();
     const sh = container.querySelector('.fd-sheet'); if(sh) sh.scrollTop = 0;
   }
   function closeFormat(fromPop){
     if(!state.readerId) return;
-    state.readerId = null; draw(); window.scrollTo(0, state.readerScroll||0);
+    state.readerId = null; draw(); hscrollRestore(container, state.readerHs); window.scrollTo(0, state.readerScroll||0);
     if(!fromPop && history.state && history.state.fmtReader){ try{ history.back(); }catch(e){} }
   }
   window.addEventListener('popstate', ()=>{ if(state.readerId && document.body.contains(container)) closeFormat(true); });

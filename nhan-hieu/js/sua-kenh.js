@@ -252,13 +252,13 @@ function render(container, ctx){
       <div class="ad-sheet-b"><div class="ad-card-eye">${esc(it.title).toUpperCase()}</div>${body}</div></div>`;
   }
   function openAd(id){
-    if(!state.adOpen){ state.adScroll = window.scrollY; try{ history.pushState({ adDeck:true }, ''); }catch(e){} }
+    if(!state.adOpen){ state.adScroll = window.scrollY; state.adHs = hscrollSave(container); try{ history.pushState({ adDeck:true }, ''); }catch(e){} }
     state.adOpen = id; draw();
     const sh = container.querySelector('.ad-sheet'); if(sh) sh.scrollTop = 0;
   }
   function closeAd(fromPop){
     if(!state.adOpen) return;
-    state.adOpen = null; draw(); window.scrollTo(0, state.adScroll||0);
+    state.adOpen = null; draw(); hscrollRestore(container, state.adHs); window.scrollTo(0, state.adScroll||0);
     if(!fromPop && history.state && history.state.adDeck){ try{ history.back(); }catch(e){} }
   }
   window.addEventListener('popstate', ()=>{ if(state.adOpen && document.body.contains(container)) closeAd(true); });

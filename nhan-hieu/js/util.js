@@ -283,6 +283,14 @@ function startWaitReassurance(el, stages){
 
 // progressBarHtml/animateProgressBar: thanh ngang cho các màn chờ toàn màn hình (không có nút nào
 // để bám vào lúc đó) — thay cho vòng xoay tĩnh, cũng chạy theo % ước lượng như trên.
+// Nhớ/khôi phục vị trí cuộn NGANG của các dải thẻ vuốt (bộ thẻ Định Vị, Sửa Kênh, Dạng Content…): mở trang đọc rồi bấm Quay lại
+// là cả trang vẽ lại (innerHTML) nên dải thẻ bị trả về thẻ đầu tiên — chị Quỳnh 22/12: "back ra cứ về thẻ đầu, phải kéo lại hoài".
+const HSCROLL_SEL = '.dv-deck,.ad-deck,.ad-cards,.fd-cards,.sg-deck,.rv-swipe,.jm-scroll';
+function hscrollSave(root){ const o = {}; (root||document).querySelectorAll(HSCROLL_SEL).forEach((el,i)=>{ o[i] = el.scrollLeft; }); return o; }
+function hscrollRestore(root, o){
+  if(!o) return;
+  (root||document).querySelectorAll(HSCROLL_SEL).forEach((el,i)=>{ if(o[i] != null){ el.style.scrollBehavior = 'auto'; el.scrollLeft = o[i]; } });
+}
 // Chỗ "Đang tải…" nhỏ (thẻ, danh sách, ô tải ảnh): viên thuốc kem có 3 chấm vàng nhảy + chữ; skel=true thêm 2 thanh xương lấp lánh
 // bên dưới để chỗ đó không trống trơn trong lúc chờ (chị Quỳnh 22/12: "đổi nốt mấy chỗ Đang tải nhỏ").
 function miniLoadingHtml(text, skel){
