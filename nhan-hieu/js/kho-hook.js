@@ -296,9 +296,8 @@ function render(container, ctx){
   function writeActionHtml(key){
     const isOpen = state.writeFor === key;
     return `
-      <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <span class="btn-ghost btn btn-sm" data-write-toggle="${key}">${isOpen?'Đóng':'Viết bài từ hook này →'}</span>
-        ${usageBadgeHtml(key)}
+      <div class="kh-actions">
+        <span class="kh-primary" data-write-toggle="${key}">${isOpen?'✕ Đóng':'✍️ Viết bài'}</span>
       </div>
       ${isOpen ? writePanelHtml() : ''}
     `;
@@ -326,12 +325,28 @@ function render(container, ctx){
   function khToolbarHtml(searchAttr, searchVal, selectsHtml){
     return `<div class="kh-toolbar"><input type="text" ${searchAttr} value="${esc(searchVal)}" placeholder="🔍 Tìm theo câu hook hoặc ghi chú…">${selectsHtml||''}</div>`;
   }
-  function khCountHtml(shown, total){ return `<div class="kh-count">Hiện <b>${shown}</b> / ${total} hook</div>`; }
+  function khCountHtml(shown, total){ return `<div class="kh-count"><b>${total}</b> hook · xếp theo thứ tự A → Z</div>`; }
   function khMoreHtml(kind, shown, total){
     if(shown >= total) return '';
     const rest = total - shown;
     return `<div class="kh-more" data-kh-more="${kind}">Xem thêm ${Math.min(KH_PAGE, rest)} hook <span>(còn ${rest})</span> ▾</div>`;
   }
+  // Xếp A→Z + dải chữ cái (cùng mẫu kho-content.js).
+  function khSortAbc(items, fn){ return items.slice().sort((a,b)=>(fn(a)||'').trim().localeCompare((fn(b)||'').trim(), 'vi', { numeric:true, sensitivity:'base' })); }
+  function khLetter(t){
+    const c = (t||'').trim().charAt(0).toUpperCase();
+    if(!c) return '0-9';
+    if(c==='Đ') return 'Đ';
+    const base = c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    return /[A-Z]/.test(base) ? base : '0-9';
+  }
+  function khAbc(items, fn, render){
+    return items.map((it,i)=>{
+      const L = khLetter(fn(it)), prev = i ? khLetter(fn(items[i-1])) : null;
+      return (L!==prev ? `<div class="kh-letter">${L}</div>` : '') + render(it,i);
+    }).join('');
+  }
+  function khChip(t, cls){ return `<span class="kh-chip ${cls||''}">${t}</span>`; }
   function khFold(innerHtml){
     return `<details class="kh-hint"><summary>ℹ️ Kho này dùng để làm gì?</summary><div class="hint-box" style="margin:8px 0 0;">${innerHtml}</div></details>`;
   }
@@ -446,18 +461,22 @@ function render(container, ctx){
     let items = filterByPillar(state.personal, state.khoToiPillar);
     const q = state.khoToiSearch.trim().toLowerCase();
     if(q) items = items.filter(h=>((h.hook_text||'')+' '+(h.note||'')).toLowerCase().includes(q));
-    items = sortUnusedFirst(items, h=>'personal:'+h.id);
+    items = khSortAbc(items, h=>h.hook_text);
     const toolbar = khToolbarHtml('data-khotoi-search', state.khoToiSearch, pillarSelectHtml(state.personal, state.khoToiPillar, 'khotoi-pillar'));
     if(items.length===0) return toolbar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có hook nào khớp tìm kiếm.</div>`;
     const kTotal = items.length;
-    items = items.slice(0, state.limit.khotoi);
-    return toolbar + khCountHtml(items.length, kTotal) + bulkBarHtml(state.selectedPersonal, 'hooks_bank_personal', items.map(h=>h.id)) + items.map(h=>`
-      <div class="section">
-        <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${esc(categoryLabel(h.category))}${h.is_viral?' · VIRAL':''}${(h.viral_views||h.viral_likes)?` · ${[h.viral_views&&('view '+h.viral_views), h.viral_likes&&('like '+h.viral_likes)].filter(Boolean).map(esc).join(', ')}`:''}</div>
-        <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" data-select-personal="${h.id}" ${state.selectedPersonal.has(h.id)?'checked':''} style="margin-top:4px;flex-shrink:0;"><div class="body" style="margin:0;"><b>${esc(h.hook_text)}</b>${h.note?`<br><span style="color:var(--ink-soft);">${esc(h.note)}</span>`:''}</div></label>
+    return toolbar + khCountHtml(items.length, kTotal) + bulkBarHtml(state.selectedPersonal, 'hooks_bank_personal', items.map(h=>h.id)) + khAbc(items, h=>h.hook_text, h=>{
+      const vv = (h.viral_views||h.viral_likes) ? [h.viral_views&&('view '+h.viral_views), h.viral_likes&&('like '+h.viral_likes)].filter(Boolean).map(esc).join(', ') : '';
+      const sh = h.share_status==='approved' ? khChip('✓ Đã lên Kho chung','ok') : (h.share_status==='pending' ? khChip('Đang chờ duyệt','warn') : '');
+      const used = usageCountFor('personal:'+h.id);
+      return `
+      <div class="section kh-card">
+        <label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-personal="${h.id}" ${state.selectedPersonal.has(h.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(h.hook_text)}</h3></span></label>
+        <div class="kh-chips">${khChip(esc(categoryLabel(h.category)),'src')}${h.is_viral?khChip('VIRAL','hot'):''}${vv?khChip(vv):''}${sh}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
+        ${h.note?`<div class="kh-body expanded" style="color:var(--ink-soft);font-size:14.5px!important;">${esc(h.note)}</div>`:''}
         ${khoToiOptionsPanelHtml(h)}
-      </div>
-    `).join('') + khMoreHtml('khotoi', items.length, kTotal);
+      </div>`;
+    });
   }
 
   // "các tác vụ đều có nút bấm vào mới hiện chứ ko liệt kê hết ra như này, từ giờ nó là quy tắc bắt
@@ -559,21 +578,20 @@ function render(container, ctx){
     let items = filterByPillar(all, state.chungPillar);
     const q = state.chungSearch.trim().toLowerCase();
     if(q) items = items.filter(h=>((h.hook_text||'')+' '+(h.note||'')).toLowerCase().includes(q));
-    items = sortUnusedFirst(items, h=>h._src+':'+h.id);
+    items = khSortAbc(items, h=>h.hook_text);
     const toolbar = khToolbarHtml('data-chung-search', state.chungSearch, pillarSelectHtml(all, state.chungPillar, 'chung-pillar'));
     if(items.length===0) return hint + toolbar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có hook nào khớp tìm kiếm.</div>`;
     const cTotal = items.length;
-    items = items.slice(0, state.limit.chung);
-    return hint + toolbar + khCountHtml(items.length, cTotal) + items.map(h=>`
-      <div class="section">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-          <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${h._src==='content' ? 'Từ Kho Content' : esc(categoryLabel(h.category))}</div>
-          ${adminMenuHtml(h)}
-        </div>
-        <div class="body protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;"><b>${esc(h.hook_text)}</b>${h.note?`<br><span style="color:var(--ink-soft);">${esc(h.note)}</span>`:''}</div>
+    return hint + toolbar + khCountHtml(items.length, cTotal) + khAbc(items, h=>h.hook_text, h=>{
+      const used = usageCountFor(h._src+':'+h.id);
+      return `
+      <div class="section kh-card">
+        <div class="kh-card-head"><h3 class="protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">${esc(h.hook_text)}</h3>${adminMenuHtml(h)}</div>
+        <div class="kh-chips">${khChip(h._src==='content' ? 'Từ Kho Content' : esc(categoryLabel(h.category)),'src')}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
+        ${h.note?`<div class="kh-body expanded protected" style="color:var(--ink-soft);font-size:14.5px!important;" oncontextmenu="return false;" oncopy="return false;" oncut="return false;">${esc(h.note)}</div>`:''}
         ${writeActionHtml(h._src+':'+h.id)}
-      </div>
-    `).join('') + khMoreHtml('chung', items.length, cTotal);
+      </div>`;
+    });
   }
 
   function bind(){

@@ -36,14 +36,34 @@ const KH_PAGE = 12;
 function khToolbarHtml(searchAttr, searchVal, selectsHtml, placeholder){
   return `<div class="kh-toolbar"><input type="text" ${searchAttr} value="${esc(searchVal)}" placeholder="${esc(placeholder||'🔍 Tìm theo tiêu đề hoặc nội dung…')}">${selectsHtml||''}</div>`;
 }
+// Xếp A→Z theo tiếng Việt (số đứng trước chữ, "10 cách" sau "9 cách"), chèn dải chữ cái A/B/C… để lướt tìm (chị Quỳnh 22/12).
+function khAbcKey(t){ return (t||'').trim(); }
+function khSortAbc(items, titleFn){
+  return items.slice().sort((a,b)=>khAbcKey(titleFn(a)).localeCompare(khAbcKey(titleFn(b)), 'vi', { numeric:true, sensitivity:'base' }));
+}
+function khLetter(t){
+  const c = khAbcKey(t).charAt(0).toUpperCase();
+  if(!c) return '0-9';
+  if(c==='Đ') return 'Đ';
+  const base = c.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return /[A-Z]/.test(base) ? base : '0-9';
+}
+function khAbc(items, titleFn, renderFn){
+  return items.map((it,i)=>{
+    const L = khLetter(titleFn(it));
+    const prev = i ? khLetter(titleFn(items[i-1])) : null;
+    return (L!==prev ? `<div class="kh-letter">${L}</div>` : '') + renderFn(it, i);
+  }).join('');
+}
 function khCountHtml(shown, total, noun){
-  return `<div class="kh-count">Hiện <b>${shown}</b> / ${total} ${noun}</div>`;
+  return `<div class="kh-count"><b>${total}</b> ${noun} · xếp theo thứ tự A → Z</div>`;
 }
 function khMoreHtml(kind, shown, total){
   if(shown >= total) return '';
   const rest = total - shown;
   return `<div class="kh-more" data-kh-more="${kind}">Xem thêm ${Math.min(KH_PAGE, rest)} bài <span>(còn ${rest})</span> ▾</div>`;
 }
+function khChip(t, cls){ return `<span class="kh-chip ${cls||''}">${t}</span>`; }
 function khFold(innerHtml){
   return `<details class="kh-hint"><summary>ℹ️ Kho này dùng để làm gì?</summary><div class="hint-box" style="margin:8px 0 0;">${innerHtml}</div></details>`;
 }
@@ -311,14 +331,15 @@ function render(container, ctx){
   function contentBodyHtml(key, content, opts){
     const isExpanded = state.expandedIds.has(key);
     const text = content || '';
-    const preview = excerpt(text, 160);
+    const flat = text.replace(/\n\s*\n+/g, '\n');
+    const preview = excerpt(flat, 200);
     const needsToggle = text.length > preview.length;
     const isProtected = opts && opts.protected;
     const bodyClass = isProtected ? 'body protected' : 'body';
     const protectAttrs = isProtected ? ' oncontextmenu="return false;" oncopy="return false;" oncut="return false;"' : '';
     return `
-      <div class="${bodyClass}"${protectAttrs}>${esc(isExpanded ? text : preview)}</div>
-      ${needsToggle ? `<span style="display:inline-block;margin-top:6px;color:var(--accent);font-size:14px;font-weight:600;cursor:pointer;" data-toggle-full="${key}">${isExpanded?'Thu gọn ↑':'Đọc full →'}</span>` : ''}
+      <div class="${bodyClass} kh-body${isExpanded?' expanded':''}"${protectAttrs}>${esc(isExpanded ? text : preview)}</div>
+      ${needsToggle ? `<span class="kh-toggle" data-toggle-full="${key}">${isExpanded?'Thu gọn ↑':'Đọc full →'}</span>` : ''}
     `;
   }
 
@@ -393,13 +414,9 @@ function render(container, ctx){
     const isOpen = state.writeFor === key;
     const isCurrentVoice = isCurrentVoiceSample(key);
     return `
-      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-        <span class="btn-ghost btn btn-sm" data-write-toggle="${key}">${isOpen?'Đóng':'Viết bài từ đây →'}</span>
-        ${isCurrentVoice
-          ? `<span style="color:var(--accent);font-size:14px;font-weight:600;">✓ Đang là giọng mẫu</span>`
-          : `<span class="btn-ghost btn btn-sm" data-apply-voice="${key}" ${state.applyingVoice===key?'disabled':''}>${state.applyingVoice===key?'Đang phân tích giọng văn…':'Dùng làm giọng mẫu'}</span>`
-        }
-        ${usageBadgeHtml(key)}
+      <div class="kh-actions">
+        <span class="kh-primary" data-write-toggle="${key}">${isOpen?'✕ Đóng':'✍️ Viết bài'}</span>
+        ${isCurrentVoice ? '' : `<span class="kh-secondary" data-apply-voice="${key}" ${state.applyingVoice===key?'disabled':''}>${state.applyingVoice===key?'Đang phân tích…':'Dùng làm giọng mẫu'}</span>`}
       </div>
       ${isOpen ? writePanelHtml() : ''}
       ${state.voiceAppliedFor===key?`<div class="hint-box" style="margin-top:10px;">Đã cập nhật giọng điệu &amp; ngôn ngữ vào Định Vị theo bài này — đây giờ là giọng mẫu đang dùng, thay thế giọng mẫu trước đó (nếu có).</div>`:''}
@@ -443,18 +460,12 @@ function render(container, ctx){
     else if(state.daVietStatus==='not_posted') items = items.filter(p=>!p.posted);
     const q = state.daVietSearch.trim().toLowerCase();
     if(q) items = items.filter(p=>((p.title||'')+' '+(p.content||'')).toLowerCase().includes(q));
-    // Bài đã đăng đẩy xuống cuối (theo yêu cầu chị Quỳnh 2026-08-26) — bài CHƯA đăng mới cần chú ý
-    // tiếp theo (viết lại/đưa vào lịch/sửa), bài đã đăng chỉ còn cần xem lại số liệu thỉnh thoảng.
-    items = items
-      .map((item,i)=>({ item, i }))
-      .sort((a,b)=> (!!a.item.posted)===(!!b.item.posted) ? a.i-b.i : (a.item.posted?1:-1))
-      .map(x=>x.item);
+    items = khSortAbc(items, p=>p.title);
 
     if(items.length===0) return hint + filterBar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp bộ lọc.</div>`;
 
     const dvTotal = items.length;
-    items = items.slice(0, state.limit.daviet);
-    return hint + filterBar + khCountHtml(items.length, dvTotal, 'bài') + bulkBarHtml(state.selectedPosts, 'posts', items.map(p=>p.id)) + items.map(p=>{
+    return hint + filterBar + khCountHtml(items.length, dvTotal, 'bài') + bulkBarHtml(state.selectedPosts, 'posts', items.map(p=>p.id)) + khAbc(items, p=>p.title, p=>{
       const isEditing = state.editingPostId === p.id;
       return `
       <div class="section" id="post-card-${p.id}">
@@ -463,7 +474,7 @@ function render(container, ctx){
         ${isEditing ? editPostHtml(p) : titleOnlyBodyHtml('post:'+p.id, p.content)}
         ${isEditing ? '' : postOptionsPanelHtml(p)}
       </div>
-    `;}).join('') + khMoreHtml('daviet', items.length, dvTotal);
+    `;});
   }
 
   // Kết quả thật (view/like/cmt/share) — hiện + SỬA ĐƯỢC ngay tại đây (2026-08-26, theo yêu cầu chị
@@ -693,24 +704,24 @@ function render(container, ctx){
     let items = filterByPillar(state.personalBank, state.khoToiPillar);
     const q = state.khoToiSearch.trim().toLowerCase();
     if(q) items = items.filter(b=>((b.title||'')+' '+(b.content||'')).toLowerCase().includes(q));
-    items = sortUnusedFirst(items, 'personal');
+    items = khSortAbc(items, b=>b.title);
     const toolbar = khToolbarHtml('data-khotoi-search', state.khoToiSearch, pillarSelectHtml(state.personalBank, state.khoToiPillar, 'khotoi-pillar'));
     if(items.length===0) return toolbar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
     const kTotal = items.length;
-    items = items.slice(0, state.limit.khotoi);
-    return toolbar + khCountHtml(items.length, kTotal, 'bài') + bulkBarHtml(state.selectedPersonal, 'content_bank_personal', items.map(b=>b.id)) + items.map(b=>`
-      <div class="section">
-        <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${esc(SOURCE_MAP[b.source_type]||b.source_type||'')}${b.is_viral?' · VIRAL':''}${(b.viral_views||b.viral_likes)?` · ${[b.viral_views&&('view '+b.viral_views), b.viral_likes&&('like '+b.viral_likes)].filter(Boolean).map(esc).join(', ')}`:''}</div>
-        <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" data-select-personal="${b.id}" ${state.selectedPersonal.has(b.id)?'checked':''} style="margin-top:4px;flex-shrink:0;"><h3 style="margin:0;">${esc(b.title)}</h3></label>
-        ${b.share_status==='approved'||b.share_status==='pending'?`
-        <div style="margin:6px 0 0 26px;">
-          <span style="display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;${b.share_status==='approved'?'background:var(--accent-soft);color:var(--accent);':'background:rgba(184,134,46,.12);color:var(--gold);'}">${b.share_status==='approved'?'✓ Đã lên Kho chung':'Đang chờ duyệt lên Kho chung'}</span>
-        </div>` : ''}
+    return toolbar + khCountHtml(items.length, kTotal, 'bài') + bulkBarHtml(state.selectedPersonal, 'content_bank_personal', items.map(b=>b.id)) + khAbc(items, b=>b.title, b=>{
+      const pl = PILLARS.filter(p=>pillarsForItem(b).includes(p.key)).map(p=>khChip(esc(p.label))).join('');
+      const src = SOURCE_MAP[b.source_type] || b.source_type || '';
+      const vv = (b.viral_views||b.viral_likes) ? [b.viral_views&&('view '+b.viral_views), b.viral_likes&&('like '+b.viral_likes)].filter(Boolean).map(esc).join(', ') : '';
+      const sh = b.share_status==='approved' ? khChip('✓ Đã lên Kho chung','ok') : (b.share_status==='pending' ? khChip('Đang chờ duyệt','warn') : '');
+      return `
+      <div class="section kh-card">
+        <label class="kh-card-head" style="cursor:pointer;"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0;"><input type="checkbox" data-select-personal="${b.id}" ${state.selectedPersonal.has(b.id)?'checked':''} style="margin-top:5px;flex-shrink:0;"><h3>${esc(b.title)}</h3></span></label>
+        <div class="kh-chips">${src?khChip(esc(src),'src'):''}${b.is_viral?khChip('VIRAL','hot'):''}${vv?khChip(vv):''}${pl}${sh}</div>
         ${contentBodyHtml('personal:'+b.id, b.content)}
         ${b.viral_screenshot ? `<img src="${b.viral_screenshot}" style="max-width:140px;max-height:140px;border-radius:8px;border:1px solid var(--line);margin-top:8px;">` : ''}
         ${khoToiOptionsPanelHtml(b)}
-      </div>
-    `).join('') + khMoreHtml('khotoi', items.length, kTotal);
+      </div>`;
+    });
   }
 
   // "cho tất cả các kho thì các cái tác vụ đều có nút bấm vào mới hiện tác vụ chứ ko liệt kê hết ra
@@ -831,22 +842,23 @@ function render(container, ctx){
     let items = filterByPillar(kindBank, state.chungPillar);
     const q = state.chungSearch.trim().toLowerCase();
     if(q) items = items.filter(b=>((b.title||'')+' '+(b.content||'')).toLowerCase().includes(q));
-    items = sortUnusedFirst(items, 'shared');
+    items = khSortAbc(items, b=>b.title);
     const searchHtml = khToolbarHtml('data-chung-search', state.chungSearch, pillarSelectHtml(kindBank, state.chungPillar, 'chung-pillar'));
     if(items.length===0) return hint + kindChips + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
     const cTotal = items.length;
-    items = items.slice(0, state.limit.chung);
-    return hint + kindChips + searchHtml + khCountHtml(items.length, cTotal, 'bài') + items.map(b=>`
-      <div class="section">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-          <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${esc(SOURCE_MAP[b.source_type]||b.source_type||'')}${(Array.isArray(b.tags)&&b.tags.length)?' · '+b.tags.map(esc).join(', '):''}</div>
-          ${adminMenuHtml(b)}
-        </div>
-        <h3>${esc(b.title)}</h3>
+    return hint + kindChips + searchHtml + khCountHtml(items.length, cTotal, 'bài') + khAbc(items, b=>b.title, b=>{
+      const pl = PILLARS.filter(p=>pillarsForItem(b).includes(p.key)).map(p=>khChip(esc(p.label))).join('');
+      const src = SOURCE_MAP[b.source_type] || b.source_type || '';
+      const isVoice = isCurrentVoiceSample('shared:'+b.id);
+      const used = usageCountFor('shared:'+b.id);
+      return `
+      <div class="section kh-card">
+        <div class="kh-card-head"><h3>${esc(b.title)}</h3>${adminMenuHtml(b)}</div>
+        <div class="kh-chips">${src?khChip(esc(src),'src'):''}${pl}${isVoice?khChip('✓ Giọng mẫu','ok'):''}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${contentBodyHtml('shared:'+b.id, b.content, { protected:true })}
         ${writeActionHtml('shared:'+b.id)}
-      </div>
-    `).join('') + khMoreHtml('chung', items.length, cTotal);
+      </div>`;
+    });
   }
 
   // Kho Case Study (2026-08-27) + Ảnh cá nhân (2026-08-28, theo yêu cầu chị Quỳnh) — 2 kho ảnh sống
