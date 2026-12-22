@@ -39,16 +39,26 @@ function render(container, ctx){
 
   async function boot(){
     draw();
-    const { data: pos } = await ctx.supabase.from('positioning_results').select('*').eq('user_id', ctx.user.id).maybeSingle();
-    state.positioning = (pos && pos.luot1) ? pos : null;
+    try {
+      const { data: pos } = await ctx.supabase.from('positioning_results').select('*').eq('user_id', ctx.user.id).maybeSingle();
+      state.positioning = (pos && pos.luot1) ? pos : null;
+    } catch(e){ state.positioning = null; }
     const hasPending = !!window.PendingPost;
     if(window.PendingPost){
       state.postSource = 'kho'; state.postChoice = window.PendingPost.id; window.PendingPost = null;
     } else {
-      const draft = await loadModuleDraft(ctx, DRAFT_KEY);
+      let draft = null;
+      try { draft = await loadModuleDraft(ctx, DRAFT_KEY); } catch(e){}
       if(draft) Object.assign(state, draft, { selectedAssetIds: new Set(draft.selectedAssetIds || []) });
     }
-    await Promise.all([loadAssets(), loadCalendarEntries(), loadPosts()]);
+    // Mỗi truy vấn tách riêng + giới hạn 15s: trước đây 1 truy vấn treo/lỗi làm cả trang quay tròn mãi
+    // (chị Quỳnh 22/12: "vào không được, cứ quay tròn hoài"). Giờ vẫn vào được trang, phần nào tải lỗi thì báo
+    // ở đầu trang để bấm tải lại, không kẹt ở màn "đang tải".
+    const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('quá thời gian chờ')), ms))]);
+    const failed = [];
+    await Promise.all([['tài sản', loadAssets], ['lịch đăng', loadCalendarEntries], ['bài đã viết', loadPosts]].map(([label, fn]) =>
+      withTimeout(fn(), 15000).catch(() => { failed.push(label); })));
+    if(failed.length) state.error = 'Chưa tải được: ' + failed.join(', ') + '. Kiểm tra mạng rồi bấm "Tải lại trang" (kéo xuống để làm mới).';
     if(hasPending) loadSavedPlanIfAny();
     state.screen = 'main';
     draw();
