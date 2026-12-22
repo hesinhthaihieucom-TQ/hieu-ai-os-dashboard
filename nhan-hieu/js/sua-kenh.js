@@ -301,8 +301,9 @@ function render(container, ctx){
       </div>
       ${auditHeroHtml(r, hangMuc)}
       <div class="ad-pair">
-        <div class="ad-box ok"><div class="ad-h"><span>✓</span>Điểm mạnh</div><ul>${(Array.isArray(r.top_diem_manh)?r.top_diem_manh:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-        <div class="ad-box bad"><div class="ad-h"><span>!</span>Điểm nghẽn</div><ul>${(Array.isArray(r.top_diem_nghen)?r.top_diem_nghen:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="ad-box ok" data-ad-open="manh"><div class="ad-h"><span>✓</span>Điểm mạnh</div><ul>${(Array.isArray(r.top_diem_manh)?r.top_diem_manh:[]).map(x=>`<li>${esc(adClip(x,64))}</li>`).join('')}</ul></div>
+        <span class="ad-vs">VS</span>
+        <div class="ad-box bad" data-ad-open="nghen"><div class="ad-h"><span>!</span>Điểm nghẽn</div><ul>${(Array.isArray(r.top_diem_nghen)?r.top_diem_nghen:[]).map(x=>`<li>${esc(adClip(x,64))}</li>`).join('')}</ul></div>
       </div>
       ${auditDeckHtml(r, hangMuc)}
       <div class="ad-title">🧭 Làm theo thứ tự này</div>

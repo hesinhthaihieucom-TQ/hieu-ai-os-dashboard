@@ -1028,3 +1028,12 @@ html body #main-content .ad-box.ok li{ border-top-color:rgba(246,215,124,.25); }
 html body #main-content .ad-box li:first-child{ border-top:none; }
 html body #main-content .ad-box li::before{ content:counter(adn,decimal-leading-zero); position:absolute; left:0; top:12px; width:auto; height:auto; border-radius:0; background:none !important; font-family:'Playfair Display',Georgia,serif; font-size:30px; font-weight:800; line-height:1; font-style:italic; }
 html body #main-content .ad-box.ok li::before{ color:#F6D77C; } html body #main-content .ad-box.bad li::before{ color:#C2410C; }
+
+/* Sửa Kênh — Điểm mạnh | Điểm nghẽn chia đôi màn hình để so sánh, ít chữ, bấm để đọc đủ */
+html body #main-content .ad-pair{ position:relative; display:grid !important; grid-template-columns:1fr 1fr !important; gap:0 !important; border-radius:24px; overflow:hidden; box-shadow:0 18px 30px -20px rgba(27,21,17,.6); }
+html body #main-content .ad-box{ border-radius:0 !important; box-shadow:none !important; padding:16px 12px 6px; cursor:pointer; }
+html body #main-content .ad-box.bad{ border:none !important; border-top:none !important; background:#FFF6E8; }
+html body #main-content .ad-box .ad-h{ flex-direction:column; align-items:flex-start; gap:8px; font-size:11px; letter-spacing:.16em; margin-bottom:4px; }
+html body #main-content .ad-box li{ padding:12px 0 12px 0; font-size:14.5px; line-height:1.45; display:block; }
+html body #main-content .ad-box li::before{ position:static; display:block; font-size:24px; margin-bottom:4px; }
+html body #main-content .ad-vs{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3; width:38px; height:38px; border-radius:50%; background:#F6D77C; color:#1B1511; font-weight:800; font-size:12px; letter-spacing:.04em; display:flex; align-items:center; justify-content:center; border:3px solid #FFFDF8; box-shadow:0 6px 14px rgba(0,0,0,.3); }
