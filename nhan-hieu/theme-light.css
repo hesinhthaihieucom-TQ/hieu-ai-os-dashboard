@@ -1397,3 +1397,15 @@ html body #main-content .id-handle input, html body #main-content .id-handle tex
 .aiw-note{ margin-top:16px; padding-top:13px; border-top:1px dashed rgba(246,215,124,.3); font-size:13.5px; line-height:1.5; color:#E3D3B4; } .aiw-note b{ color:#F6D77C; }
 .loading:has(.aiw)::after{ display:none; } .loading:has(.aiw) .spinner{ display:none; }
 @media (prefers-reduced-motion:reduce){ .aiw-bar i::after,.aiw-tag,.aiw-stages li.cur .aiw-dot{ animation:none!important; } }
+
+/* ===== "Đang tải…" nhỏ: viên thuốc kem + 3 chấm vàng nhảy, kèm 2 thanh xương lấp lánh ===== */
+.ml{ padding:6px 0 2px; }
+.ml-pill{ display:inline-flex; align-items:center; gap:12px; padding:9px 18px 9px 14px; border-radius:999px; background:#FFF4D6; border:1px solid #EBDDBF; color:#5B3A12; font-size:15px; font-weight:800; box-shadow:0 8px 16px -12px rgba(154,106,18,.7); }
+.ml-dots{ display:inline-flex; gap:5px; }
+.ml-dots i{ width:9px; height:9px; border-radius:50%; background:linear-gradient(135deg,#F6D77C,#EA580C); animation:mlJump 1s ease-in-out infinite; }
+.ml-dots i:nth-child(2){ animation-delay:.15s; } .ml-dots i:nth-child(3){ animation-delay:.3s; }
+@keyframes mlJump{ 0%,60%,100%{ transform:translateY(0); opacity:.7; } 30%{ transform:translateY(-7px); opacity:1; } }
+.ml-skel{ margin-top:12px; height:46px; border-radius:16px; background:linear-gradient(100deg,#F3E7CC 30%,#FFF8E6 50%,#F3E7CC 70%) 100% 0/220% 100%; animation:ldShimmer 1.5s linear infinite; }
+.ml-skel.s2{ width:70%; height:34px; }
+.hint-box .ml-pill{ background:#fff; }
+@media (prefers-reduced-motion:reduce){ .ml-dots i,.ml-skel{ animation:none!important; } }

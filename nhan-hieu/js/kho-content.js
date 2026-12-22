@@ -939,7 +939,7 @@ function render(container, ctx){
   function caseStudySection(){
     const hint = khFold(`Tải ảnh case study/kết quả thật của khách hàng — AI tự đọc ảnh và xếp vào đúng trục nội dung, không cần gõ tiêu đề gì cả. Khi lịch Fanpage tự động viết bài case study, nó sẽ tự chọn 1 ảnh ở đây (kèm 1 ảnh cá nhân) để ghép lại.`);
     const uploadHtml = state.caseStudyUploading
-      ? `<div class="hint-box">Đang tải ảnh lên và phân loại… ${esc(state.caseStudyUploadProgress||'')}</div>`
+      ? `<div class="hint-box">${miniLoadingHtml('Đang tải ảnh lên và phân loại… ' + esc(state.caseStudyUploadProgress||''))}</div>`
       : `<input type="file" accept="image/*" multiple id="cs-upload">`;
     const errorHtml = state.caseStudyError ? `<div class="error-box" style="margin-top:10px;">${esc(state.caseStudyError)}</div>` : '';
     if(state.caseStudies.length===0){
@@ -968,7 +968,7 @@ function render(container, ctx){
   function personalPhotosSection(){
     const hint = khFold(`Tải ảnh cá nhân (chân dung/đời thường) — hệ thống sẽ tự chọn 1 ảnh ở đây làm nền, ghép cùng 1 ảnh case study khi tự viết bài Fanpage. Với mỗi ảnh, chọn giúp góc KHÔNG che mặt để đặt khung case study.`);
     const uploadHtml = state.personalPhotoUploading
-      ? `<div class="hint-box">Đang tải ảnh lên… ${esc(state.personalPhotoUploadProgress||'')}</div>`
+      ? `<div class="hint-box">${miniLoadingHtml('Đang tải ảnh lên… ' + esc(state.personalPhotoUploadProgress||''))}</div>`
       : `<input type="file" accept="image/*" multiple id="pp-upload">`;
     const errorHtml = state.personalPhotoError ? `<div class="error-box" style="margin-top:10px;">${esc(state.personalPhotoError)}</div>` : '';
     if(state.personalPhotos.length===0){

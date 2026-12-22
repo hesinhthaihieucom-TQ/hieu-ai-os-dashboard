@@ -283,6 +283,11 @@ function startWaitReassurance(el, stages){
 
 // progressBarHtml/animateProgressBar: thanh ngang cho các màn chờ toàn màn hình (không có nút nào
 // để bám vào lúc đó) — thay cho vòng xoay tĩnh, cũng chạy theo % ước lượng như trên.
+// Chỗ "Đang tải…" nhỏ (thẻ, danh sách, ô tải ảnh): viên thuốc kem có 3 chấm vàng nhảy + chữ; skel=true thêm 2 thanh xương lấp lánh
+// bên dưới để chỗ đó không trống trơn trong lúc chờ (chị Quỳnh 22/12: "đổi nốt mấy chỗ Đang tải nhỏ").
+function miniLoadingHtml(text, skel){
+  return `<div class="ml"><span class="ml-pill"><span class="ml-dots"><i></i><i></i><i></i></span><span class="ml-t">${text}</span></span>${skel?'<div class="ml-skel"></div><div class="ml-skel s2"></div>':''}</div>`;
+}
 function progressBarHtml(percent, info){
   // Màn chờ AI dạng "thẻ tiến độ" (chị Quỳnh 22/12: chờ AI phải hấp dẫn, người dùng không sốt ruột và biết đang tới đâu):
   // số % lớn, thanh vàng cam có vệt sáng chạy, 4 chặng đánh dấu ✓ / đang làm / chưa tới, dòng "còn khoảng N giây" + nhắc đừng thoát trang.

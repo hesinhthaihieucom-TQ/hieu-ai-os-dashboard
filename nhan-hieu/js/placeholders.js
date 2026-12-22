@@ -91,7 +91,7 @@ function renderHelp(container, ctx){
     </div>
 
     <div style="margin-top:22px;margin-bottom:10px;font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);">📋 Thông báo &amp; hướng dẫn đã đăng</div>
-    ${state.loadingAnnouncements ? `<div class="section" style="color:var(--ink-soft);">Đang tải…</div>`
+    ${state.loadingAnnouncements ? `<div class="section">${miniLoadingHtml('Đang tải…', true)}</div>`
       : state.announcements.length===0 ? `<div class="section" style="color:var(--ink-soft);">Chưa có thông báo nào.</div>`
       : (state.showAllAnnouncements ? state.announcements : state.announcements.slice(0, ANNOUNCEMENTS_COLLAPSED_COUNT)).map(a=>`
         <div class="section">

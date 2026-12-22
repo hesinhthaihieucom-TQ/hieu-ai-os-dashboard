@@ -290,7 +290,7 @@ function render(container, ctx){
         <div class="hh-ring" title="${donePct}% hoàn thành">${ringSvg(donePct, doneCount, STEPS.length)}</div>
       </div>
 
-      ${state.loading ? `<div class="card"><div style="color:var(--ink-soft);font-size:15.5px;">Đang tải tiến độ…</div></div>` : journeyHtml(nextIdx)}
+      ${state.loading ? `<div class="card">${miniLoadingHtml('Đang tải tiến độ…', true)}</div>` : journeyHtml(nextIdx)}
 
       ${momentumSectionHtml()}
 
@@ -317,7 +317,7 @@ function render(container, ctx){
 
   function momentumSectionHtml(){
     if(state.statsLoading){
-      return `<div class="card" style="margin-top:20px;"><div style="color:var(--ink-soft);font-size:15.5px;">Đang tải momentum…</div></div>`;
+      return `<div class="card" style="margin-top:20px;">${miniLoadingHtml('Đang tải nhịp đăng bài…', true)}</div>`;
     }
     const now = new Date();
     const todayDate = now.getDate();
@@ -370,7 +370,7 @@ function render(container, ctx){
           ${state.reviewError?`<div class="error-box" style="margin-top:10px;">${esc(state.reviewError)}</div>`:''}
           <div class="btn-row" style="margin-top:10px;justify-content:flex-start;"><button class="btn btn-sm" data-action="submit-review" ${state.reviewSubmitting?'disabled':''}>${state.reviewSubmitting?'Đang gửi…':'Gửi đánh giá'}</button></div>
         </details>`;
-    const cards = state.reviewsLoading ? `<div style="color:var(--ink-soft);">Đang tải…</div>`
+    const cards = state.reviewsLoading ? miniLoadingHtml('Đang tải…', true)
       : list.length===0 ? `<div style="color:var(--ink-soft);">Chưa có đánh giá nào được duyệt.</div>`
       : `<div class="rv-swipe">${list.map((r,i)=>{ const nm=r.display_name||'Ẩn danh'; const long=(r.comment||'').length>220; return `
           <div class="rv-card" data-rvc="${i}">

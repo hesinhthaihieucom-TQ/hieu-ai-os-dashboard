@@ -35,7 +35,7 @@ function render(container, ctx){
   }
   function reviewsBlockHtml(){
     if(!reviewsLoading && reviews.length===0) return '';
-    if(reviewsLoading) return `<div style="margin-bottom:20px;color:var(--ink-soft);">Đang tải…</div>`;
+    if(reviewsLoading) return `<div style="margin-bottom:20px;">${miniLoadingHtml('Đang tải…', true)}</div>`;
     return `
       <div style="margin-bottom:20px;">
         <div class="rv-head"><h3>⭐ Mọi người nói gì</h3><small>${reviews.length} đánh giá · vuốt →</small></div>
