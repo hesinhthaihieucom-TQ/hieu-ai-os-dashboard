@@ -201,8 +201,14 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
   /* Trên điện thoại không đủ chỗ hiện 2 cột — quay lại đúng trải nghiệm cũ: ảnh xem trước hiện
      NGAY ĐẦU (order:-1, đứng trước cột cài đặt dù đứng sau trong HTML), cập nhật live khi chỉnh
      bên dưới, khỏi phải kéo xuống cuối mới thấy kết quả. */
-  .ta-preview{ position:static; justify-self:start; order:-1; }
+  /* Điện thoại: khung xem trước THU NHỎ và DÍNH ngay dưới thanh trên cùng — chị kéo xuống chỉnh
+     chữ/màu/font vẫn thấy ảnh đổi ngay, khỏi kéo lên kéo xuống (chị Quỳnh 22/12). */
+  .ta-preview{ position:sticky; top:70px; z-index:20; justify-self:stretch; order:-1; background:var(--bg,#fff); padding:6px 0 8px; display:flex; flex-direction:column; align-items:center; }
+  .ta-preview canvas{ width:auto !important; height:34vh !important; max-width:70vw; aspect-ratio:auto; }
 }
+/* Hàng chọn bố cục/font/màu: 1 hàng thẻ vuốt ngang thay vì xếp dọc nhiều dòng. */
+.ta-hscroll{ display:flex; gap:10px; overflow-x:auto; padding-bottom:6px; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
+.ta-hscroll > div{ flex:0 0 auto; scroll-snap-align:start; }
 
 @media (max-width:820px){
   .app-layout{ flex-direction:column; }
