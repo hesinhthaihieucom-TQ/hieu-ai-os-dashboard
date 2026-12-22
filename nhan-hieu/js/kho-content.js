@@ -29,6 +29,24 @@ const DAY_BAI_MILESTONE_LABELS = { m1:'Trước 1.000 view', m2:'Đạt 10.000 v
 // select mặc định trong style.css bị width:100%/padding:14px (dùng cho form nhập liệu dài) — ép lại
 // gọn như 1 chip để dùng làm bộ lọc trục/trạng thái, đỡ chiếm cả hàng ngang dài như trước.
 const COMPACT_SELECT_STYLE = 'width:auto;min-width:150px;margin-top:0;padding:8px 30px 8px 12px;font-size:14.5px;border-radius:999px;';
+const KH_PAGE = 12;
+// Thanh công cụ gọn dùng chung cho 3 danh sách (Chị Quỳnh 22/12: "sắp xếp lại cho khoa học, dễ nhìn, dễ tìm,
+// đừng dài dòng"): 1 hàng = ô tìm + lọc trục (+ lọc trạng thái), dính ngay dưới thanh tab khi cuộn; dòng đếm
+// "Hiện x/y" và nút "Xem thêm" thay cho việc xổ cả trăm thẻ một lúc.
+function khToolbarHtml(searchAttr, searchVal, selectsHtml, placeholder){
+  return `<div class="kh-toolbar"><input type="text" ${searchAttr} value="${esc(searchVal)}" placeholder="${esc(placeholder||'🔍 Tìm theo tiêu đề hoặc nội dung…')}">${selectsHtml||''}</div>`;
+}
+function khCountHtml(shown, total, noun){
+  return `<div class="kh-count">Hiện <b>${shown}</b> / ${total} ${noun}</div>`;
+}
+function khMoreHtml(kind, shown, total){
+  if(shown >= total) return '';
+  const rest = total - shown;
+  return `<div class="kh-more" data-kh-more="${kind}">Xem thêm ${Math.min(KH_PAGE, rest)} bài <span>(còn ${rest})</span> ▾</div>`;
+}
+function khFold(innerHtml){
+  return `<details class="kh-hint"><summary>ℹ️ Kho này dùng để làm gì?</summary><div class="hint-box" style="margin:8px 0 0;">${innerHtml}</div></details>`;
+}
 
 // Trục nội dung (content pillar) — nhóm các tag chi tiết trong data lại thành nhóm lớn dễ chọn,
 // tránh người dùng bị ngộp vì phải lướt qua cả kho chung chưa lọc. Khớp key với api/_lib/pillars.js.
@@ -61,7 +79,7 @@ function render(container, ctx){
     writeFor:null, writeLoading:false, writeIdeas:null, writeError:null, writeQuickContext:'',
     positioningId:null, applyingVoice:null, applyVoiceError:null, applyVoiceErrorFor:null, voiceAppliedFor:null,
     chungPillar:'all', chungKind:'bai', daVietPillar:'all', khoToiPillar:'all', expandedIds:new Set(), expandedOptionsIds:new Set(), expandedDayBaiIds:new Set(),
-    daVietStatus:'all', daVietSearch:'', khoToiSearch:'', chungSearch:'', scheduledPostIds:new Set(),
+    daVietStatus:'all', daVietSearch:'', limit:{ daviet:12, khotoi:12, chung:12 }, showAddForm:false, khoToiSearch:'', chungSearch:'', scheduledPostIds:new Set(),
     editingPostId:null, editDraft:null, editSaving:false, editSaveError:null,
     // "cho e quyền được chọn nhiều ở mỗi kho để... thao tác 1 lượt cho nhanh ví dụ như xóa" (chị
     // Quỳnh 2026-09-14) — 1 Set riêng mỗi danh sách (không dùng chung 1 Set vì id có thể trùng giữa
@@ -415,22 +433,16 @@ function render(container, ctx){
   }
 
   function daVietTab(){
-    const hint = `<div class="hint-box" style="margin-bottom:14px;">Toàn bộ bài bạn đã viết và lưu lại — xem lại, sửa tiếp, hoặc đưa vào Lịch Đăng Bài từ đây. AI tự xếp đúng trục nội dung ngay khi bạn lưu bài. Tích "đã đăng thật" ở Lịch Đăng Bài sẽ tự cập nhật trạng thái đã đăng cho đúng bài này.</div>`;
+    const hint = khFold(`Toàn bộ bài bạn đã viết và lưu lại — xem lại, sửa tiếp, hoặc đưa vào Lịch Đăng Bài từ đây. AI tự xếp đúng trục nội dung ngay khi bạn lưu bài. Tích "đã đăng thật" ở Lịch Đăng Bài sẽ tự cập nhật trạng thái đã đăng cho đúng bài này.`);
     if(state.posts.length===0) return hint + `<div class="card" style="color:var(--ink-soft);">Chưa có bài nào — sang tab <b>Kho Content Viral</b> chọn 1 bài mẫu phù hợp trục nội dung của bạn để viết bài đầu tiên.</div>`;
 
-    const filterBar = `
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
-        ${pillarSelectHtml(state.posts, state.daVietPillar, 'daviet-pillar')}
-        ${statusSelectHtml(state.posts, state.daVietStatus)}
-        <input type="text" data-daviet-search value="${esc(state.daVietSearch)}" placeholder="Tìm theo tên bài..." style="flex:1;min-width:180px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;">
-      </div>
-    `;
-
+    const filterBar = khToolbarHtml('data-daviet-search', state.daVietSearch,
+      pillarSelectHtml(state.posts, state.daVietPillar, 'daviet-pillar') + statusSelectHtml(state.posts, state.daVietStatus), '🔍 Tìm theo tên bài…');
     let items = filterByPillar(state.posts, state.daVietPillar);
     if(state.daVietStatus==='posted') items = items.filter(p=>p.posted);
     else if(state.daVietStatus==='not_posted') items = items.filter(p=>!p.posted);
     const q = state.daVietSearch.trim().toLowerCase();
-    if(q) items = items.filter(p=>(p.title||'').toLowerCase().includes(q));
+    if(q) items = items.filter(p=>((p.title||'')+' '+(p.content||'')).toLowerCase().includes(q));
     // Bài đã đăng đẩy xuống cuối (theo yêu cầu chị Quỳnh 2026-08-26) — bài CHƯA đăng mới cần chú ý
     // tiếp theo (viết lại/đưa vào lịch/sửa), bài đã đăng chỉ còn cần xem lại số liệu thỉnh thoảng.
     items = items
@@ -440,7 +452,9 @@ function render(container, ctx){
 
     if(items.length===0) return hint + filterBar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp bộ lọc.</div>`;
 
-    return hint + filterBar + bulkBarHtml(state.selectedPosts, 'posts', items.map(p=>p.id)) + items.map(p=>{
+    const dvTotal = items.length;
+    items = items.slice(0, state.limit.daviet);
+    return hint + filterBar + khCountHtml(items.length, dvTotal, 'bài') + bulkBarHtml(state.selectedPosts, 'posts', items.map(p=>p.id)) + items.map(p=>{
       const isEditing = state.editingPostId === p.id;
       return `
       <div class="section" id="post-card-${p.id}">
@@ -449,7 +463,7 @@ function render(container, ctx){
         ${isEditing ? editPostHtml(p) : titleOnlyBodyHtml('post:'+p.id, p.content)}
         ${isEditing ? '' : postOptionsPanelHtml(p)}
       </div>
-    `;}).join('');
+    `;}).join('') + khMoreHtml('daviet', items.length, dvTotal);
   }
 
   // Kết quả thật (view/like/cmt/share) — hiện + SỬA ĐƯỢC ngay tại đây (2026-08-26, theo yêu cầu chị
@@ -622,9 +636,11 @@ function render(container, ctx){
   }
 
   function khoToiTab(){
-    const hint = `<div class="hint-box" style="margin-bottom:14px;">Nơi lưu chất liệu của riêng bạn — câu chuyện cá nhân, case học viên, câu hỏi khách hàng hay gặp. <b>Đặc biệt nên cập nhật cả những content đang viral bạn tự tìm thấy ở nơi khác</b> (kênh khác, group khác...) — AI sẽ tự chọn đúng trục nội dung giúp bạn, không cần tự chọn nữa.<br><br>💡 Chọn loại nguồn <b>"Kiến thức ngành"</b> để lưu kiến thức/kinh nghiệm chuyên môn — sang <a href="#viet-content">Viết Content</a> sẽ chọn được lồng thẳng vào bài, giúp content có chuyên môn thật thay vì AI viết chung chung.</div>`;
+    const hint = khFold(`Nơi lưu chất liệu của riêng bạn — câu chuyện cá nhân, case học viên, câu hỏi khách hàng hay gặp. <b>Đặc biệt nên cập nhật cả những content đang viral bạn tự tìm thấy ở nơi khác</b> (kênh khác, group khác...) — AI sẽ tự chọn đúng trục nội dung giúp bạn, không cần tự chọn nữa.<br><br>💡 Chọn loại nguồn <b>"Kiến thức ngành"</b> để lưu kiến thức/kinh nghiệm chuyên môn — sang <a href="#viet-content">Viết Content</a> sẽ chọn được lồng thẳng vào bài, giúp content có chuyên môn thật thay vì AI viết chung chung.`);
+    const addOpen = state.showAddForm || !!(state.newEntry.title || state.newEntry.content || state.addPersonalError);
     return hint + `
-      <div class="card">
+      <div class="kh-add-toggle ${addOpen?'open':''}" data-action="toggle-add-form">${addOpen?'✕ Đóng khung thêm bài':'＋ Thêm bài vào kho của tôi'}</div>
+      ${addOpen ? `<div class="card">
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Tiêu đề</label>
         <textarea id="ne-title" style="min-height:auto;height:44px;">${esc(state.newEntry.title)}</textarea>
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin:14px 0 6px;">Nội dung</label>
@@ -662,7 +678,7 @@ function render(container, ctx){
 
         <div class="btn-row" style="margin-top:14px;"><button class="btn" data-action="add-personal" ${state.addingPersonal?'disabled':''}>${state.addingPersonal?'Đang phân loại…':'Thêm vào kho của tôi'}</button></div>
         ${state.addPersonalError?`<div class="error-box">${esc(state.addPersonalError)}</div>`:''}
-      </div>
+      </div>` : ''}
       ${state.sharePromptFor ? sharePromptHtml() : ''}
       ${state.shareDoneFor ? `<div class="hint-box" style="margin-top:14px;">${esc(state.shareDoneFor)}</div>` : ''}
       <div style="margin-top:20px;">
@@ -676,11 +692,13 @@ function render(container, ctx){
 
     let items = filterByPillar(state.personalBank, state.khoToiPillar);
     const q = state.khoToiSearch.trim().toLowerCase();
-    if(q) items = items.filter(b=>(b.title||'').toLowerCase().includes(q));
+    if(q) items = items.filter(b=>((b.title||'')+' '+(b.content||'')).toLowerCase().includes(q));
     items = sortUnusedFirst(items, 'personal');
-    const searchHtml = `<input type="text" data-khotoi-search value="${esc(state.khoToiSearch)}" placeholder="Tìm theo tiêu đề..." style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin-bottom:12px;">`;
-    if(items.length===0) return pillarChipsHtml(state.personalBank, state.khoToiPillar, 'khotoi-pillar') + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
-    return pillarChipsHtml(state.personalBank, state.khoToiPillar, 'khotoi-pillar') + searchHtml + bulkBarHtml(state.selectedPersonal, 'content_bank_personal', items.map(b=>b.id)) + items.map(b=>`
+    const toolbar = khToolbarHtml('data-khotoi-search', state.khoToiSearch, pillarSelectHtml(state.personalBank, state.khoToiPillar, 'khotoi-pillar'));
+    if(items.length===0) return toolbar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
+    const kTotal = items.length;
+    items = items.slice(0, state.limit.khotoi);
+    return toolbar + khCountHtml(items.length, kTotal, 'bài') + bulkBarHtml(state.selectedPersonal, 'content_bank_personal', items.map(b=>b.id)) + items.map(b=>`
       <div class="section">
         <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${esc(SOURCE_MAP[b.source_type]||b.source_type||'')}${b.is_viral?' · VIRAL':''}${(b.viral_views||b.viral_likes)?` · ${[b.viral_views&&('view '+b.viral_views), b.viral_likes&&('like '+b.viral_likes)].filter(Boolean).map(esc).join(', ')}`:''}</div>
         <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" data-select-personal="${b.id}" ${state.selectedPersonal.has(b.id)?'checked':''} style="margin-top:4px;flex-shrink:0;"><h3 style="margin:0;">${esc(b.title)}</h3></label>
@@ -692,7 +710,7 @@ function render(container, ctx){
         ${b.viral_screenshot ? `<img src="${b.viral_screenshot}" style="max-width:140px;max-height:140px;border-radius:8px;border:1px solid var(--line);margin-top:8px;">` : ''}
         ${khoToiOptionsPanelHtml(b)}
       </div>
-    `).join('');
+    `).join('') + khMoreHtml('khotoi', items.length, kTotal);
   }
 
   // "cho tất cả các kho thì các cái tác vụ đều có nút bấm vào mới hiện tác vụ chứ ko liệt kê hết ra
@@ -795,7 +813,7 @@ function render(container, ctx){
   }
 
   function khoChungTab(){
-    const hint = `<div class="hint-box" style="margin-bottom:14px;">Kho bài mẫu <b>đã được kiểm chứng viral</b>, do đội ngũ tuyển chọn và cập nhật liên tục — dùng làm <b>khung sườn (hook + cấu trúc)</b> để viết lại theo giọng văn và câu chuyện thật của bạn, không phải để sao chép nguyên văn.<br><br>Đây là <b>cách nhanh nhất</b> để bài mới của bạn có nền tảng đã được thị trường kiểm chứng thay vì viết từ số 0.</div>`;
+    const hint = khFold(`Kho bài mẫu <b>đã được kiểm chứng viral</b>, do đội ngũ tuyển chọn và cập nhật liên tục — dùng làm <b>khung sườn (hook + cấu trúc)</b> để viết lại theo giọng văn và câu chuyện thật của bạn, không phải để sao chép nguyên văn.<br><br>Đây là <b>cách nhanh nhất</b> để bài mới của bạn có nền tảng đã được thị trường kiểm chứng thay vì viết từ số 0.`);
     if(state.sharedBank.length===0) return hint + `<div class="card" style="color:var(--ink-soft);">Kho Content Viral chưa có nội dung — sẽ được cập nhật từ đội ngũ.</div>`;
 
     // Gộp lại 1 danh sách (2026-08-31, chị Quỳnh: "gộp hết kiến thức ngành vào kho content" — bỏ lại
@@ -812,11 +830,13 @@ function render(container, ctx){
     </div>` : '';
     let items = filterByPillar(kindBank, state.chungPillar);
     const q = state.chungSearch.trim().toLowerCase();
-    if(q) items = items.filter(b=>(b.title||'').toLowerCase().includes(q));
+    if(q) items = items.filter(b=>((b.title||'')+' '+(b.content||'')).toLowerCase().includes(q));
     items = sortUnusedFirst(items, 'shared');
-    const searchHtml = `<input type="text" data-chung-search value="${esc(state.chungSearch)}" placeholder="Tìm theo tiêu đề..." style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin-bottom:12px;">`;
-    if(items.length===0) return hint + kindChips + pillarChipsHtml(kindBank, state.chungPillar, 'chung-pillar') + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
-    return hint + kindChips + pillarChipsHtml(kindBank, state.chungPillar, 'chung-pillar') + searchHtml + items.map(b=>`
+    const searchHtml = khToolbarHtml('data-chung-search', state.chungSearch, pillarSelectHtml(kindBank, state.chungPillar, 'chung-pillar'));
+    if(items.length===0) return hint + kindChips + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
+    const cTotal = items.length;
+    items = items.slice(0, state.limit.chung);
+    return hint + kindChips + searchHtml + khCountHtml(items.length, cTotal, 'bài') + items.map(b=>`
       <div class="section">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${esc(SOURCE_MAP[b.source_type]||b.source_type||'')}${(Array.isArray(b.tags)&&b.tags.length)?' · '+b.tags.map(esc).join(', '):''}</div>
@@ -826,7 +846,7 @@ function render(container, ctx){
         ${contentBodyHtml('shared:'+b.id, b.content, { protected:true })}
         ${writeActionHtml('shared:'+b.id)}
       </div>
-    `).join('');
+    `).join('') + khMoreHtml('chung', items.length, cTotal);
   }
 
   // Kho Case Study (2026-08-27) + Ảnh cá nhân (2026-08-28, theo yêu cầu chị Quỳnh) — 2 kho ảnh sống
@@ -843,7 +863,7 @@ function render(container, ctx){
   }
 
   function caseStudySection(){
-    const hint = `<div class="hint-box" style="margin-bottom:14px;">Tải ảnh case study/kết quả thật của khách hàng — AI tự đọc ảnh và xếp vào đúng trục nội dung, không cần gõ tiêu đề gì cả. Khi lịch Fanpage tự động viết bài case study, nó sẽ tự chọn 1 ảnh ở đây (kèm 1 ảnh cá nhân) để ghép lại.</div>`;
+    const hint = khFold(`Tải ảnh case study/kết quả thật của khách hàng — AI tự đọc ảnh và xếp vào đúng trục nội dung, không cần gõ tiêu đề gì cả. Khi lịch Fanpage tự động viết bài case study, nó sẽ tự chọn 1 ảnh ở đây (kèm 1 ảnh cá nhân) để ghép lại.`);
     const uploadHtml = state.caseStudyUploading
       ? `<div class="hint-box">Đang tải ảnh lên và phân loại… ${esc(state.caseStudyUploadProgress||'')}</div>`
       : `<input type="file" accept="image/*" multiple id="cs-upload">`;
@@ -872,7 +892,7 @@ function render(container, ctx){
   const CORNER_LABELS = { 'top-right':'Góc trên-phải', 'top-left':'Góc trên-trái', 'bottom-right':'Góc dưới-phải', 'bottom-left':'Góc dưới-trái' };
 
   function personalPhotosSection(){
-    const hint = `<div class="hint-box" style="margin-bottom:14px;">Tải ảnh cá nhân (chân dung/đời thường) — hệ thống sẽ tự chọn 1 ảnh ở đây làm nền, ghép cùng 1 ảnh case study khi tự viết bài Fanpage. Với mỗi ảnh, chọn giúp góc KHÔNG che mặt để đặt khung case study.</div>`;
+    const hint = khFold(`Tải ảnh cá nhân (chân dung/đời thường) — hệ thống sẽ tự chọn 1 ảnh ở đây làm nền, ghép cùng 1 ảnh case study khi tự viết bài Fanpage. Với mỗi ảnh, chọn giúp góc KHÔNG che mặt để đặt khung case study.`);
     const uploadHtml = state.personalPhotoUploading
       ? `<div class="hint-box">Đang tải ảnh lên… ${esc(state.personalPhotoUploadProgress||'')}</div>`
       : `<input type="file" accept="image/*" multiple id="pp-upload">`;
@@ -985,10 +1005,10 @@ function render(container, ctx){
       };
     });
     container.querySelectorAll('[data-chung-kind]').forEach(el=>{
-      el.onclick = ()=>{ state.chungKind = el.getAttribute('data-chung-kind'); state.chungPillar = 'all'; draw(); };
+      el.onclick = ()=>{ state.chungKind = el.getAttribute('data-chung-kind'); state.chungPillar = 'all'; state.limit.chung = KH_PAGE; draw(); };
     });
     container.querySelectorAll('[data-chung-pillar]').forEach(el=>{
-      el.onclick = ()=>{ state.chungPillar = el.getAttribute('data-chung-pillar'); draw(); };
+      el.onchange = ()=>{ state.chungPillar = el.value; state.limit.chung = KH_PAGE; draw(); };
     });
     // Menu admin "⋯" cho Kho Content Viral (2026-08-31 xoá + 2026-09-01 đổi trục, gộp chung 1 nút
     // theo yêu cầu chị Quỳnh) — chỉ admin thấy (isAdmin, khai báo đầu render()).
@@ -1019,12 +1039,12 @@ function render(container, ctx){
       };
     });
     const daVietPillarSelect = container.querySelector('[data-daviet-pillar]');
-    if(daVietPillarSelect) daVietPillarSelect.onchange = ()=>{ state.daVietPillar = daVietPillarSelect.value; draw(); };
+    if(daVietPillarSelect) daVietPillarSelect.onchange = ()=>{ state.daVietPillar = daVietPillarSelect.value; state.limit.daviet = KH_PAGE; draw(); };
     const daVietStatusSelect = container.querySelector('[data-daviet-status]');
-    if(daVietStatusSelect) daVietStatusSelect.onchange = ()=>{ state.daVietStatus = daVietStatusSelect.value; draw(); };
+    if(daVietStatusSelect) daVietStatusSelect.onchange = ()=>{ state.daVietStatus = daVietStatusSelect.value; state.limit.daviet = KH_PAGE; draw(); };
     const daVietSearchInput = container.querySelector('[data-daviet-search]');
     if(daVietSearchInput) daVietSearchInput.oninput = ()=>{
-      state.daVietSearch = daVietSearchInput.value;
+      state.daVietSearch = daVietSearchInput.value; state.limit.daviet = KH_PAGE;
       const pos = daVietSearchInput.selectionStart;
       draw();
       // draw() vẽ lại toàn bộ innerHTML nên mất focus — lấy lại đúng ô + vị trí con trỏ, giống
@@ -1034,7 +1054,7 @@ function render(container, ctx){
     };
     const khoToiSearchInput = container.querySelector('[data-khotoi-search]');
     if(khoToiSearchInput) khoToiSearchInput.oninput = ()=>{
-      state.khoToiSearch = khoToiSearchInput.value;
+      state.khoToiSearch = khoToiSearchInput.value; state.limit.khotoi = KH_PAGE;
       const pos = khoToiSearchInput.selectionStart;
       draw();
       const newEl = container.querySelector('[data-khotoi-search]');
@@ -1042,14 +1062,20 @@ function render(container, ctx){
     };
     const chungSearchInput = container.querySelector('[data-chung-search]');
     if(chungSearchInput) chungSearchInput.oninput = ()=>{
-      state.chungSearch = chungSearchInput.value;
+      state.chungSearch = chungSearchInput.value; state.limit.chung = KH_PAGE;
       const pos = chungSearchInput.selectionStart;
       draw();
       const newEl = container.querySelector('[data-chung-search]');
       if(newEl){ newEl.focus(); newEl.setSelectionRange(pos, pos); }
     };
     container.querySelectorAll('[data-khotoi-pillar]').forEach(el=>{
-      el.onclick = ()=>{ state.khoToiPillar = el.getAttribute('data-khotoi-pillar'); draw(); };
+      el.onchange = ()=>{ state.khoToiPillar = el.value; state.limit.khotoi = KH_PAGE; draw(); };
+    });
+    container.querySelectorAll('[data-kh-more]').forEach(el=>{
+      el.onclick = ()=>{ const k = el.getAttribute('data-kh-more'); state.limit[k] += KH_PAGE; draw(); };
+    });
+    container.querySelectorAll('[data-action="toggle-add-form"]').forEach(el=>{
+      el.onclick = ()=>{ state.showAddForm = !(state.showAddForm || !!(state.newEntry.title || state.newEntry.content || state.addPersonalError)); if(!state.showAddForm){ state.newEntry.title=''; state.newEntry.content=''; state.addPersonalError=null; } draw(); };
     });
 
     container.querySelectorAll('[data-toggle-full]').forEach(el=>{

@@ -82,7 +82,7 @@ function render(container, ctx){
     genTopic:'', genGoal:CONTENT_GOALS[0].key, genCategory:GOAL_RECOMMENDED_CATS[CONTENT_GOALS[0].key][0], genQuickContext:'',
     genShowAllCats:false,
     genLoading:false, genError:null, genResult:null, genThumbTitles:null, genSavedIdx:{}, genThumbSavedIdx:{},
-    chungPillar:'all', khoToiPillar:'all', posts:[], khoToiSearch:'', chungSearch:'',
+    chungPillar:'all', khoToiPillar:'all', limit:{ khotoi:12, chung:12 }, showAddForm:false, posts:[], khoToiSearch:'', chungSearch:'',
     // "cho e quyền được chọn nhiều ở mỗi kho... ví dụ như xóa" (chị Quỳnh 2026-09-14) — cùng pattern
     // đã thêm ở kho-content.js.
     selectedPersonal:new Set(), bulkDeleteError:null,
@@ -320,6 +320,32 @@ function render(container, ctx){
 
   // Thanh chip lọc theo trục — LUÔN hiển thị cùng danh sách đầy đủ ngay bên dưới, không còn là
   // màn hình chặn phải chọn trục xong mới thấy item.
+  // Thanh công cụ gọn + "Xem thêm" dùng chung (cùng mẫu với kho-content.js): 1 hàng = ô tìm + lọc loại hook,
+  // dính dưới thanh tab; hiện 12 hook/lần thay vì xổ cả trăm thẻ (chị Quỳnh 22/12: dễ tìm, đừng dài dòng).
+  const KH_PAGE = 12;
+  function khToolbarHtml(searchAttr, searchVal, selectsHtml){
+    return `<div class="kh-toolbar"><input type="text" ${searchAttr} value="${esc(searchVal)}" placeholder="🔍 Tìm theo câu hook hoặc ghi chú…">${selectsHtml||''}</div>`;
+  }
+  function khCountHtml(shown, total){ return `<div class="kh-count">Hiện <b>${shown}</b> / ${total} hook</div>`; }
+  function khMoreHtml(kind, shown, total){
+    if(shown >= total) return '';
+    const rest = total - shown;
+    return `<div class="kh-more" data-kh-more="${kind}">Xem thêm ${Math.min(KH_PAGE, rest)} hook <span>(còn ${rest})</span> ▾</div>`;
+  }
+  function khFold(innerHtml){
+    return `<details class="kh-hint"><summary>ℹ️ Kho này dùng để làm gì?</summary><div class="hint-box" style="margin:8px 0 0;">${innerHtml}</div></details>`;
+  }
+  function pillarSelectHtml(items, currentKey, dataAttr){
+    const opts = HOOK_PILLARS.map(p=>{
+      const count = items.filter(h=>(h.tags||[]).includes(p.key)).length;
+      return count ? `<option value="${p.key}" ${currentKey===p.key?'selected':''}>${esc(p.label)} (${count})</option>` : '';
+    }).join('');
+    const noneCount = items.filter(h=>!(h.tags||[]).length).length;
+    return `<select data-${dataAttr} style="width:auto;min-width:150px;margin-top:0;padding:8px 30px 8px 12px;font-size:14.5px;border-radius:999px;">
+      <option value="all" ${currentKey==='all'?'selected':''}>Tất cả loại (${items.length})</option>
+      ${opts}${noneCount?`<option value="none" ${currentKey==='none'?'selected':''}>Chưa phân loại (${noneCount})</option>`:''}
+    </select>`;
+  }
   function pillarChipsHtml(items, currentKey, dataAttr){
     const chips = HOOK_PILLARS.map(p=>{
       const count = items.filter(h=>(h.tags||[]).includes(p.key)).length;
@@ -350,9 +376,11 @@ function render(container, ctx){
   }
 
   function khoToiTab(){
-    const hint = `<div class="hint-box" style="margin-bottom:14px;">Hook hay của riêng bạn — tự nghĩ ra hoặc lưu lại từ hook AI vừa sinh. <b>Đặc biệt nên cập nhật cả hook từ content đang viral bạn tự tìm thấy ở nơi khác</b> — AI sẽ tự chọn đúng trục nội dung và loại hook giúp bạn, không cần tự chọn nữa.</div>`;
+    const hint = khFold(`Hook hay của riêng bạn — tự nghĩ ra hoặc lưu lại từ hook AI vừa sinh. <b>Đặc biệt nên cập nhật cả hook từ content đang viral bạn tự tìm thấy ở nơi khác</b> — AI sẽ tự chọn đúng trục nội dung và loại hook giúp bạn, không cần tự chọn nữa.`);
+    const addOpen = state.showAddForm || !!(state.newEntry.hook_text || state.newEntry.note || state.addError);
     return hint + `
-      <div class="card">
+      <div class="kh-add-toggle ${addOpen?'open':''}" data-action="toggle-add-form">${addOpen?'✕ Đóng khung thêm hook':'＋ Thêm hook vào kho của tôi'}</div>
+      ${addOpen ? `<div class="card">
         <label style="display:block;font-size:14.5px;font-weight:600;color:var(--ink-soft);margin-bottom:6px;">Câu hook</label>
         <textarea id="ne-hook" style="min-height:auto;height:56px;">${esc(state.newEntry.hook_text)}</textarea>
         <div style="margin-top:6px;font-size:13.5px;color:var(--ink-soft);">Không cần chọn loại hook — hệ thống tự nhận diện khi bạn lưu.</div>
@@ -379,7 +407,7 @@ function render(container, ctx){
 
         <div class="btn-row" style="margin-top:14px;"><button class="btn" data-action="add" ${state.addingHook?'disabled':''}>${state.addingHook?'Đang nhận diện…':'Thêm vào kho của tôi'}</button></div>
         ${state.addError?`<div class="error-box">${esc(state.addError)}</div>`:''}
-      </div>
+      </div>` : ''}
       ${state.sharePromptFor ? sharePromptHtml() : ''}
       ${state.shareDoneFor ? `<div class="hint-box" style="margin-top:14px;">${esc(state.shareDoneFor)}</div>` : ''}
       <div style="margin-top:20px;">
@@ -417,17 +445,19 @@ function render(container, ctx){
 
     let items = filterByPillar(state.personal, state.khoToiPillar);
     const q = state.khoToiSearch.trim().toLowerCase();
-    if(q) items = items.filter(h=>(h.hook_text||'').toLowerCase().includes(q));
+    if(q) items = items.filter(h=>((h.hook_text||'')+' '+(h.note||'')).toLowerCase().includes(q));
     items = sortUnusedFirst(items, h=>'personal:'+h.id);
-    const searchHtml = `<input type="text" data-khotoi-search value="${esc(state.khoToiSearch)}" placeholder="Tìm theo câu hook..." style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin-bottom:12px;">`;
-    if(items.length===0) return pillarChipsHtml(state.personal, state.khoToiPillar, 'khotoi-pillar') + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có hook nào khớp tìm kiếm.</div>`;
-    return pillarChipsHtml(state.personal, state.khoToiPillar, 'khotoi-pillar') + searchHtml + bulkBarHtml(state.selectedPersonal, 'hooks_bank_personal', items.map(h=>h.id)) + items.map(h=>`
+    const toolbar = khToolbarHtml('data-khotoi-search', state.khoToiSearch, pillarSelectHtml(state.personal, state.khoToiPillar, 'khotoi-pillar'));
+    if(items.length===0) return toolbar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có hook nào khớp tìm kiếm.</div>`;
+    const kTotal = items.length;
+    items = items.slice(0, state.limit.khotoi);
+    return toolbar + khCountHtml(items.length, kTotal) + bulkBarHtml(state.selectedPersonal, 'hooks_bank_personal', items.map(h=>h.id)) + items.map(h=>`
       <div class="section">
         <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${esc(categoryLabel(h.category))}${h.is_viral?' · VIRAL':''}${(h.viral_views||h.viral_likes)?` · ${[h.viral_views&&('view '+h.viral_views), h.viral_likes&&('like '+h.viral_likes)].filter(Boolean).map(esc).join(', ')}`:''}</div>
         <label style="display:flex;gap:8px;align-items:flex-start;cursor:pointer;"><input type="checkbox" data-select-personal="${h.id}" ${state.selectedPersonal.has(h.id)?'checked':''} style="margin-top:4px;flex-shrink:0;"><div class="body" style="margin:0;"><b>${esc(h.hook_text)}</b>${h.note?`<br><span style="color:var(--ink-soft);">${esc(h.note)}</span>`:''}</div></label>
         ${khoToiOptionsPanelHtml(h)}
       </div>
-    `).join('');
+    `).join('') + khMoreHtml('khotoi', items.length, kTotal);
   }
 
   // "các tác vụ đều có nút bấm vào mới hiện chứ ko liệt kê hết ra như này, từ giờ nó là quy tắc bắt
@@ -523,16 +553,18 @@ function render(container, ctx){
 
   function khoChungTab(){
     const all = combinedShared();
-    const hint = `<div class="hint-box" style="margin-bottom:14px;">Hook <b>đã được kiểm chứng viral</b> — câu mở đầu đã khiến rất nhiều người dừng lại xem — do đội ngũ tuyển chọn và cập nhật liên tục.<br><br>Dùng làm <b>mẫu</b> để viết hook riêng cho chủ đề của bạn, <b>không phải để copy nguyên văn</b>.</div>`;
+    const hint = khFold(`Hook <b>đã được kiểm chứng viral</b> — câu mở đầu đã khiến rất nhiều người dừng lại xem — do đội ngũ tuyển chọn và cập nhật liên tục.<br><br>Dùng làm <b>mẫu</b> để viết hook riêng cho chủ đề của bạn, <b>không phải để copy nguyên văn</b>.`);
     if(all.length===0) return hint + `<div class="card" style="color:var(--ink-soft);">Kho Hook Viral chưa có hook nào — sẽ được cập nhật từ đội ngũ.</div>`;
 
     let items = filterByPillar(all, state.chungPillar);
     const q = state.chungSearch.trim().toLowerCase();
-    if(q) items = items.filter(h=>(h.hook_text||'').toLowerCase().includes(q));
+    if(q) items = items.filter(h=>((h.hook_text||'')+' '+(h.note||'')).toLowerCase().includes(q));
     items = sortUnusedFirst(items, h=>h._src+':'+h.id);
-    const searchHtml = `<input type="text" data-chung-search value="${esc(state.chungSearch)}" placeholder="Tìm theo câu hook..." style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;margin-bottom:12px;">`;
-    if(items.length===0) return hint + pillarChipsHtml(all, state.chungPillar, 'chung-pillar') + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có hook nào khớp tìm kiếm.</div>`;
-    return hint + pillarChipsHtml(all, state.chungPillar, 'chung-pillar') + searchHtml + items.map(h=>`
+    const toolbar = khToolbarHtml('data-chung-search', state.chungSearch, pillarSelectHtml(all, state.chungPillar, 'chung-pillar'));
+    if(items.length===0) return hint + toolbar + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có hook nào khớp tìm kiếm.</div>`;
+    const cTotal = items.length;
+    items = items.slice(0, state.limit.chung);
+    return hint + toolbar + khCountHtml(items.length, cTotal) + items.map(h=>`
       <div class="section">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
           <div class="meta" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;">${h._src==='content' ? 'Từ Kho Content' : esc(categoryLabel(h.category))}</div>
@@ -541,7 +573,7 @@ function render(container, ctx){
         <div class="body protected" oncontextmenu="return false;" oncopy="return false;" oncut="return false;"><b>${esc(h.hook_text)}</b>${h.note?`<br><span style="color:var(--ink-soft);">${esc(h.note)}</span>`:''}</div>
         ${writeActionHtml(h._src+':'+h.id)}
       </div>
-    `).join('');
+    `).join('') + khMoreHtml('chung', items.length, cTotal);
   }
 
   function bind(){
@@ -557,14 +589,20 @@ function render(container, ctx){
       };
     });
     container.querySelectorAll('[data-chung-pillar]').forEach(el=>{
-      el.onclick = ()=>{ state.chungPillar = el.getAttribute('data-chung-pillar'); draw(); };
+      el.onchange = ()=>{ state.chungPillar = el.value; state.limit.chung = KH_PAGE; draw(); };
     });
     container.querySelectorAll('[data-khotoi-pillar]').forEach(el=>{
-      el.onclick = ()=>{ state.khoToiPillar = el.getAttribute('data-khotoi-pillar'); draw(); };
+      el.onchange = ()=>{ state.khoToiPillar = el.value; state.limit.khotoi = KH_PAGE; draw(); };
+    });
+    container.querySelectorAll('[data-kh-more]').forEach(el=>{
+      el.onclick = ()=>{ const k = el.getAttribute('data-kh-more'); state.limit[k] += KH_PAGE; draw(); };
+    });
+    container.querySelectorAll('[data-action="toggle-add-form"]').forEach(el=>{
+      el.onclick = ()=>{ state.showAddForm = !(state.showAddForm || !!(state.newEntry.hook_text || state.newEntry.note || state.addError)); if(!state.showAddForm){ state.newEntry.hook_text=''; state.newEntry.note=''; state.addError=null; } draw(); };
     });
     const khoToiSearchInput = container.querySelector('[data-khotoi-search]');
     if(khoToiSearchInput) khoToiSearchInput.oninput = ()=>{
-      state.khoToiSearch = khoToiSearchInput.value;
+      state.khoToiSearch = khoToiSearchInput.value; state.limit.khotoi = KH_PAGE;
       const pos = khoToiSearchInput.selectionStart;
       draw();
       const newEl = container.querySelector('[data-khotoi-search]');
@@ -572,7 +610,7 @@ function render(container, ctx){
     };
     const chungSearchInput = container.querySelector('[data-chung-search]');
     if(chungSearchInput) chungSearchInput.oninput = ()=>{
-      state.chungSearch = chungSearchInput.value;
+      state.chungSearch = chungSearchInput.value; state.limit.chung = KH_PAGE;
       const pos = chungSearchInput.selectionStart;
       draw();
       const newEl = container.querySelector('[data-chung-search]');

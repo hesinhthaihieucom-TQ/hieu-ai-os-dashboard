@@ -322,3 +322,18 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
 .ta-bgp.active span{ box-shadow:0 0 0 3px var(--accent), 0 3px 8px rgba(0,0,0,.2); }
 
 .ta-remove-img{ text-align:center; margin-top:8px; padding:11px; border-radius:12px; border:1.5px solid #FCA5A5; background:#FEF2F2; color:#B91C1C; font-weight:700; font-size:15px; cursor:pointer; }
+
+/* ---- Kho Content + Kho Hook: thanh công cụ gọn dính dưới tab, thẻ mục gọn hơn, "Xem thêm" (chị Quỳnh 22/12) ---- */
+.kh-toolbar{ position:sticky; top:0; z-index:5; display:flex; gap:8px; flex-wrap:wrap; align-items:center; padding:10px 0 10px; margin:0 0 6px; background:var(--bg,#FFF7ED); }
+.kh-toolbar input[type=text]{ flex:1 1 100%; min-width:0; padding:11px 14px; border:1.5px solid #E7D9C6; border-radius:14px; font-size:16px; background:#fff; }
+.kh-toolbar select{ flex:1 1 140px; }
+.kh-count{ font-size:13.5px; color:var(--ink-soft); margin:2px 2px 10px; }
+.kh-more{ text-align:center; margin:6px 0 20px; padding:13px; border-radius:14px; border:1.5px dashed #FDBA74; color:#EA580C; font-weight:800; font-size:15.5px; cursor:pointer; background:#FFF7ED; }
+.kh-more span{ font-weight:600; color:var(--ink-soft); }
+.kh-add-toggle{ text-align:center; padding:12px; border-radius:14px; background:#1B1511; color:#FFC100; font-weight:800; font-size:15.5px; cursor:pointer; margin-bottom:12px; }
+.kh-add-toggle.open{ background:#F3F4F6; color:var(--ink-soft); }
+.kh-hint{ margin-bottom:10px; }
+.kh-hint summary{ cursor:pointer; list-style:none; font-size:14px; font-weight:700; color:var(--accent); }
+.kh-hint summary::-webkit-details-marker{ display:none; }
+#main-content[data-route="kho-content"] .section,#main-content[data-route="kho-hook"] .section{ padding:12px 14px; margin-bottom:10px; }
+@media (max-width:820px){ .kh-toolbar{ top:62px; } }
