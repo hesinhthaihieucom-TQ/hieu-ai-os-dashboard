@@ -1,7 +1,7 @@
 (function(){
 const TOUR_STEPS = [
-  { selector: '#ta-tabs', title: '4 bước làm ảnh', text: 'Đi lần lượt: ① Ảnh nền → ② Nội dung chữ → ③ Bố cục → ④ Kiểu chữ & màu. Bấm vào từng thẻ để chuyển, ảnh xem trước bên cạnh luôn hiện và đổi ngay.' },
-  { selector: '#ta-canvas', title: 'Ảnh xem trước', text: 'Khung này luôn đứng yên khi bạn kéo xuống chỉnh — mọi thay đổi hiện ngay ở đây.' },
+  { selector: '#ta-tabs', title: '4 bước làm ảnh', text: 'Đi lần lượt: ① Chọn mẫu → ② Ảnh nền → ③ Nội dung chữ → ④ Kiểu chữ & màu. Bấm vào từng thẻ để chuyển, ảnh xem trước bên cạnh luôn hiện và đổi ngay.' },
+  { selector: '#ta-canvas', title: 'Ảnh xem trước', text: 'Khung này luôn đứng yên khi bạn kéo xuống chỉnh. Chạm vào dòng chữ nào thì kéo dòng chữ đó đi chỗ khác; chạm ra ngoài thì kéo ảnh nền; lăn chuột hoặc chụm 2 ngón để thu phóng ảnh.' },
   { selector: '[data-action="download"]', title: 'Tải ảnh PNG', text: 'Ưng rồi thì bấm tải ảnh về máy, đăng ngay được.' },
 ];
 
@@ -16,9 +16,9 @@ const HANDLE_POSITIONS = [
 ];
 
 const TABS = [
-  { key:'nen', label:'① Ảnh nền' },
-  { key:'noidung', label:'② Nội dung' },
-  { key:'bocuc', label:'③ Bố cục' },
+  { key:'mau', label:'① Chọn mẫu' },
+  { key:'nen', label:'② Ảnh nền' },
+  { key:'noidung', label:'③ Nội dung' },
   { key:'kieu', label:'④ Kiểu chữ' },
 ];
 
@@ -181,9 +181,12 @@ function drawLines(ctx, lines, opts){
   const lineWidth = line => line.reduce((sum,w,idx)=>{ ctx.font = opts.fontOf(w.italic); return sum + ctx.measureText(w.text).width + (idx>0?spaceWidth:0); }, 0);
   ctx.shadowColor = 'rgba(0,0,0,0.55)';
   ctx.shadowBlur = 10;
+  let maxLineW = 0;
   lines.forEach((line, i) => {
     const y = opts.startY + i * opts.lineHeight;
-    let x = opts.align === 'center' ? opts.x - lineWidth(line) / 2 : opts.x;
+    const lw = lineWidth(line);
+    if(lw > maxLineW) maxLineW = lw;
+    let x = opts.align === 'center' ? opts.x - lw / 2 : opts.x;
     line.forEach(w => {
       ctx.font = opts.fontOf(w.italic);
       ctx.fillStyle = w.highlight ? opts.highlightColor : '#FFFFFF';
@@ -192,9 +195,10 @@ function drawLines(ctx, lines, opts){
     });
   });
   ctx.shadowBlur = 0;
+  return maxLineW;
 }
 
-function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY, textOffsetY, subtitleItalic, handleItalic, handlePos, shade }){
+function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY, textOffsetY, subtitleItalic, handleItalic, handlePos, shade }){
   const layout = LAYOUTS.find(l=>l.key===layoutKey) || LAYOUTS[0];
   const font = FONTS.find(f=>f.key===fontKey) || FONTS[0];
   const color = COLORS.find(c=>c.key===colorKey) || COLORS[0];
@@ -207,6 +211,13 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
   const handleStyle = handleItalic === false ? '' : 'italic ';
   // Chữ ký (handle) có thể TÁCH khỏi khối chữ, đặt ở 1 trong 6 góc/cạnh ảnh (chị Quỳnh 22/12) —
   // 'under' (mặc định) giữ hành vi cũ: nằm ngay dưới tiêu đề.
+  // Mỗi khối chữ (tiêu đề / tiêu đề phụ / chữ ký / nội dung) có độ dời RIÊNG so với vị trí mặc định của
+  // mẫu — người dùng tự kéo từng khối trên ảnh xem trước (chị Quỳnh 22/12). Đơn vị dx/dy là đơn vị canvas
+  // 1080 rộng nên nhân scale cho mọi kích thước vẽ. rects trả về để bắt đúng khối đang chạm.
+  const P = pos || {};
+  const off = k => ({ x: ((P[k] && P[k].dx) || 0) * scale, y: ((P[k] && P[k].dy) || 0) * scale });
+  const rects = {};
+  const setRect = (k, x, y, w, h) => { rects[k] = { x, y, w, h }; };
   const handleDetached = !!handlePos && handlePos !== 'under';
   // Độ đậm lớp nền tối: người dùng chỉnh được vì ảnh vốn đã tối thì nền đen đặc nhìn bí (chị Quỳnh 22/12).
   const shadeA = typeof shade === 'number' ? shade : (layout.shade != null ? layout.shade : 0);
@@ -240,12 +251,13 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
 
     // Dịch cả khối chữ lên/xuống theo "Vị trí chữ" (chị Quỳnh 21/12: tránh chữ đè lên mặt trong ảnh).
     let cursorY = Math.max(24*scale, topPad + (typeof textOffsetY === 'number' ? textOffsetY : 0) * H * 0.10);
-    if(handleDetached) drawHandleAt(handlePos, eyebrowSize);
-    else if(handle && handle.trim()){
+    if(handle && handle.trim()){
+      const oH = off('handle');
       cx.font = `${handleStyle}500 ${eyebrowSize}px 'Be Vietnam Pro', sans-serif`;
       cx.fillStyle = '#FFFFFF';
       const hw = cx.measureText(handle).width;
-      cx.fillText(handle, W/2 - hw/2, cursorY + eyebrowSize*0.8);
+      cx.fillText(handle, W/2 - hw/2 + oH.x, cursorY + eyebrowSize*0.8 + oH.y);
+      setRect('handle', W/2 - hw/2 + oH.x, cursorY + oH.y, hw, eyebrowSize*1.1);
       cursorY += eyebrowSize + 22*scale;
     }
 
@@ -255,7 +267,9 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
       fontFamily: font.family, fontWeight: font.weight,
     });
     const titleStartY = cursorY + titleFit.fontSize*0.85;
-    drawLines(cx, titleFit.lines, { fontOf: titleFit.fontOf, align:'center', x: W/2, startY: titleStartY, lineHeight: titleFit.lineHeight, highlightColor: color.hex });
+    const oT = off('title');
+    const tW = drawLines(cx, titleFit.lines, { fontOf: titleFit.fontOf, align:'center', x: W/2 + oT.x, startY: titleStartY + oT.y, lineHeight: titleFit.lineHeight, highlightColor: color.hex });
+    setRect('title', W/2 + oT.x - tW/2, titleStartY + oT.y - titleFit.fontSize*0.85, tW, (titleFit.lines.length-1)*titleFit.lineHeight + titleFit.fontSize*1.1);
     cursorY = titleStartY + (titleFit.lines.length-1)*titleFit.lineHeight + titleFit.lineHeight*0.62 + 28*scale;
 
     const bodyFit = fitTitle(cx, body||'', {
@@ -264,8 +278,10 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
       fontFamily: 'Be Vietnam Pro', fontWeight: 500,
     });
     const bodyStartY = cursorY + bodyFit.fontSize*0.85;
-    drawLines(cx, bodyFit.lines, { fontOf: bodyFit.fontOf, align:'center', x: W/2, startY: bodyStartY, lineHeight: bodyFit.lineHeight, highlightColor: color.hex });
-    return { shiftRange: H*0.10 };
+    const oB = off('body');
+    const bW = drawLines(cx, bodyFit.lines, { fontOf: bodyFit.fontOf, align:'center', x: W/2 + oB.x, startY: bodyStartY + oB.y, lineHeight: bodyFit.lineHeight, highlightColor: color.hex });
+    if(body && body.trim()) setRect('body', W/2 + oB.x - bW/2, bodyStartY + oB.y - bodyFit.fontSize*0.85, bW, (bodyFit.lines.length-1)*bodyFit.lineHeight + bodyFit.fontSize*1.1);
+    return { shiftRange: 0, rects };
   }
 
   const maxTextWidth = W - marginX*2 - (isAccent ? 24*scale : 0);
@@ -343,9 +359,9 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
 
     } else {
       const padY = 34*scale, padLeft = 34*scale, padRight = 28*scale;
-      const boxTop = startY - capAscent - padY;
+      const boxTop = startY - capAscent - padY + off('title').y;
       const boxHeight = contentHeight + padY*2;
-      const boxLeft = marginX - padLeft;
+      const boxLeft = marginX - padLeft + off('title').x;
       cx.fillStyle = `rgba(8,10,8,${shadeA})`;
       cx.fillRect(boxLeft, boxTop, (marginX + maxTextWidth + padRight) - boxLeft, boxHeight);
       cx.fillStyle = color.hex;
@@ -354,7 +370,9 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
   }
 
   const alignX = layout.align === 'center' ? W/2 : marginX;
-  drawLines(cx, lines, { fontOf, align: layout.align, x: alignX, startY, lineHeight, highlightColor: color.hex });
+  const oT = off('title');
+  const tW = drawLines(cx, lines, { fontOf, align: layout.align, x: alignX + oT.x, startY: startY + oT.y, lineHeight, highlightColor: color.hex });
+  setRect('title', (layout.align === 'center' ? alignX - tW/2 : alignX) + oT.x, startY + oT.y - fontSize*0.85, tW, (lines.length-1)*lineHeight + fontSize*1.1);
 
   const lastLineBaseline = startY + (lines.length-1)*lineHeight;
   let cursorY = lastLineBaseline + lineHeight*0.62;
@@ -363,29 +381,41 @@ function paintDesign(cx, W, H, { layoutKey, fontKey, colorKey, title, subtitle, 
     cx.font = `${subStyle}600 ${subtitleFontSize}px 'Be Vietnam Pro', sans-serif`;
     cx.fillStyle = '#FFFFFF';
     cx.shadowColor = 'rgba(0,0,0,0.5)'; cx.shadowBlur = 6*scale;
-    if(layout.align === 'center'){
-      const sw = cx.measureText(subtitle).width;
-      cx.fillText(subtitle, W/2 - sw/2, cursorY);
-    } else {
-      cx.fillText(subtitle, alignX, cursorY);
-    }
+    const oS = off('subtitle');
+    const sw = cx.measureText(subtitle).width;
+    const sx = (layout.align === 'center' ? W/2 - sw/2 : alignX) + oS.x;
+    cx.fillText(subtitle, sx, cursorY + oS.y);
+    setRect('subtitle', sx, cursorY + oS.y - subtitleFontSize*0.9, sw, subtitleFontSize*1.2);
     cursorY += subtitleFontSize + subtitleGap;
   }
 
-  const paintInfo = { shiftRange: textShiftRange };
+  const paintInfo = { shiftRange: textShiftRange, rects };
   if(handleDetached){ drawHandleAt(handlePos, handleFontSize); return paintInfo; }
 
   cx.font = `${handleStyle}500 ${handleFontSize}px 'Be Vietnam Pro', sans-serif`;
   cx.fillStyle = '#FFFFFF';
   cx.shadowColor = 'rgba(0,0,0,0.5)'; cx.shadowBlur = 6*scale;
-  if(layout.align === 'center'){
-    const hw = cx.measureText(handle).width;
-    cx.fillText(handle, W/2 - hw/2, cursorY);
-  } else {
-    cx.fillText(handle, alignX, cursorY);
-  }
+  const oH = off('handle');
+  const hw = cx.measureText(handle).width;
+  const hx = (layout.align === 'center' ? W/2 - hw/2 : alignX) + oH.x;
+  cx.fillText(handle, hx, cursorY + oH.y);
+  if(handle && handle.trim()) setRect('handle', hx, cursorY + oH.y - handleFontSize*0.9, hw, handleFontSize*1.2);
   cx.shadowBlur = 0;
   return paintInfo;
+}
+
+// Vẽ thiết kế + (chỉ khi đang kéo) viền nét đứt quanh khối chữ đang được chọn — viền không bao giờ
+// nằm trong ảnh tải về vì activeKey chỉ truyền cho khung xem trước lúc đang kéo.
+function paintDesign(cx, W, H, opts){
+  const info = paintDesignInner(cx, W, H, opts) || {};
+  const r = opts.activeKey && info.rects && info.rects[opts.activeKey];
+  if(r){
+    const sc = W / CANVAS_W;
+    cx.save(); cx.shadowBlur = 0; cx.setLineDash([10*sc, 8*sc]); cx.lineWidth = 3*sc; cx.strokeStyle = '#FFC100';
+    cx.strokeRect(r.x - 10*sc, r.y - 8*sc, r.w + 20*sc, r.h + 16*sc);
+    cx.restore();
+  }
+  return info;
 }
 
 function render(container, ctx){
@@ -398,7 +428,7 @@ function render(container, ctx){
   const pendingImageBg = window.PendingImageBg;
   window.PendingImageBg = null;
   const state = { bgImage:null, bgImageDataUrl:null, layout:'bottom-center', font:'anton', color:'yellow', title:pendingTitle || DEMO_TITLE, subtitle:'', body:'', handle:DEMO_HANDLE, size:'doc',
-    imgZoom:1, imgOffsetX:0, imgOffsetY:0, textOffsetY:0, subtitleItalic:true, handleItalic:true, handlePos:'under', shade:null, tab:'nen', dragMode:'anh', shiftRange:0, titleSavedAsHook:false };
+    imgZoom:1, imgOffsetX:0, imgOffsetY:0, textOffsetY:0, subtitleItalic:true, handleItalic:true, handlePos:'under', shade:null, tab:'mau', pos:{}, activeKey:null, titleSavedAsHook:false };
 
   if(pendingImageBg){
     const img = new Image();
@@ -413,7 +443,7 @@ function render(container, ctx){
     saveModuleDraft(ctx, DRAFT_KEY, {
       bgImageDataUrl: state.bgImageDataUrl, layout: state.layout, font: state.font, color: state.color,
       title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, size: state.size,
-      imgZoom: state.imgZoom, imgOffsetX: state.imgOffsetX, imgOffsetY: state.imgOffsetY, textOffsetY: state.textOffsetY,
+      imgZoom: state.imgZoom, imgOffsetX: state.imgOffsetX, imgOffsetY: state.imgOffsetY, pos: state.pos,
       subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade,
     });
   }
@@ -469,19 +499,9 @@ function render(container, ctx){
     ${lbl('Ảnh nền','margin-top:0;')}
     <input type="file" accept="image/*" id="ta-upload">
     ${state.bgImage ? `
-      <div style="margin-top:14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;"><label style="font-size:14px;font-weight:600;color:var(--ink-soft);">Phóng to / thu nhỏ ảnh nền</label><span id="ta-zoom-pct" style="font-size:13.5px;color:var(--ink-soft);">${Math.round(state.imgZoom*100)}%</span></div>
-        <input type="range" id="ta-img-zoom" min="1" max="3" step="0.02" value="${state.imgZoom}" style="width:100%;">
-        <label style="display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-top:10px;">Dịch ngang (trái/phải)</label>
-        <input type="range" id="ta-img-offset-x" min="-1" max="1" step="0.02" value="${state.imgOffsetX}" style="width:100%;">
-        <label style="display:block;font-size:14px;font-weight:600;color:var(--ink-soft);margin-top:10px;">Dịch dọc (lên/xuống)</label>
-        <input type="range" id="ta-img-offset-y" min="-1" max="1" step="0.02" value="${state.imgOffsetY}" style="width:100%;">
-        <span style="display:inline-block;margin-top:8px;font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-image-transform">Đặt lại vị trí ảnh</span>
-      </div>` : hint('Chưa có ảnh thì ảnh sẽ nền xanh trơn. Tải ảnh thật hoặc ảnh AI của bạn lên để làm nền.')}
-    ${lbl('Kích thước ảnh')}
-    <div class="chips" style="margin-top:0;">
-      ${SIZES.map(s=>`<div class="chip ${state.size===s.key?'selected':''}" data-size="${s.key}">${esc(s.label)}</div>`).join('')}
-    </div>
+      ${hint('Kéo ảnh nền ngay trên ảnh xem trước để dời; lăn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ.')}
+      <span style="display:inline-block;font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-image-transform">Đặt lại vị trí và cỡ ảnh nền</span>
+    ` : hint('Chưa có ảnh thì ảnh sẽ nền xanh trơn. Tải ảnh thật hoặc ảnh AI của bạn lên để làm nền.')}
     ${nextBtn()}`; }
 
   function tabNoiDung(){ return `
@@ -505,32 +525,29 @@ function render(container, ctx){
     ${lbl('Chữ ký (handle thương hiệu)')}
     <input type="text" id="ta-handle" value="${esc(state.handle)}" placeholder="@tenban" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
     <label style="display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px;"><input type="checkbox" id="ta-handle-italic" ${state.handleItalic?'checked':''}> Chữ nghiêng</label>
-    ${lbl('Đặt chữ ký ở đâu?', 'font-weight:600;color:var(--ink-soft);margin-top:12px;')}
-    <select id="ta-handle-pos" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
-      ${HANDLE_POSITIONS.map(h=>`<option value="${h.key}" ${state.handlePos===h.key?'selected':''}>${esc(h.label)}</option>`).join('')}
-    </select>
+    <div style="margin-top:16px;padding:12px 14px;background:var(--accent-soft,#f3efe6);border-radius:10px;font-size:14px;line-height:1.5;">👆 Muốn đặt chữ ở đâu thì <b>chạm giữ vào chính dòng chữ đó trên ảnh xem trước rồi kéo</b> — tiêu đề, tiêu đề phụ, chữ ký đều kéo riêng được. Chạm ra chỗ không có chữ thì kéo ảnh nền.
+      <div><span style="display:inline-block;margin-top:6px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-text-pos">Đặt lại vị trí các chữ</span></div></div>
     ${nextBtn()}`; }
 
-  function tabBoCuc(){
+  function tabMau(){
     const def = layoutDefaultShade();
     const shadeNow = state.shade != null ? state.shade : def;
     return `
-    ${lbl('Bố cục chữ','margin-top:0;')}
+    ${lbl('Chọn mẫu','margin-top:0;')}
     ${pickerRow('', LAYOUTS, state.layout, 'layout', (it, active)=>`
       <canvas class="ta-thumb-layout" data-thumb-layout="${it.key}" width="160" height="${Math.round(160*sizeObj().h/CANVAS_W)}"
         style="width:112px;height:auto;border-radius:8px;border:2px solid ${active?'var(--accent)':'var(--line)'};display:block;"></canvas>
     `)}
     ${hint(esc((LAYOUTS.find(l=>l.key===state.layout)||{}).desc||''))}
+    ${lbl('Kích thước ảnh')}
+    <div class="chips" style="margin-top:0;">
+      ${SIZES.map(s=>`<div class="chip ${state.size===s.key?'selected':''}" data-size="${s.key}">${esc(s.label)}</div>`).join('')}
+    </div>
     ${def!=null ? `
       ${lbl('Độ đậm của nền tối')}
       ${hint('Ảnh đã tối sẵn thì kéo nhạt bớt cho đỡ đen xì; ảnh sáng thì kéo đậm để chữ nổi.')}
       <div style="display:flex;align-items:center;gap:12px;"><input type="range" id="ta-shade" min="0" max="1" step="0.05" value="${shadeNow}" style="flex:1;"><span id="ta-shade-pct" style="font-size:14px;color:var(--ink-soft);min-width:42px;text-align:right;">${Math.round(shadeNow*100)}%</span></div>
       <span style="display:inline-block;margin-top:6px;font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-shade">Về mức gợi ý (${Math.round(def*100)}%)</span>
-    ` : ''}
-    ${state.layout!=='caption-bar' ? `
-      ${lbl('Vị trí chữ (lên / xuống)')}
-      ${hint('Kéo để tránh chữ đè lên mặt hoặc chi tiết quan trọng trong ảnh.')}
-      <input type="range" id="ta-text-offset-y" min="-1" max="1" step="0.05" value="${state.textOffsetY}" style="width:100%;">
     ` : ''}
     ${nextBtn()}`; }
 
@@ -544,7 +561,7 @@ function render(container, ctx){
     `)}`; }
 
   function html(){
-    const body = state.tab==='nen' ? tabNen() : state.tab==='noidung' ? tabNoiDung() : state.tab==='bocuc' ? tabBoCuc() : tabKieu();
+    const body = state.tab==='mau' ? tabMau() : state.tab==='nen' ? tabNen() : state.tab==='noidung' ? tabNoiDung() : tabKieu();
     return `
       <span class="tour-trigger" id="ta-start-tour">❓ Hướng dẫn</span>
       <div class="page-head"><div style="display:flex;align-items:center;gap:14px;">${pageIconHtml('tao-anh')}<h1>Tạo Ảnh Thương Hiệu</h1></div><p>Làm ảnh có chữ để đăng content — đi 4 bước, ảnh xem trước luôn hiện bên cạnh.</p></div>
@@ -558,11 +575,7 @@ function render(container, ctx){
         </div>
         <div class="ta-preview">
           <canvas id="ta-canvas" width="${CANVAS_W}" height="${sizeObj().h}" style="width:340px;max-width:80vw;height:auto;aspect-ratio:${CANVAS_W}/${sizeObj().h};touch-action:none;cursor:grab;border-radius:12px;border:1px solid var(--line);background:#ddd;box-shadow:0 6px 24px rgba(0,0,0,.12);"></canvas>
-          <div class="ta-mode">
-            <div class="ta-mode-btn ${state.dragMode==='anh'?'active':''}" data-dragmode="anh">🖼 Kéo ảnh nền</div>
-            <div class="ta-mode-btn ${state.dragMode==='chu'?'active':''}" data-dragmode="chu">🔤 Kéo chữ</div>
-          </div>
-          <div class="ta-hint" style="font-size:12.5px;color:var(--ink-soft);margin:6px 0 10px;text-align:center;line-height:1.45;">Chạm kéo trực tiếp trên ảnh. Lăn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ ảnh nền.</div>
+          <div class="ta-hint" style="font-size:12.5px;color:var(--ink-soft);margin:6px 0 10px;text-align:center;line-height:1.45;">Chạm vào chữ nào kéo chữ đó. Chạm ra ngoài chữ để kéo ảnh nền. Lăn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ ảnh.</div>
           <button class="btn ta-dl-desktop" data-action="download" style="width:100%;">Tải ảnh PNG</button>
         </div>
       </div>
@@ -573,7 +586,7 @@ function render(container, ctx){
 
   function paintAll(){
     const main = container.querySelector('#ta-canvas');
-    if(main){ const info = paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, textOffsetY: state.textOffsetY, subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, ...imgTransform() }); state.shiftRange = (info && info.shiftRange) || 0; }
+    if(main){ const info = paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, pos: state.pos, activeKey: state.activeKey, subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, ...imgTransform() }); state.rects = (info && info.rects) || {}; }
 
     container.querySelectorAll('.ta-thumb-layout').forEach(c=>{
       const key = c.getAttribute('data-thumb-layout');
@@ -603,10 +616,16 @@ function render(container, ctx){
     let last = null, pinchDist = 0;
     const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
     const unit = () => CANVAS_W / cv.getBoundingClientRect().width; // 1px màn hình = bao nhiêu đơn vị canvas
-    function syncSliders(){
-      const set = (id,v) => { const el = container.querySelector(id); if(el) el.value = v; };
-      set('#ta-img-zoom', state.imgZoom); set('#ta-img-offset-x', state.imgOffsetX); set('#ta-img-offset-y', state.imgOffsetY); set('#ta-text-offset-y', state.textOffsetY);
-      const pct = container.querySelector('#ta-zoom-pct'); if(pct) pct.textContent = Math.round(state.imgZoom*100)+'%';
+    // Khối chữ nào nằm dưới ngón tay — thứ tự ưu tiên khối nhỏ trước (chữ ký, phụ, nội dung) rồi mới tới
+    // tiêu đề, vùng bắt rộng thêm để ngón tay chạm trúng dòng chữ nhỏ dễ hơn.
+    function hitText(clientX, clientY){
+      const r = cv.getBoundingClientRect(), k = unit();
+      const x = (clientX - r.left) * k, y = (clientY - r.top) * k, pad = 28;
+      for(const key of ['handle','subtitle','body','title']){
+        const q = state.rects && state.rects[key];
+        if(q && x >= q.x-pad && x <= q.x+q.w+pad && y >= q.y-pad && y <= q.y+q.h+pad) return key;
+      }
+      return null;
     }
     function zoomBy(factor){
       if(!state.bgImage) return;
@@ -614,9 +633,10 @@ function render(container, ctx){
     }
     function moveBy(dx, dy){
       const k = unit(), H = sizeObj().h;
-      if(state.dragMode === 'chu' || !state.bgImage){
-        if(state.shiftRange > 0) state.textOffsetY = clamp(state.textOffsetY + (dy*k) / state.shiftRange, -1, 1);
-      } else {
+      if(state.activeKey){
+        const cur = state.pos[state.activeKey] || { dx:0, dy:0 };
+        state.pos[state.activeKey] = { dx: clamp(cur.dx + dx*k, -CANVAS_W, CANVAS_W), dy: clamp(cur.dy + dy*k, -H, H) };
+      } else if(state.bgImage){
         const c = imageCropInfo(state.bgImage, CANVAS_W, H, state.imgZoom);
         // Kéo ảnh sang phải dx => vùng crop lùi sang trái: sx giảm dx*k*(sw/W).
         if(c.maxX > 0) state.imgOffsetX = clamp(state.imgOffsetX - (dx*k*c.sw/CANVAS_W) / (c.maxX/2), -1, 1);
@@ -627,11 +647,12 @@ function render(container, ctx){
       cv.setPointerCapture(e.pointerId);
       pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
       last = { x:e.clientX, y:e.clientY };
-      if(pts.size === 2){ const [a,b] = [...pts.values()]; pinchDist = Math.hypot(a.x-b.x, a.y-b.y); }
+      if(pts.size === 1){ state.activeKey = hitText(e.clientX, e.clientY); paintAll(); }
+      if(pts.size === 2){ const [a,b] = [...pts.values()]; pinchDist = Math.hypot(a.x-b.x, a.y-b.y); state.activeKey = null; }
       cv.style.cursor = 'grabbing';
     };
     cv.onpointermove = e => {
-      if(!pts.has(e.pointerId)) return;
+      if(!pts.has(e.pointerId)){ cv.style.cursor = hitText(e.clientX, e.clientY) ? 'move' : 'grab'; return; }
       pts.set(e.pointerId, { x:e.clientX, y:e.clientY });
       if(pts.size >= 2){
         const [a,b] = [...pts.values()]; const d = Math.hypot(a.x-b.x, a.y-b.y);
@@ -641,15 +662,15 @@ function render(container, ctx){
         moveBy(e.clientX - last.x, e.clientY - last.y);
         last = { x:e.clientX, y:e.clientY };
       }
-      paintAll(); syncSliders();
+      paintAll();
     };
     const end = e => {
       pts.delete(e.pointerId);
       if(pts.size === 1){ const p = [...pts.values()][0]; last = { x:p.x, y:p.y }; pinchDist = 0; }
-      if(pts.size === 0){ last = null; pinchDist = 0; cv.style.cursor = 'grab'; persistDraft(); }
+      if(pts.size === 0){ last = null; pinchDist = 0; state.activeKey = null; cv.style.cursor = 'grab'; paintAll(); persistDraft(); }
     };
     cv.onpointerup = end; cv.onpointercancel = end;
-    cv.onwheel = e => { if(!state.bgImage) return; e.preventDefault(); zoomBy(Math.exp(-e.deltaY*0.002)); paintAll(); syncSliders(); persistDraft(); };
+    cv.onwheel = e => { if(!state.bgImage) return; e.preventDefault(); zoomBy(Math.exp(-e.deltaY*0.002)); paintAll(); persistDraft(); };
   }
 
   function bind(){
@@ -657,10 +678,6 @@ function render(container, ctx){
     if(tourBtn) tourBtn.onclick = ()=>window.startPageTour(TOUR_STEPS);
 
     container.querySelectorAll('[data-tab]').forEach(el=>{ el.onclick = () => { state.tab = el.getAttribute('data-tab'); draw(); const t = container.querySelector('#ta-tabs'); if(t && t.scrollIntoView && window.innerWidth>820) {} }; });
-    container.querySelectorAll('[data-dragmode]').forEach(el=>{ el.onclick = () => {
-      state.dragMode = el.getAttribute('data-dragmode');
-      container.querySelectorAll('[data-dragmode]').forEach(x=>x.classList.toggle('active', x===el));
-    }; });
     bindCanvasGestures();
     const shadeInput = container.querySelector('#ta-shade');
     if(shadeInput) shadeInput.oninput = () => {
@@ -692,23 +709,11 @@ function render(container, ctx){
       reader.readAsDataURL(file);
     };
 
-    const zoomInput = container.querySelector('#ta-img-zoom');
-    if(zoomInput) zoomInput.oninput = () => {
-      state.imgZoom = Number(zoomInput.value);
-      const pct = container.querySelector('#ta-zoom-pct');
-      if(pct) pct.textContent = Math.round(state.imgZoom*100)+'%';
-      paintAll();
-      persistDraft();
-    };
-    const offsetXInput = container.querySelector('#ta-img-offset-x');
-    if(offsetXInput) offsetXInput.oninput = () => { state.imgOffsetX = Number(offsetXInput.value); paintAll(); persistDraft(); };
-    const offsetYInput = container.querySelector('#ta-img-offset-y');
-    if(offsetYInput) offsetYInput.oninput = () => { state.imgOffsetY = Number(offsetYInput.value); paintAll(); persistDraft(); };
+    const resetTextPos = container.querySelector('[data-action="reset-text-pos"]');
+    if(resetTextPos) resetTextPos.onclick = () => { state.pos = {}; paintAll(); persistDraft(); };
     const resetTransformBtn = container.querySelector('[data-action="reset-image-transform"]');
     if(resetTransformBtn) resetTransformBtn.onclick = () => { state.imgZoom = 1; state.imgOffsetX = 0; state.imgOffsetY = 0; draw(); persistDraft(); };
 
-    const textOffsetYInput = container.querySelector('#ta-text-offset-y');
-    if(textOffsetYInput) textOffsetYInput.oninput = () => { state.textOffsetY = Number(textOffsetYInput.value); paintAll(); persistDraft(); };
 
     container.querySelectorAll('[data-size]').forEach(el=>{ el.onclick = () => { state.size = el.getAttribute('data-size'); draw(); persistDraft(); }; });
     container.querySelectorAll('[data-layout]').forEach(el=>{ el.onclick = () => { state.layout = el.getAttribute('data-layout'); state.shade = null; draw(); persistDraft(); }; });
@@ -812,7 +817,7 @@ function render(container, ctx){
         imgZoom: draft.imgZoom != null ? draft.imgZoom : state.imgZoom,
         imgOffsetX: draft.imgOffsetX != null ? draft.imgOffsetX : state.imgOffsetX,
         imgOffsetY: draft.imgOffsetY != null ? draft.imgOffsetY : state.imgOffsetY,
-        textOffsetY: draft.textOffsetY != null ? draft.textOffsetY : state.textOffsetY,
+        pos: draft.pos || state.pos,
         subtitleItalic: draft.subtitleItalic != null ? draft.subtitleItalic : state.subtitleItalic,
         handleItalic: draft.handleItalic != null ? draft.handleItalic : state.handleItalic,
         handlePos: draft.handlePos || state.handlePos,
