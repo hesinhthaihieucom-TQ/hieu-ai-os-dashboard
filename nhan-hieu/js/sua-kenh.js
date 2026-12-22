@@ -173,6 +173,97 @@ function render(container, ctx){
       ${radar}
     </div>`;
   }
+  // Thẻ vuốt ngang có hình minh hoạ; bấm thẻ → mở trang đọc riêng (có ← Quay lại, ‹ › sang thẻ khác) như Kho Content & Định Vị (chị Quỳnh 22/12).
+  const AD_ILLO = [
+    '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/>',
+    '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 16l-5-4-7 7"/>',
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5.5 17c.5-2 2-3 3.5-3s3 1 3.5 3M14 9h4M14 13h4"/>',
+    '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3"/>',
+    '<path d="M12 17v5M8 3h8l-1 6 3 3v2H6v-2l3-3z"/>',
+  ];
+  const AD_PAL = [['#F97316','#C2410C'],['#7C3AED','#4C1D95'],['#16A34A','#0F766E'],['#0EA5E9','#1D4ED8'],['#EC4899','#9D174D']];
+  const AD_EXTRA = {
+    manh:{ pal:['#16A34A','#14532D'], p:'<path d="M5 13l4 4L19 7"/>' },
+    nghen:{ pal:['#DC2626','#7F1D1D'], p:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>' },
+    thutu:{ pal:['#1B1511','#5B3A12'], p:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5" stroke-width="3"/>' },
+    bia:{ pal:['#E2A93B','#B45309'], p:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/>' },
+  };
+  function adScene(pal, p, big){
+    const id = 'adg'+Math.random().toString(36).slice(2,7);
+    return `<svg class="ad-scene" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${pal[0]}"/><stop offset="1" stop-color="${pal[1]}"/></linearGradient></defs>
+      <rect width="300" height="140" fill="url(#${id})"/>
+      <circle cx="262" cy="22" r="58" fill="#fff" opacity=".1"/><circle cx="30" cy="128" r="46" fill="#fff" opacity=".08"/>
+      <circle cx="60" cy="30" r="4" fill="#fff" opacity=".5"/><circle cx="238" cy="104" r="3" fill="#fff" opacity=".5"/>
+      <path d="M0 112 C60 92 110 130 170 108 C220 90 260 110 300 98 L300 140 L0 140Z" fill="#fff" opacity=".12"/>
+      <circle cx="150" cy="68" r="42" fill="#fff" opacity=".18"/><circle cx="150" cy="68" r="32" fill="#fff" opacity=".95"/>
+      <svg x="126" y="44" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${pal[1]}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>
+    </svg>`;
+  }
+  function adClip(t,n){ t=String(t||''); return t.length>n ? t.slice(0,n-1).replace(/[\s,;:–-]+\S*$/,'')+'…' : t; }
+  function adItems(r, hangMuc){
+    const items = [];
+    hangMuc.forEach((hm,i)=>{
+      const pt = Math.max(0,Math.min(20,Number(hm.diem)||0));
+      items.push({ id:'hm'+i, kind:'hm', title:hm.ten||('Hạng mục '+(i+1)), pal:AD_PAL[i%5], p:AD_ILLO[i%5], hm, pt,
+        main: hm.hien_tai, sub: PRIORITY_LABEL[hm.uu_tien]||'' });
+    });
+    const manh = (Array.isArray(r.top_diem_manh)?r.top_diem_manh:[]).filter(Boolean);
+    const nghen = (Array.isArray(r.top_diem_nghen)?r.top_diem_nghen:[]).filter(Boolean);
+    const thutu = (Array.isArray(r.thu_tu_uu_tien)?r.thu_tu_uu_tien:[]).filter(Boolean);
+    if(manh.length) items.push({ id:'manh', kind:'list', title:'Điểm mạnh', pal:AD_EXTRA.manh.pal, p:AD_EXTRA.manh.p, list:manh, main:manh[0] });
+    if(nghen.length) items.push({ id:'nghen', kind:'list', title:'Điểm nghẽn', pal:AD_EXTRA.nghen.pal, p:AD_EXTRA.nghen.p, list:nghen, main:nghen[0] });
+    if(thutu.length) items.push({ id:'thutu', kind:'list', ordered:true, title:'Làm theo thứ tự này', pal:AD_EXTRA.thutu.pal, p:AD_EXTRA.thutu.p, list:thutu, main:thutu[0] });
+    const cv = r.goi_y_anh_bia || {};
+    if(cv.prompt_anh_bia) items.push({ id:'bia', kind:'cover', title:'Gợi ý ảnh bìa', pal:AD_EXTRA.bia.pal, p:AD_EXTRA.bia.p, cv, main:cv.ly_do||'' });
+    return items;
+  }
+  function auditDeckHtml(r, hangMuc){
+    const items = adItems(r, hangMuc);
+    state._adItems = items;
+    if(!items.length) return '';
+    const cards = items.map((it,i)=>`<div class="ad-card" data-ad-open="${it.id}">
+      ${adScene(it.pal, it.p)}
+      ${it.kind==='hm'?`<span class="ad-pt" style="background:${scoreColor(it.pt*5)}">${it.pt}/20</span>`:''}
+      <div class="ad-card-b"><div class="ad-card-eye">THẺ ${i+1}/${items.length} · ${esc(it.title).toUpperCase()}</div>
+        <div class="ad-card-main">${esc(adClip(it.main,120))}</div>
+        ${it.sub?`<div class="ad-card-sub">${esc(it.sub)}</div>`:''}
+        <span class="ad-card-more">Đọc đầy đủ →</span></div></div>`).join('');
+    return `<div class="ad-title">🃏 Xem nhanh theo thẻ <small>— ${items.length} thẻ · vuốt ngang, bấm để đọc</small></div><div class="ad-cards">${cards}</div>`;
+  }
+  function adSheetHtml(){
+    const items = state._adItems || []; const i = items.findIndex(x=>x.id===state.adOpen); if(i<0) return '';
+    const it = items[i]; let body = '';
+    if(it.kind==='hm'){
+      const hm = it.hm, col = scoreColor(it.pt*5);
+      body = `<div class="ad-sh-score"><b style="color:${col}">${it.pt}</b><small>/20 điểm</small>${it.sub?`<span>${esc(it.sub)}</span>`:''}</div>
+        <div class="ad-lbl">Hiện tại</div><p>${esc(hm.hien_tai)}</p>
+        <div class="ad-lbl">Lệch định vị</div><p>${esc(hm.lech_dinh_vi)}</p>
+        <div class="ad-lbl">Cần sửa</div><p>${esc(hm.can_sua)}</p>
+        <div class="ad-new"><div class="ad-lbl">✍️ Viết lại</div><p>${esc(hm.viet_lai)}</p></div>`;
+    } else if(it.kind==='list'){
+      body = `<${it.ordered?'ol':'ul'} class="ad-sh-list">${it.list.map(x=>`<li>${esc(x)}</li>`).join('')}</${it.ordered?'ol':'ul'}>`;
+    } else {
+      body = `<p>${esc(it.cv.ly_do||'')}</p><div class="ad-new"><div class="ad-lbl">Prompt dán vào ChatGPT</div><p style="white-space:pre-wrap;">${esc(breakSentences(it.cv.prompt_anh_bia))}</p></div>
+        <div class="btn-row" style="justify-content:flex-start;"><button class="btn btn-sm" data-action="copy-cover-prompt">${state.coverPromptCopied?'Đã copy ✓':'Copy prompt'}</button><a class="btn-ghost btn btn-sm" href="https://chatgpt.com" target="_blank" rel="noopener">Mở ChatGPT →</a></div>
+        <p style="font-size:13.5px;color:var(--ink-soft);">Nhớ tải ảnh chân dung của bạn lên ChatGPT trước khi dán prompt.</p>`;
+    }
+    return `<div class="ad-sheet" role="dialog">
+      <div class="ad-sheet-bar"><span class="ad-sheet-back" data-ad-close>← Quay lại</span><span class="ad-sheet-nav">${i>0?`<span data-ad-open="${items[i-1].id}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${items.length}</small>${i<items.length-1?`<span data-ad-open="${items[i+1].id}">›</span>`:'<span class="off">›</span>'}</span></div>
+      ${adScene(it.pal, it.p)}
+      <div class="ad-sheet-b"><div class="ad-card-eye">${esc(it.title).toUpperCase()}</div>${body}</div></div>`;
+  }
+  function openAd(id){
+    if(!state.adOpen){ state.adScroll = window.scrollY; try{ history.pushState({ adDeck:true }, ''); }catch(e){} }
+    state.adOpen = id; draw();
+    const sh = container.querySelector('.ad-sheet'); if(sh) sh.scrollTop = 0;
+  }
+  function closeAd(fromPop){
+    if(!state.adOpen) return;
+    state.adOpen = null; draw(); window.scrollTo(0, state.adScroll||0);
+    if(!fromPop && history.state && history.state.adDeck){ try{ history.back(); }catch(e){} }
+  }
+  window.addEventListener('popstate', ()=>{ if(state.adOpen && document.body.contains(container)) closeAd(true); });
   function flipCardHtml(hm,i,n){
     const p = Math.max(0,Math.min(20,Number(hm.diem)||0)), col = scoreColor(p*5), C = 2*Math.PI*26;
     return `<div class="ad-flip" data-flip>
@@ -213,8 +304,7 @@ function render(container, ctx){
         <div class="ad-box ok"><div class="ad-h"><span>✓</span>Điểm mạnh</div><ul>${(Array.isArray(r.top_diem_manh)?r.top_diem_manh:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
         <div class="ad-box bad"><div class="ad-h"><span>!</span>Điểm nghẽn</div><ul>${(Array.isArray(r.top_diem_nghen)?r.top_diem_nghen:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
       </div>
-      <div class="ad-title">🎴 5 hạng mục <small>— chạm thẻ để lật, vuốt ngang để xem tiếp</small></div>
-      <div class="ad-deck">${hangMuc.map((hm,i)=>flipCardHtml(hm,i,hangMuc.length)).join('')}</div>
+      ${auditDeckHtml(r, hangMuc)}
       <div class="ad-title">🧭 Làm theo thứ tự này</div>
       <div class="section"><ol>${(Array.isArray(r.thu_tu_uu_tien)?r.thu_tu_uu_tien:[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
       ${cover.prompt_anh_bia ? `
@@ -234,11 +324,14 @@ function render(container, ctx){
         <button class="btn-ghost btn" data-action="redo">Audit lại</button> <span style="font-size:12.5px;color:var(--ink-soft);align-self:center;">(tốn 4 lượt AI)</span>
         <a class="btn" href="#dinh-dang-content">Tiếp tục: Dạng Content →</a>
       </div>
+      ${adSheetHtml()}
     `;
   }
 
   function bind(){
     container.querySelectorAll('[data-flip]').forEach(c=>{ c.onclick=()=>c.classList.toggle('flipped'); });
+    container.querySelectorAll('[data-ad-open]').forEach(el=>{ el.onclick = ()=>openAd(el.getAttribute('data-ad-open')); });
+    container.querySelectorAll('[data-ad-close]').forEach(el=>{ el.onclick = ()=>closeAd(false); });
     const step = STEPS[state.qIndex];
 
     const tourBtn = container.querySelector('#sk-start-tour');
