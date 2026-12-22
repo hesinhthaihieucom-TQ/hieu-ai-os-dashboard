@@ -1028,6 +1028,12 @@ let authFields = { name:'', email:'', pass:'', passConfirm:'', newPass:'', newPa
 // mật khẩu). Gửi email đặt lại qua supabaseClient.auth.resetPasswordForEmail() — Supabase tự gửi
 // link, bấm vào link đó sẽ quay lại ĐÚNG trang này kèm theo 1 phiên "khôi phục" đặc biệt, xem
 // PASSWORD_RECOVERY ở onAuthStateChange/initApp() bên dưới (nơi thật sự hiện màn đặt mật khẩu mới).
+// Tiêu đề "nhảy nhót": mỗi chữ cái là 1 span có --i riêng để CSS xếp lệch nhịp (sóng chạy qua cả dòng).
+// Từ nào cũng bọc nowrap để khi xuống dòng thì ngắt giữa các TỪ, không xé đôi một từ.
+function authTitleHtml(){
+  let i = 0;
+  return 'XÂY NHÂN HIỆU'.split(' ').map(w=>`<span class="aw">${[...w].map(c=>`<span class="ac" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');
+}
 function renderAuthScreen(err, successMsg){
   const root = document.getElementById('app');
   const isLogin = AppState.authMode === 'login';
@@ -1069,19 +1075,19 @@ function renderAuthScreen(err, successMsg){
     <div class="auth-shell">
       <img src="assets/logo-hieu-kenh-badge.png" class="auth-logo" alt="" onerror="this.style.display='none'">
       <div class="auth-eyebrow">✦ HỆ SINH THÁI HIỂU · HIỂU KÊNH</div>
-      <h1>XÂY NHÂN HIỆU</h1>
+      <h1 class="auth-title" aria-label="XÂY NHÂN HIỆU">${authTitleHtml()}</h1>
       <div class="auth-steps"><span>Định vị</span><span>Sửa kênh</span><span>Viết content</span><span>Lịch đăng</span></div>
       <div class="auth-tabs">
         <div class="auth-tab ${isLogin?'active':''}" data-mode="login">Đăng nhập</div>
         <div class="auth-tab ${!isLogin?'active':''}" data-mode="signup">Đăng ký</div>
       </div>
       <div class="card">
-        ${!isLogin ? `<label>Họ tên</label><input id="af-name" type="text" placeholder="Tên của bạn" value="${esc(authFields.name)}">` : ''}
+        ${!isLogin ? `<label>Họ tên</label><div class="af-field"><span class="af-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.2 4.2-6.2 8-6.2s7 2 8 6.2"/></svg></span><input id="af-name" type="text" placeholder="Tên của bạn" value="${esc(authFields.name)}"></div>` : ''}
         <label>Email</label>
-        <input id="af-email" type="email" placeholder="ban@email.com" value="${esc(authFields.email)}">
+        <div class="af-field"><span class="af-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><input id="af-email" type="email" placeholder="ban@email.com" value="${esc(authFields.email)}"></div>
         <label>Mật khẩu</label>
-        <input id="af-pass" type="password" placeholder="Ít nhất 6 ký tự" value="${esc(authFields.pass)}">
-        ${!isLogin ? `<label>Xác nhận mật khẩu</label><input id="af-pass-confirm" type="password" placeholder="Nhập lại mật khẩu" value="${esc(authFields.passConfirm)}">` : ''}
+        <div class="af-field"><span class="af-ic"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg></span><input id="af-pass" type="password" placeholder="Ít nhất 6 ký tự" value="${esc(authFields.pass)}"></div>
+        ${!isLogin ? `<label>Xác nhận mật khẩu</label><div class="af-field"><span class="af-ic"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor"/></svg></span><input id="af-pass-confirm" type="password" placeholder="Nhập lại mật khẩu" value="${esc(authFields.passConfirm)}"></div>` : ''}
         ${!isLogin ? `
           <label>Bạn đã học khoá Xây Nhân Hiệu chưa?</label>
           <div class="chips" id="af-student-chips" style="margin-bottom:14px;">
