@@ -320,3 +320,5 @@ table.plan th{ background:#FBF9F2; font-weight:600; font-size:13.5px; }
 .ta-bgp span{ display:block; width:58px; height:58px; margin:0 auto 6px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1.5px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.18); }
 .ta-bgp.active{ color:var(--accent); font-weight:700; }
 .ta-bgp.active span{ box-shadow:0 0 0 3px var(--accent), 0 3px 8px rgba(0,0,0,.2); }
+
+.ta-remove-img{ text-align:center; margin-top:8px; padding:11px; border-radius:12px; border:1.5px solid #FCA5A5; background:#FEF2F2; color:#B91C1C; font-weight:700; font-size:15px; cursor:pointer; }

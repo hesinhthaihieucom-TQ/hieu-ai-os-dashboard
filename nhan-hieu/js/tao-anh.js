@@ -633,9 +633,10 @@ function render(container, ctx){
   function tabNen(){ return `
     ${lbl('Ảnh nền','margin-top:0;')}
     <label class="ta-upload-btn" for="ta-upload">📷 ${state.bgImage ? 'Đổi ảnh nền' : 'Chọn ảnh nền từ máy'}</label>
+    ${state.bgImage ? `<div class="ta-remove-img" data-action="remove-image">🗑 Xóa ảnh nền (dùng màu nền)</div>` : ''}
     <input type="file" accept="image/*" id="ta-upload" style="display:none;">
     ${lbl('Màu nền')}
-    ${hint(state.bgImage ? 'Đang dùng ảnh làm nền — màu nền chỉ hiện khi bạn chưa chọn ảnh.' : 'Chưa có ảnh thì chọn một màu nền cho đẹp.')}
+    ${hint(state.bgImage ? 'Màu nền chỉ hiện khi KHÔNG có ảnh. Muốn dùng màu: bấm “Xóa ảnh nền” ở trên.' : 'Chưa có ảnh thì chọn một màu nền cho đẹp.')}
     <div class="ta-hscroll">
       ${BACKGROUNDS.map(b=>`<div data-bgp="${b.key}" class="ta-bgp ${state.bgPreset===b.key?'active':''}"><span style="background:linear-gradient(180deg,${b.stops[0]},${b.stops[1]} 55%,${b.stops[2]});"></span>${esc(b.label)}</div>`).join('')}
       <label class="ta-bgp ${state.bgPreset==='custom'?'active':''}"><span style="background:conic-gradient(#f43f5e,#f59e0b,#84cc16,#06b6d4,#6366f1,#d946ef,#f43f5e);position:relative;"><input type="color" id="ta-bg-custom" value="${esc(state.bgCustom)}" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;"></span>Tự chọn màu</label>
@@ -876,6 +877,8 @@ function render(container, ctx){
 
     const resetTextPos = container.querySelector('[data-action="reset-text-pos"]');
     if(resetTextPos) resetTextPos.onclick = () => { state.pos = {}; paintAll(); persistDraft(); };
+    const removeImg = container.querySelector('[data-action="remove-image"]');
+    if(removeImg) removeImg.onclick = () => { state.bgImage = null; state.bgImageDataUrl = null; state.imgZoom = 1; state.imgOffsetX = 0; state.imgOffsetY = 0; draw(); persistDraft(); };
     const resetTransformBtn = container.querySelector('[data-action="reset-image-transform"]');
     if(resetTransformBtn) resetTransformBtn.onclick = () => { state.imgZoom = 1; state.imgOffsetX = 0; state.imgOffsetY = 0; draw(); persistDraft(); };
 
