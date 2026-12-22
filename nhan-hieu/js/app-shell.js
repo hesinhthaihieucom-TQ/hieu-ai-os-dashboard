@@ -1324,6 +1324,18 @@ function renderApp(){
 
   const content = root.querySelector('#main-content');
   content.dataset.route = AppState.route; // để theme-light.css tô màu banner riêng cho từng trang
+  // Đầu trang kiểu tạp chí: chữ cuối của tiêu đề nghiêng + vàng (theme-light.css). Module vẽ lại nhiều lần
+  // nên dùng observer; chỉ chạm h1 trực tiếp trong .page-head thường, bỏ qua thẻ chào Trang chủ và Tạo Ảnh.
+  if(!content._headObserver){
+    const dress = () => content.querySelectorAll('.page-head:not(.hero-home):not(.ta-head) h1').forEach(h => {
+      if(h.querySelector('em') || h.dataset.dressed || h.children.length) return;
+      const m = h.textContent.trim().match(/^(.+\s)(\S+)$/);
+      h.dataset.dressed = '1';
+      if(m) h.innerHTML = esc(m[1]) + '<em>' + esc(m[2]) + '</em>';
+    });
+    content._headObserver = new MutationObserver(dress);
+    content._headObserver.observe(content, { childList:true, subtree:true });
+  }
   const mod = window.Modules && window.Modules[AppState.route];
   if(mod && mod.render){
     mod.render(content, { supabase: supabaseClient, user: AppState.user, profile: AppState.profile });
