@@ -57,6 +57,11 @@ body{ font-size:16px; line-height:1.65; }
 .nh-card .lp-testi-shot::after{ display:none; }
 .nh-card .lp-testi-name{ color:#111827 !important; } .nh-card .lp-testi-role{ color:#6B7280 !important; font-size:14.5px; }
 .nh-no{ position:absolute; z-index:2; left:22px; top:22px; width:34px; height:34px; border-radius:50%; background:#EA580C; color:#fff; font-weight:900; font-size:16px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 10px rgba(0,0,0,.3); }
+.xk-det{ margin:8px 0 0; }
+.xk-det > summary{ list-style:none; cursor:pointer; display:block; text-align:center; background:#fff; border:2px solid #FB923C; color:#C2410C; font-weight:800; font-size:16px; padding:14px 16px; border-radius:14px; box-shadow:0 8px 18px -12px rgba(234,88,12,.6); }
+.xk-det > summary::-webkit-details-marker{ display:none; }
+.xk-det > summary .t2{ display:none; } .xk-det[open] > summary .t1{ display:none; } .xk-det[open] > summary .t2{ display:inline; }
+.xk-det[open] > summary{ margin-bottom:16px; }
 .al-swipe-cnt{ text-align:center; font-size:14px; font-weight:700; color:#C2410C; margin:6px 0 14px; }
 .al-lb{ position:fixed; inset:0; z-index:200; background:rgba(17,24,39,.92); display:flex; align-items:flex-start; justify-content:center; overflow:auto; padding:56px 12px 24px; -webkit-overflow-scrolling:touch; }
 .al-lb img{ width:100%; max-width:720px; height:auto; border-radius:12px; background:#fff; }
@@ -226,74 +231,48 @@ body{ font-size:16px; line-height:1.65; }
     <div class="lp-hero-trust-sep"></div>
     <div class="lp-hero-trust-item"><b>23/12</b> ngày</div>
   </div>
-  <svg viewBox="0 0 320 210" role="img" aria-label="Minh hoạ: Reels Facebook, tương tác tăng và doanh thu" style="width:100%;max-width:340px;height:auto;display:block;margin:22px auto 0;font-family:'Be Vietnam Pro',sans-serif;">
-    <rect x="108" y="6" width="104" height="198" rx="22" fill="#111827"/>
-    <rect x="116" y="18" width="88" height="174" rx="14" fill="#FFEDD5"/>
-    <circle cx="160" cy="88" r="25" fill="#EA580C"/><path d="M152 75 L152 101 L174 88 Z" fill="#fff"/>
-    <rect x="126" y="148" width="58" height="8" rx="4" fill="#FDBA74"/><rect x="126" y="163" width="40" height="8" rx="4" fill="#FED7AA"/>
-    <path d="M236 82 C222 71 226 60 236 67 C246 60 250 71 236 82Z" fill="#EF4444"/>
-    <rect x="223" y="96" width="26" height="19" rx="7" fill="#3B82F6"/><path d="M229 115 L226 124 L238 115Z" fill="#3B82F6"/>
-    <path d="M225 150 L248 139 L240 160 L236 151Z" fill="#EA580C"/>
-    <rect x="18" y="124" width="22" height="66" rx="4" fill="#FDBA74"/><rect x="46" y="98" width="22" height="92" rx="4" fill="#FB923C"/><rect x="74" y="66" width="22" height="124" rx="4" fill="#EA580C"/>
-    <path d="M20 96 L52 72 L82 44" stroke="#16A34A" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M68 42 L84 42 L84 58" stroke="#16A34A" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="276" cy="172" r="20" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/><text x="276" y="180" text-anchor="middle" font-size="22" font-weight="800" fill="#854D0E">$</text>
-  </svg>
 </section>
 
 <div class="wrap">
 
-  <div class="chay" aria-hidden="true"><div><span>Xây kênh từ số 0&nbsp;&nbsp;✦&nbsp;&nbsp;Zoom&nbsp;&nbsp;✦&nbsp;&nbsp;Thuật toán&nbsp;&nbsp;✦&nbsp;&nbsp;Kiếm tiền từ nội dung&nbsp;&nbsp;✦&nbsp;&nbsp;</span></div></div>
-<section class="lp-section" id="buoi-chia-se">
-    <div class="lp-eyebrow-label" style="text-align:center;">Buổi chia sẻ qua Zoom</div>
-    <h2 class="lp-h2 lp-h2-center">Trong buổi này<br><span class="gold">bạn nhận được</span></h2>
+<section class="lp-section" id="dang-ky">
+    <h2 class="lp-h2 lp-h2-center">Đăng ký giữ chỗ<br><span class="gold">vào Zoom, nhận quà nếu muốn</span></h2>
     <div class="lp-h2-bar"></div>
-    <div class="lp-stats" style="margin-bottom:18px;grid-template-columns:repeat(3,1fr);gap:8px;">
-      <div><b>23/12</b><span>ngày</span></div>
-      <div><b>19h30</b><span>tối</span></div>
-      <div><b>Zoom</b><span>link qua Zalo</span></div>
+    <div class="lp-signup-card" id="regWrap">
+      <label class="lp-signup-label" for="rName">Tên *</label>
+      <input class="lp-signup-input" type="text" id="rName" autocomplete="name" placeholder="Ví dụ: Lan Anh">
+      <label class="lp-signup-label" for="rZalo">Số Zalo *</label>
+      <input class="lp-signup-input" type="tel" id="rZalo" autocomplete="tel" inputmode="numeric" placeholder="0901234567">
+      <label class="lp-signup-label" for="rEmail">Email *</label>
+      <input class="lp-signup-input" type="email" id="rEmail" autocomplete="email" placeholder="email@gmail.com">
+      <div class="lp-need" style="margin-top:8px;">⚠️ Dùng <b>đúng email này</b> khi đăng ký app mới được tặng 7 ngày.</div>
+      <div class="lp-signup-error" id="regErr" hidden></div>
+      <div class="lp-need" style="margin-top:14px;">🎁 Vào Zoom <b>miễn phí</b>. 79K chỉ cho gói quà, không bắt buộc.</div>
+      <button class="lp-cta" id="regBtn" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Đăng ký giữ chỗ →</button>
     </div>
-    <div class="xk-grid">
-      <div class="xk-icard"><span class="ic">🧠</span><b>Thuật toán Facebook</b><span class="s">Bài nào được đẩy, bài nào bị bóp</span></div>
-      <div class="xk-icard"><span class="ic">🚫</span><b>Lỗi bị hạn chế</b><span class="s">Và cách tránh</span></div>
-      <div class="xk-icard"><span class="ic">💰</span><b>Kiếm tiền trên Facebook</b><span class="s">4 nguồn thu</span></div>
-      <div class="xk-icard"><span class="ic">🎯</span><b>Dùng AI tìm ngách kênh</b><span class="s">Ngách hiệu quả nhất và ra tiền</span></div>
-      <div class="xk-icard"><span class="ic">💬</span><b>Dẫn khách mua hàng</b><span class="s">Link, bình luận, inbox</span></div>
-      <div class="xk-icard"><span class="ic">🧩</span><b>Hiểu lầm hay gặp</b><span class="s">Bình luận chéo, giờ vàng, mua view</span></div>
-      <div class="xk-icard"><span class="ic">🗺️</span><b>Lộ trình 7 bước</b><span class="s">Làm đúng thứ tự trong 28 ngày</span></div>
-      <div class="xk-icard"><span class="ic">🤖</span><b>Làm kênh bằng AI</b><span class="s">App Xây Nhân Hiệu, edit video, xây kênh tự động</span></div>
-    </div>
+    <div class="lp-signup-card" id="payWrap" hidden></div>
   </section>
 
-  <section class="lp-section s-full s-toi" id="chuong-trinh">
-    <div class="lp-eyebrow-label" style="text-align:center;">Chương trình buổi</div>
-    <h2 class="lp-h2 lp-h2-center">Một buổi tối<br><span class="gold">đi hết từng bước</span></h2>
+  <section class="lp-section lp-teacher" id="ve-minh">
+    <div class="lp-eyebrow-label" style="text-align:center;">Người chia sẻ</div>
+    <h2 class="lp-h2 lp-h2-center">Về mình<br><span class="gold">Lê Tú Quỳnh</span></h2>
     <div class="lp-h2-bar"></div>
-    <div class="xk-tl">
-      <div class="xk-tl-item"><div class="xk-tl-time">19h30</div><div class="xk-tl-card"><span class="ic">👋</span><div><b>Mở đầu</b><span class="s">Kênh của bạn đang kẹt ở đâu</span></div></div></div>
-      <div class="xk-tl-item"><div class="xk-tl-time">19h45</div><div class="xk-tl-card"><span class="ic">🧠</span><div><b>Thuật toán và nội dung</b><span class="s">Vì sao bị bóp, cách mở đầu bài, đăng đều</span></div></div></div>
-      <div class="xk-tl-item"><div class="xk-tl-time">20h15</div><div class="xk-tl-card"><span class="ic">💰</span><div><b>Kiếm tiền và lộ trình</b><span class="s">Các cửa thu nhập, lộ trình 7 bước, hiểu lầm hay gặp</span></div></div></div>
-      <div class="xk-tl-item"><div class="xk-tl-time">20h30</div><div class="xk-tl-card"><span class="ic">🎯</span><div><b>Dùng AI tìm ngách kênh</b><span class="s">Hướng dẫn từng bước để ra ngách hiệu quả và ra tiền</span></div></div></div>
-      <div class="xk-tl-item"><div class="xk-tl-time">20h45</div><div class="xk-tl-card"><span class="ic">📱</span><div><b>Demo app Xây Nhân Hiệu</b><span class="s">Định vị, viết content, lịch đăng</span></div></div></div>
-      <div class="xk-tl-item"><div class="xk-tl-time">21h05</div><div class="xk-tl-card"><span class="ic">✂️</span><div><b>Demo edit video bằng AI</b><span class="s">Quay thô thành video nhanh</span></div></div></div>
-      <div class="xk-tl-item"><div class="xk-tl-time">21h20</div><div class="xk-tl-card"><span class="ic">🤖</span><div><b>Chương trình Xây Kênh Tự Động</b><span class="s">AI viết bài, đăng và trả lời bình luận giúp bạn</span></div></div></div>
-      <div class="xk-tl-item"><div class="xk-tl-time">21h35</div><div class="xk-tl-card"><span class="ic">🙋</span><div><b>Khoá 1:1 và hỏi đáp</b><span class="s">Hỏi thẳng về kênh của bạn</span></div></div></div>
-    </div>
-    <div style="margin-top:26px;position:relative;background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border:3px solid #EA580C;border-radius:20px;padding:26px 18px 18px;box-shadow:0 14px 34px -14px rgba(234,88,12,.55);">
-      <div style="position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#EA580C;color:#fff;font-weight:900;font-size:14px;letter-spacing:.08em;padding:6px 18px;border-radius:99px;white-space:nowrap;">🎁 QUÀ TẶNG KHI ĐĂNG KÝ</div>
-      <div style="text-align:center;font-size:22px;font-weight:900;color:#111827;line-height:1.3;margin-bottom:12px;">7 ngày dùng <span style="color:#EA580C;">app Xây Nhân Hiệu</span> miễn phí</div>
-      <div class="xk-grid" style="grid-template-columns:1fr;gap:8px;">
-        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">🧭 Định vị: biết mình nói với ai, giọng nào</div>
-        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📝 Viết content bám đúng giọng của bạn</div>
-        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📅 AI xếp lịch đăng bài cả tuần</div>
+    <div class="lp-teacher-card">
+      <div class="lp-teacher-top">
+        <img src="img/founder.jpg" alt="Lê Tú Quỳnh" width="360" height="379" loading="lazy">
+        <div><div class="lp-teacher-name">Lê Tú Quỳnh</div><div class="lp-teacher-role">Người sáng tạo nội dung số · Người sáng lập Hệ Sinh Thái HIỂU</div></div>
       </div>
-      <div style="text-align:center;font-size:22px;font-weight:900;color:#111827;line-height:1.3;margin:18px 0 12px;">+ <span style="color:#EA580C;">Checklist 3 tháng</span> xây kênh Facebook</div>
-      <div class="xk-grid" style="grid-template-columns:1fr;gap:8px;">
-        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📋 12 tuần, mỗi tuần vài việc nhỏ có ô tick</div>
-        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">🎯 Mỗi tháng có mốc cần đạt: dọn nền, nhân bản cái thắng, ra khách</div>
-        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📲 Gửi link ngay sau khi bạn chuyển khoản</div>
-      </div>
-      <div class="lp-need" style="margin-top:12px;">Đăng ký app bằng <b>đúng email</b> này để được tặng tự động.</div>
+      <p class="lp-teacher-quote">"Có giai đoạn mình đăng đều mà <b>không biết mình đang xây cái gì</b>. Khi hiểu ra công thức, từ <b>25K</b> sau <b>6 tháng</b> lên hơn <b>130K người theo dõi</b>. Hiện tại hơn <b>154K</b>."</p>
+      <div class="lp-teacher-pills"><span>25K → 154K người theo dõi</span><span>6 tháng</span></div>
+      <figure class="lp-teacher-shot"><img src="img/fb-proof-154k.jpg" alt="Trang Facebook thật của Tú Quỳnh, hơn 154K người theo dõi" width="1197" height="1200" loading="lazy"><figcaption>Trang Facebook thật của Tú Quỳnh</figcaption></figure>
     </div>
+    <div class="lp-need" style="margin-top:14px;">⚠️ Kết quả mỗi người khác nhau.</div>
+  </section>
+
+  <section class="lp-section s-full s-toi" id="qua-tang">
+    <div class="lp-eyebrow-label" style="text-align:center;">Quà tặng khi đăng ký</div>
+    <h2 class="lp-h2 lp-h2-center">Vào Zoom miễn phí,<br><span class="gold">muốn quà thì thêm 79K</span></h2>
+    <div class="lp-h2-bar"></div>
     <div style="margin-top:22px;">
       <div class="lp-eyebrow-label" style="text-align:center;">Xem trước app Xây Nhân Hiệu</div>
       <h3 style="text-align:center;font-size:22px;font-weight:900;line-height:1.3;color:#fff;margin:4px 0 4px;">7 ngày dùng thử, <span style="color:#EA580C;">bạn sẽ có những gì</span></h3>
@@ -309,18 +288,7 @@ body{ font-size:16px; line-height:1.65; }
       </div>
       <div class="al-swipe-cnt" id="appCnt" style="color:#FDBA74;">1 / 7 · vuốt ngang để xem tiếp</div>
     </div>
-        <div style="margin-top:22px;">
-      <div class="lp-eyebrow-label" style="text-align:center;">Tặng kèm khi đăng ký</div>
-      <h3 style="text-align:center;font-size:22px;font-weight:900;line-height:1.3;color:#111827;margin:4px 0 14px;">Bộ tài liệu <span style="color:#EA580C;">xây kênh Facebook</span> bạn nhận được</h3>
-      <div class="lp-testi-list al-swipe" id="giftSwipe">
-        <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/tl-hoi-dap-100.jpg" alt="Bộ 100 câu hỏi đáp xây kênh Facebook và nhân hiệu" width="600" height="760" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Bộ 100 câu hỏi đáp xây kênh</div><div class="lp-testi-role">10 nhóm câu hỏi, mỗi câu có trả lời ngắn và ví dụ cụ thể</div></div></div></figure>
-        <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/tl-checklist-3-thang.jpg" alt="Checklist 3 tháng xây kênh Facebook" width="600" height="760" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Checklist 3 tháng xây kênh</div><div class="lp-testi-role">12 tuần, mỗi tuần vài việc nhỏ có ô tick</div></div></div></figure>
-        <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/tl-bo-cong-cu-7-buoc.jpg" alt="Bộ công cụ 7 bước xây kênh Facebook" width="600" height="760" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Bộ công cụ 7 bước xây kênh</div><div class="lp-testi-role">Làm đúng thứ tự: dọn nền, đăng đều, giữ chân, soi số</div></div></div></figure>
-      </div>
-      <div class="al-swipe-cnt" id="giftCnt">1 / 3 · vuốt ngang để xem tiếp</div>
-      <div class="lp-need" style="margin-top:12px;">📲 Tài liệu gửi qua email và nhóm Zalo.</div>
-    </div>
-    <div class="al-offer" id="chon-goi">
+        <div class="al-offer" id="chon-goi">
       <div class="lp-eyebrow-label" style="text-align:center;">Chọn cách tham gia</div>
       <h3 class="al-offer-h">Cùng một buổi Zoom.<br>Khác nhau ở chỗ <span>bạn mang được gì về</span></h3>
       <p class="al-offer-pain">Nghe xong <b>làm ngay trong tối</b>, khi ý tưởng còn nóng.</p>
@@ -346,28 +314,82 @@ body{ font-size:16px; line-height:1.65; }
       <a class="al-offer-skip" href="#dang-ky">Chỉ đăng ký vào Zoom, không nhận quà</a>
       <div class="lp-price-micro">Chuyển khoản xong 1–2 phút là nhận tự động.</div>
     </div>
+<details class="xk-det"><summary><span class="t1">Xem chi tiết bộ quà tặng ▾</span><span class="t2">Thu gọn ▴</span></summary>
+    <div style="margin-top:26px;position:relative;background:linear-gradient(135deg,#FFF7ED,#FFEDD5);border:3px solid #EA580C;border-radius:20px;padding:26px 18px 18px;box-shadow:0 14px 34px -14px rgba(234,88,12,.55);">
+      <div style="position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:#EA580C;color:#fff;font-weight:900;font-size:14px;letter-spacing:.08em;padding:6px 18px;border-radius:99px;white-space:nowrap;">🎁 QUÀ TẶNG KHI ĐĂNG KÝ</div>
+      <div style="text-align:center;font-size:22px;font-weight:900;color:#111827;line-height:1.3;margin-bottom:12px;">7 ngày dùng <span style="color:#EA580C;">app Xây Nhân Hiệu</span> miễn phí</div>
+      <div class="xk-grid" style="grid-template-columns:1fr;gap:8px;">
+        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">🧭 Định vị: biết mình nói với ai, giọng nào</div>
+        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📝 Viết content bám đúng giọng của bạn</div>
+        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📅 AI xếp lịch đăng bài cả tuần</div>
+      </div>
+      <div style="text-align:center;font-size:22px;font-weight:900;color:#111827;line-height:1.3;margin:18px 0 12px;">+ <span style="color:#EA580C;">Checklist 3 tháng</span> xây kênh Facebook</div>
+      <div class="xk-grid" style="grid-template-columns:1fr;gap:8px;">
+        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📋 12 tuần, mỗi tuần vài việc nhỏ có ô tick</div>
+        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">🎯 Mỗi tháng có mốc cần đạt: dọn nền, nhân bản cái thắng, ra khách</div>
+        <div style="background:#fff;border-radius:12px;padding:10px 14px;color:#111827;font-weight:600;">📲 Gửi link ngay sau khi bạn chuyển khoản</div>
+      </div>
+      <div class="lp-need" style="margin-top:12px;">Đăng ký app bằng <b>đúng email</b> này để được tặng tự động.</div>
+    </div>
+    <div style="margin-top:22px;">
+      <div class="lp-eyebrow-label" style="text-align:center;">Tặng kèm khi đăng ký</div>
+      <h3 style="text-align:center;font-size:22px;font-weight:900;line-height:1.3;color:#111827;margin:4px 0 14px;">Bộ tài liệu <span style="color:#EA580C;">xây kênh Facebook</span> bạn nhận được</h3>
+      <div class="lp-testi-list al-swipe" id="giftSwipe">
+        <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/tl-hoi-dap-100.jpg" alt="Bộ 100 câu hỏi đáp xây kênh Facebook và nhân hiệu" width="600" height="760" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Bộ 100 câu hỏi đáp xây kênh</div><div class="lp-testi-role">10 nhóm câu hỏi, mỗi câu có trả lời ngắn và ví dụ cụ thể</div></div></div></figure>
+        <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/tl-checklist-3-thang.jpg" alt="Checklist 3 tháng xây kênh Facebook" width="600" height="760" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Checklist 3 tháng xây kênh</div><div class="lp-testi-role">12 tuần, mỗi tuần vài việc nhỏ có ô tick</div></div></div></figure>
+        <figure class="lp-testi-card" style="margin-left:0;margin-right:0;"><div class="lp-testi-shot"><img src="img/tl-bo-cong-cu-7-buoc.jpg" alt="Bộ công cụ 7 bước xây kênh Facebook" width="600" height="760" loading="lazy"></div><div class="lp-testi-meta"><div><div class="lp-testi-name">Bộ công cụ 7 bước xây kênh</div><div class="lp-testi-role">Làm đúng thứ tự: dọn nền, đăng đều, giữ chân, soi số</div></div></div></figure>
+      </div>
+      <div class="al-swipe-cnt" id="giftCnt">1 / 3 · vuốt ngang để xem tiếp</div>
+      <div class="lp-need" style="margin-top:12px;">📲 Tài liệu gửi qua email và nhóm Zalo.</div>
+    </div>
+
+</details>
   </section>
 
-  <section class="lp-section lp-teacher" id="ve-minh">
-    <div class="lp-eyebrow-label" style="text-align:center;">Người chia sẻ</div>
-    <h2 class="lp-h2 lp-h2-center">Về mình<br><span class="gold">Lê Tú Quỳnh</span></h2>
+<section class="lp-section" id="buoi-chia-se">
+    <div class="lp-eyebrow-label" style="text-align:center;">Buổi chia sẻ qua Zoom</div>
+    <h2 class="lp-h2 lp-h2-center">Trong buổi này<br><span class="gold">bạn nhận được</span></h2>
     <div class="lp-h2-bar"></div>
-    <div class="lp-teacher-card">
-      <div class="lp-teacher-top">
-        <img src="img/founder.jpg" alt="Lê Tú Quỳnh" width="360" height="379" loading="lazy">
-        <div><div class="lp-teacher-name">Lê Tú Quỳnh</div><div class="lp-teacher-role">Người sáng tạo nội dung số · Người sáng lập Hệ Sinh Thái HIỂU</div></div>
-      </div>
-      <p class="lp-teacher-quote">"Có giai đoạn mình đăng đều mà <b>không biết mình đang xây cái gì</b>. Khi hiểu ra công thức, từ <b>25K</b> sau <b>6 tháng</b> lên hơn <b>130K người theo dõi</b>. Hiện tại hơn <b>154K</b>."</p>
-      <div class="lp-teacher-pills"><span>25K → 154K người theo dõi</span><span>6 tháng</span></div>
-      <figure class="lp-teacher-shot"><img src="img/fb-proof-154k.jpg" alt="Trang Facebook thật của Tú Quỳnh, hơn 154K người theo dõi" width="1197" height="1200" loading="lazy"><figcaption>Trang Facebook thật của Tú Quỳnh</figcaption></figure>
+    <div class="lp-stats" style="margin-bottom:18px;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div><b>23/12</b><span>ngày</span></div>
+      <div><b>19h30</b><span>tối</span></div>
+      <div><b>Zoom</b><span>link qua Zalo</span></div>
     </div>
-    <div class="lp-need" style="margin-top:14px;">⚠️ Kết quả mỗi người khác nhau.</div>
+    <div class="xk-grid">
+      <div class="xk-icard"><span class="ic">🧠</span><b>Thuật toán Facebook</b><span class="s">Bài nào được đẩy, bài nào bị bóp</span></div>
+      <div class="xk-icard"><span class="ic">🚫</span><b>Lỗi bị hạn chế</b><span class="s">Và cách tránh</span></div>
+      <div class="xk-icard"><span class="ic">💰</span><b>Kiếm tiền trên Facebook</b><span class="s">4 nguồn thu</span></div>
+      <div class="xk-icard"><span class="ic">🎯</span><b>Dùng AI tìm ngách kênh</b><span class="s">Ngách hiệu quả nhất và ra tiền</span></div>
+      <div class="xk-icard"><span class="ic">💬</span><b>Dẫn khách mua hàng</b><span class="s">Link, bình luận, inbox</span></div>
+      <div class="xk-icard"><span class="ic">🧩</span><b>Hiểu lầm hay gặp</b><span class="s">Bình luận chéo, giờ vàng, mua view</span></div>
+      <div class="xk-icard"><span class="ic">🗺️</span><b>Lộ trình 7 bước</b><span class="s">Làm đúng thứ tự trong 28 ngày</span></div>
+      <div class="xk-icard"><span class="ic">🤖</span><b>Làm kênh bằng AI</b><span class="s">App Xây Nhân Hiệu, edit video, xây kênh tự động</span></div>
+    </div>
   </section>
+
+  <section class="lp-section s-full s-toi" id="chuong-trinh">
+    <div class="lp-eyebrow-label" style="text-align:center;">Chương trình buổi</div>
+    <h2 class="lp-h2 lp-h2-center">Một buổi tối<br><span class="gold">đi hết từng bước</span></h2>
+    <div class="lp-h2-bar"></div>
+<details class="xk-det"><summary><span class="t1">Xem chương trình từng giờ ▾</span><span class="t2">Thu gọn ▴</span></summary>
+    <div class="xk-tl">
+      <div class="xk-tl-item"><div class="xk-tl-time">19h30</div><div class="xk-tl-card"><span class="ic">👋</span><div><b>Mở đầu</b><span class="s">Kênh của bạn đang kẹt ở đâu</span></div></div></div>
+      <div class="xk-tl-item"><div class="xk-tl-time">19h45</div><div class="xk-tl-card"><span class="ic">🧠</span><div><b>Thuật toán và nội dung</b><span class="s">Vì sao bị bóp, cách mở đầu bài, đăng đều</span></div></div></div>
+      <div class="xk-tl-item"><div class="xk-tl-time">20h15</div><div class="xk-tl-card"><span class="ic">💰</span><div><b>Kiếm tiền và lộ trình</b><span class="s">Các cửa thu nhập, lộ trình 7 bước, hiểu lầm hay gặp</span></div></div></div>
+      <div class="xk-tl-item"><div class="xk-tl-time">20h30</div><div class="xk-tl-card"><span class="ic">🎯</span><div><b>Dùng AI tìm ngách kênh</b><span class="s">Hướng dẫn từng bước để ra ngách hiệu quả và ra tiền</span></div></div></div>
+      <div class="xk-tl-item"><div class="xk-tl-time">20h45</div><div class="xk-tl-card"><span class="ic">📱</span><div><b>Demo app Xây Nhân Hiệu</b><span class="s">Định vị, viết content, lịch đăng</span></div></div></div>
+      <div class="xk-tl-item"><div class="xk-tl-time">21h05</div><div class="xk-tl-card"><span class="ic">✂️</span><div><b>Demo edit video bằng AI</b><span class="s">Quay thô thành video nhanh</span></div></div></div>
+      <div class="xk-tl-item"><div class="xk-tl-time">21h20</div><div class="xk-tl-card"><span class="ic">🤖</span><div><b>Chương trình Xây Kênh Tự Động</b><span class="s">AI viết bài, đăng và trả lời bình luận giúp bạn</span></div></div></div>
+      <div class="xk-tl-item"><div class="xk-tl-time">21h35</div><div class="xk-tl-card"><span class="ic">🙋</span><div><b>Khoá 1:1 và hỏi đáp</b><span class="s">Hỏi thẳng về kênh của bạn</span></div></div></div>
+    </div>
+
+</details>  </section>
 
   <section class="lp-section s-full s-fb" id="thuat-toan">
     <div class="lp-eyebrow-label" style="text-align:center;">Minh hoạ</div>
     <h2 class="lp-h2 lp-h2-center">Thuật toán Facebook<br><span class="gold">hoạt động thế nào?</span></h2>
     <div class="lp-h2-bar"></div>
+<details class="xk-det"><summary><span class="t1">Xem 3 điều khiến Facebook đẩy bài ▾</span><span class="t2">Thu gọn ▴</span></summary>
 <div class="al-flow al-rv" role="group" aria-label="Sơ đồ: đăng bài, Facebook cho nhóm nhỏ xem thử, tương tác tốt thì đẩy rộng, yếu thì phân phối chậm lại">
       <div class="al-step"><div class="al-num">1</div><div class="al-body"><b>Bạn đăng bài</b><span>Reels, video hoặc bài viết lên kênh</span></div></div>
       <div class="al-step"><div class="al-num">2</div><div class="al-body"><b>Facebook cho nhóm nhỏ xem thử</b><span>Vài trăm người đầu tiên thấy bài của bạn</span></div></div>
@@ -384,12 +406,14 @@ body{ font-size:16px; line-height:1.65; }
       <div class="al-tip" style="--d:0.12s"><div class="al-tip-top"><span class="al-ico">🔗</span><b>Link</b><em>Mẹo 2/3</em></div><div class="al-tip-no"><i>✕</i><span>Dán link ngoài vào bài</span></div><div class="al-tip-arrow" aria-hidden="true">↓</div><div class="al-tip-yes"><i>✓</i><span>Link ở bình luận của tác giả</span></div></div>
       <div class="al-tip" style="--d:0.24s"><div class="al-tip-top"><span class="al-ico">🔥</span><b>Mở đầu</b><em>Mẹo 3/3</em></div><div class="al-tip-no"><i>✕</i><span>Người xem lướt đi sau vài giây đầu</span></div><div class="al-tip-arrow" aria-hidden="true">↓</div><div class="al-tip-yes"><i>✓</i><span>Mở bằng nỗi đau, người xem xem hết</span></div></div>
     </div>
-  </section>
+
+</details>  </section>
 
   <section class="lp-section" id="kiem-tien">
     <div class="lp-eyebrow-label" style="text-align:center;">Minh hoạ</div>
     <h2 class="lp-h2 lp-h2-center">Kiếm tiền trên Facebook<br><span class="gold">từ những nguồn nào?</span></h2>
     <div class="lp-h2-bar"></div>
+<details class="xk-det"><summary><span class="t1">Xem 4 nguồn thu và kết quả thật ▾</span><span class="t2">Thu gọn ▴</span></summary>
     <div class="al-money al-rv" role="group" aria-label="Kênh có người xem đúng tệp, từ đó kiếm tiền qua Reels, affiliate, sản phẩm số, coaching">
       <div class="al-root">Kênh có người xem đúng tệp</div>
       <div class="al-grid">
@@ -410,14 +434,15 @@ body{ font-size:16px; line-height:1.65; }
       </figure>
     </div>
     <div class="lp-need" style="margin-top:14px;">⚠️ Kết quả thật của gia đình mình, không phải cam kết thu nhập.</div>
-  </section>
 
-  <!-- Thứ tự chuẩn SEO/chuyển đổi: hero → trong buổi nhận gì → chương trình + quà → người chia sẻ → thuật toán → kiếm tiền → Xây Kênh Tự Động (giải pháp) → cách dùng app → đăng ký -->
+</details>  </section>
+
   <section class="lp-section" id="xay-kenh-tu-dong">
     <div class="lp-eyebrow-label" style="text-align:center;">🤖 Chương trình đặc biệt</div>
     <h2 class="lp-h2 lp-h2-center">Xây Kênh Tự Động<br><span class="gold">AI viết bài, đăng và trả lời bình luận giúp bạn</span></h2>
     <div class="lp-h2-bar"></div>
     <p class="lp-h2-sub center" style="font-size:16px;">Mỗi sáng mở máy là có bài, bạn chỉ duyệt.</p>
+<details class="xk-det"><summary><span class="t1">Xem hệ thống chạy thế nào ▾</span><span class="t2">Thu gọn ▴</span></summary>
 
     <div class="k-auto">
       <div class="k-auto-h"><span class="k-dot"></span> MỘT BUỔI SÁNG VỚI HỆ THỐNG</div>
@@ -470,7 +495,8 @@ body{ font-size:16px; line-height:1.65; }
       <a class="lp-cta lp-cta-pulse" style="margin-top:16px;" href="he-thong-tu-dong/">Xem chương trình Xây Kênh Tự Động →</a>
       <div class="lp-price-micro">Cần máy tính Mac hoặc Windows và Claude gói Pro (đăng ký riêng với Claude, không nằm trong giá).</div>
     </div>
-  </section>
+
+</details>  </section>
 
   <section class="lp-section" id="huong-dan-app">
     <div class="lp-eyebrow-label" style="text-align:center;">Trong buổi có hướng dẫn</div>
@@ -486,25 +512,18 @@ body{ font-size:16px; line-height:1.65; }
   </section>
 
 
+  <div class="chay" aria-hidden="true"><div><span>Xây kênh từ số 0&nbsp;&nbsp;✦&nbsp;&nbsp;Zoom&nbsp;&nbsp;✦&nbsp;&nbsp;Thuật toán&nbsp;&nbsp;✦&nbsp;&nbsp;Kiếm tiền từ nội dung&nbsp;&nbsp;✦&nbsp;&nbsp;</span></div></div>
+
+
+
+
+
+  <!-- Thứ tự chuẩn SEO/chuyển đổi: hero → trong buổi nhận gì → chương trình + quà → người chia sẻ → thuật toán → kiếm tiền → Xây Kênh Tự Động (giải pháp) → cách dùng app → đăng ký -->
+
+
+
 
   <div class="chay den" aria-hidden="true"><div><span>Đăng ký giữ chỗ&nbsp;&nbsp;✦&nbsp;&nbsp;Vào Zoom&nbsp;&nbsp;✦&nbsp;&nbsp;Nhận quà&nbsp;&nbsp;✦&nbsp;&nbsp;</span></div></div>
-<section class="lp-section" id="dang-ky">
-    <h2 class="lp-h2 lp-h2-center">Đăng ký giữ chỗ<br><span class="gold">vào Zoom, nhận quà nếu muốn</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-signup-card" id="regWrap">
-      <label class="lp-signup-label" for="rName">Tên *</label>
-      <input class="lp-signup-input" type="text" id="rName" autocomplete="name" placeholder="Ví dụ: Lan Anh">
-      <label class="lp-signup-label" for="rZalo">Số Zalo *</label>
-      <input class="lp-signup-input" type="tel" id="rZalo" autocomplete="tel" inputmode="numeric" placeholder="0901234567">
-      <label class="lp-signup-label" for="rEmail">Email *</label>
-      <input class="lp-signup-input" type="email" id="rEmail" autocomplete="email" placeholder="email@gmail.com">
-      <div class="lp-need" style="margin-top:8px;">⚠️ Dùng <b>đúng email này</b> khi đăng ký app mới được tặng 7 ngày.</div>
-      <div class="lp-signup-error" id="regErr" hidden></div>
-      <div class="lp-need" style="margin-top:14px;">🎁 Vào Zoom <b>miễn phí</b>. 79K chỉ cho gói quà, không bắt buộc.</div>
-      <button class="lp-cta" id="regBtn" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Đăng ký giữ chỗ →</button>
-    </div>
-    <div class="lp-signup-card" id="payWrap" hidden></div>
-  </section>
 
   <section class="lp-section" id="quiz">
     <div class="lp-eyebrow-label" style="text-align:center;">Chưa chắc buổi này hợp với bạn?</div>
