@@ -931,3 +931,20 @@ html body #main-content .hero-home p{ color:rgba(255,244,226,.8)!important; font
 .id-fold summary::-webkit-details-marker{ display:none; }
 .id-fold[open] summary{ margin-bottom:8px; }
 .id-fold[open] summary::after{ content:" ▴"; } .id-fold:not([open]) summary::after{ content:" ▾"; }
+
+/* Định Vị: bộ thẻ vuốt ngang có hình minh hoạ (Quỳnh 22/12) */
+.dv-deck-wrap{ margin:4px 0 6px; }
+.dv-deck-h{ display:flex; justify-content:space-between; align-items:baseline; margin:0 4px 10px; font-size:16px; } .dv-deck-h small{ color:#9A6B0B; font-weight:700; }
+.dv-deck{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 4px 14px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+.dv-deck::-webkit-scrollbar{ display:none; }
+.dv-card{ flex:0 0 84%; max-width:340px; scroll-snap-align:center; background:#FFFDF8; border-radius:22px; overflow:hidden; box-shadow:0 14px 28px -16px rgba(27,21,17,.45); border:1px solid #EBDDC6; display:flex; flex-direction:column; }
+.dv-scene{ display:block; width:100%; height:140px; }
+.dv-card-b{ padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+.dv-card-eye{ font-size:11px; font-weight:800; letter-spacing:.16em; color:#C2410C; }
+.dv-card-main{ font-family:'Playfair Display',Georgia,serif; font-size:19px; line-height:1.4; font-weight:800; color:#1B1511; }
+.dv-card-pts{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+.dv-card-pts li{ position:relative; padding-left:18px; font-size:14.5px; line-height:1.5; color:#4B5563; }
+.dv-card-pts li::before{ content:"◆"; position:absolute; left:0; top:2px; font-size:10px; color:#E2A93B; }
+.dv-card-more{ margin-top:auto; padding-top:6px; font-weight:800; font-size:14px; color:#C2410C; cursor:pointer; }
+.dv-deck-sub{ font-size:11.5px; font-weight:800; letter-spacing:.2em; color:#9A6B0B; text-transform:uppercase; margin:6px 4px 12px; display:flex; align-items:center; gap:10px; }
+.dv-deck-sub::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,#E2A93B88,transparent); }

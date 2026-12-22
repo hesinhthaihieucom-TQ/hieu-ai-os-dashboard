@@ -450,6 +450,51 @@ function render(container, ctx){
     const p = SEC_ILLO[key] || '<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>';
     return `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   }
+  // Xem nhanh dạng thẻ vuốt ngang (chị Quỳnh 22/12: "đọc chữ chả nhớ, chỉ nhớ hình minh hoạ"): mỗi mục 1 thẻ = hình minh hoạ lớn + 1 câu chốt + vài ý ngắn; muốn đọc đủ bấm xuống phần chi tiết bên dưới.
+  const DECK_KEYS = ['ket_luan','tong_quan','ho_so','loi_the','hinh_anh','ban_sac','giong_dieu','khong_theo_duoi'];
+  const DECK_PAL = {
+    ket_luan:['#1B1511','#5B3A12'], tong_quan:['#F97316','#C2410C'], ho_so:['#16A34A','#0F766E'], loi_the:['#7C3AED','#4C1D95'],
+    hinh_anh:['#EC4899','#9D174D'], ban_sac:['#E2A93B','#B45309'], giong_dieu:['#0EA5E9','#1D4ED8'], khong_theo_duoi:['#DC2626','#7F1D1D'],
+  };
+  function deckSentences(text){
+    return String(text||'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim().split(/(?<=[.!?…])\s+/).filter(x=>x.length>3);
+  }
+  function deckClip(t, n){ t = String(t||''); return t.length>n ? t.slice(0,n-1).replace(/[\s,;:–-]+\S*$/,'')+'…' : t; }
+  function deckScene(key){
+    const [c1,c2] = DECK_PAL[key] || ['#F97316','#C2410C'];
+    const p = SEC_ILLO[key] || '<circle cx="12" cy="12" r="9"/>';
+    return `<svg class="dv-scene" viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="dg-${key}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="300" height="140" fill="url(#dg-${key})"/>
+      <circle cx="262" cy="22" r="58" fill="#fff" opacity=".1"/><circle cx="30" cy="128" r="46" fill="#fff" opacity=".08"/>
+      <circle cx="60" cy="30" r="4" fill="#fff" opacity=".5"/><circle cx="238" cy="104" r="3" fill="#fff" opacity=".5"/><circle cx="96" cy="112" r="2.5" fill="#fff" opacity=".45"/>
+      <path d="M0 112 C60 92 110 130 170 108 C220 90 260 110 300 98 L300 140 L0 140Z" fill="#fff" opacity=".12"/>
+      <circle cx="150" cy="68" r="42" fill="#fff" opacity=".18"/><circle cx="150" cy="68" r="32" fill="#fff" opacity=".95"/>
+      <svg x="126" y="44" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="${c2}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>
+    </svg>`;
+  }
+  function deckHtml(){
+    const cards = DECK_KEYS.map((key,i)=>{
+      const f = EDITABLE_SECTIONS[key]; if(!f) return '';
+      const body = f.get(); if(!body || !String(body).trim()) return '';
+      const sen = deckSentences(body);
+      const main = deckClip(sen[0]||String(body), 150);
+      const pts = sen.slice(1,4).map(x=>`<li>${esc(deckClip(x, 88))}</li>`).join('');
+      return `<div class="dv-card">
+        ${deckScene(key)}
+        <div class="dv-card-b">
+          <div class="dv-card-eye">THẺ ${i+1} · ${esc(f.title).toUpperCase()}</div>
+          <div class="dv-card-main">${esc(main)}</div>
+          ${pts?`<ul class="dv-card-pts">${pts}</ul>`:''}
+          <a class="dv-card-more" data-dv-goto="dv-sec-${key}">Đọc đầy đủ ↓</a>
+        </div>
+      </div>`;
+    }).join('');
+    if(!cards.trim()) return '';
+    return `<div class="dv-deck-wrap"><div class="dv-deck-h"><b>🃏 Xem nhanh theo thẻ</b><small>vuốt ngang →</small></div><div class="dv-deck">${cards}</div></div>
+      <div class="dv-deck-sub">Chi tiết đầy đủ</div>`;
+  }
+
   function editableSectionHtml(fieldKey, opts){
     const field = EDITABLE_SECTIONS[fieldKey];
     const body = field.get();
@@ -459,7 +504,7 @@ function render(container, ctx){
     // Chỉ "Kết luận định vị" có kiểu chữ quote-serif đặc biệt (giữ y hệt style gốc trước khi sửa) —
     // "Insight cốt lõi" cũng nằm trong khung highlight nhưng body vẫn kiểu chữ thường như trước đây.
     const serif = opts && opts.serif;
-    return `<div class="section${highlight?' highlight':''}">
+    return `<div class="section${highlight?' highlight':''}" id="dv-sec-${fieldKey}">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <h3 style="margin-bottom:0;"><span class="sec-ic">${secIllo(fieldKey)}</span>${esc(field.title)}</h3>
         ${!isEditing ? `<span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-edit-section="${fieldKey}">✏️ Sửa</span>` : ''}
@@ -644,6 +689,7 @@ function render(container, ctx){
           </div>
         </div>
       </div>
+      ${deckHtml()}
       ${editableSectionHtml('ket_luan', { highlight:true, serif:true })}
       ${editableSectionHtml('tong_quan')}
       ${editableSectionHtml('ho_so')}
@@ -953,6 +999,7 @@ function render(container, ctx){
     if(saveTrucBtn) saveTrucBtn.onclick = saveTruc;
 
     // Sửa trực tiếp mọi section đơn-đoạn-văn ở Định Vị (EDITABLE_SECTIONS) — miễn phí, không gọi AI.
+    container.querySelectorAll('[data-dv-goto]').forEach(el=>{ el.onclick = ()=>{ const t = container.querySelector('#'+el.getAttribute('data-dv-goto')); if(t) t.scrollIntoView({ behavior:'smooth', block:'start' }); }; });
     container.querySelectorAll('[data-edit-section]').forEach(el=>{
       el.onclick = ()=>{
         const key = el.getAttribute('data-edit-section');
