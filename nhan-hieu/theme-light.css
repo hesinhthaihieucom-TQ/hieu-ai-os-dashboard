@@ -1284,3 +1284,38 @@ html body #main-content .tk-ref .tk-check small{ color:#D9C8A6; }
 .auth-shell .btn-full{ margin-top:6px; padding:15px!important; border-radius:999px!important; font-size:16.5px!important; font-weight:800!important; background:linear-gradient(135deg,#F6D77C,#EA580C)!important; color:#1B1511!important; border:0!important; box-shadow:0 14px 26px -12px rgba(234,88,12,.8)!important; }
 .auth-shell .card .chip{ border-radius:999px; }
 .auth-shell .card .signout{ color:#9A3412!important; font-weight:700; }
+
+/* ===== Ô nhập thông tin toàn app — cùng ngôn ngữ với Tài khoản/Đăng nhập: viền vàng nhạt, bo lớn, vòng sáng khi bấm, chip chọn nền đen chữ vàng ===== */
+html body #main-content input[type=text], html body #main-content input[type=email], html body #main-content input[type=password], html body #main-content input[type=number], html body #main-content input[type=date], html body #main-content input[type=url], html body #main-content input[type=search], html body #main-content textarea, html body #main-content select{
+  background:#FFFBF1!important; border:1.5px solid #E7D6B2!important; border-radius:16px!important; padding:14px 16px!important; font-size:16.5px!important; line-height:1.5; color:#1B1511!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 6px 14px -10px rgba(154,106,18,.55); transition:border-color .18s, box-shadow .18s, background .18s; }
+html body #main-content textarea{ min-height:120px; }
+html body #main-content input::placeholder, html body #main-content textarea::placeholder{ color:#A8946C; font-style:italic; }
+html body #main-content input[type=text]:focus, html body #main-content input[type=email]:focus, html body #main-content input[type=password]:focus, html body #main-content input[type=number]:focus, html body #main-content input[type=date]:focus, html body #main-content input[type=url]:focus, html body #main-content input[type=search]:focus, html body #main-content textarea:focus, html body #main-content select:focus{
+  background:#fff!important; border-color:#EA580C!important; box-shadow:0 0 0 4px rgba(234,88,12,.15), 0 10px 20px -12px rgba(234,88,12,.7); }
+html body #main-content .chip{ padding:11px 18px; border:1.5px solid #E7D6B2; background:#FFFBF1; color:#4A2E10; font-weight:600; box-shadow:0 5px 12px -9px rgba(154,106,18,.6); }
+html body #main-content .chip:hover{ border-color:#EA580C; }
+html body #main-content .chip.selected{ background:#1B1511!important; border-color:#1B1511!important; color:#F6D77C!important; font-weight:800; box-shadow:0 10px 18px -10px rgba(27,21,17,.8); }
+html body #main-content .chip.selected::before{ content:"✓ "; }
+
+/* ===== Định Vị — màn trả lời câu hỏi: thẻ tối, số câu khổng lồ làm nền, giấy viết kem, lựa chọn dạng thẻ có chữ A B C ===== */
+html body #main-content .dvq{ position:relative; overflow:hidden; padding:22px 18px 20px!important; border:0!important; border-radius:28px!important; color:#FBF3E4; background:radial-gradient(420px 260px at 100% 0%,rgba(240,194,75,.30),transparent 62%),radial-gradient(300px 220px at 0% 100%,rgba(194,65,12,.28),transparent 60%),#1B1511!important; box-shadow:0 26px 48px -22px rgba(27,21,17,.7)!important; }
+html body #main-content .dvq-top{ position:relative; display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+html body #main-content .dvq-num{ position:absolute; right:-4px; top:-26px; font:italic 800 130px/1 'Playfair Display',serif; color:rgba(246,215,124,.13); pointer-events:none; }
+html body #main-content .dvq-grp{ position:relative; padding:6px 14px; border-radius:999px; background:rgba(246,215,124,.14); border:1px solid rgba(246,215,124,.35); color:#F6D77C; font:800 12.5px 'IBM Plex Mono',monospace; letter-spacing:.1em; text-transform:uppercase; }
+html body #main-content .dvq-q{ position:relative; margin:0!important; font:800 26px/1.3 'Playfair Display',serif!important; color:#fff!important; text-transform:none!important; }
+html body #main-content .dvq-help{ position:relative; margin-top:12px; padding:10px 14px; border-left:3px solid #F6D77C; border-radius:0 12px 12px 0; background:rgba(255,255,255,.07); font-size:15px; line-height:1.55; color:#F0E3C6; }
+html body #main-content .dvq textarea{ margin-top:16px; min-height:190px!important; padding:16px 18px!important; font-size:17px!important; line-height:1.65!important; background:repeating-linear-gradient(#FFFBF1 0 31px,#EFE0BC 31px 32px)!important; border:0!important; border-radius:20px!important; box-shadow:inset 0 3px 8px rgba(27,21,17,.12), 0 14px 26px -16px rgba(0,0,0,.7)!important; }
+html body #main-content .dvq textarea:focus{ box-shadow:0 0 0 4px rgba(246,215,124,.45), inset 0 3px 8px rgba(27,21,17,.1)!important; }
+html body #main-content .dvq-tips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+html body #main-content .dvq-tips span{ padding:5px 11px; border-radius:999px; background:rgba(255,255,255,.08); border:1px solid rgba(246,215,124,.25); font-size:13px; font-weight:600; color:#E9DCC4; }
+html body #main-content .dvq-suggest{ margin-top:12px; border-radius:999px!important; padding:10px 18px!important; font-weight:800!important; background:linear-gradient(135deg,#F6D77C,#EA580C)!important; color:#1B1511!important; border:0!important; box-shadow:0 10px 20px -10px rgba(234,88,12,.8); }
+html body #main-content .dvq-suggest:disabled{ opacity:.5; }
+html body #main-content .dvq .chips{ display:grid; gap:10px; margin-top:16px; counter-reset:opt; }
+html body #main-content .dvq .chip{ counter-increment:opt; position:relative; padding:16px 16px 16px 60px!important; border-radius:18px!important; border:1.5px solid rgba(246,215,124,.28)!important; background:rgba(255,255,255,.07)!important; color:#F3E6C9!important; font-size:16.5px; line-height:1.4; box-shadow:none!important; }
+html body #main-content .dvq .chip::before{ content:counter(opt,upper-alpha); position:absolute; left:14px; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%; background:rgba(246,215,124,.16); color:#F6D77C; display:flex; align-items:center; justify-content:center; font:italic 800 16px 'Playfair Display',serif; }
+html body #main-content .dvq .chip.selected{ background:linear-gradient(135deg,#F6D77C,#EA580C)!important; border-color:transparent!important; color:#1B1511!important; font-weight:800; box-shadow:0 14px 24px -14px rgba(234,88,12,.9)!important; }
+html body #main-content .dvq .chip.selected::before{ content:"✓"; background:#1B1511; color:#F6D77C; font-style:normal; }
+html body #main-content .dvq-nav{ position:sticky; bottom:10px; z-index:5; padding:10px 12px; border-radius:999px; background:rgba(255,253,248,.92); backdrop-filter:blur(8px); box-shadow:0 14px 30px -14px rgba(27,21,17,.55); border:1px solid #EBDDBF; }
+html body #main-content .dvq-nav .btn{ border-radius:999px!important; padding:13px 26px!important; font-weight:800!important; background:linear-gradient(135deg,#F6D77C,#EA580C)!important; color:#1B1511!important; border:0!important; box-shadow:0 10px 20px -10px rgba(234,88,12,.8)!important; }
+html body #main-content .dvq-nav .btn:disabled{ opacity:.45; box-shadow:none!important; }

@@ -383,10 +383,8 @@ function render(container, ctx){
     if(q.type==='textarea'){
       const suggestUsed = (state.suggestCounts[q.id]||0) >= SUGGEST_LIMIT_PER_QUESTION;
       inputHtml = `<textarea id="qinput" placeholder="${esc(q.placeholder||'Trả lời thật, càng cụ thể càng tốt...')}">${esc(val||'')}</textarea>
-        <div class="hint-box" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
-          <div style="font-size:14px;line-height:1.5;">✍️ Trả lời càng chi tiết, càng nhiều dữ liệu thật (mốc thời gian, con số, cảm xúc, tình huống cụ thể...) thì Định Vị và content sau này AI viết ra sẽ càng đúng, càng hay — đừng trả lời qua loa cho xong.</div>
-          <button class="btn btn-sm" style="flex-shrink:0;" data-action="suggest" ${(state.suggestLoading||suggestUsed)?'disabled':''}>${state.suggestLoading?'Đang nghĩ ví dụ…':suggestUsed?'Đã xem gợi ý cho câu này':'💡 Xem gợi ý cụ thể'}</button>
-        </div>`;
+        <div class="dvq-tips"><span>⏱ Mốc thời gian</span><span>🔢 Con số</span><span>💬 Cảm xúc</span><span>📍 Tình huống</span></div>
+        <button class="btn btn-sm dvq-suggest" data-action="suggest" ${(state.suggestLoading||suggestUsed)?'disabled':''}>${state.suggestLoading?'Đang nghĩ ví dụ…':suggestUsed?'Đã xem gợi ý cho câu này':'💡 Xem gợi ý cụ thể'}</button>`;
       if(state.suggestForQ===state.qIndex){
         if(state.suggestError){
           suggestHtml = `<div class="error-box">${esc(state.suggestError)}</div>`;
@@ -415,14 +413,14 @@ function render(container, ctx){
       </div>
       <div class="dv-qbar"><span>${esc(GROUPS[groupIndex].title)}</span><b>Câu ${state.qIndex+1}/${QUESTIONS.length}</b></div>
       <div class="progress-bar-track" style="margin:6px 0 18px;"><div class="progress-bar-fill" style="width:${Math.round((state.qIndex+1)/QUESTIONS.length*100)}%;"></div></div>
-      <div class="card">
-        <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:var(--gold);margin-bottom:10px;">CÂU ${state.qIndex+1}</div>
-        <h2 style="font-size:21px;line-height:1.4;">${esc(q.q)}</h2>
-        ${q.helper?`<div style="margin-top:10px;font-size:15px;color:var(--ink-soft);line-height:1.55;">${esc(q.helper)}</div>`:''}
+      <div class="card dvq">
+        <div class="dvq-top"><span class="dvq-num">${String(state.qIndex+1).padStart(2,'0')}</span><span class="dvq-grp">${DV_ICONS[groupIndex]} ${esc(GROUPS[groupIndex].title)}</span></div>
+        <h2 class="dvq-q">${esc(q.q)}</h2>
+        ${q.helper?`<div class="dvq-help">${esc(q.helper)}</div>`:''}
         ${inputHtml}
         ${suggestHtml}
       </div>
-      <div class="nav-row" style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;">
+      <div class="nav-row dvq-nav" style="display:flex;justify-content:space-between;align-items:center;margin-top:22px;">
         ${state.qIndex>0 ? `<span style="color:var(--ink-soft);font-size:15px;cursor:pointer;" data-action="back">← Câu trước</span>` : `<span></span>`}
         <button class="btn" data-action="next" ${answered?'':'disabled'}>${state.qIndex===QUESTIONS.length-1?'Xem kết quả':'Tiếp tục'}</button>${state.qIndex===QUESTIONS.length-1?' <span style="font-size:12.5px;color:var(--ink-soft);">(tốn 8 lượt AI)</span>':''}
       </div>
