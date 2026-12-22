@@ -1068,8 +1068,9 @@ function renderAuthScreen(err, successMsg){
   root.innerHTML = `
     <div class="auth-shell">
       <img src="assets/logo-hieu-kenh-badge.png" class="auth-logo" alt="" onerror="this.style.display='none'">
+      <div class="auth-eyebrow">✦ HỆ SINH THÁI HIỂU · HIỂU KÊNH</div>
       <h1>XÂY NHÂN HIỆU</h1>
-      <div class="sub">Định vị · Sửa kênh · Viết content · Lịch đăng<br><span class="sub-brand">Hệ sinh thái HIỂU - HIỂU KÊNH</span></div>
+      <div class="auth-steps"><span>Định vị</span><span>Sửa kênh</span><span>Viết content</span><span>Lịch đăng</span></div>
       <div class="auth-tabs">
         <div class="auth-tab ${isLogin?'active':''}" data-mode="login">Đăng nhập</div>
         <div class="auth-tab ${!isLogin?'active':''}" data-mode="signup">Đăng ký</div>
