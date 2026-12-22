@@ -1,6 +1,6 @@
 (function(){
 const TOUR_STEPS = [
-  { selector: '#ta-tabs', title: '4 bước làm ảnh', text: 'Đi lần lượt: ① Chọn mẫu → ② Ảnh nền → ③ Nội dung chữ → ④ Kiểu chữ & màu. Bấm vào từng thẻ để chuyển, ảnh xem trước bên cạnh luôn hiện và đổi ngay.' },
+  { selector: '#ta-tabs', title: '3 bước làm ảnh', text: 'Đi lần lượt: ① Chọn mẫu → ② Ảnh nền → ③ Nội dung (chữ, font, màu). Bấm vào từng thẻ để chuyển, ảnh xem trước bên cạnh luôn hiện và đổi ngay.' },
   { selector: '#ta-canvas', title: 'Ảnh xem trước', text: 'Khung này luôn đứng yên khi bạn kéo xuống chỉnh. Chạm vào dòng chữ nào thì kéo dòng chữ đó đi chỗ khác; chạm ra ngoài thì kéo ảnh nền; lăn chuột hoặc chụm 2 ngón để thu phóng ảnh.' },
   { selector: '[data-action="download"]', title: 'Tải ảnh PNG', text: 'Ưng rồi thì bấm tải ảnh về máy, đăng ngay được.' },
 ];
@@ -9,7 +9,6 @@ const TABS = [
   { key:'mau', n:1, label:'Chọn mẫu' },
   { key:'nen', n:2, label:'Ảnh nền' },
   { key:'noidung', n:3, label:'Nội dung' },
-  { key:'kieu', n:4, label:'Kiểu chữ' },
 ];
 
 const CANVAS_W = 1080, CANVAS_H = 1350;
@@ -556,7 +555,7 @@ function render(container, ctx){
 
   function pickerRow(title, items, activeKey, dataAttr, renderSwatch){
     return `
-      ${title ? `<label style="display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin:18px 0 8px;">${esc(title)}</label>` : ''}
+      ${title ? `<div class="ta-sec">${esc(title)}</div>` : ''}
       <div class="ta-hscroll">
         ${items.map(it => `
           <div data-${dataAttr}="${it.key}" style="cursor:pointer;text-align:center;">
@@ -578,7 +577,9 @@ function render(container, ctx){
     </div>`;
   }
 
-  function lbl(t, extra){ return `<label style="display:block;font-size:14.5px;font-weight:700;color:var(--ink);margin:18px 0 6px;${extra||''}">${t}</label>`; }
+  // Đầu mục kiểu tạp chí: dấu ✦ vàng + chữ serif đậm + đường kẻ mảnh kéo dài (chị Quỳnh 23/12: đầu mục
+  // phải "style, nghệ thuật" hơn).
+  function lbl(t, extra){ return `<div class="ta-sec ${extra && extra.indexOf('margin-top:0')>=0 ? 'first' : ''}">${t}</div>`; }
   function hint(t){ return `<div style="font-size:14px;color:var(--ink-soft);margin-bottom:8px;line-height:1.5;">${t}</div>`; }
   function nextBtn(){
     const i = TABS.findIndex(t=>t.key===state.tab);
@@ -605,6 +606,16 @@ function render(container, ctx){
     <div style="margin-top:6px;">
       <button class="btn-ghost btn btn-sm" data-action="save-title-as-hook" ${state.titleSavedAsHook?'disabled':''}>${state.titleSavedAsHook?'Đã lưu vào Kho Hook ✓':'Lưu tiêu đề này vào Kho Hook'}</button>
     </div>
+    ${lbl('Kiểu chữ &amp; màu')}
+    <label style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:0 0 4px;"><input type="checkbox" id="ta-caps" ${state.caps?'checked':''}> CHỮ IN HOA tiêu đề <span style="font-weight:400;color:var(--ink-soft);font-size:13.5px;">(giống mẫu Canva)</span></label>
+    ${pickerRow('', FONTS, state.font, 'font', (it, active)=>`
+      <canvas class="ta-thumb-font" data-thumb-font="${it.key}" width="150" height="60"
+        style="width:100px;height:auto;border-radius:8px;border:2px solid ${active?'var(--accent)':'var(--line)'};display:block;background:#1E2420;"></canvas>
+    `)}
+    ${pickerRow('', COLORS, state.color, 'color', (it, active)=>`
+      <div style="width:36px;height:36px;border-radius:50%;background:${it.hex};border:3px solid ${active?'var(--ink)':'var(--line)'};"></div>
+    `)}
+
     ${state.layout==='listicle-dark' ? `
       ${lbl('Nội dung (liệt kê)')}
       ${hint('Mỗi dòng 1 ý, dòng trống để ngắt đoạn. Bôi đen chữ để tô màu hoặc nghiêng.')}
@@ -647,21 +658,13 @@ function render(container, ctx){
     ` : ''}
     ${nextBtn()}`; }
 
-  function tabKieu(){ return `
-    <label style="display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;margin:0 0 4px;"><input type="checkbox" id="ta-caps" ${state.caps?'checked':''}> CHỮ IN HOA tiêu đề <span style="font-weight:400;color:var(--ink-soft);font-size:13.5px;">(giống mẫu Canva)</span></label>
-    ${pickerRow('Kiểu chữ (font)', FONTS, state.font, 'font', (it, active)=>`
-      <canvas class="ta-thumb-font" data-thumb-font="${it.key}" width="150" height="60"
-        style="width:100px;height:auto;border-radius:8px;border:2px solid ${active?'var(--accent)':'var(--line)'};display:block;background:#1E2420;"></canvas>
-    `)}
-    ${pickerRow('Màu nhấn', COLORS, state.color, 'color', (it, active)=>`
-      <div style="width:36px;height:36px;border-radius:50%;background:${it.hex};border:3px solid ${active?'var(--ink)':'var(--line)'};"></div>
-    `)}`; }
+
 
   function html(){
-    const body = state.tab==='mau' ? tabMau() : state.tab==='nen' ? tabNen() : state.tab==='noidung' ? tabNoiDung() : tabKieu();
+    const body = state.tab==='mau' ? tabMau() : state.tab==='nen' ? tabNen() : tabNoiDung();
     return `
       <span class="tour-trigger" id="ta-start-tour">❓ Hướng dẫn</span>
-      <div class="page-head"><div style="display:flex;align-items:center;gap:14px;">${pageIconHtml('tao-anh')}<h1>Tạo Ảnh Thương Hiệu</h1></div><p>Làm ảnh có chữ để đăng content — đi 4 bước, ảnh xem trước luôn hiện bên cạnh.</p></div>
+      <div class="page-head ta-head"><div class="ta-eyebrow">✦ Studio ảnh thương hiệu</div><h1>Tạo Ảnh <em>Thương Hiệu</em></h1><p>Chọn mẫu, thả ảnh, gõ chữ — xong ngay một tấm ảnh đăng content có gu.</p></div>
       <div class="ta-layout">
         <div class="card ta-panel">
           <div class="ta-tabs" id="ta-tabs">
@@ -838,20 +841,51 @@ function render(container, ctx){
       state.titleSavedAsHook = true; draw();
     };
 
+    // Nhớ vùng bôi đen cuối cùng của ô chữ: trên iPhone, bấm nút (ngoài ô) làm ô mất tiêu điểm và vùng chọn
+    // hay bị coi là rỗng — trước đây nút Tô màu/Nghiêng "không ra" vì đúng lỗi này (chị Quỳnh 23/12).
+    container._lastSel = container._lastSel || {};
+    container.querySelectorAll('#ta-title, #ta-body').forEach(ta => {
+      const keep = () => { if(ta.selectionStart !== ta.selectionEnd) container._lastSel[ta.id] = { a:ta.selectionStart, b:ta.selectionEnd, v:ta.value }; };
+      ['select','keyup','mouseup','touchend','pointerup','blur'].forEach(ev => ta.addEventListener(ev, keep));
+    });
+    if(!document._taSelBound){
+      document._taSelBound = true;
+      document.addEventListener('selectionchange', () => {
+        const el = document.activeElement;
+        if(el && (el.id === 'ta-title' || el.id === 'ta-body') && el.selectionStart !== el.selectionEnd){
+          const host = document.querySelector('#main-content') || document;
+          const c = host._taContainer; if(c && c._lastSel) c._lastSel[el.id] = { a:el.selectionStart, b:el.selectionEnd, v:el.value };
+        }
+      });
+    }
+    (document.querySelector('#main-content') || document)._taContainer = container;
     container.querySelectorAll('[data-fmt]').forEach(btn => {
       btn.onmousedown = e => e.preventDefault(); // giữ vùng bôi đen trong ô, không bị mất khi bấm nút
       btn.onclick = () => {
         const ta = container.querySelector('#' + btn.getAttribute('data-target'));
         if(!ta) return;
         const m = btn.getAttribute('data-fmt');
-        const a = ta.selectionStart, b = ta.selectionEnd;
-        if(a === b){ ta.focus(); return; }
-        const v = ta.value, sel = v.slice(a, b);
+        const v = ta.value;
+        let a = ta.selectionStart, b = ta.selectionEnd;
+        if(a === b){
+          const ls = container._lastSel[ta.id];
+          if(ls && ls.v === v && ls.a !== ls.b){ a = ls.a; b = ls.b; }
+          else {
+            // Chưa bôi đen gì: áp cho CẢ TỪ đang đặt con trỏ (bấm vào từ rồi bấm nút).
+            let x = a, y = a;
+            while(x > 0 && !/\s/.test(v[x-1])) x--;
+            while(y < v.length && !/\s/.test(v[y])) y++;
+            if(x === y){ ta.focus(); return; }
+            a = x; b = y;
+          }
+        }
+        const sel = v.slice(a, b);
         let nv, na, nb;
         if(sel.startsWith(m) && sel.endsWith(m) && sel.length >= m.length*2){ nv = v.slice(0,a) + sel.slice(m.length, -m.length) + v.slice(b); na = a; nb = b - m.length*2; }
         else if(v.slice(a-m.length, a) === m && v.slice(b, b+m.length) === m){ nv = v.slice(0,a-m.length) + sel + v.slice(b+m.length); na = a - m.length; nb = b - m.length; }
         else { nv = v.slice(0,a) + m + sel + m + v.slice(b); na = a + m.length; nb = b + m.length; }
         ta.value = nv; ta.focus(); ta.setSelectionRange(na, nb);
+        delete container._lastSel[ta.id];
         ta.dispatchEvent(new Event('input'));
       };
     });
