@@ -23,7 +23,8 @@ const QUESTIONS = [
 // chi phí ngoài kiểm soát, theo quyết định của chị Quỳnh (2026-08-20).
 const SUGGEST_LIMIT_PER_QUESTION = 1;
 
-const DV_COLORS=['#F97316','#111827','#F59E0B','#EC4899','#3B82F6'];
+// Một họ cam-nâu, chỉ đổi độ đậm nhạt (chị Quỳnh 22/12: không thích nhiều màu khác nhau).
+const DV_COLORS=['#9A3412','#2A1D14','#D97706','#C2410C','#B45309'];
 const DV_ICONS=['💼','🧬','🔥','🔭','🎨'];
 const GROUPS = [
   {key:'A', title:'Công Việc & Mục Tiêu'},
@@ -327,7 +328,7 @@ function render(container, ctx){
       </div>
       <div class="dv-path">
         ${GROUPS.map((g,i)=>{ const n=QUESTIONS.filter(q=>q.group===g.key).length; return `<div class="dv-node" style="--c:${DV_COLORS[i]}"><span class="dv-dot">${DV_ICONS[i]}</span><div class="dv-txt"><b>${esc(g.title)}</b><small>${n} câu · nhóm ${i+1}</small></div></div>`; }).join('')}
-        <div class="dv-node dv-end" style="--c:#16A34A"><span class="dv-dot">🏁</span><div class="dv-txt"><b>AI viết bản định vị</b><small>dùng được ngay</small></div></div>
+        <div class="dv-node dv-end" style="--c:#D97706"><span class="dv-dot">🏁</span><div class="dv-txt"><b>AI viết bản định vị</b><small>dùng được ngay</small></div></div>
       </div>
 
       <div class="section" style="margin-top:20px;">
@@ -746,7 +747,7 @@ function render(container, ctx){
         <div class="id-head"><span class="id-head-ic">🪪</span><div><b>Bộ nhận diện thương hiệu</b><small>Kênh, thương hiệu phụ, cộng đồng &amp; tài sản — AI dùng lại ở mọi bài viết</small></div></div>
 
         <div class="id-sec">
-          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#F97316">📛</span>Tên kênh Facebook/TikTok</div>
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#C2410C">📛</span>Tên kênh Facebook/TikTok</div>
           <div class="id-sub">Viết Content tự lấy tên này để ghép hashtag, khỏi nhập lại mỗi bài.</div>
           <div class="id-handle">
             <span class="id-at">@</span>
@@ -757,7 +758,7 @@ function render(container, ctx){
         </div>
 
         <div class="id-sec">
-          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#EC4899">⭐</span>Thương hiệu phụ${state.brands.length?` <small>(${state.brands.length})</small>`:''}</div>
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#B45309">⭐</span>Thương hiệu phụ${state.brands.length?` <small>(${state.brands.length})</small>`:''}</div>
           <div class="id-sub">Dùng tên khác tên kênh (vd: Hiểu Hạnh, Hiểu Mạnh) — mỗi bài Viết Content sẽ cho chọn đúng thương hiệu.</div>
           <div class="id-grid">
             ${state.brands.map((b,i)=>{
@@ -777,7 +778,7 @@ function render(container, ctx){
         </div>
 
         <div class="id-sec">
-          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#3B82F6">👥</span>Cộng đồng / Group${communityAssets().length?` <small>(${communityAssets().length})</small>`:''}</div>
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#9A3412">👥</span>Cộng đồng / Group${communityAssets().length?` <small>(${communityAssets().length})</small>`:''}</div>
           <div class="id-sub">Group riêng (Facebook, Zalo, Telegram...) kèm link đầy đủ — để Viết Content/Đẩy Bài tự gợi ý mời đúng người.</div>
           <div class="id-grid">
             ${foldAssets(communityAssets())}
@@ -791,7 +792,7 @@ function render(container, ctx){
         </div>
 
         <div class="id-sec">
-          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#16A34A">💎</span>Tài sản quảng bá${promoAssets().length?` <small>(${promoAssets().length})</small>`:''}</div>
+          <div class="id-sec-h"><span class="id-sec-ic" style="--c:#D97706">💎</span>Tài sản quảng bá${promoAssets().length?` <small>(${promoAssets().length})</small>`:''}</div>
           <div class="id-sub">Sản phẩm số, khoá học, link aff — dùng lại ở Viết Content và Đẩy Bài &amp; CTA Comment.</div>
           <div class="id-grid">
             ${foldAssets(promoAssets())}
