@@ -875,3 +875,16 @@ body:has(.sidebar.open) .tour-trigger{ display:none!important; }
 #main-content[data-route="dinh-vi"] .section > div:first-child h3{ font-family:'Playfair Display',serif!important; font-size:20px!important; font-weight:800!important; letter-spacing:0!important; text-transform:none!important; color:var(--ink)!important; display:flex; align-items:center; }
 #main-content[data-route="dinh-vi"] .section .sec-ic{ width:36px; height:36px; font-size:18px; background:color-mix(in srgb, var(--c,#F97316) 16%, #fff); }
 #main-content[data-route="dinh-vi"] .section [data-edit-section]{ background:#FBF6EE; border:1.5px solid #E7D9C6; border-radius:999px; padding:6px 12px; color:#6B5B4B!important; font-weight:700; }
+
+/* Định Vị lượt 2: mục gập, ít chữ (Quỳnh 22/12) */
+.dv-more{ margin-top:6px; } .dv-more summary{ cursor:pointer; color:#C2410C; font-weight:800; font-size:14.5px; padding:6px 0; }
+.dv-item,.dv-step{ border:1.5px solid #F1E4D3; border-radius:14px; background:#fff; margin-bottom:8px; }
+.dv-item summary,.dv-step summary{ list-style:none; cursor:pointer; padding:12px 14px; display:flex; align-items:center; gap:10px; font-size:15.5px; }
+.dv-item summary::-webkit-details-marker,.dv-step summary::-webkit-details-marker{ display:none; }
+.dv-item summary::after,.dv-step summary::after{ content:"▾"; margin-left:auto; color:#C2410C; }
+.dv-item[open] summary::after,.dv-step[open] summary::after{ content:"▴"; }
+.dv-chip{ font-size:12px; font-weight:700; background:#FFEDD5; color:#C2410C; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+.dv-why{ padding:0 14px 14px; font-size:15px; line-height:1.6; color:#4B5563; }
+.dv-steps{ position:relative; }
+.dv-n{ flex:0 0 30px; height:30px; border-radius:50%; background:#1B1511; color:#F6D77C; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; }
+.dv-t{ font-weight:800; }
