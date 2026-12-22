@@ -181,12 +181,12 @@ function render(container, ctx){
     '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/><path d="M14 7l3 3"/>',
     '<path d="M12 17v5M8 3h8l-1 6 3 3v2H6v-2l3-3z"/>',
   ];
-  const AD_PAL = [['#F97316','#C2410C'],['#7C3AED','#4C1D95'],['#16A34A','#0F766E'],['#0EA5E9','#1D4ED8'],['#EC4899','#9D174D']];
+  const AD_PAL = [['#9A3412','#C2410C'],['#C2410C','#EA580C'],['#B45309','#D97706'],['#7C2D12','#9A3412'],['#D97706','#F59E0B']];
   const AD_EXTRA = {
-    manh:{ pal:['#16A34A','#14532D'], p:'<path d="M5 13l4 4L19 7"/>' },
-    nghen:{ pal:['#DC2626','#7F1D1D'], p:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>' },
-    thutu:{ pal:['#1B1511','#5B3A12'], p:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5" stroke-width="3"/>' },
-    bia:{ pal:['#E2A93B','#B45309'], p:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/>' },
+    manh:{ pal:['#B45309','#D97706'], p:'<path d="M5 13l4 4L19 7"/>' },
+    nghen:{ pal:['#7C2D12','#9A3412'], p:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>' },
+    thutu:{ pal:['#2A1D14','#5B3A12'], p:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5" stroke-width="3"/>' },
+    bia:{ pal:['#D97706','#F59E0B'], p:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/>' },
   };
   function adScene(pal, p, big){
     const id = 'adg'+Math.random().toString(36).slice(2,7);
@@ -224,7 +224,7 @@ function render(container, ctx){
     if(!items.length) return '';
     const cards = items.map((it,i)=>`<div class="ad-card" data-ad-open="${it.id}">
       ${adScene(it.pal, it.p)}
-      ${it.kind==='hm'?`<span class="ad-pt" style="background:${scoreColor(it.pt*5)}">${it.pt}/20</span>`:''}
+      ${it.kind==='hm'?`<span class="ad-pt">${it.pt}/20</span>`:''}
       <div class="ad-card-b"><div class="ad-card-eye">THẺ ${i+1}/${items.length} · ${esc(it.title).toUpperCase()}</div>
         <div class="ad-card-main">${esc(adClip(it.main,120))}</div>
         ${it.sub?`<div class="ad-card-sub">${esc(it.sub)}</div>`:''}
@@ -236,7 +236,7 @@ function render(container, ctx){
     const it = items[i]; let body = '';
     if(it.kind==='hm'){
       const hm = it.hm, col = scoreColor(it.pt*5);
-      body = `<div class="ad-sh-score"><b style="color:${col}">${it.pt}</b><small>/20 điểm</small>${it.sub?`<span>${esc(it.sub)}</span>`:''}</div>
+      body = `<div class="ad-sh-score"><b>${it.pt}</b><small>/20 điểm</small>${it.sub?`<span>${esc(it.sub)}</span>`:''}</div>
         <div class="ad-lbl">Hiện tại</div><p>${esc(hm.hien_tai)}</p>
         <div class="ad-lbl">Lệch định vị</div><p>${esc(hm.lech_dinh_vi)}</p>
         <div class="ad-lbl">Cần sửa</div><p>${esc(hm.can_sua)}</p>

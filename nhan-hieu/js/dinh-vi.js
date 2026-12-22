@@ -490,13 +490,28 @@ function render(container, ctx){
     lo_trinh:'<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a3 3 0 000-6h-4a3 3 0 010-6h5.5"/>',
     can_sua:'<path d="M14.7 6.3a4 4 0 00-5 5L3 18l3 3 6.7-6.7a4 4 0 005-5l-2.5 2.5-2.5-.5-.5-2.5z"/>',
   });
+  // Một họ màu cam-nâu của app, chỉ đổi độ đậm nhạt (chị Quỳnh 22/12: không thích mỗi thẻ một màu khác nhau).
   const DECK_PAL = {
-    ket_luan:['#1B1511','#5B3A12'], tong_quan:['#F97316','#C2410C'], ho_so:['#16A34A','#0F766E'], loi_the:['#7C3AED','#4C1D95'],
-    hinh_anh:['#EC4899','#9D174D'], ban_sac:['#E2A93B','#B45309'], giong_dieu:['#0EA5E9','#1D4ED8'], khong_theo_duoi:['#DC2626','#7F1D1D'],
-    chan_dung:['#14B8A6','#0F766E'], khao_khat:['#F59E0B','#B45309'], insight:['#6366F1','#3730A3'], cau_chuyen:['#D946EF','#86198F'],
-    dau_an:['#0891B2','#155E75'], noi_dau:['#E11D48','#881337'], truc:['#1B1511','#5B3A12'], dong_tien:['#16A34A','#14532D'],
-    lo_trinh:['#F97316','#9A3412'], can_sua:['#475569','#1E293B'],
+    ket_luan:['#2A1D14','#5B3A12'],
+    tong_quan:['#9A3412','#C2410C'],
+    ho_so:['#C2410C','#EA580C'],
+    loi_the:['#B45309','#D97706'],
+    hinh_anh:['#7C2D12','#9A3412'],
+    ban_sac:['#D97706','#F59E0B'],
+    giong_dieu:['#2A1D14','#5B3A12'],
+    khong_theo_duoi:['#9A3412','#C2410C'],
+    chan_dung:['#C2410C','#EA580C'],
+    khao_khat:['#B45309','#D97706'],
+    insight:['#7C2D12','#9A3412'],
+    cau_chuyen:['#D97706','#F59E0B'],
+    dau_an:['#2A1D14','#5B3A12'],
+    noi_dau:['#9A3412','#C2410C'],
+    truc:['#C2410C','#EA580C'],
+    dong_tien:['#B45309','#D97706'],
+    lo_trinh:['#7C2D12','#9A3412'],
+    can_sua:['#D97706','#F59E0B'],
   };
+
   // Danh sách mọi thẻ theo đúng thứ tự trang kết quả; mục nào chưa có dữ liệu thì bỏ qua.
   function deckItems(){
     const r = state.luot1 || {}, r2 = state.luot2 || {};
@@ -946,7 +961,7 @@ function render(container, ctx){
             const phu = Array.isArray(truc.tru_phu) ? truc.tru_phu : [];
             return `
             <div class="dv-truc-main" data-dv-open="truc:main"><span class="dv-truc-ic">${secIllo('ban_sac')}</span><div><div class="dv-card-eye" style="color:#F6D77C;">TRỤC CHÍNH</div><div class="dv-truc-name">${esc(truc.truc_chinh)}</div></div><span class="dv-truc-go">→</span></div>
-            ${phu.length?`<div class="dv-truc-sub">TRỤC PHỤ BỔ TRỢ · ${phu.length}</div><div class="dv-truc-grid">${phu.map((t,i)=>`<div class="dv-truc-tile" data-dv-open="truc:${i}" style="--c:${['#F97316','#16A34A','#7C3AED','#0EA5E9','#EC4899','#E2A93B'][i%6]}"><span class="dv-truc-n">${i+1}</span><b>${esc(t.ten)}</b><small>${esc(t.vai_tro)}</small></div>`).join('')}</div>`:''}
+            ${phu.length?`<div class="dv-truc-sub">TRỤC PHỤ BỔ TRỢ · ${phu.length}</div><div class="dv-truc-grid">${phu.map((t,i)=>`<div class="dv-truc-tile" data-dv-open="truc:${i}" style="--c:${['#9A3412','#C2410C','#EA580C','#B45309','#D97706','#7C2D12'][i%6]}"><span class="dv-truc-n">${i+1}</span><b>${esc(t.ten)}</b><small>${esc(t.vai_tro)}</small></div>`).join('')}</div>`:''}
           `;})()}
         </div>
         ${(()=>{
