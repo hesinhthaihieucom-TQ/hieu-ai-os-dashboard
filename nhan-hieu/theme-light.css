@@ -909,3 +909,15 @@ html body #main-content[data-route="dinh-vi"] .section.highlight .sec-ic{ color:
 #main-content[data-route="dinh-vi"] .section [data-edit-section]{ white-space:nowrap; flex-shrink:0; margin-left:8px; }
 #main-content[data-route="dinh-vi"] .section [data-toggle-full]{ display:inline-block; margin-top:8px; color:#C2410C; font-weight:800; }
 html body #main-content[data-route="dinh-vi"] .section.highlight [data-toggle-full]{ color:#FDBA74!important; }
+
+/* Thẻ chào Trang chủ — cùng ngôn ngữ đầu trang tạp chí: nền tối ánh vàng, "Chào" + tên nghiêng vàng, vòng tiến độ gradient vàng, 5 chấm bước (Quỳnh 22/12) */
+html body #main-content .hero-home{ position:relative; overflow:hidden; border-radius:24px!important; padding:24px 20px 22px!important; margin-bottom:20px; color:#FFF4E2; background:linear-gradient(90deg,#FFC100,rgba(255,193,0,0)) left 20px bottom 0 / calc(100% - 40px) 2px no-repeat, radial-gradient(120% 140% at 100% 0%, rgba(255,193,0,.3) 0%, rgba(255,193,0,0) 48%), linear-gradient(135deg,#1B1511 0%,#0C0907 100%)!important; box-shadow:0 12px 30px rgba(12,9,7,.28)!important; border:none!important; }
+html body #main-content .hero-home .hh-eye{ font-size:11.5px; font-weight:800; letter-spacing:.2em; color:#FFC100; margin-bottom:8px; }
+html body #main-content .hero-home h1{ font-family:'Playfair Display',Georgia,serif!important; font-size:34px!important; line-height:1.12!important; font-weight:800!important; color:#FBF3E4!important; text-transform:none!important; letter-spacing:0!important; margin:0!important; }
+html body #main-content .hero-home h1 em{ font-style:italic; font-weight:700; color:#FFC100; }
+html body #main-content .hero-home p{ color:rgba(255,244,226,.8)!important; font-size:15.5px!important; line-height:1.5; margin-top:8px!important; }
+.hero-home .hh-ring{ filter:none!important; }
+.hh-dots{ display:flex; gap:7px; margin-top:14px; }
+.hh-dots i{ width:26px; height:6px; border-radius:99px; background:rgba(255,244,226,.18); }
+.hh-dots i.on{ background:linear-gradient(90deg,#F6D77C,#F97316); }
+.hh-dots i.now{ background:rgba(249,115,22,.55); }

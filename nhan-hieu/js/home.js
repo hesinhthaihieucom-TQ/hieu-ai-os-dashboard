@@ -52,8 +52,8 @@ const EXPLORE = [
 // biểu đồ, hiệu ứng thay cho chữ") — nút bấm trên bản đồ dùng chung data-key với các nút khác nên
 // bind() không cần sửa.
 function ringSvg(pct, done, total){
-  const r=30, c=2*Math.PI*r, off=c*(1-pct/100);
-  return `<svg viewBox="0 0 80 80" width="76" height="76"><circle cx="40" cy="40" r="${r}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="9"/><circle cx="40" cy="40" r="${r}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="38" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">${done}/${total}</text><text x="40" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="rgba(255,255,255,.9)">bước</text></svg>`;
+  const r=38, c=2*Math.PI*r, off=c*(1-pct/100);
+  return `<svg viewBox="0 0 100 100" width="96" height="96"><defs><linearGradient id="hhRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D77C"/><stop offset="1" stop-color="#F97316"/></linearGradient></defs><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,244,226,.14)" stroke-width="7"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="url(#hhRing)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 50 50)"/><text x="50" y="52" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="25" font-weight="800" fill="#FBF3E4">${done}<tspan font-size="15" fill="#C9A66B">/${total}</tspan></text><text x="50" y="68" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1.5" fill="#C9A66B">BƯỚC</text></svg>`;
 }
 function journeyMapSvg(nextIdx, doneMap){
   const pos=[[85,78],[215,78],[255,200],[155,200],[55,200]];
@@ -278,8 +278,10 @@ function render(container, ctx){
     return `
       <div class="page-head hero-home">
         <div class="hh-txt">
-          <h1>Chào${name?` ${esc(name)}`:''} 👋</h1>
+          <div class="hh-eye">✦ XÂY NHÂN HIỆU · HÔM NAY</div>
+          <h1>Chào${name?` <em>${esc(name)}</em>`:''}</h1>
           <p>5 bước để có thương hiệu cá nhân và content đăng đều.</p>
+          <div class="hh-dots" aria-hidden="true">${STEPS.map((x,i)=>`<i class="${state.done[x.key]?'on':(i===nextIdx?'now':'')}"></i>`).join('')}</div>
         </div>
         <div class="hh-ring" title="${donePct}% hoàn thành">${ringSvg(donePct, doneCount, STEPS.length)}</div>
       </div>
