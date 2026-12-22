@@ -1286,12 +1286,12 @@ html body #main-content .tk-ref .tk-check small{ color:#D9C8A6; }
 .auth-shell .card .signout{ color:#9A3412!important; font-weight:700; }
 
 /* ===== Ô nhập thông tin toàn app — cùng ngôn ngữ với Tài khoản/Đăng nhập: viền vàng nhạt, bo lớn, vòng sáng khi bấm, chip chọn nền đen chữ vàng ===== */
-html body #main-content input[type=text], html body #main-content input[type=email], html body #main-content input[type=password], html body #main-content input[type=number], html body #main-content input[type=date], html body #main-content input[type=url], html body #main-content input[type=search], html body #main-content textarea, html body #main-content select{
+html body #main-content input[type=text]:not([style]):not(.id-handle *), html body #main-content input[type=email]:not([style]):not(.id-handle *), html body #main-content input[type=password]:not([style]):not(.id-handle *), html body #main-content input[type=number]:not([style]):not(.id-handle *), html body #main-content input[type=date]:not([style]):not(.id-handle *), html body #main-content input[type=url]:not([style]):not(.id-handle *), html body #main-content input[type=search]:not([style]):not(.id-handle *), html body #main-content textarea:not([style]):not(.id-handle *), html body #main-content select:not([style]):not(.id-handle *){
   background:#FFFBF1!important; border:1.5px solid #E7D6B2!important; border-radius:16px!important; padding:14px 16px!important; font-size:16.5px!important; line-height:1.5; color:#1B1511!important;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 6px 14px -10px rgba(154,106,18,.55); transition:border-color .18s, box-shadow .18s, background .18s; }
-html body #main-content textarea{ min-height:120px; }
-html body #main-content input::placeholder, html body #main-content textarea::placeholder{ color:#A8946C; font-style:italic; }
-html body #main-content input[type=text]:focus, html body #main-content input[type=email]:focus, html body #main-content input[type=password]:focus, html body #main-content input[type=number]:focus, html body #main-content input[type=date]:focus, html body #main-content input[type=url]:focus, html body #main-content input[type=search]:focus, html body #main-content textarea:focus, html body #main-content select:focus{
+html body #main-content textarea:not([style]):not(.id-handle *){ min-height:120px; }
+html body #main-content input:not([style]):not(.id-handle *)::placeholder, html body #main-content textarea:not([style]):not(.id-handle *)::placeholder{ color:#A8946C; font-style:italic; }
+html body #main-content input[type=text]:not([style]):not(.id-handle *):focus, html body #main-content input[type=email]:not([style]):not(.id-handle *):focus, html body #main-content input[type=password]:not([style]):not(.id-handle *):focus, html body #main-content input[type=number]:not([style]):not(.id-handle *):focus, html body #main-content input[type=date]:not([style]):not(.id-handle *):focus, html body #main-content input[type=url]:not([style]):not(.id-handle *):focus, html body #main-content input[type=search]:not([style]):not(.id-handle *):focus, html body #main-content textarea:not([style]):not(.id-handle *):focus, html body #main-content select:not([style]):not(.id-handle *):focus{
   background:#fff!important; border-color:#EA580C!important; box-shadow:0 0 0 4px rgba(234,88,12,.15), 0 10px 20px -12px rgba(234,88,12,.7); }
 html body #main-content .chip{ padding:11px 18px; border:1.5px solid #E7D6B2; background:#FFFBF1; color:#4A2E10; font-weight:600; box-shadow:0 5px 12px -9px rgba(154,106,18,.6); }
 html body #main-content .chip:hover{ border-color:#EA580C; }
@@ -1375,3 +1375,6 @@ html body #main-content .dvq-nav .btn:disabled{ opacity:.45; box-shadow:none!imp
 .loading:has(.error-box)::after, .loading:has(.error-box) p{ animation:none; }
 .loading:has(.error-box)::after{ display:none; }
 @media (prefers-reduced-motion:reduce){ .spinner::before,.spinner::after,.loading p,.loading::after{ animation:none!important; } }
+
+/* Ô gõ @tên kênh nằm trong viên thuốc trắng: phải phẳng, không viền/đổ bóng/chiều cao riêng (lỗi lệch ảnh chị gửi 22/12) */
+html body #main-content .id-handle input, html body #main-content .id-handle textarea{ border:0!important; background:none!important; box-shadow:none!important; border-radius:0!important; min-height:0!important; height:34px!important; padding:6px 8px!important; line-height:22px!important; margin:0!important; font-size:15.5px!important; }
