@@ -527,19 +527,25 @@ function render(container, ctx){
     const nd = [['Bề mặt', n.be_mat], ['Sâu bên trong', n.sau_ben_trong], ['Nỗi sợ', n.noi_so], ['Rào cản', n.rao_can_chua_hanh_dong]].filter(x=>x[1]&&String(x[1]).trim()).map(x=>`${x[0]}: ${x[1]}`);
     if(nd.length) items.push({ id:'noi_dau', scene:'noi_dau', title:'Nỗi đau & rào cản', text:nd.join('\n\n') });
     edit('khao_khat'); edit('insight');
-    const tr = r2.he_truc_noi_dung;
-    if(tr && tr.truc_chinh){
-      const phu = (Array.isArray(tr.tru_phu)?tr.tru_phu:[]).filter(t=>t&&t.ten).map(t=>`${t.ten}: ${t.vai_tro||''}`);
-      items.push({ id:'truc', scene:'truc', title:'Hệ trục nội dung', text:[`Trục chính: ${tr.truc_chinh}`, tr.cong_thuc||'', ...phu].filter(Boolean).join('\n\n') });
-    }
-    const dt = r2.dong_tien_phu_hop || {};
-    const dtl = (Array.isArray(dt.danh_sach)?dt.danh_sach:[]).filter(x=>x&&x.ten).map(x=>`${x.ten}${x.thoi_han?` (${x.thoi_han})`:''}${x.ly_do?` — ${x.ly_do}`:''}`);
-    if(dt.uu_tien || dtl.length) items.push({ id:'dong_tien', scene:'dong_tien', title:'Dòng tiền phù hợp', text:[dt.uu_tien||'', ...dtl].filter(Boolean).join('\n\n') });
-    const lt = (Array.isArray(r2.lo_trinh_dan_ve_dong_tien)?r2.lo_trinh_dan_ve_dong_tien:[]).filter(b=>b&&b.buoc).map((b,i)=>`Bước ${i+1}: ${b.buoc}${b.mo_ta?` — ${b.mo_ta}`:''}`);
-    if(lt.length) items.push({ id:'lo_trinh', scene:'lo_trinh', title:'Lộ trình dẫn về dòng tiền', text:lt.join('\n\n') });
+    // Hệ trục + Dòng tiền + Lộ trình có KHỐI RIÊNG trên trang (chị Quỳnh 22/12) nên không lặp trong bộ thẻ.
     const cs = (Array.isArray(r2.can_sua_ngay)?r2.can_sua_ngay:(r2.can_sua_ngay?[r2.can_sua_ngay]:[])).filter(x=>x&&String(x).trim());
     if(cs.length) items.push({ id:'can_sua', scene:'can_sua', title:'Cần sửa ngay', text:cs.join('\n\n') });
     return items;
+  }
+  // 17 thẻ rời quá nhiều, người đọc không nhớ (chị Quỳnh 22/12) → gộp các mục cùng chủ đề thành ~5 thẻ; trong trang đọc mỗi mục con có tiêu đề + nút Sửa riêng.
+  const DECK_GROUPS = [
+    { id:'g_dinh_vi', title:'Định vị của bạn', scene:'ket_luan', keys:['ket_luan','tong_quan','ho_so'] },
+    { id:'g_diem_rieng', title:'Điểm riêng của bạn', scene:'loi_the', keys:['loi_the','ban_sac','hinh_anh','giong_dieu','khong_theo_duoi'] },
+    { id:'g_cau_chuyen', title:'Câu chuyện & hình ảnh', scene:'cau_chuyen', keys:['cau_chuyen','dau_an'] },
+    { id:'g_khach', title:'Khách hàng của bạn', scene:'chan_dung', keys:['chan_dung','noi_dau','khao_khat','insight'] },
+    { id:'g_can_sua', title:'Cần sửa ngay', scene:'can_sua', keys:['can_sua'] },
+  ];
+  function deckGroups(){
+    const all = deckItems();
+    return DECK_GROUPS.map(g=>{
+      const parts = g.keys.map(k=>all.find(x=>x.id===k)).filter(Boolean);
+      return parts.length ? { id:g.id, title:g.title, scene:parts[0].scene, parts, text:parts.map(x=>x.text).join('\n\n') } : null;
+    }).filter(Boolean);
   }
   function deckSentences(text){
     return String(text||'').replace(/\*\*/g,'').replace(/[ \t]+/g,' ').trim().split(/\n+|(?<=[.!?…])\s+/).map(x=>x.trim()).filter(x=>x.length>3);
@@ -650,13 +656,20 @@ function render(container, ctx){
         <div class="dv-sheet-b"><div class="dv-card-eye">${isMain?'TRỤC CHÍNH':'TRỤC PHỤ'}</div><div class="dv-card-main" style="font-size:24px;margin-top:6px;">${esc(name||'')}</div>${detail?`<div class="dv-sheet-body">${escBold(detail)}</div>`:''}</div>
       </div>`;
     }
-    const items = deckItems(); const i = items.findIndex(x=>x.id===key); if(i<0) return '';
+    const items = deckGroups(); const i = items.findIndex(x=>x.id===key); if(i<0) return '';
     const it = items[i];
+    const partHtml = pt => {
+      const editing = EDITABLE_SECTIONS[pt.id] && state.editingSectionKey===pt.id;
+      const edBtn = EDITABLE_SECTIONS[pt.id] ? `<span class="dv-sheet-edit" data-dv-edit="${pt.id}">✏️ Sửa</span>` : (LEG_EDIT[pt.id] ? `<span class="dv-sheet-edit" data-dv-leg="${pt.id}">✏️ Sửa</span>` : '');
+      return `<section class="dv-part">
+        <div class="dv-part-h"><h3>${esc(pt.title)}</h3>${editing?'':edBtn}</div>
+        ${editing ? sectionEditorHtml(pt.title) : `<div class="dv-sheet-body">${dvSheetBody(pt.text)}</div>`}
+      </section>`;
+    };
     return `<div class="dv-sheet" role="dialog">
       <div class="dv-sheet-bar"><span class="dv-sheet-back" data-dv-close>← Quay lại</span><span class="dv-sheet-nav">${i>0?`<span data-dv-open="${items[i-1].id}">‹</span>`:'<span class="off">‹</span>'}<small>${i+1}/${items.length}</small>${i<items.length-1?`<span data-dv-open="${items[i+1].id}">›</span>`:'<span class="off">›</span>'}</span></div>
       ${deckScene(it.scene)}
-      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div>${(EDITABLE_SECTIONS[it.id] && state.editingSectionKey===it.id) ? `
-        ${sectionEditorHtml(it.title)}` : `<div class="dv-sheet-body">${dvSheetBody(it.text)}</div>${EDITABLE_SECTIONS[it.id]?`<span class="dv-sheet-edit" data-dv-edit="${it.id}">✏️ Sửa mục này</span>`:''}`}</div>
+      <div class="dv-sheet-b"><div class="dv-card-eye">${esc(it.title).toUpperCase()}</div>${it.parts.map(partHtml).join('')}</div>
     </div>`;
   }
   function openDeck(key){
@@ -670,19 +683,38 @@ function render(container, ctx){
     if(!fromPop && history.state && history.state.dvDeck){ try{ history.back(); }catch(e){} }
   }
   window.addEventListener('popstate', ()=>{ if(state.deckOpen && document.body.contains(container)) closeDeck(true); });
+  const LEG_EDIT = { cau_chuyen:'edit-story', dau_an:'edit-dau-an', noi_dau:'edit-noi-dau' };
+  function legBarHtml(){ return `<div class="dv-leg-bar"><span data-dv-leg-close>← Quay lại thẻ</span></div>`; }
+  // Khối DÒNG TIỀN riêng (chị Quỳnh 22/12: "phải trông tiền bạc vào"): nền tối ánh vàng, mỗi dòng tiền là một "tờ tiền" có hoa văn + đồng xu ₫,
+  // lộ trình dẫn về tiền là đường đi nối các trạm, trạm cuối là đồng xu vàng. Lý do/mô tả gập sau từng thẻ cho ít chữ.
+  function moneyPanelHtml(r2){
+    const dt = r2.dong_tien_phu_hop || {};
+    const list = (Array.isArray(dt.danh_sach)?dt.danh_sach:[]).filter(d=>d && d.ten);
+    const lt = (Array.isArray(r2.lo_trinh_dan_ve_dong_tien)?r2.lo_trinh_dan_ve_dong_tien:[]).filter(b=>b && b.buoc);
+    if(!dt.uu_tien && !list.length && !lt.length) return '';
+    const coin = '<span class="mn-coin">₫</span>';
+    const notes = list.map((d,i)=>`<details class="mn-note"><summary>${coin}<span class="mn-nm"><b>${esc(d.ten)}</b>${d.thoi_han?`<em>${esc(d.thoi_han)}</em>`:''}</span><i class="mn-ar">▾</i></summary>${d.ly_do?`<div class="mn-why">${esc(d.ly_do)}</div>`:''}</details>`).join('');
+    const steps = lt.map((b,i)=>`<details class="mn-step"><summary><span class="mn-n">${i+1}</span><span class="mn-t">${esc(b.buoc)}</span></summary>${b.mo_ta?`<div class="mn-why">${esc(b.mo_ta)}</div>`:''}</details>`).join('');
+    return `<div class="dv-money">
+      <div class="mn-head"><span class="mn-big">₫</span><div><div class="mn-eye">DÒNG TIỀN PHÙ HỢP</div><div class="mn-ttl">Tiền sẽ đến từ đâu</div></div></div>
+      ${dt.uu_tien?`<div class="mn-first"><span class="mn-tag">ƯU TIÊN SỐ 1</span><p>${dvRich(dt.uu_tien)}</p></div>`:''}
+      ${notes?`<div class="mn-notes">${notes}</div>`:''}
+      ${steps?`<div class="mn-road"><div class="mn-eye" style="margin:18px 0 10px;">LỘ TRÌNH DẪN VỀ DÒNG TIỀN</div><div class="mn-steps">${steps}<div class="mn-goal"><span class="mn-coin big">₫</span><b>Dòng tiền đầu tiên</b></div></div></div>`:''}
+    </div>`;
+  }
   function deckHtml(){
-    const items = deckItems();
+    const items = deckGroups();
     if(!items.length) return '';
     const cards = items.map((it,i)=>{
-      const sen = deckSentences(it.text);
-      const main = deckClip(sen[0]||it.text, 150);
-      const pts = sen.slice(1,4).map(x=>`<li>${esc(deckClip(x, 88))}</li>`).join('');
+      const sen = deckSentences(it.parts[0].text);
+      const main = deckClip(sen[0]||it.parts[0].text, 150);
+      const pills = it.parts.length>1 ? `<div class="dv-card-pills">${it.parts.map(x=>`<span>${esc(x.title)}</span>`).join('')}</div>` : (()=>{ const pts = sen.slice(1,4).map(x=>`<li>${esc(deckClip(x, 88))}</li>`).join(''); return pts?`<ul class="dv-card-pts">${pts}</ul>`:''; })();
       return `<div class="dv-card" data-dv-open="${it.id}">
         ${deckScene(it.scene)}
         <div class="dv-card-b">
           <div class="dv-card-eye">THẺ ${i+1}/${items.length} · ${esc(it.title).toUpperCase()}</div>
           <div class="dv-card-main">${esc(main)}</div>
-          ${pts?`<ul class="dv-card-pts">${pts}</ul>`:''}
+          ${pills}
           <span class="dv-card-more">Đọc đầy đủ →</span>
         </div>
       </div>`;
@@ -896,19 +928,11 @@ function render(container, ctx){
       </div>
       ${deckHtml()}
       ${deckSheetHtml()}
-      <details class="dv-detail" data-dv-detail ${state.detailOpen?'open':''}><summary>📋 Xem &amp; sửa chi tiết từng mục</summary>
-      ${editableSectionHtml('ket_luan', { highlight:true, serif:true })}
-      ${editableSectionHtml('tong_quan')}
-      ${editableSectionHtml('ho_so')}
-      ${editableSectionHtml('loi_the')}
-      ${editableSectionHtml('hinh_anh')}
-      ${editableSectionHtml('ban_sac')}
-      ${editableSectionHtml('giong_dieu')}
-      ${editableSectionHtml('khong_theo_duoi')}
+      <div class="dv-legs">
       ${(()=>{
         const cc = r.cau_chuyen_ca_nhan;
         if(!cc || !cc.cau_chuyen) return '';
-        return `<div class="section">
+        return `<div class="section dv-leg${state.legOpen==='cau_chuyen'?' on':''}" data-leg="cau_chuyen">${legBarHtml()}
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3 style="margin-bottom:0;">Câu chuyện cá nhân</h3>
             ${!state.editingStory ? `<span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="edit-story">✏️ Sửa trực tiếp</span>` : ''}
@@ -950,7 +974,7 @@ function render(container, ctx){
         ]);
         const canh = (Array.isArray(d.canh_mo_dau)?d.canh_mo_dau:[]).filter(Boolean);
         if(!body && canh.length===0 && !state.editingDauAn) return '';
-        return `<div class="section">
+        return `<div class="section dv-leg${state.legOpen==='dau_an'?' on':''}" data-leg="dau_an">${legBarHtml()}
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3 style="margin-bottom:0;">Dấu ấn hình ảnh thương hiệu</h3>
             ${!state.editingDauAn ? `<span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="edit-dau-an">✏️ Sửa</span>` : ''}
@@ -984,19 +1008,18 @@ function render(container, ctx){
           `}
         </div>`;
       })()}
-      ${r2 ? '' : '</details>'}
+      </div>
       ${r2 ? `
         <div style="text-align:center;margin:34px 0 18px;">
           <div class="tag">Chiến Lược &amp; Dòng Tiền</div>
         </div>
-        ${editableSectionHtml('chan_dung')}
         ${(()=>{
           const n = r2.noi_dau_rao_can || {};
           const body = pairsBodyHtml([
             ['Bề mặt', n.be_mat], ['Sâu bên trong', n.sau_ben_trong], ['Nỗi sợ', n.noi_so], ['Rào cản', n.rao_can_chua_hanh_dong],
           ]);
           if(!body && !state.editingNoiDau) return '';
-          return `<div class="section">
+          return `<div class="section dv-leg${state.legOpen==='noi_dau'?' on':''}" data-leg="noi_dau">${legBarHtml()}
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <h3 style="margin-bottom:0;">Nỗi đau &amp; rào cản (4 tầng)</h3>
               ${!state.editingNoiDau ? `<span style="font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="edit-noi-dau">✏️ Sửa</span>` : ''}
@@ -1016,8 +1039,6 @@ function render(container, ctx){
             ` : `<div class="body" style="margin-top:10px;">${body}</div>`}
           </div>`;
         })()}
-        ${editableSectionHtml('khao_khat')}
-        ${editableSectionHtml('insight', { highlight:true })}
         <div class="section">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3 style="margin-bottom:0;">Hệ trục nội dung</h3>
@@ -1053,23 +1074,7 @@ function render(container, ctx){
             ${phu.length?`<div class="dv-truc-sub">TRỤC PHỤ BỔ TRỢ · ${phu.length}</div><div class="dv-truc-grid">${phu.map((t,i)=>`<div class="dv-truc-tile" data-dv-open="truc:${i}" style="--c:${['#9A3412','#C2410C','#EA580C','#B45309','#D97706','#7C2D12'][i%6]}"><span class="dv-truc-n">${i+1}</span><b>${esc(t.ten)}</b><small>${esc(t.vai_tro)}</small></div>`).join('')}</div>`:''}
           `;})()}
         </div>
-        ${(()=>{
-          const dt = r2.dong_tien_phu_hop || {};
-          const list = (Array.isArray(dt.danh_sach)?dt.danh_sach:[]).filter(d=>d && d.ten);
-          if(!dt.uu_tien && list.length===0) return '';
-          return `<div class="section"><h3>Dòng tiền phù hợp</h3>${dt.uu_tien?`<div class="body" style="margin-bottom:10px;">${esc(breakSentences(dt.uu_tien))}</div>`:''}
-          ${list.map(d=>`<details class="dv-item"><summary><b>${esc(d.ten)}</b>${d.thoi_han?`<span class="dv-chip">${esc(d.thoi_han)}</span>`:''}</summary>${d.ly_do?`<div class="dv-why">${esc(d.ly_do)}</div>`:''}</details>`).join('')}</div>`;
-        })()}
-        <div class="section">
-          <h3>Lộ trình dẫn về dòng tiền</h3>
-          <div class="dv-steps">
-            ${(Array.isArray(r2.lo_trinh_dan_ve_dong_tien)?r2.lo_trinh_dan_ve_dong_tien:[]).map((b,i)=>`
-              <details class="dv-step"><summary><span class="dv-n">${i+1}</span><span class="dv-t">${esc(b.buoc)}</span></summary>${b.mo_ta?`<div class="dv-why">${esc(b.mo_ta)}</div>`:''}</details>
-            `).join('')}
-          </div>
-        </div>
-        ${listSectionHtml('Cần sửa ngay', r2.can_sua_ngay)}
-      </details>
+        ${moneyPanelHtml(r2)}
       ` : state.luot2Loading ? `
         <div class="section" style="text-align:center;color:var(--ink-soft);margin-top:24px;">
           Đang xây tiếp Chiến lược &amp; Dòng tiền…
@@ -1219,8 +1224,15 @@ function render(container, ctx){
     // Sửa trực tiếp mọi section đơn-đoạn-văn ở Định Vị (EDITABLE_SECTIONS) — miễn phí, không gọi AI.
     container.querySelectorAll('[data-dv-open]').forEach(el=>{ el.onclick = ()=>openDeck(el.getAttribute('data-dv-open')); });
     container.querySelectorAll('[data-dv-close]').forEach(el=>{ el.onclick = ()=>closeDeck(false); });
-    // Chi tiết đầy đủ gập sẵn (tránh lặp nội dung với bộ thẻ); nhớ trạng thái mở để vẽ lại không tự gập.
-    container.querySelectorAll('[data-dv-detail]').forEach(el=>{ el.addEventListener('toggle', ()=>{ state.detailOpen = el.open; }); });
+    // Mục nhiều ô (câu chuyện, dấu ấn hình ảnh, nỗi đau): mở form sửa sẵn có thành màn hình riêng phủ lên trang đọc thẻ.
+    container.querySelectorAll('[data-dv-leg]').forEach(el=>{ el.onclick = ()=>{
+      const id = el.getAttribute('data-dv-leg');
+      state.legOpen = id; draw();
+      const b = container.querySelector('[data-action="'+LEG_EDIT[id]+'"]'); if(b) b.click();
+    }; });
+    container.querySelectorAll('[data-dv-leg-close]').forEach(el=>{ el.onclick = ()=>{
+      state.legOpen = null; state.editingStory = false; state.editingDauAn = false; state.editingNoiDau = false; draw();
+    }; });
     // "Sửa mục này": hiện khung sửa NGAY trong trang đọc thẻ (không nhảy sang bản dài bên dưới) — sửa trực tiếp, không tốn lượt AI.
     container.querySelectorAll('[data-dv-edit]').forEach(el=>{ el.onclick = ()=>{
       const key = el.getAttribute('data-dv-edit');
