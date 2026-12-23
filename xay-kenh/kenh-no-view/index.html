@@ -328,6 +328,13 @@ body{ font-size:16px; line-height:1.65; }
 .nv-gift.k4 li{ background:rgba(255,255,255,.08); border-color:rgba(251,146,60,.6); }
 .nv-gift.k4 li b{ color:#fff; } .nv-gift.k4 li span{ color:#FDBA74; }
 .nv-gift.k4 em{ background:#FB923C !important; color:#111827 !important; }
+
+/* các giải vuốt ngang cho trang đỡ dài */
+.nv-gifts{ display:flex !important; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; margin:0 -14px; padding:6px 14px 14px; scrollbar-width:none; }
+.nv-gifts::-webkit-scrollbar{ display:none; }
+.nv-gifts .nv-gift{ flex:0 0 84%; scroll-snap-align:center; margin:0; }
+.nv-swhint{ display:flex; justify-content:space-between; align-items:center; margin:16px 4px 2px; font-size:14.5px; font-weight:800; color:#9A3412; }
+.nv-swhint b{ white-space:nowrap; flex:none; background:#111827; color:#FB923C; border-radius:999px; padding:3px 12px; font-size:14px; }
 </style>
 <link rel="stylesheet" href="../kieu-moi.css?v=6">
 </head>
@@ -408,7 +415,8 @@ body{ font-size:16px; line-height:1.65; }
     </ul>
     <div class="nv-top-note">Dành cho người có lượt xem tăng nhiều nhất</div>
   </div>
-  <div class="nv-gifts">
+  <div class="nv-swhint">Vuốt ngang xem các giải <b id="nvCnt">1 / 4</b></div>
+  <div class="nv-gifts" id="nvGifts">
 <div class="nv-gift k1 nv-rv u"><div class="nv-gh"><div class="nv-gi"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M20 4l12 22 12-22" fill="#EA580C" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="42" r="16" fill="#FED7AA" stroke="#111827" stroke-width="3"/><text x="32" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#111827" font-family="Be Vietnam Pro,sans-serif">2</text></svg></div><div><div class="nv-gt">Á QUÂN · 1 SUẤT</div><div class="nv-gv">1.500.000đ</div></div></div><ul><li><i>🎓</i><div><b>Học bổng 1.500.000đ</b><span>trừ vào khoá tiếp theo</span></div></li><li><i>📣</i><div><b>Video được Quỳnh chia sẻ</b><span>lên trang hơn 154K người theo dõi</span></div></li></ul><em>Lượt xem tăng nhiều thứ nhì</em></div>
 <div class="nv-gift k2 nv-rv u"><div class="nv-gh"><div class="nv-gi"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 6l7.6 16 17.4 2.3-12.7 12.2 3.2 17.3L32 45.2 16.5 53.8l3.2-17.3L7 24.3 24.4 22z" fill="#FDE68A" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><path d="M52 6v8M48 10h8M10 46v6M7 49h6" stroke="#EA580C" stroke-width="3" stroke-linecap="round"/></svg></div><div><div class="nv-gt">NGÔI SAO</div><div class="nv-gv">1.000.000đ</div></div></div><ul><li><i>🎓</i><div><b>Học bổng 1.000.000đ</b><span>trừ vào khoá tiếp theo</span></div></li><li><i>🔍</i><div><b>Quỳnh nhận xét kênh của bạn</b><span>trực tiếp trước cả lớp</span></div></li></ul><em>Nhiều follower mới nhất</em></div>
 <div class="nv-gift k3 nv-rv u"><div class="nv-gh"><div class="nv-gi"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="20" r="9" fill="#FED7AA" stroke="#111827" stroke-width="3"/><circle cx="14" cy="28" r="7" fill="#FFEDD5" stroke="#111827" stroke-width="3"/><circle cx="50" cy="28" r="7" fill="#FFEDD5" stroke="#111827" stroke-width="3"/><path d="M16 56c0-12 7-18 16-18s16 6 16 18z" fill="#FB923C" stroke="#111827" stroke-width="3" stroke-linejoin="round"/></svg></div><div><div class="nv-gt">TỔ HẠNG 1</div><div class="nv-gv">400.000đ</div></div></div><ul><li><i>🎓</i><div><b>400.000đ cho mỗi thành viên</b><span>trừ vào khoá tiếp theo</span></div></li><li><i>👑</i><div><b>Tổ trưởng nhận 600.000đ</b></div></li><li><i>🎥</i><div><b>Quỳnh Zoom riêng 30 phút</b><span>chỉ dành cho tổ của bạn</span></div></li></ul><em>Cả tổ cùng thắng</em></div>
@@ -567,6 +575,12 @@ body{ font-size:16px; line-height:1.65; }
     io.unobserve(en.target);}});},{threshold:.18});
   els.forEach(function(e,i){e.style.transitionDelay=((i%3)*70)+'ms';io.observe(e);});
 })();
+</script>
+<script>
+(function(){var g=document.getElementById('nvGifts'),c=document.getElementById('nvCnt');if(!g||!c)return;
+g.addEventListener('scroll',function(){var cards=g.children,mid=g.scrollLeft+g.clientWidth/2,best=0,bd=1e9;
+for(var i=0;i<cards.length;i++){var d=Math.abs(cards[i].offsetLeft+cards[i].offsetWidth/2-mid);if(d<bd){bd=d;best=i;}}
+c.textContent=(best+1)+' / '+cards.length;},{passive:true});})();
 </script>
 </body>
 </html>
