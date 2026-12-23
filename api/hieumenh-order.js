@@ -13,6 +13,7 @@ module.exports = async (req, res) => {
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   const hash = String(b.hash || '').toLowerCase();
   if (!/^[0-9a-f]{64}$/.test(hash)) { res.status(400).json({ ok: false, error: 'Mã không hợp lệ.' }); return; }
+  let lastWhy = '';
   try {
     const paid = await supabaseAdmin(`hieumenh_unlocks?profile_hash=eq.${hash}&status=eq.da_thanh_toan&select=ref&limit=1`);
     if (paid.ok && (await paid.json())[0]) { res.status(200).json({ ok: true, paid: true }); return; }
@@ -25,8 +26,8 @@ module.exports = async (req, res) => {
       const ref = makeRef();
       const r = await supabaseAdmin('hieumenh_unlocks', { method: 'POST', prefer: 'return=minimal', body: JSON.stringify({ ref, profile_hash: hash, amount: 199000 }) });
       if (r.ok) { res.status(200).json({ ok: true, paid: false, ref, amount: 199000 }); return; }
-      console.error('hieumenh_unlocks insert failed', r.status, await r.text().catch(() => ''));
+      const why = await r.text().catch(() => ''); console.error('hieumenh_unlocks insert failed', r.status, why); lastWhy = r.status + ' ' + why.slice(0, 200);
     }
-  } catch (e) { console.error('hieumenh-order', e.message); }
-  res.status(500).json({ ok: false, error: 'Chưa tạo được mã chuyển khoản, bạn thử lại hoặc nhắn Zalo giúp mình.' });
+  } catch (e) { console.error('hieumenh-order', e.message); lastWhy = 'exc ' + e.message; }
+  res.status(500).json({ ok: false, why: lastWhy, error: 'Chưa tạo được mã chuyển khoản, bạn thử lại hoặc nhắn Zalo giúp mình.' });
 };
