@@ -17,7 +17,7 @@
     congViec: 'Làm nhân viên: là người kết nối đáng tin, ai có xích mích cũng tìm đến tâm sự ("anh chị hạ hỏa, em đứng giữa chuyển lời giúp"). Làm sếp: dễ chịu, biết lắng nghe nhưng chần chừ khi phải phê bình thẳng hoặc cho nghỉ việc. Làm chủ: hợp có cộng sự lo đối ngoại, chăm sóc khách hơn là một mình gánh các cuộc đối đầu.',
     tinhYeu: 'Tinh tế, nhớ từng sở thích nhỏ của đối phương. Khi cãi nhau hay nhẫn nhịn, im lặng hoặc tự trách để khỏi leo thang. Quan hệ rạn vì ấm ức dồn lâu ngày khi luôn nhường mà không nói nhu cầu của mình. Hàn gắn: nói thẳng ranh giới bằng giọng điềm tĩnh ngay khi chuyện còn nhỏ.',
     giaDinh: 'Làm cha mẹ: nhẹ nhàng, đồng cảm, hơi mềm lòng với kỷ luật. Làm con: hay gánh vai người hòa giải khi bố mẹ bất hòa. Làm dâu/rể: được lòng nhờ khéo, nhưng dễ tự chịu thiệt vì ngại từ chối việc lễ Tết, giỗ chạp.',
-    sucKhoe: 'Brill gắn số 2 với vấn đề giao tiếp và tương tác. Dồn nén cảm xúc để vừa lòng mọi người dễ gây căng thẳng kéo dài và mệt tinh thần. Một khảo sát nhỏ (Kargupta 2024, ít nguồn) ghi nhận nam Đường đời 2 stress cao hơn vì sợ làm người khác thất vọng mà bỏ bê nhu cầu bản thân.',
+    sucKhoe: 'Brill gắn số 2 với vấn đề giao tiếp và tương tác. Dồn nén cảm xúc để vừa lòng mọi người dễ gây căng thẳng kéo dài và mệt tinh thần. Một khảo sát nhỏ ghi nhận nam Đường đời 2 stress cao hơn vì sợ làm người khác thất vọng mà bỏ bê nhu cầu bản thân.',
     nhanRa: ['Nhắn tin xong sửa đi sửa lại vì sợ người đọc hiểu lầm.', 'Nhận ra không khí căng trong phòng họp dù chưa ai lên tiếng.', 'Khó từ chối khi đồng nghiệp nhờ tăng ca hoặc làm hộ.', 'Là người nhớ sinh nhật và ngày kỷ niệm của cả nhà.', 'Đi ăn nhóm hay nói "ăn gì cũng được, mọi người chọn đi".'],
     nghe: 'Nhân sự, chăm sóc khách hàng, trợ lý điều hành, tư vấn/hòa giải, giáo dục mầm non và tiểu học, y tá, ngoại giao, nghệ thuật', kiet: 'Sales áp chỉ tiêu chốt nóng, đòi nợ, môi trường đấu đá nội bộ hoặc phải liên tục sa thải/trừng phạt người khác' });
   up(3, { nguon: 'Decoz, Millman, Brill, McCants',
@@ -101,7 +101,7 @@
     nhanRa: ['Người mới quen cũng dễ tin tưởng kể chuyện đời tư cho bạn.', 'Luôn thấy điểm sáng hoặc bài học tích cực ngay cả trong tình huống tệ.', 'Áy náy khi từ chối giúp ai dù bản thân đang rất mệt.', 'Ghét giả dối và bất công, hay đứng ra bảo vệ người yếu thế.', 'Hay giằng xé giữa đam mê riêng và trách nhiệm chăm lo cho gia đình.'],
     nghe: 'Giảng dạy, đào tạo, cố vấn/mentoring, tâm lý–tham vấn, chữa lành, lãnh đạo cộng đồng/giáo dục, nghệ thuật nhân văn', kiet: 'Môi trường cạnh tranh khốc liệt thuần vật chất, công việc vô cảm hoặc buộc phải làm tổn hại người khác' });
 
-  window.HM.GHI_CHU_DUONG_DOI = 'Nguồn nền của phần này: Hans Decoz, Dan Millman, Michael Brill, Glynis McCants, David A. Phillips và các trang thần số học tiếng Việt, tổng hợp bằng Deep Research (12/2026). Ý nghĩa cốt lõi của từng số là điều các nguồn thống nhất. Các câu nói, tình huống công sở và gia đình Việt là minh hoạ suy ra từ hình mẫu đó, không phải thống kê. Thần số học không phải khoa học thực nghiệm và không dự đoán số phận.';
+  window.HM.GHI_CHU_DUONG_DOI = 'Ý nghĩa cốt lõi của từng số là điều các nguồn thống nhất. Các câu nói, tình huống công sở và gia đình là minh hoạ đời thường suy ra từ hình mẫu đó.';
   window.HM.LUU_Y_CACH_TINH = [
     'Số 1 hay số 10? David A. Phillips giữ nguyên số 10; Decoz, McCants và đa số trang quốc tế rút 10 về 1. Hiểu Mệnh dùng số 1.',
     'Số 33 có phải số Master? Decoz, Millman, McCants công nhận; Phillips thì không và chỉ đọc như số 6. Hiểu Mệnh giữ 33 khi luận về bản thân.',

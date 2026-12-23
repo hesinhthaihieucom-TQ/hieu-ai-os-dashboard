@@ -26,7 +26,7 @@
     ['🛏️ Giường ngủ', '"Nhất vị, nhị hướng": chỗ kê an toàn thoải mái quan trọng hơn hướng la bàn. Đầu giường tựa tường kín, không kê dưới dầm ngang, chân giường không chiếu thẳng ra cửa, không để gương lớn soi vào giường, tránh gió điều hòa thổi thẳng mặt. Xong mới tính hướng Thiên y, Diên niên hoặc Phục vị.'],
     ['🍳 Bếp nấu', '"Tọa hung hướng cát": bếp đặt ở góc kém thuận lợi, mặt bếp quay về hướng tốt. Quan trọng hơn la bàn là an toàn: cách bồn rửa và tủ lạnh khoảng 60 cm, không dưới dầm ngang, không đối thẳng cửa nhà vệ sinh, có máy hút mùi.'],
     ['🚪 Cửa chính', 'Lý tưởng là ở hướng tốt của gia chủ, nhưng hãy nhìn thực tế trước: cửa sáng sủa, không ẩm tối, không bị góc nhọn hay đường đâm thẳng vào. Ở chung cư, nếu cửa không hợp thì làm sảnh đệm gọn sáng, đừng treo gương bát quái chiếu sang cửa hàng xóm.'],
-    ['🧒 Phòng con', 'Chọn phòng theo sự yên tĩnh, an toàn, đủ sáng, bàn học không ngược sáng và không đối mặt nhà vệ sinh. Sau đó mới xoay bàn theo cung phi của bé, ưu tiên Phục vị hoặc Sinh khí. Quả cầu pha lê hay tháp Văn Xương chỉ nên xem là đồ trang trí (ít nguồn).']
+    ['🧒 Phòng con', 'Chọn phòng theo sự yên tĩnh, an toàn, đủ sáng, bàn học không ngược sáng và không đối mặt nhà vệ sinh. Sau đó mới xoay bàn theo cung phi của bé, ưu tiên Phục vị hoặc Sinh khí. Quả cầu pha lê hay tháp Văn Xương chỉ nên xem là đồ trang trí.']
   ];
   H.VO_CHONG_KHAC_NHOM = [
     ['Cửa chính', 'Theo trụ cột kinh tế hoặc người đứng tên chính, không nhất thiết là chồng. Cả nhà chỉ có một cửa nên cần một trục rõ ràng.'],

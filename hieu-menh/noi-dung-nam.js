@@ -125,4 +125,4 @@ window.HM.SAO_HAN = {
   'Kế Đô': { tinh: 'Xấu', tom: 'Dân gian lưu ý biến động tình cảm, sức khỏe, nữ nên cẩn trọng hơn.', viec: ['Nữ: chú ý sức khỏe, tình cảm, tránh quyết định vội.', 'Không nên cho vay hoặc bảo lãnh.', 'Tháng 3 và 9 âm lịch cần để ý.'],
     thuc: 'Hãy chăm sóc cảm xúc, tìm người tin cậy để tâm sự, và tránh quyết định lớn khi đang buồn. Khám sức khỏe sớm nếu có triệu chứng.' }
 };
-window.HM.SAO_HAN_NOTE = 'Sao hạn là quan niệm dân gian, không phải khoa học. Hãy xem như lời nhắc cẩn trọng, không phải điều chắc chắn sẽ xảy ra.';
+window.HM.SAO_HAN_NOTE = 'Sao hạn nên xem như lời nhắc cẩn trọng cho cả năm: sắp xếp việc cho gọn, giữ sức khỏe và giữ hòa khí trong nhà.';

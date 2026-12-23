@@ -20,8 +20,8 @@
     var parts = String(t == null ? '' : t).replace(SENT, '$1|').split('|').map(function (x) { return x.trim(); }).filter(Boolean);
     if (parts.length < 2) return '<p class="lead-p">' + leadWords(parts[0] || '') + '</p>';
     function li(x) { return '<li><i></i><span>' + leadWords(x) + '</span></li>'; }
-    if (all || parts.length <= 4) return '<ul class="pts">' + parts.map(li).join('') + '</ul>';
-    return '<ul class="pts">' + parts.slice(0, 3).map(li).join('') + '</ul><details class="mr"><summary>Xem thêm ' + (parts.length - 3) + ' ý</summary><ul class="pts">' + parts.slice(3).map(li).join('') + '</ul></details>';
+    if (all || parts.length <= 6) return '<ul class="pts">' + parts.map(li).join('') + '</ul>';
+    return '<ul class="pts">' + parts.slice(0, 5).map(li).join('') + '</ul><details class="mr"><summary>Xem thêm ' + (parts.length - 5) + ' ý</summary><ul class="pts">' + parts.slice(5).map(li).join('') + '</ul></details>';
   }
   function leadWords(x) {
     var m = x.match(/^([^:.!?]{3,38}):\s+(.*)$/);

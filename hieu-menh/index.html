@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#6D35D9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FBF8FF; --surface:#FFFFFF; --primary:#6D35D9; --primary2:#D2358A; --accent:#FFB38A;
@@ -376,7 +376,7 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 .msg-badges{display:flex;gap:8px;flex-wrap:wrap;margin:.6rem 0}.msg-badges span{padding:.3rem .8rem;border-radius:999px;font-size:.9rem;font-weight:800;background:rgba(255,211,168,.18);color:var(--gold);border:1px solid rgba(255,211,168,.4)}
 /* ===== v4: bỏ sticker, biểu tượng vẽ nét mảnh, mỗi phần một kiểu thiết kế ===== */
 .gi{display:block;flex:none}.gi-w{display:inline-flex;vertical-align:-3px;margin-right:5px}.gi-w .gi{width:1.1em;height:1.1em}
-#ket-qua .ct,#ket-qua .sh h3,.lp-t h4,.na-hero h4,.zd h4,.co-h,.msg-h h3,#r-message h3{font-family:'Playfair Display','Be Vietnam Pro',serif;letter-spacing:.005em}
+#ket-qua .ct,#ket-qua .sh h3,.lp-t h4,.na-hero h4,.zd h4,.co-h,.msg-h h3,#r-message h3{font-family:'Lexend','Be Vietnam Pro',sans-serif;letter-spacing:.005em}
 #ket-qua .ct{font-weight:700}
 #ket-qua .card{border-radius:22px;box-shadow:0 1px 0 rgba(43,18,98,.04),0 18px 40px -30px rgba(43,18,98,.45);border:1px solid rgba(109,53,217,.12)}
 .eyebrow{font-size:.74rem;letter-spacing:.2em;font-weight:600}
@@ -421,7 +421,7 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 /* số Đường đời trong vòng quỹ đạo */
 .lp{padding:22px 20px;border:1px solid rgba(255,211,168,.3)}
 .lp-n{width:150px;height:150px;border-radius:0;background:none;box-shadow:none;flex:none;display:block}
-.orb{width:100%;height:100%;display:block;overflow:visible}.orb-n{font-family:'Playfair Display',serif;font-size:84px;font-weight:700}
+.orb{width:100%;height:100%;display:block;overflow:visible}.orb-n{font-family:'Lexend','Be Vietnam Pro',sans-serif;font-size:84px;font-weight:700}
 .lp-t h4{font-size:1.6rem}
 @media(max-width:420px){.lp-n{width:170px;height:170px;margin:0 auto}}
 /* nạp âm: tấm áp phích có hình hành */
@@ -463,21 +463,72 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 .scene{margin-top:12px;border-radius:20px;background:#fff;border:1px solid rgba(109,53,217,.14);border-top:3px solid var(--c);padding:14px 16px}
 .sc-h{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}
 .sc-h .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.4px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--c);flex:none}
-.sc-h b{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--c)}.sc-h small{display:block;font-size:.85rem;color:var(--muted);font-weight:500;font-family:'Be Vietnam Pro',sans-serif}
+.sc-h b{font-family:'Lexend','Be Vietnam Pro',sans-serif;font-size:1.15rem;color:var(--c)}.sc-h small{display:block;font-size:.85rem;color:var(--muted);font-weight:500;font-family:'Be Vietnam Pro',sans-serif}
 .bub{position:relative;border-radius:18px 18px 18px 4px;padding:12px 14px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);line-height:1.65}
 .sc-y{display:flex;gap:10px;align-items:flex-start;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed rgba(109,53,217,.2);font-size:.96rem;line-height:1.6}.sc-y .gi{color:var(--c);margin-top:.2em}
 .sc-y small{display:block;font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+
+/* chia khu: mỗi lần một khu */
+#ket-qua.zoned .res-sec{display:none}
+#ket-qua.zoned .res-sec.zon-on{display:block}
+#r-tabs a{transition:.15s}
+#r-tabs a.on{background:linear-gradient(135deg,#2A1260,#4B1F8F);color:#FFE3C2;box-shadow:0 6px 18px rgba(75,31,143,.35)}
+.subnav{display:flex;gap:.45rem;overflow-x:auto;scrollbar-width:none;position:sticky;top:122px;z-index:9;padding:.5rem 2px .6rem;margin:0 0 .6rem;background:linear-gradient(var(--bg) 72%,transparent)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;border:1.5px solid rgba(109,53,217,.28);background:#fff;color:var(--primary);font:700 .92rem 'Be Vietnam Pro',sans-serif;padding:.45rem .95rem;border-radius:999px;cursor:pointer}
+.subnav button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.sz{display:none}.sz.on{display:block}
+.sz-h{display:flex;align-items:baseline;gap:.7rem;margin:.2rem 0 .1rem;padding-bottom:.5rem;border-bottom:1px solid rgba(109,53,217,.15)}
+.sz-h span{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sz-h b{font-family:'Lexend','Be Vietnam Pro',sans-serif;font-size:1.35rem;color:var(--primary)}
+.nx{display:block;width:100%;margin:22px 0 4px;border:1.5px solid rgba(109,53,217,.3);border-radius:16px;background:#fff;color:var(--primary);font:700 1rem 'Be Vietnam Pro',sans-serif;padding:.95rem 1rem;cursor:pointer;text-align:center}
+@media print{#ket-qua.zoned .res-sec{display:block!important}.sz{display:block!important}.subnav,.nx{display:none}}
+
+/* đầu trang v5: dải hệ sinh thái tinh gọn, tiêu đề mới, sao lấp lánh, vòng hoàng đạo xoay chậm, chữ hiện dần */
+.eco-bar .wrap{justify-content:space-between;flex-wrap:nowrap;padding-top:.5rem;padding-bottom:.5rem}.eco-mark{white-space:nowrap}
+.eco-mark{font-size:.72rem;letter-spacing:.28em;color:rgba(255,227,194,.8);text-decoration:none;background:none!important;border:0!important;padding:0!important;font-weight:500}
+.eco-mark b{color:var(--gold);font-weight:700;letter-spacing:.3em}
+.eco-links{display:flex;align-items:center;gap:.7rem}
+.eco-links a{background:none!important;border:0!important;padding:0!important;color:rgba(234,223,251,.75);font-size:.78rem;letter-spacing:.06em;font-weight:500}
+.eco-links a.on{color:var(--gold);font-weight:700}
+.eco-links i{width:3px;height:3px;border-radius:50%;background:rgba(255,211,168,.55)}
+@media(max-width:600px){.eco-links a:not(.on){display:none}.eco-links i{display:none}.eco-bar .wrap{padding-top:.42rem;padding-bottom:.42rem}}
+.hero h1{font-family:'Lexend','Be Vietnam Pro',sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.12;font-size:clamp(2rem,4.6vw,3.3rem)}
+.hero h1 em{background:linear-gradient(100deg,#FFD3A8 0%,#FF8FC7 40%,#B79CFF 70%,#FFD3A8 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 7s linear infinite}
+@keyframes shim{to{background-position:-220% 0}}
+.hero h1 em .rv{background:linear-gradient(100deg,#FFD3A8,#FF8FC7 55%,#B79CFF);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .eyebrow{letter-spacing:.24em;font-weight:600;font-size:.72rem;padding:.5rem 1rem}
+.hero p.lead{font-size:1.1rem;line-height:1.7;color:#D9CCF0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;list-style:none;margin:1.4rem 0 0;padding:1.1rem 0 0;border-top:1px solid rgba(255,211,168,.22)}
+.hero-tags li{font-size:.84rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,227,194,.85);font-weight:500;display:flex;align-items:center;gap:.55rem}
+.hero-tags li::before{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold)}
+.zring{position:absolute;width:min(560px,92vw);right:-120px;top:50%;margin-top:-280px;opacity:.5;z-index:-1;animation:spin 140s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:900px){.zring{right:50%;margin-right:-46vw;top:14%;margin-top:0;opacity:.32}}
+.stars{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.stars i{position:absolute;inset:0;background-repeat:repeat;animation:tw 4.5s ease-in-out infinite}
+.stars i:nth-child(1){background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 38% 64%,#FFE3C2,transparent),radial-gradient(1.6px 1.6px at 71% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 72%,#FFE3C2,transparent),radial-gradient(1px 1px at 55% 40%,#fff,transparent);background-size:340px 300px}
+.stars i:nth-child(2){background-image:radial-gradient(1.2px 1.2px at 24% 80%,#fff,transparent),radial-gradient(1.6px 1.6px at 62% 86%,#FFD3A8,transparent),radial-gradient(1px 1px at 82% 34%,#fff,transparent),radial-gradient(1.3px 1.3px at 6% 52%,#FFE3C2,transparent);background-size:260px 340px;animation-delay:1.6s;animation-duration:6s}
+.stars i:nth-child(3){background-image:radial-gradient(2px 2px at 46% 12%,#fff,transparent),radial-gradient(1.8px 1.8px at 93% 46%,#FFD3A8,transparent),radial-gradient(1.5px 1.5px at 18% 38%,#fff,transparent);background-size:420px 380px;animation-delay:3s;animation-duration:5s}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.rv{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(5px);animation:rvIn .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*70ms + .15s)}
+@keyframes rvIn{to{opacity:1;transform:none;filter:none}}
+.hero .eyebrow,.hero p.lead,.hero-tags{opacity:0;animation:fadeUp .9s ease forwards}
+.hero .eyebrow{animation-delay:.05s}.hero p.lead{animation-delay:.95s}.hero-tags{animation-delay:1.2s}
+.hero .form-card{animation:fadeUp 1s .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.stars i,.zring,.hero h1 em{animation:none}.rv,.hero .eyebrow,.hero p.lead,.hero-tags,.hero .form-card{animation:none;opacity:1;transform:none;filter:none}}
+/* phông tiêu đề thống nhất */
+h1,h2,h3,h4,.logo span,.btn,.nx,.subnav button,.sz-h b,.sc-h b{font-family:'Lexend','Be Vietnam Pro',sans-serif}
+.sz-h b{font-size:1.25rem;font-weight:600}.sc-h b{font-weight:600;font-size:1.05rem}
 </style>
 </head>
 <body>
 
 <div class="eco-bar">
   <div class="wrap">
-    <span>✦ Hiểu Mệnh là một phần của <b>Hệ Sinh Thái HIỂU</b>: sống khoẻ, rõ mình, có dòng tiền thật</span>
-    <span class="chips">
-      <a href="../he-sinh-thai-hieu/">HIỂU MẠNH</a><a href="../he-sinh-thai-hieu/">HIỂU HẠNH</a><a href="../he-sinh-thai-hieu/">HIỂU KÊNH</a>
-      <a class="all" href="../he-sinh-thai-hieu/">Xem hệ sinh thái →</a>
-    </span>
+    <a class="eco-mark" href="../he-sinh-thai-hieu/">HỆ SINH THÁI <b>HIỂU</b></a>
+    <span class="eco-links"><a href="../he-sinh-thai-hieu/">Hiểu Mạnh</a><i></i><a href="../he-sinh-thai-hieu/">Hiểu Hạnh</a><i></i><a href="../he-sinh-thai-hieu/">Hiểu Kênh</a><i></i><a class="on" href="#">Hiểu Mệnh</a></span>
   </div>
 </div>
 <header class="top">
@@ -498,15 +549,14 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 
 <main>
 <section class="hero" id="tra-cuu">
+  <div class="stars" aria-hidden="true"><i></i><i></i><i></i></div>
+  <svg class="zring" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="#FFD3A8" stroke-width="1"><circle cx="200" cy="200" r="190" opacity=".5"/><circle cx="200" cy="200" r="150" opacity=".35" stroke-dasharray="2 7"/><circle cx="200" cy="200" r="104" opacity=".3"/></g><g stroke="#FFD3A8" stroke-width="1.4" opacity=".6"><line x1="200" y1="14" x2="200" y2="40" transform="rotate(0 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(30 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(60 200 200)"/><line x1="200" y1="14" x2="200" y2="40" transform="rotate(90 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(120 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(150 200 200)"/><line x1="200" y1="14" x2="200" y2="40" transform="rotate(180 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(210 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(240 200 200)"/><line x1="200" y1="14" x2="200" y2="40" transform="rotate(270 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(300 200 200)"/><line x1="200" y1="14" x2="200" y2="30" transform="rotate(330 200 200)"/></g></svg>
   <div class="wrap hero-grid">
     <div>
-      <span class="eyebrow">Miễn phí · Kết quả hiện ngay</span>
-      <h1>Hiểu mệnh mình để <em>sống rõ ràng</em> hơn</h1>
-      <p class="lead">Nhập họ tên và ngày sinh, bạn nhận một bản luận giải kể bằng chuyện đời thường: công việc, tiền bạc, tình cảm, gia đình, sức khỏe, và việc nên làm ngay tuần này.</p>
-      <div class="pills">
-        <span class="pill">✦ Thần số học</span><span class="pill">☯ Tử vi – Can Chi</span>
-        <span class="pill">☾ Cung hoàng đạo</span><span class="pill">◈ Màu, số, hướng hợp mệnh</span>
-      </div>
+      <span class="eyebrow">Bản đồ mệnh cá nhân</span>
+      <h1>Bạn sinh ra đã mang theo <em>một tấm bản đồ</em>. Hãy mở ra đọc.</h1>
+      <p class="lead">Thần số học, Tử vi Can Chi và Cung hoàng đạo trong một lần tra. Kể bằng chuyện đời thường, để bạn biết mình nên làm gì tuần này.</p>
+      <ul class="hero-tags"><li>Thần số học</li><li>Tử vi Can Chi</li><li>Cung hoàng đạo</li><li>Màu, số, hướng hợp mệnh</li></ul>
     </div>
     <form class="card form-card" id="lookup" novalidate>
       <h3>Khám phá bản đồ năng lượng của bạn</h3>
@@ -660,5 +710,6 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 <script src="ket-qua.js"></script>
 <script src="app.js"></script>
 <script>window.HMV.deemojiDom(document.body)</script>
+<script>(function(){var h=document.querySelector('.hero h1');if(!h)return;var n=0;function w(node){[].slice.call(node.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}var s=document.createElement('span');s.className='rv';s.style.setProperty('--i',n++);s.textContent=t;f.appendChild(s)});c.replaceWith(f)}else if(c.nodeType===1)w(c)})}w(h)})()</script>
 </body>
 </html>

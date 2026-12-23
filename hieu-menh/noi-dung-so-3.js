@@ -10,7 +10,7 @@
     'Chữ Y là nguyên âm hay phụ âm: Decoz xét theo vai trò trong từ, nhiều trang quy ước cố định nên cùng một tên có thể ra Linh hồn và Nhân cách khác nhau.',
     'Tên khai sinh hay tên thường gọi: Decoz và McCants dùng họ tên khai sinh đầy đủ; Phillips chỉ dùng tên hằng ngày. Hiểu Mệnh dùng họ tên khai sinh.',
     'Tên tiếng Việt: đa số trang bỏ dấu thanh và dấu mũ (Ă, Â thành A; Ê thành E; Ô, Ơ thành O; Ư thành U), chữ Đ tính như D.',
-    'Chỉ số Thái độ chủ yếu do Decoz và McCants phát triển, ít nguồn hơn bộ ba tính từ tên (Sứ mệnh, Linh hồn, Nhân cách).',
+    'Chỉ số Thái độ chủ yếu do Decoz và McCants phát triển, Linh hồn, Nhân cách).',
     'Số 11 và 22 ở chỉ số Ngày sinh: một số công cụ cổ điển rút về 2 và 4, Decoz đọc như tài năng bẩm sinh mạnh nhưng không trọn năng lượng Master như Đường đời.'
   ];
 })();

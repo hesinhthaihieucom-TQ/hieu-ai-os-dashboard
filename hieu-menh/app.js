@@ -86,13 +86,90 @@
     $('sec-ke-hoach').innerHTML = window.HMK.secKeHoach(R);
     window.HMV.deemojiDom($('ket-qua'));
     foldLong();
+    zonify();
   }
+
+
+  /* ---------- CHIA KHU: mỗi lần chỉ hiện một khu, khu lớn chia tiếp thành các khu nhỏ ---------- */
+  var ZON = null, SUBS = {};
+  /* nhận ra khu của từng khối theo chữ đầu khối (số khối thay đổi theo ngày sinh nên không dùng số thứ tự) */
+  var SPLIT = {
+    'sec-than-so': [['Tổng quan', /^$/], ['Đời thường', /ngoài đời thật|thấy đúng mấy câu|Việc nên làm trong 30 ngày/i], ['6 con số', /6 CON SỐ|Sáu con số|đánh nhau|Biểu đồ ngày sinh|cần bồi đắp/i], ['Năm và tháng', /NĂM CÁ NHÂN/i], ['Đỉnh cao', /mốc đổi giai đoạn|giai đoạn đỉnh cao/i]],
+    'sec-tu-vi': [['Bản mệnh', /BẢN MỆNH NẠP ÂM|trong đời thường/i], ['Con giáp', /^\s*TUỔI /i], ['Tứ trụ', /Tứ trụ/i], ['Nhà cửa, cung phi', /CUNG PHI|hướng nghĩa|không gian trong nhà|khác nhóm/i]]
+  };
+  function classify(kids, rules) {
+    var out = rules.map(function (r) { return [r[0], []]; }), cur = 0;
+    kids.forEach(function (k, i) {
+      var t = (k.textContent || '').slice(0, 90), hit = -1;
+      rules.forEach(function (r, n) { if (hit < 0 && n > 0 && r[1].test(t)) hit = n; });
+      if (hit < 0 && i < 2 && rules[0][1].source === '^$') hit = 0;
+      if (hit >= 0) cur = hit;
+      out[cur][1].push(k);
+    });
+    return out.filter(function (g) { return g[1].length; });
+  }
+  function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function showZone(id, sub, keepScroll) {
+    var nav = $('r-tabs');
+    document.querySelectorAll('#ket-qua .res-sec').forEach(function (s) { s.classList.toggle('zon-on', s.id === id); });
+    nav.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+    var on = nav.querySelector('a.on'); if (on) nav.scrollLeft = on.offsetLeft - 40;
+    ZON = id;
+    var sec = $(id), subs = sec.querySelectorAll(':scope > .sz'), idx = Math.min(sub || 0, subs.length - 1);
+    subs.forEach(function (s, i) { s.classList.toggle('on', i === idx); });
+    sec.querySelectorAll(':scope > .subnav button').forEach(function (b, i) { b.classList.toggle('on', i === idx); });
+    SUBS[id] = idx;
+    if (!keepScroll) { var top = nav.getBoundingClientRect().top + window.scrollY - 6; window.scrollTo({ top: top, behavior: 'instant' in window ? 'instant' : 'auto' }); }
+  }
+  function nextTarget(id, idx, total, names) {
+    var ids = [].map.call(document.querySelectorAll('#r-tabs a'), function (a) { return a.getAttribute('href').slice(1); });
+    if (idx + 1 < total) return { id: id, sub: idx + 1, label: names[idx + 1] };
+    var at = ids.indexOf(id); if (at < 0 || at + 1 >= ids.length) return null;
+    return { id: ids[at + 1], sub: 0, label: document.querySelector('#r-tabs a[href="#' + ids[at + 1] + '"]').textContent };
+  }
+  function zonify() {
+    var nav = $('r-tabs');
+    var di = $('sec-doi-ban'), first = nav.querySelector('a[href="#sec-doi-ban"]');
+    if (di.innerHTML.trim() && !first) { var a = mk('a', '', 'Đời bạn'); a.href = '#sec-doi-ban'; nav.insertBefore(a, nav.firstChild); }
+    if (!di.innerHTML.trim() && first) first.remove();
+    document.querySelectorAll('#ket-qua .res-sec').forEach(function (sec) {
+      sec.querySelectorAll(':scope > .subnav, :scope > .sz').forEach(function (n) { if (n.classList.contains('sz')) { while (n.firstChild) sec.insertBefore(n.firstChild, n); } n.remove(); });
+      var kids = [].slice.call(sec.children), groups = null, sp = SPLIT[sec.id];
+      if (sp && kids.length > 3) { groups = classify(kids.slice(1), sp); if (groups.length < 2) groups = null; }
+      if (sec.id === 'sec-nam-nay' && kids.length > 3) {
+        var m1 = kids.findIndex(function (k) { return /Năm tới sắp đến/.test(k.textContent) && k.tagName === 'H4'; }), m2 = kids.findIndex(function (k) { return k.tagName === 'P' && k.classList.contains('note'); });
+        if (m1 > 1 && m2 > m1) groups = [['Năm nay', kids.slice(1, m1)], ['Năm tới', kids.slice(m1, m2)], ['Lưu ý và cách tính', kids.slice(m2)]];
+      }
+      if (!groups) return;
+      var bar = mk('div', 'subnav'); bar.setAttribute('role', 'tablist');
+      groups.forEach(function (g, i) {
+        var b = mk('button', '', esc2(g[0])); b.type = 'button'; b.setAttribute('role', 'tab');
+        b.onclick = function () { showZone(sec.id, i); };
+        bar.appendChild(b);
+        var box = mk('div', 'sz'); box.appendChild(mk('div', 'sz-h', '<span>Khu ' + (i + 1) + '/' + groups.length + '</span><b>' + esc2(g[0]) + '</b>'));
+        sec.appendChild(box); g[1].forEach(function (k) { box.appendChild(k); });
+        var nt = nextTarget(sec.id, i, groups.length, groups.map(function (x) { return x[0]; }));
+        if (nt) { var nb = mk('button', 'nx', 'Tiếp: ' + esc2(nt.label) + ' →'); nb.type = 'button'; nb.onclick = function () { showZone(nt.id, nt.sub); }; box.appendChild(nb); }
+      });
+      sec.insertBefore(bar, sec.children[1] || null);
+    });
+    [].forEach.call($('ket-qua').querySelectorAll('.res-sec:not(:has(.sz))'), function (sec) {
+      if (sec.querySelector(':scope > .nx')) return;
+      var nt = nextTarget(sec.id, 0, 1, []); if (!nt) return;
+      var nb = mk('button', 'nx', 'Tiếp: ' + esc2(nt.label) + ' →'); nb.type = 'button'; nb.onclick = function () { showZone(nt.id, nt.sub); }; sec.appendChild(nb);
+    });
+    $('ket-qua').classList.add('zoned');
+    var want = ZON && $(ZON) && $(ZON).innerHTML.trim() ? ZON : (nav.querySelector('a') || {}).hash && nav.querySelector('a').getAttribute('href').slice(1);
+    showZone(want || 'sec-than-so', 0, true);
+  }
+  function esc2(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  $('r-tabs').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; e.preventDefault(); showZone(a.getAttribute('href').slice(1), 0); });
 
   /* Đoạn dài thu gọn (Đọc thêm) — chỉ áp cho đoạn trong thẻ, ngoài mục đã gập */
   function foldLong() {
     document.querySelectorAll('#ket-qua .card > p, #ket-qua .num-card > p, #ket-qua .num-card.big > div > p').forEach(function (p) {
       if (p.closest('details') || p.classList.contains('note') || p.dataset.fold || p.closest('.message')) return;
-      if (p.textContent.length < 230) return;
+      if (p.textContent.length < 380) return;
       p.dataset.fold = 1; p.classList.add('gon');
       var b = document.createElement('button'); b.type = 'button'; b.className = 'gon-btn'; b.textContent = 'Đọc thêm ▾';
       b.onclick = function () { var o = p.classList.toggle('gon'); b.textContent = o ? 'Đọc thêm ▾' : 'Thu gọn ▴'; };
@@ -102,7 +179,6 @@
 
   /* ---------- Kiến thức + FAQ ---------- */
   $('trio').innerHTML = C.TIEP_THEO.map(function (t, i) { return '<div class="card"><div class="icon">' + ['✦', '☯', '☾'][i] + '</div><h3>' + esc(t[0]) + '</h3><p class="muted">' + esc(t[1]) + '</p></div>'; }).join('');
-  C.FAQ.push(['Vì sao mình đọc thấy "rất đúng"?', 'Phần lớn do hiệu ứng Barnum (Forer, 1948): những mô tả đủ rộng thì ai cũng thấy đúng với mình. Chưa có bằng chứng thực nghiệm cho thấy thần số học dự đoán được tính cách hay tương lai. Giá trị thật của nó là một tấm gương tự vấn để gọi tên thói quen và điểm mù. Hãy lấy điều đúng với bạn, bỏ điều không đúng.']);
   $('faq').innerHTML = C.FAQ.map(function (f) { return '<details class="faq"><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('');
 
   /* ---------- Chia sẻ, sao chép, ảnh ---------- */

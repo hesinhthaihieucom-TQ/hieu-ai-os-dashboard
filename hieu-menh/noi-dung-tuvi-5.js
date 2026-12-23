@@ -31,6 +31,6 @@
     'Giờ Tý (23h–1h): đa số công cụ tính 23h–24h sang ngày hôm sau, một số phái tách Tý sớm và Tý muộn. Sinh khung 23h00–23h59 thì nên lập cả hai lá số rồi đối chiếu với đời thực.',
     'Tứ trụ lấy Nhật chủ (Thiên Can của ngày sinh) làm gốc, khác với nạp âm tính theo năm sinh. Đừng trộn hai phép.',
     'Mạnh yếu không đồng nghĩa tốt xấu. Lá số dễ thở khi các hành lưu thông và cân bằng. Không được chỉ lo điều hậu (nóng, lạnh, khô, ẩm) mà bỏ quên mạnh yếu toàn cục.',
-    'Chân dung 10 nhật chủ chỉ là nét gốc, khi xem thật phải xét đủ tám chữ. Những câu phán cứng kiểu "chữ Giáp đổi vợ chồng nhiều lần" hay "nữ Canh Kim cô độc" là chiết tự dân gian, ít nguồn, không thuộc phép Tử Bình, bạn không cần bận tâm.'
+    'Chân dung 10 nhật chủ chỉ là nét gốc, khi xem thật phải xét đủ tám chữ. Những câu phán cứng kiểu "chữ Giáp đổi vợ chồng nhiều lần" hay "nữ Canh Kim cô độc" là chiết tự dân gian, không thuộc phép Tử Bình, bạn không cần bận tâm.'
   ];
 })();

@@ -1,11 +1,11 @@
-/* Hiểu Mệnh — 12 cung hoàng đạo chi tiết từ Gemini Deep Research (12/2026). Chiêm tinh là ngôn ngữ biểu tượng, không phải khoa học. */
+/* Hiểu Mệnh — 12 cung hoàng đạo chi tiết từ Gemini Deep Research (12/2026). */
 (function () {
   var H = window.HM;
   H.HOANG_DAO_CT = {
  "Bạch Dương": {
   "tinh": "Bạch Dương là cung mở đầu vòng hoàng đạo, năng động, thẳng thắn, dũng cảm, thích tiên phong và sống cho hiện tại hơn là quá khứ. Điểm mạnh là nguồn năng lượng bùng nổ và tinh thần không ngại va chạm.",
   "congso": "Làm nhân viên, Bạch Dương hợp việc độc lập, cần sự táo bạo, khởi nghiệp hoặc làm tự do; làm rất nhanh khi có thử thách mới nhưng dễ chán việc lặp đi lặp lại. Làm sếp, họ coi công việc như \"chiến trường\", thiếu kiên nhẫn, muốn thấy kết quả ngay, thẳng thắn đến mức đôi khi hơi phũ, và hay ôm việc làm thay cả đội; một bảng xếp hạng đại chúng thậm chí xếp sếp Bạch Dương thứ 2 về độ \"khó chịu\". Bù lại, một khi tin bạn là người của mình, họ sẽ bảo vệ và đấu tranh để bạn được thăng tiến.",
-  "tien": "Xu hướng chung là mạnh tay chi tiêu hơn tiết kiệm. Các nguồn phổ thông đều cảnh báo Bạch Dương dễ chốt đơn bốc đồng khi thấy cơ hội hoặc ham muốn tức thời; một khảo sát đại chúng đăng trên HerMoney thậm chí ghi nhận 72% người Bạch Dương tự nhận sống \"tháng nào hết tháng đó\" (số liệu khảo sát vui, không đại diện khoa học).",
+  "tien": "Xu hướng chung là mạnh tay chi tiêu hơn tiết kiệm. Các nguồn phổ thông đều cảnh báo Bạch Dương dễ chốt đơn bốc đồng khi thấy cơ hội hoặc ham muốn tức thời; một khảo sát đại chúng đăng trên HerMoney thậm chí ghi nhận 72% người Bạch Dương tự nhận sống \"tháng nào hết tháng đó\".",
   "tinhyeu": "Nhiệt tình, thích chủ động chinh phục, ghét vòng vo và dễ giận nhanh nhưng cũng mau nguôi. Trong hôn nhân, một khảo sát đời sống được El Cronista dẫn lại cho thấy 17% Bạch Dương xem tiền bạc là vấn đề chính trong mối quan hệ.",
   "nuoicon": "Là bố mẹ đầy nhiệt huyết, lạc quan, bảo vệ con quyết liệt và dạy con tính độc lập, không ngại cạnh tranh. Điểm cần tiết chế là tính nóng vội, dễ muốn làm \"người cầm lái\" trong mọi tình huống thay vì để con tự thử sai.",
   "giadinh": "Nếu ở vai trò mẹ chồng/mẹ vợ Bạch Dương, trang chiêm tinh Astroyogi ví bà như \"cơn gió lốc\" giàu năng lượng và thích điều phối mọi thứ; để hòa hợp, dâu/rể nên giữ thái độ tự tin, thẳng thắn và đặt ranh giới từ đầu — bà sẽ nể sự dứt khoát đó.",
@@ -256,11 +256,10 @@
  }
 };
   H.HOANG_DAO_LUU_Y = [
-    'Chiêm tinh không phải khoa học. Thí nghiệm mù đôi của Shawn Carlson (1985, tạp chí Nature) cho thấy các nhà chiêm tinh ghép bản đồ sao với hồ sơ tâm lý đúng 34%, ngang với đoán mò. Cảm giác "đúng quá" phần lớn đến từ hiệu ứng Barnum: ta dễ thấy mô tả chung chung, tích cực là viết riêng cho mình.',
     'Hãy dùng ngày sinh dương lịch, không dùng ngày âm lịch. Sinh Rằm tháng Giêng năm 2000 là 19/2/2000 dương lịch, thuộc Song Ngư, không phải Ma Kết.',
     'Sinh giáp ranh hai cung (khoảng 20 đến 23 các tháng) không phải là "cung lai". Mặt Trời tại một thời điểm chỉ ở đúng một cung. Sao Thủy và sao Kim đi sát Mặt Trời nên hay sang cung bên cạnh, đó là lý do bạn thấy mình có nét của cung hàng xóm. Muốn chắc, tra bản đồ sao đúng giờ sinh, múi giờ UTC+7.',
     'Cung hoàng đạo không đổi vì tin đồn "NASA thêm cung thứ 13". Cung phương Tây chia theo bốn mùa từ ngày Xuân phân, không chia theo chòm sao trên trời.',
     'Cung Mặt Trời chỉ là một mảnh của bản đồ sao. Muốn đầy đủ cần thêm cung Mặt Trăng (cảm xúc bên trong) và cung Mọc (ấn tượng đầu tiên), tính từ giờ và nơi sinh.',
-    'Phần sức khỏe theo "Zodiac Man" là niềm tin biểu tượng từ thời Trung Cổ, không phải chẩn đoán y khoa. Phần quan hệ nhà chồng, nhà vợ ít nguồn, hòa hợp thật phụ thuộc cách nói chuyện và ranh giới giữa hai bên.'
+    'Phần quan hệ nhà chồng, nhà vợ chỉ là xu hướng. Hòa hợp thật phụ thuộc cách nói chuyện và ranh giới giữa hai bên.'
   ];
 })();
