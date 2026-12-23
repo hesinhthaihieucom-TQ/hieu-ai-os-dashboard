@@ -291,6 +291,22 @@ body{ font-size:16px; line-height:1.65; }
 @keyframes nvBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
 .nv-wrapfl{ position:relative; }
 @media (prefers-reduced-motion:reduce){ .nv-rv{ opacity:1; transform:none; transition:none; } .nv-fl,.nv-marq div,.nv-top::after,.nv-stats div{ animation:none; } .nv-conf{ display:none; } }
+
+.nv-ic{ position:relative; display:flex; justify-content:center; margin-bottom:8px; animation:nvBob 3s ease-in-out infinite; }
+.nv-ic svg{ width:72px; height:72px; filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
+.nv-gifts{ grid-template-columns:1fr; }
+.nv-gift{ position:relative; background:var(--bg,#fff); border-color:#111827; box-shadow:4px 4px 0 var(--c,#EA580C); padding-right:84px; }
+.nv-gt{ color:var(--c,#9A3412); }
+.nv-gv{ color:var(--c,#EA580C); }
+.nv-gi{ position:absolute; right:12px; top:12px; width:64px; height:64px; animation:nvBob 3.6s ease-in-out infinite; }
+.nv-gi svg{ width:64px; height:64px; }
+.nv-gift em{ background:#fff; border:1.5px solid var(--c,#EA580C); color:#111827; }
+.nv-dk{ margin-top:14px; border:1.5px dashed #FDBA74; border-radius:14px; background:#FFF7ED; padding:0 14px; }
+.nv-dk summary{ cursor:pointer; list-style:none; padding:11px 0; font-size:15px; font-weight:800; color:#9A3412; display:flex; justify-content:space-between; }
+.nv-dk summary::after{ content:"+"; font-weight:900; }
+.nv-dk[open] summary::after{ content:"–"; }
+.nv-dk summary::-webkit-details-marker{ display:none; }
+.nv-dk p{ margin:0 0 12px; font-size:14.5px; line-height:1.5; color:#4B5563; }
 </style>
 <link rel="stylesheet" href="../kieu-moi.css?v=6">
 </head>
@@ -360,23 +376,25 @@ body{ font-size:16px; line-height:1.65; }
   <div class="lp-eyebrow-label" style="text-align:center;">Làm đều là có quà</div>
   <h2 class="lp-h2 lp-h2-center">Quà và<br><span class="gold">học bổng</span></h2>
   <div class="lp-h2-bar"></div>
-  <div class="nv-top nv-rv z" id="nvTop"><span class="nv-fl c" style="right:8px;top:8px;opacity:.9;">🏆</span><span class="nv-fl b" style="left:8px;bottom:60px;">✨</span>
-    <div class="nv-top-tag">GIẢI VÔ ĐỊCH · 2 SUẤT</div>
+  <div class="nv-top nv-rv z" id="nvTop"><span class="nv-fl b" style="left:10px;bottom:70px;">✨</span><span class="nv-fl b" style="right:14px;bottom:70px;">✨</span>
+    <div class="nv-ic"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M18 8h28v14a14 14 0 0 1-28 0z" fill="#FCD34D" stroke="#111827" stroke-width="3"/><path d="M18 12H8c0 10 4 16 12 17M46 12h10c0 10-4 16-12 17" fill="none" stroke="#111827" stroke-width="3"/><path d="M32 36v10M22 56h20M26 46h12v10H26z" fill="#F59E0B" stroke="#111827" stroke-width="3" stroke-linejoin="round"/></svg></div>
+    <div class="nv-top-tag">GIẢI VÔ ĐỊCH · 1 SUẤT</div>
     <div class="nv-top-val"><small>Tổng giá trị gần</small>3.000.000đ</div>
     <ul>
       <li><b>Tặng nguyên khoá Edit Video AI</b><span>trị giá 990.000đ</span></li>
       <li><b>Học bổng 2.000.000đ</b><span>trừ vào Huấn luyện 1:1</span></li>
       <li><b>Video của bạn được Quỳnh chia sẻ</b><span>lên trang hơn 154K người theo dõi</span></li>
     </ul>
-    <div class="nv-top-note">Dành cho 2 người có lượt xem tăng nhiều nhất</div>
+    <div class="nv-top-note">Dành cho người có lượt xem tăng nhiều nhất</div>
   </div>
   <div class="nv-gifts">
-    <div class="nv-gift nv-g2 nv-rv l"><div class="nv-gt">NGÔI SAO</div><div class="nv-gv">1.000.000đ</div><p>Học bổng + Quỳnh nhận xét kênh của bạn trước cả lớp + chia sẻ video lên trang</p><em>Top 3 follower mới</em></div>
-    <div class="nv-gift nv-g3 nv-rv r"><div class="nv-gt">TỔ HẠNG 1</div><div class="nv-gv">400.000đ</div><p>Học bổng cho mỗi thành viên của tổ, Tổ trưởng 600.000đ. Cả tổ được Quỳnh Zoom riêng 30 phút</p><em>Cả tổ cùng thắng</em></div>
-    <div class="nv-gift nv-g4 nv-rv l"><div class="nv-gt">CHUYÊN CẦN</div><div class="nv-gv">300.000đ</div><p>Học bổng + chứng nhận hoàn thành + được gọi tên trong Zoom cuối khoá cho ai làm đủ 30 ngày</p><em>Không cần top, chỉ cần đủ ngày</em></div>
+    <div class="nv-gift nv-rv l" style="--c:#64748B;--bg:#F1F5F9;"><div class="nv-gi"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M20 4l12 22 12-22" fill="#EA580C" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="42" r="16" fill="#E2E8F0" stroke="#111827" stroke-width="3"/><text x="32" y="48" text-anchor="middle" font-size="18" font-weight="900" fill="#111827" font-family="Be Vietnam Pro,sans-serif">2</text></svg></div><div class="nv-gt">Á QUÂN · 1 SUẤT</div><div class="nv-gv">1.500.000đ</div><p>Học bổng + video được Quỳnh chia sẻ lên trang</p><em>Lượt xem tăng nhiều thứ nhì</em></div>
+    <div class="nv-gift nv-rv r" style="--c:#7C3AED;--bg:#F5F3FF;"><div class="nv-gi"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 6l7.6 16 17.4 2.3-12.7 12.2 3.2 17.3L32 45.2 16.5 53.8l3.2-17.3L7 24.3 24.4 22z" fill="#FDE68A" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><path d="M52 6v8M48 10h8M10 46v6M7 49h6" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/></svg></div><div class="nv-gt">NGÔI SAO</div><div class="nv-gv">1.000.000đ</div><p>Học bổng + Quỳnh nhận xét kênh của bạn trước cả lớp</p><em>Nhiều follower mới nhất</em></div>
+    <div class="nv-gift nv-rv l" style="--c:#2563EB;--bg:#EFF6FF;"><div class="nv-gi"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="20" r="9" fill="#BFDBFE" stroke="#111827" stroke-width="3"/><circle cx="14" cy="28" r="7" fill="#DBEAFE" stroke="#111827" stroke-width="3"/><circle cx="50" cy="28" r="7" fill="#DBEAFE" stroke="#111827" stroke-width="3"/><path d="M16 56c0-12 7-18 16-18s16 6 16 18z" fill="#60A5FA" stroke="#111827" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="nv-gt">TỔ HẠNG 1</div><div class="nv-gv">400.000đ</div><p>Mỗi thành viên, Tổ trưởng 600.000đ. Cả tổ được Quỳnh Zoom riêng 30 phút</p><em>Cả tổ cùng thắng</em></div>
+    <div class="nv-gift nv-rv r" style="--c:#16A34A;--bg:#F0FDF4;"><div class="nv-gi"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><rect x="8" y="12" width="48" height="44" rx="8" fill="#DCFCE7" stroke="#111827" stroke-width="3"/><path d="M8 26h48M20 6v10M44 6v10" stroke="#111827" stroke-width="3" stroke-linecap="round"/><path d="M20 42l8 8 16-16" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="nv-gt">CHUYÊN CẦN</div><div class="nv-gv">300.000đ</div><p>Học bổng + chứng nhận + được gọi tên trong Zoom cuối khoá</p><em>Làm đủ 30 ngày là nhận</em></div>
   </div>
   <div class="nv-week nv-rv u"><b>Mỗi tuần còn có vinh danh</b><span>Sao Tuần · Chăm Chỉ Tuần · Tổ Dẫn Đầu Tuần: Quỳnh gọi tên ngay trong buổi Zoom.</span></div>
-  <div class="lp-need" style="margin-top:14px;">Giải Vô địch và Ngôi sao cần đạt mốc tối thiểu, công bố trước ngày bắt đầu. Học bổng trừ vào chương trình tiếp theo của Quỳnh, hạn 90 ngày, không đổi ra tiền mặt. Mỗi người nhận một giải.</div>
+  <details class="nv-dk"><summary>Điều kiện nhận giải</summary><p>Giải Vô địch, Á quân và Ngôi sao cần đạt mốc tối thiểu, công bố trước ngày bắt đầu. Học bổng trừ vào chương trình tiếp theo của Quỳnh, hạn 90 ngày, không đổi ra tiền mặt. Mỗi người nhận một giải.</p></details>
 </section>
 
 <section class="lp-section lp-teacher" id="ve-minh">
