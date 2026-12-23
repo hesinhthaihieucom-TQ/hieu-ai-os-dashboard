@@ -113,5 +113,5 @@
   /* khung có hình: tiêu đề nhỏ + hình + chú thích */
   function figure(title, svgHtml, cap) { return '<figure class="fig"><figcaption class="figt">' + esc(title) + '</figcaption>' + svgHtml + (cap ? '<p class="figc">' + esc(cap) + '</p>' : '') + '</figure>'; }
 
-  window.HMV = { hexagon: hexagon, wheel9: wheel9, lifeline: lifeline, months: months, elements: elements, compass: compass, tiles: tiles, figure: figure };
+  window.HMV = window.HMV || {}; ['hexagon', 'wheel9', 'lifeline', 'months', 'elements', 'compass', 'tiles', 'figure'].forEach(function (n) { window.HMV[n] = { hexagon: hexagon, wheel9: wheel9, lifeline: lifeline, months: months, elements: elements, compass: compass, tiles: tiles, figure: figure }[n]; });
 })();

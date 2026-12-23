@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#6D35D9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FBF8FF; --surface:#FFFFFF; --primary:#6D35D9; --primary2:#D2358A; --accent:#FFB38A;
@@ -374,6 +374,81 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 .sao-meta{margin:.4rem 0}
 .msg3{display:grid;gap:10px;margin-top:1rem}.msg3>div{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,211,168,.35)}.msg3 span{flex:none;font-size:1.4rem}.msg3 b{display:block;color:var(--gold);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}.msg3 p{margin:.1rem 0 0;color:#fff;font-size:1.02rem}
 .msg-badges{display:flex;gap:8px;flex-wrap:wrap;margin:.6rem 0}.msg-badges span{padding:.3rem .8rem;border-radius:999px;font-size:.9rem;font-weight:800;background:rgba(255,211,168,.18);color:var(--gold);border:1px solid rgba(255,211,168,.4)}
+/* ===== v4: bỏ sticker, biểu tượng vẽ nét mảnh, mỗi phần một kiểu thiết kế ===== */
+.gi{display:block;flex:none}.gi-w{display:inline-flex;vertical-align:-3px;margin-right:5px}.gi-w .gi{width:1.1em;height:1.1em}
+#ket-qua .ct,#ket-qua .sh h3,.lp-t h4,.na-hero h4,.zd h4,.co-h,.msg-h h3,#r-message h3{font-family:'Playfair Display','Be Vietnam Pro',serif;letter-spacing:.005em}
+#ket-qua .ct{font-weight:700}
+#ket-qua .card{border-radius:22px;box-shadow:0 1px 0 rgba(43,18,98,.04),0 18px 40px -30px rgba(43,18,98,.45);border:1px solid rgba(109,53,217,.12)}
+.eyebrow{font-size:.74rem;letter-spacing:.2em;font-weight:600}
+/* tiêu đề từng mục: vòng tròn tối, nét vàng */
+.sh{margin:14px 0 6px;padding-top:10px;border-top:1px solid rgba(109,53,217,.14)}
+.sh-ic{width:50px;height:50px;border-radius:50%;background:linear-gradient(150deg,#1B0E42,#3A1668);color:#FFD3A8;box-shadow:0 0 0 1px rgba(255,211,168,.45),0 10px 24px -12px #2B1262}
+.sh-ic .gi{width:24px;height:24px}
+.sh h3{font-size:1.6rem}
+/* biểu tượng trong thẻ: vòng nét mảnh, không tô nền */
+.tile .ic{width:44px;height:44px;border-radius:50%;background:none!important;box-shadow:none!important;border:1.4px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c)}
+.tile{border-left:1px solid color-mix(in srgb,var(--primary) 14%,transparent);border-radius:18px;box-shadow:none;background:#fff}
+.tile b{font-weight:700;font-size:1.04rem}
+.tile .chev{width:9px;height:9px;border-right:2px solid var(--c);border-bottom:2px solid var(--c);transform:rotate(45deg);margin:0 4px;font-size:0}
+.tile[open] .chev{transform:rotate(-135deg)}
+.tile .tbody{border-top:1px solid color-mix(in srgb,var(--c) 18%,transparent)}
+/* kiểu danh sách phẳng, kẻ chân */
+.tiles.rows{gap:0}
+.tiles.rows .tile{border:0;border-bottom:1px solid rgba(109,53,217,.14);border-radius:0;background:transparent}
+.tiles.rows .tile:last-child{border-bottom:0}
+.tiles.rows .tile .ic{width:34px;height:34px;border:0;background:color-mix(in srgb,var(--c) 10%,transparent)!important}
+.tiles.rows .tile summary{padding:14px 2px}.tiles.rows .tile .tbody{padding:2px 2px 14px 48px}
+@media(max-width:480px){.tiles.rows .tile .tbody{padding-left:2px}}
+/* kiểu lưới 2 cột, mở ra thì dàn ngang */
+.tiles.mini{grid-template-columns:1fr 1fr;gap:10px}
+.tiles.mini .tile{border-top:3px solid var(--c);border-left:1px solid rgba(109,53,217,.14)}
+.tiles.mini .tile summary{flex-direction:column;gap:8px;padding:14px 14px 12px;position:relative}
+.tiles.mini .tile .chev{position:absolute;right:12px;top:18px}
+.tiles.mini .tile .tx em{font-size:.95rem;line-height:1.5}
+.tiles.mini .tile[open]{grid-column:1/-1}
+.tiles.mini .tile .tbody{padding:2px 14px 14px}
+/* tab: chỉ hiện một mảng một lúc */
+.tbx{margin-top:.4rem}
+.tab-bar{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid rgba(109,53,217,.16)}.tab-bar::-webkit-scrollbar{display:none}
+.tab-btn{flex:1 1 0;min-width:56px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 8px 11px;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:#8a7fa3;font:600 .86rem/1.2 'Be Vietnam Pro',sans-serif;cursor:pointer;transition:.18s}
+.tab-btn.on{color:var(--c);border-bottom-color:var(--c)}
+.tab-pn{display:none;padding-top:14px}.tab-pn.on{display:block;animation:tabIn .3s ease}
+@keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* gom bớt ý */
+.mr{margin:.2rem 0 .4rem}.mr summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:.3rem .2rem;font-weight:700;font-size:.92rem;color:var(--primary2)}
+.mr summary::-webkit-details-marker{display:none}.mr summary:after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.mr[open] summary:after{transform:rotate(-135deg);margin-top:3px}
+/* số Đường đời trong vòng quỹ đạo */
+.lp{padding:22px 20px;border:1px solid rgba(255,211,168,.3)}
+.lp-n{width:150px;height:150px;border-radius:0;background:none;box-shadow:none;flex:none;display:block}
+.orb{width:100%;height:100%;display:block;overflow:visible}.orb-n{font-family:'Playfair Display',serif;font-size:84px;font-weight:700}
+.lp-t h4{font-size:1.6rem}
+@media(max-width:420px){.lp-n{width:170px;height:170px;margin:0 auto}}
+/* nạp âm: tấm áp phích có hình hành */
+.na-hero{padding:22px 150px 22px 20px;border:1px solid rgba(255,255,255,.25);min-height:170px}
+.na-hero:after{display:none}
+.na-art{position:absolute;right:6px;top:50%;transform:translateY(-50%);color:#fff;opacity:.9;line-height:0}
+.na-hero h4{font-size:1.75rem}
+@media(max-width:480px){.na-hero{padding-right:20px}.na-art{opacity:.22;right:-14px}.na-art svg{width:170px;height:170px}}
+.hh-h{display:flex;align-items:center;gap:12px;margin-bottom:.4rem}.hh-h .ct{margin:0}.elart{flex:none}
+/* tám hướng: lưới ô gọn */
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:.4rem 0}
+.dir{padding:10px 12px;border-radius:14px;border:1px solid rgba(109,53,217,.14);background:#fff;position:relative}
+.dir:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:3px;background:#2E8F57}.dir.bad:before{background:#D2574A}
+.dir b{display:block;font-size:1rem;padding-left:6px;color:var(--text)}.dir span{display:block;font-size:.9rem;line-height:1.5;color:var(--muted);padding-left:6px;margin-top:2px}
+@media(max-width:380px){.dirs{grid-template-columns:1fr}}
+/* khung tối: viền vàng mảnh, tiêu đề serif */
+.callout{border:1px solid rgba(255,211,168,.35);box-shadow:inset 0 0 0 4px rgba(255,211,168,.04)}
+.co-h{font-weight:700;font-size:1.08rem}.co-h span{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,211,168,.5);color:var(--gold)}
+.zd-s{background:none;color:var(--gold);border:1px solid rgba(255,211,168,.55);border-radius:50%;width:88px;height:88px;font-family:'Be Vietnam Pro',sans-serif;font-size:2.6rem;box-shadow:0 0 0 6px rgba(255,211,168,.08)}
+/* khung tốt/xấu và checklist dùng nét vẽ */
+.gb-h span{width:26px;height:26px}.gb li i{width:18px;height:18px;margin-top:.22em;display:grid;place-items:center}
+.ck .box{border-radius:50%}.ck .box .gi{opacity:0;width:14px;height:14px}.ck.done .box .gi{opacity:1}
+.msg3 span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,211,168,.5);color:var(--gold)}
+.msg-badges span .gi-w{vertical-align:-3px}
+.cg-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.4px solid #D2358A;color:#D2358A;flex:none}
+.gi-w{width:auto!important;height:auto!important;border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;color:inherit}.msg3 .gi-w,.co-h .gi-w,.sh .gi-w{margin:0}
+#r-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:.5rem 2px}#r-tabs::-webkit-scrollbar{display:none}#r-tabs a{flex:none;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -541,9 +616,11 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 <script src="noi-dung-tuvi-2.js"></script>
 <script src="noi-dung-tuvi-3.js"></script>
 <script src="noi-dung-tuvi-4.js"></script>
+<script src="icons.js"></script>
 <script src="hinh.js"></script>
 <script src="hinh2.js"></script>
 <script src="ket-qua.js"></script>
 <script src="app.js"></script>
+<script>window.HMV.deemojiDom(document.body)</script>
 </body>
 </html>

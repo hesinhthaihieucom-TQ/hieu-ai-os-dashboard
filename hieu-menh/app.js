@@ -78,6 +78,7 @@
     $('sec-nang-luong').innerHTML = window.HMK.secNangLuong(R);
     $('sec-nam-nay').innerHTML = window.HMK.secNamNay(R);
     $('sec-ke-hoach').innerHTML = window.HMK.secKeHoach(R);
+    window.HMV.deemojiDom($('ket-qua'));
     foldLong();
   }
 
@@ -105,10 +106,10 @@
     return LAST.v.name + ' · Đường đời ' + T.duongDoi + ' (' + S.ten + ') · Tuổi ' + R.conGiap.ten + ' · Mệnh ' + R.napAm.ten + ' · Cung ' + R.cungHoangDao.ten + ' · Năm cá nhân ' + T.namCaNhan + '. Xem bản đồ của bạn: ' + location.href.split('#')[0];
   }
   $('opt-toggle').onclick = function () { $('opt').classList.toggle('open'); };
-  $('btn-copy').onclick = function () { var t = summary(), b = this; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = '✅ Đã sao chép'; }, function () { prompt('Sao chép tóm tắt:', t); }); };
+  $('btn-copy').onclick = function () { var t = summary(), b = this; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = 'Đã sao chép'; }, function () { prompt('Sao chép tóm tắt:', t); }); };
   $('btn-share').onclick = function () {
     var d = { title: document.title, text: 'Mình vừa xem bản đồ năng lượng ở Hiểu Mệnh, bạn thử nhé!', url: location.href.split('#')[0] };
-    if (navigator.share) navigator.share(d).catch(function () {}); else { navigator.clipboard && navigator.clipboard.writeText(d.url); this.textContent = '✅ Đã chép link'; }
+    if (navigator.share) navigator.share(d).catch(function () {}); else { navigator.clipboard && navigator.clipboard.writeText(d.url); this.textContent = 'Đã chép link'; }
   };
   $('btn-reset').onclick = function () { $('ket-qua').classList.remove('show'); save(false); window.scrollTo({ top: 0, behavior: 'smooth' }); $('f-name').focus(); };
 
@@ -116,7 +117,7 @@
     if (!LAST) return;
     var b = this; b.textContent = 'Đang vẽ ảnh…';
     (document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 60px "Be Vietnam Pro"'), document.fonts.load('500 30px "Be Vietnam Pro"')]) : Promise.resolve()).catch(function () {}).then(function () {
-      var url = drawCard(); b.textContent = '🖼 Lưu ảnh kết quả';
+      var url = drawCard(); b.textContent = 'Lưu ảnh kết quả';
       var a = document.createElement('a'); a.href = url; a.download = 'hieu-menh-' + H.normalizeName(LAST.v.name).toLowerCase().replace(/\s+/g, '-') + '.png'; document.body.appendChild(a); a.click(); a.remove();
     });
   };
