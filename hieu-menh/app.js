@@ -17,34 +17,53 @@
     var i, o = '<option value="">Ngày</option>'; for (i = 1; i <= 31; i++) o += '<option>' + i + '</option>'; dSel.innerHTML = o;
     o = '<option value="">Tháng</option>'; for (i = 1; i <= 12; i++) o += '<option value="' + i + '">Tháng ' + i + '</option>'; mSel.innerHTML = o;
     o = '<option value="">Năm</option>'; var cy = new Date().getFullYear(); for (i = cy; i >= 1925; i--) o += '<option>' + i + '</option>'; ySel.innerHTML = o;
-    o = '<option value="">Không rõ giờ sinh</option>';
-    for (i = 0; i < 12; i++) { var z = (i * 2 + 23) % 24; o += '<option value="' + (i === 0 ? 0 : i * 2) + '">' + H.CHI[i] + ' (' + ['23h–1h', '1h–3h', '3h–5h', '5h–7h', '7h–9h', '9h–11h', '11h–13h', '13h–15h', '15h–17h', '17h–19h', '19h–21h', '21h–23h'][i] + ')</option>'; }
-    hSel.innerHTML = o;
+    o = '<option value="">Giờ (không rõ)</option>'; for (i = 0; i < 24; i++) o += '<option value="' + i + '">' + i + ' giờ</option>'; hSel.innerHTML = o;
+    o = '<option value="">Phút</option>'; for (i = 0; i < 60; i++) o += '<option value="' + i + '">' + pad(i) + ' phút</option>'; $('f-mi').innerHTML = o;
     $('yr').textContent = new Date().getFullYear();
   })();
 
   function read() {
     var g = document.querySelector('input[name=g]:checked');
     var st = document.querySelector('input[name=st]:checked');
-    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, g: g ? g.value : 'nu', job: $('f-job').value.trim(), st: st ? st.value : '', fam: $('f-fam').value.trim() };
+    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, mi: $('f-mi').value, cal: (document.querySelector('input[name=cal]:checked') || {}).value || 'duong', leap: $('f-leap').checked ? 1 : 0, g: g ? g.value : 'nu', job: $('f-job').value.trim(), st: st ? st.value : '', fam: $('f-fam').value.trim() };
   }
   function save(done) { try { var v = read(); v.done = done ? 1 : 0; localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function restore() {
     try {
       var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!v) return null;
-      $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || '';
+      $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || ''; $('f-mi').value = v.mi || '';
+      var rc = document.querySelector('input[name=cal][value=' + (v.cal || 'duong') + ']'); if (rc) rc.checked = true; $('f-leap').checked = !!v.leap; toggleLeap();
+      if (v.job || v.fam || v.st) $('extra').open = true;
       var r = document.querySelector('input[name=g][value=' + (v.g || 'nu') + ']'); if (r) r.checked = true;
       $('f-job').value = v.job || ''; $('f-fam').value = typeof v.fam === 'string' ? v.fam : '';
       var sx = v.st && document.querySelector('input[name=st][value=' + v.st + ']'); if (sx) sx.checked = true;
       return v;
     } catch (e) { return null; }
   }
-  ['f-name', 'f-d', 'f-m', 'f-y', 'f-h'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
+  function toggleLeap() { var am = (document.querySelector('input[name=cal]:checked') || {}).value === 'am'; $('leap-w').hidden = !am; if (!am) $('f-leap').checked = false; }
+  document.querySelectorAll('input[name=cal]').forEach(function (r) { r.addEventListener('change', function () { toggleLeap(); save(false); }); });
+  $('f-leap').addEventListener('change', function () { save(false); });
+  ['f-name', 'f-d', 'f-m', 'f-y', 'f-h', 'f-mi'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
   $('f-name').addEventListener('input', function () { save(false); });
   document.querySelectorAll('input[name=st]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
   ['f-job', 'f-fam'].forEach(function (id) { $(id).addEventListener('input', function () { save(false); }); });
   document.querySelectorAll('input[name=g]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
 
+  /* đổi ngày âm lịch người dùng chọn sang dương lịch (dò từng ngày vì engine chỉ có chiều dương sang âm) */
+  function lunarToSolar(ld, lm, ly, leap) {
+    var t = new Date(ly, 0, 10), end = new Date(ly + 1, 2, 1);
+    for (; t < end; t.setDate(t.getDate() + 1)) {
+      var q = H.solarToLunar(t.getDate(), t.getMonth() + 1, t.getFullYear());
+      if (q.day === ld && q.month === lm && q.year === ly && !!q.leap === !!leap) return { d: t.getDate(), m: t.getMonth() + 1, y: t.getFullYear() };
+    }
+    return null;
+  }
+  function norm(v) {
+    if (v.cal !== 'am') return v;
+    var s = lunarToSolar(+v.d, +v.m, +v.y, !!v.leap); if (!s) return v;
+    var n = {}; for (var k in v) n[k] = v[k];
+    n.d = String(s.d); n.m = String(s.m); n.y = String(s.y); n.cal = 'duong'; n.leap = 0; n.ad = v.d; n.am = v.m; n.ay = v.y; return n;
+  }
   var LAST = null;
 
   $('lookup').addEventListener('submit', function (e) {
@@ -52,6 +71,13 @@
     var v = read(), err = $('f-err'); err.textContent = '';
     if (v.name.length < 2) { err.textContent = 'Bạn nhập giúp mình họ và tên nhé.'; $('f-name').focus(); return; }
     if (!v.d || !v.m || !v.y) { err.textContent = 'Bạn chọn đủ ngày, tháng, năm sinh nhé.'; return; }
+    if (v.h === '' && v.mi !== '') { err.textContent = 'Bạn chọn giờ sinh trước, rồi mới chọn phút nhé.'; return; }
+    if (v.cal === 'am') {
+      var sv = lunarToSolar(+v.d, +v.m, +v.y, !!v.leap);
+      if (!sv) { err.textContent = 'Ngày âm lịch ' + v.d + '/' + v.m + (v.leap ? ' nhuận' : '') + ' năm ' + v.y + ' không có thật, bạn kiểm tra lại (có thể tháng đó không nhuận, hoặc tháng chỉ có 29 ngày).'; return; }
+      if (new Date(sv.y, sv.m - 1, sv.d) > new Date()) { err.textContent = 'Ngày sinh đang ở tương lai, bạn kiểm tra lại nhé.'; return; }
+      save(true); show(v, true); return;
+    }
     var dt = new Date(+v.y, +v.m - 1, +v.d);
     if (dt.getMonth() !== +v.m - 1 || dt.getDate() !== +v.d) { err.textContent = 'Ngày ' + v.d + '/' + v.m + '/' + v.y + ' không có thật, bạn kiểm tra lại giúp mình.'; return; }
     if (dt > new Date()) { err.textContent = 'Ngày sinh đang ở tương lai, bạn kiểm tra lại nhé.'; return; }
@@ -59,8 +85,11 @@
     show(v, true);
   });
 
-  function show(v, scroll) {
+  function show(v0, scroll) {
+    var v = norm(v0);
     var R = H.analyze({ fullName: v.name, day: v.d, month: v.m, year: v.y, hour: v.h === '' ? null : v.h, gender: v.g, today: new Date() });
+    var okG = v.g === 'nam' || v.g === 'nu';
+    R.laSo = (window.HMTV && okG && v.h !== '' && v.h != null) ? window.HMTV.phanTich(window.HMTV.lapLaSo({ lunar: R.amLich, yearCanIdx: R.canChi.nam.canIdx, yearChiIdx: R.canChi.nam.chiIdx, hour: +v.h, gender: v.g })) : null;
     LAST = { v: v, R: R };
     if (scroll && route()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     var go = function () {
@@ -84,6 +113,7 @@
       '<div class="msg3"><div><span>✨</span><div><b>Điều giúp bạn tỏa sáng</b><p>' + window.HMV.rich(S.manh[0]) + '</p></div></div><div><span>⚠️</span><div><b>Điều cần để ý nhất</b><p>' + window.HMV.rich(S.thach[0]) + '</p></div></div><div><span>✅</span><div><b>Việc nên làm đầu tiên</b><p>' + window.HMV.rich(S.nenLam[0]) + '</p></div></div></div>';
     $('sec-doi-ban').innerHTML = window.HMK.secDoiBan(R, v);
     $('sec-than-so').innerHTML = window.HMK.secThanSo(R);
+    $('sec-la-so').innerHTML = window.HMK.secLaSo(R, v);
     $('sec-tu-vi').innerHTML = window.HMK.secTuVi(R);
     $('sec-hoang-dao').innerHTML = window.HMK.secHoangDao(R);
     $('sec-nang-luong').innerHTML = window.HMK.secNangLuong(R);
@@ -100,6 +130,7 @@
   /* nhận ra khu của từng khối theo chữ đầu khối (số khối thay đổi theo ngày sinh nên không dùng số thứ tự) */
   var SPLIT = {
     'sec-than-so': [['Tổng quan', /^$/], ['Đời thường', /ngoài đời thật|thấy đúng mấy câu|Việc nên làm trong 30 ngày/i], ['6 con số', /6 CON SỐ|Sáu con số|đánh nhau|Biểu đồ ngày sinh|cần bồi đắp/i], ['Năm và tháng', /NĂM CÁ NHÂN/i], ['Đỉnh cao', /mốc đổi giai đoạn|giai đoạn đỉnh cao/i]],
+    'sec-la-so': [['Tổng quan', /^$/], ['Mệnh', /^\s*Cung Mệnh/],['Quan Lộc', /^\s*Cung Quan Lộc/],['Tài Bạch', /^\s*Cung Tài Bạch/],['Phu Thê', /^\s*Cung Phu Thê/],['Phụ Mẫu', /^\s*Cung Phụ Mẫu/],['Huynh Đệ', /^\s*Cung Huynh Đệ/],['Tử Tức', /^\s*Cung Tử Tức/],['Tật Ách', /^\s*Cung Tật Ách/],['Điền Trạch', /^\s*Cung Điền Trạch/],['Nô Bộc', /^\s*Cung Nô Bộc/],['Phúc Đức', /^\s*Cung Phúc Đức/],['Thiên Di', /^\s*Cung Thiên Di/], ['Năm nay', /^\s*Luận năm/]],
     'sec-tu-vi': [['Bản mệnh', /BẢN MỆNH NẠP ÂM|trong đời thường/i], ['Con giáp', /^\s*TUỔI /i], ['Tứ trụ', /Tứ trụ/i], ['Nhà cửa, cung phi', /CUNG PHI|hướng nghĩa|không gian trong nhà|khác nhóm/i]]
   };
   function classify(kids, rules) {
@@ -137,7 +168,7 @@
     if (r) { paint('sec-' + r.k, r.s, true); $('pg-title').textContent = (document.querySelector('#r-tabs a[href="#sec-' + r.k + '"]') || {}).textContent || ''; }
     window.scrollTo({ top: Math.max(0, kr.getBoundingClientRect().top + window.scrollY - 70), behavior: 'instant' in window ? 'instant' : 'auto' });
   }
-  var HUB = [['doi-ban', 'compass', 'Đời bạn', 'Nghề và gia đình bạn viết, đọc theo đúng vai trò'], ['than-so', 'spark', 'Thần số học', '6 con số, 4 đỉnh cao, năm và tháng cá nhân'], ['tu-vi', 'yin', 'Tử vi – Can Chi', 'Bản mệnh, con giáp, Tứ trụ, cung phi bát trạch'], ['hoang-dao', 'moon', 'Cung hoàng đạo', 'Công sở, tiền bạc, tình yêu, nuôi con'], ['nang-luong', 'gem', 'Hợp mệnh', 'Màu, số, đá, hướng hợp với bạn'], ['nam-nay', 'calendar', 'Năm nay', 'Thái Tuế, sao hạn và năm tới'], ['ke-hoach', 'check', 'Kế hoạch 30 ngày', 'Việc làm từng tuần, tick được']];
+  var HUB = [['doi-ban', 'compass', 'Đời bạn', 'Nghề và gia đình bạn viết, đọc theo đúng vai trò'], ['than-so', 'spark', 'Thần số học', '6 con số, 4 đỉnh cao, năm và tháng cá nhân'], ['la-so', 'yin', 'Lá số Tử Vi', 'Lập lá số 12 cung: Mệnh, Phu Thê, Tử Tức, Tài Bạch, điểm từng cung'], ['tu-vi', 'yin', 'Tử vi – Can Chi', 'Bản mệnh, con giáp, Tứ trụ, cung phi bát trạch'], ['hoang-dao', 'moon', 'Cung hoàng đạo', 'Công sở, tiền bạc, tình yêu, nuôi con'], ['nang-luong', 'gem', 'Hợp mệnh', 'Màu, số, đá, hướng hợp với bạn'], ['nam-nay', 'calendar', 'Năm nay', 'Thái Tuế, sao hạn và năm tới'], ['ke-hoach', 'check', 'Kế hoạch 30 ngày', 'Việc làm từng tuần, tick được']];
   function buildHub() {
     var h = $('hub'); if (!h) return;
     var tiles = HUB.filter(function (t) { return $('sec-' + t[0]) && $('sec-' + t[0]).innerHTML.trim(); });

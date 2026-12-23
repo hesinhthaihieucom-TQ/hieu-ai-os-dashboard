@@ -655,6 +655,41 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 .deep{margin-top:14px;padding:12px 0 2px 12px;margin-left:-4px;border-left:2px solid transparent;border-image:linear-gradient(180deg,#6D35D9,#D2358A,#FFB38A) 1}
 .deep-k{display:block;font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:#C0399A;margin-bottom:.4rem}
 .deep p{font-size:1.02rem;line-height:1.85;margin:.2rem 0 .7rem;color:var(--text)}
+
+/* ---- form: lịch âm/dương, giờ phút, bảng chọn thêm ---- */
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.leap{display:flex;align-items:center;gap:.5rem;margin-top:.55rem;font-size:1rem;font-weight:500}.leap[hidden]{display:none}
+.leap input{width:20px;height:20px;accent-color:var(--primary)}
+.gender.cal{max-width:340px}
+.extra{margin:.6rem 0 1rem;border:1px solid rgba(109,53,217,.22);border-radius:16px;background:linear-gradient(135deg,rgba(109,53,217,.06),rgba(210,53,138,.05))}
+.extra>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:.85rem 1.1rem;font-weight:700;font-size:1.02rem;position:relative}
+.extra>summary::-webkit-details-marker{display:none}
+.extra>summary::after{content:"+";position:absolute;right:1.1rem;top:.7rem;font-size:1.5rem;font-weight:400;color:var(--primary)}
+.extra[open]>summary::after{content:"–"}
+.extra>summary small{font-weight:400;color:var(--muted);font-size:.9rem}
+.extra>.field{padding:0 1.1rem;margin-top:.2rem}.extra>.field:last-child{padding-bottom:1.1rem}
+/* ---- lá số Tử Vi ---- */
+.lsg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,minmax(112px,auto));gap:4px;margin:.8rem 0 .4rem}
+.lsc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:6px 6px 5px;border-radius:10px;background:linear-gradient(160deg,#fff,#F7F1FF);border:1px solid rgba(109,53,217,.2);min-width:0;-webkit-tap-highlight-color:transparent}
+.lsc:hover,.lsc:focus-visible{border-color:var(--primary);box-shadow:0 6px 16px rgba(109,53,217,.18)}
+.lsc.menh{background:linear-gradient(160deg,#2A1260,#6D35D9);color:#FFE9D2;border-color:transparent}
+.lsc-t{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11.5px;line-height:1.2}.lsc-t i{font-style:normal;opacity:.65;font-weight:600}.lsc-t b{font-weight:700;letter-spacing:.01em}.lsc-t u{text-decoration:none;font-size:10px;background:var(--accent);color:#3B1850;border-radius:6px;padding:0 5px;font-weight:700}
+.lsc-s{font-size:12.5px;font-weight:700;line-height:1.25;color:var(--primary)}.lsc.menh .lsc-s{color:#fff}.ls-vo{font-weight:400;font-style:normal;opacity:.55;font-size:11.5px}
+.ls-hoa{font-style:normal;font-size:10.5px;font-weight:700;display:block;width:max-content;margin:1px 0 2px;padding:0 6px;border-radius:6px;background:rgba(210,53,138,.15);color:#B0206E}.ls-leg .ls-hoa{display:inline-block;margin:0}.lsc.menh .ls-hoa{background:rgba(255,255,255,.2);color:#FFE3C2}
+.lsc-dots{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto}.ls-d1,.ls-d2{display:inline-block;width:8px;height:8px;border-radius:50%}.ls-d1{background:var(--primary2)}.ls-d2{border:2px solid var(--primary);background:transparent}.lsc.menh .ls-d1{background:#FFB38A}.lsc.menh .ls-d2{border-color:#fff}
+.lsc small{font-size:10.5px;opacity:.6;line-height:1}
+.lsg-c{grid-row:2/4;grid-column:2/4;display:flex;flex-direction:column;justify-content:center;gap:5px;text-align:center;padding:10px;border-radius:12px;background:radial-gradient(circle at 50% 30%,#fff,#EFE4FF);border:1px dashed rgba(109,53,217,.35)}
+.lsg-c b{font-family:'Lexend',sans-serif;font-size:1.05rem;color:var(--primary)}.lsg-c span{font-size:.92rem;color:#4a3a66}
+.ls-leg{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.9rem;color:var(--muted);margin-top:.5rem;align-items:center}.ls-leg span{display:inline-flex;align-items:center;gap:5px}
+.lsk{border-top:1px solid rgba(109,53,217,.14)}.lsk:first-of-type{margin-top:.6rem}.lsk>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:.6rem;padding:.7rem 0;font-size:1.02rem}.lsk>summary::-webkit-details-marker{display:none}.lsk>summary span{color:var(--muted)}.lsk>summary b{color:var(--primary);text-align:right}.lsk p{margin:0 0 .8rem}
+.lsb-r{display:grid;grid-template-columns:86px 1fr 34px auto;gap:.5rem;align-items:center;padding:.32rem 0;font-size:.98rem}.lsb-t{height:9px;background:rgba(109,53,217,.12);border-radius:9px;overflow:hidden}.lsb-t i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--primary),var(--primary2) 70%,var(--accent))}.lsb-r b{text-align:right}
+.ls-tag{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.03em;padding:2px 9px;border-radius:20px;white-space:nowrap;align-self:flex-start}
+.ls-t{background:rgba(109,53,217,.14);color:#4B1F8F}.ls-b{background:rgba(255,179,138,.35);color:#8A4313}.ls-x{background:rgba(210,53,138,.15);color:#A8205F}
+.ls-it{display:flex;gap:.7rem;padding:.8rem 0;border-top:1px solid rgba(109,53,217,.12)}.ls-it:first-of-type{border-top:0}.ls-it>div{min-width:0}.ls-it b{display:block;font-size:1.02rem}.ls-it small{display:block;color:var(--muted);font-size:.9rem;margin:2px 0}.ls-it p{margin:.3rem 0 0}
+.ls-sc{display:flex;gap:1rem;align-items:center;margin:.4rem 0 .8rem}.ls-sn{min-width:78px;height:78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:conic-gradient(from 200deg,var(--primary),var(--primary2),var(--accent));color:#fff;box-shadow:inset 0 0 0 7px #fff,0 6px 16px rgba(109,53,217,.25)}.ls-sn b{font-family:'Lexend',sans-serif;font-size:1.5rem;line-height:1;color:#3B1850}.ls-sn small{color:#3B1850;font-size:.72rem;opacity:.8}
+.lsm{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,30px);gap:3px;margin:.8rem 0 .2rem;max-width:300px;position:relative}.lsm i{font-style:normal;display:flex;align-items:center;justify-content:center;font-size:12px;border-radius:7px;background:rgba(109,53,217,.07);color:#6a5a86}.lsm i.on{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;font-weight:700}.lsm i.op{background:rgba(210,53,138,.2);color:#A8205F;font-weight:600}.lsm i.tam{background:rgba(255,179,138,.45);color:#8A4313;font-weight:600}
+.lsm span{grid-row:2/4;grid-column:2/4;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted);padding:4px}
+@media(min-width:700px){.lsg{grid-template-rows:repeat(4,minmax(150px,auto));gap:6px}.lsc{padding:10px}.lsc-t{font-size:13px}.lsc-s{font-size:15px}.lsc small{font-size:12px}.lsm{grid-template-rows:repeat(4,34px)}}
 </style>
 </head>
 <body>
@@ -701,42 +736,54 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
         <div class="hint">Viết đầy đủ, có dấu, đúng giấy khai sinh.</div>
       </div>
       <div class="field">
-        <label>Ngày sinh dương lịch</label>
-        <div class="row3">
+        <label>Ngày sinh</label>
+        <div class="gender cal" id="cal">
+          <label><input type="radio" name="cal" value="duong" checked><span>Dương lịch</span></label>
+          <label><input type="radio" name="cal" value="am"><span>Âm lịch</span></label>
+        </div>
+        <div class="row3" style="margin-top:.55rem">
           <select id="f-d" aria-label="Ngày"></select>
           <select id="f-m" aria-label="Tháng"></select>
           <select id="f-y" aria-label="Năm"></select>
         </div>
+        <label class="leap" id="leap-w" hidden><input type="checkbox" id="f-leap"> <span>Sinh vào tháng nhuận</span></label>
       </div>
       <div class="field">
-        <label for="f-h">Giờ sinh <span class="muted" style="font-weight:400">(không bắt buộc)</span></label>
-        <select id="f-h"></select>
+        <label>Giờ sinh chính xác <span class="muted" style="font-weight:400">(cần để lập lá số Tử Vi)</span></label>
+        <div class="row2">
+          <select id="f-h" aria-label="Giờ"></select>
+          <select id="f-mi" aria-label="Phút"></select>
+        </div>
+        <div class="hint">Không rõ giờ sinh thì bỏ trống, vẫn xem được Thần số học và Cung hoàng đạo.</div>
       </div>
       <div class="field">
-        <label>Giới tính <span class="muted" style="font-weight:400">(dùng cho Cung phi và Sao hạn)</span></label>
+        <label>Giới tính <span class="muted" style="font-weight:400">(Lá số Tử Vi cần Nam hoặc Nữ)</span></label>
         <div class="gender">
           <label><input type="radio" name="g" value="nu" checked><span>Nữ</span></label>
           <label><input type="radio" name="g" value="nam"><span>Nam</span></label>
           <label><input type="radio" name="g" value="khac"><span>Khác</span></label>
         </div>
       </div>
-      <div class="field">
-        <label for="f-job">Bạn làm nghề gì? <span class="muted" style="font-weight:400">(không bắt buộc, tự viết)</span></label>
-        <input id="f-job" maxlength="60" placeholder="VD: giáo viên, bán hàng online, kế toán, chủ quán cà phê" autocomplete="off">
-      </div>
-      <div class="field">
-        <label>Tình cảm <span class="muted" style="font-weight:400">(không bắt buộc)</span></label>
-        <div class="pick" id="p-st">
-          <label><input type="radio" name="st" value="doc"><span>Độc thân</span></label>
-          <label><input type="radio" name="st" value="yeu"><span>Đang yêu</span></label>
-          <label><input type="radio" name="st" value="kethon"><span>Đã có gia đình</span></label>
-          <label><input type="radio" name="st" value="don"><span>Ly hôn, đơn thân</span></label>
+      <details class="extra" id="extra">
+        <summary><span>Chọn thêm</span><small>nghề, tình cảm, gia đình · không bắt buộc</small></summary>
+        <div class="field">
+          <label for="f-job">Bạn làm nghề gì?</label>
+          <input id="f-job" maxlength="60" placeholder="VD: giáo viên, bán hàng online, kế toán, chủ quán cà phê" autocomplete="off">
         </div>
-      </div>
-      <div class="field">
-        <label for="f-fam">Gia đình bạn thế nào? <span class="muted" style="font-weight:400">(không bắt buộc, tự viết)</span></label>
-        <input id="f-fam" maxlength="100" placeholder="VD: 2 con nhỏ, ở với mẹ chồng, đang chăm bố bệnh" autocomplete="off">
-      </div>
+        <div class="field">
+          <label>Tình cảm</label>
+          <div class="pick" id="p-st">
+            <label><input type="radio" name="st" value="doc"><span>Độc thân</span></label>
+            <label><input type="radio" name="st" value="yeu"><span>Đang yêu</span></label>
+            <label><input type="radio" name="st" value="kethon"><span>Đã có gia đình</span></label>
+            <label><input type="radio" name="st" value="don"><span>Ly hôn, đơn thân</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-fam">Gia đình bạn thế nào?</label>
+          <input id="f-fam" maxlength="100" placeholder="VD: 2 con nhỏ, ở với mẹ chồng, đang chăm bố bệnh" autocomplete="off">
+        </div>
+      </details>
       <div class="err" id="f-err" role="alert"></div>
       <button class="btn" type="submit">✦ Xem luận giải của tôi</button>
     </form>
@@ -754,11 +801,12 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
     <div id="hub"></div>
     <div class="pg-bar"><button type="button" id="pg-back">← Các phần khác</button><b id="pg-title"></b></div>
     <div class="tabs" id="r-tabs">
-      <a href="#sec-than-so">Thần số học</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
+      <a href="#sec-than-so">Thần số học</a><a href="#sec-la-so">Lá số</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
       <a href="#sec-hoang-dao">Hoàng đạo</a><a href="#sec-nang-luong">Hợp mệnh</a><a href="#sec-nam-nay">Năm nay</a><a href="#sec-ke-hoach">30 ngày</a>
     </div>
     <div class="res-sec" id="sec-doi-ban"></div>
     <div class="res-sec" id="sec-than-so"></div>
+    <div class="res-sec" id="sec-la-so"></div>
     <div class="res-sec" id="sec-tu-vi"></div>
     <div class="res-sec" id="sec-hoang-dao"></div>
     <div class="res-sec" id="sec-nang-luong"></div>
@@ -827,6 +875,8 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 <div class="tour-ov" id="tour"><div class="tour-hole" id="tour-hole"></div><div class="tour-tip" id="tour-tip"></div></div>
 
 <script src="engine.js"></script>
+<script src="engine-tuvi.js"></script>
+<script src="noi-dung-laso.js"></script>
 <script src="noi-dung-so.js"></script>
 <script src="noi-dung-so-2.js"></script>
 <script src="noi-dung-so-3.js"></script>
@@ -848,6 +898,7 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 <script src="hinh.js"></script>
 <script src="hinh2.js"></script>
 <script src="ket-qua.js"></script>
+<script src="ket-qua-laso.js"></script>
 <script src="khoa.js"></script>
 <script src="app.js"></script>
 <script>window.HMV.deemojiDom(document.body)</script>
