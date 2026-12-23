@@ -420,6 +420,13 @@ function extractBuoiRefCode(content) {
   return m ? m[1].toUpperCase() : null;
 }
 
+// Hiểu Mệnh: mã 6 ký tự trong nội dung CK "SEVQR HMN <mã>" (bảng chữ cái của mã bỏ S/X/I/L/O/0/1, xem api/hieumenh-order.js).
+const HIEU_MENH_AMOUNT = 199000;
+function extractHieuMenhRef(content) {
+  const m = /HMN\s*([A-Z0-9]{6})/i.exec(content || '');
+  return m ? m[1].toUpperCase() : null;
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ success: false }); return; }
 
@@ -525,6 +532,37 @@ module.exports = async (req, res) => {
           account_number: accountNumber || null, transfer_amount: transferAmount || null, content: content || null,
           ref_code_found: buoiRef, matched_profile_id: null, matched_product_order_id: null,
           days_granted: null, topup_luot_granted: null, status: buoiStatus,
+        }),
+      });
+      res.status(200).json({ success: true });
+      return;
+    }
+
+    // Hiểu Mệnh (hieu-menh/, nội dung CK "SEVQR HMN<mã 6 ký tự>", ĐÚNG 199.000đ) — nhánh RIÊNG như BUOI29: đứng trước
+    // các nhánh app khác và return luôn nên không thể kích hoạt nhầm gói của app nào. Chỉ đánh dấu da_thanh_toan trong
+    // hieumenh_unlocks (chỉ chuyển từ cho_thanh_toan nên SePay gửi lại không gây gì thêm).
+    const hmRef = extractHieuMenhRef(content);
+    if (hmRef) {
+      let hmStatus = 'unmatched_code';
+      if (Number(transferAmount) !== HIEU_MENH_AMOUNT) {
+        hmStatus = 'unmatched_amount';
+      } else {
+        const upd = await supabaseAdmin(`hieumenh_unlocks?ref=eq.${hmRef}&status=eq.cho_thanh_toan`, {
+          method: 'PATCH',
+          prefer: 'return=representation',
+          body: JSON.stringify({ status: 'da_thanh_toan', paid_at: new Date().toISOString() }),
+        });
+        const rows = upd.ok ? await upd.json() : [];
+        hmStatus = rows[0] ? 'matched' : 'unmatched_code';
+      }
+      await supabaseAdmin('sepay_transactions', {
+        method: 'POST',
+        prefer: 'return=minimal',
+        body: JSON.stringify({
+          sepay_id: sepayId || null, gateway: gateway || null, transaction_date: transactionDate || null,
+          account_number: accountNumber || null, transfer_amount: transferAmount || null, content: content || null,
+          ref_code_found: hmRef, matched_profile_id: null, matched_product_order_id: null,
+          days_granted: null, topup_luot_granted: null, status: hmStatus,
         }),
       });
       res.status(200).json({ success: true });

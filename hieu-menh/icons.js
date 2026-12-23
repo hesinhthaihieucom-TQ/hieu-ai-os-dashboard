@@ -5,6 +5,7 @@
   'use strict';
   var V = window.HMV || (window.HMV = {});
   var P = {
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1"/>',
     work: '<path d="M3 8h18v11H3z"/><path d="M9 8V6.2A1.2 1.2 0 0110.2 5h3.6A1.2 1.2 0 0115 6.2V8"/><path d="M3 13h18"/>',
     money: '<circle cx="12" cy="12" r="8.5"/><path d="M12 6.8v10.4"/><path d="M14.6 9.4c-.6-.8-1.5-1.2-2.6-1.2-1.4 0-2.5.7-2.5 1.8s1 1.5 2.5 1.9 2.5.8 2.5 1.9-1.1 1.8-2.5 1.8c-1.1 0-2-.4-2.6-1.2"/>',
     love: '<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',

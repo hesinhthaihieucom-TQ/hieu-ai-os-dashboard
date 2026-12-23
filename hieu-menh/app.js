@@ -63,10 +63,14 @@
     var R = H.analyze({ fullName: v.name, day: v.d, month: v.m, year: v.y, hour: v.h === '' ? null : v.h, gender: v.g, today: new Date() });
     LAST = { v: v, R: R };
     if (scroll && route()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
-    render(v, R);
-    $('ket-qua').classList.add('show');
-    if (scroll) setTimeout(function () { $('ket-qua').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    var go = function () {
+      render(v, R);
+      $('ket-qua').classList.add('show');
+      if (scroll) setTimeout(function () { $('ket-qua').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    };
+    if (window.HMLock) window.HMLock.prime(v).then(go, go); else go();
   }
+  window.HMApp = { rerender: function () { if (LAST) { render(LAST.v, LAST.R); $('ket-qua').classList.add('show'); } } };
 
   /* ---------- Kết quả ---------- */
   function render(v, R) {
@@ -180,6 +184,7 @@
     });
     $('ket-qua').classList.add('zoned');
     buildHub();
+    if (window.HMLock) window.HMLock.run();
     apply();
   }
   function esc2(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
