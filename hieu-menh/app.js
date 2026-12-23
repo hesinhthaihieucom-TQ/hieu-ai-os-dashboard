@@ -141,8 +141,8 @@
   function buildHub() {
     var h = $('hub'); if (!h) return;
     var tiles = HUB.filter(function (t) { return $('sec-' + t[0]) && $('sec-' + t[0]).innerHTML.trim(); });
-    h.innerHTML = '<div class="hub-h"><span>Chọn một phần để đọc</span></div><div class="hub-g">' + tiles.map(function (t, i) {
-      return '<a class="hub-t" href="#/' + t[0] + '/0"><em>' + String(i + 1).padStart(2, '0') + '</em><span class="hub-i">' + window.HMV.ico(t[1], 26) + '</span><b>' + t[2] + '</b><small>' + t[3] + '</small><i>Đọc →</i></a>';
+    h.innerHTML = '<div class="idx"><div class="idx-h"><span>Mục lục</span><i></i><span>' + tiles.length + ' phần</span></div>' + tiles.map(function (t, i) {
+      return '<a class="idx-r' + (i === 0 ? ' feat' : '') + '" href="#/' + t[0] + '/0"><em>' + String(i + 1).padStart(2, '0') + '</em><div class="idx-t"><b>' + t[2] + '</b><small>' + t[3] + '</small></div><span class="idx-a">' + window.HMV.ico(t[1], 22) + '</span></a>';
     }).join('') + '</div>';
   }
   function nextTarget(id, idx, total, names) {
