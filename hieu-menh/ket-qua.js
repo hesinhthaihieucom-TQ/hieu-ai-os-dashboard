@@ -117,6 +117,41 @@
     return h;
   }
 
+
+  /* Thập thần: tính vai của từng chữ trong tứ trụ so với Nhật chủ, rồi giải thích bằng lời đời thường */
+  var TT_NAMES = ['Tỷ Kiên', 'Kiếp Tài', 'Thực Thần', 'Thương Quan', 'Chính Tài', 'Thiên Tài', 'Chính Quan', 'Thất Sát', 'Chính Ấn', 'Thiên Ấn'];
+  var BAN_KHI = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+  function ttOf(dm, t) {
+    var de = Math.floor(dm / 2), te = Math.floor(t / 2), same = (dm % 2) === (t % 2), r = ((te - de) + 5) % 5;
+    if (r === 0) return same ? 0 : 1;      // cùng hành
+    if (r === 1) return same ? 2 : 3;      // mình sinh ra nó
+    if (r === 2) return same ? 5 : 4;      // mình khắc nó (tiền)
+    if (r === 3) return same ? 7 : 6;      // nó khắc mình (quyền)
+    return same ? 9 : 8;                   // nó sinh ra mình (ấn)
+  }
+  function thapThan(tt, nc) {
+    var T = C.TT; if (!T || !tt || !tt.ngay) return '';
+    var dm = tt.ngay.canIdx, cnt = {}, out = '';
+    TT_NAMES.forEach(function (n) { cnt[n] = 0; });
+    var rows = ['nam', 'thang', 'ngay', 'gio'].map(function (key) {
+      var p = tt[key]; if (!p) return '';
+      var cg = key === 'ngay' ? null : TT_NAMES[ttOf(dm, p.canIdx)], zg = TT_NAMES[ttOf(dm, BAN_KHI[p.chiIdx])];
+      if (cg) cnt[cg]++; cnt[zg]++;
+      var tr = T.tru[key];
+      return '<div class="tt-col"><small>' + tr[0] + '</small><b class="tt-can">' + (cg ? esc(cg) : 'Bạn') + '</b><span class="tt-ch">' + esc(p.ten) + '</span><b class="tt-chi">' + esc(zg) + '</b><em>' + esc(tr[1]) + '</em></div>';
+    }).join('');
+    var ranked = TT_NAMES.slice().sort(function (a, b) { return cnt[b] - cnt[a]; });
+    var top = ranked.filter(function (n) { return cnt[n] >= 2; }).slice(0, 2); if (!top.length) top = ranked.slice(0, 1);
+    var miss = TT_NAMES.filter(function (n) { return cnt[n] === 0; });
+    var bar = TT_NAMES.map(function (n) { return '<div class="tt-b"><span>' + esc(n) + '</span><i style="--w:' + (cnt[n] * 14.3) + '%"></i><b>' + cnt[n] + '</b></div>'; }).join('');
+    out += card('<h4 class="ct">Thập thần trong lá số của bạn</h4>' + K.lead(T.gioi) + '<div class="tt-grid">' + rows + '</div><p class="muted sm">Hàng trên là chữ Thiên can, hàng dưới là chữ Địa chi (lấy khí chính của chi). Mỗi ô nói chữ đó đóng vai gì với bạn.</p>');
+    out += card('<h4 class="ct">Vai nổi bật nhất của bạn</h4>' + top.map(function (n) { var d = T.d[n]; return K.callout('✦', n + ' xuất hiện ' + cnt[n] + ' lần', '<p class="co-m"><b>Là gì: </b>' + esc(d.vai) + '</p>' + K.points(d.manh) + '<p class="co-m"><b>Khi quá nhiều: </b>' + esc(d.nhieu) + '</p><p class="co-m">' + esc(d.vd) + '</p>'); }).join('') + '<div class="tt-bars">' + bar + '</div>' + (miss.length ? '<p class="muted sm">Chưa xuất hiện: ' + miss.map(esc).join(', ') + '. Vai nào vắng thì chủ đề đó thường phải tự bù bằng cố gắng.</p>' : ''));
+    var all = T.nhom.map(function (g) {
+      return '<div class="tt-g"><h5>' + K.ico(g.ic, 20) + esc(g.t) + '</h5>' + g.ds.map(function (n) { var d = T.d[n]; return '<div class="tt-d"><b>' + esc(n) + '</b><p><i>Là gì:</i> ' + esc(d.vai) + '</p><p><i>Khi mạnh:</i> ' + esc(d.manh) + '</p><p><i>Khi quá nhiều:</i> ' + esc(d.nhieu) + '</p><p><i>Khi thiếu:</i> ' + esc(d.thieu) + '</p><p class="tt-vd">' + esc(d.vd) + '</p></div>'; }).join('') + '</div>';
+    }).join('');
+    return out + card('<h4 class="ct">Đọc cả 10 thập thần</h4>' + more('Mở 10 thập thần chia theo 5 nhóm', all));
+  }
+
   /* ---------- TỬ VI ---------- */
   function napAm(N, R) {
     var ct = (C.NAP_AM_CT || {})[N.ten], hm = (C.HANH_MAU_SO || {})[N.hanh], c = HC[N.hanh] || '#6D35D9', b = '';
@@ -145,11 +180,12 @@
     // tứ trụ
     var P = [['Năm', tt.nam], ['Tháng', tt.thang], ['Ngày', tt.ngay], ['Giờ', tt.gio]];
     h += card('<h4 class="ct">Tứ trụ (theo tiết khí)</h4><div class="pillars">' + P.map(function (p) { var x = p[1]; return '<div class="pillar" style="--c:' + (x ? HC[x.hanhCan] || '#6D35D9' : '#BBBBBB') + '"><small>' + p[0] + '</small><div class="cc">' + (x ? esc(x.ten) : 'Chưa rõ') + '</div>' + (x ? '<span class="el"><i style="background:' + (HC[x.hanhCan] || '#999999') + '"></i>' + esc(x.hanhCan) + '<i style="background:' + (HC[x.hanhChi] || '#999999') + '"></i>' + esc(x.hanhChi) + '</span>' : '') + '</div>'; }).join('') + '</div>' +
-      K.callout('🌗', 'Nhật chủ ' + nc.ten, K.points(nc.y, true) + (nct ? '<p class="co-m">' + K.rich(nct.hinh) + '</p>' : '')) + (nct ? K.tabs([{ ic: 'work', t: 'Công sở', html: K.points(nct.viec) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).viec) }, { ic: 'money', t: 'Tiền bạc', html: K.points(nct.tien) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).tien) }, { ic: 'love', t: 'Hôn nhân', html: K.points(nct.honnhan) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).honnhan) }, { ic: 'alert', t: 'Mặt yếu', html: K.points(nct.yeu) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).yeu) + K.goodbad([nct.lam], [], 'Nên làm', '')}, { ic: 'sun', t: 'Mùa sinh', html: K.points(nct.mua) }], HC[tt.ngay.hanhCan] || '#6D35D9') : '') + (C.THAP_THAN ? more('10 thập thần: vai trò trong đời sống', '<div class="dirs">' + C.THAP_THAN.map(function (r) { return '<div class="dir ' + r[1] + '"><b>' + esc(r[0]) + '</b><span>' + esc(r[2]) + '</span></div>'; }).join('') + '</div>') : '') + (C.TU_TRU_LUU_Y ? more('Cách lập Tứ trụ và các điểm cần lưu ý', K.points(C.TU_TRU_LUU_Y.join(' '))) : '') + '<p class="note">Tứ trụ đổi năm ở tiết Lập Xuân (đầu tháng 2), khác con giáp tính theo Tết âm lịch. Sinh giữa hai mốc này thì hai kết quả có thể khác nhau, đó là bình thường.</p>');
+      K.callout('🌗', 'Nhật chủ ' + nc.ten, K.points(nc.y, true) + (nct ? '<p class="co-m">' + K.rich(nct.hinh) + '</p>' : '')) + (nct ? K.tabs([{ ic: 'work', t: 'Công sở', html: K.points(nct.viec) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).viec) }, { ic: 'money', t: 'Tiền bạc', html: K.points(nct.tien) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).tien) }, { ic: 'love', t: 'Hôn nhân', html: K.points(nct.honnhan) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).honnhan) }, { ic: 'alert', t: 'Mặt yếu', html: K.points(nct.yeu) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).yeu) + K.goodbad([nct.lam], [], 'Nên làm', '')}, { ic: 'sun', t: 'Mùa sinh', html: K.points(nct.mua) }], HC[tt.ngay.hanhCan] || '#6D35D9') : '') + (C.TU_TRU_LUU_Y ? more('Cách lập Tứ trụ và các điểm cần lưu ý', K.points(C.TU_TRU_LUU_Y.join(' '))) : '') + '<p class="note">Tứ trụ đổi năm ở tiết Lập Xuân (đầu tháng 2), khác con giáp tính theo Tết âm lịch. Sinh giữa hai mốc này thì hai kết quả có thể khác nhau, đó là bình thường.</p>');
+    h += thapThan(tt, nc);
     // cung phi
     h += R.cungPhi.map(function (c) {
       var d = C.CUNG_PHI[c.ten];
-      return card(lbl('Cung phi bát trạch' + (R.cungPhi.length > 1 ? ' (' + (c.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '')) + '<h4 class="ct big">Cung ' + esc(c.ten) + ' · ' + esc(c.nhom) + '</h4>' + K.lead(d.y) + deep(((C.SAU || {}).CUNG_PHI || {})[c.ten]) +
+      return (c === R.cungPhi[0] ? card('<h4 class="ct">Cung phi là gì?</h4>' + K.lead('Cung phi là cách phong thủy Bát trạch chia mọi người thành 8 nhóm (Khảm, Ly, Chấn, Tốn, Càn, Khôn, Cấn, Đoài) dựa trên năm sinh và giới tính. Nó không nói chuyện giàu nghèo, mà chỉ cho bạn biết hướng nào hợp để kê giường, đặt bàn làm việc, mở cửa chính.') + '<p class="lead-p">8 nhóm này lại chia đôi: Đông tứ mệnh (Khảm, Ly, Chấn, Tốn) và Tây tứ mệnh (Càn, Khôn, Cấn, Đoài). Người nhóm nào hợp 4 hướng của nhóm đó. Dùng khi chọn nhà, sắp lại phòng ngủ hoặc phòng làm việc.</p>') : '') + card(lbl('Cung phi bát trạch' + (R.cungPhi.length > 1 ? ' (' + (c.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '')) + '<h4 class="ct big">Cung ' + esc(c.ten) + ' · ' + esc(c.nhom) + '</h4>' + K.lead(d.y) + deep(((C.SAU || {}).CUNG_PHI || {})[c.ten]) +
         K.figure('La bàn 8 hướng của cung ' + c.ten, K.compass(c.tot, c.xau, c.ten), 'Xanh là hướng tốt để kê giường, bàn làm việc, cửa chính. Đỏ là hướng nên tránh.') +
         K.goodbad([d.nha], [d.tranh], 'Nên sắp xếp', 'Nên tránh') + (d.vd ? K.callout('🏠', 'Áp vào nhà bạn', K.points(d.vd)) + K.chips(['Bàn làm việc nhìn về: ' + d.banLamViec], 'g') + K.chips(['Khu phụ, kho, vệ sinh: ' + d.khuPhu], 'o') : '') + '<p class="note">' + esc(C.CUNG_PHI_LUU_Y) + '</p>');
     }).join('');
