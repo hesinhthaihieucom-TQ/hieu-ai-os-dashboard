@@ -114,8 +114,13 @@
       var d = C.CUNG_PHI[c.ten];
       return card(lbl('Cung phi bát trạch' + (R.cungPhi.length > 1 ? ' (' + (c.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '')) + '<h4 class="ct big">Cung ' + esc(c.ten) + ' · ' + esc(c.nhom) + '</h4>' + K.lead(d.y) +
         K.figure('La bàn 8 hướng của cung ' + c.ten, K.compass(c.tot, c.xau, c.ten), 'Xanh là hướng tốt để kê giường, bàn làm việc, cửa chính. Đỏ là hướng nên tránh.') +
-        K.goodbad([d.nha], [d.tranh], 'Nên sắp xếp', 'Nên tránh') + '<p class="note">' + esc(C.CUNG_PHI_LUU_Y) + '</p>');
+        K.goodbad([d.nha], [d.tranh], 'Nên sắp xếp', 'Nên tránh') + (d.vd ? K.callout('🏠', 'Áp vào nhà bạn', K.points(d.vd)) + K.chips(['Bàn làm việc nhìn về: ' + d.banLamViec], 'g') + K.chips(['Khu phụ, kho, vệ sinh: ' + d.khuPhu], 'o') : '') + '<p class="note">' + esc(C.CUNG_PHI_LUU_Y) + '</p>');
     }).join('');
+    if (C.HUONG_Y) {
+      h += card('<h4 class="ct">8 hướng nghĩa là gì trong đời thường</h4>' + tl(C.HUONG_Y.map(function (r) { return [(r[1] === 'good' ? '✅ ' : '⚠️ ') + r[0], r[2]]; })) + '<p class="note">Tên hướng nghe nặng chỉ là nhãn tượng trưng của sách cổ. Nắng gió, thông thoáng, an toàn và công năng hợp lý luôn đi trước.</p>');
+      h += card('<h4 class="ct">Áp dụng vào từng không gian trong nhà</h4>' + tl(C.UNG_DUNG_NHA));
+      h += card('<h4 class="ct">Vợ chồng khác nhóm Đông và Tây tứ mệnh thì sao?</h4><p class="lead-p">Khoảng một nửa các cặp vợ chồng rơi vào hai nhóm đối nhau, và không nhóm nào may mắn hơn nhóm nào. Cách xử lý thực tế là chia theo không gian, không bắt cả nhà chiều một người.</p>' + tl(C.VO_CHONG_KHAC_NHOM) + more('Các chỗ còn tranh cãi giữa các nguồn', K.points(C.CUNG_PHI_TRANH_CAI.join(' '))));
+    }
     return h;
   }
 
@@ -146,14 +151,14 @@
     var h = card(lbl(label + ' · ' + Y.canChi + ' (' + Y.con + ' · ' + Y.napAm.ten + ')') + '<h4 class="ct big">' + esc(th.nhan) + '</h4>' + K.gauge(g[0], g[1], 'Thái Tuế', g[2]) + K.lead(th.y) + '<h5 class="sub">Việc thực tế nên làm</h5>' + K.check(th.viec) + '<div class="py"><span>' + ppl + '</span><div><b>Năm cá nhân số ' + ppl + ': ' + esc(N.ten) + '</b><p>' + K.rich(N.tomTat) + '</p></div></div>');
     h += Y.saoHan.map(function (s) {
       var d = C.SAO_HAN[s.sao], sc = d.tinh === 'Tốt' ? [86, '#2E9E5B'] : d.tinh === 'Bình thường' ? [60, '#6D35D9'] : d.tinh === 'Xấu' ? [20, '#D2574A'] : [42, '#E5A024'];
-      return card(lbl('Sao hạn' + (Y.saoHan.length > 1 ? ' (' + (s.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '') + ' · ' + Y.tuoiMu + ' tuổi mụ') + '<h4 class="ct big">Sao ' + esc(s.sao) + '</h4>' + K.gauge(sc[0], d.tinh, 'Mức của sao', sc[1]) + K.lead(d.tom) + more('Điều thực tế nên làm', K.points(d.thuc) + K.check(d.viec)));
+      return card(lbl('Sao hạn' + (Y.saoHan.length > 1 ? ' (' + (s.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '') + ' · ' + Y.tuoiMu + ' tuổi mụ') + '<h4 class="ct big">Sao ' + esc(s.sao) + '</h4>' + K.gauge(sc[0], d.tinh, 'Mức của sao', sc[1]) + K.lead(d.tom) + (d.ct ? '<div class="sao-meta"><span class="tag2 ' + (sc[0] >= 60 ? 'g' : 'o') + '">' + esc(d.ct.loai) + '</span></div>' + tl([['🌙 Đời thường hay gặp', d.ct.viec], ['📅 Tháng cần để ý', d.ct.thang], ['🕯️ Ngày cúng truyền thống', d.ct.cung], ['🌿 Việc thực tế nên làm', d.ct.lam]]) : '') + more('Điều thực tế nên làm', K.points(d.thuc) + K.check(d.viec)));
     }).join('');
     return h;
   }
   function secNamNay(R) {
     var T = R.thanSo;
     return K.head('★', 'Năm nay và năm tới', 'Kết hợp Thái Tuế, sao hạn dân gian và năm cá nhân của thần số học.', '#E5A024') + yearCard(R.namNay, T, 'Năm nay (âm lịch ' + R.namNay.namAm + ')', T.namCaNhan) +
-      '<h4 class="ct big" style="margin:26px 0 0">Năm tới sắp đến</h4>' + yearCard(R.namSau, T, 'Năm tới (âm lịch ' + R.namSau.namAm + ')', T.namCaNhanToi) + '<p class="note">' + esc(C.SAO_HAN_NOTE) + '</p>';
+      '<h4 class="ct big" style="margin:26px 0 0">Năm tới sắp đến</h4>' + yearCard(R.namSau, T, 'Năm tới (âm lịch ' + R.namSau.namAm + ')', T.namCaNhanToi) + '<p class="note">' + esc(C.SAO_HAN_NOTE) + '</p>' + (C.DOI_THANH_VIEC ? card('<h4 class="ct">Từ quan niệm dân gian sang việc làm được ngay</h4>' + tl(C.DOI_THANH_VIEC.map(function (r) { return ['✦ ' + r[0], r[1]]; }))) : '') + (C.LUU_Y_SAO_HAN ? more('Cách tính sao hạn, chỗ các nguồn mâu thuẫn, và cách hiểu cho đúng', K.points(C.LUU_Y_SAO_HAN.join(' '))) : '');
   }
 
   /* ---------- KẾ HOẠCH 30 NGÀY ---------- */
