@@ -134,7 +134,7 @@
   var ZON = null, SUBS = {};
   /* nhận ra khu của từng khối theo chữ đầu khối (số khối thay đổi theo ngày sinh nên không dùng số thứ tự) */
   var SPLIT = {
-    'sec-than-so': [['Tổng quan', /^$/], ['Đời thường', /ngoài đời thật|thấy đúng mấy câu|Việc nên làm trong 30 ngày/i], ['6 con số', /6 CON SỐ|Sáu con số|đánh nhau|Biểu đồ ngày sinh|cần bồi đắp/i], ['Năm và tháng', /NĂM CÁ NHÂN/i], ['Đỉnh cao', /mốc đổi giai đoạn|giai đoạn đỉnh cao/i]],
+    'sec-than-so': [['Tổng quan', /^$/], ['Đời thường', /ngoài đời thật|thấy đúng mấy câu|Việc nên làm trong 30 ngày/i], ['6 con số', /6 CON SỐ|Sáu con số|đánh nhau|Biểu đồ ngày sinh|cần bồi đắp/i], ['Năm và tháng', /NĂM CÁ NHÂN/i], ['Đỉnh cao', /mốc đổi giai đoạn|giai đoạn đỉnh cao/i], ['Chuyên sâu', /^\s*Luận giải chuyên sâu/]],
     'sec-la-so': [['Tổng quan', /^$/], ['Mệnh', /^\s*Cung Mệnh/],['Quan Lộc', /^\s*Cung Quan Lộc/],['Tài Bạch', /^\s*Cung Tài Bạch/],['Phu Thê', /^\s*Cung Phu Thê/],['Phụ Mẫu', /^\s*Cung Phụ Mẫu/],['Huynh Đệ', /^\s*Cung Huynh Đệ/],['Tử Tức', /^\s*Cung Tử Tức/],['Tật Ách', /^\s*Cung Tật Ách/],['Điền Trạch', /^\s*Cung Điền Trạch/],['Nô Bộc', /^\s*Cung Nô Bộc/],['Phúc Đức', /^\s*Cung Phúc Đức/],['Thiên Di', /^\s*Cung Thiên Di/], ['Năm nay', /^\s*Luận năm/]],
     'sec-ban-do-sao': [['Tổng quan', /^$/], ['Mặt Trời', /^\s*Mặt Trời ở/], ['Mặt Trăng', /^\s*Mặt Trăng ở/], ['Cung Mọc', /^\s*Cung Mọc/], ['Kim, Hỏa, Thủy', /^\s*Sao Kim, Sao Hỏa/], ['Mộc, Thổ', /^\s*Sao Mộc và/], ['Thế hệ', /^\s*Ba hành tinh xa/], ['12 nhà', /^\s*12 nhà/], ['Góc chiếu', /^\s*Góc chiếu/]],
     'sec-ban-do-so': [['Tổng quan', /^$/], ['Ngày sinh và tên', /^\s*Biểu đồ ngày sinh/], ['Mũi tên', /^\s*Mũi tên của bạn/], ['Chu kỳ 9 năm', /^\s*Chu kỳ 9 năm/], ['Hợp số', /^\s*Bạn hợp với con số/]],

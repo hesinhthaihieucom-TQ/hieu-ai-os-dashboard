@@ -94,6 +94,26 @@
       return K.callout('🕯️', x.ten + ' (ở chỉ số ' + d.chiSo + ')', '<p>' + K.rich(x.nghia) + '</p><p class="co-m">' + K.rich(x.doi) + '</p>' + (ct ? more('Biểu hiện đời thường', K.points(ct.bieuHien)) + (ct.vuotQua ? '<h5 class="co-k">Cách vượt qua</h5>' + K.check(ct.vuotQua.replace(/([.!?])\s+/g, '$1|').split('|').filter(Boolean)) : '') : ''));
     }).join(''));
     if (T.soThieuTrongTen.length) h += card('<h4 class="ct">Năng lượng cần bồi đắp</h4><p class="muted sm">Tên khai sinh của bạn chưa có các số này, bạn cần chủ động luyện:</p>' + K.chips(T.soThieuTrongTen.map(function (n) { return 'Số ' + n; }), 'v') + '<div class="tiles">' + T.soThieuTrongTen.map(function (n, i) { return '<div class="miss" style="--c:' + ['#6D35D9', '#D2358A', '#F23AA2', '#622E9E', '#833BD6'][i % 5] + '"><span>' + n + '</span><p>' + K.rich(C.SO_THIEU[n]) + '</p></div>'; }).join('') + '</div>');
+    h += secDai(T.duongDoi);
+    return h;
+  }
+
+
+  /* luận giải chuyên sâu theo từng chương (văn Gemini đã dọn): mỗi chương một thẻ riêng để khóa theo thẻ */
+  function secDai(n) {
+    var D = (C.DAI || {})[n]; if (!D) return '';
+    var S = C.SO[n] || {}, h = card('<h4 class="ct">Luận giải chuyên sâu số ' + n + ': ' + esc(D.tit) + '</h4><p class="muted sm">Bản đọc đầy đủ qua 8 chương: ngày điển hình, công việc, tiền bạc, tình yêu, gia đình, sức khỏe, từng thập niên và 5 lỗi hay lặp lại cùng cách sửa trong 30 ngày.</p>');
+    D.ph.forEach(function (c, ci) {
+      var body;
+      if (/^Năm lỗi/.test(c.h)) {
+        body = c.p.map(function (p, i) { return '<div class="ls-it"><span class="ls-tag ls-x">LỖI ' + (i + 1) + '</span><div><p>' + K.rich(p.replace(/^Lỗi thứ [a-zà-ỹ]+ là /i, '').replace(/^./, function (x) { return x.toUpperCase(); })) + '</p></div></div>'; }).join('');
+      } else {
+        var first = c.p.slice(0, 2).map(function (p, i) { return i === 0 ? K.lead(p) : '<p class="lead-p">' + K.rich(p) + '</p>'; }).join('');
+        var rest = c.p.slice(2).map(function (p) { return '<p class="lead-p">' + K.rich(p) + '</p>'; }).join('');
+        body = first + (rest ? '<details class="mr"><summary>Đọc tiếp</summary>' + rest + '</details>' : '');
+      }
+      h += card('<h4 class="ct">' + esc(c.h) + '</h4><div class="dai">' + body + '</div>');
+    });
     return h;
   }
 
