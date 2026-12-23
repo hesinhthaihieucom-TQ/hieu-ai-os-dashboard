@@ -46,7 +46,7 @@
     // đời sống
     var SAU = ((C.SAU || {}).SO || {})[T.duongDoi] || {};
     h += card('<h4 class="ct">Số ' + T.duongDoi + ' ngoài đời thật</h4>' + areaTabs([['work', 'Công việc', S.congViec, SAU.congViec], ['money', 'Tiền bạc', S.tienBac, SAU.tienBac], ['love', 'Tình yêu', S.tinhYeu, SAU.tinhYeu], ['home', 'Gia đình', S.giaDinh, SAU.giaDinh], ['pulse', 'Sức khỏe', S.sucKhoe, SAU.sucKhoe]], '#6D35D9'));
-    h += card('<h4 class="ct">Bạn thấy đúng mấy câu?</h4><p class="muted sm">Chạm vào câu nào giống bạn.</p>' + K.check(S.nhanRa), '') +
+    h +=
       card('<h4 class="ct">Việc nên làm trong 30 ngày tới</h4>' + K.check(S.nenLam, 'Tick khi đã làm') + '<h4 class="ct" style="margin-top:1rem">Nghề thường hợp</h4>' + K.chips(K.splitList(S.nghe), 'v') + (S.kiet ? K.callout('🔋', 'Dễ kiệt sức khi', '<p>' + K.rich(S.kiet) + '</p>') : ''));
     h += card('<h4 class="ct">Các mốc đổi giai đoạn lớn</h4>' + K.path([{ dot: m1, t: 'Khoảng ' + m1 + ' tuổi', sub: 'mốc thứ nhất', c: '#6D35D9', x: 'Việc, vai trò hoặc cách sống bạn từng chắc chắn bắt đầu xoay chuyển.' }, { dot: m1 + 9, t: 'Khoảng ' + (m1 + 9) + ' tuổi', sub: 'mốc thứ hai', c: '#D2358A', x: 'Chín năm sau, một chương mới mở ra. Thường là lúc nhìn lại và chọn lại.' }, { dot: m1 + 18, t: 'Khoảng ' + (m1 + 18) + ' tuổi', sub: 'mốc thứ ba', c: '#E53A9B', x: 'Chặng trưởng thành, nhiều người đổi cách sống và cách nhìn tiền bạc, gia đình.' }]) + '<p class="note">Công thức: 36 trừ số gốc ' + base + '. ' + esc(S.nguon || '') + '</p>' + more('Vì sao mỗi trang thần số học có thể ra một số khác nhau?', K.points((C.LUU_Y_CACH_TINH || []).join(' '))));
     // sáu con số
