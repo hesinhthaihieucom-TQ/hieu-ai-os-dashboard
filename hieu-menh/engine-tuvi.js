@@ -65,32 +65,65 @@
     var hong = 3 - yZ; add('Hồng Loan', hong, 'cat'); add('Thiên Hỉ', hong + 6, 'cat');
     add('Long Trì', 4 + yZ, 'cat'); add('Phượng Các', 10 - yZ, 'cat');
     add('Thiên Hình', 9 + m - 1, 'sat'); add('Thiên Riêu', 1 + m - 1, 'sat');
+
+    /* ---- các sao nhỏ (đối chiếu với lá số mẫu của tracuutuvi): đều xếp vào nhóm 'trung' để không làm lệch điểm ---- */
+    var BS = ['Bác Sĩ', 'Lực Sĩ', 'Thanh Long', 'Tiểu Hao', 'Tướng Quân', 'Tấu Thư', 'Phi Liêm', 'Hỷ Thần', 'Bệnh Phù', 'Đại Hao', 'Phục Binh', 'Quan Phủ'];
+    BS.forEach(function (n, i) { add(n, lt + (thuan ? i : -i), 'trung'); });
+    var gz = gi;
+    add('Đào Hoa', [3, 9, 6, 0][gz], 'trung'); add('Hoa Cái', [10, 4, 1, 7][gz], 'trung'); add('Kiếp Sát', [11, 5, 2, 8][gz], 'trung');
+    add('Phá Toái', [5, 9, 1][[[0, 6, 3, 9], [2, 8, 5, 11], [4, 10, 1, 7]].findIndex(function (g) { return g.indexOf(yZ) >= 0; })], 'trung');
+    var cq = [[11, 0, 1], [2, 3, 4], [5, 6, 7], [8, 9, 10]].findIndex(function (g) { return g.indexOf(yZ) >= 0; });
+    add('Cô Thần', [2, 5, 8, 11][cq], 'trung'); add('Quả Tú', [10, 1, 4, 7][cq], 'trung');
+    add('Thiên Khốc', 6 - yZ, 'trung'); add('Thiên Hư', 6 + yZ, 'trung');
+    add('Thiên Quan', [7, 4, 5, 2, 3, 9, 11, 9, 10, 6][yC], 'trung'); add('Thiên Phúc', [9, 8, 0, 11, 3, 2, 6, 5, 6, 5][yC], 'trung');
+    add('Thiên Đức', yZ + 9, 'trung'); add('Nguyệt Đức', yZ + 5, 'trung');
+    add('Lưu Hà', [9, 10, 7, 8, 5, 6, 4, 3, 11, 2][yC], 'trung'); add('Thiên Trù', [5, 6, 0, 5, 6, 8, 2, 6, 9, 10][yC], 'trung');
+    add('Quốc Ấn', [10, 11, 1, 2, 1, 2, 4, 5, 7, 8][yC], 'trung');
+    add('Thiên Y', 1 + m - 1, 'trung'); add('Thiên Giải', 8 + m - 1, 'trung'); add('Địa Giải', 7 + m - 1, 'trung');
+    var vx = mod(10 - h, 12), vk = mod(4 + h, 12), tp = mod(4 + m - 1, 12), hb = mod(10 - (m - 1), 12);
+    add('Tam Thai', tp + d - 1, 'trung'); add('Bát Tọa', hb - (d - 1), 'trung');
+    add('Ân Quang', vx + d - 2, 'trung'); add('Thiên Quý', vk + d - 2, 'trung');
+    add('Thai Phụ', vk + 2, 'trung'); add('Phong Cáo', vk - 2, 'trung');
+    add('Thiên Tài', menh + yZ, 'trung'); add('Thiên Thọ', than + yZ, 'trung');
+    /* Thiên Thương ở Nô Bộc, Thiên Sứ ở Tật Ách */
+    add('Thiên Thương', menh + 5, 'trung'); add('Thiên Sứ', menh + 7, 'trung');
+    add('Thiên La', 4, 'trung'); add('Địa Võng', 10, 'trung'); add('Thiên Không', yZ + 1, 'trung');
+    add('Đẩu Quân', yZ - (m - 1) + h, 'trung');
     /* Tứ Hóa theo can năm */
     var th = TU_HOA[yC], tuHoa = th.map(function (s, i) { return { sao: s, hoa: TH_TEN[i] }; });
     /* Tràng Sinh */
     var tsStart = { 4: 5, 3: 11, 2: 8, 5: 8, 6: 2 }[cuc], ts = {};
-    for (var i = 0; i < 12; i++) ts[mod(tsStart + (thuan ? i : -i), 12)] = TRANG_SINH[i];
+    for (var i = 0; i < 12; i++) ts[mod(tsStart + (thuan ? -i : i), 12)] = TRANG_SINH[i];
     /* 12 cung */
     var cung = [];
     for (var p = 0; p < 12; p++) {
       var k = mod(p - menh, 12), dh = mod((thuan ? (k) : (-k)), 12);
       var tuoi = cuc + dh * 10;
-      cung.push({ pos: p, chi: CHI[p], can: CAN[canCung(yC, p)], ten: CUNG[k], k: k, than: p === than, chinh: [], phu: [], sat: [], tsinh: ts[p], daiHan: [tuoi, tuoi + 9], hoa: [] });
+      cung.push({ pos: p, chi: CHI[p], can: CAN[canCung(yC, p)], ten: CUNG[k], k: k, than: p === than, chinh: [], phu: [], sat: [], trung: [], tsinh: ts[p], daiHan: [tuoi, tuoi + 9], hoa: [] });
     }
     sao.forEach(function (s) {
       var c = cung[s.pos], hoa = null; tuHoa.forEach(function (t) { if (t.sao === s.ten) hoa = t.hoa; });
       var o = { ten: s.ten, hoa: hoa };
-      if (s.loai === 'chinh') c.chinh.push(o); else if (s.loai === 'sat') c.sat.push(o); else c.phu.push(o);
+      if (s.loai === 'chinh') c.chinh.push(o); else if (s.loai === 'sat') c.sat.push(o); else if (s.loai === 'trung') c.trung.push(o); else c.phu.push(o);
       if (hoa) c.hoa.push(s.ten + ' ' + hoa);
     });
+    var tuanS = mod(yZ - yC, 12), tuan = [mod(tuanS + 10, 12), mod(tuanS + 11, 12)], triet = [[8, 9], [6, 7], [4, 5], [2, 3], [0, 1]][yC % 5];
+    cung.forEach(function (c) { c.tuan = tuan.indexOf(c.pos) >= 0; c.triet = triet.indexOf(c.pos) >= 0; });
+    var n60 = 0; for (var q4 = 0; q4 < 60; q4++) if (q4 % 10 === yC && q4 % 12 === yZ) n60 = q4;
+    var CL_NAM = [12, 9, 6, 7, 12, 5, 9, 8, 7, 8, 15, 9, 16, 8, 8, 19, 12, 6, 8, 7, 5, 15, 6, 16, 15, 7, 9, 12, 10, 7, 15, 6, 5, 14, 14, 9, 7, 7, 9, 12, 8, 7, 13, 5, 14, 5, 9, 17, 5, 7, 12, 8, 8, 6, 19, 6, 8, 16, 10, 6];
+    var CL_THANG = [6, 7, 18, 9, 5, 16, 9, 15, 18, 8, 9, 5];
+    var CL_NGAY = [5, 10, 8, 15, 16, 15, 8, 16, 8, 16, 9, 17, 8, 17, 10, 8, 9, 18, 5, 15, 10, 9, 8, 9, 15, 18, 7, 8, 16, 6];
+    var CL_GIO = [16, 6, 7, 10, 9, 16, 10, 8, 8, 9, 6, 6];
+    var cl = CL_NAM[n60] + CL_THANG[lunar.month - 1] + CL_NGAY[d - 1] + CL_GIO[h];
     var TT = ['Thái Tuế', 'Thiếu Dương', 'Tang Môn', 'Thiếu Âm', 'Quan Phù', 'Tử Phù', 'Tuế Phá', 'Long Đức', 'Bạch Hổ', 'Phúc Đức', 'Điếu Khách', 'Trực Phù'];
     for (var q2 = 0; q2 < 12; q2++) cung[mod(yZ + q2, 12)].tt = TT[q2];
     var lai = 0; for (var q3 = 0; q3 < 12; q3++) { var pp = mod(2 + q3, 12); if (canCung(yC, pp) === yC) { lai = pp; break; } }
     return {
+      canLuong: { chi: cl, text: Math.floor(cl / 10) + ' lượng ' + (cl % 10) + ' chỉ' }, tuan: tuan, triet: triet,
       laiNhan: cung[lai].ten, yearCan: yC, yearChi: yZ, gender: gender,
       menh: menh, than: than, cuc: cuc, cucTen: CUC_TEN[cuc], cucHanh: CUC_HANH[cuc], tuVi: tv, thienPhu: pf,
       amDuong: (duong ? 'Dương' : 'Âm') + ' ' + (gender === 'nam' ? 'Nam' : 'Nữ'), thuan: thuan,
-      chuMenh: CHU_MENH[menh], chuThan: CHU_THAN[yZ], tuHoa: tuHoa, cung: cung, thang: m, gio: CHI[h]
+      chuMenh: CHU_MENH[yZ], chuThan: CHU_THAN[yZ], tuHoa: tuHoa, cung: cung, thang: m, gio: CHI[h]
     };
   }
   /* ---------- chấm điểm, cách cục, thế cục, lưu niên ---------- */

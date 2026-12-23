@@ -38,7 +38,27 @@
     var L2 = R.amLich;
     return '<div class="lsg">' + ls.cung.map(function (c) { return chiCell(ls, c); }).join('') +
       '<div class="lsg-c"><b>' + esc(v.name) + '</b><span>Âm lịch ' + L2.day + '/' + L2.month + (L2.leap ? ' nhuận' : '') + ' năm ' + esc(R.canChi.nam.ten) + '</span><span>Giờ ' + esc(ls.gio) + (hh ? ' · ' + hh : '') + '</span><span>' + esc(R.napAm.ten) + '</span><span>' + esc(ls.cucTen) + ' · ' + esc(ls.amDuong) + '</span></div></div>' +
-      '<div class="ls-leg"><span><b class="ls-d1"></b> sao hỗ trợ</span><span><b class="ls-d2"></b> sao thử thách</span><span><i class="ls-hoa">Lộc</i> tứ hóa</span><span>số nhỏ = đại hạn (tuổi)</span></div>';
+      '<div class="ls-leg"><span><b class="ls-d1"></b> sao hỗ trợ</span><span><b class="ls-d2"></b> sao thử thách</span><span><i class="ls-hoa">Lộc</i> tứ hóa</span><span>số nhỏ = đại hạn (tuổi)</span></div>' + fullChart(ls, R, v, hh);
+  }
+
+  var CATD = {}, SATD = {};
+  L.CAT.concat(['Thanh Long', 'Bác Sĩ', 'Lực Sĩ', 'Tướng Quân', 'Tấu Thư', 'Hỷ Thần', 'Thiên Quan', 'Thiên Phúc', 'Thiên Đức', 'Nguyệt Đức', 'Quốc Ấn', 'Thiên Trù', 'Thiên Y', 'Thiên Giải', 'Địa Giải', 'Tam Thai', 'Bát Tọa', 'Ân Quang', 'Thiên Quý', 'Thai Phụ', 'Phong Cáo', 'Thiên Tài', 'Thiên Thọ', 'Long Đức', 'Phúc Đức', 'Thiếu Dương', 'Thiếu Âm']).forEach(function (n) { CATD[n] = 1; });
+  L.SAT.concat(['Tiểu Hao', 'Đại Hao', 'Bệnh Phù', 'Phục Binh', 'Quan Phủ', 'Kiếp Sát', 'Phá Toái', 'Cô Thần', 'Quả Tú', 'Thiên Khốc', 'Thiên Hư', 'Thiên La', 'Địa Võng', 'Lưu Hà', 'Thiên Thương', 'Thiên Sứ', 'Thiên Không', 'Tang Môn', 'Bạch Hổ', 'Điếu Khách', 'Tuế Phá', 'Tử Phù', 'Quan Phù']).forEach(function (n) { SATD[n] = 1; });
+  function nm(s) { var c = CATD[s.ten] ? 'c' : SATD[s.ten] ? 's' : 'n'; return '<span class="' + c + '">' + esc(s.ten) + (s.hoa ? '<i class="ls-hoa">' + esc(s.hoa.replace('Hóa ', 'Hóa ')) + '</i>' : '') + '</span>'; }
+  function fullChart(ls, R, v, hh) {
+    var cells = ls.cung.map(function (c) {
+      var g = GRID[c.pos], all = c.phu.concat(c.sat, c.trung).slice(), tt = c.tt ? [{ ten: c.tt }] : [];
+      var order = all.concat(tt).sort(function (a, b) { var r = function (x) { return CATD[x.ten] ? 0 : SATD[x.ten] ? 1 : 2; }; return r(a) - r(b); });
+      var marks = [c.tuan ? 'Tuần' : '', c.triet ? 'Triệt' : ''].filter(Boolean);
+      return '<div class="lsf' + (c.pos === ls.menh ? ' menh' : '') + '" style="grid-row:' + g[0] + ';grid-column:' + g[1] + '"><div class="lsf-h"><i>' + esc(c.can + ' ' + c.chi) + '</i><b>' + esc(c.ten.toUpperCase()) + (c.than ? ' &lt;THÂN&gt;' : '') + '</b><em>' + c.daiHan[0] + '</em></div>' +
+        '<div class="lsf-c">' + (c.chinh.length ? c.chinh.map(function (s) { return '<span>' + esc(s.ten) + (s.hoa ? '<i class="ls-hoa">' + esc(s.hoa) + '</i>' : '') + '</span>'; }).join('') : '<em class="ls-vo">vô chính diệu</em>') + '</div>' +
+        '<div class="lsf-p">' + order.map(nm).join('') + '</div>' +
+        '<div class="lsf-f"><span>' + esc(c.tsinh || '') + '</span>' + marks.map(function (m) { return '<b>' + m + '</b>'; }).join('') + '</div></div>';
+    }).join('');
+    var L2 = R.amLich;
+    return '<details class="lsfull"><summary>Xem lá số đầy đủ (kéo ngang)</summary><div class="lsw-s"><div class="lsw">' + cells +
+      '<div class="lsg-c"><b>' + esc(v.name) + '</b><span>Dương lịch ' + v.d + '/' + v.m + '/' + v.y + (hh ? ' · ' + hh : '') + '</span><span>Âm lịch ' + L2.day + '/' + L2.month + (L2.leap ? ' nhuận' : '') + ' năm ' + esc(R.canChi.nam.ten) + '</span><span>' + esc(R.napAm.ten) + ' · ' + esc(ls.cucTen) + '</span><span>' + esc(ls.amDuong) + ' · Cân lượng ' + esc(ls.canLuong.text) + '</span><span>Chủ mệnh: ' + esc(ls.chuMenh) + ' · Chủ thân: ' + esc(ls.chuThan) + '</span><span>Lai nhân: cung ' + esc(ls.laiNhan) + '</span></div></div></div>' +
+      '<p class="muted sm" style="margin:.5rem 0 0">Chữ tím là sao hỗ trợ, chữ hồng là sao thử thách, chữ xám là sao trung tính. Số bên phải tiêu đề là tuổi bắt đầu đại hạn.</p></details>';
   }
   function mini(ls, pos) {
     var tam = T.tamPhuong(pos), cells = ls.cung.map(function (c) {
@@ -53,6 +73,12 @@
   function saoLine(ten, k) { var s = L.SAO[ten]; return s ? s.c[k] : (L.PHU[ten] || ''); }
   function saoMo(ten) { return (L.SAO[ten] && L.SAO[ten].mo) || L.PHU[ten] || ''; }
 
+  function canLuongText(c) {
+    return c < 30 ? 'Cân lượng nhẹ: bạn phải tự mình gây dựng từ nhỏ, gặp thử thách sớm nhưng chính điều đó rèn nên bản lĩnh và sự độc lập.' :
+      c < 45 ? 'Cân lượng vừa phải: cuộc sống bình ổn, cần chăm chỉ và biết tính toán để đi lên từng bước.' :
+      c < 60 ? 'Cân lượng khá: có phúc nền, làm ăn thuận hơn mức trung bình, gặp khó thì thường có quý nhân đỡ.' :
+      'Cân lượng nặng: phúc dày, nhiều cơ hội lớn và vị thế tốt; điều cần giữ là đức độ để giữ được phúc.';
+  }
   function bars(ls) {
     return '<div class="lsb">' + ZORD.map(function (n) {
       var c = ls.cung.filter(function (x) { return x.ten === n; })[0];
@@ -82,6 +108,8 @@
       kv('Chủ thân', 'Sao ' + ls.chuThan, saoMo(ls.chuThan) + ' Ngôi sao chủ phần đời sau của bạn, từ khoảng 30 tuổi trở đi.') +
       kv('Lai nhân', 'Cung ' + ls.laiNhan, L.LAI[ls.laiNhan]) +
       kv('Thân cư', 'Cung ' + ls.cung[ls.than].ten, thanTxt) +
+      kv('Cân lượng', ls.canLuong.text, canLuongText(ls.canLuong.chi)) +
+      kv('Tuần và Triệt', 'Tuần ' + ls.tuan.map(function (p) { return T.CHI[p]; }).join('–') + ' · Triệt ' + ls.triet.map(function (p) { return T.CHI[p]; }).join('–'), 'Hai cặp cung bị "che" của lá số. Sao nằm trong cung Tuần thì mờ đi lúc đầu nhưng khá lên về sau; sao nằm trong cung Triệt thì bị cắt ngang, việc dễ gián đoạn rồi làm lại, nhất là trước tuổi 30.') +
       kv('Âm dương', ls.amDuong, 'Hướng đi của vòng đại hạn là ' + (ls.thuan ? 'thuận' : 'nghịch') + ': các giai đoạn 10 năm lần lượt đi qua các cung theo chiều ' + (ls.thuan ? 'thuận' : 'ngược') + ' từ cung Mệnh.'));
 
     /* 3. bức tranh 12 cung */
@@ -100,7 +128,7 @@
     ZORD.forEach(function (n, zi) {
       var c = ls.cung.filter(function (x) { return x.ten === n; })[0], k = c.k, d = L.CUNG[n];
       /* a. đầu trang cung */
-      var tags = [c.chi, c.can + ' ' + c.chi, 'Đại hạn ' + c.daiHan[0] + '–' + c.daiHan[1] + ' tuổi'].concat(c.tsinh ? ['Tràng Sinh: ' + c.tsinh] : []).concat(c.than ? ['Thân cư tại đây'] : []);
+      var tags = [c.chi, c.can + ' ' + c.chi, 'Đại hạn ' + c.daiHan[0] + '–' + c.daiHan[1] + ' tuổi'].concat(c.tsinh ? ['Tràng Sinh: ' + c.tsinh] : []).concat(c.than ? ['Thân cư tại đây'] : []).concat(c.tuan ? ['Tuần'] : []).concat(c.triet ? ['Triệt'] : []);
       h += card('<h4 class="ct">Cung ' + esc(n) + '</h4><div class="ls-sc"><div class="ls-sn"><b>' + c.diem + '</b><small>/100</small></div><div>' + tag(c.nhan) + '<div class="tags" style="margin-top:.4rem">' + tags.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '</div></div></div>' +
         '<p>' + K.rich(d.y) + '</p><p class="muted sm">Câu hỏi của cung này: ' + esc(d.hoi) + '</p>' + mini(ls, c.pos));
       /* b. chính tinh */
@@ -123,6 +151,9 @@
       });
       c.chinh.concat(c.phu).forEach(function (s) { if (s.hoa) it2 += '<div class="ls-it">' + tag(/Kỵ/.test(s.hoa) ? 'XẤU' : 'TỐT') + '<div><b>' + esc(s.ten) + ' ' + esc(s.hoa) + '</b><p>' + esc(L.TUHOA[s.hoa]) + '</p></div></div>'; });
       if (c.tt && L.TT[c.tt]) it2 += '<div class="ls-it">' + tag('BÌNH HÒA') + '<div><b>Sao ' + esc(c.tt) + ' (vòng Thái Tuế)</b><p>' + esc(L.TT[c.tt]) + '</p></div></div>';
+      if (c.tuan) it2 += '<div class="ls-it">' + tag('BÌNH HÒA') + '<div><b>Cung ' + esc(n) + ' có Tuần</b><p>Các sao trong cung bị che mờ lúc đầu, kết quả đến chậm; càng về sau (nhất là sau 30 tuổi) cung này càng sáng lên.</p></div></div>';
+      if (c.triet) it2 += '<div class="ls-it">' + tag('BÌNH HÒA') + '<div><b>Cung ' + esc(n) + ' có Triệt</b><p>Việc của cung này dễ bị cắt ngang, phải làm lại một lần; sau khi vượt qua thì bền hơn. Ít ảnh hưởng hơn sau 30 tuổi.</p></div></div>';
+      if (c.trung.length) it2 += '<div class="ls-it">' + tag('BÌNH HÒA') + '<div><b>Các sao nhỏ trong cung ' + esc(n) + '</b><div class="tags" style="margin-top:.4rem">' + c.trung.map(function (s) { return '<span class="tag ' + (CATD[s.ten] ? 'v' : '') + '">' + esc(s.ten) + '</span>'; }).join('') + '</div></div></div>';
       if (it2) h += card('<h4 class="ct">Phụ tinh và tứ hóa tại cung ' + esc(n) + '</h4>' + it2);
       /* d. riêng từng cung */
       if (n === 'Quan Lộc') {
