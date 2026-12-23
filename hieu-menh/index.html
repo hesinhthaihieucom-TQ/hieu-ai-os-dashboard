@@ -449,6 +449,24 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 .cg-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.4px solid #D2358A;color:#D2358A;flex:none}
 .gi-w{width:auto!important;height:auto!important;border:0!important;background:none!important;padding:0!important;border-radius:0!important;box-shadow:none!important;color:inherit}.msg3 .gi-w,.co-h .gi-w,.sh .gi-w{margin:0}
 #r-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:.5rem 2px}#r-tabs::-webkit-scrollbar{display:none}#r-tabs a{flex:none;white-space:nowrap}
+
+/* ô chọn nghề, tình cảm, gia đình */
+.pick{display:flex;flex-wrap:wrap;gap:.5rem}
+.pick label{margin:0;cursor:pointer}.pick input{display:none}
+.pick span{display:block;padding:.6rem .95rem;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--muted) 30%,transparent);font-weight:600;font-size:.98rem;transition:.15s}
+.pick label:has(input:checked) span{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 9%,#fff);color:var(--primary)}
+/* bản đồ đời bạn: các vai trò quanh con số */
+.rmap{display:block;width:100%;max-width:380px;margin:.2rem auto 0;overflow:visible}
+.rmap text{font-family:'Be Vietnam Pro',sans-serif}
+.prof{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 .2rem}
+.prof span{padding:.3rem .8rem;border-radius:999px;font-size:.92rem;font-weight:700;color:var(--primary);border:1px solid rgba(109,53,217,.3);background:rgba(109,53,217,.06)}
+.scene{margin-top:12px;border-radius:20px;background:#fff;border:1px solid rgba(109,53,217,.14);border-top:3px solid var(--c);padding:14px 16px}
+.sc-h{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}
+.sc-h .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.4px solid color-mix(in srgb,var(--c) 50%,transparent);color:var(--c);flex:none}
+.sc-h b{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--c)}.sc-h small{display:block;font-size:.85rem;color:var(--muted);font-weight:500;font-family:'Be Vietnam Pro',sans-serif}
+.bub{position:relative;border-radius:18px 18px 18px 4px;padding:12px 14px;background:color-mix(in srgb,var(--c) 8%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,transparent);line-height:1.65}
+.sc-y{display:flex;gap:10px;align-items:flex-start;margin-top:.7rem;padding-top:.7rem;border-top:1px dashed rgba(109,53,217,.2);font-size:.96rem;line-height:1.6}.sc-y .gi{color:var(--c);margin-top:.2em}
+.sc-y small{display:block;font-weight:800;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 </style>
 </head>
 <body>
@@ -518,6 +536,34 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
           <label><input type="radio" name="g" value="khac"><span>Khác</span></label>
         </div>
       </div>
+      <div class="field">
+        <label>Nghề của bạn <span class="muted" style="font-weight:400">(không bắt buộc, để ví dụ sát đời bạn hơn)</span></label>
+        <div class="pick" id="p-job">
+          <label><input type="radio" name="job" value="nv"><span>Nhân viên</span></label>
+          <label><input type="radio" name="job" value="sep"><span>Quản lý, sếp</span></label>
+          <label><input type="radio" name="job" value="chu"><span>Chủ kinh doanh</span></label>
+          <label><input type="radio" name="job" value="tudo"><span>Làm tự do</span></label>
+          <label><input type="radio" name="job" value="noitro"><span>Nội trợ</span></label>
+          <label><input type="radio" name="job" value="sv"><span>Đang đi học</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tình cảm <span class="muted" style="font-weight:400">(không bắt buộc)</span></label>
+        <div class="pick" id="p-st">
+          <label><input type="radio" name="st" value="doc"><span>Độc thân</span></label>
+          <label><input type="radio" name="st" value="yeu"><span>Đang yêu</span></label>
+          <label><input type="radio" name="st" value="kethon"><span>Đã có gia đình</span></label>
+          <label><input type="radio" name="st" value="don"><span>Ly hôn, đơn thân</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Gia đình bạn đang có <span class="muted" style="font-weight:400">(chọn được nhiều)</span></label>
+        <div class="pick" id="p-fam">
+          <label><input type="checkbox" name="fam" value="con"><span>Có con</span></label>
+          <label><input type="checkbox" name="fam" value="dau"><span>Ở chung nhà chồng, nhà vợ</span></label>
+          <label><input type="checkbox" name="fam" value="bm"><span>Đang lo cho bố mẹ</span></label>
+        </div>
+      </div>
       <div class="err" id="f-err" role="alert"></div>
       <button class="btn" type="submit">✦ Xem luận giải của tôi</button>
     </form>
@@ -536,6 +582,7 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
       <a href="#sec-than-so">Thần số học</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
       <a href="#sec-hoang-dao">Hoàng đạo</a><a href="#sec-nang-luong">Hợp mệnh</a><a href="#sec-nam-nay">Năm nay</a><a href="#sec-ke-hoach">30 ngày</a>
     </div>
+    <div class="res-sec" id="sec-doi-ban"></div>
     <div class="res-sec" id="sec-than-so"></div>
     <div class="res-sec" id="sec-tu-vi"></div>
     <div class="res-sec" id="sec-hoang-dao"></div>

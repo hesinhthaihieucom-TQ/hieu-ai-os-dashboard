@@ -74,5 +74,5 @@
       t.parentNode.replaceChild(frag, t);
     });
   }
-  V.ico = ico; V.icoMap = MAP; V.deemojiDom = deemojiDom;
+  V.icoRaw = function (n) { n = String(n).replace(/[\uFE0E\uFE0F]/g, ''); return P[n] || P[MAP[n]] || P.spark; }; V.ico = ico; V.icoMap = MAP; V.deemojiDom = deemojiDom;
 })();

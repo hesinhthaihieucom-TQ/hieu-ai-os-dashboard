@@ -25,7 +25,8 @@
 
   function read() {
     var g = document.querySelector('input[name=g]:checked');
-    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, g: g ? g.value : 'nu' };
+    var jb = document.querySelector('input[name=job]:checked'), st = document.querySelector('input[name=st]:checked'), fm = []; document.querySelectorAll('input[name=fam]:checked').forEach(function (x) { fm.push(x.value); });
+    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, g: g ? g.value : 'nu', job: jb ? jb.value : '', st: st ? st.value : '', fam: fm };
   }
   function save(done) { try { var v = read(); v.done = done ? 1 : 0; localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function restore() {
@@ -33,11 +34,14 @@
       var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!v) return null;
       $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || '';
       var r = document.querySelector('input[name=g][value=' + (v.g || 'nu') + ']'); if (r) r.checked = true;
+      ['job', 'st'].forEach(function (n) { var x = v[n] && document.querySelector('input[name=' + n + '][value=' + v[n] + ']'); if (x) x.checked = true; });
+      (v.fam || []).forEach(function (f) { var x = document.querySelector('input[name=fam][value=' + f + ']'); if (x) x.checked = true; });
       return v;
     } catch (e) { return null; }
   }
   ['f-name', 'f-d', 'f-m', 'f-y', 'f-h'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
   $('f-name').addEventListener('input', function () { save(false); });
+  document.querySelectorAll('input[name=job],input[name=st],input[name=fam]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
   document.querySelectorAll('input[name=g]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
 
   var LAST = null;
@@ -72,6 +76,7 @@
       '<div class="msg-badges"><span>✦ Đường đời ' + T.duongDoi + '</span><span>🐾 Tuổi ' + esc(R.conGiap.ten) + '</span><span>☯ ' + esc(R.napAm.ten) + '</span><span>☾ ' + esc(R.cungHoangDao.ten) + '</span></div>' +
       '<p>' + window.HMV.rich(S.tomTat) + ' Năm nay (' + esc(R.namNay.canChi) + ') bạn đang ở <b>' + esc(N.ten.toLowerCase()) + '</b>: ' + window.HMV.rich(N.tomTat.toLowerCase()) + '</p>' +
       '<div class="msg3"><div><span>✨</span><div><b>Điều giúp bạn tỏa sáng</b><p>' + window.HMV.rich(S.manh[0]) + '</p></div></div><div><span>⚠️</span><div><b>Điều cần để ý nhất</b><p>' + window.HMV.rich(S.thach[0]) + '</p></div></div><div><span>✅</span><div><b>Việc nên làm đầu tiên</b><p>' + window.HMV.rich(S.nenLam[0]) + '</p></div></div></div>';
+    $('sec-doi-ban').innerHTML = window.HMK.secDoiBan(R, v);
     $('sec-than-so').innerHTML = window.HMK.secThanSo(R);
     $('sec-tu-vi').innerHTML = window.HMK.secTuVi(R);
     $('sec-hoang-dao').innerHTML = window.HMK.secHoangDao(R);

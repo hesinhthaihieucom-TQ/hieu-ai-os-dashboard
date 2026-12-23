@@ -173,5 +173,53 @@
       card(K.path(wk.map(function (w, i) { return { dot: i + 1, t: w[0], c: w[2], html: K.check([w[1]]) }; })));
   }
 
-  window.HMK = { secThanSo: secThanSo, secTuVi: secTuVi, secHoangDao: secHoangDao, secNangLuong: secNangLuong, secNamNay: secNamNay, secKeHoach: secKeHoach };
+
+  /* ---------- BẢN ĐỒ ĐỜI BẠN: chọn nghề, tình cảm, gia đình thì ví dụ bám sát từng vai trò ---------- */
+  var JOB = { nv: ['Nhân viên', 'Làm nhân viên'], sep: ['Quản lý, sếp', 'Làm sếp'], chu: ['Chủ kinh doanh', 'Làm chủ'], tudo: ['Làm tự do', 'Làm chủ'], noitro: ['Nội trợ', 'Làm cha mẹ'], sv: ['Đang đi học', 'Làm con'] };
+  var ST = { doc: 'Độc thân', yeu: 'Đang yêu', kethon: 'Đã có gia đình', don: 'Ly hôn, đơn thân' };
+  var FAM = { con: 'Có con', dau: 'Ở chung nhà chồng, nhà vợ', bm: 'Đang lo cho bố mẹ' };
+  function seg(text, label) {
+    var m = String(text || '').match(new RegExp(label + ':\\s*(.*?)(?=\\s+Làm\\s[^:]{2,12}:|$)'));
+    return m ? label + ': ' + m[1].trim() : '';
+  }
+  function firstSent(t) { return (String(t || '').match(/^.{12,220}?[.!?](?=\s|$)/) || [String(t || '')])[0]; }
+  function roleMap(num, roles) {
+    var pos = { work: [64, 56], love: [256, 56], child: [30, 150], home: [160, 196], dau: [290, 150] }, i, o = '', ks = Object.keys(pos);
+    ks.forEach(function (k) { o += '<line x1="160" y1="116" x2="' + pos[k][0] + '" y2="' + pos[k][1] + '" stroke="' + (roles[k] ? '#FFD3A8' : '#D9CBEF') + '" stroke-width="' + (roles[k] ? 1.6 : 1) + '"' + (roles[k] ? '' : ' stroke-dasharray="3 5"') + '/>'; });
+    ks.forEach(function (k) {
+      var on = roles[k], x = pos[k][0], y = pos[k][1];
+      o += '<circle cx="' + x + '" cy="' + y + '" r="25" fill="' + (on ? '#1E0F47' : '#fff') + '" stroke="' + (on ? '#FFD3A8' : '#CDBDEA') + '" stroke-width="' + (on ? 1.8 : 1.2) + '"/>' +
+        '<g transform="translate(' + (x - 12) + ' ' + (y - 12) + ')" fill="none" stroke="' + (on ? '#FFD3A8' : '#B7A5D8') + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + K.icoRaw(roles[k] ? roles[k].ic : { work: 'work', love: 'love', child: 'child', home: 'home', dau: 'door' }[k]) + '</g>' +
+        '<text x="' + x + '" y="' + (y + 42) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + (on ? '#2B1262' : '#9A8CB8') + '">' + (on ? roles[k].t : { work: 'Công việc', love: 'Tình cảm', child: 'Làm con', home: 'Làm cha mẹ', dau: 'Dâu, rể' }[k]) + '</text>';
+    });
+    return '<svg class="rmap" viewBox="0 0 320 250" role="img" aria-label="Các vai trò trong đời bạn"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1DC"/><stop offset="1" stop-color="#F0A878"/></linearGradient></defs>' + o +
+      '<circle cx="160" cy="116" r="38" fill="#1E0F47" stroke="#FFD3A8" stroke-width="1.6"/><circle cx="160" cy="116" r="46" fill="none" stroke="#FFD3A8" stroke-opacity=".35" stroke-dasharray="2 5"/><text x="160" y="132" text-anchor="middle" font-family="Playfair Display,serif" font-size="46" font-weight="700" fill="url(#rg)">' + num + '</text></svg>';
+  }
+  function scene(c, ic, title, sub, body, rest, yr) {
+    return '<div class="scene" style="--c:' + c + '"><div class="sc-h"><span class="ic">' + K.ico(ic, 22) + '</span><div><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div><div class="bub">' + K.rich(body) + '</div>' + (rest ? more('Đọc kỹ hơn', K.points(rest)) : '') +
+      (yr ? '<div class="sc-y">' + K.ico('calendar', 18) + '<div><small>Năm nay thêm một lớp</small>' + K.rich(yr) + '</div></div>' : '') + '</div>';
+  }
+  function secDoiBan(R, P) {
+    P = P || {};
+    var fam = P.fam || [];
+    if (!P.job && !P.st && !fam.length) return '';
+    var T = R.thanSo, S = C.SO[T.duongDoi], N = C.NAM_CA_NHAN[T.namCaNhan], roles = {}, sc = '', chips = [];
+    if (P.job && JOB[P.job]) {
+      var jb = JOB[P.job], jt = jb[1] === 'Làm cha mẹ' || jb[1] === 'Làm con' ? seg(S.giaDinh, jb[1]) : seg(S.congViec, jb[1]);
+      roles.work = { ic: 'work', t: jb[0] };
+      chips.push(jb[0]);
+      sc += scene('#6D35D9', 'work', 'Với công việc: ' + jb[0], 'Số ' + T.duongDoi + ' thường như thế này', firstSent(jt), jt.slice(firstSent(jt).length).trim(), firstSent(N.congViec));
+    }
+    if (P.st && ST[P.st]) {
+      roles.love = { ic: 'love', t: ST[P.st] }; chips.push(ST[P.st]);
+      sc += scene('#C42B7C', 'love', 'Trong tình cảm: ' + ST[P.st], P.st === 'doc' ? 'Khi bước vào một mối quan hệ' : 'Cách yêu, cãi nhau, hàn gắn', firstSent(S.tinhYeu), S.tinhYeu.slice(firstSent(S.tinhYeu).length).trim(), firstSent(N.tinhCam));
+    }
+    if (fam.indexOf('con') >= 0) { roles.home = { ic: 'child', t: 'Có con' }; chips.push('Có con'); var a = seg(S.giaDinh, 'Làm cha mẹ'); sc += scene('#D95F2E', 'child', 'Làm cha mẹ', 'Nuôi dạy con', firstSent(a), a.slice(firstSent(a).length).trim(), ''); }
+    if (fam.indexOf('dau') >= 0) { roles.dau = { ic: 'door', t: 'Dâu, rể' }; chips.push('Ở chung nhà chồng, nhà vợ'); var b = seg(S.giaDinh, 'Làm dâu/rể'); sc += scene('#B9810F', 'door', 'Làm dâu, làm rể', 'Quan hệ nhà hai bên', firstSent(b), b.slice(firstSent(b).length).trim(), ''); }
+    if (fam.indexOf('bm') >= 0) { roles.child = { ic: 'home', t: 'Lo cho bố mẹ' }; chips.push('Đang lo cho bố mẹ'); var c2 = seg(S.giaDinh, 'Làm con'); sc += scene('#2E8F57', 'home', 'Làm con của bố mẹ', 'Chữ hiếu theo kiểu của bạn', firstSent(c2), c2.slice(firstSent(c2).length).trim(), ''); }
+    return K.head('compass', 'Đời bạn trong bản đồ này', 'Từ nghề và gia đình bạn vừa chọn, ví dụ dưới đây bám sát từng vai trò.', '#6D35D9') +
+      card(roleMap(T.duongDoi, roles) + '<p class="muted sm" style="text-align:center;margin:.2rem 0 0">Vòng sáng là những vai trò bạn đang đóng.</p>') + sc + '<p class="note">Các ví dụ là xu hướng chung của số ' + T.duongDoi + ', không phải điều chắc chắn sẽ xảy ra với bạn.</p>';
+  }
+
+  window.HMK = { secDoiBan: secDoiBan, secThanSo: secThanSo, secTuVi: secTuVi, secHoangDao: secHoangDao, secNangLuong: secNangLuong, secNamNay: secNamNay, secKeHoach: secKeHoach };
 })();
