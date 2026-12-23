@@ -93,8 +93,13 @@
     var order = ['suMenh', 'linhHon', 'nhanCach', 'truongThanh', 'ngaySinh', 'thaiDo'];
     h += '<div class="grid g3" style="margin-top:16px">' + order.map(function (k) {
       var info = C.CHI_SO[k], n = T[k], t = info.d[n] || info.d[C.SO[n] ? n : 1];
-      return '<div class="num-card"><span class="lbl">' + esc(info.ten) + '</span><div class="n">' + n + '</div><h4>' + esc((C.SO[n] || {}).ten || '') + '</h4><p class="muted" style="font-size:.9rem">' + esc(info.moTa) + '</p><p>' + esc(t) + '</p></div>';
+      return '<div class="num-card"><span class="lbl">' + esc(info.ten) + '</span><div class="n">' + n + '</div><h4>' + esc((C.SO[n] || {}).ten || '') + '</h4><p class="muted" style="font-size:.9rem">' + esc(info.moTa) + '</p><p>' + esc(t) + '</p>' + (info.dd && info.dd[n] ? more('Đọc kỹ hơn', '<p>' + esc(info.dd[n]) + '</p>') : '') + '</div>';
     }).join('') + '</div>';
+    if (C.XUNG_DOT) {
+      h += '<div class="card" style="margin-top:16px"><h4>Khi các chỉ số "đánh nhau"</h4><p class="muted" style="font-size:.95rem;margin:.2rem 0 .8rem">Biểu đồ có chỉ số trái ngược nhau không phải lỗi. Đó là chiều sâu của mỗi người. Ba cặp hay gặp:</p>' +
+        C.XUNG_DOT.map(function (x) { return more(x.ten, '<p><b>Hai lực kéo nhau:</b> ' + esc(x.keo) + '</p><p><b>Ngoài đời trông thế nào:</b> ' + esc(x.bieuHien) + '</p><p><b>Cách chung sống:</b> ' + esc(x.dungHoa) + '</p>'); }).join('') +
+        more('Vì sao cùng một tên mà mỗi trang ra một kết quả khác?', ul(C.LUU_Y_CHI_SO || [])) + '</div>';
+    }
     // Năm cá nhân
     var N = C.NAM_CA_NHAN[T.namCaNhan];
     h += '<div class="card" style="margin-top:16px"><span class="eyebrow">Năm cá nhân ' + T.namHienTai + ' · Số ' + T.namCaNhan + '</span><h4 style="font-size:1.3rem;margin:.3rem 0">' + esc(N.ten) + '</h4><p>' + esc(N.tongQuan) + '</p>' +
