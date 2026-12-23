@@ -117,6 +117,7 @@
     });
     return h;
   }
+  K.secLong = secLong;
   function secDai(n) {
     var D = (C.DAI || {})[n]; if (!D) return '';
     return secLong(D, 'Luận giải chuyên sâu số ' + n + ': ' + D.tit, (C.DAI_GOI || {})[n]);

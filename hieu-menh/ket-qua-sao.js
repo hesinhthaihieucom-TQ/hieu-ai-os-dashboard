@@ -113,6 +113,8 @@
     h += card('<h4 class="ct">Mặt Trời ở ' + esc(SN[sun.sign]) + ': ' + esc(S0.t) + '</h4><p class="muted sm">' + esc(pos(sun)) + (ch.hasTime ? ' · nhà ' + sun.house : '') + '</p>' + K.points(S0.y, true) +
       K.tabs([{ ic: 'work', t: 'Công việc', html: K.points(S0.cv, true) }, { ic: 'money', t: 'Tiền bạc', html: K.points(S0.tien, true) }, { ic: 'love', t: 'Tình yêu', html: K.points(S0.tinh, true) }, { ic: 'home', t: 'Gia đình', html: K.points(S0.gd, true) }], '#6D35D9') +
       '<div class="callout"><div class="co-h"><span>' + K.ico('alert', 20) + '</span>Cạm bẫy của Mặt Trời ở ' + esc(SN[sun.sign]) + '</div><p>' + K.rich(S0.kho) + '</p></div>' + inHouse(sun, ch));
+    var HD = (window.HM.HD8 || {})[SN[sun.sign]];
+    if (K.secLong && HD) h += K.secLong(HD, 'Luận giải chuyên sâu Mặt Trời ở ' + SN[sun.sign] + ': ' + HD.tit);
 
     /* 3. Mặt Trăng */
     var M0 = C.MOON[moon.sign];
