@@ -102,7 +102,7 @@
   /* luận giải chuyên sâu theo từng chương (văn Gemini đã dọn): mỗi chương một thẻ riêng để khóa theo thẻ */
   function secDai(n) {
     var D = (C.DAI || {})[n]; if (!D) return '';
-    var S = C.SO[n] || {}, h = card('<h4 class="ct">Luận giải chuyên sâu số ' + n + ': ' + esc(D.tit) + '</h4><p class="muted sm">Bản đọc đầy đủ qua 8 chương: ngày điển hình, công việc, tiền bạc, tình yêu, gia đình, sức khỏe, từng thập niên và 5 lỗi hay lặp lại cùng cách sửa trong 30 ngày.</p>');
+    var S = C.SO[n] || {}, h = card('<h4 class="ct">Luận giải chuyên sâu số ' + n + ': ' + esc(D.tit) + '</h4><p class="muted sm">Bản đọc đầy đủ qua 8 chương: ngày điển hình, công việc, tiền bạc, tình yêu, gia đình, sức khỏe, từng thập niên và 5 lỗi hay lặp lại cùng cách sửa trong 30 ngày.</p>' + (((C.DAI_GOI || {})[n]) ? '<div class="dai">' + String(C.DAI_GOI[n]).split('\n').filter(Boolean).map(function (p) { return '<p>' + K.rich(p) + '</p>'; }).join('') + '</div>' : ''));
     D.ph.forEach(function (c, ci) {
       var body;
       if (/^Năm lỗi/.test(c.h)) {
