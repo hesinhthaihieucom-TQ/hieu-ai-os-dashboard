@@ -25,13 +25,13 @@
   function read() {
     var g = document.querySelector('input[name=g]:checked');
     var st = document.querySelector('input[name=st]:checked');
-    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, mi: $('f-mi').value, cal: (document.querySelector('input[name=cal]:checked') || {}).value || 'duong', leap: $('f-leap').checked ? 1 : 0, g: g ? g.value : 'nu', job: $('f-job').value.trim(), st: st ? st.value : '', fam: $('f-fam').value.trim() };
+    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, mi: $('f-mi').value, cal: (document.querySelector('input[name=cal]:checked') || {}).value || 'duong', leap: $('f-leap').checked ? 1 : 0, g: g ? g.value : 'nu', job: $('f-job').value.trim(), st: st ? st.value : '', fam: $('f-fam').value.trim(), pl: $('f-pl').value };
   }
   function save(done) { try { var v = read(); v.done = done ? 1 : 0; localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function restore() {
     try {
       var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!v) return null;
-      $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || ''; $('f-mi').value = v.mi || '';
+      $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || ''; $('f-mi').value = v.mi || ''; $('f-pl').value = v.pl || '';
       var rc = document.querySelector('input[name=cal][value=' + (v.cal || 'duong') + ']'); if (rc) rc.checked = true; $('f-leap').checked = !!v.leap; toggleLeap();
       if (v.job || v.fam || v.st) $('extra').open = true;
       var r = document.querySelector('input[name=g][value=' + (v.g || 'nu') + ']'); if (r) r.checked = true;
@@ -43,7 +43,7 @@
   function toggleLeap() { var am = (document.querySelector('input[name=cal]:checked') || {}).value === 'am'; $('leap-w').hidden = !am; if (!am) $('f-leap').checked = false; }
   document.querySelectorAll('input[name=cal]').forEach(function (r) { r.addEventListener('change', function () { toggleLeap(); save(false); }); });
   $('f-leap').addEventListener('change', function () { save(false); });
-  ['f-name', 'f-d', 'f-m', 'f-y', 'f-h', 'f-mi'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
+  ['f-name', 'f-d', 'f-m', 'f-y', 'f-h', 'f-mi', 'f-pl'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
   $('f-name').addEventListener('input', function () { save(false); });
   document.querySelectorAll('input[name=st]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
   ['f-job', 'f-fam'].forEach(function (id) { $(id).addEventListener('input', function () { save(false); }); });
@@ -89,6 +89,9 @@
     var v = norm(v0);
     var R = H.analyze({ fullName: v.name, day: v.d, month: v.m, year: v.y, hour: v.h === '' ? null : v.h, gender: v.g, today: new Date() });
     var okG = v.g === 'nam' || v.g === 'nu';
+    var plv = (v.pl || '21.03,105.85').split(','), plOpt = $('f-pl').options[$('f-pl').selectedIndex];
+    v.plName = plOpt && v.pl ? plOpt.text : 'Hà Nội';
+    R.sao = window.HMSao ? window.HMSao.chart({ year: +v.y, month: +v.m, day: +v.d, hour: v.h === '' || v.h == null ? null : +v.h, minute: +v.mi || 0, lat: +plv[0], lon: +plv[1], tz: 7 }) : null;
     R.laSo = (window.HMTV && okG && v.h !== '' && v.h != null) ? window.HMTV.phanTich(window.HMTV.lapLaSo({ lunar: R.amLich, yearCanIdx: R.canChi.nam.canIdx, yearChiIdx: R.canChi.nam.chiIdx, hour: +v.h, gender: v.g })) : null;
     LAST = { v: v, R: R };
     if (scroll && route()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
@@ -114,6 +117,7 @@
     $('sec-doi-ban').innerHTML = window.HMK.secDoiBan(R, v);
     $('sec-than-so').innerHTML = window.HMK.secThanSo(R);
     $('sec-la-so').innerHTML = window.HMK.secLaSo(R, v);
+    $('sec-ban-do-sao').innerHTML = window.HMK.secBanDoSao(R, v);
     $('sec-tu-vi').innerHTML = window.HMK.secTuVi(R);
     $('sec-hoang-dao').innerHTML = window.HMK.secHoangDao(R);
     $('sec-nang-luong').innerHTML = window.HMK.secNangLuong(R);
@@ -131,6 +135,7 @@
   var SPLIT = {
     'sec-than-so': [['Tổng quan', /^$/], ['Đời thường', /ngoài đời thật|thấy đúng mấy câu|Việc nên làm trong 30 ngày/i], ['6 con số', /6 CON SỐ|Sáu con số|đánh nhau|Biểu đồ ngày sinh|cần bồi đắp/i], ['Năm và tháng', /NĂM CÁ NHÂN/i], ['Đỉnh cao', /mốc đổi giai đoạn|giai đoạn đỉnh cao/i]],
     'sec-la-so': [['Tổng quan', /^$/], ['Mệnh', /^\s*Cung Mệnh/],['Quan Lộc', /^\s*Cung Quan Lộc/],['Tài Bạch', /^\s*Cung Tài Bạch/],['Phu Thê', /^\s*Cung Phu Thê/],['Phụ Mẫu', /^\s*Cung Phụ Mẫu/],['Huynh Đệ', /^\s*Cung Huynh Đệ/],['Tử Tức', /^\s*Cung Tử Tức/],['Tật Ách', /^\s*Cung Tật Ách/],['Điền Trạch', /^\s*Cung Điền Trạch/],['Nô Bộc', /^\s*Cung Nô Bộc/],['Phúc Đức', /^\s*Cung Phúc Đức/],['Thiên Di', /^\s*Cung Thiên Di/], ['Năm nay', /^\s*Luận năm/]],
+    'sec-ban-do-sao': [['Tổng quan', /^$/], ['Mặt Trời', /^\s*Mặt Trời ở/], ['Mặt Trăng', /^\s*Mặt Trăng ở/], ['Cung Mọc', /^\s*Cung Mọc/], ['Kim, Hỏa, Thủy', /^\s*Sao Kim, Sao Hỏa/], ['Mộc, Thổ', /^\s*Sao Mộc và/], ['Thế hệ', /^\s*Ba hành tinh xa/], ['12 nhà', /^\s*12 nhà/], ['Góc chiếu', /^\s*Góc chiếu/]],
     'sec-tu-vi': [['Bản mệnh', /BẢN MỆNH NẠP ÂM|trong đời thường/i], ['Con giáp', /^\s*TUỔI /i], ['Tứ trụ', /Tứ trụ/i], ['Nhà cửa, cung phi', /CUNG PHI|hướng nghĩa|không gian trong nhà|khác nhóm/i]]
   };
   function classify(kids, rules) {
@@ -168,7 +173,7 @@
     if (r) { paint('sec-' + r.k, r.s, true); $('pg-title').textContent = (document.querySelector('#r-tabs a[href="#sec-' + r.k + '"]') || {}).textContent || ''; }
     window.scrollTo({ top: Math.max(0, kr.getBoundingClientRect().top + window.scrollY - 70), behavior: 'instant' in window ? 'instant' : 'auto' });
   }
-  var HUB = [['doi-ban', 'compass', 'Đời bạn', 'Nghề và gia đình bạn viết, đọc theo đúng vai trò'], ['than-so', 'spark', 'Thần số học', '6 con số, 4 đỉnh cao, năm và tháng cá nhân'], ['la-so', 'yin', 'Lá số Tử Vi', 'Lập lá số 12 cung: Mệnh, Phu Thê, Tử Tức, Tài Bạch, điểm từng cung'], ['tu-vi', 'yin', 'Tử vi – Can Chi', 'Bản mệnh, con giáp, Tứ trụ, cung phi bát trạch'], ['hoang-dao', 'moon', 'Cung hoàng đạo', 'Công sở, tiền bạc, tình yêu, nuôi con'], ['nang-luong', 'gem', 'Hợp mệnh', 'Màu, số, đá, hướng hợp với bạn'], ['nam-nay', 'calendar', 'Năm nay', 'Thái Tuế, sao hạn và năm tới'], ['ke-hoach', 'check', 'Kế hoạch 30 ngày', 'Việc làm từng tuần, tick được']];
+  var HUB = [['doi-ban', 'compass', 'Đời bạn', 'Nghề và gia đình bạn viết, đọc theo đúng vai trò'], ['than-so', 'spark', 'Thần số học', '6 con số, 4 đỉnh cao, năm và tháng cá nhân'], ['la-so', 'yin', 'Lá số Tử Vi', 'Lập lá số 12 cung: Mệnh, Phu Thê, Tử Tức, Tài Bạch, điểm từng cung'], ['ban-do-sao', 'compass', 'Bản đồ sao', 'Mặt Trời, Mặt Trăng, Cung Mọc, 10 hành tinh, 12 nhà và góc chiếu'], ['tu-vi', 'yin', 'Tử vi – Can Chi', 'Bản mệnh, con giáp, Tứ trụ, cung phi bát trạch'], ['hoang-dao', 'moon', 'Cung hoàng đạo', 'Công sở, tiền bạc, tình yêu, nuôi con'], ['nang-luong', 'gem', 'Hợp mệnh', 'Màu, số, đá, hướng hợp với bạn'], ['nam-nay', 'calendar', 'Năm nay', 'Thái Tuế, sao hạn và năm tới'], ['ke-hoach', 'check', 'Kế hoạch 30 ngày', 'Việc làm từng tuần, tick được']];
   function buildHub() {
     var h = $('hub'); if (!h) return;
     var tiles = HUB.filter(function (t) { return $('sec-' + t[0]) && $('sec-' + t[0]).innerHTML.trim(); });

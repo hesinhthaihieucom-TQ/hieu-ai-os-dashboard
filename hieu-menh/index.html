@@ -702,6 +702,17 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 .lsf-p{display:grid;grid-template-columns:1fr 1fr;gap:1px 6px;font-size:13px;line-height:1.35}.lsf-p .c{color:#5B2BB5}.lsf-p .s{color:#C2257A}.lsf-p .n{color:#76708a}.lsf-p .ls-hoa{display:inline-block;margin-left:4px}
 .lsf-f{margin-top:auto;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}.lsf-f b{background:var(--accent);color:#3B1850;border-radius:6px;padding:0 7px;font-size:12px}
 .lsw .lsg-c{grid-row:2/4;grid-column:2/4}
+
+.sao-wrap{max-width:430px;margin:.4rem auto 0}.sao-w{width:100%;height:auto;display:block}
+.sao-sg{font:700 11px 'Lexend',sans-serif;fill:#FFD3A8}.sao-hn{font:600 9px 'Lexend',sans-serif;fill:rgba(255,230,205,.7)}.sao-ax{font:700 10px 'Lexend',sans-serif;fill:#FFB38A}.sao-pl{font:700 9px 'Lexend',sans-serif}
+.sao-lg{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 8px;margin-top:.8rem;font-size:13px;color:var(--muted)}.sao-lg b{display:inline-block;min-width:20px;color:var(--primary);font-weight:800}
+.sao-lg2{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:.5rem;font-size:13px;color:var(--muted)}
+.sao-big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sao-big>div{background:linear-gradient(160deg,#2A1650,#4B2E83);border-radius:14px;padding:12px 8px;text-align:center;color:#FFE9D2}.sao-big span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.75}.sao-big b{display:block;font:400 1.08rem 'Lexend',sans-serif;margin:.25rem 0;color:#FFD3A8}.sao-big small{display:block;font-size:12.5px;opacity:.8;line-height:1.3}
+.sao-els{margin:.9rem 0 .4rem}.sao-bar{display:grid;grid-template-columns:52px 1fr 24px;gap:8px;align-items:center;margin:5px 0;font-size:15px}.sao-bar i{height:9px;border-radius:9px;background:#EBE2F7;overflow:hidden;display:block}.sao-bar u{display:block;height:100%;background:linear-gradient(90deg,#6D35D9,#D2358A,#FFB38A);border-radius:9px}.sao-bar b{text-align:right;color:var(--primary)}
+.sao-2{display:grid;gap:10px;margin-top:.9rem}.sao-2>div{border:1px solid rgba(109,53,217,.2);border-radius:14px;padding:12px 14px;background:linear-gradient(160deg,#fff,#F6EEFF)}.sao-2 span{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--primary2);font-weight:700}.sao-2 p{margin:.3rem 0 0}
+.sao-pb{border-top:1px solid rgba(109,53,217,.15);padding:14px 0 4px}.sao-pb:first-of-type{border-top:0}.sao-pb-h{display:flex;gap:12px;align-items:center}.sao-pb-h i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 13px 'Lexend',sans-serif;font-style:normal;color:#FFD3A8;background:linear-gradient(160deg,#2A1650,#6D35D9)}.sao-pb-h b{display:block;color:var(--ink);font-size:16.5px}.sao-pb-h small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}.sao-pb p{margin:.5rem 0 0}
+.sao-t{width:100%;border-collapse:collapse;font-size:15px;margin-top:.5rem}.sao-t td{padding:6px 4px;border-bottom:1px solid rgba(109,53,217,.12)}.sao-t em{font-style:normal;font-size:12.5px;color:var(--primary2);margin-left:4px}
+.sao-as{border-top:1px solid rgba(109,53,217,.15);padding:12px 0}.sao-as:first-of-type{border-top:0}.sao-as-h{display:flex;justify-content:space-between;gap:8px;align-items:center}.sao-as-h b{color:var(--ink);font-size:15.5px}.sao-as p{margin:.4rem 0 0}
 </style>
 </head>
 <body>
@@ -795,6 +806,10 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
           <label for="f-fam">Gia đình bạn thế nào?</label>
           <input id="f-fam" maxlength="100" placeholder="VD: 2 con nhỏ, ở với mẹ chồng, đang chăm bố bệnh" autocomplete="off">
         </div>
+        <div class="field">
+          <label for="f-pl">Nơi sinh (dùng cho bản đồ sao)</label>
+          <select id="f-pl"><option value="">Hà Nội (mặc định)</option><option value="10.82,106.63">TP. Hồ Chí Minh</option><option value="20.86,106.68">Hải Phòng</option><option value="16.05,108.2">Đà Nẵng</option><option value="10.03,105.78">Cần Thơ</option><option value="16.46,107.59">Huế</option><option value="18.68,105.68">Nghệ An (Vinh)</option><option value="19.81,105.78">Thanh Hóa</option><option value="20.95,107.08">Quảng Ninh (Hạ Long)</option><option value="21.19,106.07">Bắc Ninh</option><option value="21.59,105.84">Thái Nguyên</option><option value="20.42,106.17">Nam Định</option><option value="20.45,106.34">Thái Bình</option><option value="18.34,105.91">Hà Tĩnh</option><option value="17.47,106.62">Quảng Bình (Đồng Hới)</option><option value="15.57,108.47">Quảng Nam (Tam Kỳ)</option><option value="15.12,108.8">Quảng Ngãi</option><option value="13.78,109.22">Bình Định (Quy Nhơn)</option><option value="12.24,109.19">Khánh Hòa (Nha Trang)</option><option value="11.94,108.44">Lâm Đồng (Đà Lạt)</option><option value="12.67,108.04">Đắk Lắk (Buôn Ma Thuột)</option><option value="13.98,108.0">Gia Lai (Pleiku)</option><option value="10.95,106.82">Đồng Nai (Biên Hòa)</option><option value="10.99,106.65">Bình Dương</option><option value="10.35,107.08">Bà Rịa - Vũng Tàu</option><option value="10.54,106.41">Long An</option><option value="10.36,106.36">Tiền Giang (Mỹ Tho)</option><option value="10.01,105.08">Kiên Giang (Rạch Giá)</option><option value="10.37,105.43">An Giang (Long Xuyên)</option><option value="9.18,105.15">Cà Mau</option></select>
+        </div>
       </details>
       <div class="err" id="f-err" role="alert"></div>
       <button class="btn" type="submit">✦ Xem luận giải của tôi</button>
@@ -813,12 +828,13 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
     <div id="hub"></div>
     <div class="pg-bar"><button type="button" id="pg-back">← Các phần khác</button><b id="pg-title"></b></div>
     <div class="tabs" id="r-tabs">
-      <a href="#sec-than-so">Thần số học</a><a href="#sec-la-so">Lá số</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
+      <a href="#sec-than-so">Thần số học</a><a href="#sec-la-so">Lá số</a><a href="#sec-ban-do-sao">Bản đồ sao</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
       <a href="#sec-hoang-dao">Hoàng đạo</a><a href="#sec-nang-luong">Hợp mệnh</a><a href="#sec-nam-nay">Năm nay</a><a href="#sec-ke-hoach">30 ngày</a>
     </div>
     <div class="res-sec" id="sec-doi-ban"></div>
     <div class="res-sec" id="sec-than-so"></div>
     <div class="res-sec" id="sec-la-so"></div>
+    <div class="res-sec" id="sec-ban-do-sao"></div>
     <div class="res-sec" id="sec-tu-vi"></div>
     <div class="res-sec" id="sec-hoang-dao"></div>
     <div class="res-sec" id="sec-nang-luong"></div>
@@ -888,6 +904,7 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 
 <script src="engine.js"></script>
 <script src="engine-tuvi.js"></script>
+<script src="engine-sao.js"></script>
 <script src="noi-dung-laso.js"></script>
 <script src="noi-dung-so.js"></script>
 <script src="noi-dung-so-2.js"></script>
@@ -911,6 +928,8 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 <script src="hinh2.js"></script>
 <script src="ket-qua.js"></script>
 <script src="ket-qua-laso.js"></script>
+<script src="noi-dung-sao.js"></script>
+<script src="ket-qua-sao.js"></script>
 <script src="khoa.js"></script>
 <script src="app.js"></script>
 <script>window.HMV.deemojiDom(document.body)</script>
