@@ -133,7 +133,23 @@
     var z = R.cungHoangDao, d = C.HOANG_DAO[z.ten];
     return K.head('☾', 'Cung hoàng đạo', 'Cung Mặt Trời theo ngày sinh dương lịch.', '#3B82D6') +
       '<div class="zd"><div class="zd-s">' + esc(z.kyHieu) + '\uFE0E</div><div>' + lbl('Cung của bạn') + '<h4>' + esc(z.ten) + '</h4>' + K.chips([z.nguyenTo, z.hanhTinh], 'v') + '</div></div>' +
-      card(K.lead(d.tinh) + K.points(d.doi) + K.callout('💡', 'Lời khuyên cho ' + z.ten, '<p>' + K.rich(d.khuyen) + '</p>') + '<p class="note">Đây là cung Mặt Trời. Bản đồ sao đầy đủ cần giờ và nơi sinh.</p>', 'nobg');
+      card(K.lead(d.tinh) + K.points(d.doi) + K.callout('💡', 'Lời khuyên cho ' + z.ten, '<p>' + K.rich(d.khuyen) + '</p>') + '<p class="note">Đây là cung Mặt Trời. Bản đồ sao đầy đủ cần giờ và nơi sinh.</p>', 'nobg') + hdChiTiet(z);
+  }
+  /* chi tiết đời thường từ Deep Research: mỗi mảng một tab, ví dụ "hay làm, hay nói, hay vướng", việc nên làm tick được */
+  function hdChiTiet(z) {
+    var c = (C.HOANG_DAO_CT || {})[z.ten]; if (!c) return '';
+    var vd = c.vd || [];
+    return K.tabs([
+      { ic: 'work', t: 'Công sở', html: K.points(c.congso) },
+      { ic: 'money', t: 'Tiền bạc', html: K.points(c.tien) },
+      { ic: 'love', t: 'Tình yêu', html: K.points(c.tinhyeu) },
+      { ic: 'child', t: 'Nuôi con', html: K.points(c.nuoicon) },
+      { ic: 'door', t: 'Hai bên', html: K.points(c.giadinh) }
+    ], '#3B82D6') +
+      (vd[0] ? card('<h4 class="ct">Người cung ' + esc(z.ten) + ' hay…</h4>' + tl([['spark', 'Hay làm gì', vd[0]], ['wheel', 'Hay nói gì', vd[1]], ['alert', 'Hay vướng chuyện gì', vd[2]]].filter(function (r) { return r[2]; }), 'rows')) : '') +
+      card(K.goodbad([], [c.yeu], '', 'Mặt cần để ý') + K.check(c.nen || [], '3 việc nên làm') + '<div class="prof">' + K.chips([c.hop], 'v') + '</div>') +
+      more('Sức khỏe theo "Zodiac Man" (chỉ tham khảo)', K.points(c.sk)) +
+      (C.HOANG_DAO_LUU_Y ? more('Cần biết: cung Mặt Trời, sinh giáp ranh, chiêm tinh có phải khoa học không', K.points(C.HOANG_DAO_LUU_Y.join(' '))) : '');
   }
 
   /* ---------- HỢP MỆNH ---------- */
