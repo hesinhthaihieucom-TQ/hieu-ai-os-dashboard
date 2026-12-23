@@ -357,7 +357,7 @@ body{ font-size:16px; line-height:1.65; }
         <div class="al-li y"><b>Chia tổ khoảng 10 người</b>, có Tổ trưởng nhắc và đồng hành</div>
         <div class="al-li y"><b>Zoom mỗi tuần với Quỳnh</b>, mỗi tuần vinh danh người làm tốt</div>
         <div class="al-li y"><b>Quà và học bổng</b> cho người đạt mốc và người làm đủ 30 ngày</div>
-        <a class="lp-cta lp-cta-pulse al-offer-cta" href="#dang-ky" id="nvCta">Giữ chỗ Kênh Nổ View 399K →</a>
+        <a class="lp-cta lp-cta-pulse al-offer-cta" href="kenh-no-view/" id="nvCta">Xem chương trình và giữ chỗ →</a>
       </div>
     </div>
     <details class="xk-q" style="margin-top:14px;"><summary>Giải thưởng gồm những gì?</summary><p>Giải cá nhân và giải tổ. <b>Vô địch</b> (2 người có lượt xem tăng nhiều nhất): tặng nguyên khoá Edit Video AI, được Quỳnh chia sẻ video lên trang và học bổng 2.000.000đ cho Huấn luyện 1:1. <b>Ngôi sao</b> (người có follower mới nhiều nhất): được chia sẻ video lên trang, Quỳnh nhận xét kênh trong Zoom và học bổng 1.000.000đ. <b>Chuyên Cần</b> (nộp đủ 30 ngày): chứng nhận hoàn thành và học bổng 100.000đ. <b>Tổ Hạng 1</b>: học bổng cho cả tổ. Học bổng trừ vào chương trình tiếp theo của Quỳnh, không đổi ra tiền mặt. Giải Vô địch và Ngôi sao cần đạt mốc tối thiểu do chương trình công bố trước ngày bắt đầu.</p></details>
@@ -832,12 +832,6 @@ body{ font-size:16px; line-height:1.65; }
   if (/^[A-Z0-9]{6}$/.test(maParam)) { try { localStorage.setItem(REG_KEY, JSON.stringify({ ref:maParam })); } catch(e){} showPay(maParam); }
   else { try { var saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); if (saved && saved.ref) showPay(saved.ref); } catch(e){} }
 
-  var nvCta = document.getElementById('nvCta');
-  if (nvCta) nvCta.addEventListener('click', function(e){
-    var saved = null; try { saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); } catch(x){}
-    if (saved && saved.ref) { e.preventDefault(); showPayNV(saved.ref); }
-    else { try { localStorage.setItem('xk_nv', '1'); } catch(x){} }
-  });
   $('regBtn').addEventListener('click', function(){
     var name = $('rName').value.trim(), zalo = $('rZalo').value.replace(/[\s.\-]/g,''), email = $('rEmail').value.trim();
     var err = $('regErr'); err.hidden = true;
