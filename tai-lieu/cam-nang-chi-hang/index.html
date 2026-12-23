@@ -1,0 +1,2815 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="vitals">
+  <title>Cẩm Nang Chiến Lược Cuộc Đời, Sự Nghiệp &amp; Nhân Hiệu — Nguyễn Thị Hằng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic & Focus */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --warning-bg: #fdf4e3;
+      --warning-text: #7a4900;
+      --focus: #0f7c8a;
+
+      /* Fonts (Vitals + Vietnamese diacritic support) */
+      --font-headline: 'Figtree', 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Be Vietnam Pro', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Figtree', 'Be Vietnam Pro', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header / Title block */
+    .handbook-header {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--card-lift);
+    }
+
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.015em;
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .lede {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-bg);
+      color: var(--warning-text);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+
+    /* Top KPI Status Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .kpi-caption[data-status="ok"] { color: var(--secondary); font-weight: 600; }
+    .kpi-caption[data-status="alert"] { color: var(--error); font-weight: 600; }
+
+    /* Search & Quick Controls */
+    .search-toolbar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-field {
+      padding-right: 2.25rem;
+    }
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent);
+      outline: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+    .btn-outline {
+      background: var(--background);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-outline:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-ghost {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+      color: var(--on-surface);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container);
+    }
+    .btn-danger-outline {
+      background: var(--background);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+    }
+
+    /* Search results drawer */
+    .search-results-box {
+      display: none;
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      grid-column: 1 / -1;
+    }
+    .search-results-box.active {
+      display: block;
+    }
+    .search-result-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .search-hit {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .search-hit:hover {
+      background: var(--surface-container);
+    }
+    .search-hit-tab {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+    .search-hit-title {
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 2px 0;
+    }
+    .search-hit-snippet {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Navigation Tabs */
+    .tabs-nav {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: none;
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tab-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Containers */
+    .panel-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 70ch;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: var(--space-md) 0 var(--space-sm) 0;
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+    .callout[data-status="ok"] {
+      background: color-mix(in srgb, var(--tertiary) 10%, var(--background));
+      border-left-color: var(--tertiary);
+      color: var(--on-surface);
+    }
+    .callout[data-status="warn"] {
+      background: var(--warning-bg);
+      border-left-color: var(--warning);
+      color: var(--on-surface);
+    }
+    .callout[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 8%, var(--background));
+      border-left-color: var(--error);
+      color: var(--on-surface);
+    }
+    .callout-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Card grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .info-tile {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .info-tile h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .info-tile p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Accordions (Mục bấm mở riêng biệt) */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .accordion-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .accordion-item[data-status="ok"] { border-left-color: var(--tertiary); }
+    .accordion-item[data-status="warn"] { border-left-color: var(--warning); }
+    .accordion-item[data-status="alert"] { border-left-color: var(--error); }
+    .accordion-item.highlight-jump {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background: var(--surface-container-low);
+    }
+    .accordion-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .accordion-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .accordion-summary {
+      font-size: 0.88rem;
+      color: var(--on-surface-variant);
+    }
+    .accordion-chevron {
+      flex-shrink: 0;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: var(--space-md) var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--background);
+    }
+    .accordion-body.open {
+      display: block;
+    }
+
+    .triad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+    }
+    .triad-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .triad-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-primary-container);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Lists */
+    .clean-list {
+      margin: var(--space-xs) 0;
+      padding-left: 1.25rem;
+    }
+    .clean-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    /* Charts */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      padding: var(--space-sm) 0;
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Numerology 3x3 Grid */
+    .num-grid-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      max-width: 360px;
+    }
+    .num-cell {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+      text-align: center;
+    }
+    .num-cell.filled {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .num-cell.empty-gap {
+      background: color-mix(in srgb, var(--error) 6%, var(--background));
+      border-style: dashed;
+      border-color: var(--error);
+    }
+    .num-cell-val {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--on-surface);
+    }
+    .num-cell.empty-gap .num-cell-val {
+      color: var(--error);
+      font-size: 1rem;
+    }
+    .num-cell-note {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Interactive Segmented Toggle */
+    .seg-toggle {
+      display: inline-flex;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 3px;
+      gap: 4px;
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border: none;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Astrology Elements Bar */
+    .elem-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .elem-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 70px;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .elem-track {
+      height: 14px;
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .elem-fill {
+      height: 100%;
+      border-radius: var(--rounded-full);
+    }
+    .elem-fill.fire { background: var(--error); }
+    .elem-fill.earth { background: var(--tertiary); }
+    .elem-fill.water { background: var(--primary); }
+    .elem-fill.air { background: var(--data-context); }
+
+    /* Interactive Checklists (90-day plan) */
+    .progress-bar-outer {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .progress-bar-inner {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-item.done .check-text {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    /* Wallet Simulator */
+    .sim-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .wallet-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Filter pills for Content Ideas */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .pill-filter {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .pill-filter[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Journal / Notes */
+    .note-entry {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .note-meta {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      margin-bottom: 4px;
+    }
+
+    .inline-feedback {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.25em;
+    }
+
+    .source-footer {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .handbook-header, .panel-card {
+        padding: var(--space-md);
+      }
+      .search-toolbar {
+        grid-template-columns: 1fr;
+      }
+      .tab-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        font-size: 0.82rem;
+      }
+      .elem-row {
+        grid-template-columns: 90px minmax(0, 1fr) 58px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HEADER & KPI OVERVIEW -->
+      <header class="handbook-header">
+        <div class="header-top-row">
+          <div>
+            <div class="kicker-row">
+              <span class="chip" data-status="info">Hồ sơ tư vấn tổng hợp 3 hệ thống</span>
+              <span class="chip">Điều dưỡng · Mẹ 3 con · Tuổi 38 (Mậu Thìn 1988)</span>
+              <span class="chip" data-status="warn">Mệnh Đại Lâm Mộc · Kim Tứ Cục</span>
+            </div>
+            <h1 class="title">Cẩm Nang Chiến Lược Cuộc Đời, Sự Nghiệp &amp; Nhân Hiệu — Nguyễn Thị Hằng</h1>
+            <p class="lede">
+              Hệ thống hóa trọn vẹn toàn bộ dữ liệu từ các buổi ghi âm tư vấn và hồ sơ luận giải chuyên sâu (Tử vi Đẩu số, Chiêm tinh học phương Tây, Thần số học Pythagoras, Bối cảnh gia đình – tài chính và Lộ trình 90 ngày). Bấm chọn từng tab hoặc mở rộng từng mục để tra cứu nhanh.
+            </p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-outline" onclick="expandAllInActiveTab()">Mở hết mục đang xem</button>
+            <button type="button" class="btn btn-ghost" onclick="collapseAllInActiveTab()">Thu gọn hết</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="status-card" data-status="ok">
+            <div class="kpi-label">Quyết định cốt lõi</div>
+            <div class="kpi-value">Giữ nền – Mở kênh</div>
+            <div class="kpi-caption" data-status="ok">Giữ nghề điều dưỡng · Xây nhân hiệu song song</div>
+          </div>
+          <div class="status-card">
+            <div class="kpi-label">Định vị nhân hiệu số 1</div>
+            <div class="kpi-value">Phiên dịch y khoa gia đình</div>
+            <div class="kpi-caption">Điều dưỡng 3 con — dịch lời dặn ở viện thành việc dễ làm ở nhà</div>
+          </div>
+          <div class="status-card" data-status="warn">
+            <div class="kpi-label">Điểm nghẽn cần khóa chặt</div>
+            <div class="kpi-value">Cầu toàn · Trống 4-5-6 · Đại Hao</div>
+            <div class="kpi-caption">Khắc phục bằng lịch quay gộp 4–5h/tuần &amp; tách 3 ví tiền</div>
+          </div>
+          <div class="status-card" data-status="alert">
+            <div class="kpi-label">Vùng đỏ tuyệt đối tránh</div>
+            <div class="kpi-value">Nghỉ việc · Ôm hàng · TPCN</div>
+            <div class="kpi-caption" data-status="alert">Không vay vốn, không hùn hạp miệng, không quảng cáo TPCN</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- QUICK SEARCH TOOLBAR -->
+      <section class="search-toolbar" aria-label="Tìm kiếm nhanh trong cẩm nang">
+        <div class="field-group">
+          <label class="field-label" for="handbook-search">Tra cứu nhanh theo từ khóa (VD: Thái Tuế, Phá Quân, áo blouse, 3 ví, 2028, suối nguồn tươi trẻ, Biên Trương…)</label>
+          <input id="handbook-search" type="search" class="input-field" placeholder="Nhập từ khóa cần tìm…" oninput="handleSearchInput(this.value)">
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" onclick="clearSearch()">Xóa tìm kiếm</button>
+        </div>
+        <div id="search-results-box" class="search-results-box" aria-live="polite">
+          <div class="field-label" id="search-count-label">Kết quả tra cứu</div>
+          <div id="search-result-list" class="search-result-list"></div>
+        </div>
+      </section>
+
+      <!-- MAIN TAB NAVIGATION -->
+      <nav class="tabs-nav" role="tablist" aria-label="Các phần trong cẩm nang">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" id="tab-btn-tong-quan" onclick="switchTab('tong-quan')">1. Tổng Quan &amp; Tâm Lý</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-tu-vi" onclick="switchTab('tu-vi')">2. Tử Vi Đẩu Số</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-chiem-tinh" onclick="switchTab('chiem-tinh')">3. Chiêm Tinh Học</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-than-so-hoc" onclick="switchTab('than-so-hoc')">4. Thần Số Học &amp; Đối Chiếu</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-nhan-hieu" onclick="switchTab('nhan-hieu')">5. Nhân Hiệu &amp; Pháp Lý</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-tai-chinh" onclick="switchTab('tai-chinh')">6. Tài Chính &amp; Gia Đình</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-lo-trinh" onclick="switchTab('lo-trinh')">7. Lộ Trình 90 Ngày &amp; Vận Hạn</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-btn-thuc-hanh" onclick="switchTab('thuc-hanh')">8. Thực Hành &amp; Sổ Tay</button>
+      </nav>
+
+      <!-- =====================================================================
+           TAB 1: TỔNG QUAN & TÂM LÝ
+      ====================================================================== -->
+      <section id="panel-tong-quan" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-tong-quan">
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">1. Mô hình chiếc ô tô: Vì sao kết hợp 3 hệ thống?</h2>
+              <p class="section-sub">Ba hệ thống không thay thế nhau mà đóng vai trò 3 lớp soi chiếu độc lập, giống như kiểm tra một chiếc xe trước chuyến đi dài (trích giải thích từ bản ghi âm và báo cáo gốc).</p>
+            </div>
+            <span class="chip" data-status="info">Dữ liệu gốc: 01/12/1988 (23/10 ÂL) · 21h30 · Vĩnh Yên</span>
+          </div>
+
+          <div class="three-col-grid">
+            <div class="status-card">
+              <div class="kpi-label">Hệ thống 1 · Tử Vi Đẩu Số</div>
+              <div class="kpi-value">Tấm bản đồ cung đường</div>
+              <p class="kpi-caption">Cho biết địa hình cuộc đời: đoạn nào là đường cao tốc để tăng tốc, đoạn nào có ổ voi, ổ gà, khúc quanh ở đại vận 10 năm và tiểu vận từng năm để chủ động nhiên liệu, tốc độ — không tránh được ổ voi nhưng đi qua mà không hỏng xe.</p>
+            </div>
+            <div class="status-card" data-status="ok">
+              <div class="kpi-label">Hệ thống 2 · Chiêm Tinh Học</div>
+              <div class="kpi-value">Bộ động cơ &amp; điều khiển</div>
+              <p class="kpi-caption">Giải thích cơ chế vận hành bên trong chiếc xe: cách chị tư duy, tiếp thu kiến thức, phản ứng trước áp lực, nhu cầu cảm xúc, động lực nghề nghiệp và những xung đột nội tâm ẩn giấu.</p>
+            </div>
+            <div class="status-card" data-status="warn">
+              <div class="kpi-label">Hệ thống 3 · Thần Số Học</div>
+              <div class="kpi-value">Mã nhận diện năng lượng</div>
+              <p class="kpi-caption">Làm nổi bật chủ đề cốt lõi qua con số chủ đạo, sứ mệnh, linh hồn, nhân cách, thái độ, các mũi tên năng lượng, đỉnh cao và chu kỳ năm cá nhân để hoàn thiện bài học cuộc đời.</p>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: var(--space-lg);">
+            <div class="callout-title">Chân dung 2 lớp lực: Vẻ ngoài tĩnh tại vs Nội tâm năng động</div>
+            <p style="margin:0;">
+              Nhìn bên ngoài, chị Hằng toát lên vẻ điềm tĩnh, nghiêm nghị, thực tế, cẩn trọng, giỏi thu xếp và hơi khó tính — dễ khiến người khác tưởng chị thuộc mẫu phụ nữ an phận. Nhưng sâu thẳm bên trong, chị là người <strong>rất năng động, nhanh nhạy, học qua thực tế cực nhanh và khao khát sự tự do, đổi mới</strong>. Vì bị kìm kẹp bởi trách nhiệm cơm áo, 3 con nhỏ và thói quen luôn ưu tiên nhu cầu, sự an toàn của người khác trước bản thân, khao khát ấy không có lối thoát nên dễ chuyển thành cảm giác bí bách, khó chịu và tủi thân âm ỉ.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h3 class="section-title" style="font-size: 1.2rem;">Mức độ phù hợp 6 hướng nghề nghiệp từ nghề điều dưỡng</h3>
+            <p class="section-sub">Tổng hợp điểm hội tụ từ cả 3 hệ thống (Tử vi, Chiêm tinh, Thần số học) và điều kiện thị trường thực tế.</p>
+            <div class="chart-box" style="min-height: 310px;">
+              <canvas id="chart-career-fit"></canvas>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="section-title" style="font-size: 1.2rem;">3 Tầng Năng Lực &amp; Lợi Thế Độc Quyền</h3>
+            <div class="accordion-stack" style="margin-top: var(--space-md);">
+              <div class="info-tile">
+                <h4>1. Bẩm sinh (Có sẵn từ gốc)</h4>
+                <p>Diễn giải có duyên, giàu hình ảnh, biến thứ phức tạp thành dễ hiểu (Sao Thủy <em>Cazimi</em>, Văn Xương, Lưu Hà – Tấu Thư); phản ứng nhanh khi gặp ca khẩn cấp; trực giác nhạy với cảm xúc và nỗi lo của người đối diện; sức bền chịu tải dài ngày.</p>
+              </div>
+              <div class="info-tile">
+                <h4>2. Đã rèn luyện (Qua bệnh viện &amp; 3 con)</h4>
+                <p>Tác phong tuân thủ quy trình y tế; nhận diện "dấu hiệu cờ đỏ" cần đi khám ngay; kinh nghiệm thực chiến chăm sóc người bệnh và tổ chức đời sống gia đình 5 người trong điều kiện thu nhập vừa phải — lợi thế mà người làm nội dung phong trào không thể giả mạo.</p>
+              </div>
+              <div class="info-tile">
+                <h4>3. Cần phát triển thêm (Đang thiếu)</h4>
+                <p>Kỷ luật giữ nhịp đều khi tự làm (bù số 4); tách cảm xúc bằng dàn ý khung 3 ý (bù 0 điểm Khí); học cách từ chối và mở lời nhờ hỗ trợ (bù số 6 &amp; Nút Bắc); kiểm soát dòng tiền và giấy tờ hợp tác (bù Đại Hao &amp; Hóa Kỵ).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">3 Mâu Thuẫn Nội Tâm Lớn &amp; Chìa Khóa Hóa Giải</h3>
+              <p class="section-sub">Bấm mở từng mục để đọc trọn vẹn phân tích tâm lý từ các file ghi âm và cách ứng dụng triết lý "Tính Không".</p>
+            </div>
+          </div>
+
+          <div class="accordion-stack">
+            <div class="accordion-item" id="sec-mauthuan-1">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Mâu thuẫn 1: Khát khao tự do bứt phá (Số 5 / Sát-Phá-Tham) vs Trách nhiệm giữ nền ổn định</span>
+                    <span class="chip" data-status="warn">Giằng co cốt lõi</span>
+                  </div>
+                  <span class="accordion-summary">Bên trong thôi thúc đổi mới và sáng tạo, nhưng lo toan gia đình khiến mình tự cuốn vào vòng an toàn 100%.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body open">
+                <p>Theo bản ghi âm 3: Số 5 (chủ đạo theo ngày 23/10) là con số của tự do, nghệ thuật và "số nổi tiếng / số viral". Sâu trong thâm tâm, chị cực kỳ chán sự lặp lại đơn điệu, quy định cứng nhắc thiếu hợp lý và cảm giác cố gắng mãi mà tài chính gia đình vẫn chênh vênh. Tuy nhiên, bộ Sát–Phá–Tham hãm, Thân cư Phu Thê và Thái độ 6 kéo chị lại để giữ sự an toàn cho chồng con. Kết quả là chị tự dập tắt nhu cầu bứt phá của mình, dẫn tới bí bách mà không gọi tên được nguyên nhân.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-mauthuan-2">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Mâu thuẫn 2: Sứ mệnh cống hiến cộng đồng (Bộ 9-9-9) vs Nỗi sợ bị phán xét &amp; chê chưa đủ giỏi</span>
+                    <span class="chip" data-status="warn">Rào cản làm kênh</span>
+                  </div>
+                  <span class="accordion-summary">Buộc phải lan tỏa giá trị cho số đông mới thấy sống có ý nghĩa, nhưng Mặt Trăng Xử Nữ và Triệt làm chị do dự.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p>Bộ ba 9–9–9 cho thấy chị không thể chỉ sống cho riêng mình hay gia đình nhỏ mà có trách nhiệm vươn ra cộng đồng. Thế nhưng do Mặt Trăng Xử Nữ cầu toàn, thiếu nguyên tố Khí và gặp Triệt tại Mệnh, chị thường tự chê mình chưa đủ giỏi, chờ kịch bản hoàn hảo mới quay, và sợ đồng nghiệp, người thân cười chê. Lời giải: chuyển điểm tập trung từ <em>"Ai sẽ đánh giá mình?"</em> sang <em>"Có bà mẹ nào đêm nay đang hoảng hốt khi con sốt cần nghe lời hướng dẫn thật này?"</em></p>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-mauthuan-3">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Mâu thuẫn 3: Thích cho đi hết lòng vs Không dám mở lời nhờ vả ai giúp đỡ</span>
+                    <span class="chip" data-status="alert">Dễ kiệt sức &amp; tủi thân</span>
+                  </div>
+                  <span class="accordion-summary">Tự gánh hết việc, nén cảm xúc tới ngưỡng "giọt nước tràn ly" mới bộc phát.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p>Chị cho đi cả tiền bạc, cảm xúc lẫn sự chăm sóc, nhưng lại cực kỳ ngại nhờ vả người thân đỡ đần. Khi chồng con quen dần với việc "mẹ/vợ tự lo được hết từ trước tới nay", họ mặc nhiên không chủ động san sẻ — khiến chị rơi vào cảm giác cô đơn, tủi thân và kiệt sức (trống trục 4-5-6 "Mũi tên Uất giận" khiến chị nén cảm xúc vào trong đến khi quá ngưỡng mới bùng phát).</p>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-tinhkhong" data-status="ok">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Chìa khóa nhận thức: Quan sát "Tính Không" — Tách mình khỏi tiếng nói phán xét</span>
+                    <span class="chip">Lời khuyên từ Bản ghi 3</span>
+                  </div>
+                  <span class="accordion-summary">Ví dụ cây bút &amp; cách thực hành buông tự phán xét theo tinh thần thầy Minh Niệm.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p>Cũng như cây bút chỉ là "cây bút" do con người quy ước qua ký ức quá khứ (chú chó nhìn thấy chỉ coi là đồ chơi), những nỗi sợ do dự, tự ti hay thói quen im lặng chịu đựng không phải là <strong>bản chất thật của chị</strong> — chúng chỉ là kết quả cộng gộp của quá khứ, môi trường và định kiến. Chị không cần gồng lên ép mình thay đổi ngay lập tức; việc đầu tiên là <strong>đứng ở góc người quan sát</strong>, nhận diện khi nỗi sợ hay sự chạnh lòng xuất hiện và để nó trôi qua mà không tự dằn vặt "sao mình lười/nhát thế".</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 2: TỬ VI ĐẨU SỐ CHUYÊN SÂU
+      ====================================================================== -->
+      <section id="panel-tu-vi" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tu-vi">
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">2. Luận Giải Lá Số Tử Vi Đẩu Số (Giờ Đinh Hợi · 21h30)</h2>
+              <p class="section-sub">Cục Kim khắc Mệnh Đại Lâm Mộc: cây gỗ lớn trong rừng phải qua rìu kim đẽo gọt mới thành vật dụng quý. Tiền vận vất vả, hậu vận chín dần từ sau tuổi 36 và bứt phá mạnh vào Đại vận Tài Bạch (44–53 tuổi mụ).</p>
+            </div>
+            <span class="chip" data-status="info">Chủ Mệnh: Liêm Trinh · Chủ Thân: Văn Xương</span>
+          </div>
+
+          <div class="accordion-stack">
+            <!-- Mệnh & Thân -->
+            <div class="accordion-item" id="sec-tv-menh">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cung Mệnh (Giáp Tý) &amp; Cung Thân cư Phu Thê (Nhâm Tuất)</span>
+                    <span class="chip">Tham Lang (H) · Địa Không · Triệt · Thiên Phủ · Liêm Trinh · Thiên Y</span>
+                  </div>
+                  <span class="accordion-summary">Tài năng "mở dần" từ trung niên; thông minh sắc sảo ngôn từ nhưng dễ cả thèm chóng chán nếu chưa thấy kết quả ngay.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body open">
+                <div class="triad-grid">
+                  <div class="triad-box">
+                    <div class="triad-label">Cơ sở tổ hợp sao</div>
+                    <p>Mệnh tại Giáp Tý có <strong>Tham Lang (H), Hóa Lộc (H), Địa Không (H), Bạch Hổ, Lưu Hà, Tấu Thư</strong>, gặp <strong>Triệt</strong> và giáp <strong>Văn Xương – Hóa Quyền – Hóa Khoa – Tả Hữu – Khôi</strong>. Thân cư Phu Thê có <strong>Thiên Phủ (V), Liêm Trinh (M), Địa Kiếp (H), Thiên Y</strong> gặp <strong>Tuần</strong>. Hội trọn bộ <strong>Tuế – Hổ – Phù</strong>.</p>
+                  </div>
+                  <div class="triad-box">
+                    <div class="triad-label">Biểu hiện đời thực</div>
+                    <p>Rất thông minh, sắc bén về ngôn từ, nhìn nhanh ra cơ hội và có sức chịu đựng bền bỉ (Bạch Hổ), nhưng Địa Không + Không Kiếp làm chị hứng làm nhanh mà nản cũng nhanh, hay tự ôm quá nhiều việc một lúc gây căng thẳng thần kinh, mất ngủ. Hóa Lộc gặp Triệt nên duyên tiền bạc và sức hút cá nhân trước tuổi 33–35 chưa bùng sớm mà chín dần theo kiểu "mưa dầm thấm lâu" từ tuổi 36 trở đi.</p>
+                  </div>
+                  <div class="triad-box">
+                    <div class="triad-label">Ứng dụng &amp; Bài học</div>
+                    <p>Chấp nhận quy luật <strong>mọi kết quả của chị đều đến từ từ</strong>, từng bước nhỏ chứ không ăn xổi. Khai thác cung Thân có <strong>Thiên Y</strong>: nghề y tế – điều dưỡng là hướng đi chuẩn mực, chuyển từ dùng sức chăm sóc sang làm giàu từ <strong>uy tín tri thức và năng lực diễn đạt</strong>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quan Lộc -->
+            <div class="accordion-item" id="sec-tv-quan" data-status="ok">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cung Quan Lộc — Sự Nghiệp &amp; Định Hướng Nghề</span>
+                    <span class="chip" data-status="ok">Thất Sát (H) · Thái Tuế · Đà La · Thiên La · Thiên Tài · Hoa Cái</span>
+                  </div>
+                  <span class="accordion-summary">Đi đúng ngành y chịu áp lực cao, thẳng thắn nên thăng tiến chậm; rất hợp giáo dục sức khỏe qua kênh nhẹ nhàng.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p><strong>Thất Sát</strong> cần tốc độ phản ứng nhanh và khả năng chịu áp lực cao — khớp chính xác với môi trường bệnh viện và ca trực. Tuy nhiên, <strong>Đà La + Thiên La</strong> làm con đường thăng tiến hành chính chậm chạp, dễ bị gò bó bởi quy trình và có cảm giác mắc kẹt "cố mãi chưa đổi đời". <strong>Thái Tuế</strong> khiến chị thẳng như ruột ngựa (phải nói phải, trái nói trái), không khéo nịnh cấp trên nhưng lại rất có uy tín chuyên môn và được đồng nghiệp quý mến vì giúp giải quyết vấn đề nhanh (Thiên Tài, Hoa Cái).</p>
+                <p><strong>Kết luận chiến lược:</strong> Chị không hợp bỏ việc ra mở kinh doanh riêng sớm, không hợp ngồi bàn giấy thuần túy hoặc livestream bán hàng ồn ào. Chị hợp nhất mô hình lai: <strong>giữ nghề điều dưỡng làm trục neo uy tín</strong> (mặc áo nghề càng tăng niềm tin gấp 9 lần so với người ngoài ngành khi giáo dục kiến thức chuẩn), đồng thời mở nhánh truyền thông – giáo dục sức khỏe cộng đồng nhẹ nhàng giai đoạn 2026–2030.</p>
+              </div>
+            </div>
+
+            <!-- Tài Bạch -->
+            <div class="accordion-item" id="sec-tv-tai" data-status="warn">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cung Tài Bạch (Canh Thân) — Dòng Tiền &amp; Khả Năng Tích Lũy</span>
+                    <span class="chip" data-status="warn">Phá Quân (H) · Đại Hao · Quan Phù · LN Văn Tinh · Long Trì · Ân Quang</span>
+                  </div>
+                  <span class="accordion-summary">Tiền vào ra mạnh cho con cái/gia đình, không bao giờ cạn đường xoay xở nhưng cấm tuyệt đối hùn hạp &amp; ôm hàng.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="clean-list">
+                  <li><strong>Vì sao khó dư từ lương cứng:</strong> Phá Quân + Đại Hao khiến dòng tiền xoay vòng rất mạnh, hay phát sinh khoản chi lớn cho con cái, gia đình hoặc tiêu cả tiền tích lũy.</li>
+                  <li><strong>Điểm tựa quý nhân:</strong> Xung chiếu từ Phúc Đức có <strong>Vũ Khúc – Thiên Tướng – Thiên Mã</strong> cùng nhị hợp Nô Bộc có <strong>Thiên Cơ – Lộc Tồn</strong> nên kể cả lúc khó khăn nhất chị vẫn luôn xoay xở được, có duyên khách hàng tự tìm đến (Ân Quang, Long Trì, Văn Tinh) miễn là <strong>người thật việc thật</strong>.</li>
+                  <li><strong>3 Sai lầm phải khóa chặt:</strong> (1) Không góp vốn hùn hạp làm ăn chung, đặc biệt thiếu giấy tờ vì nhị hợp Hóa Kỵ – Thiên Không rất dễ mất tiền do tin người hoặc hiểu lầm; (2) Không vay vốn ôm hàng tồn kho hay chi tiền mua khóa học đắt đỏ khi chưa có cầu thật; (3) Không để chung tiền chợ với tiền vốn/quỹ dự phòng.</li>
+                  <li><strong>Triển vọng Đại vận Tài Bạch (44–53 tuổi mụ, ~2031–2040):</strong> Có khả năng mở đa nguồn thu từ cả lương chuyên môn lẫn thu nhập từ nhân hiệu tri thức.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Phúc Đức -->
+            <div class="accordion-item" id="sec-tv-phuc" data-status="ok">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cung Phúc Đức — Điểm Sáng Lớn Nhất Của Lá Số</span>
+                    <span class="chip" data-status="ok">Vũ Khúc (V) · Thiên Tướng (M) · Thiên Mã (Đ) · Tiểu Hao</span>
+                  </div>
+                  <span class="accordion-summary">Luôn có đường xoay trở qua nghịch cảnh; càng bước ra môi trường mới học hỏi càng sáng, càng ngồi nhà nghĩ càng bế tắc.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p>Phúc Đức chiếu thẳng về Tài và tam hợp với Thân tạo ra nội lực tự lập vững vàng: dù gặp "ổ voi, ổ gà" vẫn tìm được cách xoay chuyển. Nhờ <strong>Thiên Mã đắc địa</strong>, giải pháp cho chị mỗi khi bế tắc là <strong>bước ra khỏi môi trường bệnh viện/nhà cửa quen thuộc để học hỏi ở những cộng đồng mới</strong> (ví dụ các khóa học phát triển thân tâm trí chi phí nhẹ 100–300 nghìn đồng, khóa thiền). Ngược lại, ngồi một mình trong nhà lo xa quá mức và kiểm soát mọi thứ sẽ làm chị tiêu hao năng lượng rất nhanh.</p>
+              </div>
+            </div>
+
+            <!-- Thiên Di -->
+            <div class="accordion-item" id="sec-tv-di" data-status="info">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cung Thiên Di (Mậu Ngọ) — Lai Nhân Cung &amp; Đòn Bẩy Nhân Hiệu</span>
+                    <span class="chip" data-status="info">Tử Vi (M) · Phượng Các · Giải Thần · Thiên Quý · Kình Dương · Thiên Hình</span>
+                  </div>
+                  <span class="accordion-summary">Cơ hội mở rộng thu nhập và uy tín nằm ngoài 4 bức tường quen thuộc; cần giữ ranh giới ngôn từ và pháp lý.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p><strong>Lai Nhân cung đặt tại Thiên Di</strong> với <strong>Tử Vi Miếu địa</strong> khẳng định chắc chắn: con đường mở rộng thu nhập và khẳng định giá trị của chị nằm ở việc bước ra giao tiếp với xã hội/cộng đồng số. <strong>Phượng Các – Thiên Quý – Giải Thần</strong> giúp chị rất dễ được khán giả quý mến và tin cậy. Tuy nhiên, cặp <strong>Kình Dương – Thiên Hình – Tang Môn – Quan Phủ</strong> cảnh báo: khi xuất hiện công khai, chị dễ gặp ánh nhìn soi xét chuyên môn hoặc rủi ro pháp lý nếu phát ngôn giật gân, nói quá công dụng sản phẩm y tế. Nguyên tắc sống còn: tuân thủ tuyệt đối luật y tế/quảng cáo và <strong>xóa/ẩn ngay các bình luận gây chiến, không tranh cãi tay đôi trên mạng</strong>.</p>
+              </div>
+            </div>
+
+            <!-- Điền Trạch -->
+            <div class="accordion-item" id="sec-tv-dien" data-status="ok">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cung Điền Trạch — Cung Đẹp Nhất &amp; "Studio Tại Gia"</span>
+                    <span class="chip" data-status="ok">Thái Dương (V) · Thiên Lương (V) · Văn Khúc · Thiên Phúc · Hỏa Tinh</span>
+                  </div>
+                  <span class="accordion-summary">Giữ tiền mặt dễ trôi, nhưng chuyển sang vàng và bất động sản tích lũy lại rất bền; góc nhà đủ sáng rất vượng làm kênh.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="clean-list">
+                  <li><strong>Bí quyết giữ tài sản:</strong> Tiền mặt để sẵn sẽ bị Đại Hao cuốn trôi; chị chỉ giữ được bền khi chuyển tiền tiết kiệm thành <strong>vàng</strong> rồi tích lũy dần sang <strong>nhà đất tạo dòng tiền ổn định</strong> (càng về trung – hậu vận càng khởi sắc).</li>
+                  <li><strong>Quy tắc bất động sản:</strong> Không đầu tư lướt sóng; <strong>chỉ vay tối đa 50%</strong> (vay quá 50% sẽ đè nặng chi phí hàng tháng); kiểm tra thật kỹ tính pháp lý.</li>
+                  <li><strong>Văn Khúc cư Điền + Hỏa Tinh:</strong> Chính ngôi nhà hiện tại là bối cảnh quay video giáo dục sức khỏe tuyệt vời — hãy chọn góc có <strong>ánh sáng tự nhiên</strong>; đồng thời chú ý an toàn điện nhiệt, bếp núc trong nhà và tránh nóng vội khi sửa/mua nhà.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Phu Thê & Tử Tức -->
+            <div class="accordion-item" id="sec-tv-phuthe" data-status="warn">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cung Phu Thê &amp; Tử Tức — Đồng Thuận Gia Đình Khi Xây Kênh</span>
+                    <span class="chip" data-status="warn">Thiên Phủ · Liêm Trinh · Địa Kiếp · Tuế Phá · Thiên Diêu · Đào Hoa</span>
+                  </div>
+                  <span class="accordion-summary">Gắn bó nghiêm túc nhưng dễ phát sinh khoảng cách tâm lý khi lệch múi giờ và áp lực tài chính.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <p>Nền tảng vợ chồng có chữ tín và trách nhiệm (Thiên Phủ – Liêm Trinh), nhưng có Địa Kiếp, Tuế Phá, Địa Võng nên công việc/tài chính của chồng dễ gặp biến động vất vả (phù hợp bối cảnh thực tế chuyển sang lái taxi). Thiên Diêu + Tuần khiến chị dễ suy diễn, nhạy cảm và ít giãi bày thẳng mà không xen chuyện tiền bạc. Khi chị học/quay video buổi tối trong lúc chồng mệt mỏi đi lái xe về, xung đột rất dễ nổ ra quanh việc nhà – chăm con – "bao giờ mới ra tiền". Cách xử lý là <strong>minh bạch lịch trình khung giờ làm kênh</strong> và học cách nói lời ghi nhận cụ thể công sức của chồng.</p>
+              </div>
+            </div>
+
+            <!-- Các cung bổ trợ -->
+            <div class="accordion-item" id="sec-tv-botro">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Các cung bổ trợ: Tật Ách · Nô Bộc · Phụ Mẫu</span>
+                    <span class="chip">Phục Binh · Bạch Hổ · Lộc Tồn · Hóa Kỵ · Khôi Khoa Tả Hữu</span>
+                  </div>
+                  <span class="accordion-summary">Sức khỏe âm ỉ (vai gáy, giấc ngủ); khách tự tìm đến nhưng hợp nhóm nhỏ; thẳng tính với cấp trên.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="clean-list">
+                  <li><strong>Tật Ách (Phục Binh, Bạch Hổ, Thiên Việt):</strong> Không có chính tinh bệnh nặng, chủ yếu là suy nhược thần kinh âm ỉ, rối loạn giấc ngủ, đau mỏi cổ vai gáy và tiêu hóa nhẹ do tự gồng áp lực. Có Thiên Việt hỗ trợ nên xử lý y tế tốt.</li>
+                  <li><strong>Nô Bộc (Thiên Cơ V, Lộc Tồn, Hóa Kỵ, Thiên Không, Cô Thần):</strong> Xu hướng khách hàng/người theo dõi tự tìm đến rất tốt, nhưng chị hợp xây <strong>cộng đồng nhỏ thân thiết</strong> hơn là dựng hệ thống lớn hay tìm cộng sự làm ăn lâu dài (rất khó tìm cộng sự hợp và dễ vướng thị phi/mất tiền nếu thiếu hợp đồng).</li>
+                  <li><strong>Phụ Mẫu (Cự Môn, Khôi, Khoa, Tả Hữu, Quốc Ấn):</strong> Giao tiếp với bố mẹ đôi khi lệch sóng, khác gu; trong cơ quan thì được tổ chức ghi nhận năng lực thực chất nhưng đôi khi dễ cự cãi cấp trên vì thẳng thắn, không xu nịnh.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 3: CHIÊM TINH HỌC PHƯƠNG TÂY
+      ====================================================================== -->
+      <section id="panel-chiem-tinh" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-chiem-tinh">
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">3. Bản Đồ Sao Chiêm Tinh (01/12/1988 · 21h30 · Vĩnh Yên)</h2>
+              <p class="section-sub">Phân tích động cơ tâm lý, cơ chế tiếp thu thông tin và "bộ phát thanh bẩm sinh" đứng trước ống kính.</p>
+            </div>
+            <span class="chip" data-status="info">Big 3: Mặt Trời Nhân Mã · Mặt Trăng Xử Nữ · AC Sư Tử</span>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="info-tile">
+              <h4>Cấu trúc 4 Nguyên tố: Lửa &amp; Đất áp đảo, Khuyết hoàn toàn Khí</h4>
+              <p style="margin-bottom: var(--space-md);">Cơ chế học và giao tiếp đặc trưng của chị đến từ sự mất cân bằng nguyên tố cực kỳ rõ nét:</p>
+              <div class="elem-bar-list">
+                <div class="elem-row">
+                  <span class="field-label">Lửa (5 điểm)</span>
+                  <div class="elem-track"><div class="elem-fill fire" style="width: 100%;"></div></div>
+                  <span class="num-col">5 điểm</span>
+                </div>
+                <div class="elem-row">
+                  <span class="field-label">Đất (5 điểm)</span>
+                  <div class="elem-track"><div class="elem-fill earth" style="width: 100%;"></div></div>
+                  <span class="num-col">5 điểm</span>
+                </div>
+                <div class="elem-row">
+                  <span class="field-label">Nước (2–4đ)</span>
+                  <div class="elem-track"><div class="elem-fill water" style="width: 60%;"></div></div>
+                  <span class="num-col">2–4 đ</span>
+                </div>
+                <div class="elem-row">
+                  <span class="field-label">Khí (0 điểm)</span>
+                  <div class="elem-track"><div class="elem-fill air" style="width: 4%;"></div></div>
+                  <span class="num-col" style="color: var(--error);">0 điểm</span>
+                </div>
+              </div>
+              <p style="margin-top: var(--space-md); font-size: 0.9rem;">
+                <strong>Ý nghĩa thực tế (Bản ghi 3):</strong> Chị ghét cay ghét đắng khái niệm trừu tượng, lý thuyết dài dòng — ngồi nghe là không muốn tiếp thu. Nhưng khi chạm vào <strong>tình huống thật (Đất)</strong>, có <strong>mục tiêu ý nghĩa rõ (Lửa)</strong> và <strong>kết nối cảm xúc thật với con người (Nước)</strong>, chị bắt nhịp cực nhanh! Khi quay video, bắt buộc chuẩn bị <strong>dàn ý 3 gạch đầu dòng ngắn</strong> để không bị rối hay gượng gạo như khi học thuộc văn.
+              </p>
+            </div>
+
+            <div class="info-tile">
+              <h4>Bộ 3 Trụ Cột Nhân Cách (Big Three)</h4>
+              <ul class="clean-list">
+                <li><strong>Cung Mọc Sư Tử (8°39'28" — ổn định suốt 21h–22h):</strong> Tạo ấn tượng ban đầu ấm áp, đĩnh đạc, đáng tin, có khí chất đứng trước ống kính. Vuông góc với Sao Kim và Diêm Vương khiến chị bên ngoài thân thiện nhưng bên trong chọn lọc rất kỹ, chỉ mở lòng khi thấy an toàn.</li>
+                <li><strong>Mặt Trời Nhân Mã (9°37'35", Nhà 5/4):</strong> Thúc đẩy ham học hỏi qua trải nghiệm, yêu tự do tư tưởng, thích chia sẻ những điều có ý nghĩa thực tiễn cho cuộc sống.</li>
+                <li><strong>Mặt Trăng Xử Nữ (13°04'40", Nhà 2):</strong> An toàn cảm xúc gắn liền với sự ổn định tài chính thực tế, tính hữu ích, sự chỉn chu chi tiết và tâm lý tự kiểm soát, hay lo xa và cầu toàn.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="section-title" style="font-size: 1.2rem; margin-bottom: var(--space-md);">Các Tổ Hợp Hành Tinh &amp; Góc Chiếu Quyết Định</h3>
+          <div class="accordion-stack">
+            <div class="accordion-item" id="sec-ct-cazimi" data-status="ok">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Sao Thủy Cazimi Nhân Mã (0°07'08") &amp; Tam Giác Lửa Lớn</span>
+                    <span class="chip" data-status="ok">Điểm vàng truyền đạt</span>
+                  </div>
+                  <span class="accordion-summary">Sao Thủy trùng khít Mặt Trời kết hợp Sao Hỏa Bạch Dương &amp; Cung Mọc Sư Tử tạo sức truyền lửa tự nhiên.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body open">
+                <p>Khi nói về những điều mình trực tiếp trải nghiệm và tin tưởng (ca trực, chăm con, giữ sức khỏe), giọng nói của chị rất sáng, mạch lạc, thẳng trọng tâm và truyền cảm hứng mạnh mẽ. Điều này lý giải vì sao trong phòng bệnh, phụ huynh và bệnh nhân dễ tin tưởng lắng nghe chị ngay từ lần hướng dẫn đầu tiên. Sau 10–15 video đầu vượt qua sự cứng nhắc vì cầu toàn, thần thái tự nhiên này sẽ tỏa sáng rất tốt.</p>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-ct-tsquare" data-status="warn">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Cặp Góc Căng Chữ T (T-Square) &amp; Chiron Lục Hợp MC Kim Ngưu</span>
+                    <span class="chip" data-status="warn">Căng thẳng tiền bạc vs tiếng nói</span>
+                  </div>
+                  <span class="accordion-summary">Moon Xử Nữ đối góc Nút Bắc Song Ngư vuông đỉnh Sun/Mercury; Chiron Cự Giải đối góc Thổ – Hải Vương.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="clean-list">
+                  <li><strong>Mặt Trăng Nhà 2 đối Nút Bắc Nhà 8:</strong> Giằng co giữa nỗi lo tiền bạc thực tế, chi tiết hàng ngày và bài học buông bớt kiểm soát đơn độc để kết nối giá trị cộng đồng. Điểm giải tỏa nằm chính tại đỉnh chữ T: <strong>dùng tiếng nói chia sẻ hữu ích (Sun/Mercury Nhân Mã)</strong>.</li>
+                  <li><strong>MC Kim Ngưu + Mộc Tinh nghịch hành (29°54' Kim Ngưu, Nhà 10):</strong> Sự nghiệp nở muộn nhưng tích lũy bền bỉ, uy tín xây trên giá trị thực chất chứ không chạy theo hào nhoáng. Mộc Tinh quá cảnh Nhà 1 (Sư Tử, từ 30/06/2026 đến 26/07/2027) mở cánh cửa thuận lợi để xuất hiện, rồi tiến vào Nhà 2 từ tháng 07/2027 hỗ trợ tài chính.</li>
+                  <li><strong>Sao Kim – Diêm Vương Bọ Cạp đối đỉnh MC &amp; Chiron đối góc Thổ:</strong> Tiếng nói tự ti thì thầm sợ đồng nghiệp chê, ngại lộ đời tư gia đình. Nhưng chính Chiron Cự Giải lục hợp MC (0,30°) biến vết thương và gánh nặng chăm sóc của người mẹ thành uy tín chữa lành cho cộng đồng phụ nữ đồng cảnh (nhà 11).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-ct-thoigian">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Bảng Kiểm Chứng Sai Số Phút Sinh (Khung 21h00 – 22h00)</span>
+                    <span class="chip" data-status="info">Độ nhạy đỉnh nhà Chiêm tinh</span>
+                  </div>
+                  <span class="accordion-summary">Những yếu tố bất biến trong suốt 1 giờ vs những đỉnh nhà thay đổi theo phút thực tế.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Hạng mục</th>
+                        <th>Cố định trong cả 21h00–22h00</th>
+                        <th>Dịch chuyển theo phút sinh</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Cung Mọc (AC)</strong></td>
+                        <td>Luôn ở cung <strong>Sư Tử</strong> (2°02' – 15°21')</td>
+                        <td>Mộc mạc ấm áp (đầu cung) hay dẫn dắt nổi bật (giữa cung)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Thiên Đỉnh (MC)</strong></td>
+                        <td>Khát vọng tự chủ &amp; vị thế xã hội rõ ràng</td>
+                        <td>Trước ~21h07: Bạch Dương (tiên phong). Từ ~21h07: <strong>Kim Ngưu</strong> (tích lũy bền)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Mặt Trời &amp; Sao Thủy</strong></td>
+                        <td>Trùng tụ khít Nhân Mã (9°38' – 9°45'), vuông Mặt Trăng</td>
+                        <td>21h00–21h34: <strong>Nhà 5</strong> (sáng tạo, con cái). Từ ~21h35: <strong>Nhà 4</strong> (góc tổ ấm)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Mặt Trăng &amp; Mộc Tinh</strong></td>
+                        <td>Mặt Trăng luôn ở <strong>Nhà 2</strong>; Mộc Tinh luôn ở <strong>Nhà 10</strong></td>
+                        <td>Đỉnh nhà 2 và 11 dịch nhẹ</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Chiron &amp; Hải Vương</strong></td>
+                        <td>Vị trí cung &amp; mọi góc hợp giữ nguyên</td>
+                        <td>Chiron Nhà 12 → 11 (~21h15); Hải Vương Nhà 6 → 5 (~21h28)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Hỏa, Kim, Nút Bắc, Diêm Vương</strong></td>
+                        <td>Vị trí cung &amp; góc hợp giữ nguyên</td>
+                        <td>Hỏa Nhà 9→8 (~21h42); Kim Nhà 4→3 (~21h46); Nút Bắc 8→7 (~21h51)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 4: THẦN SỐ HỌC & ĐỐI CHIẾU 3 HỆ THỐNG
+      ====================================================================== -->
+      <section id="panel-than-so-hoc" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-than-so-hoc">
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">4. Thần Số Học Pythagoras &amp; Đối Chiếu 3 Hệ Thống</h2>
+              <p class="section-sub">Tài liệu sổ tay ghi nhận hai cách tính ngày sinh: (A) Ngày viết tay / Âm lịch 23/10/1988 (sử dụng trong các file ghi âm) và (B) Ngày dương lịch quy đổi 01/12/1988. Bấm nút chuyển bên dưới để xem đầy đủ cả hai hệ không bỏ sót chi tiết.</p>
+            </div>
+            <div class="seg-toggle" role="group" aria-label="Chọn hệ tính Thần số học">
+              <button type="button" class="seg-btn" id="btn-num-am" aria-pressed="true" onclick="setNumerologyMode('am')">Hệ 23/10/1988 (Ghi âm &amp; Viết tay)</button>
+              <button type="button" class="seg-btn" id="btn-num-duong" aria-pressed="false" onclick="setNumerologyMode('duong')">Hệ 01/12/1988 (Dương lịch)</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div>
+              <h3 class="subhead" id="num-grid-heading">Biểu đồ ngày sinh 3×3 (23/10/1988)</h3>
+              <div id="num-3x3-grid" class="num-grid-wrap"></div>
+              <div id="num-arrows-note" class="callout" style="margin-top: var(--space-md);"></div>
+            </div>
+
+            <div>
+              <h3 class="subhead">Bảng các chỉ số cốt lõi</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Chỉ số</th>
+                      <th>Giá trị</th>
+                      <th>Biểu hiện &amp; Ý nghĩa thực tế</th>
+                    </tr>
+                  </thead>
+                  <tbody id="num-metrics-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Đối Chiếu Hội Tụ Ba Hệ Thống (Tử Vi · Chiêm Tinh · Thần Số Học)</h3>
+              <p class="section-sub">Không ép 3 hệ thống phải giống nhau — chỉ rõ nơi nào đồng thuận mạnh và nơi nào có độ lệch cần kiểm chứng.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Trục phân tích</th>
+                  <th>Tử Vi Đẩu Số</th>
+                  <th>Chiêm Tinh Học</th>
+                  <th>Thần Số Học</th>
+                  <th>Kết luận tổng hợp</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Truyền đạt &amp; sức hút cộng đồng</strong></td>
+                  <td>Tham Lang, Hóa Lộc, Lưu Hà, Tấu Thư (Mệnh); Chủ thân Văn Xương; Tử Vi (Lai nhân Thiên Di)</td>
+                  <td>Mặt Trời &amp; Sao Thủy Nhân Mã <em>Cazimi</em> (0°07') + Tam giác Lửa với Hỏa &amp; AC Sư Tử</td>
+                  <td>Chủ đạo <strong>5</strong> (hoặc 3), Trưởng thành <strong>5/3</strong>, Sứ mệnh <strong>9</strong></td>
+                  <td><span class="chip" data-status="ok">Đồng thuận MẠNH</span><br>Diễn giải dễ hiểu và giáo dục cộng đồng là tài sản số 1.</td>
+                </tr>
+                <tr>
+                  <td><strong>Chăm sóc &amp; uy tín nghề y</strong></td>
+                  <td>Thất Sát (Quan), Thiên Y (Phu), Nhật – Lương (Điền), Vũ – Tướng (Phúc)</td>
+                  <td>MC Kim Ngưu lục hợp Chiron Cự Giải + Mặt Trăng Xử Nữ</td>
+                  <td>Bộ 9 (phụng sự), Thái độ 6 (chăm gia đình)</td>
+                  <td><span class="chip" data-status="ok">Đồng thuận MẠNH</span><br>Điều dưỡng + giáo dục sức khỏe gia đình khớp sâu cả 3 lớp.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tự chủ vs An toàn gia đình</strong></td>
+                  <td>Sát–Phá–Tham hãm muốn bứt, nhưng Triệt, Đà La, Thiên La, Thân Phu Thê giữ chặt</td>
+                  <td>Hỏa Bạch Dương vuông Thổ/Hải Vương; Kim đối đỉnh MC</td>
+                  <td>Số 5/1 muốn tự do vs Thái độ 6/4 thận trọng &amp; Đỉnh cao 4</td>
+                  <td><span class="chip" data-status="warn">Mâu thuẫn nội tại</span><br>Bắt buộc đi mô hình <em>Giữ nền – Mở nhánh</em>, không tất tay.</td>
+                </tr>
+                <tr>
+                  <td><strong>Kỷ luật hệ thống &amp; cảm xúc</strong></td>
+                  <td>Địa Không (đổi ý nhanh), Phá Quân – Đại Hao (tiền khó tụ), Nô Hóa Kỵ</td>
+                  <td><strong>0 điểm Khí</strong> (dễ rối nếu không có sườn), Mặt Trăng Xử Nữ cầu toàn</td>
+                  <td>Khuyết <strong>4 &amp; 6</strong>, trống trục <strong>4–5–6</strong> ("Uất giận") và <strong>3–5–7</strong></td>
+                  <td><span class="chip" data-status="alert">Rào cản chính</span><br>Không thiếu năng lực — chỉ thiếu hệ thống giữ nhịp &amp; kỷ luật dòng tiền.</td>
+                </tr>
+                <tr>
+                  <td><strong>Mức độ hướng ngoại thực tế</strong></td>
+                  <td>Tử Vi (M) Thiên Di sắc sảo khi ra ngoài, nhưng Triệt + Kình Hình dè dặt ban đầu</td>
+                  <td>AC Sư Tử ấm áp, nhưng Moon Xử Nữ + Kim/Diêm Vương Bọ Cạp kín kẽ</td>
+                  <td>3/5/9 mở rộng nhưng 1-1-1 / Linh hồn 7 (PA phụ) dè chừng người lạ</td>
+                  <td><span class="chip" data-status="info">Khác biệt cần hiểu đúng</span><br>Không hợp khoe đời tư ồ ạt; tỏa sáng nhất khi nói về <em>chuyên môn nắm chắc</em>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 5: CHIẾN LƯỢC NHÂN HIỆU & HÀNH LANG PHÁP LÝ
+      ====================================================================== -->
+      <section id="panel-nhan-hieu" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-nhan-hieu">
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">5. Định Vị Nhân Hiệu &amp; Lựa Chọn Ngách Phát Triển</h2>
+              <p class="section-sub">Kết luận dứt khoát từ cả 3 hệ thống: <strong>CÓ — rất nên xây kênh cá nhân ngay</strong>, nhưng chọn lối <strong>ngồi nói trực diện tại nhà</strong> (theo bản ghi âm 3: hợp ngồi nói hơn vlog phức tạp), vốn khởi đầu ≤ 1 triệu, 0đ quảng cáo.</p>
+            </div>
+            <span class="chip" data-status="ok">Phương án ưu tiên số 1</span>
+          </div>
+
+          <div class="callout" data-status="ok">
+            <div class="callout-title">Câu định vị cốt lõi &amp; Tỷ trọng nội dung chuẩn</div>
+            <p style="margin:0 0 var(--space-xs) 0;">
+              <strong>"Điều dưỡng 3 con — dịch kiến thức y tế ở viện thành cẩm nang chăm sóc sức khỏe đơn giản, an toàn, áp dụng ngay tại nhà."</strong>
+            </p>
+            <p style="margin:0; font-size:0.93rem;">
+              <strong>Khán giả mục tiêu:</strong> Phụ nữ 27–45 tuổi đã kết hôn, có con nhỏ/đang đi học hoặc chăm cha mẹ lớn tuổi, thường hoang mang trước tin đồn mạng. · <strong>Hình ảnh:</strong> "Người chị điều dưỡng điềm tĩnh, thẳng thắn và thực tế" — mặc đồ đời thường sáng màu, quay tại góc bàn/cửa sổ sáng tự nhiên trong nhà (hợp Văn Khúc cư Điền). · <strong>Công thức nói:</strong> Nói như đang dặn người nhà bệnh nhân, đi thẳng 3 bước 1–2–3 (45–75 giây), câu ngắn 10–15 chữ.
+            </p>
+          </div>
+
+          <h3 class="subhead">So sánh 3 Phương án Định vị Nhân hiệu</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tiêu chí</th>
+                  <th>PA 1 (ƯU TIÊN): Hướng dẫn chăm sóc sức khỏe gia đình thực tế</th>
+                  <th>PA 2: Chuyên gia điều dưỡng &amp; giáo dục y khoa thuần túy</th>
+                  <th>PA 3: Truyền cảm hứng phụ nữ U40 &amp; cân bằng sống</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Điểm khác biệt</strong></td>
+                  <td>Tay nghề bệnh viện + trải nghiệm mẹ 3 con + nói mộc mạc, không chèo kéo</td>
+                  <td>Chuẩn mực, học thuật, uy tín trong ngành</td>
+                  <td>Gần gũi cảm xúc, làm nội dung nhanh</td>
+                </tr>
+                <tr>
+                  <td><strong>Điểm yếu / Rủi ro</strong></td>
+                  <td>Phải kiểm chứng thông tin &amp; giữ chặt ranh giới pháp lý khi nhắc sản phẩm</td>
+                  <td>Khô khan, khó cạnh tranh kênh bác sĩ/bệnh viện lớn; tăng trưởng chậm</td>
+                  <td>Cạnh tranh cực gắt; <strong>bỏ phí lợi thế điều dưỡng</strong>, khó chuyển đổi thu nhập sạch</td>
+                </tr>
+                <tr>
+                  <td><strong>Độ khớp 3 hệ thống</strong></td>
+                  <td><span class="chip" data-status="ok">Khớp 3/3 hệ thống</span></td>
+                  <td>Khớp một phần (Thái Tuế + Thổ)</td>
+                  <td>Khớp một phần (Số 3/5 + Nhà 4)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 Trụ cột nội dung & Bộ lọc ý tưởng -->
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">4 Trụ Cột Nội Dung &amp; Kho Ý Tưởng Triển Khai Ngay</h3>
+              <p class="section-sub">Lọc theo trụ cột để tra cứu mục tiêu, kịch bản mẫu và danh sách ý tưởng video ngắn / bài Facebook trích nguyên từ hồ sơ chiến lược.</p>
+            </div>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Lọc trụ cột nội dung">
+            <button type="button" class="pill-filter" aria-pressed="true" onclick="filterContentIdeas('all', this)">Tất cả (4 trụ cột)</button>
+            <button type="button" class="pill-filter" aria-pressed="false" onclick="filterContentIdeas('1', this)">Trụ cột 1: Chăm nhà khỏe (40%)</button>
+            <button type="button" class="pill-filter" aria-pressed="false" onclick="filterContentIdeas('2', this)">Trụ cột 2: Góc nhìn điều dưỡng (25%)</button>
+            <button type="button" class="pill-filter" aria-pressed="false" onclick="filterContentIdeas('3', this)">Trụ cột 3: Chăm người mẹ gồng gánh (20%)</button>
+            <button type="button" class="pill-filter" aria-pressed="false" onclick="filterContentIdeas('4', this)">Trụ cột 4: Gỡ rối &amp; Đời sống U40 (15%)</button>
+          </div>
+
+          <div id="content-ideas-grid" class="card-grid"></div>
+        </div>
+
+        <!-- Hành lang pháp lý -->
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Hành Lang Pháp Lý &amp; Đạo Đức Nghề Y (Bắt Buộc Tuân Thủ)</h3>
+              <p class="section-sub">Căn cứ Tử Vi (Kình Dương – Thiên Hình – Quan Phủ tại Thiên Di), Luật Khám bệnh, chữa bệnh 2023, Thông tư 31/2021 &amp; 32/2023/TT-BYT, Luật Quảng cáo sửa đổi 75/2025/QH15.</p>
+            </div>
+            <span class="chip" data-status="alert">Checklist 10 giây trước khi đăng</span>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="status-card" data-status="ok">
+              <div class="kpi-label">Được phép &amp; Khuyến khích</div>
+              <ul class="clean-list">
+                <li><strong>Giáo dục sức khỏe phổ quát:</strong> Theo dõi nhiệt độ, dấu hiệu mất nước, vệ sinh mũi họng, cách dùng nhiệt kế/máy đo huyết áp đúng, phòng té ngã/loét tỳ đè cho người cao tuổi.</li>
+                <li><strong>Nhận diện "dấu hiệu cờ đỏ":</strong> Hướng dẫn người nhà phân biệt việc chăm sóc cơ bản tại nhà với các dấu hiệu bắt buộc đưa đi khám bác sĩ ngay.</li>
+                <li><strong>Kể chuyện tổng hợp ẩn danh hoàn toàn:</strong> Rút ra bài học phòng bệnh chung, không gắn với ca bệnh cụ thể có thể nhận diện được.</li>
+                <li><strong>Hoàn tất giấy phép hành nghề:</strong> Theo Điều 121 Luật KBCB 2023, nếu thuộc diện chuyển đổi/cấp mới giấy phép hành nghề điều dưỡng trước <strong>31/12/2027</strong> thì không phải thi đánh giá năng lực — hãy ưu tiên làm đúng hạn.</li>
+              </ul>
+            </div>
+
+            <div class="status-card" data-status="alert">
+              <div class="kpi-label">Vùng Đỏ Cấm Tuyệt Đối</div>
+              <ul class="clean-list">
+                <li><strong>Không chẩn đoán bệnh, không đọc đơn thuốc riêng lẻ, không kê đơn online</strong> và không cam kết "chữa khỏi / thải độc / trị bách bệnh".</li>
+                <li><strong>Không lộ thông tin bệnh nhân:</strong> Tuyệt đối không quay dính mặt bệnh nhân, hồ sơ bệnh án, biển phòng bệnh hay kể chuyện riêng tư chưa được phép.</li>
+                <li><strong>Không mặc áo blouse / đồng phục bệnh viện</strong> khi quay review, gắn giỏ hàng hay hợp tác thương mại sản phẩm.</li>
+                <li><strong>Không nhận PR thuốc, thực phẩm chức năng (TPBVSK), sữa cho trẻ dưới 24 tháng</strong> dưới danh nghĩa nhân viên y tế (Luật Quảng cáo 75/2025/QH15). Nếu có bình luận tranh cãi khiêu khích: <strong>xóa hoặc ẩn ngay, không đôi co</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 6: TÀI CHÍNH, KINH DOANH & GIA ĐÌNH
+      ====================================================================== -->
+      <section id="panel-tai-chinh" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tai-chinh">
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">6. Chiến Lược Tài Chính, Mô Hình Thu Nhập &amp; Đồng Thuận Gia Đình</h2>
+              <p class="section-sub">Thiết kế riêng cho gia đình 5 người: chị trực điều dưỡng (lương theo NĐ 161, 350, 192/2026 là bệ đỡ &amp; BHXH), chồng dùng xe gia đình lái taxi chịu khấu hao và biến động doanh thu theo ngày.</p>
+            </div>
+            <span class="chip" data-status="warn">Phá Quân – Đại Hao: Chặn đầu ra trước khi bơm đầu vào</span>
+          </div>
+
+          <!-- Interactive 3-Wallet Simulator -->
+          <div class="info-tile" style="background: var(--surface-container-low); margin-bottom: var(--space-lg);">
+            <h3 class="subhead" style="margin-top:0;">Công cụ mô phỏng: Nguyên Tắc "Tách 3 Ví Tiền &amp; Khóa Quỹ Dự Phòng Tự Động"</h3>
+            <p style="margin-bottom: var(--space-md); font-size:0.9rem;">Nhập số liệu thực tế (hoặc dùng mức ước lượng tham khảo) để tính mức trích khóa tự động 35% thu nhập phụ vào Quỹ dự phòng 6 tháng, tránh để Đại Hao cuốn lẫn vào tiền chợ.</p>
+            <div class="sim-inputs">
+              <div class="field-group">
+                <label class="field-label" for="inp-salary">Lương + phụ cấp điều dưỡng (triệu/tháng)</label>
+                <input id="inp-salary" type="number" class="input-field" min="0" step="0.5" value="11" oninput="updateWalletCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inp-taxi">Doanh thu ròng taxi sau xăng/bảo dưỡng (triệu/tháng)</label>
+                <input id="inp-taxi" type="number" class="input-field" min="0" step="0.5" value="10" oninput="updateWalletCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inp-side">Thu nhập phụ từ nhân hiệu dự kiến (triệu/tháng)</label>
+                <input id="inp-side" type="number" class="input-field" min="0" step="0.5" value="3" oninput="updateWalletCalc()">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inp-essential">Chi phí thiết yếu 5 người/tháng (triệu/tháng)</label>
+                <input id="inp-essential" type="number" class="input-field" min="1" step="0.5" value="16" oninput="updateWalletCalc()">
+              </div>
+            </div>
+
+            <div class="wallet-cards">
+              <div class="status-card" data-status="ok">
+                <div class="kpi-label">Ví 1 · Sinh hoạt thiết yếu 3 con</div>
+                <div class="kpi-value" id="out-wallet-living">16.0 tr/tháng</div>
+                <div class="kpi-caption">Ưu tiên lấy từ lương BV cố định + phần ròng taxi</div>
+              </div>
+              <div class="status-card" data-status="info">
+                <div class="kpi-label">Ví 2 · Khóa Quỹ Dự Phòng (35% thu phụ + dư)</div>
+                <div class="kpi-value" id="out-wallet-reserve">5.0 tr/tháng</div>
+                <div class="kpi-caption" id="out-reserve-months">Mục tiêu 6 tháng (96 tr): đạt sau ~19 tháng</div>
+              </div>
+              <div class="status-card" data-status="warn">
+                <div class="kpi-label">Ví 3 · Phát triển kênh (Trần tối đa 10% thu phụ)</div>
+                <div class="kpi-value" id="out-wallet-channel">0.3 tr/tháng</div>
+                <div class="kpi-caption">90 ngày đầu giữ 0đ quảng cáo, thiết bị ≤ 1 triệu</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-stack">
+            <div class="accordion-item" id="sec-tc-models" data-status="ok">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">5 Mô Hình Kiếm Tiền An Toàn Từ Nhân Hiệu (Vốn Gần Bằng 0)</span>
+                    <span class="chip" data-status="ok">Triển khai sau 6 tháng xây uy tín</span>
+                  </div>
+                  <span class="accordion-summary">Tài liệu số → Workshop nhỏ → Affiliate thiết bị phi-TPCN → Viết nội dung y tế → Dịch vụ có phép.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body open">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Mô hình thu nhập</th>
+                        <th>Ví dụ cụ thể cho chị Hằng</th>
+                        <th>Giai đoạn</th>
+                        <th>Ranh giới &amp; Rủi ro</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>1. Sản phẩm giáo dục số</strong> (Ưu tiên số 1)</td>
+                        <td>Checklist PDF <em>Tủ thuốc &amp; hồ sơ đi khám</em>, cẩm nang chăm con sốt/tiêu chảy tại nhà (99k–199k), sổ theo dõi huyết áp – đường huyết</td>
+                        <td>Nửa cuối 2027 (sau 20–30 video &amp; có câu hỏi lặp lại)</td>
+                        <td>Vốn gần 0đ; ghi rõ không thay thế khám bác sĩ; kê khai thuế đầy đủ.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2. Workshop &amp; Cộng đồng nhỏ</strong></td>
+                        <td>Buổi Zoom 60–90p (15–30 người) hướng dẫn kỹ năng chăm sóc gia đình hoặc nhóm kín đồng hành ngủ sớm/sức khỏe mẹ bỉm</td>
+                        <td>Cuối 2027 – 2028</td>
+                        <td>Hợp Lộc Tồn nhóm nhỏ; quy định rõ không đọc đơn thuốc riêng lẻ.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>3. Hợp tác / Affiliate phi-TPCN</strong></td>
+                        <td>Nhiệt kế điện tử, máy đo huyết áp bắp tay chuẩn, hộp chia thuốc, sách sức khỏe, đồ gia dụng sạch đã dùng thật</td>
+                        <td>Sau tháng 6 (khi tương tác ổn)</td>
+                        <td>Gắn nhãn quảng cáo theo Luật 75/2025; <strong>tuyệt đối không mặc áo blouse</strong>; cấm TPCN/thuốc.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>4. Viết nội dung / UGC hậu trường</strong></td>
+                        <td>Viết kịch bản giáo dục sức khỏe cho phòng khám, báo chí, dự án y tế uy tín</td>
+                        <td>2028 – 2029</td>
+                        <td>Hợp Sao Thủy Cazimi + Văn Xương; kiểm tra quy chế đơn vị công tác.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>5. Dịch vụ / Đào tạo có giấy phép</strong></td>
+                        <td>Hợp tác đơn vị chăm sóc tại nhà được cấp phép hoặc đào tạo kỹ năng điều dưỡng nếu đủ chứng chỉ</td>
+                        <td>Sau 2029 / ĐV Tài Bạch (2031+)</td>
+                        <td>Không tự mở dịch vụ y tế chui hoặc tự nhập hàng tồn kho trước 2029.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-tc-3kichban">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">3 Kịch Bản Tăng Trưởng Tài Chính (2026 – 2031+) &amp; Ngưỡng Nghỉ Việc</span>
+                    <span class="chip">Kế hoạch ước lượng, không cam kết ảo</span>
+                  </div>
+                  <span class="accordion-summary">Điều kiện kích hoạt rõ ràng trước khi giảm ca trực hay chuyển mô hình.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="clean-list">
+                  <li><strong>Kịch bản 1 — An toàn (2026–2027):</strong> Giữ 100% việc điều dưỡng; dành 4–8h/tuần xây kênh tự nhiên (vốn ≤ 1 triệu, 0đ chạy ads); mục tiêu cuối năm 1 thử nghiệm 1–4 triệu/tháng từ sản phẩm số.</li>
+                  <li><strong>Kịch bản 2 — Phát triển (2027–2028):</strong> Khi đạt ≥ 3.000–5.000 follower thật, ≥ 200 thành viên nhóm, ≥ 30 đơn thử nghiệm và quỹ dự phòng ≥ 6 tháng: nâng quỹ thời gian 10–12h/tuần (có thể thuê dựng từng clip), ra mắt cộng đồng trả phí/mini-course, mục tiêu kế hoạch 5–12 triệu/tháng ròng, trích 50% nạp quỹ.</li>
+                  <li><strong>Kịch bản 3 — Mở rộng (2029–2031+):</strong> Khi thu nhập ròng phụ đạt ≥ 15–20 triệu/tháng (hoặc ≥ 70–100% lương BV) liên tục 9–12 tháng và quỹ dự phòng đủ 12 tháng: mới cân nhắc giảm ca hoặc đăng ký hộ kinh doanh giáo dục sức khỏe.</li>
+                  <li><strong>Giữ tài sản qua Điền Trạch:</strong> Khi có tiền dư trung hạn, ưu tiên chuyển sang vàng/tài sản cố định/BĐS tích lũy (vay ≤ 50%, không lướt sóng) vì tiền mặt dễ bị Đại Hao tiêu tán.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-tc-giadinh" data-status="warn">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Chiến Lược Giao Tiếp Với Chồng &amp; Chia Sẻ Việc Nhà (3 Con)</span>
+                    <span class="chip" data-status="warn">Phu Thê Thiên Phủ · Tuần · Địa Kiếp</span>
+                  </div>
+                  <span class="accordion-summary">Hóa giải hiểu lầm khi cầm điện thoại buổi tối, hỗ trợ chồng chạy taxi và phân việc cho con lớn.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="clean-list">
+                  <li><strong>Cuộc nói chuyện đồng thuận ngay tuần 1:</strong> Nói thẳng mục tiêu tìm thêm nguồn thu phụ an toàn từ nhà cho 3 con (vốn ~0đ, không rủi ro mất tiền), cam kết không ảnh hưởng bữa cơm, ca trực hay giờ học của con; xin cố định <strong>2 buổi tối sau 21h (60 phút) + 1 buổi cuối tuần (90–120 phút)</strong> để quay gộp, kèm <strong>mốc đánh giá lại sau 6 tháng</strong>.</li>
+                  <li><strong>Học cách ghi nhận cụ thể:</strong> Tránh im lặng so sánh ngầm ("tôi cũng đi làm mệt"). Tham khảo cách giao tiếp hôn nhân từ kênh <strong>Biên Trương trên YouTube</strong> (nghe thụ động lúc vệ sinh cá nhân) để học cách khen và ghi nhận sự vất vả lái xe của chồng bằng lời nói rõ ràng.</li>
+                  <li><strong>Hỗ trợ chồng chạy taxi đúng cách:</strong> Không vay thêm vốn đổi xe hay tiêu thẳng tiền mặt thu cuối ngày mà quên tách ví bảo dưỡng/lốp/nhớt. Thay vào đó, giúp chồng làm <strong>danh thiếp gọn gàng và gom tệp khách quen cố định</strong> (tuyến bệnh viện – sân bay – liên tỉnh).</li>
+                  <li><strong>Chia việc nhà cho con lớn:</strong> Giao bớt các việc vặt vừa sức cho các con lớn để chị không tự ôm cả 3 vai trò đến kiệt sức.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 7: LỘ TRÌNH 90 NGÀY, VẬN HẠN 2026-2031 & QUÁ KHỨ
+      ====================================================================== -->
+      <section id="panel-lo-trinh" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-lo-trinh">
+        <!-- Interactive 90-day checklist -->
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">7. Kế Hoạch Hành Động 90 Ngày (4–5 giờ/tuần · Có Lưu Tiến Độ)</h2>
+              <p class="section-sub">Thiết kế cực kỳ tối giản để mẹ 3 con đi trực vẫn làm được thật: 1 tối 60p viết 3 gạch đầu dòng + 1 buổi cuối tuần 120p quay gộp 3 video bên cửa sổ sáng + 15p/ngày trả lời bình luận. Tự động lưu tiến độ của chị trên sổ tay.</p>
+            </div>
+            <div class="chip" data-status="ok" id="checklist-progress-chip">0 / 12 đầu việc hoàn thành</div>
+          </div>
+
+          <div class="progress-bar-outer" aria-hidden="true">
+            <div class="progress-bar-inner" id="checklist-progress-bar"></div>
+          </div>
+
+          <div class="callout" data-status="warn" style="margin-bottom: var(--space-md);">
+            <div class="callout-title">Quy tắc chống bỏ cuộc giữa chừng (Bù khuyết số 4 &amp; Địa Không)</div>
+            <p style="margin:0;">Tuần nào con ốm hoặc tăng ca đột xuất, <strong>hãy hạ xuống 1 video ngắn 30–45 giây chứ đừng im lặng biến mất 3 tuần liền</strong>. Mục tiêu lớn nhất của 90 ngày không phải triệu view ảo, mà là rèn lại niềm tin nội tại: <em>"Tôi giữ được nhịp đều mà gia đình vẫn yên ấm."</em></p>
+          </div>
+
+          <div id="checklist-90d-container" class="accordion-stack"></div>
+        </div>
+
+        <!-- Vận hạn 2026-2031 & Quá khứ -->
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Chuỗi Vận Hạn 2026–2031+ &amp; Đối Chiếu Quá Khứ</h3>
+              <p class="section-sub">Kết hợp Đại vận Tử Tức (34–43 tuổi âm, 2021–2030), Đại vận Tài Bạch (44–53 tuổi âm, 2031–2040), Chiêm tinh quá cảnh và Chu kỳ Thần số học.</p>
+            </div>
+          </div>
+
+          <div class="accordion-stack">
+            <div class="accordion-item" id="sec-vh-quakhu">
+              <button type="button" class="accordion-trigger" aria-expanded="false" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Nhìn Lại Quá Khứ: Các Mốc Chuyển Pha Để Đối Chiếu Trải Nghiệm</span>
+                    <span class="chip">Tiền vận &lt; 35t · 2017–2019 · 2025–2026</span>
+                  </div>
+                  <span class="accordion-summary">Vì sao giai đoạn dưới 33–35 tuổi thường loay hoay và dấu mốc 2025–2026 khớp nhịp tái định vị.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body">
+                <ul class="clean-list">
+                  <li><strong>Trước 33–35 tuổi (Tiền vận):</strong> Cục Kim khắc Mệnh, Địa Không và Triệt tại Mệnh làm chị dù thông minh, lanh lợi nhưng dễ loay hoay, làm nhiều hưởng ít, tài lộc chưa tụ sớm và hay thấy "chưa hiểu rõ mình muốn gì".</li>
+                  <li><strong>Giai đoạn 2017–2019 (29–31 tuổi):</strong> Trùng kỳ Sao Thổ trở lại (Saturn Return) và ngưỡng Đỉnh cao 1 số 6 (gia đình) cuối Đại vận Phu Thê — thời điểm ý thức trách nhiệm gia đình, con cái và giới hạn sức lực trở nên rõ rệt nhất.</li>
+                  <li><strong>Giai đoạn 2025–2026 (37–38 tuổi):</strong> Năm 2025 (PY 6 theo hệ 23/10) gắn với biến động công việc của chồng đòi hỏi chị làm trụ cột vững vàng; sang năm 2026 (Lưu Thái Tuế vào Lai Nhân cung Thiên Di, Mộc Tinh vào Nhà 1 Sư Tử từ 30/06/2026, Xương Khoa kích hoạt) trùng khớp quyết định đi học Xây kênh để tái định vị bản thân.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="accordion-item" id="sec-vh-2026-2031" data-status="info">
+              <button type="button" class="accordion-trigger" aria-expanded="true" onclick="toggleAccordion(this)">
+                <div class="accordion-head-text">
+                  <div class="accordion-title-row">
+                    <span class="accordion-title">Lộ Trình Từng Năm: 2026 → 2027 → 2028 → 2029 → 2030 → 2031+</span>
+                    <span class="chip" data-status="info">Cửa sổ vàng chuyển hóa</span>
+                  </div>
+                  <span class="accordion-summary">Chi tiết từng năm: cơ hội mở rộng, cảnh báo sức khỏe/lời nói và thời điểm thu hoạch tài chính.</span>
+                </div>
+                <i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>
+              </button>
+              <div class="accordion-body open">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Năm</th>
+                        <th>Tín hiệu Tử Vi · Chiêm Tinh · Thần Số</th>
+                        <th>Trọng tâm hành động &amp; Lưu ý phòng bị</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>2026</strong><br>(Bính Ngọ)</td>
+                        <td>Mộc Tinh Nhà 1 (Sư Tử); Lưu Thái Tuế Thiên Di; Xương Khoa; PY 7 (hệ 23/10) / PY 5 (hệ 01/12)</td>
+                        <td><strong>Đặt móng:</strong> Học công cụ, hoàn tất khung định vị, giữ việc BV, đăng 4–6 video đầu tay cuối năm.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2027</strong><br>(Đinh Mùi)</td>
+                        <td>Cơ Khoa tại Nô Bộc; Mộc Tinh vào Nhà 2 (07/2027); Lưu Thái Tuế + Kình Dương tại Tật Ách; L.Hóa Kỵ tại Cự Môn (Phụ Mẫu); Hải Vương chạm Hỏa; PY 8 / 6</td>
+                        <td><strong>Tăng tốc đều &amp; Phòng bị 3 điểm:</strong> (1) Ngủ đủ 6,5–7h tránh kiệt sức Tật Ách; (2) Ôn hòa với cấp trên/giấy tờ; (3) Từ chối thẳng lời mời quảng cáo TPCN thiếu chuẩn để giữ kênh sạch.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2028</strong><br>(Mậu Thân)</td>
+                        <td>Chạm <strong>Đỉnh cao thứ 2 số 4</strong> (ở tuổi 40 theo hệ 23/10); <strong>Song Kỵ Thiên Cơ tại Nô Bộc</strong>; PY 9 / 7</td>
+                        <td><strong>Chốt hệ thống kỷ luật:</strong> Chọn độ sâu thay vì mở rộng ồ ạt; cực kỳ cảnh giác lời mời hợp tác chia % hoặc đứng tên giúp (Song Kỵ Nô Bộc).</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2029</strong><br>(Kỷ Dậu)</td>
+                        <td>Tham Lang Hóa Quyền (Mệnh); Vũ Khúc Hóa Lộc (Phúc); Thiên Lương Hóa Khoa (Điền); khởi chu kỳ 9 năm mới PY 1 / PY 8</td>
+                        <td><strong>Thu hoạch thực tế:</strong> Thương mại hóa bài bản bộ sản phẩm số, workshop định kỳ, hợp tác nhãn hàng sạch; kiểm soát chi phí học hành con &amp; ranh giới hợp tác bằng văn bản.</td>
+                      </tr>
+                      <tr>
+                        <td><strong>2030 – 2031+</strong></td>
+                        <td>Chuyển sang <strong>Đại vận Tài Bạch (44–53 tuổi mụ, ~2031–2040)</strong> &amp; Đỉnh cao số 4 (2031–2039)</td>
+                        <td><strong>Đa nguồn thu bền vững:</strong> Đóng gói hệ sinh thái tri thức – cộng đồng – tài sản cố định khi quỹ dự phòng và dòng thu phụ đã chín muồi.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 8: THỰC HÀNH ĐỜI SỐNG & SỔ TAY GHI CHÚ
+      ====================================================================== -->
+      <section id="panel-thuc-hanh" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-thuc-hanh">
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">8. Thực Hành Thể Chất, Tinh Thần &amp; Tài Nguyên Bổ Trợ</h2>
+              <p class="section-sub">Tổng hợp các phương pháp thực hành cụ thể được tư vấn viên chia sẻ riêng trong các đoạn ghi âm 2, 3, 4 để giữ sức bền và hóa giải căng thẳng nội tâm.</p>
+            </div>
+            <span class="chip" data-status="ok">Bảo vệ giấc ngủ &amp; thân khí</span>
+          </div>
+
+          <div class="card-grid">
+            <div class="status-card" data-status="ok">
+              <div class="kpi-label">Vận động khí lực (Bản ghi 3)</div>
+              <div class="kpi-value">Suối nguồn tươi trẻ (15 phút/ngày)</div>
+              <p style="margin-top:var(--space-xs); font-size:0.92rem;">Bài tập 5 động tác dưỡng sinh cổ đại giúp kích hoạt các luân xa, điều hòa thân khí và cải thiện đau mỏi cổ vai gáy – suy nhược thần kinh âm ỉ của cung Tật Ách. Giữ nề nếp đi ngủ khoảng 22h để đủ 7 tiếng ngủ sâu mỗi đêm.</p>
+            </div>
+
+            <div class="status-card" data-status="info">
+              <div class="kpi-label">Nghe thụ động giao tiếp hôn nhân (Bản ghi 3)</div>
+              <div class="kpi-value">Kênh YouTube Biên Trương</div>
+              <p style="margin-top:var(--space-xs); font-size:0.92rem;">Tận dụng khoảng thời gian làm việc vặt / vệ sinh cá nhân để nghe thụ động các chia sẻ về tâm lý hôn nhân, cách thấu hiểu bạn đời và nói lời ghi nhận cụ thể — giúp tư duy giao tiếp vợ chồng ngấm dần một cách tự nhiên.</p>
+            </div>
+
+            <div class="status-card" data-status="warn">
+              <div class="kpi-label">Tâm lý &amp; Bài học biến cố (Bản ghi 3 &amp; 4)</div>
+              <div class="kpi-value">Quyển sổ nhỏ ghi bài học cảm xúc</div>
+              <p style="margin-top:var(--space-xs); font-size:0.92rem;">Duy trì một cuốn sổ nhỏ ghi chép khi gặp trắc trở hay mất tiền: thay vì chỉ kết luận "lần sau phải cẩn thận", hãy viết ra <strong>cảm xúc nào đang dấy lên</strong> (hối tiếc, tức giận, đổ lỗi, tủi thân) để nhận diện và chuyển hóa gốc rễ.</p>
+            </div>
+          </div>
+
+          <div class="callout" style="margin-top: var(--space-lg);">
+            <div class="callout-title">Nghỉ ngơi không áy náy &amp; Mở rộng góc nhìn (Cung Phúc Đức Thiên Mã)</div>
+            <p style="margin:0;">Dành tối thiểu <strong>30 phút mỗi tuần chỉ cho riêng mình</strong> (đi bộ, hít thở, không điện thoại) và thỉnh thoảng tham gia các buổi chia sẻ cộng đồng / khóa học thân–tâm–trí chi phí nhẹ ngoài môi trường bệnh viện để làm mới năng lượng, tránh tự nhốt mình trong suy nghĩ luẩn quẩn.</p>
+          </div>
+        </div>
+
+        <!-- Interactive Notebook / Journal -->
+        <div class="panel-card">
+          <div class="section-header">
+            <div>
+              <h3 class="section-title">Sổ Tay Cá Nhân Của Chị Hằng (Lưu Tự Động)</h3>
+              <p class="section-sub">Ghi lại ngay 5 câu hỏi phụ huynh hay hỏi ở bệnh viện tuần vừa qua (kịch bản cho 5 video đầu tiên), hoặc ghi nhận cảm xúc/bài học cần buông bỏ. Dữ liệu được lưu an toàn qua hệ thống sổ tay và có thể xuất thành file văn bản.</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline" onclick="exportHandbookSummary()">Xuất sổ tay (.txt)</button>
+              <button type="button" class="btn btn-danger-outline" id="btn-reset-state" onclick="handleResetState(this)">Đặt lại tiến độ</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid" style="align-items: start;">
+            <div class="info-tile">
+              <div class="field-group" style="margin-bottom: var(--space-sm);">
+                <label class="field-label" for="note-category">Phân loại ghi chú</label>
+                <select id="note-category" class="select-field">
+                  <option value="Câu hỏi từ bệnh viện / Ý tưởng video">Câu hỏi từ bệnh viện / Ý tưởng video</option>
+                  <option value="Bài học cảm xúc &amp; Thực hành Tính Không">Bài học cảm xúc &amp; Thực hành Tính Không</option>
+                  <option value="Ghi nhận tích cực &amp; Việc nhà đã san sẻ">Ghi nhận tích cực &amp; Việc nhà đã san sẻ</option>
+                  <option value="Checklist tài chính &amp; Chi tiêu phát sinh">Checklist tài chính &amp; Chi tiêu phát sinh</option>
+                </select>
+              </div>
+              <div class="field-group" style="margin-bottom: var(--space-md);">
+                <label class="field-label" for="note-content">Nội dung ghi chú</label>
+                <textarea id="note-content" rows="3" class="textarea-field" placeholder="Ví dụ: Hôm nay có mẹ hỏi cách đo nhiệt độ chính xác khi bé quấy khóc lúc 2h sáng…"></textarea>
+              </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" onclick="addPersonalNote()">Lưu vào sổ tay</button>
+                <span id="note-feedback" class="inline-feedback" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="subhead" style="margin-top:0;">Danh sách ghi chú đã lưu</h4>
+              <div id="notes-list" class="accordion-stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOURCES FOOTER -->
+      <footer class="source-footer">
+        <strong>Nguồn dữ liệu tổng hợp:</strong> Toàn bộ nội dung cẩm nang được hệ thống hóa trung thực từ 4 file ghi âm tư vấn (<em>Bản ghi mới.m4a, Bản ghi mới 2.m4a, Bản ghi mới 3.m4a, Bản ghi mới 4.m4a</em>) và các tài liệu phân tích chuyên sâu trong sổ tay (<em>Bản Đồ Định Hướng Hằng, C Hằng 3, Luận Giải Nguyễn Thị Hằng, Định Hướng Sự Nghiệp, Định Hướng Nguyễn Thị Hằng, Định Hướng Sự Nghiệp Hằng</em>). Mọi chỉ báo Tử vi, Chiêm tinh, Thần số học mang tính tham chiếu xu hướng; kết quả thực tế phụ thuộc vào kỷ luật hành động, quản trị rủi ro và tuân thủ pháp luật hiện hành.
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================
+       1. DATA STORES (Backtick literals, no trailing commas)
+    ========================================================== */
+    const TAB_META = {
+      'tong-quan': '1. Tổng Quan & Tâm Lý',
+      'tu-vi': '2. Tử Vi Đẩu Số',
+      'chiem-tinh': '3. Chiêm Tinh Học',
+      'than-so-hoc': '4. Thần Số Học & Đối Chiếu',
+      'nhan-hieu': '5. Nhân Hiệu & Pháp Lý',
+      'tai-chinh': '6. Tài Chính & Gia Đình',
+      'lo-trinh': '7. Lộ Trình 90 Ngày & Vận Hạn',
+      'thuc-hanh': '8. Thực Hành & Sổ Tay'
+    };
+
+    const CONTENT_PILLARS = [
+      {
+        id: '1',
+        title: `Trụ cột 1: Chăm nhà khỏe — Đúng cách, bớt lo (35–40%)`,
+        audience: `Mẹ có con nhỏ (27–45 tuổi), người chăm cha mẹ lớn tuổi`,
+        goal: `Kéo lượt lưu & chia sẻ cao nhất, xây uy tín chuyên môn điều dưỡng thực chiến`,
+        structure: `Sai lầm phổ biến → Hệ quả gây lo → 3 bước chăm sóc chuẩn (chèn chữ 1-2-3 trên màn hình) → Khi nào bắt buộc đưa đi bác sĩ`,
+        ideas: [
+          `Video 60s: 3 dấu hiệu mất nước ở trẻ sốt cần theo dõi qua môi, nước tiểu và sự tỉnh táo`,
+          `Video 60s: Đo nhiệt độ đúng cách và sai lầm hay gặp khi dùng nhiệt kế điện tử`,
+          `Video 60s: Sắp xếp tủ thuốc gia đình cơ bản & nguyên tắc bảo quản thuốc ngày nóng/Tết`,
+          `Video 60s: Hướng dẫn đo huyết áp bắp tay chuẩn cho ông bà tại nhà & ghi sổ theo dõi`,
+          `Video 60s: Phòng té ngã và chăm sóc tránh loét tỳ đè cho người cao tuổi sau xuất viện`,
+          `Bài ảnh Facebook: Checklist chuẩn bị hồ sơ & câu hỏi trước khi đưa con/bố mẹ đi khám`
+        ]
+      },
+      {
+        id: '2',
+        title: `Trụ cột 2: Góc nhìn điều dưỡng — Ẩn danh tuyệt đối (25%)`,
+        audience: `Gia đình đại chúng đang loay hoay khi người thân ốm`,
+        goal: `Tạo chất riêng độc quyền mà người ngoài ngành y không thể giả mạo`,
+        structure: `Tình huống tổng hợp ẩn danh 100% → Rút ra 1 bài học phòng bệnh ấm áp`,
+        ideas: [
+          `Video: Thói quen vệ sinh bàn tay & phòng lây nhiễm giản dị mà nhân viên y tế luôn áp dụng cho nhà mình`,
+          `Video: Sai lầm thường gặp của người nhà khi tự xử trí vết thương hoặc hạ sốt theo mẹo truyền miệng`,
+          `Video: Giữ bình tĩnh giữa cơn rối bời — 3 việc làm đầu tiên khi người thân có biểu hiện bất thường lúc nửa đêm`,
+          `Bài viết Facebook: Nguyên tắc nghề nghiệp của mình — khi nào nên tự theo dõi và khi nào phải tin vào bác sĩ trực tiếp`
+        ]
+      },
+      {
+        id: '3',
+        title: `Trụ cột 3: Chăm chính người phụ nữ đang gồng gánh (20%)`,
+        audience: `Phụ nữ 30–45 tuổi vừa đi làm/trực ca vừa chăm gia đình`,
+        goal: `Nuôi dưỡng cộng đồng trung thành thấu cảm sâu (Chiron nhà 11 & Bộ số 9)`,
+        structure: `Giọng chậm rãi, đồng cảm không bi lụy → 1 giải pháp nhỏ làm được trong 10–30 phút thật`,
+        ideas: [
+          `Video: Phục hồi sau ca trực đêm hoặc những ngày quá tải việc nhà bằng 10 phút giãn cổ vai gáy`,
+          `Video: "Người mẹ sập nguồn trước thì cả nhà cũng chới với" — dấu hiệu cơ thể báo động suy kiệt`,
+          `Video: Ăn uống, uống nước và ngủ tối thiểu thế nào cho mẹ bận rộn 3 con`,
+          `Bài viết Facebook: Hiểu đúng về khám sức khỏe định kỳ nữ giới và cách đặt ranh giới nghỉ ngơi không áy náy`
+        ]
+      },
+      {
+        id: '4',
+        title: `Trụ cột 4: Gỡ rối hiểu lầm & Đời sống U40 (15%)`,
+        audience: `Người theo dõi lâu dài, phụ nữ muốn phát triển bản thân an toàn`,
+        goal: `Củng cố niềm tin sâu trước khi chuyển đổi mô hình thu nhập hợp pháp`,
+        structure: `Trả lời thẳng bình luận người xem hoặc kể chuyện thật học kỹ năng mới tuổi 38`,
+        ideas: [
+          `Video 1: Một ngày 24h của điều dưỡng mẹ 3 con — tranh thủ 1 tiếng học cái mới thế nào?`,
+          `Video 2: Lý do mình học xây kênh ở tuổi 38 dù rất sợ đứng trước ống kính`,
+          `Video 3: 3 nguyên tắc của kênh mình — không chẩn đoán thay bác sĩ, không bán thứ không hiểu, không giấu sự thật`,
+          `Video 4: Góc quay mộc mạc ngay tại nhà — không cần thiết bị đắt tiền vẫn làm được`,
+          `Video 5: Video đầu tiên quay hỏng 15 lần — gửi những chị em đang ngại bắt đầu`,
+          `Video 6: Cách nhà 5 người mình cắt 3 khoản chi vặt mỗi tháng mà vẫn ăn uống đủ đầy`,
+          `Video 7: Làm sao chia sẻ việc nhà với chồng khi cả hai đều mệt và bận mưu sinh`,
+          `Video 8: Một nguồn tài liệu y tế chính thống mình hay đọc để cập nhật kiến thức`,
+          `Video 9: Sai lầm mình mắc phải tháng đầu làm nội dung và cách sửa lại`,
+          `Video 10: Nhìn lại sau 30/90 ngày — điều quý nhất không chỉ là lượt xem`,
+          `Bài FB 1: Bài ghim mở kênh — Chào mọi người, mình là Hằng và lý do mình bắt đầu hành trình này`,
+          `Bài FB 2: Nguyên tắc đạo đức — Khi nào mình sẽ từ chối một lời mời hợp tác quảng cáo?`,
+          `Bài FB 3: Đi qua giai đoạn khó khăn kinh tế thế nào để vợ chồng không biến áp lực thành trách móc`,
+          `Bài FB 4: Học làm video ở tuổi gần 40 — 5 điều mình ước biết sớm hơn`,
+          `Bài FB 5: Cảm ơn những người theo dõi đầu tiên — những tin nhắn giúp mình vững tin tiếp tục`
+        ]
+      }
+    ];
+
+    const CHECKLIST_90D = [
+      {
+        phase: `Chặng 1 · Ngày 1–30: Khai phá & Định vị (Cuối 12/2026 – Cuối 01/2027)`,
+        items: [
+          { id: `d1_1`, text: `Chốt 1 nền tảng chính duy nhất (TikTok hoặc Facebook Reels) + sửa tiểu sử kênh theo định vị "Điều dưỡng & Mẹ 3 con | Chăm sóc sức khỏe an toàn tại nhà".` },
+          { id: `d1_2`, text: `Viết 1 trang Quy tắc an toàn pháp lý (không lộ bệnh nhân, không chẩn đoán/kê đơn, không mặc blouse review hàng) dán ngay góc bàn quay.` },
+          { id: `d1_3`, text: `Nói chuyện thẳng thắn với chồng: thống nhất khung 2 buổi tối sau 21h + 1 buổi cuối tuần (90–120p) để quay gộp và hẹn mốc review sau 6 tháng.` },
+          { id: `d1_4`, text: `Mở riêng 1 tài khoản Quỹ dự phòng tách biệt với tiền chợ và ví vận hành xe taxi.` },
+          { id: `d1_5`, text: `Quay 5 video nháp bằng điện thoại đặt cạnh cửa sổ sáng với dàn ý 3 gạch đầu dòng, rồi đăng công khai 4–6 video đầu tiên (không xóa!).` }
+        ]
+      },
+      {
+        phase: `Chặng 2 · Ngày 31–60: Nội dung đều & Kết nối (Cuối 01/2027 – Cuối 02/2027)`,
+        items: [
+          { id: `d2_1`, text: `Duy trì nhịp 2–3 video/tuần (riêng tuần Tết Đinh Mùi 06/02/2027 chỉ cần 1–2 video quay sẵn về trẻ sốt khi phòng khám nghỉ, huyết áp ông bà, tủ thuốc về quê).` },
+          { id: `d2_2`, text: `Thử đủ 3 định dạng: (1) Nói trực diện 60s; (2) Góc bàn có đạo cụ thật (nhiệt kế/máy đo); (3) Trả lời 1 bình luận của khán giả.` },
+          { id: `d2_3`, text: `Đăng 1 bài ảnh checklist ngắn dễ lưu mỗi tuần trên Facebook, cuối video nhắc nhẹ: "Lưu lại để lúc cần có ngay".` },
+          { id: `d2_4`, text: `Ghi chép lại vào sổ tay 15–20 câu hỏi lặp lại nhiều nhất từ người xem và phụ huynh ở viện.` }
+        ]
+      },
+      {
+        phase: `Chặng 3 · Ngày 61–90: Cộng đồng hạt giống & Phễu đầu tay (Cuối 02/2027 – Cuối 03/2027)`,
+        items: [
+          { id: `d3_1`, text: `Đạt tổng 24–30 video; lọc lại 2–3 chủ đề có lượt lưu & chia sẻ cao nhất để làm sâu (không chạy theo view ảo).` },
+          { id: `d3_2`, text: `Đóng gói 1 tài liệu PDF miễn phí siêu ngắn (2–5 trang A4, ví dụ Checklist theo dõi sốt & dấu hiệu cần đi khám sớm tại nhà).` },
+          { id: `d3_3`, text: `Lập 1 nhóm cộng đồng nhỏ miễn phí (Zalo hoặc Facebook Group "Sổ tay chăm sóc gia đình cùng Hằng") quy tụ 30–100 phụ nữ đầu tiên và thử 1 buổi hỏi đáp 30–40p.` }
+        ]
+      }
+    ];
+
+    const NUMEROLOGY_DATA = {
+      am: {
+        heading: `Biểu đồ ngày sinh 3×3 — Hệ 23/10/1988 (Âm lịch / Giấy viết tay & Ghi âm)`,
+        cells: [
+          { val: `3`, note: `Trí nhớ, ngôn từ`, status: `filled` },
+          { val: `Trống 6`, note: `Ngại nói nhu cầu`, status: `empty-gap` },
+          { val: `9`, note: `Lý tưởng, cộng đồng`, status: `filled` },
+          { val: `2`, note: `Trực giác nhạy`, status: `filled` },
+          { val: `Trống 5`, note: `Khuyết tự do giữa`, status: `empty-gap` },
+          { val: `88`, note: `Thực tế, tài chính mạnh`, status: `filled` },
+          { val: `11`, note: `Cái tôi vững`, status: `filled` },
+          { val: `Trống 4`, note: `Thiếu kỷ luật lặp`, status: `empty-gap` },
+          { val: `Trống 7`, note: `Học qua cọ xát thật`, status: `empty-gap` }
+        ],
+        arrowsNote: `<div class="callout-title">Mũi tên nổi bật (Hệ 23/10/1988)</div><p style="margin:0;"><strong>Có Mũi tên Kế hoạch (1–2–3):</strong> Giỏi đặt mục tiêu khi bắt tay vào việc. <strong>Trống trục 4–5–6 ("Mũi tên Uất giận"):</strong> Dễ nén thất vọng, tự gồng đến khi tràn ly mới bộc phát. <strong>Cặp 88:</strong> Ý thức tài chính mạnh, bản lĩnh chịu áp lực.</p>`,
+        metrics: [
+          { name: `Số Chủ đạo (Đường đời)`, val: `5`, desc: `23+10+1988 → 32 → 5. Tự do, sáng tạo, đổi mới, "số viral / làm kênh truyền thông"; dễ bí bách nếu đóng khung đơn điệu.` },
+          { name: `Bộ ba 9–9–9 (Sứ mệnh · Linh hồn · Nhân cách)`, val: `9 – 9 – 9`, desc: `Sứ mệnh 72→9; Linh hồn (U+E+I+A, Y phụ âm) 18→9; Nhân cách 54→9. Nội tâm & bên ngoài đồng nhất: buộc phải cống hiến cộng đồng mới thấy đủ đầy.` },
+          { name: `Số Thái độ`, val: `6`, desc: `23+10 → 5+1 = 6. Phản xạ ưu tiên lo toan, bảo vệ sự an toàn của gia đình trước nhu cầu riêng.` },
+          { name: `Số Trưởng thành`, val: `5`, desc: `5 + 9 = 14 → 5. Nửa sau cuộc đời nở rộ khi đưa tinh thần nhân văn (9) lên mô hình truyền thông linh hoạt (5).` },
+          { name: `4 Đỉnh cao (Pinnacles)`, val: `6 → 4 → 1 → 9`, desc: `2019 (31t): Gia đình (6) → <strong>2020–2028 (31–40t): Đỉnh cao số 4</strong> rèn kỷ luật hệ thống → 2029–2037 (49t): Tự chủ (1) → 58t: Phụng hiến (9).` },
+          { name: `4 Thử thách (Challenges)`, val: `4 → 3 → 1 → 7`, desc: `Giai đoạn hiện tại (32–40t) là <strong>Thử thách số 3</strong>: vượt nỗi sợ nói trước đám đông, học diễn đạt (hình ảnh "cái miệng" trong bản ghi 4).` },
+          { name: `Năm cá nhân 2026–2030`, val: `7 → 8 → 9 → 1 → 11`, desc: `2026: PY 7 (học xây nền); 2027: PY 8 (hiệu suất, thử thu nhập phụ); 2028: PY 9 chạm Đỉnh cao 4; 2029: PY 1 (khởi chu kỳ mới); 2030: PY 11/2.` }
+        ]
+      },
+      duong: {
+        heading: `Biểu đồ ngày sinh 3×3 — Hệ 01/12/1988 (Dương lịch bản đồ)`,
+        cells: [
+          { val: `Trống 3`, note: `Cần sườn nói rõ`, status: `empty-gap` },
+          { val: `Trống 6`, note: `Ngại nhờ vả`, status: `empty-gap` },
+          { val: `9`, note: `Phụng sự cộng đồng`, status: `filled` },
+          { val: `2`, note: `Nhạy cảm tinh tế`, status: `filled` },
+          { val: `Trống 5`, note: `Khuyết tự do giữa`, status: `empty-gap` },
+          { val: `88`, note: `Thực thi tiền thực tế`, status: `filled` },
+          { val: `111`, note: `Lúc nói nhiều lúc nén`, status: `filled` },
+          { val: `Trống 4`, note: `Thiếu kỷ luật lặp`, status: `empty-gap` },
+          { val: `Trống 7`, note: `Cần trải nghiệm thật`, status: `empty-gap` }
+        ],
+        arrowsNote: `<div class="callout-title">Mũi tên nổi bật (Hệ 01/12/1988)</div><p style="margin:0;"><strong>Trống trục 4–5–6 &amp; trục 3–5–7:</strong> Thiếu kỷ luật đều đặn khi tự làm và có tính hoài nghi — chị chỉ thật sự tin định hướng làm kênh khi tự tay đăng video và nhận lời cảm ơn thật từ người lạ. <strong>Cụm 1-1-1 &amp; 88:</strong> Tự lập cao, nhạy công bằng tài chính.</p>`,
+        metrics: [
+          { name: `Số Chủ đạo &amp; Trưởng thành`, val: `3 &amp; 3`, desc: `01/12/1988 → 30 → 3. Giao tiếp, kể chuyện, diễn đạt có duyên và giàu hình ảnh là năng lực trục chính.` },
+          { name: `Số Sứ mệnh`, val: `9`, desc: `Động lực đóng góp giá trị nhân văn rộng rãi cho cộng đồng và gia đình Việt.` },
+          { name: `Số Linh hồn / Nhân cách`, val: `7 / 11-2`, desc: `(Khi tính Y nguyên âm): Bên trong sâu sắc, kén tin; ấn tượng bên ngoài tinh tế, tạo cảm giác an tâm.` },
+          { name: `Số Thái độ &amp; Ngày sinh`, val: `4 &amp; 1`, desc: `Ngày sinh 1 (tự chủ dẫn đầu) nhưng Thái độ 4 (thận trọng, đòi hỏi bằng chứng thực tế chắc chắn).` },
+          { name: `Số Tư duy lý trí`, val: `22/4`, desc: `Có khả năng đóng gói kiến thức thành hệ thống, công cụ checklist thực hành gọn nhẹ.` },
+          { name: `Đỉnh cao (Pinnacles)`, val: `9 (2022–2030) → 4 (2031–2039)`, desc: `Giai đoạn 2022–2030 mở lòng phụng sự cộng đồng (9); từ 2031–2039 đóng gói hệ thống và tích lũy bền vững (4).` },
+          { name: `Năm cá nhân 2026–2029`, val: `5 → 6 → 7 → 8`, desc: `2026: PY 5 (thử nghiệm cái mới); 2027: PY 6 (chăm sóc gia đình &amp; uy tín); 2028: PY 7 (chiều sâu); 2029: PY 8 (thu hoạch tài chính).` }
+        ]
+      }
+    };
+
+    const SEARCH_INDEX = [
+      { tab: `tong-quan`, targetId: `panel-tong-quan`, title: `Mô hình 3 hệ thống: Chiếc ô tô (Bản đồ, Động cơ, Mã năng lượng)`, snippet: `Tử Vi là bản đồ cung đường ổ voi ổ gà, Chiêm Tinh là bộ động cơ, Thần Số Học là mã nhận diện.` },
+      { tab: `tong-quan`, targetId: `sec-mauthuan-1`, title: `Mâu thuẫn 1: Số 5 tự do vs Sát-Phá-Tham & trách nhiệm gia đình`, snippet: `Bên trong năng động khao khát đổi mới nhưng bên ngoài bị kìm bởi ổn định cơm áo gạo tiền.` },
+      { tab: `tong-quan`, targetId: `sec-mauthuan-2`, title: `Mâu thuẫn 2: Bộ ba 9-9-9 cống hiến vs Nỗi sợ bị phán xét`, snippet: `Chờ kịch bản hoàn hảo, sợ đồng nghiệp cười chê — giải pháp nghĩ đến người mẹ cần giúp.` },
+      { tab: `tong-quan`, targetId: `sec-mauthuan-3`, title: `Mâu thuẫn 3: Thích cho đi nhưng ngại mở lời nhờ giúp đỡ`, snippet: `Dễ tủi thân và kiệt sức khi tự ôm hết việc và nén cảm xúc.` },
+      { tab: `tong-quan`, targetId: `sec-tinhkhong`, title: `Triết lý Tính Không & Ví dụ cây bút (Thầy Minh Niệm)`, snippet: `Tách bản thân khỏi tiếng nói tự phán xét, đứng ngoài quan sát cảm xúc trôi qua.` },
+      { tab: `tu-vi`, targetId: `sec-tv-menh`, title: `Cung Mệnh Tham Lang (H) Địa Không Triệt & Thân Thiên Phủ Liêm Trinh Thiên Y`, snippet: `Tài năng mở dần từ tuổi 36, kết quả đến từ từ, làm giàu từ uy tín tri thức và văn tinh.` },
+      { tab: `tu-vi`, targetId: `sec-tv-quan`, title: `Cung Quan Lộc: Thất Sát, Thái Tuế, Đà La, Thiên La, Hoa Cái`, snippet: `Chịu áp lực ca trực tốt, thẳng tính không xu nịnh nên thăng tiến chậm; hợp giáo dục sức khỏe hơn livestream.` },
+      { tab: `tu-vi`, targetId: `sec-tv-tai`, title: `Cung Tài Bạch: Phá Quân, Đại Hao, Quan Phù, Ân Quang, Lộc Tồn`, snippet: `Tiền vào ra mạnh cho con cái gia đình; không hùn hạp làm ăn chung thiếu giấy tờ hay vay vốn ôm hàng.` },
+      { tab: `tu-vi`, targetId: `sec-tv-phuc`, title: `Cung Phúc Đức: Vũ Khúc, Thiên Tướng, Thiên Mã đắc địa`, snippet: `Điểm sáng lớn nhất: càng bước ra môi trường mới học hỏi càng xoay trở được qua nghịch cảnh.` },
+      { tab: `tu-vi`, targetId: `sec-tv-di`, title: `Cung Thiên Di (Lai Nhân Cung): Tử Vi Miếu, Phượng Các, Kình Dương, Thiên Hình`, snippet: `Cửa mở vận từ cộng đồng ngoài 4 bức tường; cẩn trọng từ khóa y tế pháp lý, ẩn bình luận tranh cãi.` },
+      { tab: `tu-vi`, targetId: `sec-tv-dien`, title: `Cung Điền Trạch: Thái Dương, Thiên Lương, Văn Khúc cư Điền, Hỏa Tinh`, snippet: `Giữ tài sản qua vàng & nhà đất (vay tối đa 50%, không lướt sóng); quay video tại góc nhà nhiều ánh sáng; an toàn điện bếp.` },
+      { tab: `tu-vi`, targetId: `sec-tv-phuthe`, title: `Cung Phu Thê & Tử Tức: Thiên Phủ, Liêm Trinh, Địa Kiếp, Tuần, Thiên Diêu`, snippet: `Tránh lệch múi giờ và im lặng chịu đựng khi xây kênh buổi tối; minh bạch lịch với chồng.` },
+      { tab: `tu-vi`, targetId: `sec-tv-botro`, title: `Tật Ách, Nô Bộc, Phụ Mẫu: Bạch Hổ, Hóa Kỵ, Thiên Cơ`, snippet: `Suy nhược thần kinh vai gáy nhẹ; hợp cộng đồng nhỏ; khách tự tìm đến nhưng kỵ cộng sự hùn vốn.` },
+      { tab: `chiem-tinh`, targetId: `panel-chiem-tinh`, title: `Khuyết 0 điểm Khí vs Lửa 5đ Đất 5đ Nước`, snippet: `Ghét lý thuyết trừu tượng dài dòng, bắt nhịp cực nhanh với tình huống thật; cần dàn ý 3 gạch đầu dòng.` },
+      { tab: `chiem-tinh`, targetId: `sec-ct-cazimi`, title: `Sao Thủy Cazimi Nhân Mã & Tam giác Lửa lớn (AC Sư Tử, Hỏa Bạch Dương)`, snippet: `Bộ phát thanh bẩm sinh đáng tin cậy khi nói trực diện về chuyên môn đã trải nghiệm.` },
+      { tab: `chiem-tinh`, targetId: `sec-ct-tsquare`, title: `Góc T-Square & Chiron Cự Giải lục hợp MC Kim Ngưu`, snippet: `Vượt tiếng nói tự ti bằng tiếng nói phục vụ cộng đồng; thương hiệu tích lũy bền.` },
+      { tab: `chiem-tinh`, targetId: `sec-ct-thoigian`, title: `Độ nhạy giờ sinh 21h00–22h00 (21h30 Vĩnh Yên)`, snippet: `AC Sư Tử ổn định suốt 1 giờ; MC đổi ~21h07; Sun/Mercury đổi Nhà 5 sang 4 lúc ~21h35.` },
+      { tab: `than-so-hoc`, targetId: `panel-than-so-hoc`, title: `Thần số học: Chủ đạo 5 / 3, Bộ 9-9-9, Cặp 88, Trống 4-5-6 (Uất giận)`, snippet: `Đối chiếu hệ 23/10/1988 và 01/12/1988; Đỉnh cao 4 và Thử thách 3 (cái miệng/diễn đạt).` },
+      { tab: `nhan-hieu`, targetId: `panel-nhan-hieu`, title: `Định vị nhân hiệu & 4 Trụ cột nội dung (30 ý tưởng video & FB)`, snippet: `"Điều dưỡng 3 con — dịch lời dặn ở viện thành việc dễ làm ở nhà", ngồi nói trực diện tại nhà.` },
+      { tab: `nhan-hieu`, targetId: `panel-nhan-hieu`, title: `Hành lang pháp lý: Áo blouse, TPCN, Luật 75/2025/QH15, Thông tư 32/2023, Điều 121 Luật KBCB`, snippet: `Hạn giấy phép hành nghề đến 31/12/2027; không chẩn đoán kê đơn; không mặc blouse review hàng.` },
+      { tab: `tai-chinh`, targetId: `panel-tai-chinh`, title: `Công cụ chia 3 ví tiền, Khóa quỹ dự phòng 30–40%, 5 mô hình kiếm tiền 0đ vốn`, snippet: `Tách ví sinh hoạt 3 con, ví xe taxi, ví dự phòng 6–12 tháng; sản phẩm số PDF, workshop, affiliate phi-TPCN.` },
+      { tab: `tai-chinh`, targetId: `sec-tc-giadinh`, title: `Thương lượng lịch với chồng lái taxi & chia việc nhà 3 con`, snippet: `Xin 2 buổi tối sau 21h + 1 buổi cuối tuần, hỗ trợ chồng tạo danh thiếp khách quen.` },
+      { tab: `lo-trinh`, targetId: `panel-lo-trinh`, title: `Checklist 90 ngày hành động & Quy tắc không biến mất`, snippet: `4–5h/tuần, 24–30 video, PDF phễu miễn phí, nhóm Zalo/FB 30–100 thành viên.` },
+      { tab: `lo-trinh`, targetId: `sec-vh-2026-2031`, title: `Vận hạn 2026–2031+ (2027 Tật Ách, 2028 Song Kỵ Nô Bộc, 2029 Hóa Lộc, 2031 ĐV Tài Bạch)`, snippet: `Mốc 2027 từ chối TPCN, 2028 Đỉnh cao 4 cẩn trọng hợp tác, 2029 thu hoạch, 2031 Đại vận Tài Bạch.` },
+      { tab: `thuc-hanh`, targetId: `panel-thuc-hanh`, title: `Suối nguồn tươi trẻ (15p/ngày), Kênh Biên Trương, Sổ tay bài học cảm xúc`, snippet: `Ngủ 22h đủ 7h, 30p riêng/tuần, nghe Biên Trương giao tiếp hôn nhân, ghi chép 5 câu hỏi bệnh viện.` }
+    ];
+
+    /* =========================================================
+       2. APP STATE & PERSISTENCE (notebookAppApi)
+    ========================================================== */
+    const DEFAULT_STATE = {
+      activeTab: `tong-quan`,
+      numerologyMode: `am`,
+      checkedIds: [],
+      wallet: { salary: 11, taxi: 10, side: 3, essential: 16 },
+      notes: []
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let careerChartInstance = null;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Fail silently in non-shim local preview */
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* =========================================================
+       3. NAVIGATION, ACCORDIONS & SEARCH (Hoisted functions)
+    ========================================================== */
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      const btns = document.querySelectorAll('.tab-btn');
+      panels.forEach(function (p) { p.classList.remove('active'); });
+      btns.forEach(function (b) { b.setAttribute('aria-selected', 'false'); });
+
+      const targetPanel = document.getElementById('panel-' + tabId);
+      const targetBtn = document.getElementById('tab-btn-' + tabId);
+      if (targetPanel) targetPanel.classList.add('active');
+      if (targetBtn) targetBtn.setAttribute('aria-selected', 'true');
+
+      appState.activeTab = tabId;
+      persistState();
+
+      if (tabId === 'tong-quan' && careerChartInstance) {
+        setTimeout(function () { careerChartInstance.resize(); }, 50);
+      }
+    }
+
+    function toggleAccordion(btn) {
+      if (!btn) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const item = btn.closest('.accordion-item');
+      if (!item) return;
+      const body = item.querySelector('.accordion-body');
+      if (!body) return;
+
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      if (expanded) {
+        body.classList.remove('open');
+      } else {
+        body.classList.add('open');
+      }
+    }
+
+    function expandAllInActiveTab() {
+      const activePanel = document.querySelector('.tab-panel.active');
+      if (!activePanel) return;
+      const triggers = activePanel.querySelectorAll('.accordion-trigger');
+      triggers.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+        const body = btn.closest('.accordion-item').querySelector('.accordion-body');
+        if (body) body.classList.add('open');
+      });
+    }
+
+    function collapseAllInActiveTab() {
+      const activePanel = document.querySelector('.tab-panel.active');
+      if (!activePanel) return;
+      const triggers = activePanel.querySelectorAll('.accordion-trigger');
+      triggers.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        const body = btn.closest('.accordion-item').querySelector('.accordion-body');
+        if (body) body.classList.remove('open');
+      });
+    }
+
+    function handleSearchInput(query) {
+      const box = document.getElementById('search-results-box');
+      const list = document.getElementById('search-result-list');
+      const countLbl = document.getElementById('search-count-label');
+      if (!box || !list || !countLbl) return;
+
+      const q = (query || '').trim().toLowerCase();
+      if (q.length < 2) {
+        box.classList.remove('active');
+        list.innerHTML = '';
+        return;
+      }
+
+      const hits = SEARCH_INDEX.filter(function (item) {
+        return item.title.toLowerCase().indexOf(q) !== -1 || item.snippet.toLowerCase().indexOf(q) !== -1;
+      });
+
+      box.classList.add('active');
+      if (hits.length === 0) {
+        countLbl.textContent = 'Không tìm thấy mục nào khớp với "' + query + '"';
+        list.innerHTML = '<div class="info-tile"><p>Thử từ khóa khác ngắn gọn hơn như: Tử vi, Thái Tuế, Phá Quân, áo blouse, 3 ví, 2028, Biên Trương, hoặc số 5.</p></div>';
+        return;
+      }
+
+      countLbl.textContent = 'Tìm thấy ' + hits.length + ' mục liên quan (bấm để nhảy tới ngay):';
+      list.innerHTML = hits.map(function (h) {
+        const tabName = TAB_META[h.tab] || h.tab;
+        return '<button type="button" class="search-hit" onclick="jumpToSection(\'' + h.tab + '\', \'' + h.targetId + '\')">' +
+          '<div class="search-hit-tab">' + escapeHtml(tabName) + '</div>' +
+          '<div class="search-hit-title">' + escapeHtml(h.title) + '</div>' +
+          '<div class="search-hit-snippet">' + escapeHtml(h.snippet) + '</div>' +
+          '</button>';
+      }).join('');
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById('handbook-search');
+      const box = document.getElementById('search-results-box');
+      if (inp) inp.value = '';
+      if (box) box.classList.remove('active');
+    }
+
+    function jumpToSection(tabId, targetId) {
+      switchTab(tabId);
+      const el = document.getElementById(targetId);
+      if (!el) return;
+
+      if (el.classList.contains('accordion-item')) {
+        const btn = el.querySelector('.accordion-trigger');
+        const body = el.querySelector('.accordion-body');
+        if (btn) btn.setAttribute('aria-expanded', 'true');
+        if (body) body.classList.add('open');
+        el.classList.add('highlight-jump');
+        setTimeout(function () { el.classList.remove('highlight-jump'); }, 1800);
+      }
+
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* =========================================================
+       4. TAB 4: NUMEROLOGY RENDERER
+    ========================================================== */
+    function setNumerologyMode(mode) {
+      appState.numerologyMode = mode === 'duong' ? 'duong' : 'am';
+      const btnAm = document.getElementById('btn-num-am');
+      const btnDuong = document.getElementById('btn-num-duong');
+      if (btnAm) btnAm.setAttribute('aria-pressed', appState.numerologyMode === 'am' ? 'true' : 'false');
+      if (btnDuong) btnDuong.setAttribute('aria-pressed', appState.numerologyMode === 'duong' ? 'true' : 'false');
+      renderNumerology();
+      persistState();
+    }
+
+    function renderNumerology() {
+      const data = NUMEROLOGY_DATA[appState.numerologyMode] || NUMEROLOGY_DATA.am;
+      const heading = document.getElementById('num-grid-heading');
+      const grid = document.getElementById('num-3x3-grid');
+      const arrows = document.getElementById('num-arrows-note');
+      const tbody = document.getElementById('num-metrics-body');
+
+      if (heading) heading.textContent = data.heading;
+      if (arrows) arrows.innerHTML = data.arrowsNote;
+      if (grid) {
+        grid.innerHTML = data.cells.map(function (c) {
+          return '<div class="num-cell ' + c.status + '">' +
+            '<div class="num-cell-val">' + escapeHtml(c.val) + '</div>' +
+            '<div class="num-cell-note">' + escapeHtml(c.note) + '</div>' +
+            '</div>';
+        }).join('');
+      }
+      if (tbody) {
+        tbody.innerHTML = data.metrics.map(function (m) {
+          return '<tr>' +
+            '<td><strong>' + m.name + '</strong></td>' +
+            '<td class="num-col">' + m.val + '</td>' +
+            '<td>' + m.desc + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+    }
+
+    /* =========================================================
+       5. TAB 5: CONTENT PILLARS FILTER
+    ========================================================== */
+    function filterContentIdeas(pillarId, btnEl) {
+      const pills = document.querySelectorAll('.pill-filter');
+      pills.forEach(function (p) { p.setAttribute('aria-pressed', 'false'); });
+      if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+
+      const grid = document.getElementById('content-ideas-grid');
+      if (!grid) return;
+
+      const list = pillarId === 'all'
+        ? CONTENT_PILLARS
+        : CONTENT_PILLARS.filter(function (p) { return p.id === pillarId; });
+
+      grid.innerHTML = list.map(function (p) {
+        const itemsHtml = p.ideas.map(function (idea) {
+          return '<li>' + escapeHtml(idea) + '</li>';
+        }).join('');
+        return '<div class="status-card" data-status="info">' +
+          '<div class="kpi-label">' + escapeHtml(p.audience) + '</div>' +
+          '<div class="kpi-value" style="font-size:1.1rem; margin-bottom:var(--space-xs);">' + escapeHtml(p.title) + '</div>' +
+          '<p style="font-size:0.88rem; margin:0 0 var(--space-xs) 0;"><strong>Mục tiêu:</strong> ' + escapeHtml(p.goal) + '</p>' +
+          '<p style="font-size:0.88rem; margin:0 0 var(--space-sm) 0;"><strong>Cấu trúc kể chuyện:</strong> ' + escapeHtml(p.structure) + '</p>' +
+          '<ul class="clean-list" style="font-size:0.9rem;">' + itemsHtml + '</ul>' +
+          '</div>';
+      }).join('');
+    }
+
+    /* =========================================================
+       6. TAB 6: 3-WALLET SIMULATOR
+    ========================================================== */
+    function updateWalletCalc() {
+      const salEl = document.getElementById('inp-salary');
+      const taxiEl = document.getElementById('inp-taxi');
+      const sideEl = document.getElementById('inp-side');
+      const essEl = document.getElementById('inp-essential');
+      if (!salEl || !taxiEl || !sideEl || !essEl) return;
+
+      const salary = Math.max(0, parseFloat(salEl.value) || 0);
+      const taxi = Math.max(0, parseFloat(taxiEl.value) || 0);
+      const side = Math.max(0, parseFloat(sideEl.value) || 0);
+      const essential = Math.max(1, parseFloat(essEl.value) || 16);
+
+      appState.wallet = { salary: salary, taxi: taxi, side: side, essential: essential };
+
+      const totalIncome = salary + taxi + side;
+      const sideLocked = side * 0.35;
+      const channelBudget = side * 0.10;
+      const surplus = Math.max(0, totalIncome - essential - channelBudget);
+      const monthlyReserve = Math.max(sideLocked, surplus);
+      const target6M = essential * 6;
+      const monthsNeeded = monthlyReserve > 0 ? Math.ceil(target6M / monthlyReserve) : 0;
+
+      const livingOut = document.getElementById('out-wallet-living');
+      const resOut = document.getElementById('out-wallet-reserve');
+      const resMonths = document.getElementById('out-reserve-months');
+      const chanOut = document.getElementById('out-wallet-channel');
+
+      if (livingOut) livingOut.textContent = essential.toFixed(1) + ' tr/tháng';
+      if (resOut) resOut.textContent = monthlyReserve.toFixed(1) + ' tr/tháng';
+      if (resMonths) {
+        if (monthlyReserve > 0) {
+          resMonths.textContent = 'Mục tiêu 6 tháng (' + target6M.toFixed(0) + ' tr): đạt sau ~' + monthsNeeded + ' tháng';
+        } else {
+          resMonths.textContent = 'Thu chưa đủ chi thiết yếu — cần giữ chặt quỹ 0đ chi phát sinh!';
+        }
+      }
+      if (chanOut) chanOut.textContent = channelBudget.toFixed(2) + ' tr/tháng';
+
+      persistState();
+    }
+
+    function restoreWalletInputs() {
+      const w = appState.wallet || DEFAULT_STATE.wallet;
+      const salEl = document.getElementById('inp-salary');
+      const taxiEl = document.getElementById('inp-taxi');
+      const sideEl = document.getElementById('inp-side');
+      const essEl = document.getElementById('inp-essential');
+      if (salEl) salEl.value = w.salary;
+      if (taxiEl) taxiEl.value = w.taxi;
+      if (sideEl) sideEl.value = w.side;
+      if (essEl) essEl.value = w.essential;
+      updateWalletCalc();
+    }
+
+    /* =========================================================
+       7. TAB 7: 90-DAY CHECKLIST
+    ========================================================== */
+    function renderChecklist() {
+      const container = document.getElementById('checklist-90d-container');
+      if (!container) return;
+
+      const checkedSet = appState.checkedIds || [];
+      let total = 0;
+      let doneCount = 0;
+
+      container.innerHTML = CHECKLIST_90D.map(function (group, idx) {
+        const rows = group.items.map(function (item) {
+          total += 1;
+          const isChecked = checkedSet.indexOf(item.id) !== -1;
+          if (isChecked) doneCount += 1;
+          return '<label class="check-item ' + (isChecked ? 'done' : '') + '">' +
+            '<input type="checkbox" ' + (isChecked ? 'checked' : '') + ' onchange="toggleCheckItem(\'' + item.id + '\')">' +
+            '<span class="check-text">' + escapeHtml(item.text) + '</span>' +
+            '</label>';
+        }).join('');
+
+        return '<div class="accordion-item" data-status="ok">' +
+          '<button type="button" class="accordion-trigger" aria-expanded="' + (idx === 0 ? 'true' : 'false') + '" onclick="toggleAccordion(this)">' +
+          '<div class="accordion-head-text"><span class="accordion-title">' + escapeHtml(group.phase) + '</span></div>' +
+          '<i data-lucide="chevron-down" class="accordion-chevron" aria-hidden="true"></i>' +
+          '</button>' +
+          '<div class="accordion-body ' + (idx === 0 ? 'open' : '') + '">' +
+          '<div class="accordion-stack">' + rows + '</div>' +
+          '</div>' +
+          '</div>';
+      }).join('');
+
+      const chip = document.getElementById('checklist-progress-chip');
+      const bar = document.getElementById('checklist-progress-bar');
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+      if (chip) chip.textContent = doneCount + ' / ' + total + ' đầu việc hoàn thành (' + pct + '%)';
+      if (bar) bar.style.width = pct + '%';
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function toggleCheckItem(itemId) {
+      const idx = appState.checkedIds.indexOf(itemId);
+      if (idx === -1) {
+        appState.checkedIds.push(itemId);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    /* =========================================================
+       8. TAB 8: PERSONAL JOURNAL / NOTES & EXPORT
+    ========================================================== */
+    function renderNotes() {
+      const listEl = document.getElementById('notes-list');
+      if (!listEl) return;
+
+      const notes = appState.notes || [];
+      if (notes.length === 0) {
+        listEl.innerHTML = '<div class="info-tile"><p>Chưa có ghi chú nào. Hãy thử ghi lại 1 câu hỏi phụ huynh hay hỏi chị ở bệnh viện tuần qua để làm kịch bản video đầu tiên!</p></div>';
+        return;
+      }
+
+      listEl.innerHTML = notes.map(function (n, idx) {
+        return '<div class="note-entry">' +
+          '<div>' +
+          '<div class="note-meta"><strong>' + escapeHtml(n.category) + '</strong> · ' + escapeHtml(n.date) + '</div>' +
+          '<div>' + escapeHtml(n.content) + '</div>' +
+          '</div>' +
+          '<button type="button" class="btn btn-ghost" style="min-height:36px; padding:4px 10px;" onclick="deleteNote(' + idx + ')">Xóa</button>' +
+          '</div>';
+      }).join('');
+    }
+
+    function addPersonalNote() {
+      const catEl = document.getElementById('note-category');
+      const txtEl = document.getElementById('note-content');
+      const msgEl = document.getElementById('note-feedback');
+      if (!catEl || !txtEl) return;
+
+      const text = txtEl.value.trim();
+      if (text.length < 4) {
+        if (msgEl) msgEl.textContent = 'Vui lòng nhập nội dung ghi chú ngắn trước khi lưu.';
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+      appState.notes.unshift({
+        category: catEl.value,
+        content: text,
+        date: dateStr
+      });
+
+      txtEl.value = '';
+      if (msgEl) {
+        msgEl.textContent = 'Đã lưu vào sổ tay!';
+        setTimeout(function () { msgEl.textContent = ''; }, 2500);
+      }
+
+      renderNotes();
+      persistState();
+    }
+
+    function deleteNote(idx) {
+      appState.notes.splice(idx, 1);
+      renderNotes();
+      persistState();
+    }
+
+    function handleResetState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Bấm lần nữa để xác nhận xóa';
+        setTimeout(function () {
+          btn.dataset.armed = 'false';
+          btn.textContent = 'Đặt lại tiến độ';
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Đặt lại tiến độ';
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      restoreWalletInputs();
+      renderChecklist();
+      renderNotes();
+      setNumerologyMode('am');
+      persistState();
+    }
+
+    function exportHandbookSummary() {
+      const lines = [
+        `CẨM NANG & SỔ TAY CÁ NHÂN — NGUYỄN THỊ HẰNG`,
+        `==================================================`,
+        `1. ĐỊNH VỊ NHÂN HIỆU: "Điều dưỡng 3 con — dịch lời dặn ở viện thành việc dễ làm ở nhà"`,
+        `2. NGUYÊN TẮC CỐT LÕI: Giữ nghề điều dưỡng làm nền + Xây kênh song song (4-5h/tuần) + Tách 3 ví tiền`,
+        `3. TIẾN ĐỘ 90 NGÀY ĐÃ HOÀN THÀNH: ${appState.checkedIds.length} / 12 đầu việc`,
+        ``,
+        `4. GHI CHÚ CÁ NHÂN ĐÃ LƯU:`
+      ];
+
+      if (!appState.notes || appState.notes.length === 0) {
+        lines.push(`(Chưa có ghi chú cá nhân)`);
+      } else {
+        appState.notes.forEach(function (n, i) {
+          lines.push(`${i + 1}. [${n.date}] (${n.category}): ${n.content}`);
+        });
+      }
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'so-tay-nguyen-thi-hang.txt'
+        });
+      }
+    }
+
+    /* =========================================================
+       9. CHART INITIALIZATION (Tokens read from CSS :root)
+    ========================================================== */
+    function initCharts() {
+      const canvas = document.getElementById('chart-career-fit');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const teal = styles.getPropertyValue('--data-1').trim();
+      const green = styles.getPropertyValue('--data-2').trim();
+      const amber = styles.getPropertyValue('--data-3').trim();
+      const slate = styles.getPropertyValue('--on-surface-variant').trim();
+      const gridColor = styles.getPropertyValue('--outline-variant').trim();
+
+      careerChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: [
+            `Giữ nghề điều dưỡng (làm nền)`,
+            `Xây nhân hiệu sức khỏe gia đình`,
+            `Chia sẻ phòng bệnh & chăm sóc`,
+            `Nội dung phụ nữ & cân bằng 3 con`,
+            `Đào tạo / workshop nhỏ (sau 2028)`,
+            `Kinh doanh vốn nhẹ (2027–2030)`
+          ],
+          datasets: [{
+            label: `Mức độ tương thích 3 hệ thống (/100)`,
+            data: [95, 96, 94, 78, 72, 62],
+            backgroundColor: [green, teal, teal, amber, amber, slate],
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 100,
+              grid: { color: gridColor },
+              ticks: { color: slate }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: styles.getPropertyValue('--on-surface').trim() }
+            }
+          }
+        }
+      });
+    }
+
+    /* =========================================================
+       10. BOOTSTRAP
+    ========================================================== */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, DEFAULT_STATE, saved);
+          }
+        }
+      } catch (e) {
+        /* Fallback to default state */
+      }
+
+      renderNumerology();
+      setNumerologyMode(appState.numerologyMode || 'am');
+      filterContentIdeas('all', document.querySelector('.pill-filter'));
+      restoreWalletInputs();
+      renderChecklist();
+      renderNotes();
+      initCharts();
+      switchTab(appState.activeTab || 'tong-quan');
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
