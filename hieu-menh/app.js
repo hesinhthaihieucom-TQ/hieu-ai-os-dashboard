@@ -84,9 +84,12 @@
     var T = R.thanSo, S = C.SO[T.duongDoi];
     var h = '<h3>✦ Thần số học</h3><p class="muted">Từ họ tên khai sinh và ngày sinh. Đây là tính cách, bài học và năng lực bạn mang theo.</p>';
     h += '<div class="num-card big"><div class="n">' + T.duongDoi + '</div><div><span class="lbl">Số Đường đời</span><h4 style="font-size:1.4rem">' + esc(S.ten) + '</h4>' +
-      '<p class="muted"><b>' + esc(S.tomTat) + '</b></p><p>' + esc(S.chanDung) + '</p>' + tags(S.manh, 'g') + tags(S.thach, 'o') + '</div></div>';
-    h += more('Đọc luận giải chi tiết số ' + T.duongDoi + ' theo đời sống', dom([['💼 Công việc', S.congViec], ['💰 Tiền bạc', S.tienBac], ['❤️ Tình cảm', S.tinhYeu], ['🏠 Gia đình, con cái', S.giaDinh], ['🌿 Sức khỏe', S.sucKhoe]]) +
-      '<h4 style="margin-top:1rem">Bạn có thể nhận ra mình khi…</h4>' + ul(S.nhanRa) + '<h4>Việc nên làm trong 30 ngày tới</h4>' + ul(S.nenLam) + '<p><b>Nghề hợp:</b> ' + esc(S.nghe) + '.</p>');
+      '<p class="muted"><b>' + esc(S.tomTat) + '</b></p><p>' + esc(S.chanDung) + '</p>' + (S.dongLuc ? '<p style="margin-top:.5rem"><b>Điều bạn muốn nhất:</b> ' + esc(S.dongLuc) + '.<br><b>Điều bạn sợ nhất:</b> ' + esc(S.noiSo) + '.</p>' : '') + tags(S.manh, 'g') + tags(S.thach, 'o') + '</div></div>';
+    var base = { 11: 2, 22: 4, 33: 6 }[T.duongDoi] || T.duongDoi, m1 = 36 - base;
+    h += more('Đọc luận giải chi tiết số ' + T.duongDoi + ' theo đời sống', dom([['💼 Công việc (nhân viên, sếp, chủ)', S.congViec], ['💰 Tiền bạc', S.tienBac], ['❤️ Tình yêu, hôn nhân (cãi nhau, rạn nứt, hàn gắn)', S.tinhYeu], ['🏠 Làm con, làm cha mẹ, làm dâu/rể', S.giaDinh], ['🌿 Sức khỏe và stress', S.sucKhoe]]) +
+      '<h4 style="margin-top:1rem">Bạn có thể nhận ra mình khi…</h4>' + ul(S.nhanRa) + '<h4>Việc nên làm trong 30 ngày tới</h4>' + ul(S.nenLam) + '<p><b>Nghề thường hợp:</b> ' + esc(S.nghe) + '.</p>' + (S.kiet ? '<p><b>Dễ kiệt sức khi:</b> ' + esc(S.kiet) + '.</p>' : '') +
+      '<p><b>Mốc đổi giai đoạn lớn thường ở:</b> khoảng ' + m1 + ', ' + (m1 + 9) + ' và ' + (m1 + 18) + ' tuổi (công thức 36 trừ số gốc ' + base + ').</p>' + (C.GHI_CHU_DUONG_DOI ? '<p class="note"><b>Nguồn:</b> ' + esc(S.nguon || '') + '. ' + esc(C.GHI_CHU_DUONG_DOI) + '</p>' : '')) +
+      more('Vì sao mỗi trang thần số học có thể ra một số khác nhau?', ul(C.LUU_Y_CACH_TINH || []));
     var order = ['suMenh', 'linhHon', 'nhanCach', 'truongThanh', 'ngaySinh', 'thaiDo'];
     h += '<div class="grid g3" style="margin-top:16px">' + order.map(function (k) {
       var info = C.CHI_SO[k], n = T[k], t = info.d[n] || info.d[C.SO[n] ? n : 1];
@@ -191,6 +194,7 @@
 
   /* ---------- Kiến thức + FAQ ---------- */
   $('trio').innerHTML = C.TIEP_THEO.map(function (t, i) { return '<div class="card"><div class="icon">' + ['✦', '☯', '☾'][i] + '</div><h3>' + esc(t[0]) + '</h3><p class="muted">' + esc(t[1]) + '</p></div>'; }).join('');
+  C.FAQ.push(['Vì sao mình đọc thấy "rất đúng"?', 'Phần lớn do hiệu ứng Barnum (Forer, 1948): những mô tả đủ rộng thì ai cũng thấy đúng với mình. Chưa có bằng chứng thực nghiệm cho thấy thần số học dự đoán được tính cách hay tương lai. Giá trị thật của nó là một tấm gương tự vấn để gọi tên thói quen và điểm mù. Hãy lấy điều đúng với bạn, bỏ điều không đúng.']);
   $('faq').innerHTML = C.FAQ.map(function (f) { return '<details class="faq"><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>'; }).join('');
 
   /* ---------- Chia sẻ, sao chép, ảnh ---------- */
