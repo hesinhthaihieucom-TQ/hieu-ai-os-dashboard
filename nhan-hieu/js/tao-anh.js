@@ -1,6 +1,6 @@
 (function(){
 const TOUR_STEPS = [
-  { selector: '#ta-tabs', title: '3 bước làm ảnh', text: 'Đi lần lượt: ① Chọn mẫu → ② Ảnh nền → ③ Nội dung (chữ, font, màu). Bấm vào từng thẻ để chuyển, ảnh xem trước bên cạnh luôn hiện và đổi ngay.' },
+  { selector: '#ta-tabs', title: '3 bước làm ảnh', text: 'Đi lần lượt: ① Chọn mẫu → ② Ảnh nền (cả cỡ ảnh) → ③ Nội dung (chữ, cỡ chữ, vị trí, nền dưới chữ). Bấm vào từng thẻ để chuyển, ảnh xem trước bên cạnh luôn hiện và đổi ngay.' },
   { selector: '#ta-canvas', title: 'Ảnh xem trước', text: 'Khung này luôn đứng yên khi bạn kéo xuống chỉnh. Chạm vào dòng chữ nào thì kéo dòng chữ đó đi chỗ khác; chạm ra ngoài thì kéo ảnh nền; lăn chuột hoặc chụm 2 ngón để thu phóng ảnh.' },
   { selector: '[data-action="download"]', title: 'Tải ảnh PNG', text: 'Ưng rồi thì bấm tải ảnh về máy, đăng ngay được.' },
 ];
@@ -12,6 +12,7 @@ const TABS = [
 ];
 
 const CANVAS_W = 1080, CANVAS_H = 1350;
+const TEXT_BOOST = 1.18;
 const DEMO_TITLE = 'Facebook đang **trả lương** ảnh\ncao gấp đôi video?';
 const DEMO_HANDLE = '@tenban';
 const DEMO_BODY = '1. Một **ý đầu tiên** ngắn gọn.\n2. Một **ý thứ hai** dễ nhớ.\n\nCâu chốt kèm lời mời **bình luận ngay**.';
@@ -265,11 +266,14 @@ function drawLines(ctx, lines, opts){
   return maxLineW;
 }
 
-function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, bgPreset, bgCustom, backdrop, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY, subtitleItalic, handleItalic, handlePos, shade }){
+function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, bgPreset, bgCustom, backdrop, title, subtitle, body, handle, bgImage, imgZoom, imgOffsetX, imgOffsetY, subtitleItalic, handleItalic, handlePos, shade, fontScale }){
   const layout = LAYOUTS.find(l=>l.key===layoutKey) || LAYOUTS[0];
   const font = FONTS.find(f=>f.key===fontKey) || FONTS[0];
   const color = COLORS.find(c=>c.key===colorKey) || COLORS[0];
   const scale = W / CANVAS_W;
+  // Chị Quỳnh 23/12: chữ mặc định đang bé. TEXT_BOOST nâng cỡ gốc của mọi mẫu lên ~18%, fontScale là thanh
+  // "Cỡ chữ" người dùng tự kéo (0.7–1.6). fitTitle vẫn tự thu nhỏ nếu chữ không vừa vùng an toàn của mẫu.
+  const fs = (typeof fontScale === 'number' && fontScale > 0 ? fontScale : 1) * TEXT_BOOST;
   const marginX = 64 * scale;
   const handleGap = 14 * scale;
   // Nền dưới chữ sáng (kem/trắng) thì chữ phải đổi sang tối, không thì chữ trắng chìm mất.
@@ -356,7 +360,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
 
     const titleFit = fitTitle(cx, T(title), {
       maxWidth: maxW, maxHeight: (H - topPad - bottomPad) * 0.42,
-      baseFontSize: layout.size*scale, minFontSize: 24*scale, lineHeightRatio: 1.22,
+      baseFontSize: layout.size*scale*fs, minFontSize: 24*scale, lineHeightRatio: 1.22,
       fontFamily: font.family, fontWeight: font.weight,
     });
     const titleStartY = cursorY + titleFit.fontSize*0.85;
@@ -367,7 +371,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
 
     const bodyFit = fitTitle(cx, body||'', {
       maxWidth: maxW, maxHeight: Math.max(H - bottomPad - cursorY, 24*scale),
-      baseFontSize: 30*scale, minFontSize: 16*scale, lineHeightRatio: 1.45,
+      baseFontSize: 30*scale*fs, minFontSize: 16*scale, lineHeightRatio: 1.45,
       fontFamily: 'Montserrat', fontWeight: 500,
     });
     const bodyStartY = cursorY + bodyFit.fontSize*0.85;
@@ -381,14 +385,14 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
   const insetX = (layout.insetX || 0) * scale;
   const widthFrac = layout.widthFrac || ((W - marginX*2) / W);
   const maxTextWidth = W * widthFrac - (layout.decor === 'accent-bar' ? 24*scale : 0);
-  const handleFontSize = Math.round((layout.decor==='solid-bar' ? 26 : 30) * scale);
+  const handleFontSize = Math.round((layout.decor==='solid-bar' ? 26 : 30) * scale * Math.min(fs, 1.5));
   const subtitleGap = 10 * scale;
-  const subtitleFontSize = layout.subSize ? Math.round(layout.subSize * scale) : Math.round(handleFontSize * 1.2);
+  const subtitleFontSize = layout.subSize ? Math.round(layout.subSize * scale * Math.min(fs, 1.5)) : Math.round(handleFontSize * 1.2);
   const hasSubtitle = !!(subtitle && subtitle.trim());
   const bottomExtra = (handleDetached ? 0 : (hasHandle ? handleFontSize + handleGap : 0)) + (hasSubtitle ? subtitleFontSize + subtitleGap : 0);
 
   const zoneTop = layout.zone[0]*H, zoneBottom = layout.zone[1]*H;
-  const baseFontSize = layout.size*scale, minFontSize = 18*scale;
+  const baseFontSize = layout.size*scale*fs, minFontSize = 18*scale;
   const availableHeight = Math.max((zoneBottom - zoneTop) - bottomExtra, minFontSize*1.2);
   const { fontSize, lineHeight, lines, fontOf } = fitTitle(cx, T(title), {
     maxWidth: maxTextWidth, maxHeight: availableHeight,
@@ -555,7 +559,7 @@ function render(container, ctx){
   const pendingImageBg = window.PendingImageBg;
   window.PendingImageBg = null;
   const state = { bgImage:null, bgImageDataUrl:null, layout:'bottom-center', font:'anton', color:'yellow', caps:true, title:pendingTitle || DEMO_TITLE, subtitle:'', body:'', handle:DEMO_HANDLE, size:'doc',
-    imgZoom:1, imgOffsetX:0, imgOffsetY:0, textOffsetY:0, subtitleItalic:true, handleItalic:true, handlePos:null, shade:null, bgPreset:'sunset', bgCustom:'#1f6feb', backdrop:null, tab:'mau', pos:{}, activeKey:null, titleSavedAsHook:false };
+    imgZoom:1, imgOffsetX:0, imgOffsetY:0, textOffsetY:0, subtitleItalic:true, handleItalic:true, handlePos:null, shade:null, bgPreset:'sunset', bgCustom:'#1f6feb', backdrop:null, fontScale:1, tab:'mau', pos:{}, activeKey:null, titleSavedAsHook:false };
 
   if(pendingImageBg){
     const img = new Image();
@@ -571,7 +575,7 @@ function render(container, ctx){
       bgImageDataUrl: state.bgImageDataUrl, layout: state.layout, font: state.font, color: state.color,
       title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, size: state.size,
       imgZoom: state.imgZoom, imgOffsetX: state.imgOffsetX, imgOffsetY: state.imgOffsetY, pos: state.pos,
-      subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, caps: state.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, backdrop: state.backdrop,
+      subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, caps: state.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, backdrop: state.backdrop, fontScale: state.fontScale,
     });
   }
 
@@ -649,9 +653,16 @@ function render(container, ctx){
       ${hint('Kéo ảnh nền ngay trên ảnh xem trước để dời; lăn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ.')}
       <span style="display:inline-block;font-size:13.5px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-image-transform">Đặt lại vị trí và cỡ ảnh nền</span>
     ` : hint('Tải ảnh thật hoặc ảnh AI của bạn lên để làm nền.')}
+    ${lbl('Cỡ ảnh xuất ra')}
+    <div class="chips" style="margin-top:0;">
+      ${SIZES.map(s=>`<div class="chip ${state.size===s.key?'selected':''}" data-size="${s.key}">${esc(s.label)}</div>`).join('')}
+    </div>
     ${nextBtn()}`; }
 
-  function tabNoiDung(){ return `
+  function tabNoiDung(){
+    const def = layoutDefaultShade();
+    const shadeNow = state.shade != null ? state.shade : def;
+    return `
     ${lbl('Tiêu đề chính','margin-top:0;')}
     ${hint('Bôi đen chữ rồi bấm nút: chữ nào <b>tô màu</b>, chữ nào <i>nghiêng</i>, còn lại thẳng và trắng.')}
     ${fmtBar('ta-title')}
@@ -682,27 +693,17 @@ function render(container, ctx){
     ${lbl('Chữ ký (handle thương hiệu)')}
     <input type="text" id="ta-handle" value="${esc(state.handle)}" placeholder="@tenban" style="width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#FDFCF8;">
     <label style="display:flex;align-items:center;gap:8px;font-size:14.5px;margin-top:8px;"><input type="checkbox" id="ta-handle-italic" ${state.handleItalic?'checked':''}> Chữ nghiêng</label>
-    <div style="margin-top:16px;padding:12px 14px;background:var(--accent-soft,#f3efe6);border-radius:10px;font-size:14px;line-height:1.5;">👆 Muốn đặt chữ ở đâu thì <b>chạm giữ vào chính dòng chữ đó trên ảnh xem trước rồi kéo</b> — tiêu đề, tiêu đề phụ, chữ ký đều kéo riêng được. Chạm ra chỗ không có chữ thì kéo ảnh nền.
-      <div><span style="display:inline-block;margin-top:6px;color:var(--accent);cursor:pointer;font-weight:600;" data-action="reset-text-pos">Đặt lại vị trí các chữ</span></div></div>
-    ${nextBtn()}`; }
-
-  function tabMau(){
-    const def = layoutDefaultShade();
-    const shadeNow = state.shade != null ? state.shade : def;
-    return `
-    ${lbl('Chọn mẫu','margin-top:0;')}
-    ${(()=>{ const cur = LAYOUTS.find(l=>l.key===state.layout)||{}; return `<div style="font-size:14px;color:var(--ink-soft);margin-bottom:12px;line-height:1.5;"><b style="color:var(--accent);">${esc(cur.label||'')}</b> — ${esc(cur.desc||'')}</div>`; })()}
-    <div class="ta-tpl-grid">
-      ${LAYOUTS.map(it=>`
-        <div class="ta-tpl ${it.key===state.layout?'active':''}" data-layout="${it.key}">
-          <canvas class="ta-thumb-layout" data-thumb-layout="${it.key}" width="220" height="${Math.round(220*sizeObj().h/CANVAS_W)}"></canvas>
-          <div class="ta-tpl-name">${esc(it.label)}</div>
-        </div>`).join('')}
+    ${lbl('Cỡ chữ')}
+    <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:15px;color:var(--ink-soft);">A</span><input type="range" id="ta-fontscale" min="0.7" max="1.6" step="0.05" value="${state.fontScale}" style="flex:1;"><span style="font-size:24px;font-weight:700;color:var(--ink-soft);line-height:1;">A</span><span id="ta-fontscale-pct" style="font-size:14px;color:var(--ink-soft);min-width:46px;text-align:right;">${Math.round(state.fontScale*100)}%</span></div>
+    ${lbl('Vị trí chữ')}
+    ${hint('Bấm mũi tên để dời cả khối chữ, hoặc chạm giữ đúng dòng chữ trên ảnh rồi kéo.')}
+    <div class="ta-nudge">
+      <button type="button" class="btn-ghost btn" data-nudge="0,-40" aria-label="Lên">↑</button>
+      <button type="button" class="btn-ghost btn" data-nudge="-40,0" aria-label="Trái">←</button>
+      <button type="button" class="btn-ghost btn" data-nudge="40,0" aria-label="Phải">→</button>
+      <button type="button" class="btn-ghost btn" data-nudge="0,40" aria-label="Xuống">↓</button>
     </div>
-    ${lbl('Kích thước ảnh')}
-    <div class="chips" style="margin-top:0;">
-      ${SIZES.map(s=>`<div class="chip ${state.size===s.key?'selected':''}" data-size="${s.key}">${esc(s.label)}</div>`).join('')}
-    </div>
+    <span style="display:inline-block;margin-top:8px;color:var(--accent);cursor:pointer;font-weight:600;font-size:14px;" data-action="reset-text-pos">Đặt lại vị trí các chữ</span>
     ${def!=null ? `
       ${lbl('Độ đậm của nền tối')}
       ${hint('Ảnh đã tối sẵn thì kéo nhạt bớt cho đỡ đen xì; ảnh sáng thì kéo đậm để chữ nổi.')}
@@ -718,6 +719,21 @@ function render(container, ctx){
     ` : ''}
     ${nextBtn()}`; }
 
+  function tabMau(){
+    const def = layoutDefaultShade();
+    const shadeNow = state.shade != null ? state.shade : def;
+    return `
+    ${lbl('Chọn mẫu','margin-top:0;')}
+    ${(()=>{ const cur = LAYOUTS.find(l=>l.key===state.layout)||{}; return `<div style="font-size:14px;color:var(--ink-soft);margin-bottom:12px;line-height:1.5;"><b style="color:var(--accent);">${esc(cur.label||'')}</b> — ${esc(cur.desc||'')}</div>`; })()}
+    <div class="ta-tpl-grid">
+      ${LAYOUTS.map(it=>`
+        <div class="ta-tpl ${it.key===state.layout?'active':''}" data-layout="${it.key}">
+          <canvas class="ta-thumb-layout" data-thumb-layout="${it.key}" width="220" height="${Math.round(220*sizeObj().h/CANVAS_W)}"></canvas>
+          <div class="ta-tpl-name">${esc(it.label)}</div>
+        </div>`).join('')}
+    </div>
+    ${nextBtn()}`; }
+
 
 
   function html(){
@@ -731,12 +747,13 @@ function render(container, ctx){
             ${TABS.map(t=>`<div class="ta-tab ${state.tab===t.key?'active':''}" data-tab="${t.key}"><span class="ta-tab-n">${t.n}</span><span class="ta-tab-l">${esc(t.label)}</span></div>`).join('')}
           </div>
           <div class="ta-tabbody">${body}</div>
-          <div class="btn-row ta-dl-mobile"><button class="btn" data-action="download">Tải ảnh PNG</button></div>
+          <div class="btn-row ta-dl-mobile"><button class="btn" data-action="download">Tải ảnh PNG</button><button class="btn-ghost btn" data-action="download-jpg">Tải JPG (nhẹ hơn)</button></div>
         </div>
         <div class="ta-preview">
           <canvas id="ta-canvas" width="${CANVAS_W}" height="${sizeObj().h}" style="width:340px;max-width:80vw;height:auto;aspect-ratio:${CANVAS_W}/${sizeObj().h};touch-action:none;cursor:grab;border-radius:12px;border:1px solid var(--line);background:#ddd;box-shadow:0 6px 24px rgba(0,0,0,.12);"></canvas>
           <div class="ta-hint" style="font-size:12.5px;color:var(--ink-soft);margin:6px 0 10px;text-align:center;line-height:1.45;">Chạm vào chữ nào kéo chữ đó. Chạm ra ngoài chữ để kéo ảnh nền. Lăn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ ảnh.</div>
           <button class="btn ta-dl-desktop" data-action="download" style="width:100%;">Tải ảnh PNG</button>
+          <button class="btn-ghost btn ta-dl-desktop" data-action="download-jpg" style="width:100%;margin-top:8px;">Tải JPG (nhẹ hơn, đăng nhanh)</button>
         </div>
       </div>
     `;
@@ -746,12 +763,12 @@ function render(container, ctx){
 
   function paintAll(){
     const main = container.querySelector('#ta-canvas');
-    if(main){ const info = paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, caps: state.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, backdrop: state.backdrop, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, pos: state.pos, activeKey: state.activeKey, subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, ...imgTransform() }); state.rects = (info && info.rects) || {}; }
+    if(main){ const info = paintDesign(main.getContext('2d'), CANVAS_W, sizeObj().h, { layoutKey: state.layout, fontKey: state.font, colorKey: state.color, caps: state.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, backdrop: state.backdrop, title: state.title, subtitle: state.subtitle, body: state.body, handle: state.handle, bgImage: state.bgImage, pos: state.pos, activeKey: state.activeKey, subtitleItalic: state.subtitleItalic, handleItalic: state.handleItalic, handlePos: state.handlePos, shade: state.shade, fontScale: state.fontScale, ...imgTransform() }); state.rects = (info && info.rects) || {}; }
 
     container.querySelectorAll('.ta-thumb-layout').forEach(c=>{
       const key = c.getAttribute('data-thumb-layout');
       const lay = LAYOUTS.find(l=>l.key===key);
-      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: lay.font, colorKey: lay.color, caps: lay.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, backdrop: state.backdrop, handleItalic: lay.handleItalic, subtitleItalic: lay.subtitleItalic, title: DEMO_TITLE, subtitle: key==='big-white' ? 'Phụ đề nghiêng mảnh' : '', body: DEMO_BODY, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
+      paintDesign(c.getContext('2d'), c.width, c.height, { layoutKey: key, fontKey: lay.font, colorKey: lay.color, caps: lay.caps, bgPreset: state.bgPreset, bgCustom: state.bgCustom, backdrop: state.backdrop, fontScale: 1, handleItalic: lay.handleItalic, subtitleItalic: lay.subtitleItalic, title: DEMO_TITLE, subtitle: key==='big-white' ? 'Phụ đề nghiêng mảnh' : '', body: DEMO_BODY, handle: DEMO_HANDLE, bgImage: state.bgImage, ...imgTransform() });
     });
     container.querySelectorAll('.ta-thumb-font').forEach(c=>{
       const key = c.getAttribute('data-thumb-font');
@@ -857,6 +874,18 @@ function render(container, ctx){
       const pct = container.querySelector('#ta-shade-pct'); if(pct) pct.textContent = Math.round(state.shade*100)+'%';
       paintAll(); persistDraft();
     };
+    const fsInput = container.querySelector('#ta-fontscale');
+    if(fsInput) fsInput.oninput = () => {
+      state.fontScale = Number(fsInput.value);
+      const pct = container.querySelector('#ta-fontscale-pct'); if(pct) pct.textContent = Math.round(state.fontScale*100)+'%';
+      paintAll(); persistDraft();
+    };
+    // Mũi tên dời cả khối chữ (tiêu đề + phụ đề + nội dung); chữ ký giữ chỗ riêng vì nhiều mẫu đặt ở góc.
+    container.querySelectorAll('[data-nudge]').forEach(el=>{ el.onclick = () => {
+      const [dx,dy] = el.getAttribute('data-nudge').split(',').map(Number);
+      ['title','subtitle','body'].forEach(k=>{ const o = state.pos[k] || { dx:0, dy:0 }; state.pos[k] = { dx:(o.dx||0)+dx, dy:(o.dy||0)+dy }; });
+      paintAll(); persistDraft();
+    }; });
     const resetShade = container.querySelector('[data-action="reset-shade"]');
     if(resetShade) resetShade.onclick = () => { state.shade = null; draw(); persistDraft(); };
 
@@ -974,7 +1003,8 @@ function render(container, ctx){
     const handleInput = container.querySelector('#ta-handle');
     if(handleInput) handleInput.oninput = () => { state.handle = handleInput.value; paintAll(); persistDraft(); };
 
-    container.querySelectorAll('[data-action="download"]').forEach(downloadBtn => downloadBtn.onclick = () => {
+    // PNG giữ nguyên chất lượng, JPG nhẹ hơn để tải lên nhanh — nơi nào cũng nhận được 1 trong 2.
+    const doDownload = (mime, ext) => {
       const canvas = container.querySelector('#ta-canvas');
       if(navigator.canShare){
         // Máy có hỗ trợ Web Share API (chủ yếu mobile) — mở đúng bảng chia sẻ "Lưu ảnh" của hệ điều
@@ -982,34 +1012,37 @@ function render(container, ctx){
         // tác bấm dù có độ trễ nhỏ này.
         canvas.toBlob(async (blob) => {
           if(!blob) return;
-          const file = new File([blob], 'anh-thuong-hieu.png', { type:'image/png' });
+          const file = new File([blob], 'anh-thuong-hieu.'+ext, { type:mime });
           if(navigator.canShare({ files:[file] })){
             try{ await navigator.share({ files:[file], title:'Ảnh thương hiệu' }); return; }
             catch(e){ if(e && e.name==='AbortError') return; }
           }
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.download = 'anh-thuong-hieu.png';
+          a.download = 'anh-thuong-hieu.'+ext;
           a.href = url;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           setTimeout(()=>URL.revokeObjectURL(url), 30000);
-        }, 'image/png');
+        }, mime, 0.93);
       } else {
         // Desktop (không có Share API) — tải bằng toDataURL, ĐỒNG BỘ và bấm ngay trong cùng 1 lúc
         // với thao tác click của người dùng. Trước đây dùng toBlob (bất đồng bộ) rồi mới a.click()
         // trong callback — một số trình duyệt desktop (đặc biệt Safari) coi thao tác bấm đã "hết
         // hạn" sau khoảng trễ bất đồng bộ đó và ÂM THẦM chặn tải xuống, không báo lỗi gì cả.
-        const dataUrl = canvas.toDataURL('image/png');
+        const dataUrl = canvas.toDataURL(mime, 0.93);
         const a = document.createElement('a');
-        a.download = 'anh-thuong-hieu.png';
+        a.download = 'anh-thuong-hieu.'+ext;
         a.href = dataUrl;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
       }
-    });
+    };
+    container.querySelectorAll('[data-action="download"]').forEach(b => b.onclick = () => doDownload('image/png','png'));
+    container.querySelectorAll('[data-action="download-jpg"]').forEach(b => b.onclick = () => doDownload('image/jpeg','jpg'));
+
   }
 
   draw();

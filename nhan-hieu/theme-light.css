@@ -1512,3 +1512,8 @@ html body #main-content .dv-ed-act .btn{ flex:1; padding:14px 20px!important; bo
 .mn-step .mn-why{ padding:2px 6px 8px 52px; }
 .mn-goal{ position:relative; z-index:1; display:flex; align-items:center; gap:12px; margin-top:6px; padding-left:0; }
 .mn-goal b{ font:800 17px 'Playfair Display',serif; color:#F6D77C; font-style:italic; }
+
+/* Tạo Ảnh — mũi tên dời chữ + nút tải JPG */
+.ta-nudge{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.ta-nudge .btn{ font-size:20px; padding:12px 0; }
+.ta-dl-mobile{ flex-direction:column; gap:8px; }
