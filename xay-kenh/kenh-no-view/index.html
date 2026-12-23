@@ -259,6 +259,38 @@ body{ font-size:16px; line-height:1.65; }
 .nv-who img{ display:block; width:min(260px,72%); height:auto; margin:0 auto; border-radius:22px; border:3px solid #111827; box-shadow:6px 6px 0 #EA580C; transform:rotate(-1.5deg); }
 .nv-who-name{ font-size:26px; font-weight:900; margin-top:18px; color:#111827; }
 .nv-who-role{ font-size:15.5px; color:#4B5563; font-weight:600; margin-top:4px; line-height:1.4; }
+
+/* ===== hiệu ứng bắn ra bắn vào, hình bay, dải chữ chạy ===== */
+.nv-rv{ opacity:0; transition:opacity .55s ease, transform .7s cubic-bezier(.2,1.5,.4,1); will-change:transform,opacity; }
+.nv-rv.l{ transform:translateX(-70px) rotate(-6deg); }
+.nv-rv.r{ transform:translateX(70px) rotate(6deg); }
+.nv-rv.u{ transform:translateY(46px) scale(.88); }
+.nv-rv.z{ transform:scale(.4) rotate(-10deg); }
+.nv-rv.in{ opacity:1; transform:none; }
+.nv-fl{ position:absolute; pointer-events:none; font-size:34px; line-height:1; filter:drop-shadow(2px 3px 0 rgba(17,24,39,.25)); animation:nvFloat 4.5s ease-in-out infinite; z-index:0; }
+.nv-fl.b{ animation-duration:6s; animation-delay:-2s; font-size:28px; }
+.nv-fl.c{ animation-duration:5.2s; animation-delay:-1s; font-size:40px; }
+@keyframes nvFloat{ 0%,100%{ transform:translateY(0) rotate(-8deg); } 50%{ transform:translateY(-16px) rotate(10deg); } }
+.nv-hero{ position:relative; overflow:hidden; }
+.nv-hero>*{ position:relative; z-index:1; }
+.nv-marq{ overflow:hidden; background:#EA580C; color:#fff; transform:rotate(-1.6deg); margin:22px -12px; border-top:3px solid #111827; border-bottom:3px solid #111827; padding:9px 0; }
+.nv-marq.den{ background:#111827; color:#FB923C; transform:rotate(1.4deg); }
+.nv-marq div{ display:flex; width:max-content; gap:26px; font-weight:900; font-size:19px; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; animation:nvMarq 20s linear infinite; }
+.nv-marq.den div{ animation-direction:reverse; }
+@keyframes nvMarq{ to{ transform:translateX(-50%); } }
+.nv-top::after{ content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent); transform:skewX(-18deg); animation:nvShine 3.8s ease-in-out infinite; pointer-events:none; }
+@keyframes nvShine{ 0%{ left:-60%; } 55%,100%{ left:140%; } }
+.nv-gift{ transition:transform .25s; }
+.nv-gift:hover{ transform:translateY(-4px) rotate(-1deg); }
+.nv-g2{ transform-origin:left center; } 
+.nv-conf{ position:absolute; left:50%; top:46%; width:12px; height:12px; border-radius:3px; pointer-events:none; z-index:3; opacity:0; }
+.nv-conf.go{ animation:nvConf 1.6s cubic-bezier(.1,.8,.3,1) forwards; }
+@keyframes nvConf{ 0%{ opacity:1; transform:translate(0,0) rotate(0); } 100%{ opacity:0; transform:translate(var(--x),var(--y)) rotate(var(--r)); } }
+.nv-stats div{ animation:nvBob 3.4s ease-in-out infinite; }
+.nv-stats div:nth-child(2){ animation-delay:-1.1s; } .nv-stats div:nth-child(3){ animation-delay:-2.2s; }
+@keyframes nvBob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-5px); } }
+.nv-wrapfl{ position:relative; }
+@media (prefers-reduced-motion:reduce){ .nv-rv{ opacity:1; transform:none; transition:none; } .nv-fl,.nv-marq div,.nv-top::after,.nv-stats div{ animation:none; } .nv-conf{ display:none; } }
 </style>
 <link rel="stylesheet" href="../kieu-moi.css?v=6">
 </head>
@@ -271,6 +303,7 @@ body{ font-size:16px; line-height:1.65; }
 <main>
 
 <section class="lp-hero wrap nv-hero">
+  <span class="nv-fl" style="left:4%;top:26%;">🔥</span><span class="nv-fl b" style="right:5%;top:22%;">👁️</span><span class="nv-fl c" style="left:2%;top:58%;">📈</span><span class="nv-fl" style="right:3%;top:52%;">🚀</span><span class="nv-fl b" style="left:12%;top:80%;">⭐</span><span class="nv-fl c" style="right:10%;top:78%;">💰</span>
   <div class="eyebrow">📅 Khai giảng thứ Bảy 2/1 · Nhận đăng ký đến hết 31/12</div>
   <div class="nv-pains"><span>Đăng vài hôm rồi bỏ</span><span>Không ai nhắc</span><span>Không ai thấy</span></div>
   <h1><span class="nv-h1a">Kênh</span><span class="nv-h1b">Nổ View</span><small class="nv-h1s">30 ngày đồng hành xây kênh cùng Tú Quỳnh</small></h1>
@@ -282,6 +315,8 @@ body{ font-size:16px; line-height:1.65; }
   </div>
   <img class="nv-hero-img" src="../img/og-kenh-no-view-v1.jpg" alt="Kênh Nổ View: 30 ngày đồng hành xây kênh Facebook cùng Tú Quỳnh" width="1200" height="630">
 </section>
+<div class="nv-marq"><div><span>KÊNH NỔ VIEW · 30 NGÀY · CÓ TỔ · CÓ NGƯỜI NHẮC · CÓ VINH DANH · </span><span>KÊNH NỔ VIEW · 30 NGÀY · CÓ TỔ · CÓ NGƯỜI NHẮC · CÓ VINH DANH · </span><span>KÊNH NỔ VIEW · 30 NGÀY · CÓ TỔ · CÓ NGƯỜI NHẮC · CÓ VINH DANH · </span><span>KÊNH NỔ VIEW · 30 NGÀY · CÓ TỔ · CÓ NGƯỜI NHẮC · CÓ VINH DANH · </span></div></div>
+
 
 <div class="wrap">
 
@@ -320,11 +355,12 @@ body{ font-size:16px; line-height:1.65; }
   </div>
 </section>
 
+<div class="nv-marq den"><div><span>QUÀ XỊN · HỌC BỔNG · CHỨNG NHẬN · ĐƯỢC QUỲNH CHIA SẺ VIDEO · </span><span>QUÀ XỊN · HỌC BỔNG · CHỨNG NHẬN · ĐƯỢC QUỲNH CHIA SẺ VIDEO · </span><span>QUÀ XỊN · HỌC BỔNG · CHỨNG NHẬN · ĐƯỢC QUỲNH CHIA SẺ VIDEO · </span><span>QUÀ XỊN · HỌC BỔNG · CHỨNG NHẬN · ĐƯỢC QUỲNH CHIA SẺ VIDEO · </span></div></div>
 <section class="lp-section nv-quasec" id="giai-thuong">
   <div class="lp-eyebrow-label" style="text-align:center;">Làm đều là có quà</div>
   <h2 class="lp-h2 lp-h2-center">Quà và<br><span class="gold">học bổng</span></h2>
   <div class="lp-h2-bar"></div>
-  <div class="nv-top">
+  <div class="nv-top nv-rv z" id="nvTop"><span class="nv-fl c" style="right:8px;top:8px;opacity:.9;">🏆</span><span class="nv-fl b" style="left:8px;bottom:60px;">✨</span>
     <div class="nv-top-tag">GIẢI VÔ ĐỊCH · 2 SUẤT</div>
     <div class="nv-top-val"><small>Tổng giá trị gần</small>3.000.000đ</div>
     <ul>
@@ -335,11 +371,11 @@ body{ font-size:16px; line-height:1.65; }
     <div class="nv-top-note">Dành cho 2 người có lượt xem tăng nhiều nhất</div>
   </div>
   <div class="nv-gifts">
-    <div class="nv-gift nv-g2"><div class="nv-gt">NGÔI SAO</div><div class="nv-gv">1.000.000đ</div><p>Học bổng + Quỳnh nhận xét kênh của bạn trước cả lớp + chia sẻ video lên trang</p><em>Top 3 follower mới</em></div>
-    <div class="nv-gift nv-g3"><div class="nv-gt">TỔ HẠNG 1</div><div class="nv-gv">200.000đ</div><p>Học bổng cho mỗi thành viên của tổ. Tổ trưởng nhận thêm</p><em>Cả tổ cùng thắng</em></div>
-    <div class="nv-gift nv-g4"><div class="nv-gt">CHUYÊN CẦN</div><div class="nv-gv">100.000đ</div><p>Học bổng + chứng nhận hoàn thành cho ai làm đủ 30 ngày</p><em>Không cần top, chỉ cần đủ ngày</em></div>
+    <div class="nv-gift nv-g2 nv-rv l"><div class="nv-gt">NGÔI SAO</div><div class="nv-gv">1.000.000đ</div><p>Học bổng + Quỳnh nhận xét kênh của bạn trước cả lớp + chia sẻ video lên trang</p><em>Top 3 follower mới</em></div>
+    <div class="nv-gift nv-g3 nv-rv r"><div class="nv-gt">TỔ HẠNG 1</div><div class="nv-gv">400.000đ</div><p>Học bổng cho mỗi thành viên của tổ, Tổ trưởng 600.000đ. Cả tổ được Quỳnh Zoom riêng 30 phút</p><em>Cả tổ cùng thắng</em></div>
+    <div class="nv-gift nv-g4 nv-rv l"><div class="nv-gt">CHUYÊN CẦN</div><div class="nv-gv">300.000đ</div><p>Học bổng + chứng nhận hoàn thành + được gọi tên trong Zoom cuối khoá cho ai làm đủ 30 ngày</p><em>Không cần top, chỉ cần đủ ngày</em></div>
   </div>
-  <div class="nv-week"><b>Mỗi tuần còn có vinh danh</b><span>Sao Tuần · Chăm Chỉ Tuần · Tổ Dẫn Đầu Tuần: Quỳnh gọi tên ngay trong buổi Zoom.</span></div>
+  <div class="nv-week nv-rv u"><b>Mỗi tuần còn có vinh danh</b><span>Sao Tuần · Chăm Chỉ Tuần · Tổ Dẫn Đầu Tuần: Quỳnh gọi tên ngay trong buổi Zoom.</span></div>
   <div class="lp-need" style="margin-top:14px;">Giải Vô địch và Ngôi sao cần đạt mốc tối thiểu, công bố trước ngày bắt đầu. Học bổng trừ vào chương trình tiếp theo của Quỳnh, hạn 90 ngày, không đổi ra tiền mặt. Mỗi người nhận một giải.</div>
 </section>
 
@@ -348,7 +384,7 @@ body{ font-size:16px; line-height:1.65; }
   <h2 class="lp-h2 lp-h2-center">Về mình<br><span class="gold">Lê Tú Quỳnh</span></h2>
   <div class="lp-h2-bar"></div>
   <div class="lp-teacher-card">
-    <div class="nv-who">
+    <div class="nv-who nv-rv z">
       <img src="../img/founder.jpg" alt="Lê Tú Quỳnh, người đồng hành chương trình Kênh Nổ View" width="360" height="379" fetchpriority="high">
       <div class="nv-who-name">Lê Tú Quỳnh</div>
       <div class="nv-who-role">Người sáng tạo nội dung số · Người sáng lập Hệ Sinh Thái HIỂU</div>
@@ -474,5 +510,24 @@ body{ font-size:16px; line-height:1.65; }
 })();
 </script>
 <script src="../kieu-moi.js?v=4" defer></script>
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.nv-rv'));
+  function burst(box){
+    var cols=['#FB923C','#EA580C','#FDE68A','#fff','#F59E0B'];
+    for(var n=0;n<26;n++){var c=document.createElement('i');c.className='nv-conf';
+      c.style.background=cols[n%cols.length];
+      c.style.setProperty('--x',(Math.random()*340-170)+'px');
+      c.style.setProperty('--y',(Math.random()*-220-30)+'px');
+      c.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      box.appendChild(c);(function(x){setTimeout(function(){x.classList.add('go');},10);setTimeout(function(){x.remove();},1800);})(c);}
+  }
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');
+    if(en.target.id==='nvTop'&&!window.matchMedia('(prefers-reduced-motion:reduce)').matches)setTimeout(function(){burst(en.target);},350);
+    io.unobserve(en.target);}});},{threshold:.18});
+  els.forEach(function(e,i){e.style.transitionDelay=((i%3)*70)+'ms';io.observe(e);});
+})();
+</script>
 </body>
 </html>
