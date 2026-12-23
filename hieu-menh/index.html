@@ -521,6 +521,26 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
 /* phông tiêu đề thống nhất */
 h1,h2,h3,h4,.logo span,.btn,.nx,.subnav button,.sz-h b,.sc-h b{font-family:'Lexend','Be Vietnam Pro',sans-serif}
 .sz-h b{font-size:1.25rem;font-weight:600}.sc-h b{font-weight:600;font-size:1.05rem}
+
+/* trang các phần + mỗi phần một trang riêng */
+#ket-qua.hub #r-tabs,#ket-qua.hub .res-sec,#ket-qua.hub .pg-bar{display:none!important}
+#ket-qua.page .res-hero,#ket-qua.page #r-message,#ket-qua.page #hub,#ket-qua.page .cta-end{display:none!important}
+#ket-qua.zoned:not(.page):not(.hub) #hub{display:none}
+.pg-bar{display:none;align-items:center;gap:.8rem;padding:14px 0 4px}
+#ket-qua.page .pg-bar{display:flex}
+.pg-bar button{border:1.5px solid rgba(109,53,217,.3);background:#fff;color:var(--primary);font:700 .95rem 'Be Vietnam Pro',sans-serif;padding:.55rem 1rem;border-radius:999px;cursor:pointer}
+.pg-bar b{font-family:'Lexend','Be Vietnam Pro',sans-serif;font-size:1.05rem;color:var(--text);font-weight:600}
+#r-tabs{top:66px}
+.hub-h{margin:26px 0 12px;text-align:center}.hub-h span{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--primary);font-weight:800}
+.hub-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.hub-t{padding:14px 13px 12px}.hub-t b{font-size:1.02rem}.hub-t small{font-size:.86rem}.hub-i{width:40px;height:40px}.hub-t em{font-size:2rem}}
+.hub-t{position:relative;display:block;text-decoration:none;color:var(--text);border-radius:22px;padding:18px 18px 16px;background:#fff;border:1px solid rgba(109,53,217,.14);box-shadow:0 10px 28px -18px rgba(75,31,143,.45);overflow:hidden;transition:.2s}
+.hub-t:hover{transform:translateY(-3px);border-color:rgba(109,53,217,.4)}
+.hub-t em{position:absolute;right:14px;top:10px;font:700 2.4rem 'Lexend',sans-serif;font-style:normal;color:rgba(109,53,217,.08)}
+.hub-i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(145deg,#2A1260,#4B1F8F);color:#FFD3A8;margin-bottom:.7rem}
+.hub-t b{display:block;font-family:'Lexend','Be Vietnam Pro',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:.2rem}
+.hub-t small{display:block;color:var(--muted);font-size:.95rem;line-height:1.5}
+.hub-t i{display:block;margin-top:.8rem;font-style:normal;font-weight:700;color:var(--primary);font-size:.92rem}
 </style>
 </head>
 <body>
@@ -617,6 +637,8 @@ h1,h2,h3,h4,.logo span,.btn,.nx,.subnav button,.sz-h b,.sc-h b{font-family:'Lexe
       <p class="who" id="r-sub"></p>
     </div>
     <div class="message" id="r-message"></div>
+    <div id="hub"></div>
+    <div class="pg-bar"><button type="button" id="pg-back">← Các phần khác</button><b id="pg-title"></b></div>
     <div class="tabs" id="r-tabs">
       <a href="#sec-than-so">Thần số học</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
       <a href="#sec-hoang-dao">Hoàng đạo</a><a href="#sec-nang-luong">Hợp mệnh</a><a href="#sec-nam-nay">Năm nay</a><a href="#sec-ke-hoach">30 ngày</a>

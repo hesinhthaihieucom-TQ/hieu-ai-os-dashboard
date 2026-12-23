@@ -62,6 +62,7 @@
   function show(v, scroll) {
     var R = H.analyze({ fullName: v.name, day: v.d, month: v.m, year: v.y, hour: v.h === '' ? null : v.h, gender: v.g, today: new Date() });
     LAST = { v: v, R: R };
+    if (scroll && route()) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
     render(v, R);
     $('ket-qua').classList.add('show');
     if (scroll) setTimeout(function () { $('ket-qua').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -109,7 +110,7 @@
     return out.filter(function (g) { return g[1].length; });
   }
   function mk(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-  function showZone(id, sub, keepScroll) {
+  function paint(id, sub, keepScroll) {
     var nav = $('r-tabs');
     document.querySelectorAll('#ket-qua .res-sec').forEach(function (s) { s.classList.toggle('zon-on', s.id === id); });
     nav.querySelectorAll('a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
@@ -120,6 +121,25 @@
     sec.querySelectorAll(':scope > .subnav button').forEach(function (b, i) { b.classList.toggle('on', i === idx); });
     SUBS[id] = idx;
     if (!keepScroll) { var top = nav.getBoundingClientRect().top + window.scrollY - 6; window.scrollTo({ top: top, behavior: 'instant' in window ? 'instant' : 'auto' }); }
+  }
+  /* mỗi phần là một trang riêng có địa chỉ riêng: #/than-so/0, #/tu-vi/2 ... ; #/ là trang các phần */
+  function route() { var m = location.hash.match(/^#\/([a-z-]+)(?:\/(\d+))?/); return m ? { k: m[1], s: +m[2] || 0 } : null; }
+  function showZone(id, sub) { var h = '#/' + id.replace('sec-', '') + '/' + (sub || 0); if (location.hash === h) apply(); else location.hash = h; }
+  function apply() {
+    var kr = $('ket-qua'), r = route(), sec = r && $('sec-' + r.k);
+    if (!kr.classList.contains('zoned')) return;
+    if (!sec || !sec.innerHTML.trim()) r = null;
+    kr.classList.toggle('hub', !r); kr.classList.toggle('page', !!r);
+    if (r) { paint('sec-' + r.k, r.s, true); $('pg-title').textContent = (document.querySelector('#r-tabs a[href="#sec-' + r.k + '"]') || {}).textContent || ''; }
+    window.scrollTo({ top: Math.max(0, kr.getBoundingClientRect().top + window.scrollY - 70), behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+  var HUB = [['doi-ban', 'compass', 'Đời bạn', 'Nghề và gia đình bạn viết, đọc theo đúng vai trò'], ['than-so', 'spark', 'Thần số học', '6 con số, 4 đỉnh cao, năm và tháng cá nhân'], ['tu-vi', 'yin', 'Tử vi – Can Chi', 'Bản mệnh, con giáp, Tứ trụ, cung phi bát trạch'], ['hoang-dao', 'moon', 'Cung hoàng đạo', 'Công sở, tiền bạc, tình yêu, nuôi con'], ['nang-luong', 'gem', 'Hợp mệnh', 'Màu, số, đá, hướng hợp với bạn'], ['nam-nay', 'calendar', 'Năm nay', 'Thái Tuế, sao hạn và năm tới'], ['ke-hoach', 'check', 'Kế hoạch 30 ngày', 'Việc làm từng tuần, tick được']];
+  function buildHub() {
+    var h = $('hub'); if (!h) return;
+    var tiles = HUB.filter(function (t) { return $('sec-' + t[0]) && $('sec-' + t[0]).innerHTML.trim(); });
+    h.innerHTML = '<div class="hub-h"><span>Chọn một phần để đọc</span></div><div class="hub-g">' + tiles.map(function (t, i) {
+      return '<a class="hub-t" href="#/' + t[0] + '/0"><em>' + String(i + 1).padStart(2, '0') + '</em><span class="hub-i">' + window.HMV.ico(t[1], 26) + '</span><b>' + t[2] + '</b><small>' + t[3] + '</small><i>Đọc →</i></a>';
+    }).join('') + '</div>';
   }
   function nextTarget(id, idx, total, names) {
     var ids = [].map.call(document.querySelectorAll('#r-tabs a'), function (a) { return a.getAttribute('href').slice(1); });
@@ -159,11 +179,13 @@
       var nb = mk('button', 'nx', 'Tiếp: ' + esc2(nt.label) + ' →'); nb.type = 'button'; nb.onclick = function () { showZone(nt.id, nt.sub); }; sec.appendChild(nb);
     });
     $('ket-qua').classList.add('zoned');
-    var want = ZON && $(ZON) && $(ZON).innerHTML.trim() ? ZON : (nav.querySelector('a') || {}).hash && nav.querySelector('a').getAttribute('href').slice(1);
-    showZone(want || 'sec-than-so', 0, true);
+    buildHub();
+    apply();
   }
   function esc2(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   $('r-tabs').addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; e.preventDefault(); showZone(a.getAttribute('href').slice(1), 0); });
+  window.addEventListener('hashchange', apply);
+  $('pg-back').onclick = function () { location.hash = '#/'; };
 
   /* Đoạn dài thu gọn (Đọc thêm) — chỉ áp cho đoạn trong thẻ, ngoài mục đã gập */
   function foldLong() {
@@ -233,7 +255,7 @@
       ['.gender', 'Giới tính dùng cho Cung phi và Sao hạn.'],
       ['#lookup button[type=submit]', 'Bấm để xem luận giải. Kết quả hiện ngay bên dưới và tự lưu cho lần sau.']
     ];
-    if ($('ket-qua').classList.contains('show')) tourSteps.push(['#r-tabs', 'Chạm tên mục để nhảy nhanh. Mỗi mục có phần "Đọc luận giải chi tiết" để mở rộng.'], ['#btn-img', 'Lưu ảnh kết quả hoặc chia sẻ cho người thân ở đây.']);
+    if ($('ket-qua').classList.contains('show')) tourSteps.push([$('ket-qua').classList.contains('hub') ? '#hub' : '#r-tabs', $('ket-qua').classList.contains('hub') ? 'Mỗi ô là một trang riêng. Chạm vào ô để đọc, nút "← Các phần khác" đưa bạn quay lại đây.' : 'Chạm tên mục để sang trang khác. Mỗi mục có phần "Đọc kỹ hơn" để mở rộng.'], ['#btn-img', 'Lưu ảnh kết quả hoặc chia sẻ cho người thân ở đây.']);
   }
   function tourShow() {
     var s = tourSteps[ti], el = document.querySelector(s[0]), hole = $('tour-hole'), tip = $('tour-tip');
