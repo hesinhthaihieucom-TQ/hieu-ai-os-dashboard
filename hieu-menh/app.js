@@ -233,14 +233,14 @@
   function wrap(ctx, text, x, y, maxW, lh) { var w = text.split(' '), line = '', yy = y; w.forEach(function (word) { var t = line ? line + ' ' + word : word; if (ctx.measureText(t).width > maxW && line) { ctx.fillText(line, x, yy); line = word; yy += lh; } else line = t; }); ctx.fillText(line, x, yy); return yy; }
   function drawCard() {
     var R = LAST.R, T = R.thanSo, S = C.SO[T.duongDoi], cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; var c = cv.getContext('2d');
-    var g = c.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#8454BA'); g.addColorStop(.62, '#8053B4'); g.addColorStop(1, '#C2A4E5'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1350);
+    var g = c.createLinearGradient(0, 0, 1080, 1350); g.addColorStop(0, '#6D35D9'); g.addColorStop(.62, '#D2358A'); g.addColorStop(1, '#FFB38A'); c.fillStyle = g; c.fillRect(0, 0, 1080, 1350);
     c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.arc(960, 140, 300, 0, 7); c.fill(); c.beginPath(); c.arc(80, 1260, 260, 0, 7); c.fill();
     c.textAlign = 'center'; c.fillStyle = '#FFFFFF'; var F = '"Be Vietnam Pro",sans-serif';
     c.font = '700 34px ' + F; c.fillText('HIỂU MỆNH · BẢN ĐỒ NĂNG LƯỢNG', 540, 110);
     c.font = '800 70px ' + F; var nm = LAST.v.name; while (c.measureText(nm).width > 940 && c.font.indexOf('px') > 0) { c.font = '800 ' + (parseInt(c.font.match(/(\d+)px/)[1], 10) - 4) + 'px ' + F; } c.fillText(nm, 540, 215);
     c.font = '500 32px ' + F; c.fillStyle = 'rgba(255,255,255,.9)'; c.fillText('Sinh ' + pad(LAST.v.d) + '/' + pad(LAST.v.m) + '/' + LAST.v.y, 540, 270);
     c.fillStyle = '#FFFFFF'; c.beginPath(); c.roundRect ? c.roundRect(340, 330, 400, 400, 90) : c.rect(340, 330, 400, 400); c.fill();
-    c.fillStyle = '#8454BA'; c.font = '800 250px ' + F; c.fillText(String(T.duongDoi), 540, 600);
+    c.fillStyle = '#6D35D9'; c.font = '800 250px ' + F; c.fillText(String(T.duongDoi), 540, 600);
     c.font = '700 30px ' + F; c.fillText('SỐ ĐƯỜNG ĐỜI', 540, 690);
     c.fillStyle = '#FFFFFF'; c.font = '800 58px ' + F; c.fillText(S.ten, 540, 830);
     c.font = '500 34px ' + F; wrap(c, S.tomTat, 540, 895, 860, 48);

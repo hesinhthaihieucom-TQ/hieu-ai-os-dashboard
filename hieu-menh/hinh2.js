@@ -58,16 +58,16 @@
   /* đo mức dạng nửa vòng */
   function gauge(score, label, sub, color) {
     var a = Math.PI * (1 - score / 100), x = 100 + 80 * Math.cos(a), y = 100 - 80 * Math.sin(a);
-    return '<div class="gau"><svg viewBox="0 0 200 118" class="hmv" role="img" aria-label="' + esc(label) + '"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#EFE8F6" stroke-width="16" stroke-linecap="round"/><path d="M20 100 A80 80 0 0 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="16" stroke-linecap="round"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9" fill="#FFFFFF" stroke="' + color + '" stroke-width="4"/><text x="100" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="' + color + '">' + esc(label) + '</text><text x="100" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#60586A">' + esc(sub) + '</text></svg></div>';
+    return '<div class="gau"><svg viewBox="0 0 200 118" class="hmv" role="img" aria-label="' + esc(label) + '"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#EDE3FB" stroke-width="16" stroke-linecap="round"/><path d="M20 100 A80 80 0 0 1 ' + x.toFixed(1) + ' ' + y.toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="16" stroke-linecap="round"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="9" fill="#FFFFFF" stroke="' + color + '" stroke-width="4"/><text x="100" y="92" text-anchor="middle" font-size="22" font-weight="800" fill="' + color + '">' + esc(label) + '</text><text x="100" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="#5B5270">' + esc(sub) + '</text></svg></div>';
   }
   /* đường mốc dọc có chấm màu */
   function path(steps) {
-    return '<ol class="pth">' + steps.map(function (s, i) { return '<li style="--c:' + (s.c || '#8454BA') + '"><span class="dt">' + esc(s.dot == null ? i + 1 : s.dot) + '</span><div class="bd"><b>' + esc(s.t) + '</b>' + (s.sub ? '<small>' + esc(s.sub) + '</small>' : '') + '<div>' + (s.html || '<p>' + rich(s.x) + '</p>') + '</div></div></li>'; }).join('') + '</ol>';
+    return '<ol class="pth">' + steps.map(function (s, i) { return '<li style="--c:' + (s.c || '#6D35D9') + '"><span class="dt">' + esc(s.dot == null ? i + 1 : s.dot) + '</span><div class="bd"><b>' + esc(s.t) + '</b>' + (s.sub ? '<small>' + esc(s.sub) + '</small>' : '') + '<div>' + (s.html || '<p>' + rich(s.x) + '</p>') + '</div></div></li>'; }).join('') + '</ol>';
   }
   /* khối số liệu 3 ô */
   function stats(a) { return '<div class="stat-row">' + a.map(function (x) { return '<div class="stat"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>'; }
   /* nhãn mục có biểu tượng màu */
-  function head(ic, title, sub, c) { return '<div class="sh"><span class="sh-ic" style="--c:' + (c || '#8454BA') + '">' + V.ico(ic, 26) + '</span><div><h3>' + esc(title) + '</h3>' + (sub ? '<p class="muted">' + esc(sub) + '</p>' : '') + '</div></div>'; }
+  function head(ic, title, sub, c) { return '<div class="sh"><span class="sh-ic" style="--c:' + (c || '#6D35D9') + '">' + V.ico(ic, 26) + '</span><div><h3>' + esc(title) + '</h3>' + (sub ? '<p class="muted">' + esc(sub) + '</p>' : '') + '</div></div>'; }
   /* khung làm nổi: nền tối, chữ vàng */
   function callout(ic, title, html) { return '<div class="callout"><div class="co-h"><span>' + V.ico(ic, 20) + '</span>' + esc(title) + '</div>' + html + '</div>'; }
 
@@ -76,7 +76,7 @@
   var TABN = 0;
   function tabs(items, c) {
     var id = 'tb' + (++TABN);
-    return '<div class="tbx" style="--c:' + (c || '#8454BA') + '"><div class="tab-bar" role="tablist">' + items.map(function (x, i) { return '<button type="button" class="tab-btn' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0) + '" data-t="' + id + '" data-i="' + i + '">' + V.ico(x.ic, 20) + '<span>' + esc(x.t) + '</span></button>'; }).join('') + '</div>' +
+    return '<div class="tbx" style="--c:' + (c || '#6D35D9') + '"><div class="tab-bar" role="tablist">' + items.map(function (x, i) { return '<button type="button" class="tab-btn' + (i === 0 ? ' on' : '') + '" role="tab" aria-selected="' + (i === 0) + '" data-t="' + id + '" data-i="' + i + '">' + V.ico(x.ic, 20) + '<span>' + esc(x.t) + '</span></button>'; }).join('') + '</div>' +
       items.map(function (x, i) { return '<div class="tab-pn' + (i === 0 ? ' on' : '') + '" role="tabpanel" data-t="' + id + '" data-i="' + i + '">' + x.html + '</div>'; }).join('') + '</div>';
   }
   document.addEventListener('click', function (e) {
@@ -88,9 +88,9 @@
   /* số Đường đời trong vòng quỹ đạo, chữ serif vàng */
   function orbit(n) {
     var d = '', i, a, x, y;
-    for (i = 0; i < 36; i++) { a = i * Math.PI / 18; x = 100 + 92 * Math.cos(a); y = 100 + 92 * Math.sin(a); d += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (i % 9 === 0 ? 2.4 : 1) + '" fill="#D2BCEB" opacity="' + (i % 9 === 0 ? 1 : .55) + '"/>'; }
-    return '<svg class="orb" viewBox="0 0 200 200" role="img" aria-label="Số Đường đời ' + n + '"><defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDE4F7"/><stop offset="1" stop-color="#B28FD9"/></linearGradient></defs>' +
-      '<circle cx="100" cy="100" r="92" fill="none" stroke="#D2BCEB" stroke-opacity=".35"/><circle cx="100" cy="100" r="72" fill="none" stroke="#D2BCEB" stroke-opacity=".5" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="54" fill="rgba(210,188,235,.07)" stroke="#D2BCEB" stroke-opacity=".6"/>' + d +
+    for (i = 0; i < 36; i++) { a = i * Math.PI / 18; x = 100 + 92 * Math.cos(a); y = 100 + 92 * Math.sin(a); d += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (i % 9 === 0 ? 2.4 : 1) + '" fill="#FFD3A8" opacity="' + (i % 9 === 0 ? 1 : .55) + '"/>'; }
+    return '<svg class="orb" viewBox="0 0 200 200" role="img" aria-label="Số Đường đời ' + n + '"><defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1DC"/><stop offset="1" stop-color="#F0A878"/></linearGradient></defs>' +
+      '<circle cx="100" cy="100" r="92" fill="none" stroke="#FFD3A8" stroke-opacity=".35"/><circle cx="100" cy="100" r="72" fill="none" stroke="#FFD3A8" stroke-opacity=".5" stroke-dasharray="2 5"/><circle cx="100" cy="100" r="54" fill="rgba(255,211,168,.07)" stroke="#FFD3A8" stroke-opacity=".6"/>' + d +
       '<text x="100" y="128" text-anchor="middle" class="orb-n" fill="url(#og)">' + n + '</text></svg>';
   }
   /* hình minh hoạ năm hành bằng nét mảnh */
