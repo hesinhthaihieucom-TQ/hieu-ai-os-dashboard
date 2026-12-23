@@ -956,8 +956,40 @@
       }
     }
   </style>
+  <meta name="theme-color" content="#FFF7ED">
+  <link rel="icon" href="/he-sinh-thai-hieu/assets/images/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/he-sinh-thai-hieu/assets/images/logo.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hệ Sinh Thái HIỂU">
+  <meta property="og:title" content="La Bàn Cuộc Đời — Chị Hằng">
+  <meta property="og:image" content="https://hesinhthaihieu.com/he-sinh-thai-hieu/img/thumb-hst-v3.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@900&display=swap" rel="stylesheet">
+  <style>
+    /* Nhận diện Hệ Sinh Thái HIỂU: cam + Be Vietnam Pro, ghi đè bộ màu xanh gốc của NotebookLM. Màu cảnh báo/đỏ giữ nguyên. */
+    :root{
+      --surface-container-low:#FFF7ED; --surface-container:#FFEDD5; --surface-container-high:#FED7AA;
+      --on-surface:#111827; --on-surface-variant:#4B5563;
+      --outline:#9CA3AF; --outline-variant:#F3E3D3;
+      --primary:#C2410C; --primary-container:#FFF1E2; --on-primary-container:#9A3412;
+      --data-1:#EA580C; --data-context:#D6CFC7; --focus:#EA580C;
+      --top-bar:6px solid #EA580C;
+      --card-lift:0 1px 2px rgb(17 24 39 / .05), 0 8px 20px rgb(234 88 12 / .07);
+      --font-headline:'Be Vietnam Pro',system-ui,sans-serif;
+      --font-body:'Be Vietnam Pro',system-ui,sans-serif;
+      --font-label:'Be Vietnam Pro',system-ui,sans-serif;
+    }
+    .hst-bar{ background:#fff; border-bottom:1px solid #E5E7EB; padding:10px 16px; display:flex; justify-content:center; font-family:var(--font-body); }
+    .hst-logo{ display:flex; align-items:center; gap:10px; text-decoration:none; color:#111827; }
+    .hst-logo i{ width:44px; height:44px; border-radius:50%; overflow:hidden; position:relative; border:1px solid #E5E7EB; flex:none; background:#fff; }
+    .hst-logo img{ position:absolute; width:182%; max-width:none; left:50%; top:-8%; transform:translateX(-50%); mix-blend-mode:multiply; }
+    .hst-logo small{ display:block; font-size:13px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; line-height:1.2; }
+    .hst-logo b{ display:block; font-size:21px; font-weight:900; color:#EA580C; line-height:1.1; }
+    .hst-foot{ text-align:center; padding:24px 16px 36px; font-family:var(--font-body); font-size:15.5px; color:#4B5563; line-height:1.7; }
+    .hst-foot a{ color:#C2410C; font-weight:800; text-decoration:none; }
+  </style>
 </head>
 <body>
+  <div class="hst-bar"><a class="hst-logo" href="https://hesinhthaihieu.com/"><i><img src="/he-sinh-thai-hieu/assets/images/logo.png" alt="Logo Hệ Sinh Thái HIỂU"></i><span><small>Hệ Sinh Thái</small><b>HIỂU</b></span></a></div>
   <div class="page-shell">
     <main class="page-grid">
 
@@ -2811,5 +2843,6 @@
 
     document.addEventListener('DOMContentLoaded', initApp);
   </script>
+  <div class="hst-foot">Tú Quỳnh đồng hành cùng chị Hằng<br><a href="https://hesinhthaihieu.com/">hesinhthaihieu.com</a></div>
 </body>
 </html>
