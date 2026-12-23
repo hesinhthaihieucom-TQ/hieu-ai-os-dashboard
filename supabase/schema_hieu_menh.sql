@@ -16,3 +16,8 @@ create table if not exists hieumenh_unlocks (
 alter table hieumenh_unlocks enable row level security;
 create index if not exists hieumenh_unlocks_hash_idx on hieumenh_unlocks (profile_hash, status);
 create index if not exists hieumenh_unlocks_created_idx on hieumenh_unlocks (created_at desc);
+
+-- Đếm số lần AI đọc ảnh lá số / bản đồ sao của MỖI bộ đã mở khóa (giới hạn để không bị lạm dụng).
+-- Thêm 2026-12-23 cho tính năng "Tải lá số có sẵn lên để AI đọc" (api/hieumenh-doc-anh.js).
+-- Chưa chạy file này thì tính năng tải ảnh báo "chưa sẵn sàng", phần còn lại của trang vẫn chạy bình thường.
+alter table hieumenh_unlocks add column if not exists doc_anh_count integer not null default 0;

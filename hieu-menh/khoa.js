@@ -21,7 +21,7 @@
   (function () {
     try {
       var m = /[?&]mo=([^&#]+)/.exec(location.search);
-      if (m) sha(decodeURIComponent(m[1])).then(function (h) { if (h === OWNER_HASH) { ls('hm-owner', '1'); history.replaceState(null, '', location.pathname + location.hash); if (window.HMApp) window.HMApp.rerender(); } });
+      if (m) sha(decodeURIComponent(m[1])).then(function (h) { if (h === OWNER_HASH) { ls('hm-owner', '1'); ls('hm-owner-key', decodeURIComponent(m[1])); history.replaceState(null, '', location.pathname + location.hash); if (window.HMApp) window.HMApp.rerender(); } });
     } catch (e) {}
     S.owner = ls('hm-owner') === '1';
   })();
@@ -119,5 +119,6 @@
     if (e.target.id === 'pay-chk') { var s = $('pay-s'); s.textContent = 'Đang kiểm tra…'; check(false).then(function (ok) { if (!ok && s) s.textContent = 'Chưa thấy tiền về. Ngân hàng đôi khi chậm vài phút, bạn đợi chút rồi bấm lại nhé.'; }); return; }
     if (e.target.id === 'pay' || e.target.closest('[data-pay-close]')) closePay();
   });
-  window.HMLock = { prime: prime, run: run, unlocked: unlocked };
+  var runBase = run; run = function () { runBase(); if (window.HMDoc) window.HMDoc.hydrate(); };
+  window.HMLock = { prime: prime, run: run, unlocked: unlocked, state: function () { return S; } };
 })();

@@ -162,6 +162,7 @@
       AS += '<div class="sao-as"><div class="sao-as-h"><b>' + esc(na) + ' ' + esc(a.loai.toLowerCase()) + ' ' + esc(nb) + '</b><span class="ls-tag ' + (a.key === 'tri' || a.key === 'sext' ? 'ls-t' : a.key === 'conj' ? 'ls-b' : 'ls-x') + '">' + esc(T.nhan) + '</span></div><p>' + K.rich('Phần ' + ha + ' và phần ' + hb + ' ' + T.c) + '</p></div>';
     });
     h += card('<h4 class="ct">Góc chiếu: các hành tinh nói chuyện với nhau</h4><p class="muted sm">Mười góc chặt nhất (lệch dưới 5 độ) trong bản đồ của bạn. Góc càng chặt càng ảnh hưởng rõ.</p>' + (AS || '<p>Bản đồ của bạn không có góc chiếu thật chặt, nghĩa là các phần trong bạn hoạt động khá độc lập.</p>'));
+    h += (window.HMDoc ? window.HMDoc.card('chiem-tinh') : '');
     return h;
   }
   window.HMK = window.HMK || {}; window.HMK.secBanDoSao = secBanDoSao;

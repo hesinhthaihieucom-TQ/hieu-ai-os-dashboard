@@ -173,6 +173,7 @@
     h += card('<h4 class="ct">Luận năm ' + esc(cy.namAm) + ' (' + esc(cy.canChi) + ')</h4><p>' + K.rich('Thái Tuế của năm rơi vào cung <b>' + esc(yc.ten) + '</b> (' + yc.chi + '). Năm nay chuyện của cung này nổi lên rõ nhất: ' + L.CUNG[yc.ten].y.toLowerCase()) + '</p>' +
       (dh ? '<p>' + K.rich('Bạn đang trong đại hạn ' + dh.daiHan[0] + '–' + dh.daiHan[1] + ' tuổi, tại cung <b>' + esc(dh.ten) + '</b> (' + dh.can + ' ' + dh.chi + '). Mười năm này trọng tâm là: ' + L.CUNG[dh.ten].y.toLowerCase()) + '</p>' : ''));
     h += card('<h4 class="ct">Tứ hóa của năm ' + esc(cy.canChi) + ' rơi vào đâu</h4>' + (ny.hoa.length ? ny.hoa.map(function (x) { return '<div class="ls-it">' + tag(/Kỵ/.test(x.hoa) ? 'XẤU' : 'TỐT') + '<div><b>' + esc(x.sao) + ' ' + esc(x.hoa) + ' tại cung ' + esc(x.cung) + '</b><p>' + esc(L.TUHOA[x.hoa]) + '</p></div></div>'; }).join('') : '<p>Chưa có dữ liệu.</p>'));
+    h += (window.HMDoc ? window.HMDoc.card('la-so') : '');
     return h;
   }
 
