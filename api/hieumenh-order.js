@@ -29,5 +29,5 @@ module.exports = async (req, res) => {
       const why = await r.text().catch(() => ''); console.error('hieumenh_unlocks insert failed', r.status, why); lastWhy = r.status + ' ' + why.slice(0, 200);
     }
   } catch (e) { console.error('hieumenh-order', e.message); lastWhy = 'exc ' + e.message; }
-  res.status(500).json({ ok: false, why: lastWhy, error: 'Chưa tạo được mã chuyển khoản, bạn thử lại hoặc nhắn Zalo giúp mình.' });
+  res.status(500).json({ ok: false, error: 'Chưa tạo được mã chuyển khoản, bạn thử lại hoặc nhắn Zalo giúp mình.' });
 };
