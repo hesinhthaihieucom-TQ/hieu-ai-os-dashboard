@@ -233,6 +233,32 @@ body{ font-size:16px; line-height:1.65; }
 .nv-hero-img{ display:block; width:calc(100% - 28px); max-width:520px; margin:20px auto 0; border-radius:16px; border:3px solid #111827; box-shadow:6px 6px 0 #EA580C; transform:rotate(-1.2deg); height:auto; }
 @keyframes nvPop{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.035); } }
 @media (prefers-reduced-motion:reduce){ .nv-h1b{ animation:none; } }
+
+.nv-quasec{ background:linear-gradient(180deg,#FFF7ED 0%,#FFEDD5 100%); border-radius:24px; }
+.nv-top{ position:relative; background:#111827; color:#fff; border-radius:22px; padding:26px 18px 20px; margin-top:6px; border:3px solid #FB923C; box-shadow:0 0 0 4px #111827,0 14px 34px rgba(234,88,12,.35); overflow:hidden; text-align:center; }
+.nv-top::before{ content:""; position:absolute; inset:-40% -20% auto -20%; height:80%; background:radial-gradient(closest-side,rgba(251,146,60,.45),transparent); pointer-events:none; }
+.nv-top>*{ position:relative; }
+.nv-top-tag{ display:inline-block; background:#FB923C; color:#111827; font-weight:900; font-size:14px; letter-spacing:.08em; padding:6px 14px; border-radius:999px; }
+.nv-top-val{ font-size:clamp(30px,9vw,50px); font-weight:900; line-height:1.05; margin:14px 0 4px; white-space:nowrap; background:linear-gradient(180deg,#FFE7CC,#FB923C); -webkit-background-clip:text; background-clip:text; color:transparent; animation:nvPop 2.6s ease-in-out infinite; }
+.nv-top-val small{ display:block; font-size:15px; font-weight:800; color:#FDBA74; -webkit-text-fill-color:#FDBA74; margin-bottom:6px; letter-spacing:.04em; }
+.nv-top ul{ list-style:none; margin:16px 0 0; padding:0; display:grid; gap:10px; text-align:left; }
+.nv-top li{ background:rgba(255,255,255,.08); border:1px solid rgba(251,146,60,.5); border-radius:14px; padding:12px 14px; }
+.nv-top li b{ display:block; font-size:17px; font-weight:800; color:#fff; line-height:1.3; }
+.nv-top li span{ display:block; font-size:15px; color:#FDBA74; margin-top:3px; font-weight:600; }
+.nv-top-note{ margin-top:14px; font-size:15px; font-weight:700; color:#FFE7CC; }
+.nv-gifts{ display:grid; gap:12px; margin-top:16px; }
+.nv-gift{ background:#fff; border:2px solid #111827; border-radius:18px; padding:16px 16px 14px; box-shadow:4px 4px 0 #EA580C; }
+.nv-gt{ font-size:14px; font-weight:900; letter-spacing:.08em; color:#9A3412; }
+.nv-gv{ font-size:34px; font-weight:900; color:#EA580C; line-height:1.1; margin:2px 0 6px; }
+.nv-gift p{ margin:0; font-size:16px; line-height:1.45; color:#1F2937; font-weight:600; }
+.nv-gift em{ display:inline-block; margin-top:10px; font-style:normal; font-size:14px; font-weight:800; background:#FFEDD5; color:#9A3412; padding:4px 10px; border-radius:999px; }
+.nv-week{ margin-top:16px; background:#111827; color:#fff; border-radius:16px; padding:14px 16px; text-align:center; }
+.nv-week b{ display:block; font-size:18px; color:#FB923C; font-weight:900; }
+.nv-week span{ display:block; font-size:15.5px; margin-top:4px; line-height:1.45; }
+.nv-who{ text-align:center; padding-top:6px; }
+.nv-who img{ display:block; width:min(260px,72%); height:auto; margin:0 auto; border-radius:22px; border:3px solid #111827; box-shadow:6px 6px 0 #EA580C; transform:rotate(-1.5deg); }
+.nv-who-name{ font-size:26px; font-weight:900; margin-top:18px; color:#111827; }
+.nv-who-role{ font-size:15.5px; color:#4B5563; font-weight:600; margin-top:4px; line-height:1.4; }
 </style>
 <link rel="stylesheet" href="../kieu-moi.css?v=6">
 </head>
@@ -294,17 +320,27 @@ body{ font-size:16px; line-height:1.65; }
   </div>
 </section>
 
-<section class="lp-section" id="giai-thuong">
-  <div class="lp-eyebrow-label" style="text-align:center;">Ghi nhận người làm đều</div>
+<section class="lp-section nv-quasec" id="giai-thuong">
+  <div class="lp-eyebrow-label" style="text-align:center;">Làm đều là có quà</div>
   <h2 class="lp-h2 lp-h2-center">Quà và<br><span class="gold">học bổng</span></h2>
   <div class="lp-h2-bar"></div>
-  <div class="nv-prize">
-    <div><b>Vô địch</b><span>Tặng nguyên khoá Edit Video AI, Quỳnh chia sẻ video lên trang, học bổng 2.000.000đ cho Huấn luyện 1:1.</span></div>
-    <div><b>Ngôi sao</b><span>Quỳnh chia sẻ video, nhận xét kênh trong Zoom, học bổng 1.000.000đ.</span></div>
-    <div><b>Chuyên Cần</b><span>Làm đủ 30 ngày: chứng nhận hoàn thành và học bổng 100.000đ.</span></div>
-    <div><b>Tổ Hạng 1</b><span>Học bổng cho cả tổ, Tổ trưởng nhận thêm.</span></div>
+  <div class="nv-top">
+    <div class="nv-top-tag">GIẢI VÔ ĐỊCH · 2 SUẤT</div>
+    <div class="nv-top-val"><small>Tổng giá trị gần</small>3.000.000đ</div>
+    <ul>
+      <li><b>Tặng nguyên khoá Edit Video AI</b><span>trị giá 990.000đ</span></li>
+      <li><b>Học bổng 2.000.000đ</b><span>trừ vào Huấn luyện 1:1</span></li>
+      <li><b>Video của bạn được Quỳnh chia sẻ</b><span>lên trang hơn 154K người theo dõi</span></li>
+    </ul>
+    <div class="nv-top-note">Dành cho 2 người có lượt xem tăng nhiều nhất</div>
   </div>
-  <div class="lp-need" style="margin-top:14px;">⚠️ Giải Vô địch và Ngôi sao cần đạt mốc tối thiểu, công bố trước ngày bắt đầu. Học bổng trừ vào chương trình tiếp theo của Quỳnh, hạn 90 ngày, không đổi ra tiền mặt.</div>
+  <div class="nv-gifts">
+    <div class="nv-gift nv-g2"><div class="nv-gt">NGÔI SAO</div><div class="nv-gv">1.000.000đ</div><p>Học bổng + Quỳnh nhận xét kênh của bạn trước cả lớp + chia sẻ video lên trang</p><em>Top 3 follower mới</em></div>
+    <div class="nv-gift nv-g3"><div class="nv-gt">TỔ HẠNG 1</div><div class="nv-gv">200.000đ</div><p>Học bổng cho mỗi thành viên của tổ. Tổ trưởng nhận thêm</p><em>Cả tổ cùng thắng</em></div>
+    <div class="nv-gift nv-g4"><div class="nv-gt">CHUYÊN CẦN</div><div class="nv-gv">100.000đ</div><p>Học bổng + chứng nhận hoàn thành cho ai làm đủ 30 ngày</p><em>Không cần top, chỉ cần đủ ngày</em></div>
+  </div>
+  <div class="nv-week"><b>Mỗi tuần còn có vinh danh</b><span>Sao Tuần · Chăm Chỉ Tuần · Tổ Dẫn Đầu Tuần: Quỳnh gọi tên ngay trong buổi Zoom.</span></div>
+  <div class="lp-need" style="margin-top:14px;">Giải Vô địch và Ngôi sao cần đạt mốc tối thiểu, công bố trước ngày bắt đầu. Học bổng trừ vào chương trình tiếp theo của Quỳnh, hạn 90 ngày, không đổi ra tiền mặt. Mỗi người nhận một giải.</div>
 </section>
 
 <section class="lp-section lp-teacher" id="ve-minh">
@@ -312,13 +348,14 @@ body{ font-size:16px; line-height:1.65; }
   <h2 class="lp-h2 lp-h2-center">Về mình<br><span class="gold">Lê Tú Quỳnh</span></h2>
   <div class="lp-h2-bar"></div>
   <div class="lp-teacher-card">
-    <div class="lp-teacher-top">
-      <img src="../img/founder.jpg" alt="Lê Tú Quỳnh, người đồng hành chương trình Kênh Nổ View" width="360" height="379" loading="lazy">
-      <div><div class="lp-teacher-name">Lê Tú Quỳnh</div><div class="lp-teacher-role">Người sáng tạo nội dung số · Người sáng lập Hệ Sinh Thái HIỂU</div></div>
+    <div class="nv-who">
+      <img src="../img/founder.jpg" alt="Lê Tú Quỳnh, người đồng hành chương trình Kênh Nổ View" width="360" height="379" fetchpriority="high">
+      <div class="nv-who-name">Lê Tú Quỳnh</div>
+      <div class="nv-who-role">Người sáng tạo nội dung số · Người sáng lập Hệ Sinh Thái HIỂU</div>
     </div>
     <p class="lp-teacher-quote">"Có giai đoạn mình đăng đều mà <b>không biết mình đang xây cái gì</b>. Khi hiểu ra công thức, từ <b>25K</b> sau <b>6 tháng</b> lên hơn <b>130K người theo dõi</b>. Hiện tại hơn <b>154K</b>."</p>
     <div class="lp-teacher-pills"><span>25K → 154K người theo dõi</span><span>6 tháng</span></div>
-    <figure class="lp-teacher-shot"><img src="../img/fb-proof-154k.jpg" alt="Trang Facebook thật của Tú Quỳnh, hơn 154K người theo dõi" width="1197" height="1200" loading="lazy"><figcaption>Trang Facebook thật của Tú Quỳnh</figcaption></figure>
+    <figure class="lp-teacher-shot"><img src="../img/fb-proof-154k.jpg" alt="Trang Facebook thật của Tú Quỳnh, hơn 154K người theo dõi" width="1197" height="1200" loading="lazy" style="max-width:340px;width:100%;margin:0 auto;display:block;"><figcaption>Trang Facebook thật của Tú Quỳnh</figcaption></figure>
   </div>
   <div class="lp-need" style="margin-top:14px;">⚠️ Kết quả mỗi người khác nhau.</div>
 </section>
