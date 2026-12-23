@@ -343,6 +343,28 @@ body{ font-size:16px; line-height:1.65; }
     <div class="lp-need" style="margin-top:14px;">⚠️ Kết quả mỗi người khác nhau.</div>
   </section>
 
+  <section class="lp-section s-full s-toi" id="kenh-no-view">
+    <div class="lp-eyebrow-label" style="text-align:center;">Chương trình đồng hành 30 ngày</div>
+    <h2 class="lp-h2 lp-h2-center">KÊNH NỔ VIEW<br><span class="gold">30 ngày đồng hành cùng Tú Quỳnh</span></h2>
+    <div class="lp-h2-bar"></div>
+    <p style="text-align:center;font-size:17px;line-height:1.6;margin:18px auto 0;max-width:560px;">Biết cách rồi mà <b>không làm đều</b> thì kênh vẫn đứng yên. Ở đây mỗi ngày một việc nhỏ, có tổ, có người nhắc, có người nhìn thấy bạn tiến bộ.</p>
+    <div class="al-offer" style="margin-top:18px;">
+      <div class="al-opt al-opt-b">
+        <div class="al-opt-badge">KHAI GIẢNG THỨ BẢY 2/1</div>
+        <div class="al-opt-name">Kênh Nổ View · 30 ngày</div>
+        <div class="al-opt-price"><b>399K</b><span>hơn 13K mỗi ngày, nhận đăng ký đến hết 31/12</span></div>
+        <div class="al-li y"><b>Mỗi ngày một việc nhỏ</b>, báo cáo trong 1 phút bằng biểu mẫu</div>
+        <div class="al-li y"><b>Chia tổ khoảng 10 người</b>, có Tổ trưởng nhắc và đồng hành</div>
+        <div class="al-li y"><b>Zoom mỗi tuần với Quỳnh</b>, mỗi tuần vinh danh người làm tốt</div>
+        <div class="al-li y"><b>Quà và học bổng</b> cho người đạt mốc và người làm đủ 30 ngày</div>
+        <a class="lp-cta lp-cta-pulse al-offer-cta" href="#dang-ky" id="nvCta">Giữ chỗ Kênh Nổ View 399K →</a>
+      </div>
+    </div>
+    <details class="xk-q" style="margin-top:14px;"><summary>Giải thưởng gồm những gì?</summary><p>Giải cá nhân và giải tổ. <b>Vô địch</b> (2 người có lượt xem tăng nhiều nhất): tặng nguyên khoá Edit Video AI, được Quỳnh chia sẻ video lên trang và học bổng 2.000.000đ cho Huấn luyện 1:1. <b>Ngôi sao</b> (người có follower mới nhiều nhất): được chia sẻ video lên trang, Quỳnh nhận xét kênh trong Zoom và học bổng 1.000.000đ. <b>Chuyên Cần</b> (nộp đủ 30 ngày): chứng nhận hoàn thành và học bổng 100.000đ. <b>Tổ Hạng 1</b>: học bổng cho cả tổ. Học bổng trừ vào chương trình tiếp theo của Quỳnh, không đổi ra tiền mặt. Giải Vô địch và Ngôi sao cần đạt mốc tối thiểu do chương trình công bố trước ngày bắt đầu.</p></details>
+    <details class="xk-q"><summary>Mỗi ngày mình phải làm gì?</summary><p>Đăng một bài (video, ảnh hoặc chữ) và điền biểu mẫu một phút: link bài đã đăng và ảnh số liệu. Có 2 thẻ nghỉ trong 30 ngày. Tổ trưởng nhắc người quên, bảng điểm tính tự động.</p></details>
+    <div class="lp-need" style="margin-top:14px;">⚠️ Quỳnh cam kết sự đồng hành và cách làm, không cam kết số view hay số tiền. Kết quả mỗi người khác nhau theo ngách và mức độ làm.</div>
+  </section>
+
   <section class="lp-section s-full s-fb" id="thuat-toan">
     <div class="lp-eyebrow-label" style="text-align:center;">Minh hoạ</div>
     <h2 class="lp-h2 lp-h2-center">Thuật toán Facebook<br><span class="gold">hoạt động thế nào?</span></h2>
@@ -738,6 +760,39 @@ body{ font-size:16px; line-height:1.65; }
         .then(function(j){ if (j && j.paid) showPaid(j.name); }).catch(function(){});
     }, 5000);
   }
+  // Kênh Nổ View 399K: nội dung CK "SEVQR NOVIEW <mã>" — không dính tiền tố app nào nên webhook chỉ ghi nhận giao dịch, Quỳnh đối chiếu theo mã rồi xếp tổ.
+  var NV_AMOUNT = 399000;
+  function showPayNV(ref){
+    clearInterval(pollT);
+    var content = 'SEVQR NOVIEW ' + ref;
+    var qr = 'https://img.vietqr.io/image/' + BANK.code + '-' + BANK.account + '-compact2.png?amount=' + NV_AMOUNT + '&addInfo=' + encodeURIComponent(content) + '&accountName=' + encodeURIComponent(BANK.accountName);
+    $('regWrap').hidden = true;
+    var w = $('payWrap'); w.hidden = false; w.innerHTML = '';
+    var h = document.createElement('h3'); h.style.cssText = 'margin:0 0 10px;font-size:21px;text-align:center'; h.textContent = 'Giữ chỗ Kênh Nổ View · 399.000đ'; w.appendChild(h);
+    var warn = document.createElement('div'); warn.className = 'lp-need'; warn.style.cssText = 'margin-bottom:14px;font-weight:700;border:2px solid #e8590c;';
+    warn.textContent = 'Bạn đã có chỗ vào Zoom 24/12. Chuyển 399K bên dưới để giữ chỗ chương trình 30 ngày, khai giảng thứ Bảy 2/1. Hãy copy đúng nội dung chuyển khoản.';
+    w.appendChild(warn);
+    var c = document.createElement('div'); c.style.textAlign = 'center';
+    var img = document.createElement('img'); img.src = qr; img.alt = 'Mã VietQR Kênh Nổ View 399K'; img.style.cssText = 'max-width:260px;width:100%;border-radius:12px;border:1px solid var(--line)';
+    c.appendChild(img); w.appendChild(c);
+    var rows = [['Ngân hàng','VietinBank'],['Số tài khoản',BANK.account,BANK.account],['Chủ tài khoản',BANK.accountName],['Số tiền','399.000đ','399000'],['Nội dung CK',content,content]];
+    var box = document.createElement('div'); box.style.marginTop = '16px';
+    rows.forEach(function(r){
+      var d = document.createElement('div'); d.className = 'lp-pay-row';
+      var b = document.createElement('b'); b.textContent = r[0] + ': '; d.appendChild(b); d.appendChild(document.createTextNode(r[1] + ' '));
+      if (r[2]) { var s = document.createElement('span'); s.className = 'lp-pay-copy'; s.textContent = 'Copy';
+        s.onclick = function(){ try { navigator.clipboard.writeText(r[2]); s.textContent = 'Đã copy ✓'; setTimeout(function(){ s.textContent = 'Copy'; }, 1500); } catch(e){} };
+        d.appendChild(s); }
+      box.appendChild(d);
+    });
+    w.appendChild(box);
+    var note = document.createElement('div'); note.className = 'lp-shot-cap'; note.style.marginTop = '14px';
+    note.textContent = 'Chuyển xong, nhắn Zalo cho Quỳnh kèm ảnh biên lai để được xếp tổ và nhận thông tin khai giảng.';
+    w.appendChild(note);
+    var z = document.createElement('a'); z.className = 'lp-cta'; z.style.cssText = 'display:block;text-align:center;margin-top:14px'; z.target = '_blank'; z.rel = 'noopener';
+    z.href = 'https://zalo.me/0866849193'; z.textContent = 'Nhắn Zalo cho Quỳnh kèm biên lai →'; w.appendChild(z);
+    w.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
   function showPay(ref){
     var content = 'SEVQR BUOI29 ' + ref;
     var qr = 'https://img.vietqr.io/image/' + BANK.code + '-' + BANK.account + '-compact2.png?amount=' + AMOUNT + '&addInfo=' + encodeURIComponent(content) + '&accountName=' + encodeURIComponent(BANK.accountName);
@@ -766,6 +821,8 @@ body{ font-size:16px; line-height:1.65; }
     w.appendChild(note);
     var z = document.createElement('a'); z.className = 'lp-cta'; z.style.cssText = 'display:block;text-align:center;margin-top:14px'; z.target = '_blank'; z.rel = 'noopener';
     z.href = 'https://zalo.me/0866849193'; z.textContent = 'Chưa thấy cập nhật? Nhắn Zalo cho Quỳnh →'; w.appendChild(z);
+    var nv = document.createElement('a'); nv.className = 'lp-cta'; nv.style.cssText = 'display:block;text-align:center;margin-top:14px;background:#111827;color:#FDBA74'; nv.href = '#kenh-no-view'; nv.textContent = 'Muốn vào chương trình Kênh Nổ View 30 ngày (399K)? →';
+    nv.onclick = function(e){ e.preventDefault(); showPayNV(ref); }; w.appendChild(nv);
     var st = document.createElement('div'); st.className = 'lp-pay-status'; st.textContent = '⏳ Đang chờ chuyển khoản…'; w.appendChild(st);
     startPoll(ref);
     w.scrollIntoView({ behavior:'smooth', block:'center' });
@@ -775,6 +832,12 @@ body{ font-size:16px; line-height:1.65; }
   if (/^[A-Z0-9]{6}$/.test(maParam)) { try { localStorage.setItem(REG_KEY, JSON.stringify({ ref:maParam })); } catch(e){} showPay(maParam); }
   else { try { var saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); if (saved && saved.ref) showPay(saved.ref); } catch(e){} }
 
+  var nvCta = document.getElementById('nvCta');
+  if (nvCta) nvCta.addEventListener('click', function(e){
+    var saved = null; try { saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); } catch(x){}
+    if (saved && saved.ref) { e.preventDefault(); showPayNV(saved.ref); }
+    else { try { localStorage.setItem('xk_nv', '1'); } catch(x){} }
+  });
   $('regBtn').addEventListener('click', function(){
     var name = $('rName').value.trim(), zalo = $('rZalo').value.replace(/[\s.\-]/g,''), email = $('rEmail').value.trim();
     var err = $('regErr'); err.hidden = true;
@@ -788,7 +851,8 @@ body{ font-size:16px; line-height:1.65; }
       .then(function(res){
         if (!res.ok || !res.j.ref) { fail((res.j && res.j.error) || 'Chưa lấy được mã, thử lại giúp mình.'); btn.disabled = false; btn.textContent = label; return; }
         try { localStorage.setItem(REG_KEY, JSON.stringify({ ref:res.j.ref })); } catch(e){}
-        showPay(res.j.ref);
+        var wantNV = false; try { wantNV = localStorage.getItem('xk_nv') === '1'; localStorage.removeItem('xk_nv'); } catch(e){}
+        if (wantNV) showPayNV(res.j.ref); else showPay(res.j.ref);
       })
       .catch(function(){ fail('Mất kết nối, thử lại giúp mình.'); btn.disabled = false; btn.textContent = label; });
   });
