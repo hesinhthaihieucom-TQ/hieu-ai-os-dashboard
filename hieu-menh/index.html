@@ -537,15 +537,8 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
         </div>
       </div>
       <div class="field">
-        <label>Nghề của bạn <span class="muted" style="font-weight:400">(không bắt buộc, để ví dụ sát đời bạn hơn)</span></label>
-        <div class="pick" id="p-job">
-          <label><input type="radio" name="job" value="nv"><span>Nhân viên</span></label>
-          <label><input type="radio" name="job" value="sep"><span>Quản lý, sếp</span></label>
-          <label><input type="radio" name="job" value="chu"><span>Chủ kinh doanh</span></label>
-          <label><input type="radio" name="job" value="tudo"><span>Làm tự do</span></label>
-          <label><input type="radio" name="job" value="noitro"><span>Nội trợ</span></label>
-          <label><input type="radio" name="job" value="sv"><span>Đang đi học</span></label>
-        </div>
+        <label for="f-job">Bạn làm nghề gì? <span class="muted" style="font-weight:400">(không bắt buộc, tự viết)</span></label>
+        <input id="f-job" maxlength="60" placeholder="VD: giáo viên, bán hàng online, kế toán, chủ quán cà phê" autocomplete="off">
       </div>
       <div class="field">
         <label>Tình cảm <span class="muted" style="font-weight:400">(không bắt buộc)</span></label>
@@ -557,12 +550,8 @@ mark{background:linear-gradient(transparent 55%,#FFD3A8 55%);color:inherit;font-
         </div>
       </div>
       <div class="field">
-        <label>Gia đình bạn đang có <span class="muted" style="font-weight:400">(chọn được nhiều)</span></label>
-        <div class="pick" id="p-fam">
-          <label><input type="checkbox" name="fam" value="con"><span>Có con</span></label>
-          <label><input type="checkbox" name="fam" value="dau"><span>Ở chung nhà chồng, nhà vợ</span></label>
-          <label><input type="checkbox" name="fam" value="bm"><span>Đang lo cho bố mẹ</span></label>
-        </div>
+        <label for="f-fam">Gia đình bạn thế nào? <span class="muted" style="font-weight:400">(không bắt buộc, tự viết)</span></label>
+        <input id="f-fam" maxlength="100" placeholder="VD: 2 con nhỏ, ở với mẹ chồng, đang chăm bố bệnh" autocomplete="off">
       </div>
       <div class="err" id="f-err" role="alert"></div>
       <button class="btn" type="submit">✦ Xem luận giải của tôi</button>

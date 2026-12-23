@@ -25,8 +25,8 @@
 
   function read() {
     var g = document.querySelector('input[name=g]:checked');
-    var jb = document.querySelector('input[name=job]:checked'), st = document.querySelector('input[name=st]:checked'), fm = []; document.querySelectorAll('input[name=fam]:checked').forEach(function (x) { fm.push(x.value); });
-    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, g: g ? g.value : 'nu', job: jb ? jb.value : '', st: st ? st.value : '', fam: fm };
+    var st = document.querySelector('input[name=st]:checked');
+    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, g: g ? g.value : 'nu', job: $('f-job').value.trim(), st: st ? st.value : '', fam: $('f-fam').value.trim() };
   }
   function save(done) { try { var v = read(); v.done = done ? 1 : 0; localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function restore() {
@@ -34,14 +34,15 @@
       var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!v) return null;
       $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || '';
       var r = document.querySelector('input[name=g][value=' + (v.g || 'nu') + ']'); if (r) r.checked = true;
-      ['job', 'st'].forEach(function (n) { var x = v[n] && document.querySelector('input[name=' + n + '][value=' + v[n] + ']'); if (x) x.checked = true; });
-      (v.fam || []).forEach(function (f) { var x = document.querySelector('input[name=fam][value=' + f + ']'); if (x) x.checked = true; });
+      $('f-job').value = v.job || ''; $('f-fam').value = typeof v.fam === 'string' ? v.fam : '';
+      var sx = v.st && document.querySelector('input[name=st][value=' + v.st + ']'); if (sx) sx.checked = true;
       return v;
     } catch (e) { return null; }
   }
   ['f-name', 'f-d', 'f-m', 'f-y', 'f-h'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
   $('f-name').addEventListener('input', function () { save(false); });
-  document.querySelectorAll('input[name=job],input[name=st],input[name=fam]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
+  document.querySelectorAll('input[name=st]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
+  ['f-job', 'f-fam'].forEach(function (id) { $(id).addEventListener('input', function () { save(false); }); });
   document.querySelectorAll('input[name=g]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
 
   var LAST = null;

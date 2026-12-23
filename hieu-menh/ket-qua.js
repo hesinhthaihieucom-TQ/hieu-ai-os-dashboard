@@ -215,26 +215,48 @@
     return '<div class="scene" style="--c:' + c + '"><div class="sc-h"><span class="ic">' + K.ico(ic, 22) + '</span><div><b>' + esc(title) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div><div class="bub">' + K.rich(body) + '</div>' + (rest ? more('Đọc kỹ hơn', K.points(rest)) : '') +
       (yr ? '<div class="sc-y">' + K.ico('calendar', 18) + '<div><small>Năm nay thêm một lớp</small>' + K.rich(yr) + '</div></div>' : '') + '</div>';
   }
+  /* đoán vai trò từ chữ người dùng tự viết (không có AI, chỉ khớp từ khoá) */
+  function jobRole(t) {
+    t = ' ' + String(t || '').toLowerCase() + ' ';
+    if (/nội trợ|ở nhà trông|mẹ bỉm|trông con/.test(t)) return 'noitro';
+    if (/sinh viên|học sinh|đang học|du học|thực tập/.test(t)) return 'sv';
+    if (/(chủ |giám đốc|ceo|founder|tự kinh doanh|bán hàng online|bán online|mở quán|mở tiệm|\bshop|quán |cửa hàng|tiệm |spa\b|salon|doanh nghiệp|công ty riêng|đại lý)/.test(t)) return 'chu';
+    if (/(trưởng|quản lý|giám sát|\blead|manager|sếp|hiệu trưởng|tổng |điều hành)/.test(t)) return 'sep';
+    if (/(freelance|tự do|làm tại nhà|kol|content creator|làm riêng|nhận job)/.test(t)) return 'tudo';
+    return 'nv';
+  }
+  function famRoles(t) {
+    var s = ' ' + String(t || '').toLowerCase() + ' ', r = [];
+    if (/\bcon\b|\bcon (nhỏ|trai|gái)|bé |cháu |sinh em|đang bầu|mang thai|nuôi con/.test(s)) r.push('con');
+    if (/chồng|\bvợ\b|nhà chồng|nhà vợ|chung nhà|làm dâu|làm rể|bố chồng|mẹ chồng|mẹ vợ|bố vợ|nhà nội|nhà ngoại|sống với/.test(s)) r.push('dau');
+    var s2 = s.replace(/(mẹ|bố|ba|má) (chồng|vợ)/g, '');
+    if (/\b(bố|mẹ|ba|má|cha)\b|phụng dưỡng|chăm (sóc )?(người|ông|bà)|\bbệnh\b|lo cho/.test(s2)) r.push('bm');
+    return r;
+  }
   function secDoiBan(R, P) {
     P = P || {};
-    var fam = P.fam || [];
-    if (!P.job && !P.st && !fam.length) return '';
-    var T = R.thanSo, S = C.SO[T.duongDoi], N = C.NAM_CA_NHAN[T.namCaNhan], roles = {}, sc = '', chips = [];
-    if (P.job && JOB[P.job]) {
-      var jb = JOB[P.job], jt = jb[1] === 'Làm cha mẹ' || jb[1] === 'Làm con' ? seg(S.giaDinh, jb[1]) : seg(S.congViec, jb[1]);
-      roles.work = { ic: 'work', t: jb[0] };
-      chips.push(jb[0]);
-      sc += scene('#6D35D9', 'work', 'Với công việc: ' + jb[0], 'Số ' + T.duongDoi + ' thường như thế này', firstSent(jt), jt.slice(firstSent(jt).length).trim(), firstSent(N.congViec));
+    var jobTxt = String(P.job || '').trim(), famTxt = typeof P.fam === 'string' ? P.fam.trim() : '', fam = famRoles(famTxt);
+    if (!jobTxt && !P.st && !famTxt) return '';
+    var T = R.thanSo, S = C.SO[T.duongDoi], N = C.NAM_CA_NHAN[T.namCaNhan], roles = {}, sc = '', hint = '';
+    function cut(x) { return x.length > 34 ? x.slice(0, 33).trim() + '…' : x; }
+    if (jobTxt) {
+      var code = jobRole(jobTxt), jb = JOB[code], jt = jb[1] === 'Làm cha mẹ' || jb[1] === 'Làm con' ? seg(S.giaDinh, jb[1]) : seg(S.congViec, jb[1]);
+      roles.work = { ic: 'work', t: cut(jobTxt) };
+      var nghe = [].concat(S.nghe || []).join(' ').toLowerCase(), words = jobTxt.toLowerCase().split(/[\s,;/]+/).filter(function (w) { return w.length > 2; }),
+        hit = words.some(function (w) { return nghe.indexOf(w) >= 0; });
+      sc += scene('#6D35D9', 'work', 'Với công việc: ' + cut(jobTxt), 'Mình đọc nghề này như vai "' + jb[1].toLowerCase() + '"' + (hit ? ', và nghề của bạn trùng nhóm nghề hợp số ' + T.duongDoi : ''), firstSent(jt), jt.slice(firstSent(jt).length).trim(), firstSent(N.congViec));
     }
     if (P.st && ST[P.st]) {
-      roles.love = { ic: 'love', t: ST[P.st] }; chips.push(ST[P.st]);
+      roles.love = { ic: 'love', t: ST[P.st] };
       sc += scene('#C42B7C', 'love', 'Trong tình cảm: ' + ST[P.st], P.st === 'doc' ? 'Khi bước vào một mối quan hệ' : 'Cách yêu, cãi nhau, hàn gắn', firstSent(S.tinhYeu), S.tinhYeu.slice(firstSent(S.tinhYeu).length).trim(), firstSent(N.tinhCam));
     }
-    if (fam.indexOf('con') >= 0) { roles.home = { ic: 'child', t: 'Có con' }; chips.push('Có con'); var a = seg(S.giaDinh, 'Làm cha mẹ'); sc += scene('#D95F2E', 'child', 'Làm cha mẹ', 'Nuôi dạy con', firstSent(a), a.slice(firstSent(a).length).trim(), ''); }
-    if (fam.indexOf('dau') >= 0) { roles.dau = { ic: 'door', t: 'Dâu, rể' }; chips.push('Ở chung nhà chồng, nhà vợ'); var b = seg(S.giaDinh, 'Làm dâu/rể'); sc += scene('#B9810F', 'door', 'Làm dâu, làm rể', 'Quan hệ nhà hai bên', firstSent(b), b.slice(firstSent(b).length).trim(), ''); }
-    if (fam.indexOf('bm') >= 0) { roles.child = { ic: 'home', t: 'Lo cho bố mẹ' }; chips.push('Đang lo cho bố mẹ'); var c2 = seg(S.giaDinh, 'Làm con'); sc += scene('#2E8F57', 'home', 'Làm con của bố mẹ', 'Chữ hiếu theo kiểu của bạn', firstSent(c2), c2.slice(firstSent(c2).length).trim(), ''); }
-    return K.head('compass', 'Đời bạn trong bản đồ này', 'Từ nghề và gia đình bạn vừa chọn, ví dụ dưới đây bám sát từng vai trò.', '#6D35D9') +
-      card(roleMap(T.duongDoi, roles) + '<p class="muted sm" style="text-align:center;margin:.2rem 0 0">Vòng sáng là những vai trò bạn đang đóng.</p>') + sc + '<p class="note">Các ví dụ là xu hướng chung của số ' + T.duongDoi + ', không phải điều chắc chắn sẽ xảy ra với bạn.</p>';
+    if (fam.indexOf('con') >= 0) { roles.home = { ic: 'child', t: 'Có con' }; var a = seg(S.giaDinh, 'Làm cha mẹ'); sc += scene('#D95F2E', 'child', 'Làm cha mẹ', 'Nuôi dạy con', firstSent(a), a.slice(firstSent(a).length).trim(), ''); }
+    if (fam.indexOf('dau') >= 0) { roles.dau = { ic: 'door', t: 'Dâu, rể' }; var b = seg(S.giaDinh, 'Làm dâu/rể'); sc += scene('#B9810F', 'door', 'Làm dâu, làm rể', 'Quan hệ nhà hai bên', firstSent(b), b.slice(firstSent(b).length).trim(), ''); }
+    if (fam.indexOf('bm') >= 0) { roles.child = { ic: 'home', t: 'Lo cho bố mẹ' }; var c2 = seg(S.giaDinh, 'Làm con'); sc += scene('#2E8F57', 'home', 'Làm con của bố mẹ', 'Chữ hiếu theo kiểu của bạn', firstSent(c2), c2.slice(firstSent(c2).length).trim(), ''); }
+    if (famTxt && !fam.length) hint = '<p class="note">Mình chưa nhận ra vai nào trong phần gia đình bạn viết. Thử ghi kiểu: "có con nhỏ", "ở chung nhà chồng", "đang chăm bố mẹ".</p>';
+    if (!sc) return '';
+    return K.head('compass', 'Đời bạn trong bản đồ này', 'Từ điều bạn vừa viết, ví dụ dưới đây bám sát từng vai trò.', '#6D35D9') +
+      card(roleMap(T.duongDoi, roles) + '<p class="muted sm" style="text-align:center;margin:.2rem 0 0">Vòng sáng là những vai trò bạn đang đóng.</p>') + sc + hint + '<p class="note">Mình đọc chữ bạn viết bằng cách khớp từ khoá, nên có thể chưa đúng hết. Ví dụ là xu hướng chung của số ' + T.duongDoi + ', không phải điều chắc chắn với bạn.</p>';
   }
 
   window.HMK = { secDoiBan: secDoiBan, secThanSo: secThanSo, secTuVi: secTuVi, secHoangDao: secHoangDao, secNangLuong: secNangLuong, secNamNay: secNamNay, secKeHoach: secKeHoach };
