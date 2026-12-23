@@ -19,8 +19,14 @@
     }).join('') + '</div>';
   }
   /* mỗi mảng một tab: chỉ hiện một nội dung một lúc */
+  /* khối "Đi sâu": đoạn văn dài, tách thành 2 đoạn cho dễ đọc, câu đầu đậm */
+  function deep(t) {
+    if (!t) return '';
+    var s = t.split(/(?<=[.!?])\s+/), half = Math.ceil(s.length / 2), a = s.slice(0, half).join(' '), b = s.slice(half).join(' ');
+    return '<div class="deep"><span class="deep-k">Đi sâu</span><p>' + K.rich(a) + '</p>' + (b ? '<p>' + K.rich(b) + '</p>' : '') + '</div>';
+  }
   function areaTabs(list, c) {
-    return K.tabs(list.map(function (x) { return { ic: x[0], t: x[1], html: K.points(x[2]) }; }), c);
+    return K.tabs(list.map(function (x) { return { ic: x[0], t: x[1], html: K.points(x[2]) + deep(x[3]) }; }), c);
   }
   function card(inner, cls) { return '<div class="card ' + (cls || '') + '" style="margin-top:16px">' + inner + '</div>'; }
   function lbl(t) { return '<span class="eyebrow">' + esc(t) + '</span>'; }
@@ -33,7 +39,8 @@
     h += '<div class="lp"><div class="lp-n">' + K.orbit(T.duongDoi) + '</div><div class="lp-t">' + lbl('Số Đường đời') + '<h4>' + esc(S.ten) + '</h4><p class="lp-s">' + K.rich(S.tomTat) + '</p></div></div>';
     h += card(K.points(S.chanDung) + (S.dongLuc ? '<div class="vs"><div class="want"><span>🎯 Điều bạn muốn nhất</span>' + K.rich(S.dongLuc) + '</div><div class="fear"><span>😨 Điều bạn sợ nhất</span>' + K.rich(S.noiSo) + '</div></div>' : '') + K.goodbad(S.manh, S.thach, 'Điểm mạnh của bạn', 'Điều cần để ý'), 'nobg');
     // đời sống
-    h += card('<h4 class="ct">Số ' + T.duongDoi + ' ngoài đời thật</h4>' + areaTabs([['work', 'Công việc', S.congViec], ['money', 'Tiền bạc', S.tienBac], ['love', 'Tình yêu', S.tinhYeu], ['home', 'Gia đình', S.giaDinh], ['pulse', 'Sức khỏe', S.sucKhoe]], '#6D35D9'));
+    var SAU = ((C.SAU || {}).SO || {})[T.duongDoi] || {};
+    h += card('<h4 class="ct">Số ' + T.duongDoi + ' ngoài đời thật</h4>' + areaTabs([['work', 'Công việc', S.congViec, SAU.congViec], ['money', 'Tiền bạc', S.tienBac, SAU.tienBac], ['love', 'Tình yêu', S.tinhYeu, SAU.tinhYeu], ['home', 'Gia đình', S.giaDinh, SAU.giaDinh], ['pulse', 'Sức khỏe', S.sucKhoe, SAU.sucKhoe]], '#6D35D9'));
     h += card('<h4 class="ct">Bạn thấy đúng mấy câu?</h4><p class="muted sm">Chạm vào câu nào giống bạn.</p>' + K.check(S.nhanRa), '') +
       card('<h4 class="ct">Việc nên làm trong 30 ngày tới</h4>' + K.check(S.nenLam, 'Tick khi đã làm') + '<h4 class="ct" style="margin-top:1rem">Nghề thường hợp</h4>' + K.chips(K.splitList(S.nghe), 'v') + (S.kiet ? K.callout('🔋', 'Dễ kiệt sức khi', '<p>' + K.rich(S.kiet) + '</p>') : ''));
     h += card('<h4 class="ct">Các mốc đổi giai đoạn lớn</h4>' + K.path([{ dot: m1, t: 'Khoảng ' + m1 + ' tuổi', sub: 'mốc thứ nhất', c: '#6D35D9', x: 'Việc, vai trò hoặc cách sống bạn từng chắc chắn bắt đầu xoay chuyển.' }, { dot: m1 + 9, t: 'Khoảng ' + (m1 + 9) + ' tuổi', sub: 'mốc thứ hai', c: '#D2358A', x: 'Chín năm sau, một chương mới mở ra. Thường là lúc nhìn lại và chọn lại.' }, { dot: m1 + 18, t: 'Khoảng ' + (m1 + 18) + ' tuổi', sub: 'mốc thứ ba', c: '#E53A9B', x: 'Chặng trưởng thành, nhiều người đổi cách sống và cách nhìn tiền bạc, gia đình.' }]) + '<p class="note">Công thức: 36 trừ số gốc ' + base + '. ' + esc(S.nguon || '') + '</p>' + more('Vì sao mỗi trang thần số học có thể ra một số khác nhau?', K.points((C.LUU_Y_CACH_TINH || []).join(' '))));
