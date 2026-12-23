@@ -25,6 +25,11 @@
     var s = t.split(/(?<=[.!?])\s+/), half = Math.ceil(s.length / 2), a = s.slice(0, half).join(' '), b = s.slice(half).join(' ');
     return '<div class="deep"><span class="deep-k">Đi sâu</span><p>' + K.rich(a) + '</p>' + (b ? '<p>' + K.rich(b) + '</p>' : '') + '</div>';
   }
+  /* các đoạn Gemini viết sẵn: hiện mở thay vì gập, bỏ câu nói về nguồn/tài liệu để chữ đọc liền mạch */
+  function deepList(arr) {
+    var out = arr.map(function (p) { return String(p).split(/(?<=[.!?])\s+/).filter(function (s) { return !/nguồn|tài liệu|trang web|các trang|sách của|theo .*(Decoz|Millman)/i.test(s); }).join(' '); }).filter(Boolean);
+    return '<div class="deep"><span class="deep-k">Đi sâu</span>' + out.map(function (p) { return '<p>' + K.rich(p) + '</p>'; }).join('') + '</div>';
+  }
   function areaTabs(list, c) {
     return K.tabs(list.map(function (x) { return { ic: x[0], t: x[1], html: K.points(x[2]) + deep(x[3]) }; }), c);
   }
@@ -98,6 +103,7 @@
     b += '<div class="na-hero" style="--c:' + c + '"><span class="lbl">Bản mệnh nạp âm</span><h4>' + esc(N.ten) + '</h4><p>' + esc(N.nghia) + '</p><span class="tag2 big">Hành ' + esc(N.hanh) + '</span><div class="na-art">' + K.elemArt(N.hanh, 150) + '</div></div>';
     b += K.lead(C.NAP_AM_DOI[N.ten]);
     if (ct && ct.anDu && String(C.NAP_AM_DOI[N.ten] || '').indexOf(ct.anDu) < 0) b += K.callout('🖼️', 'Hình ảnh của bạn', '<p>' + K.rich(ct.anDu) + '</p>');
+    b += deep(((C.SAU || {}).NAP_AM || {})[N.ten]);
     if (ct && ct.tinhCach) b += '<h5 class="sub">Tính cách và điểm yếu</h5>' + K.points(ct.tinhCach);
     if (ct && (ct.nghe || ct.tien)) b += tl([['💼 Nghề và công việc', ct.nghe || ''], ['💰 Tiền bạc', ct.tien || '']].filter(function (r) { return r[1]; }), 'rows');
     if (hm) b += '<h5 class="sub">Màu, số, hướng hợp bạn</h5><div class="mshh"><div><span>🎨 Màu hợp</span>' + K.chips(K.splitList(hm.mau), 'v') + '</div><div><span>🌱 Màu tương sinh</span>' + K.chips(K.splitList(hm.sinh), 'g') + '</div><div><span>🚫 Nên tiết chế</span>' + K.chips(K.splitList(hm.tiet), 'r') + '</div><div><span>🔢 Số</span>' + K.chips(K.splitList(hm.so), 'o') + '</div><div><span>🧭 Hướng</span>' + K.chips(K.splitList(hm.huong), 'b') + '</div></div>';
@@ -113,17 +119,17 @@
     h += card('<div class="hh-h" style="color:' + (HC[N.hanh] || '#6D35D9') + '">' + K.elemArt(N.hanh, 84) + '<h4 class="ct">Hành ' + esc(N.hanh) + ' trong đời thường</h4></div>' + K.elements(N.hanh, R.nangLuong.hanhSinh, R.nangLuong.hanhKhac) + K.lead(HG.tinh) + K.points(HG.doi) + K.callout('💡', 'Lời khuyên cho hành ' + N.hanh, '<p>' + K.rich(HG.khuyen) + '</p>') + '<h5 class="sub">Nghề thường hợp</h5>' + K.chips(K.splitList(HG.nghe), 'v'));
     // con giáp
     h += card('<div class="cg-h"><span class="cg-ic">' + K.ico('wheel', 30) + '</span><div>' + lbl('Tuổi ' + R.canChi.nam.ten) + '<h4 class="ct big">Con ' + esc(R.conGiap.ten) + '</h4></div></div>' + K.lead(CG.tinh) + tl([['💼 Công việc', CG.viec], ['💰 Tiền bạc', CG.tien], ['❤️ Tình yêu', CG.tinhYeu], ['✦ Lời khuyên', CG.khuyen]], 'rows') +
-      (CG.chiTiet ? more('Đọc kỹ hơn tuổi ' + R.conGiap.chi + ' (công sở, tiền, tình duyên, hợp xung)', CG.chiTiet.map(function (x) { return K.points(x); }).join('') + '<p class="note">Nguồn: Tam mệnh thông hội, Uyên hải tử bình và các trang tử vi tiếng Việt.</p>') : '') +
+      (CG.chiTiet ? deepList(CG.chiTiet) : '') +
       '<h5 class="sub">Hợp và xung</h5><div class="hx"><div><span>🤝 Hợp làm việc, kết bạn</span>' + K.chips(q.tamHop.concat([q.lucHop]), 'g') + '<small>tam hợp và lục hợp</small></div><div><span>⚡ Cần để ý khi hợp tác lớn</span>' + K.chips([q.lucXung, q.lucHai], 'r') + '<small>xung và hại</small></div></div><p class="note">Hợp hay xung tuổi chỉ là một gợi ý. Người hợp tuổi nhưng không hợp tính vẫn khó; người xung tuổi nhưng biết nhường vẫn tốt.</p>' +
       (C.LUU_Y_CON_GIAP ? more('Tra con giáp sai, tuổi kiêng kỵ: chỗ nào là cổ thư, chỗ nào là dân gian?', K.points(C.LUU_Y_CON_GIAP.concat(C.GIAI_OAN_CON_GIAP || []).join(' '))) : ''));
     // tứ trụ
     var P = [['Năm', tt.nam], ['Tháng', tt.thang], ['Ngày', tt.ngay], ['Giờ', tt.gio]];
     h += card('<h4 class="ct">Tứ trụ (theo tiết khí)</h4><div class="pillars">' + P.map(function (p) { var x = p[1]; return '<div class="pillar" style="--c:' + (x ? HC[x.hanhCan] || '#6D35D9' : '#BBBBBB') + '"><small>' + p[0] + '</small><div class="cc">' + (x ? esc(x.ten) : 'Chưa rõ') + '</div>' + (x ? '<span class="el"><i style="background:' + (HC[x.hanhCan] || '#999999') + '"></i>' + esc(x.hanhCan) + '<i style="background:' + (HC[x.hanhChi] || '#999999') + '"></i>' + esc(x.hanhChi) + '</span>' : '') + '</div>'; }).join('') + '</div>' +
-      K.callout('🌗', 'Nhật chủ ' + nc.ten, K.points(nc.y, true) + (nct ? '<p class="co-m">' + K.rich(nct.hinh) + '</p>' : '')) + (nct ? K.tabs([{ ic: 'work', t: 'Công sở', html: K.points(nct.viec) }, { ic: 'money', t: 'Tiền bạc', html: K.points(nct.tien) }, { ic: 'love', t: 'Hôn nhân', html: K.points(nct.honnhan) }, { ic: 'alert', t: 'Mặt yếu', html: K.points(nct.yeu) + K.goodbad([nct.lam], [], 'Nên làm', '')}, { ic: 'sun', t: 'Mùa sinh', html: K.points(nct.mua) }], HC[tt.ngay.hanhCan] || '#6D35D9') : '') + (C.THAP_THAN ? more('10 thập thần: vai trò trong đời sống', '<div class="dirs">' + C.THAP_THAN.map(function (r) { return '<div class="dir ' + r[1] + '"><b>' + esc(r[0]) + '</b><span>' + esc(r[2]) + '</span></div>'; }).join('') + '</div>') : '') + (C.TU_TRU_LUU_Y ? more('Cách lập Tứ trụ và các chỗ nguồn khác nhau', K.points(C.TU_TRU_LUU_Y.join(' '))) : '') + '<p class="note">Tứ trụ đổi năm ở tiết Lập Xuân (đầu tháng 2), khác con giáp tính theo Tết âm lịch. Sinh giữa hai mốc này thì hai kết quả có thể khác nhau, đó là bình thường.</p>');
+      K.callout('🌗', 'Nhật chủ ' + nc.ten, K.points(nc.y, true) + (nct ? '<p class="co-m">' + K.rich(nct.hinh) + '</p>' : '')) + (nct ? K.tabs([{ ic: 'work', t: 'Công sở', html: K.points(nct.viec) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).viec) }, { ic: 'money', t: 'Tiền bạc', html: K.points(nct.tien) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).tien) }, { ic: 'love', t: 'Hôn nhân', html: K.points(nct.honnhan) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).honnhan) }, { ic: 'alert', t: 'Mặt yếu', html: K.points(nct.yeu) + deep((((C.SAU || {}).NHAT_CHU || {})[tt.ngay.can] || {}).yeu) + K.goodbad([nct.lam], [], 'Nên làm', '')}, { ic: 'sun', t: 'Mùa sinh', html: K.points(nct.mua) }], HC[tt.ngay.hanhCan] || '#6D35D9') : '') + (C.THAP_THAN ? more('10 thập thần: vai trò trong đời sống', '<div class="dirs">' + C.THAP_THAN.map(function (r) { return '<div class="dir ' + r[1] + '"><b>' + esc(r[0]) + '</b><span>' + esc(r[2]) + '</span></div>'; }).join('') + '</div>') : '') + (C.TU_TRU_LUU_Y ? more('Cách lập Tứ trụ và các điểm cần lưu ý', K.points(C.TU_TRU_LUU_Y.join(' '))) : '') + '<p class="note">Tứ trụ đổi năm ở tiết Lập Xuân (đầu tháng 2), khác con giáp tính theo Tết âm lịch. Sinh giữa hai mốc này thì hai kết quả có thể khác nhau, đó là bình thường.</p>');
     // cung phi
     h += R.cungPhi.map(function (c) {
       var d = C.CUNG_PHI[c.ten];
-      return card(lbl('Cung phi bát trạch' + (R.cungPhi.length > 1 ? ' (' + (c.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '')) + '<h4 class="ct big">Cung ' + esc(c.ten) + ' · ' + esc(c.nhom) + '</h4>' + K.lead(d.y) +
+      return card(lbl('Cung phi bát trạch' + (R.cungPhi.length > 1 ? ' (' + (c.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '')) + '<h4 class="ct big">Cung ' + esc(c.ten) + ' · ' + esc(c.nhom) + '</h4>' + K.lead(d.y) + deep(((C.SAU || {}).CUNG_PHI || {})[c.ten]) +
         K.figure('La bàn 8 hướng của cung ' + c.ten, K.compass(c.tot, c.xau, c.ten), 'Xanh là hướng tốt để kê giường, bàn làm việc, cửa chính. Đỏ là hướng nên tránh.') +
         K.goodbad([d.nha], [d.tranh], 'Nên sắp xếp', 'Nên tránh') + (d.vd ? K.callout('🏠', 'Áp vào nhà bạn', K.points(d.vd)) + K.chips(['Bàn làm việc nhìn về: ' + d.banLamViec], 'g') + K.chips(['Khu phụ, kho, vệ sinh: ' + d.khuPhu], 'o') : '') + '<p class="note">' + esc(C.CUNG_PHI_LUU_Y) + '</p>');
     }).join('');
