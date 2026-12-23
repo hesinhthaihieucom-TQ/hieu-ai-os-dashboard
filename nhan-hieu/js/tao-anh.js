@@ -300,7 +300,9 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
   // mẫu — người dùng tự kéo từng khối trên ảnh xem trước (chị Quỳnh 22/12). Đơn vị dx/dy là đơn vị canvas
   // 1080 rộng nên nhân scale cho mọi kích thước vẽ. rects trả về để bắt đúng khối đang chạm.
   const P = pos || {};
-  const off = k => ({ x: ((P[k] && P[k].dx) || 0) * scale, y: ((P[k] && P[k].dy) || 0) * scale });
+  // Chị Quỳnh 23/12: chữ chỉ dời LÊN/XUỐNG, luôn giữ đúng chỗ ngang của mẫu (không kéo ngang) — nên x luôn 0,
+  // kể cả bản nháp cũ đã lưu dx.
+  const off = k => ({ x: 0, y: ((P[k] && P[k].dy) || 0) * scale });
   const rects = {};
   const setRect = (k, x, y, w, h) => { rects[k] = { x, y, w, h }; };
 
@@ -700,11 +702,9 @@ function render(container, ctx){
     ${lbl('Cỡ chữ')}
     <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:15px;color:var(--ink-soft);">A</span><input type="range" id="ta-fontscale" min="0.7" max="1.6" step="0.05" value="${state.fontScale}" style="flex:1;"><span style="font-size:24px;font-weight:700;color:var(--ink-soft);line-height:1;">A</span><span id="ta-fontscale-pct" style="font-size:14px;color:var(--ink-soft);min-width:46px;text-align:right;">${Math.round(state.fontScale*100)}%</span></div>
     ${lbl('Vị trí chữ')}
-    ${hint('Bấm mũi tên để dời cả khối chữ, hoặc chạm giữ đúng dòng chữ trên ảnh rồi kéo.')}
+    ${hint('Bấm mũi tên để dời cả khối chữ lên hoặc xuống, hoặc chạm giữ đúng dòng chữ trên ảnh rồi kéo lên xuống.')}
     <div class="ta-nudge">
       <button type="button" class="btn-ghost btn" data-nudge="0,-40" aria-label="Lên">↑</button>
-      <button type="button" class="btn-ghost btn" data-nudge="-40,0" aria-label="Trái">←</button>
-      <button type="button" class="btn-ghost btn" data-nudge="40,0" aria-label="Phải">→</button>
       <button type="button" class="btn-ghost btn" data-nudge="0,40" aria-label="Xuống">↓</button>
     </div>
     <span style="display:inline-block;margin-top:8px;color:var(--accent);cursor:pointer;font-weight:600;font-size:14px;" data-action="reset-text-pos">Đặt lại vị trí các chữ</span>
@@ -817,7 +817,7 @@ function render(container, ctx){
       const k = unit(), H = sizeObj().h;
       if(state.activeKey){
         const cur = state.pos[state.activeKey] || { dx:0, dy:0 };
-        state.pos[state.activeKey] = { dx: clamp(cur.dx + dx*k, -CANVAS_W, CANVAS_W), dy: clamp(cur.dy + dy*k, -H, H) };
+        state.pos[state.activeKey] = { dx: 0, dy: clamp(cur.dy + dy*k, -H, H) };
       } else if(state.bgImage){
         const c = imageCropInfo(state.bgImage, CANVAS_W, H, state.imgZoom);
         // Kéo ảnh sang phải dx => vùng crop lùi sang trái: sx giảm dx*k*(sw/W).
@@ -887,7 +887,7 @@ function render(container, ctx){
     // Mũi tên dời cả khối chữ (tiêu đề + phụ đề + nội dung); chữ ký giữ chỗ riêng vì nhiều mẫu đặt ở góc.
     container.querySelectorAll('[data-nudge]').forEach(el=>{ el.onclick = () => {
       const [dx,dy] = el.getAttribute('data-nudge').split(',').map(Number);
-      ['title','subtitle','body'].forEach(k=>{ const o = state.pos[k] || { dx:0, dy:0 }; state.pos[k] = { dx:(o.dx||0)+dx, dy:(o.dy||0)+dy }; });
+      ['title','subtitle','body'].forEach(k=>{ const o = state.pos[k] || { dx:0, dy:0 }; state.pos[k] = { dx:0, dy:(o.dy||0)+dy }; });
       paintAll(); persistDraft();
     }; });
     const resetShade = container.querySelector('[data-action="reset-shade"]');
