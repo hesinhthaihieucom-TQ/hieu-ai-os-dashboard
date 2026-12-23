@@ -100,7 +100,7 @@
     return b;
   }
   function secTuVi(R) {
-    var N = R.napAm, CG = C.CON_GIAP[R.conGiap.chi], HG = C.NGU_HANH[N.hanh], q = R.conGiap.quanHe, tt = R.tuTru, nc = C.NHAT_CHU[tt.ngay.can];
+    var N = R.napAm, CG = C.CON_GIAP[R.conGiap.chi], HG = C.NGU_HANH[N.hanh], q = R.conGiap.quanHe, tt = R.tuTru, nc = C.NHAT_CHU[tt.ngay.can], nct = (C.NHAT_CHU_CT || {})[tt.ngay.can];
     var h = K.head('☯', 'Tử vi – Can Chi', 'Từ ngày sinh âm lịch: bản mệnh, con giáp và nhịp của từng năm.', '#D2358A');
     h += card(napAm(N, R), 'nobg');
     h += card('<div class="hh-h" style="color:' + (HC[N.hanh] || '#6D35D9') + '">' + K.elemArt(N.hanh, 84) + '<h4 class="ct">Hành ' + esc(N.hanh) + ' trong đời thường</h4></div>' + K.elements(N.hanh, R.nangLuong.hanhSinh, R.nangLuong.hanhKhac) + K.lead(HG.tinh) + K.points(HG.doi) + K.callout('💡', 'Lời khuyên cho hành ' + N.hanh, '<p>' + K.rich(HG.khuyen) + '</p>') + '<h5 class="sub">Nghề thường hợp</h5>' + K.chips(K.splitList(HG.nghe), 'v'));
@@ -112,7 +112,7 @@
     // tứ trụ
     var P = [['Năm', tt.nam], ['Tháng', tt.thang], ['Ngày', tt.ngay], ['Giờ', tt.gio]];
     h += card('<h4 class="ct">Tứ trụ (theo tiết khí)</h4><div class="pillars">' + P.map(function (p) { var x = p[1]; return '<div class="pillar" style="--c:' + (x ? HC[x.hanhCan] || '#6D35D9' : '#bbb') + '"><small>' + p[0] + '</small><div class="cc">' + (x ? esc(x.ten) : 'Chưa rõ') + '</div>' + (x ? '<span class="el"><i style="background:' + (HC[x.hanhCan] || '#999') + '"></i>' + esc(x.hanhCan) + '<i style="background:' + (HC[x.hanhChi] || '#999') + '"></i>' + esc(x.hanhChi) + '</span>' : '') + '</div>'; }).join('') + '</div>' +
-      K.callout('🌗', 'Nhật chủ ' + nc.ten, K.points(nc.y)) + '<p class="note">Tứ trụ đổi năm ở tiết Lập Xuân (đầu tháng 2), khác con giáp tính theo Tết âm lịch. Sinh giữa hai mốc này thì hai kết quả có thể khác nhau, đó là bình thường.</p>');
+      K.callout('🌗', 'Nhật chủ ' + nc.ten, K.points(nc.y, true) + (nct ? '<p class="co-m">' + K.rich(nct.hinh) + '</p>' : '')) + (nct ? K.tabs([{ ic: 'work', t: 'Công sở', html: K.points(nct.viec) }, { ic: 'money', t: 'Tiền bạc', html: K.points(nct.tien) }, { ic: 'love', t: 'Hôn nhân', html: K.points(nct.honnhan) }, { ic: 'alert', t: 'Mặt yếu', html: K.points(nct.yeu) + K.goodbad([nct.lam], [], 'Nên làm', '')}, { ic: 'sun', t: 'Mùa sinh', html: K.points(nct.mua) }], HC[tt.ngay.hanhCan] || '#6D35D9') : '') + (C.THAP_THAN ? more('10 thập thần: vai trò trong đời sống', '<div class="dirs">' + C.THAP_THAN.map(function (r) { return '<div class="dir ' + r[1] + '"><b>' + esc(r[0]) + '</b><span>' + esc(r[2]) + '</span></div>'; }).join('') + '</div>') : '') + (C.TU_TRU_LUU_Y ? more('Cách lập Tứ trụ và các chỗ nguồn khác nhau', K.points(C.TU_TRU_LUU_Y.join(' '))) : '') + '<p class="note">Tứ trụ đổi năm ở tiết Lập Xuân (đầu tháng 2), khác con giáp tính theo Tết âm lịch. Sinh giữa hai mốc này thì hai kết quả có thể khác nhau, đó là bình thường.</p>');
     // cung phi
     h += R.cungPhi.map(function (c) {
       var d = C.CUNG_PHI[c.ten];
