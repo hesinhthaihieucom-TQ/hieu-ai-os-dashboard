@@ -217,26 +217,44 @@ body{ font-size:16px; line-height:1.65; }
 .nv-prize div{ background:#fff; border:1.5px solid #FED7AA; border-radius:14px; padding:12px 14px; }
 .nv-prize b{ display:block; font-size:17px; color:#EA580C; margin-bottom:2px; }
 .nv-prize span{ font-size:15.5px; line-height:1.5; color:#374151; }
+
+.nv-hero{ background:radial-gradient(120% 70% at 50% 0%,#FFE7CC 0%,#FFF7ED 60%); border-radius:0 0 28px 28px; padding-bottom:22px; }
+.nv-pains{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:12px auto 4px; width:calc(100% - 28px); }
+.nv-pains span{ background:#111827; color:#fff; font-weight:800; font-size:14.5px; padding:7px 12px; border-radius:10px; text-decoration:line-through; text-decoration-color:#FB923C; text-decoration-thickness:2.5px; transform:rotate(-1.5deg); }
+.nv-pains span:nth-child(2){ transform:rotate(1.5deg); }
+.moi .nv-hero h1, .nv-hero h1{ margin:10px 0 0; line-height:.95; text-align:center; font-size:inherit; }
+.nv-h1a{ display:block; margin-top:6px; font-size:clamp(34px,10vw,52px); font-weight:900; color:#111827; letter-spacing:.04em; text-transform:uppercase; }
+.nv-h1b{ display:block; font-size:clamp(58px,19vw,92px); font-weight:900; text-transform:uppercase; line-height:1.18; padding-top:6px; background:linear-gradient(180deg,#FDBA74 0%,#EA580C 55%,#C2410C 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-stroke:2px #111827; paint-order:stroke fill; filter:drop-shadow(4px 5px 0 #111827); animation:nvPop 2.6s ease-in-out infinite; }
+.nv-h1s{ display:block; margin-top:14px; font-size:clamp(17px,4.8vw,22px); font-weight:800; color:#9A3412; line-height:1.35; }
+.nv-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px auto 4px; width:calc(100% - 28px); max-width:520px; }
+.nv-stats div{ background:#fff; border:2px solid #111827; border-radius:14px; padding:10px 4px; box-shadow:3px 3px 0 #EA580C; text-align:center; }
+.nv-stats b{ display:block; font-size:34px; font-weight:900; color:#EA580C; line-height:1; }
+.nv-stats span{ display:block; font-size:13.5px; font-weight:700; color:#374151; margin-top:4px; }
+.nv-hero-img{ display:block; width:calc(100% - 28px); max-width:520px; margin:20px auto 0; border-radius:16px; border:3px solid #111827; box-shadow:6px 6px 0 #EA580C; transform:rotate(-1.2deg); height:auto; }
+@keyframes nvPop{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.035); } }
+@media (prefers-reduced-motion:reduce){ .nv-h1b{ animation:none; } }
 </style>
 <link rel="stylesheet" href="../kieu-moi.css?v=6">
 </head>
 <body class="moi">
 
 <header class="lp-header">
-  <div class="lp-brand"><span>HIỂU<br>Để Xây Kênh</span></div>
+  <div class="lp-brand"><span>HIỂU Để<br><b style="color:#EA580C;">Xây Kênh</b></span></div>
   <a href="#dang-ky">Giữ chỗ →</a>
 </header>
 <main>
 
-<section class="lp-hero wrap">
-  <div class="eyebrow">📅 30 ngày đồng hành · Khai giảng thứ Bảy 2/1</div>
-  <div class="lp-hero-pain"><span>Đăng được vài hôm rồi bỏ,</span><span>không ai nhắc, không ai thấy.</span></div>
-  <h1>Kênh Nổ View: <span class="gold">30 ngày đồng hành xây kênh cùng Tú Quỳnh</span></h1>
+<section class="lp-hero wrap nv-hero">
+  <div class="eyebrow">📅 Khai giảng thứ Bảy 2/1 · Nhận đăng ký đến hết 31/12</div>
+  <div class="nv-pains"><span>Đăng vài hôm rồi bỏ</span><span>Không ai nhắc</span><span>Không ai thấy</span></div>
+  <h1><span class="nv-h1a">Kênh</span><span class="nv-h1b">Nổ View</span><small class="nv-h1s">30 ngày đồng hành xây kênh cùng Tú Quỳnh</small></h1>
+  <div class="nv-stats"><div><b>30</b><span>ngày liên tục</span></div><div><b>10</b><span>người một tổ</span></div><div><b>4</b><span>buổi Zoom</span></div></div>
   <p class="sub">Mỗi ngày một việc nhỏ. Có tổ, có người nhắc, mỗi tuần có vinh danh.</p>
   <div class="lp-cta-wrap">
     <a class="lp-cta lp-cta-pulse" href="#dang-ky">Giữ chỗ Kênh Nổ View →</a>
-    <div class="lp-cta-note">Nhận đăng ký đến hết 31/12 · Chưa chắc? <a href="../">Xem buổi Zoom miễn phí</a></div>
+    <div class="lp-cta-note">Chưa chắc? <a href="../">Xem buổi Zoom miễn phí</a></div>
   </div>
+  <img class="nv-hero-img" src="../img/og-kenh-no-view-v1.jpg" alt="Kênh Nổ View: 30 ngày đồng hành xây kênh Facebook cùng Tú Quỳnh" width="1200" height="630">
 </section>
 
 <div class="wrap">
