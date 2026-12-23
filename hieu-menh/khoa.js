@@ -3,7 +3,7 @@
 (function () {
   var PRICE = 199000, OWNER_HASH = '46f89cf5d2e03efb4031a71c45abf557a730629a38809f729b9c20666638fd60';
   var BANK = { code: 'vietinbank', account: '199339288888', name: 'LE TU QUYNH' }, ZALO = '0866849193';
-  var FREE = { 'sec-than-so': 3, 'sec-la-so': 3, 'sec-ban-do-sao': 3, 'sec-tu-vi': 3, 'sec-hoang-dao': 3, 'sec-nang-luong': 3, 'sec-nam-nay': 3, 'sec-ke-hoach': 1 }; // số khối đọc thử ở khu đầu của từng phần
+  var FREE = { 'sec-than-so': 3, 'sec-la-so': 3, 'sec-ban-do-sao': 3, 'sec-ban-do-so': 3, 'sec-tu-vi': 3, 'sec-hoang-dao': 3, 'sec-nang-luong': 3, 'sec-nam-nay': 3, 'sec-ke-hoach': 1 }; // số khối đọc thử ở khu đầu của từng phần
   var S = { hash: '', paid: false, owner: false, ref: '', timer: null };
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

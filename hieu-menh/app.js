@@ -118,6 +118,7 @@
     $('sec-than-so').innerHTML = window.HMK.secThanSo(R);
     $('sec-la-so').innerHTML = window.HMK.secLaSo(R, v);
     $('sec-ban-do-sao').innerHTML = window.HMK.secBanDoSao(R, v);
+    $('sec-ban-do-so').innerHTML = window.HMK.secBanDoSo(R, v);
     $('sec-tu-vi').innerHTML = window.HMK.secTuVi(R);
     $('sec-hoang-dao').innerHTML = window.HMK.secHoangDao(R);
     $('sec-nang-luong').innerHTML = window.HMK.secNangLuong(R);
@@ -136,6 +137,7 @@
     'sec-than-so': [['Tổng quan', /^$/], ['Đời thường', /ngoài đời thật|thấy đúng mấy câu|Việc nên làm trong 30 ngày/i], ['6 con số', /6 CON SỐ|Sáu con số|đánh nhau|Biểu đồ ngày sinh|cần bồi đắp/i], ['Năm và tháng', /NĂM CÁ NHÂN/i], ['Đỉnh cao', /mốc đổi giai đoạn|giai đoạn đỉnh cao/i]],
     'sec-la-so': [['Tổng quan', /^$/], ['Mệnh', /^\s*Cung Mệnh/],['Quan Lộc', /^\s*Cung Quan Lộc/],['Tài Bạch', /^\s*Cung Tài Bạch/],['Phu Thê', /^\s*Cung Phu Thê/],['Phụ Mẫu', /^\s*Cung Phụ Mẫu/],['Huynh Đệ', /^\s*Cung Huynh Đệ/],['Tử Tức', /^\s*Cung Tử Tức/],['Tật Ách', /^\s*Cung Tật Ách/],['Điền Trạch', /^\s*Cung Điền Trạch/],['Nô Bộc', /^\s*Cung Nô Bộc/],['Phúc Đức', /^\s*Cung Phúc Đức/],['Thiên Di', /^\s*Cung Thiên Di/], ['Năm nay', /^\s*Luận năm/]],
     'sec-ban-do-sao': [['Tổng quan', /^$/], ['Mặt Trời', /^\s*Mặt Trời ở/], ['Mặt Trăng', /^\s*Mặt Trăng ở/], ['Cung Mọc', /^\s*Cung Mọc/], ['Kim, Hỏa, Thủy', /^\s*Sao Kim, Sao Hỏa/], ['Mộc, Thổ', /^\s*Sao Mộc và/], ['Thế hệ', /^\s*Ba hành tinh xa/], ['12 nhà', /^\s*12 nhà/], ['Góc chiếu', /^\s*Góc chiếu/]],
+    'sec-ban-do-so': [['Tổng quan', /^$/], ['Ngày sinh và tên', /^\s*Biểu đồ ngày sinh/], ['Mũi tên', /^\s*Mũi tên của bạn/], ['Chu kỳ 9 năm', /^\s*Chu kỳ 9 năm/], ['Hợp số', /^\s*Bạn hợp với con số/]],
     'sec-tu-vi': [['Bản mệnh', /BẢN MỆNH NẠP ÂM|trong đời thường/i], ['Con giáp', /^\s*TUỔI /i], ['Tứ trụ', /Tứ trụ/i], ['Nhà cửa, cung phi', /CUNG PHI|hướng nghĩa|không gian trong nhà|khác nhóm/i]]
   };
   function classify(kids, rules) {
@@ -173,7 +175,7 @@
     if (r) { paint('sec-' + r.k, r.s, true); $('pg-title').textContent = (document.querySelector('#r-tabs a[href="#sec-' + r.k + '"]') || {}).textContent || ''; }
     window.scrollTo({ top: Math.max(0, kr.getBoundingClientRect().top + window.scrollY - 70), behavior: 'instant' in window ? 'instant' : 'auto' });
   }
-  var HUB = [['doi-ban', 'compass', 'Đời bạn', 'Nghề và gia đình bạn viết, đọc theo đúng vai trò'], ['than-so', 'spark', 'Thần số học', '6 con số, 4 đỉnh cao, năm và tháng cá nhân'], ['la-so', 'yin', 'Lá số Tử Vi', 'Lập lá số 12 cung: Mệnh, Phu Thê, Tử Tức, Tài Bạch, điểm từng cung'], ['ban-do-sao', 'compass', 'Bản đồ sao', 'Mặt Trời, Mặt Trăng, Cung Mọc, 10 hành tinh, 12 nhà và góc chiếu'], ['tu-vi', 'yin', 'Tử vi – Can Chi', 'Bản mệnh, con giáp, Tứ trụ, cung phi bát trạch'], ['hoang-dao', 'moon', 'Cung hoàng đạo', 'Công sở, tiền bạc, tình yêu, nuôi con'], ['nang-luong', 'gem', 'Hợp mệnh', 'Màu, số, đá, hướng hợp với bạn'], ['nam-nay', 'calendar', 'Năm nay', 'Thái Tuế, sao hạn và năm tới'], ['ke-hoach', 'check', 'Kế hoạch 30 ngày', 'Việc làm từng tuần, tick được']];
+  var HUB = [['doi-ban', 'compass', 'Đời bạn', 'Nghề và gia đình bạn viết, đọc theo đúng vai trò'], ['than-so', 'spark', 'Thần số học', '6 con số, 4 đỉnh cao, năm và tháng cá nhân'], ['la-so', 'yin', 'Lá số Tử Vi', 'Lập lá số 12 cung: Mệnh, Phu Thê, Tử Tức, Tài Bạch, điểm từng cung'], ['ban-do-sao', 'compass', 'Bản đồ sao', 'Mặt Trời, Mặt Trăng, Cung Mọc, 10 hành tinh, 12 nhà và góc chiếu'], ['ban-do-so', 'hash', 'Bản đồ thần số học', 'Bản đồ con số, biểu đồ tên và ngày sinh, mũi tên, chu kỳ 9 năm, độ hợp số'], ['tu-vi', 'yin', 'Tử vi – Can Chi', 'Bản mệnh, con giáp, Tứ trụ, cung phi bát trạch'], ['hoang-dao', 'moon', 'Cung hoàng đạo', 'Công sở, tiền bạc, tình yêu, nuôi con'], ['nang-luong', 'gem', 'Hợp mệnh', 'Màu, số, đá, hướng hợp với bạn'], ['nam-nay', 'calendar', 'Năm nay', 'Thái Tuế, sao hạn và năm tới'], ['ke-hoach', 'check', 'Kế hoạch 30 ngày', 'Việc làm từng tuần, tick được']];
   function buildHub() {
     var h = $('hub'); if (!h) return;
     var tiles = HUB.filter(function (t) { return $('sec-' + t[0]) && $('sec-' + t[0]).innerHTML.trim(); });

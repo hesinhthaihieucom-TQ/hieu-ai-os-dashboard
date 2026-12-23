@@ -713,6 +713,16 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 .sao-pb{border-top:1px solid rgba(109,53,217,.15);padding:14px 0 4px}.sao-pb:first-of-type{border-top:0}.sao-pb-h{display:flex;gap:12px;align-items:center}.sao-pb-h i{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:700 13px 'Lexend',sans-serif;font-style:normal;color:#FFD3A8;background:linear-gradient(160deg,#2A1650,#6D35D9)}.sao-pb-h b{display:block;color:var(--ink);font-size:16.5px}.sao-pb-h small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}.sao-pb p{margin:.5rem 0 0}
 .sao-t{width:100%;border-collapse:collapse;font-size:15px;margin-top:.5rem}.sao-t td{padding:6px 4px;border-bottom:1px solid rgba(109,53,217,.12)}.sao-t em{font-style:normal;font-size:12.5px;color:var(--primary2);margin-left:4px}
 .sao-as{border-top:1px solid rgba(109,53,217,.15);padding:12px 0}.sao-as:first-of-type{border-top:0}.sao-as-h{display:flex;justify-content:space-between;gap:8px;align-items:center}.sao-as-h b{color:var(--ink);font-size:15.5px}.sao-as p{margin:.4rem 0 0}
+
+.bd-rw{max-width:400px;margin:.4rem auto 0}.bd-r{width:100%;height:auto;display:block}.bd-n{font:500 22px 'Lexend',sans-serif;fill:#FFD3A8}.bd-l{font:600 11.5px 'Lexend',sans-serif;fill:#FFE9D2;letter-spacing:.04em}.bd-c{font:500 40px 'Lexend',sans-serif;fill:#2A1650}.bd-cl{font:700 9.5px 'Lexend',sans-serif;fill:#2A1650;letter-spacing:.12em}
+.bd-sub{font-style:normal;font-weight:500;font-size:13px;color:var(--muted);margin-left:4px}
+.bd-gs{display:grid;gap:14px;margin:.6rem 0 1rem}.bd-g{border:1px solid rgba(109,53,217,.2);border-radius:14px;padding:10px 12px;background:linear-gradient(160deg,#fff,#F6EEFF)}.bd-gt{font-weight:700;color:var(--primary);margin-bottom:6px;font-size:15px}.bd-g>small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+.bd-gg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:270px}.bd-gg>div{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:#F1E9FF;color:#9B8CC0}.bd-gg>div.on{background:linear-gradient(160deg,#6D35D9,#D2358A);color:#fff}.bd-gg>div.hi{background:linear-gradient(160deg,#D2358A,#FFB38A)}.bd-gg b{font:500 17px 'Lexend',sans-serif;letter-spacing:.03em;line-height:1}.bd-gg small{position:absolute;right:6px;bottom:3px;font-size:11px;opacity:.6}
+.bd-ringw{max-width:280px;margin:.5rem auto}.bd-ring{width:100%;height:auto;display:block;background:radial-gradient(circle,#3A1D6E,#1A0F2E);border-radius:50%}.bd-rn{font:600 13px 'Lexend',sans-serif}.bd-rc{font:400 30px 'Lexend',sans-serif;fill:#FFD3A8}.bd-rl{font:600 12px 'Lexend',sans-serif;fill:#FFE9D2}
+.bd-cys{display:grid;gap:6px;margin-top:.8rem}.bd-cy{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;border:1px solid rgba(109,53,217,.15)}.bd-cy.now{background:linear-gradient(160deg,#F3E7FF,#FFE9F3);border-color:var(--primary)}.bd-cy i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 14px 'Lexend',sans-serif;font-style:normal;color:#FFD3A8;background:linear-gradient(160deg,#2A1650,#6D35D9)}.bd-cy b{display:block;font-size:15.5px;color:var(--ink)}.bd-cy small{color:var(--muted);font-size:14px}
+.bd-prs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:.6rem 0}.bd-pr{border-radius:14px;padding:10px 6px;text-align:center;border:1px solid rgba(109,53,217,.2);background:#fff}.bd-pr b{display:block;font:500 24px 'Lexend',sans-serif;color:var(--ink)}.bd-pr span{font-size:13.5px;color:var(--muted)}.bd-pr.h{background:linear-gradient(160deg,#6D35D9,#D2358A);border-color:transparent}.bd-pr.h b,.bd-pr.h span{color:#fff}.bd-pr.x{background:#FFF0E6;border-color:#FFB38A}.bd-pr.x b{color:#B5502A}
+.bd-ph{display:flex;gap:8px;margin-top:.5rem}.bd-ph input{flex:1;min-width:0;font-size:16px;padding:12px 14px;border:1px solid rgba(109,53,217,.3);border-radius:12px}.bd-ph button{flex:none;font-size:16px;font-weight:700;padding:0 20px;border:0;border-radius:12px;color:#fff;background:linear-gradient(135deg,#6D35D9,#D2358A)}
+.bd-out{margin-top:.8rem}.bd-res{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:#F6EEFF}.bd-res b{font:500 1.1rem 'Lexend',sans-serif;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -828,13 +838,14 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
     <div id="hub"></div>
     <div class="pg-bar"><button type="button" id="pg-back">← Các phần khác</button><b id="pg-title"></b></div>
     <div class="tabs" id="r-tabs">
-      <a href="#sec-than-so">Thần số học</a><a href="#sec-la-so">Lá số</a><a href="#sec-ban-do-sao">Bản đồ sao</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
+      <a href="#sec-than-so">Thần số học</a><a href="#sec-la-so">Lá số</a><a href="#sec-ban-do-sao">Bản đồ sao</a><a href="#sec-ban-do-so">Bản đồ số</a><a href="#sec-tu-vi">Tử vi – Can Chi</a>
       <a href="#sec-hoang-dao">Hoàng đạo</a><a href="#sec-nang-luong">Hợp mệnh</a><a href="#sec-nam-nay">Năm nay</a><a href="#sec-ke-hoach">30 ngày</a>
     </div>
     <div class="res-sec" id="sec-doi-ban"></div>
     <div class="res-sec" id="sec-than-so"></div>
     <div class="res-sec" id="sec-la-so"></div>
     <div class="res-sec" id="sec-ban-do-sao"></div>
+    <div class="res-sec" id="sec-ban-do-so"></div>
     <div class="res-sec" id="sec-tu-vi"></div>
     <div class="res-sec" id="sec-hoang-dao"></div>
     <div class="res-sec" id="sec-nang-luong"></div>
@@ -930,6 +941,8 @@ body{background:radial-gradient(70% 38% at 0% 0%,rgba(210,53,138,.10),transparen
 <script src="ket-qua-laso.js"></script>
 <script src="noi-dung-sao.js"></script>
 <script src="ket-qua-sao.js"></script>
+<script src="noi-dung-so-bando.js"></script>
+<script src="ket-qua-bando.js"></script>
 <script src="khoa.js"></script>
 <script src="app.js"></script>
 <script>window.HMV.deemojiDom(document.body)</script>
