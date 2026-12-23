@@ -120,10 +120,25 @@
     return h;
   }
 
+
+  function napAmMore(N) {
+    var ct = (C.NAP_AM_CT || {})[N.ten], hm = (C.HANH_MAU_SO || {})[N.hanh]; if (!ct && !hm) return '';
+    var body = '';
+    if (ct && ct.anDu) body += '<p><b>Hình ảnh:</b> ' + esc(ct.anDu) + '</p>';
+    if (ct && ct.tinhCach) body += '<p><b>Tính cách và điểm yếu:</b> ' + esc(ct.tinhCach) + '</p>';
+    if (ct && ct.nghe) body += '<p>' + esc(ct.nghe) + '</p>';
+    if (ct && ct.tien) body += '<p>' + esc(ct.tien) + '</p>';
+    if (hm) body += '<p><b>Màu hợp:</b> ' + esc(hm.mau) + '. <b>Màu tương sinh:</b> ' + esc(hm.sinh) + '. <b>Nên tiết chế:</b> ' + esc(hm.tiet) + '.</p><p><b>Số:</b> ' + esc(hm.so) + '. <b>Hướng:</b> ' + esc(hm.huong) + '.</p>';
+    var ex = (C.NAP_AM_NGOAI_LE || []).filter(function (e) { return e.ten === N.ten; })[0];
+    if (ex) body += '<p><b>Ngoại lệ hay:</b> ' + esc(N.ten) + ' gặp hành ' + esc(ex.hanhKhac) + ' khắc mình nhưng không xấu. ' + esc(ex.ly) + '.</p>';
+    if (C.LUU_Y_NAP_AM) body += '<h4 style="margin-top:1rem">Đọc nạp âm cho đúng</h4>' + ul(C.LUU_Y_NAP_AM);
+    return more('Đọc kỹ hơn nạp âm ' + N.ten + ', màu, số, hướng', body);
+  }
+
   function secTuVi(R) {
     var N = R.napAm, CG = C.CON_GIAP[R.conGiap.chi], HG = C.NGU_HANH[N.hanh], q = R.conGiap.quanHe, tt = R.tuTru;
     var h = '<h3>☯ Tử vi – Can Chi</h3><p class="muted">Từ ngày sinh âm lịch. Đây là "bối cảnh", bản mệnh và cách bạn hợp với nhịp của từng năm.</p>';
-    h += '<div class="grid g2"><div class="num-card"><span class="lbl">Bản mệnh nạp âm</span><h4 style="font-size:1.3rem">' + esc(N.ten) + '</h4><p class="muted">' + esc(N.nghia) + ' · hành ' + esc(N.hanh) + '</p><p>' + esc(C.NAP_AM_DOI[N.ten]) + '</p></div>' +
+    h += '<div class="grid g2"><div class="num-card"><span class="lbl">Bản mệnh nạp âm</span><h4 style="font-size:1.3rem">' + esc(N.ten) + '</h4><p class="muted">' + esc(N.nghia) + ' · hành ' + esc(N.hanh) + '</p><p>' + esc(C.NAP_AM_DOI[N.ten]) + '</p>' + napAmMore(N) + '</div>' +
       '<div class="num-card"><span class="lbl">Tuổi ' + esc(R.canChi.nam.ten) + '</span><h4 style="font-size:1.3rem">Con ' + esc(R.conGiap.ten) + '</h4><p>' + esc(CG.tinh) + '</p></div></div>';
     h += '<div class="card" style="margin-top:16px"><h4>Hành ' + esc(N.hanh) + ' trong đời thường</h4><p>' + esc(HG.tinh) + '</p><p style="margin-top:.5rem">' + esc(HG.doi) + '</p>' +
       more('Lời khuyên và nghề hợp hành ' + N.hanh, '<p>' + esc(HG.khuyen) + '</p><p style="margin-top:.5rem"><b>Nghề thường hợp:</b> ' + esc(HG.nghe) + '</p>') + '</div>';
