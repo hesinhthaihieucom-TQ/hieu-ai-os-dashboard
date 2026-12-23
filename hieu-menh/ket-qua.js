@@ -1,0 +1,168 @@
+/* Hiểu Mệnh — dựng từng phần kết quả theo kiểu Xây Nhân Hiệu: thẻ lật, vuốt ngang, checklist, tag, đo mức, đường mốc.
+   Nội dung luận giải lấy từ window.HM (các file noi-dung-*.js), file này chỉ lo cách trình bày. */
+(function () {
+  'use strict';
+  var C = window.HM, K = window.HMV;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function more(title, inner, open) { return '<details class="more"' + (open ? ' open' : '') + '><summary>' + esc(title) + '</summary><div class="inner">' + inner + '</div></details>'; }
+  var HC = { 'Mộc': '#3FA45F', 'Hỏa': '#E4572E', 'Thổ': '#C69A5B', 'Kim': '#8E98AA', 'Thủy': '#3B82D6' };
+  var CAT = { '💼': '#6D35D9', '💰': '#D99A1E', '❤️': '#D2358A', '🏠': '#F26B3A', '🌿': '#2E9E5B', '✦': '#3B82D6' };
+
+  /* thẻ biểu tượng, mỗi mảng một màu; mở ra thì đoạn dài tách thành ý có điểm nhấn */
+  function tl(rows) {
+    return '<div class="tiles">' + rows.map(function (r) {
+      var lab = String(r[0]), ic = '✦', mm = lab.match(/^(\S+)\s+(.*)$/);
+      if (mm && /[^\x00-\x7F]/.test(mm[1]) && mm[1].length <= 3) { ic = mm[1]; lab = mm[2]; }
+      var par = lab.match(/^(.*?)\s*\((.*)\)\s*$/), title = par ? par[1] : lab, hint = par ? par[2] : '', c = CAT[ic] || '#6D35D9';
+      var txt = String(r[1] == null ? '' : r[1]), first = (txt.match(/^[^.!?]*[.!?]?/) || [txt])[0] || txt, rest = txt.length > first.length + 3;
+      return '<details class="tile" style="--c:' + c + '"><summary><span class="ic">' + esc(ic) + '</span><span class="tx"><b>' + esc(title) + '</b>' + (hint ? '<small>' + esc(hint) + '</small>' : '') + '<em>' + K.rich(first) + '</em></span>' + (rest ? '<span class="chev">▾</span>' : '') + '</summary>' + (rest ? '<div class="tbody">' + K.points(txt) + '</div>' : '') + '</details>';
+    }).join('') + '</div>';
+  }
+  function card(inner, cls) { return '<div class="card ' + (cls || '') + '" style="margin-top:16px">' + inner + '</div>'; }
+  function lbl(t) { return '<span class="eyebrow">' + esc(t) + '</span>'; }
+
+  /* ---------- THẦN SỐ HỌC ---------- */
+  function secThanSo(R) {
+    var T = R.thanSo, S = C.SO[T.duongDoi], base = { 11: 2, 22: 4, 33: 6 }[T.duongDoi] || T.duongDoi, m1 = 36 - base, i;
+    var h = K.head('✦', 'Thần số học', 'Từ họ tên khai sinh và ngày sinh: tính cách, bài học và năng lực bạn mang theo.', '#6D35D9');
+    // hero Đường đời
+    h += '<div class="lp"><div class="lp-n"><span>' + T.duongDoi + '</span></div><div class="lp-t">' + lbl('Số Đường đời') + '<h4>' + esc(S.ten) + '</h4><p class="lp-s">' + K.rich(S.tomTat) + '</p></div></div>';
+    h += card(K.points(S.chanDung) + (S.dongLuc ? '<div class="vs"><div class="want"><span>🎯 Điều bạn muốn nhất</span>' + K.rich(S.dongLuc) + '</div><div class="fear"><span>😨 Điều bạn sợ nhất</span>' + K.rich(S.noiSo) + '</div></div>' : '') + K.goodbad(S.manh, S.thach, 'Điểm mạnh của bạn', 'Điều cần để ý'), 'nobg');
+    // đời sống
+    h += card('<h4 class="ct">Số ' + T.duongDoi + ' ngoài đời thật</h4><p class="muted sm">Bấm từng thẻ để đọc kỹ hơn.</p>' + tl([['💼 Công việc (nhân viên, sếp, chủ)', S.congViec], ['💰 Tiền bạc', S.tienBac], ['❤️ Tình yêu, hôn nhân (cãi nhau, rạn nứt, hàn gắn)', S.tinhYeu], ['🏠 Làm con, làm cha mẹ, làm dâu/rể', S.giaDinh], ['🌿 Sức khỏe và stress', S.sucKhoe]]));
+    h += card('<h4 class="ct">Bạn thấy đúng mấy câu?</h4><p class="muted sm">Chạm vào câu nào giống bạn.</p>' + K.check(S.nhanRa), '') +
+      card('<h4 class="ct">Việc nên làm trong 30 ngày tới</h4>' + K.check(S.nenLam, 'Tick khi đã làm') + '<h4 class="ct" style="margin-top:1rem">Nghề thường hợp</h4>' + K.chips(K.splitList(S.nghe), 'v') + (S.kiet ? K.callout('🔋', 'Dễ kiệt sức khi', '<p>' + K.rich(S.kiet) + '</p>') : ''));
+    h += card('<h4 class="ct">Các mốc đổi giai đoạn lớn</h4>' + K.path([{ dot: m1, t: 'Khoảng ' + m1 + ' tuổi', sub: 'mốc thứ nhất', c: '#6D35D9', x: 'Việc, vai trò hoặc cách sống bạn từng chắc chắn bắt đầu xoay chuyển.' }, { dot: m1 + 9, t: 'Khoảng ' + (m1 + 9) + ' tuổi', sub: 'mốc thứ hai', c: '#D2358A', x: 'Chín năm sau, một chương mới mở ra. Thường là lúc nhìn lại và chọn lại.' }, { dot: m1 + 18, t: 'Khoảng ' + (m1 + 18) + ' tuổi', sub: 'mốc thứ ba', c: '#E5803A', x: 'Chặng trưởng thành, nhiều người đổi cách sống và cách nhìn tiền bạc, gia đình.' }]) + '<p class="note">Công thức: 36 trừ số gốc ' + base + '. ' + esc(S.nguon || '') + '</p>' + more('Vì sao mỗi trang thần số học có thể ra một số khác nhau?', K.points((C.LUU_Y_CACH_TINH || []).join(' '))));
+    // sáu con số
+    var order = ['suMenh', 'linhHon', 'nhanCach', 'truongThanh', 'ngaySinh', 'thaiDo'];
+    h += '<div style="margin-top:16px">' + K.figure('Bản đồ 6 con số của bạn', K.hexagon({ center: T.duongDoi, vals: order.map(function (k) { return T[k]; }) }, order.map(function (k) { return C.CHI_SO[k].ten; })), 'Số ở giữa là Đường đời. Sáu số xung quanh là sáu mặt khác của bạn.') + '</div>';
+    h += K.swipe(order.map(function (k, i) {
+      var info = C.CHI_SO[k], n = T[k], t = info.d[n] || info.d[C.SO[n] ? n : 1], dd = info.dd && info.dd[n], cs = ['#6D35D9', '#D2358A', '#F26B3A', '#2E9E5B', '#3B82D6', '#D99A1E'][i];
+      var front = '<div class="nm" style="--c:' + cs + '"><span class="lbl">' + esc(info.ten) + '</span><div class="n">' + n + '</div><h4>' + esc((C.SO[n] || {}).ten || '') + '</h4><p class="muted sm">' + esc(info.moTa) + '</p></div>';
+      var back = '<div class="nm" style="--c:' + cs + '"><span class="lbl">' + esc(info.ten) + ' · số ' + n + '</span>' + K.points(t) + (dd ? '<div class="dd">' + K.points(dd) + '</div>' : '') + '</div>';
+      return K.flip(front, back, 'card-sw');
+    }), 'Sáu con số, chạm để lật từng thẻ');
+    if (C.XUNG_DOT) {
+      h += card('<h4 class="ct">Khi các chỉ số "đánh nhau"</h4><p class="muted sm">Chỉ số trái ngược nhau không phải lỗi, đó là chiều sâu của mỗi người.</p>' + C.XUNG_DOT.map(function (x) {
+        return more(x.ten, '<div class="tri"><div><span>🧲</span><b>Hai lực kéo nhau</b><p>' + K.rich(x.keo) + '</p></div><div><span>👀</span><b>Ngoài đời trông thế nào</b><p>' + K.rich(x.bieuHien) + '</p></div><div class="ok"><span>🌿</span><b>Cách chung sống</b><p>' + K.rich(x.dungHoa) + '</p></div></div>');
+      }).join('') + more('Vì sao cùng một tên mà mỗi trang ra một kết quả khác?', K.points((C.LUU_Y_CHI_SO || []).join(' '))));
+    }
+    // năm cá nhân
+    var N = C.NAM_CA_NHAN[T.namCaNhan], tc = (C.THANG_CHI_TIET || {})[T.thangCaNhan];
+    h += card(lbl('Năm cá nhân ' + T.namHienTai + ' · Số ' + T.namCaNhan) + '<h4 class="ct big">' + esc(N.ten) + '</h4><div class="duo">' + K.wheel9(T.namCaNhan, N.ten, 'Năm ' + T.namHienTai) + '<div>' + K.lead(N.tongQuan) + '</div></div>' +
+      tl([['💼 Công việc', N.congViec], ['💰 Tiền bạc', N.tien], ['❤️ Tình cảm', N.tinhCam], ['🌿 Sức khỏe', N.sucKhoe]]) + K.goodbad(N.nenLam, N.tranh, 'Năm nay nên', 'Năm nay tránh') +
+      (N.chiTiet ? more('Đọc kỹ năm số ' + T.namCaNhan + ' (sự kiện hay gặp, nhà chồng/vợ, sai lầm)', N.chiTiet.map(function (x) { return K.points(x); }).join('') + '<p class="note">Gợi ý chuyện cưới, sinh con, nhà chồng/vợ ít nguồn, hãy xem như tham khảo.</p>') : '') +
+      ((N.quy || []).length ? '<h4 class="ct" style="margin-top:1rem">Việc theo từng quý</h4>' + K.path(N.quy.map(function (q, i) { return { dot: 'Q' + (i + 1), t: q.q, sub: 'tháng cá nhân ' + q.thang, c: ['#6D35D9', '#D2358A', '#F26B3A', '#2E9E5B'][i % 4], x: q.viec }; })) : '') +
+      '<div style="margin-top:14px">' + K.figure('12 tháng của năm ' + T.namHienTai + ' (cột viền cam là tháng này)', K.months(T.cacThang, new Date().getMonth()), '') + '</div>' +
+      K.callout('📅', 'Tháng này (số ' + T.thangCaNhan + ')', '<p>' + K.rich(C.THANG_CA_NHAN[T.thangCaNhan]) + '</p>' + (tc ? K.goodbad([tc.ungDung], tc.tranh ? [tc.tranh] : [], 'Hợp làm', 'Nên tránh') : '')) +
+      (C.LUU_Y_NAM ? more('Năm cá nhân tính thế nào, vì sao mỗi nơi một kiểu?', K.points(C.LUU_Y_NAM.join(' '))) : ''));
+    // biểu đồ + mũi tên
+    var cells = ''; [[3, 6, 9], [2, 5, 8], [1, 4, 7]].forEach(function (row) { row.forEach(function (n) { var c = T.bieuDo[n]; cells += '<div class="' + (c ? 'on' : '') + '">' + (c ? String(n).repeat(c) : '·') + '</div>'; }); });
+    var arrows = T.muiTen.map(function (a) {
+      var d = C.MUI_TEN[a.key], x = d[a.trangThai], m = (C.MUI_TEN_CT || {})[a.key], good = a.trangThai === 'manh'; if (!x) return '';
+      return '<div class="arw ' + (good ? 'good' : 'warn') + '"><div class="arw-h"><span class="tag2 ' + (good ? 'g' : 'o') + '">' + (good ? '⭐ Mũi tên có' : '🔸 Mũi tên thiếu') + '</span><b>' + esc(x[0]) + '</b></div>' + K.lead(x[1]) +
+        (m ? more('Đọc kỹ hơn', '<p><b>' + esc(good ? m.tenCo : m.tenThieu) + '</b></p>' + K.points(good ? m.co : m.thieu)) : '') + '</div>';
+    }).join('');
+    h += '<div class="grid g2" style="margin-top:16px"><div class="card"><h4 class="ct">Biểu đồ ngày sinh</h4><p class="muted sm">Ô sáng là con số xuất hiện trong ngày sinh của bạn.</p><div class="chart">' + cells + '</div></div><div class="stack">' + (arrows || '<div class="card"><p class="muted">Không có mũi tên nổi bật.</p></div>') + '</div></div>';
+    // đỉnh cao
+    var curI = -1; T.dinhCao.forEach(function (p, i) { if (T.tuoi >= p.tuoiTu && (p.tuoiDen == null || T.tuoi <= p.tuoiDen)) curI = i; });
+    h += card('<h4 class="ct">4 giai đoạn đỉnh cao của đời bạn</h4>' + K.lifeline(T.dinhCao, T.tuoi, function (n) { return (C.SO[n] || {}).ten || ''; }) + K.swipe(T.dinhCao.map(function (p, i) {
+      var age = p.tuoiDen == null ? p.tuoiTu + '+ tuổi' : (i === 0 ? 'Đến ' + p.tuoiDen + ' tuổi' : p.tuoiTu + '–' + p.tuoiDen + ' tuổi'), now = i === curI, ct = (C.DINH_CAO_CT || {})[p.so], th = T.thuThach[i], tcx = (C.THU_THACH_CT || {})[th];
+      var front = '<div class="pk' + (now ? ' now' : '') + '"><div class="pk-top"><span>' + age + '</span>' + (now ? '<em>Bạn ở đây</em>' : '') + '</div><div class="n">' + p.so + '</div><h4>' + esc((C.SO[p.so] || {}).ten || '') + '</h4>' + K.lead(C.DINH_CAO[p.so]) + '</div>';
+      var back = '<div class="pk"><div class="pk-top"><span>' + age + ' · số ' + p.so + '</span></div>' + (ct ? '<h4>' + esc(ct[0]) + '</h4>' + K.points(ct[1]) : '') + '<div class="chal"><b>⚔️ Thử thách giai đoạn này: số ' + th + '</b><p>' + K.rich(C.THU_THACH[th]) + '</p>' + (tcx ? '<p><i>Công việc, tiền bạc:</i> ' + K.rich(tcx.viec) + '</p><p><i>Gia đình, hôn nhân:</i> ' + K.rich(tcx.nha) + '</p>' : '') + '</div></div>';
+      return K.flip(front, back, 'card-sw' + (now ? ' is-now' : ''));
+    }), 'Chạm để lật xem thử thách') + (C.LUU_Y_DINH_CAO ? more('Cách tính và lưu ý', K.points(C.LUU_Y_DINH_CAO.join(' '))) : ''));
+    // nợ nghiệp, số thiếu
+    if (T.noNghiep.length) h += card('<h4 class="ct">Bài học đặc biệt trong con số</h4>' + T.noNghiep.map(function (d) {
+      var x = C.NO_NGHIEP[d.so], ct = (C.NO_NGHIEP_CT || {})[d.so];
+      return K.callout('🕯️', x.ten + ' (ở chỉ số ' + d.chiSo + ')', '<p>' + K.rich(x.nghia) + '</p><p class="co-m">' + K.rich(x.doi) + '</p>' + (ct ? more('Biểu hiện đời thường', K.points(ct.bieuHien)) + (ct.vuotQua ? '<h5 class="co-k">Cách vượt qua</h5>' + K.check(ct.vuotQua.replace(/([.!?])\s+/g, '$1|').split('|').filter(Boolean)) : '') : ''));
+    }).join(''));
+    if (T.soThieuTrongTen.length) h += card('<h4 class="ct">Năng lượng cần bồi đắp</h4><p class="muted sm">Tên khai sinh của bạn chưa có các số này, bạn cần chủ động luyện:</p>' + K.chips(T.soThieuTrongTen.map(function (n) { return 'Số ' + n; }), 'v') + '<div class="tiles">' + T.soThieuTrongTen.map(function (n, i) { return '<div class="miss" style="--c:' + ['#6D35D9', '#D2358A', '#F26B3A', '#2E9E5B', '#3B82D6'][i % 5] + '"><span>' + n + '</span><p>' + K.rich(C.SO_THIEU[n]) + '</p></div>'; }).join('') + '</div>');
+    return h;
+  }
+
+  /* ---------- TỬ VI ---------- */
+  function napAm(N, R) {
+    var ct = (C.NAP_AM_CT || {})[N.ten], hm = (C.HANH_MAU_SO || {})[N.hanh], c = HC[N.hanh] || '#6D35D9', b = '';
+    b += '<div class="na-hero" style="--c:' + c + '"><span class="lbl">Bản mệnh nạp âm</span><h4>' + esc(N.ten) + '</h4><p>' + esc(N.nghia) + '</p><span class="tag2 big">Hành ' + esc(N.hanh) + '</span></div>';
+    b += K.lead(C.NAP_AM_DOI[N.ten]);
+    if (ct && ct.anDu && String(C.NAP_AM_DOI[N.ten] || '').indexOf(ct.anDu) < 0) b += K.callout('🖼️', 'Hình ảnh của bạn', '<p>' + K.rich(ct.anDu) + '</p>');
+    if (ct && ct.tinhCach) b += '<h5 class="sub">Tính cách và điểm yếu</h5>' + K.points(ct.tinhCach);
+    if (ct && (ct.nghe || ct.tien)) b += tl([['💼 Nghề và công việc', ct.nghe || ''], ['💰 Tiền bạc', ct.tien || '']].filter(function (r) { return r[1]; }));
+    if (hm) b += '<h5 class="sub">Màu, số, hướng hợp bạn</h5><div class="mshh"><div><span>🎨 Màu hợp</span>' + K.chips(K.splitList(hm.mau), 'v') + '</div><div><span>🌱 Màu tương sinh</span>' + K.chips(K.splitList(hm.sinh), 'g') + '</div><div><span>🚫 Nên tiết chế</span>' + K.chips(K.splitList(hm.tiet), 'r') + '</div><div><span>🔢 Số</span>' + K.chips(K.splitList(hm.so), 'o') + '</div><div><span>🧭 Hướng</span>' + K.chips(K.splitList(hm.huong), 'b') + '</div></div>';
+    var ex = (C.NAP_AM_NGOAI_LE || []).filter(function (e) { return e.ten === N.ten; })[0];
+    if (ex) b += K.callout('⚖️', 'Ngoại lệ hay gặp', '<p>' + esc(N.ten) + ' gặp hành <b>' + esc(ex.hanhKhac) + '</b> khắc mình nhưng không xấu. ' + K.rich(ex.ly) + '</p>');
+    if (C.LUU_Y_NAP_AM) b += more('Đọc nạp âm cho đúng', K.points(C.LUU_Y_NAP_AM.join(' ')));
+    return b;
+  }
+  function secTuVi(R) {
+    var N = R.napAm, CG = C.CON_GIAP[R.conGiap.chi], HG = C.NGU_HANH[N.hanh], q = R.conGiap.quanHe, tt = R.tuTru, nc = C.NHAT_CHU[tt.ngay.can];
+    var h = K.head('☯', 'Tử vi – Can Chi', 'Từ ngày sinh âm lịch: bản mệnh, con giáp và nhịp của từng năm.', '#D2358A');
+    h += card(napAm(N, R), 'nobg');
+    h += card('<h4 class="ct">Hành ' + esc(N.hanh) + ' trong đời thường</h4>' + K.elements(N.hanh, R.nangLuong.hanhSinh, R.nangLuong.hanhKhac) + K.lead(HG.tinh) + K.points(HG.doi) + K.callout('💡', 'Lời khuyên cho hành ' + N.hanh, '<p>' + K.rich(HG.khuyen) + '</p>') + '<h5 class="sub">Nghề thường hợp</h5>' + K.chips(K.splitList(HG.nghe), 'v'));
+    // con giáp
+    h += card('<div class="cg-h"><span class="cg-ic">🐾</span><div>' + lbl('Tuổi ' + R.canChi.nam.ten) + '<h4 class="ct big">Con ' + esc(R.conGiap.ten) + '</h4></div></div>' + K.lead(CG.tinh) + tl([['💼 Công việc', CG.viec], ['💰 Tiền bạc', CG.tien], ['❤️ Tình yêu', CG.tinhYeu], ['✦ Lời khuyên', CG.khuyen]]) +
+      (CG.chiTiet ? more('Đọc kỹ hơn tuổi ' + R.conGiap.chi + ' (công sở, tiền, tình duyên, hợp xung)', CG.chiTiet.map(function (x) { return K.points(x); }).join('') + '<p class="note">Nguồn: Tam mệnh thông hội, Uyên hải tử bình và các trang tử vi tiếng Việt. Chuyện nuôi con và nhà chồng/vợ theo riêng từng tuổi ít nguồn.</p>') : '') +
+      '<h5 class="sub">Hợp và xung</h5><div class="hx"><div><span>🤝 Hợp làm việc, kết bạn</span>' + K.chips(q.tamHop.concat([q.lucHop]), 'g') + '<small>tam hợp và lục hợp</small></div><div><span>⚡ Cần để ý khi hợp tác lớn</span>' + K.chips([q.lucXung, q.lucHai], 'r') + '<small>xung và hại</small></div></div><p class="note">Hợp hay xung tuổi chỉ là một gợi ý. Người hợp tuổi nhưng không hợp tính vẫn khó; người xung tuổi nhưng biết nhường vẫn tốt.</p>' +
+      (C.LUU_Y_CON_GIAP ? more('Tra con giáp sai, tuổi kiêng kỵ: chỗ nào là cổ thư, chỗ nào là dân gian?', K.points(C.LUU_Y_CON_GIAP.concat(C.GIAI_OAN_CON_GIAP || []).join(' '))) : ''));
+    // tứ trụ
+    var P = [['Năm', tt.nam], ['Tháng', tt.thang], ['Ngày', tt.ngay], ['Giờ', tt.gio]];
+    h += card('<h4 class="ct">Tứ trụ (theo tiết khí)</h4><div class="pillars">' + P.map(function (p) { var x = p[1]; return '<div class="pillar" style="--c:' + (x ? HC[x.hanhCan] || '#6D35D9' : '#bbb') + '"><small>' + p[0] + '</small><div class="cc">' + (x ? esc(x.ten) : 'Chưa rõ') + '</div>' + (x ? '<span class="el"><i style="background:' + (HC[x.hanhCan] || '#999') + '"></i>' + esc(x.hanhCan) + '<i style="background:' + (HC[x.hanhChi] || '#999') + '"></i>' + esc(x.hanhChi) + '</span>' : '') + '</div>'; }).join('') + '</div>' +
+      K.callout('🌗', 'Nhật chủ ' + nc.ten, K.points(nc.y)) + '<p class="note">Tứ trụ đổi năm ở tiết Lập Xuân (đầu tháng 2), khác con giáp tính theo Tết âm lịch. Sinh giữa hai mốc này thì hai kết quả có thể khác nhau, đó là bình thường.</p>');
+    // cung phi
+    h += R.cungPhi.map(function (c) {
+      var d = C.CUNG_PHI[c.ten];
+      return card(lbl('Cung phi bát trạch' + (R.cungPhi.length > 1 ? ' (' + (c.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '')) + '<h4 class="ct big">Cung ' + esc(c.ten) + ' · ' + esc(c.nhom) + '</h4>' + K.lead(d.y) +
+        K.figure('La bàn 8 hướng của cung ' + c.ten, K.compass(c.tot, c.xau, c.ten), 'Xanh là hướng tốt để kê giường, bàn làm việc, cửa chính. Đỏ là hướng nên tránh.') +
+        K.goodbad([d.nha], [d.tranh], 'Nên sắp xếp', 'Nên tránh') + '<p class="note">' + esc(C.CUNG_PHI_LUU_Y) + '</p>');
+    }).join('');
+    return h;
+  }
+
+  /* ---------- HOÀNG ĐẠO ---------- */
+  function secHoangDao(R) {
+    var z = R.cungHoangDao, d = C.HOANG_DAO[z.ten];
+    return K.head('☾', 'Cung hoàng đạo', 'Cung Mặt Trời theo ngày sinh dương lịch.', '#3B82D6') +
+      '<div class="zd"><div class="zd-s">' + esc(z.kyHieu) + '</div><div>' + lbl('Cung của bạn') + '<h4>' + esc(z.ten) + '</h4>' + K.chips([z.nguyenTo, z.hanhTinh], 'v') + '</div></div>' +
+      card(K.lead(d.tinh) + K.points(d.doi) + K.callout('💡', 'Lời khuyên cho ' + z.ten, '<p>' + K.rich(d.khuyen) + '</p>') + '<p class="note">Đây là cung Mặt Trời. Bản đồ sao đầy đủ cần giờ và nơi sinh.</p>', 'nobg');
+  }
+
+  /* ---------- HỢP MỆNH ---------- */
+  function secNangLuong(R) {
+    var E = R.nangLuong, KN = R.ketNoi, nc = R.tuTru.ngay.hanhCan;
+    var h = K.head('◈', 'Hợp mệnh: màu, số, đá, hướng', 'Tính từ hành ' + E.hanh + ' của bản mệnh và hành ' + E.hanhSinh + ' sinh cho bạn.', '#D99A1E');
+    var sw = '<div class="swl">' + E.hex.map(function (x, i) { return '<div><span class="swatch" style="background:' + x + '"></span><small>' + esc(E.mauBanMenh.concat(E.mauTuongSinh)[i] || '') + '</small></div>'; }).join('') + '</div>';
+    h += card('<h4 class="ct">🎨 Màu nên dùng</h4>' + sw + '<div class="mshh"><div><span>Bản mệnh</span>' + K.chips(E.mauBanMenh, 'v') + '</div><div><span>Tương sinh</span>' + K.chips(E.mauTuongSinh, 'g') + '</div><div><span>Nên hạn chế làm màu chủ đạo</span>' + K.chips(E.mauHanChe, 'r') + '</div></div>');
+    h += '<div class="grid g2" style="margin-top:16px"><div class="card"><h4 class="ct">🔢 Số may mắn</h4><div class="nums">' + E.so.map(function (n) { return '<span>' + n + '</span>'; }).join('') + '</div></div><div class="card"><h4 class="ct">💎 Đá năng lượng</h4>' + K.chips(E.da, 'o') + '<h4 class="ct" style="margin-top:.9rem">🧭 Hướng thuận</h4>' + K.chips(E.huong, 'b') + '</div></div>';
+    h += card('<h4 class="ct">Dùng ra sao trong đời thường?</h4>' + K.check(['Chọn màu hợp mệnh cho thứ bạn nhìn thấy mỗi ngày: hình nền điện thoại, ví, ốp lưng, áo đi họp hoặc đi phỏng vấn.', 'Dùng số hợp mệnh khi chọn đuôi số điện thoại, biển số, mật khẩu dễ nhớ, nhưng đừng tốn nhiều tiền chỉ vì số đẹp.', 'Đá năng lượng chỉ là món trang sức mang ý niệm nhắc nhở. Đừng chi quá khả năng vì "mệnh".', 'Hướng thuận hữu ích khi chọn chỗ ngồi làm việc hoặc kê giường: ưu tiên ánh sáng và thông thoáng trước, hướng sau.'], 'Tick những việc bạn sẽ thử'));
+    h += card('<h4 class="ct">Cầu nối: con số ↔ bản mệnh</h4><div class="bridge"><div><small>Đường đời ' + R.thanSo.duongDoi + '</small><b style="--c:' + (HC[KN.hanhDuongDoi] || '#6D35D9') + '">' + esc(KN.hanhDuongDoi) + '</b></div><span>⇄</span><div><small>Bản mệnh</small><b style="--c:' + (HC[KN.hanhBanMenh] || '#6D35D9') + '">' + esc(KN.hanhBanMenh) + '</b></div><span>⇄</span><div><small>Nhật chủ</small><b style="--c:' + (HC[nc] || '#6D35D9') + '">' + esc(nc) + '</b></div></div>' + K.lead(C.QUAN_HE_HANH[KN.quanHe]));
+    return h;
+  }
+
+  /* ---------- NĂM NAY ---------- */
+  var THAI = { green: [88, 'Thuận', '#2E9E5B'], red: [22, 'Cần cẩn trọng', '#D2574A'], amber: [45, 'Để ý', '#E5A024'] };
+  function yearCard(Y, T, label, ppl) {
+    var th = C.THAI_TUE[Y.thaiTue], g = THAI[th.mau] || [62, 'Bình thường', '#6D35D9'], N = C.NAM_CA_NHAN[ppl];
+    var h = card(lbl(label + ' · ' + Y.canChi + ' (' + Y.con + ' · ' + Y.napAm.ten + ')') + '<h4 class="ct big">' + esc(th.nhan) + '</h4>' + K.gauge(g[0], g[1], 'Thái Tuế', g[2]) + K.lead(th.y) + '<h5 class="sub">Việc thực tế nên làm</h5>' + K.check(th.viec) + '<div class="py"><span>' + ppl + '</span><div><b>Năm cá nhân số ' + ppl + ': ' + esc(N.ten) + '</b><p>' + K.rich(N.tomTat) + '</p></div></div>');
+    h += Y.saoHan.map(function (s) {
+      var d = C.SAO_HAN[s.sao], sc = d.tinh === 'Tốt' ? [86, '#2E9E5B'] : d.tinh === 'Bình thường' ? [60, '#6D35D9'] : d.tinh === 'Xấu' ? [20, '#D2574A'] : [42, '#E5A024'];
+      return card(lbl('Sao hạn' + (Y.saoHan.length > 1 ? ' (' + (s.gioiTinh === 'nam' ? 'nam' : 'nữ') + ')' : '') + ' · ' + Y.tuoiMu + ' tuổi mụ') + '<h4 class="ct big">Sao ' + esc(s.sao) + '</h4>' + K.gauge(sc[0], d.tinh, 'Mức của sao', sc[1]) + K.lead(d.tom) + more('Điều thực tế nên làm', K.points(d.thuc) + K.check(d.viec)));
+    }).join('');
+    return h;
+  }
+  function secNamNay(R) {
+    var T = R.thanSo;
+    return K.head('★', 'Năm nay và năm tới', 'Kết hợp Thái Tuế, sao hạn dân gian và năm cá nhân của thần số học.', '#E5A024') + yearCard(R.namNay, T, 'Năm nay (âm lịch ' + R.namNay.namAm + ')', T.namCaNhan) +
+      '<h4 class="ct big" style="margin:26px 0 0">Năm tới sắp đến</h4>' + yearCard(R.namSau, T, 'Năm tới (âm lịch ' + R.namSau.namAm + ')', T.namCaNhanToi) + '<p class="note">' + esc(C.SAO_HAN_NOTE) + '</p>';
+  }
+
+  /* ---------- KẾ HOẠCH 30 NGÀY ---------- */
+  function secKeHoach(R) {
+    var T = R.thanSo, S = C.SO[T.duongDoi], N = C.NAM_CA_NHAN[T.namCaNhan], th = C.THAI_TUE[R.namNay.thaiTue];
+    var wk = [['Tuần 1 · Chọn việc', 'Viết ra 3 mục tiêu cho 30 ngày tới, đối chiếu với chủ đề tháng này: ' + C.THANG_CA_NHAN[T.thangCaNhan], '#6D35D9'], ['Tuần 2 · Bắt đầu', S.nenLam[0], '#D2358A'], ['Tuần 3 · Giữ nhịp', N.nenLam[0], '#F26B3A'], ['Tuần 4 · Soi lại', 'Viết lại: điều gì giống như bản đồ nói, điều gì không giống. Điều chỉnh việc cho tháng sau. ' + (th.viec[0] || ''), '#2E9E5B']];
+    return K.head('🗓', 'Kế hoạch 30 ngày của bạn', 'Tổng hợp từ số Đường đời, năm cá nhân và Thái Tuế, để biến hiểu biết thành hành động.', '#2E9E5B') +
+      card(K.path(wk.map(function (w, i) { return { dot: i + 1, t: w[0], c: w[2], html: K.check([w[1]]) }; })));
+  }
+
+  window.HMK = { secThanSo: secThanSo, secTuVi: secTuVi, secHoangDao: secHoangDao, secNangLuong: secNangLuong, secNamNay: secNamNay, secKeHoach: secKeHoach };
+})();
