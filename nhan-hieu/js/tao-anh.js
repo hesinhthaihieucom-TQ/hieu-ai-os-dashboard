@@ -115,16 +115,17 @@ const COLORS = [
 // (vd **__từ__**). Trạng thái bật/tắt được GIỮ xuyên qua các dòng Enter để đánh dấu kéo dài nhiều
 // dòng không bị mất giữa chừng. Giữ nguyên chữ hoa/thường người dùng gõ.
 function parseParagraphs(text){
-  let highlight = false, italic = false;
+  let highlight = false, italic = false, bold = false;
   return String(text||'').split('\n').map(p => {
     const words = [];
     let pendingSpace = true; // đầu đoạn coi như có khoảng trắng; từ dính liền dấu ** / __ thì noSpace (vd "__tiết kiệm__!")
-    p.split(/(\*\*|__)/).forEach(part => {
+    p.split(/(\*\*|__|\^\^)/).forEach(part => {
       if(part === '**') highlight = !highlight;
       else if(part === '__') italic = !italic;
+      else if(part === '^^') bold = !bold;
       else (part.match(/\S+|\s+/g) || []).forEach(tok => {
         if(/^\s+$/.test(tok)) pendingSpace = true;
-        else { words.push({ text:tok, highlight, italic, noSpace: !pendingSpace && words.length > 0 }); pendingSpace = false; }
+        else { words.push({ text:tok, highlight, italic, bold, noSpace: !pendingSpace && words.length > 0 }); pendingSpace = false; }
       });
     });
     return words;
@@ -136,7 +137,9 @@ function parseParagraphs(text){
 function makeFontOf(fontFamily, fontWeight, fontSize, accentSerif, track){
   const f = w => {
     if(accentSerif && w && w.highlight) return `italic 700 ${Math.round(fontSize*1.08)}px 'Playfair Display', serif`;
-    return `${w && w.italic ? 'italic ' : ''}${fontWeight} ${fontSize}px '${fontFamily}', sans-serif`;
+    // Chữ đậm (^^...^^): đẩy độ đậm lên 800, font đã 800+ thì lên 900 (Anton chỉ có 1 độ đậm nên trình duyệt tự làm đậm giả).
+    const wt = w && w.bold ? (fontWeight >= 800 ? 900 : 800) : fontWeight;
+    return `${w && w.italic ? 'italic ' : ''}${wt} ${fontSize}px '${fontFamily}', sans-serif`;
   };
   f.track = track || 0; f.size = fontSize;
   return f;
@@ -350,7 +353,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
     let cursorY = Math.max(24*scale, topPad);
     if(hasHandle){
       const oH = off('handle');
-      cx.font = `${handleStyle}500 ${eyebrowSize}px 'Montserrat', sans-serif`;
+      cx.font = `${handleStyle}800 ${eyebrowSize}px 'Montserrat', sans-serif`;
       cx.fillStyle = '#FFFFFF';
       const hw = cx.measureText(handle).width;
       cx.fillText(handle, W/2 - hw/2 + oH.x, cursorY + eyebrowSize*0.8 + oH.y);
@@ -372,7 +375,7 @@ function paintDesignInner(cx, W, H, { pos, layoutKey, fontKey, colorKey, caps, b
     const bodyFit = fitTitle(cx, body||'', {
       maxWidth: maxW, maxHeight: Math.max(H - bottomPad - cursorY, 24*scale),
       baseFontSize: 30*scale*fs, minFontSize: 16*scale, lineHeightRatio: 1.45,
-      fontFamily: 'Montserrat', fontWeight: 500,
+      fontFamily: 'Montserrat', fontWeight: 700,
     });
     const bodyStartY = cursorY + bodyFit.fontSize*0.85;
     const oB = off('body');
@@ -622,6 +625,7 @@ function render(container, ctx){
   function fmtBar(targetId){
     return `<div style="display:flex;gap:8px;margin-bottom:6px;flex-wrap:wrap;align-items:center;">
       <button type="button" class="btn-ghost btn btn-sm" data-fmt="**" data-target="${targetId}" style="color:var(--accent);font-weight:700;">● Tô màu</button>
+      <button type="button" class="btn-ghost btn btn-sm" data-fmt="^^" data-target="${targetId}" style="font-weight:900;">B Đậm</button>
       <button type="button" class="btn-ghost btn btn-sm" data-fmt="__" data-target="${targetId}" style="font-style:italic;font-weight:600;">I Nghiêng</button>
       <span style="font-size:13px;color:var(--ink-soft);">Bôi đen chữ rồi bấm. Chữ không bôi = thẳng, trắng.</span>
     </div>`;
@@ -664,7 +668,7 @@ function render(container, ctx){
     const shadeNow = state.shade != null ? state.shade : def;
     return `
     ${lbl('Tiêu đề chính','margin-top:0;')}
-    ${hint('Bôi đen chữ rồi bấm nút: chữ nào <b>tô màu</b>, chữ nào <i>nghiêng</i>, còn lại thẳng và trắng.')}
+    ${hint('Bôi đen chữ rồi bấm nút: chữ nào <b>tô màu</b>, <b>đậm</b> hay <i>nghiêng</i>, còn lại thẳng và trắng.')}
     ${fmtBar('ta-title')}
     <textarea id="ta-title" style="min-height:90px;">${esc(state.title)}</textarea>
     <div style="margin-top:6px;">
