@@ -100,10 +100,11 @@
 
 
   /* luận giải chuyên sâu theo từng chương (văn Gemini đã dọn): mỗi chương một thẻ riêng để khóa theo thẻ */
-  function secDai(n) {
-    var D = (C.DAI || {})[n]; if (!D) return '';
-    var S = C.SO[n] || {}, h = card('<h4 class="ct">Luận giải chuyên sâu số ' + n + ': ' + esc(D.tit) + '</h4><p class="muted sm">Bản đọc đầy đủ qua 8 chương: ngày điển hình, công việc, tiền bạc, tình yêu, gia đình, sức khỏe, từng thập niên và 5 lỗi hay lặp lại cùng cách sửa trong 30 ngày.</p>' + (((C.DAI_GOI || {})[n]) ? '<div class="dai">' + String(C.DAI_GOI[n]).split('\n').filter(Boolean).map(function (p) { return '<p>' + K.rich(p) + '</p>'; }).join('') + '</div>' : ''));
-    D.ph.forEach(function (c, ci) {
+  /* dựng bài luận giải dài theo 8 chương từ dữ liệu {tit, ph:[{h,p:[]}]}: mỗi chương một thẻ riêng để khóa theo thẻ */
+  function secLong(D, title, intro) {
+    if (!D) return '';
+    var h = card('<h4 class="ct">' + esc(title) + '</h4><p class="muted sm">Bản đọc đầy đủ qua 8 chương: ngày điển hình, công việc, tiền bạc, tình yêu, gia đình, sức khỏe, từng thập niên và 5 lỗi hay lặp lại cùng cách sửa trong 30 ngày.</p>' + (intro ? '<div class="dai">' + String(intro).split('\n').filter(Boolean).map(function (p) { return '<p>' + K.rich(p) + '</p>'; }).join('') + '</div>' : ''));
+    D.ph.forEach(function (c) {
       var body;
       if (/^Năm lỗi/.test(c.h)) {
         body = c.p.map(function (p, i) { return '<div class="ls-it"><span class="ls-tag ls-x">LỖI ' + (i + 1) + '</span><div><p>' + K.rich(p.replace(/^Lỗi thứ [a-zà-ỹ]+ là /i, '').replace(/^./, function (x) { return x.toUpperCase(); })) + '</p></div></div>'; }).join('');
@@ -116,7 +117,10 @@
     });
     return h;
   }
-
+  function secDai(n) {
+    var D = (C.DAI || {})[n]; if (!D) return '';
+    return secLong(D, 'Luận giải chuyên sâu số ' + n + ': ' + D.tit, (C.DAI_GOI || {})[n]);
+  }
 
   /* Thập thần: tính vai của từng chữ trong tứ trụ so với Nhật chủ, rồi giải thích bằng lời đời thường */
   var TT_NAMES = ['Tỷ Kiên', 'Kiếp Tài', 'Thực Thần', 'Thương Quan', 'Chính Tài', 'Thiên Tài', 'Chính Quan', 'Thất Sát', 'Chính Ấn', 'Thiên Ấn'];
@@ -177,6 +181,7 @@
       (CG.chiTiet ? deepList(CG.chiTiet) : '') +
       '<h5 class="sub">Hợp và xung</h5><div class="hx"><div><span>🤝 Hợp làm việc, kết bạn</span>' + K.chips(q.tamHop.concat([q.lucHop]), 'g') + '<small>tam hợp và lục hợp</small></div><div><span>⚡ Cần để ý khi hợp tác lớn</span>' + K.chips([q.lucXung, q.lucHai], 'r') + '<small>xung và hại</small></div></div><p class="note">Hợp hay xung tuổi chỉ là một gợi ý. Người hợp tuổi nhưng không hợp tính vẫn khó; người xung tuổi nhưng biết nhường vẫn tốt.</p>' +
       (C.LUU_Y_CON_GIAP ? more('Tra con giáp sai, tuổi kiêng kỵ: chỗ nào là cổ thư, chỗ nào là dân gian?', K.points(C.LUU_Y_CON_GIAP.concat(C.GIAI_OAN_CON_GIAP || []).join(' '))) : ''));
+    h += secLong((C.CG8 || {})[R.conGiap.chi], 'Luận giải chuyên sâu tuổi ' + R.conGiap.chi + ' (' + R.conGiap.ten + '): ' + (((C.CG8 || {})[R.conGiap.chi] || {}).tit || ''));
     // tứ trụ
     var P = [['Năm', tt.nam], ['Tháng', tt.thang], ['Ngày', tt.ngay], ['Giờ', tt.gio]];
     h += card('<h4 class="ct">Tứ trụ (theo tiết khí)</h4><div class="pillars">' + P.map(function (p) { var x = p[1]; return '<div class="pillar" style="--c:' + (x ? HC[x.hanhCan] || '#6D35D9' : '#BBBBBB') + '"><small>' + p[0] + '</small><div class="cc">' + (x ? esc(x.ten) : 'Chưa rõ') + '</div>' + (x ? '<span class="el"><i style="background:' + (HC[x.hanhCan] || '#999999') + '"></i>' + esc(x.hanhCan) + '<i style="background:' + (HC[x.hanhChi] || '#999999') + '"></i>' + esc(x.hanhChi) + '</span>' : '') + '</div>'; }).join('') + '</div>' +
