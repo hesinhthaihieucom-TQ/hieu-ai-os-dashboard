@@ -2,448 +2,323 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>Sổ Dòng Tiền Tâm Thức — Mở khoá 4 Nút Chặn Dòng Tiền</title>
-<meta name="description" content="Web App kết hợp Quản Lý Thu Chi × Chấm Điểm Nghiệp Tiền — bắt quả tang Dòng Tiền Bình An/Sợ Hãi, dọn rác tâm trí, khơi thông thanh khoản mỗi ngày.">
-<!-- Ảnh preview khi chia sẻ link (Facebook/Zalo/Messenger...) — bắt buộc dùng URL TUYỆT ĐỐI (domain
-     đầy đủ), vì các nền tảng đọc link này bằng bot của họ tải trực tiếp, không đi qua trang đang mở
-     nên không tự suy ra được đường dẫn tương đối. Dùng đúng domain thật (không phải localhost) chị
-     Quỳnh đang dùng để gửi khách. -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sổ Dòng Tiền Tâm Thức: ghi thu chi, gỡ gốc kẹt tiền</title>
+<meta name="description" content="App ghi thu chi kèm cảm nhận, chấm điểm nghiệp tiền 5 trụ cột, chỉ ra nút chặn dòng tiền và giúp bạn lên kế hoạch trả nợ mỗi ngày.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hesinhthaihieu.com/sodongtientamthuc/lp/">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Hệ Sinh Thái HIỂU">
 <meta property="og:url" content="https://hesinhthaihieu.com/sodongtientamthuc/lp/">
-<meta property="og:title" content="Sổ Dòng Tiền Tâm Thức — Mở khoá 4 Nút Chặn Dòng Tiền">
-<meta property="og:description" content="Web App đầu tiên kết hợp Quản Lý Thu Chi × Trắc Nghiệm Chấm Điểm Nghiệp Tiền — dọn sạch rác tâm trí, khơi thông thanh khoản mỗi ngày. Ưu đãi riêng trọn đời cho ai vào từ trang này.">
+<meta property="og:title" content="Sổ Dòng Tiền Tâm Thức: ghi thu chi, gỡ gốc kẹt tiền">
+<meta property="og:description" content="Ghi tiền kèm cảm nhận, thấy nút chặn dòng tiền, có kế hoạch trả nợ.">
+<!-- Ảnh xem trước bắt buộc URL tuyệt đối: Facebook/Zalo tải ảnh bằng bot riêng. -->
 <meta property="og:image" content="https://hesinhthaihieu.com/sodongtientamthuc/assets/lp-og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sổ Dòng Tiền Tâm Thức — Mở khoá 4 Nút Chặn Dòng Tiền">
-<meta name="twitter:description" content="Web App đầu tiên kết hợp Quản Lý Thu Chi × Trắc Nghiệm Chấm Điểm Nghiệp Tiền — ưu đãi riêng trọn đời.">
+<meta name="twitter:title" content="Sổ Dòng Tiền Tâm Thức: ghi thu chi, gỡ gốc kẹt tiền">
+<meta name="twitter:description" content="Ghi tiền kèm cảm nhận, thấy nút chặn dòng tiền, có kế hoạch trả nợ.">
 <meta name="twitter:image" content="https://hesinhthaihieu.com/sodongtientamthuc/assets/lp-og-image.png">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#FFF7ED">
 <link rel="apple-touch-icon" href="../assets/logo-hieu-hanh.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Product","name":"Sổ Dòng Tiền Tâm Thức","description":"Web app ghi thu chi kèm cảm nhận, chấm điểm nghiệp tiền và quản lý nợ.","brand":{"@type":"Brand","name":"Hệ Sinh Thái HIỂU"}},{"@type":"Person","name":"Lê Tú Quỳnh"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Đang nợ nhiều có dùng được không?","acceptedAnswer":{"@type":"Answer","text":"Có. Quản Lý Nợ tính giúp bạn nên dồn tiền trả khoản nào trước."}},{"@type":"Question","name":"App có hỏi mật khẩu ngân hàng không?","acceptedAnswer":{"@type":"Answer","text":"Không. App không kết nối tài khoản ngân hàng của bạn."}},{"@type":"Question","name":"Có thu phí hằng tháng không?","acceptedAnswer":{"@type":"Answer","text":"Không. Trả một lần, dùng trọn đời."}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Cùng bộ khung với ladipage Hiểu Kênh (xay-kenh/he-thong-tu-dong) -->
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="theme-light.css?v=2">
+<link rel="stylesheet" href="k-blocks.css?v=4">
+<link rel="stylesheet" href="kieu-moi.css?v=2">
 </head>
-<body>
+<body class="moi">
 
 <header class="lp-header">
-  <div class="lp-brand">
-    <img src="../assets/logo-hieu-hanh.png" alt="">
-    <span>Sổ Dòng Tiền<br>Tâm Thức</span>
-  </div>
+  <div class="lp-brand"><img src="../assets/logo-hieu-hanh.png" alt="Logo Hiểu Hạnh" width="40" height="40"><span>Sổ Dòng Tiền<br><b style="color:#EA580C">Tâm Thức</b></span></div>
   <a href="../">Đăng nhập →</a>
 </header>
 
-<!-- SECTION 1: HERO -->
+<main>
 <section class="lp-hero wrap">
-  <div class="eyebrow">🔥 Quản Lý Thu Chi Tâm Thức</div>
-  <div class="lp-hero-pain">Bạn ghi chép đều đặn, nhịn tiêu đủ kiểu…<br>mà cuối tháng nhìn lại vẫn thấy trống rỗng?</div>
-  <h1>Tạm biệt vòng lặp kẹt tiền<br>mở toang <span class="gold">4 Nút Chặn Dòng Tiền</span> trong bạn</h1>
-  <p class="sub">Web App đầu tiên kết hợp <b>Quản Lý Thu Chi</b> × <b>Chấm Điểm Nghiệp Tiền</b> — bắt quả tang <b>Dòng Tiền Sợ Hãi</b> đang âm thầm rút cạn ví bạn, và hoá giải nó mỗi ngày.</p>
+  <div class="eyebrow">💰 Sổ Dòng Tiền Tâm Thức</div>
+  <div class="k-pain">
+    <div class="k-strike"><span>Ghi đều vẫn hụt</span><span>Tiền về là đi ngay</span><span>Nghĩ tới nợ là nghẹn</span></div>
+    <p class="k-pain-q">Làm hoài mà <mark>tiền vẫn đi</mark>?</p>
+  </div>
+  <h1><span class="k-h1a">Ghi tiền 30 giây mỗi lần,</span><span class="gold">thấy rõ chỗ TIỀN ĐANG KẸT</span></h1>
+  <div class="k-grid4 k-hero-cards">
+    <div class="k-card k-mini"><i>📝</i><b>Ghi thu chi</b><span>kèm cảm nhận</span></div>
+    <div class="k-card k-mini"><i>🧭</i><b>Chấm điểm</b><span>5 trụ cột</span></div>
+    <div class="k-card k-mini"><i>🔓</i><b>Nút chặn</b><span>đang kẹt ở đâu</span></div>
+    <div class="k-card k-mini"><i>📉</i><b>Trả nợ</b><span>khoản nào trước</span></div>
+  </div>
   <div class="lp-cta-wrap">
-    <a class="lp-cta lp-cta-pulse" href="#dang-ky">Đăng ký ngay — mở khoá <s class="lp-old-inline lp-old-cta">999.000đ</s> <span class="tc-lp-price">199.000đ</span> →</a>
-    <div class="lp-cta-note">Trọn đời · Thanh toán 1 lần duy nhất · Không ràng buộc</div>
-  </div>
-  <div class="lp-countdown tc-lp-countdown-wrap">⏰ Giá ưu đãi <s class="lp-old-inline">999.000đ</s> <span class="tc-lp-price">199.000đ</span> chỉ giữ trong <span class="tc-lp-countdown-time">60:00</span></div>
-  <div class="lp-hero-trust">
-    <div class="lp-hero-trust-item"><b>154K</b> người theo dõi</div>
-    <div class="lp-hero-trust-sep"></div>
-    <div class="lp-hero-trust-item"><b class="tc-lp-off">-80%</b> giá ưu đãi hôm nay</div>
-    <div class="lp-hero-trust-sep"></div>
-    <div class="lp-hero-trust-item"><b>7 ngày</b> hoàn tiền</div>
+    <a class="lp-cta lp-cta-pulse" href="#gia">Tôi muốn mở khoá →</a>
+    <a class="k-demo-link" href="../?promo=lp199k#thiet-lap-nhanh">📊 Chấm Điểm Nghiệp Tiền miễn phí<small style="display:block;font-weight:600;font-size:14.5px;color:#6B7280;margin-top:2px">Không cần tài khoản</small></a>
   </div>
 
-  <div class="lp-shot-card" style="max-width:340px;margin:0 auto;">
-    <div class="lp-shot-label">Điểm Nghiệp — 5 Trụ Cột</div>
-
-    <svg viewBox="0 0 320 334" style="width:100%;max-width:280px;height:auto;display:block;margin:0 auto;font-family:'Be Vietnam Pro',sans-serif;overflow:visible;">
-      <polygon points="160.0,142.5 176.6,154.6 170.3,174.2 149.7,174.2 143.4,154.6" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/><polygon points="160.0,125.0 193.3,149.2 180.6,188.3 139.4,188.3 126.7,149.2" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/><polygon points="160.0,107.5 209.9,143.8 190.9,202.5 129.1,202.5 110.1,143.8" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/><polygon points="160.0,90.0 226.6,138.4 201.1,216.6 118.9,216.6 93.4,138.4" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
-      <line x1="160" y1="160" x2="160.0" y2="90.0" stroke="rgba(255,255,255,.1)" stroke-width="1"/><line x1="160" y1="160" x2="226.6" y2="138.4" stroke="rgba(255,255,255,.1)" stroke-width="1"/><line x1="160" y1="160" x2="201.1" y2="216.6" stroke="rgba(255,255,255,.1)" stroke-width="1"/><line x1="160" y1="160" x2="118.9" y2="216.6" stroke="rgba(255,255,255,.1)" stroke-width="1"/><line x1="160" y1="160" x2="93.4" y2="138.4" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
-      <polygon points="160.0,105.4 203.3,145.9 193.7,206.4 136.1,192.8 113.4,144.9" fill="var(--gold)" fill-opacity="0.22" stroke="var(--gold)" stroke-width="2.5"/>
-      <circle cx="160.0" cy="105.4" r="4" fill="var(--gold)" stroke="var(--black2)" stroke-width="1.5"/><circle cx="203.3" cy="145.9" r="4" fill="var(--gold)" stroke="var(--black2)" stroke-width="1.5"/><circle cx="193.7" cy="206.4" r="4" fill="var(--gold)" stroke="var(--black2)" stroke-width="1.5"/><circle cx="136.1" cy="192.8" r="4" fill="var(--gold)" stroke="var(--black2)" stroke-width="1.5"/><circle cx="113.4" cy="144.9" r="4" fill="var(--gold)" stroke="var(--black2)" stroke-width="1.5"/>
-      <text text-anchor="middle" font-size="10.5" fill="#999"><tspan x="160.0" y="62.5">Thân Tâm</tspan><tspan x="160.0" dy="11">Bản Thể</tspan></text>
-      <rect x="145.0" y="80.0" width="30" height="19" rx="9.5" fill="var(--gold)"/>
-      <text x="160.0" y="93.7" text-anchor="middle" font-size="13" font-weight="800" fill="#0a0a0a" font-family="'Playfair Display',serif">78</text>
-      <text text-anchor="start" font-size="10.5" fill="#999"><tspan x="247.5" y="126.1">Cội Nguồn</tspan><tspan x="247.5" dy="11">Sinh Thành</tspan></text>
-      <rect x="232.5" y="143.6" width="30" height="19" rx="9.5" fill="var(--orange)"/>
-      <text x="247.5" y="157.3" text-anchor="middle" font-size="13" font-weight="800" fill="#0a0a0a" font-family="'Playfair Display',serif">65</text>
-      <text text-anchor="start" font-size="10.5" fill="#999"><tspan x="214.1" y="228.9">Bạn Đời &amp;</tspan><tspan x="214.1" dy="11">Mối Quan Hệ</tspan></text>
-      <rect x="199.1" y="246.4" width="30" height="19" rx="9.5" fill="var(--gold)"/>
-      <text x="214.1" y="260.1" text-anchor="middle" font-size="13" font-weight="800" fill="#0a0a0a" font-family="'Playfair Display',serif">82</text>
-      <text text-anchor="end" font-size="10.5" fill="#999"><tspan x="105.9" y="228.9">Tài Chính</tspan><tspan x="105.9" dy="11">Tâm Thức</tspan></text>
-      <rect x="90.9" y="246.4" width="30" height="19" rx="9.5" fill="var(--orange)"/>
-      <text x="105.9" y="260.1" text-anchor="middle" font-size="13" font-weight="800" fill="#0a0a0a" font-family="'Playfair Display',serif">58</text>
-      <text text-anchor="end" font-size="10.5" fill="#999"><tspan x="72.5" y="126.1">Thuận Pháp &amp;</tspan><tspan x="72.5" dy="11">Nhân Quả</tspan></text>
-      <rect x="57.5" y="143.6" width="30" height="19" rx="9.5" fill="var(--gold)"/>
-      <text x="72.5" y="157.3" text-anchor="middle" font-size="13" font-weight="800" fill="#0a0a0a" font-family="'Playfair Display',serif">70</text>
-    </svg>
-    <div class="lp-shot-cap">Biểu đồ THẬT trong app — tự vẽ lại mỗi lần bạn ghi chép (minh hoạ bằng số liệu mẫu).</div>
+  <div class="tc-doi">
+    <img src="../assets/lp-moi-trang-chu.jpg" alt="Trang chủ app: tài sản ròng và tổng thu chi tháng" width="606" height="1314">
+    <img src="../assets/lp-moi-ghi-chep.jpg" alt="Màn hình ghi một khoản chi trong app" width="606" height="1314">
   </div>
-</section>
+  <div class="k-lbl" style="margin-top:14px;">Ảnh chụp app thật · số liệu của người dùng mẫu</div>
 
-<section class="lp-section lp-peek">
-  <div class="wrap">
-    <div class="lp-eyebrow-label" style="text-align:center;">Xem thử bên trong app</div>
-    <h2 class="lp-h2 lp-h2-center">Một cuốn sổ —<br><span class="gold">đủ mọi thứ bạn cần</span></h2>
-    <div class="lp-gal-sub" style="text-align:center;">Màn hình app thật — <b>lướt sang ngang</b> để xem từng phần →</div>
-    <div class="lp-gallery">
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-ghi-chep.jpg" alt="Ghi Chép Hàng Ngày — màn hình trong app" width="860" height="1800"></div>
-        <figcaption><b>Ghi Chép Hàng Ngày</b><span>Ghi tiền kèm rung động lúc chi/nhận — chạm 1 lần chọn cảm nhận, viết 1 dòng lý do. 30 giây mỗi lần ghi.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-nhat-ky.jpg" alt="Nhật ký trong ngày — màn hình trong app" width="860" height="1800"></div>
-        <figcaption><b>Nhật ký trong ngày</b><span>Mỗi giao dịch kèm cảm nhận 💚/😰/🩶 — nhìn lại thấy ngay khoản nào chi trong biết ơn, khoản nào chi trong xót xa.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-diem-nghiep.jpg" alt="Chấm Điểm Nghiệp Tiền — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Chấm Điểm Nghiệp Tiền</b><span>Radar 5 Trụ Cột — thấy ngay trụ nào đang rò rỉ dòng tiền và nên chữa trụ nào trước.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-ket-qua-diem-nghiep.jpg" alt="Kết quả Điểm Nghiệp Tiền — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Kết quả Điểm Nghiệp Tiền</b><span>Một con số rõ ràng, khâu yếu nhất đang là gì và điểm từng Trụ Cột — biết ngay nên chữa chỗ nào trước.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-goc-re-tam-thuc.jpg" alt="Gốc rễ tâm thức của bạn — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Gốc rễ tâm thức của bạn</b><span>Bản Giải Phẫu chỉ ra vết thương gốc bắt nguồn từ đâu và niềm tin cũ nào đang âm thầm giữ chặt dòng tiền của bạn.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-vong-nghiep.jpg" alt="Nếu bạn vẫn đứng yên… — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Nếu bạn vẫn đứng yên…</b><span>Năm năm nữa sẽ ra sao, và bí mật để đập tan vòng lặp nghiệp ngay từ hôm nay — không phải bằng ý chí, mà bằng cách ghi chép mỗi ngày.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-tong-ket-tuan.jpg" alt="Tổng Kết Tuần — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Tổng Kết Tuần</b><span>Cuối tuần tự cộng dồn thu – chi – tỷ lệ tích lũy, vẽ biểu đồ tiền đang chảy vào đâu nhiều nhất.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-ngan-sach-tuan.jpg" alt="Ngân sách tự chia theo tuần — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Ngân sách tự chia theo tuần</b><span>Đặt hạn mức tháng 1 lần, app tự chia cho từng tuần và báo còn bao nhiêu / vượt bao nhiêu từng danh mục.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-muc-tieu.jpg" alt="Lời Cam Kết đầu tháng — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Lời Cam Kết đầu tháng</b><span>Đặt mục tiêu thu nhập – tích lũy – giảm nợ ngay đầu tháng, gắn với 1 Trụ Cột bạn muốn chữa lành.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-ngan-sach.jpg" alt="Ngân sách + cân đối tự tính — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Ngân sách + cân đối tự tính</b><span>Gõ tới đâu, tổng ngân sách và số tiền còn lại tự cập nhật tới đó — biết ngay có đủ cho mục tiêu hay chưa.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-muc-tieu-thuc-te.jpg" alt="Mục tiêu vs thực tế — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Mục tiêu vs thực tế</b><span>Cuối tháng so lời cam kết với số thật đạt được — thanh tiến độ xanh/vàng/đỏ, không cần tự tính.</span></figcaption>
-      </figure>
-      <figure class="lp-gal-item">
-        <div class="lp-gal-phone"><img src="../assets/lp-app-quan-ly-no.jpg" alt="Quản Lý Nợ — màn hình trong app" loading="lazy" width="860" height="1800"></div>
-        <figcaption><b>Quản Lý Nợ</b><span>Khai từng khoản nợ (cả lãi % lẫn phí đáo thẻ), app tính chiến lược Đà Thắng Nhỏ / Diệt Lãi Cao để hết nợ sớm nhất.</span></figcaption>
-      </figure>
-    </div>
-    <div class="lp-gal-note">Ảnh chụp màn hình app thật; số liệu là dữ liệu minh hoạ của 1 người dùng mẫu.</div>
-  </div>
+  <a class="lp-zalo-box" href="https://zalo.me/0866849193" target="_blank" rel="noopener">
+    <span class="lp-zalo-badge">Zalo</span>
+    <span><b>Tôi muốn hỏi trước</b><br>Nhắn mình, mình trả lời thật.</span>
+  </a>
 </section>
 
 <div class="wrap">
 
-  <!-- SECTION 2: BÓC TRẦN NỖI ĐAU -->
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Bóc trần nỗi đau</div>
-    <h2 class="lp-h2 lp-h2-center">Tại sao càng ghi chép<br><span class="gold">bạn càng kẹt tiền?</span></h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Có phải bạn đã dùng rất nhiều app quản lý tài chính, sổ sách Excel nhưng vẫn rơi vào bế tắc:</p>
-    <div class="lp-problem-grid">
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Càng ghi chép càng thấy tiếc tiền &amp; xót ruột</div>
-        <div class="lp-problem-mota">Mỗi lần bấm nhập khoản chi (tiền điện, tiền học, trả nợ), lồng ngực bạn lại nhăn nhó, thắt lại vì lo sợ ví bị xẹp xuống.</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Thờ ơ, dửng dưng khi tiền về</div>
-        <div class="lp-problem-mota">Tiền vào tài khoản nhưng bạn thấy "tỉnh bơ", coi đó là điều hiển nhiên. Sự vô cảm này âm thầm cắt đứt rễ kết nối với cội nguồn biết ơn.</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Mắc kẹt trong Dòng Tiền Sợ Hãi</div>
-        <div class="lp-problem-mota">Tiền vừa về chưa kịp ấm chỗ đã phải hoảng loạn đem đi trả nợ, hoặc kiếm được tiền nhưng lại thất thoát qua ốm đau, rắc rối.</div>
-      </div>
-      <div class="lp-problem-item">
-        <div class="lp-problem-ten">Ganh tị hoặc chạnh lòng khi thấy người khác giàu</div>
-        <div class="lp-problem-mota">Thấy đồng nghiệp hay bạn bè chốt đơn lớn, miệng chúc mừng rộn ràng nhưng thẳm sâu lồng ngực lại gợn lên sự tủi thân, so sánh.</div>
-      </div>
-    </div>
-    <div class="lp-callout">
-      <b class="gold">Sự thật tâm thức trần trụi:</b> Mọi app thu chi ngoài kia chỉ dạy bạn đếm con số ở tầng <b>Ý Thức</b> (phần nổi). Nhưng thứ quyết định tiền ở lại hay đội nón ra đi lại nằm ở <b>Tâm Thức</b> (phần rễ). Khi bạn chi tiền trong sự oán trách, bạn đang xua đuổi tiền. Khi bạn chi tiền trong sự biết ơn thuần khiết, <b class="gold">Dòng Tiền Bình An</b> mới tuôn chảy ngược về!
+  <section class="k-sec" id="tam-thuc">
+  <div class="k-tag">Phần tâm thức</div>
+  <h2 class="k-h2">Không chỉ đếm tiền, <em>còn nhìn lòng mình</em></h2>
+  <div class="k-grid4" style="margin-top:16px;">
+    <div class="k-card k-mini"><i>😊</i><b>Ghi cảm xúc</b><span>biết ơn, lo âu, tự động</span></div>
+    <div class="k-card k-mini"><i>⚡</i><b>Thấy chỗ lo</b><span>khoản nào làm bạn xót</span></div>
+    <div class="k-card k-mini"><i>🔒</i><b>Nút chặn</b><span>đang kẹt ở đâu</span></div>
+    <div class="k-card k-mini"><i>🌱</i><b>Thực hành</b><span>1 việc nhỏ để gỡ</span></div>
+  </div>
+  <div class="tc-may" style="margin:18px auto 0;"><img src="../assets/lp-moi-trang-chu.jpg" alt="Khối Tâm thức tiền trên Trang chủ app" width="606" height="1314" loading="lazy"></div>
+</section>
+
+<section class="k-sec">
+    <div class="k-tag">Mở khoá xong, bạn có</div>
+    <h2 class="k-h2">6 việc app <em>làm cùng bạn</em></h2>
+    <div class="k-grid4" style="margin-top:16px;">
+      <div class="k-card k-mini"><i>✍️</i><b>Ghi 1 chạm</b><span>kèm cảm xúc</span></div>
+      <div class="k-card k-mini"><i>🏦</i><b>Nhập sao kê</b><span>file ngân hàng</span></div>
+      <div class="k-card k-mini"><i>🔁</i><b>Khoản cố định</b><span>tới ngày bấm Ghi</span></div>
+      <div class="k-card k-mini"><i>📊</i><b>Tổng kết</b><span>tuần, tháng, năm</span></div>
+      <div class="k-card k-mini"><i>💳</i><b>Quản lý nợ</b><span>trả khoản nào trước</span></div>
+      <div class="k-card k-mini"><i>🎯</i><b>Điểm Nghiệp</b><span>gỡ gốc chỗ kẹt</span></div>
     </div>
   </section>
 
-  <!-- SECTION 3: BẢNG SO SÁNH -->
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Đối đầu trực diện</div>
-    <h2 class="lp-h2 lp-h2-center">App thu chi thường<br><span class="gold">vs Sổ Dòng Tiền Tâm Thức</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-vs-list">
-      <div class="lp-vs-row lp-vs-head-row">
-        <div class="lp-vs-crit"></div>
-        <div class="lp-vs-item no lp-vs-head-label">❌ App thu chi thường</div>
-        <div class="lp-vs-item yes lp-vs-head-label">✅ Sổ Dòng Tiền Tâm Thức</div>
-      </div>
-      <div class="lp-vs-row">
-        <div class="lp-vs-crit">Góc nhìn cốt lõi</div>
-        <div class="lp-vs-item no">❌ Chỉ đếm con số khô khan ở tầng Ý Thức (phần ngọn)</div>
-        <div class="lp-vs-item yes">✅ Quản trị tần số rung động &amp; cội nguồn năng lượng tiền (phần rễ)</div>
-      </div>
-      <div class="lp-vs-row">
-        <div class="lp-vs-crit">Phân loại dòng tiền</div>
-        <div class="lp-vs-item no">❌ Chỉ phân loại Thu nhập vs. Chi tiêu</div>
-        <div class="lp-vs-item yes">✅ Bắt quả tang Dòng Tiền Bình An (sinh sôi) vs. Dòng Tiền Sợ Hãi (bất an, rủi ro, nợ nần)</div>
-      </div>
-      <div class="lp-vs-row">
-        <div class="lp-vs-crit">Thái độ khi chi tiền</div>
-        <div class="lp-vs-item no">❌ Ghi nhận sự mất mát ("ví xẹp đi", "trả nợ") → kích hoạt tâm thức thiếu thốn</div>
-        <div class="lp-vs-item yes">✅ Đo lường lòng biết ơn thanh khoản → biến khoản chi thành hạt giống phước báu nuôi 5 Trụ Cột Năng Lượng Bản Thể</div>
-      </div>
-      <div class="lp-vs-row">
-        <div class="lp-vs-crit">Khi tiền về tài khoản</div>
-        <div class="lp-vs-item no">❌ Hoặc dửng dưng ("hiển nhiên"), hoặc vui kiêu hãnh → dễ thất thoát</div>
-        <div class="lp-vs-item yes">✅ Mở toang Nút Chặn Dòng Tiền #2 — đón nhận với lòng biết ơn thuần khiết</div>
-      </div>
-      <div class="lp-vs-row">
-        <div class="lp-vs-crit">Thấy người khác chi/nhận tiền</div>
-        <div class="lp-vs-item no">❌ Thờ ơ ("không phải việc của mình") hoặc ganh tị, phán xét ngầm → tự khoá dòng tiền</div>
-        <div class="lp-vs-item yes">✅ Mở toang Nút Chặn #1 &amp; #4 — hân hoan trước sự lưu thông thịnh vượng của người khác</div>
-      </div>
-      <div class="lp-vs-row">
-        <div class="lp-vs-crit">Xử lý nợ nần</div>
-        <div class="lp-vs-item no">❌ Dùng từ "nợ / đòi nợ" → rớt xuống năng lượng lo âu, trốn chạy</div>
-        <div class="lp-vs-item yes">✅ Chuyển tiếp sang "Thanh khoản / Tất toán" → giải phóng dòng tiền kẹt</div>
-      </div>
-      <div class="lp-vs-row">
-        <div class="lp-vs-crit">Cảm nhận sau khi dùng</div>
-        <div class="lp-vs-item no">❌ Càng ghi chép càng căng thẳng, ám ảnh bởi khoản nợ</div>
-        <div class="lp-vs-item yes">✅ Lồng ngực phẳng lặng, bình an, tự tin cầm lái vận mệnh tài chính</div>
-      </div>
-    </div>
-    <div style="text-align:center;margin-top:22px;">
-      <a class="lp-cta" href="#dang-ky">Tôi muốn chuyển sang cột bên phải — <s class="lp-old-inline lp-old-cta">999.000đ</s> <span class="tc-lp-price">199.000đ</span> →</a>
+  <section class="k-sec">
+    <div class="k-tag">Nghe có quen không?</div>
+    <h2 class="k-h2">Càng ghi chép<br><em>càng xót ruột</em></h2>
+    <div class="k-cmp">
+      <div class="k-cmp-h"><b class="n">✕ Sổ thường</b><b class="y">✓ Sổ Tâm Thức</b></div>
+      <div class="k-cmp-r"><span class="n">Chi xong chỉ thấy ví xẹp đi</span><span class="y">Nhìn được mình chi trong sợ hay biết ơn</span></div>
+      <div class="k-cmp-r"><span class="n">Cuối tháng không hiểu sao hụt</span><span class="y">Tổng kết chỉ ra tiền chảy đi đâu</span></div>
+      <div class="k-cmp-r"><span class="n">Nợ nhiều, không biết trả đâu trước</span><span class="y">Có thứ tự trả nợ rõ ràng</span></div>
     </div>
   </section>
 
-  <!-- SECTION 4: 4 TÍNH NĂNG LÕI -->
-  <section class="lp-section">
-    <div class="lp-eyebrow-label">4 tính năng lõi</div>
-    <h2 class="lp-h2">Bẻ khoá thịnh vượng<br><span class="gold">trên app</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-program-grid">
-      <div class="lp-program-item">
-        <div class="lp-program-num">1</div>
-        <div class="lp-program-ten">Trắc Nghiệm Chấm Điểm Nghiệp Tiền</div>
-        <div class="lp-program-mota">Siêu âm chính xác vị trí rò rỉ dòng tiền theo 5 Trụ Cột Năng Lượng Bản Thể. Gọi tên chính xác mô thức nghiệp cũ đang chi phối bạn.</div>
+  <section class="k-sec s-full s-toi s-vs">
+    <div class="k-tag">Chỉ có ở đây</div>
+    <h2 class="k-h2">App thu chi thường<br><em>không hỏi những điều này</em></h2>
+    <div class="k-vsx" id="k-vsx">
+      <div class="k-vsx-band"></div>
+      <div class="k-vsx-head"><span></span><b>App<br>thường</b><b class="y">Sổ<br>Tâm Thức</b></div>
+      <div class="k-vsx-row" style="--d:0s"><span>Hỏi cảm nhận mỗi lần ghi tiền</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:.16s"><span>Chấm điểm nghiệp tiền 5 trụ cột</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:.32s"><span>Chỉ ra nút chặn đang lặp lại</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:.48s"><span>Truy gốc niềm tin cũ về tiền</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:.64s"><span>Đổi "sợ nợ" thành kế hoạch thanh khoản</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-row" style="--d:.8s"><span>Cam kết tháng gắn với trụ cần chữa</span><i class="n">✕</i><i class="y">✓</i></div>
+      <div class="k-vsx-score">
+        <div class="k-sc"><small>App thường</small><div class="bar"><u style="--w:0%"></u></div><b>0/6</b></div>
+        <div class="k-sc y"><small>Sổ Tâm Thức</small><div class="bar"><u style="--w:100%"></u></div><b>6/6</b></div>
       </div>
-      <div class="lp-program-item">
-        <div class="lp-program-num">2</div>
-        <div class="lp-program-ten">Bác Sĩ Siêu Âm 4 Nút Chặn Dòng Tiền</div>
-        <div class="lp-program-mota">Đo qua Vibe Check mỗi lần Ghi Chép Hàng Ngày — Nút #1: rung động khi thấy người khác nhận tiền. Nút #2: biết ơn khi chính mình nhận tiền. Nút #3: chuyển hoá nỗi xót tiền khi chi tiêu. Nút #4: triệt tâm phán xét khi thấy người khác chi tiền.</div>
-      </div>
-      <div class="lp-program-item">
-        <div class="lp-program-num">3</div>
-        <div class="lp-program-ten">Hạt Giống Phước - Nghiệp</div>
-        <div class="lp-program-mota">Sổ ghi nhận gốc rễ niềm tin cũ về tiền — viết ra sự kiện gốc, nhận diện Nút Chặn đang lặp lại để gỡ tận rễ thay vì chỉ né tránh.</div>
-      </div>
-      <div class="lp-program-item">
-        <div class="lp-program-num">4</div>
-        <div class="lp-program-ten">Mục Tiêu &amp; Cam Kết + Quản Lý Nợ</div>
-        <div class="lp-program-mota">Đặt hạn mức từng danh mục TRƯỚC khi tiêu, tự chia ngân sách theo tuần — và chiến lược Đà Thắng Nhỏ/Diệt Lãi Cao để tất toán nợ nhanh nhất.</div>
-      </div>
-    </div>
-
-  </section>
-
-  <section class="lp-section">
-    <div class="lp-letter">
-      Cuốn sổ này không hỏi bạn kiếm được bao nhiêu — nó hỏi bạn đang đón nhận và buông ra dòng tiền bằng rung động nào. Số dư trong tài khoản chỉ là Quả. Nhân thật sự nằm ở khoảnh khắc bạn nhận tiền, chi tiền, và nhìn người khác làm điều đó. Sửa đúng Nhân, Quả tự thay đổi.
-      <span class="signed">— Lê Tú Quỳnh</span>
     </div>
   </section>
 
-  <!-- SECTION 5: HỌC VIÊN CHIA SẺ (thay case study — xem ghi chú cuối trang) -->
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Người dẫn đường &amp; học viên</div>
-    <h2 class="lp-h2 lp-h2-center">Chia sẻ từ hành trình<br><span class="gold">Tâm Thức Tài Chính</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-founder">
-      <img src="../assets/lp-founder.jpg" alt="Lê Tú Quỳnh">
-      <h3>Lê Tú Quỳnh</h3>
-      <div class="role">Nhà Huấn Luyện Tâm Thức Tài Chính · Sáng Lập Hệ Sinh Thái HIỂU</div>
-      <div class="lp-founder-stats">
-        <div class="lp-founder-stat"><div class="num">154K</div><div class="lbl">Người theo dõi Facebook</div></div>
-        <div class="lp-founder-stat"><div class="num">60+</div><div class="lbl">Học viên khoá Tâm Thức Tài Chính</div></div>
-        <div class="lp-founder-stat"><div class="num">10K+</div><div class="lbl">Bài viết đã đăng</div></div>
-        <div class="lp-founder-stat"><div class="num">6 tháng</div><div class="lbl">Từ 25K → 130K followers</div></div>
-      </div>
-      <p>Trước khi trở thành người huấn luyện, Tú Quỳnh cũng từng đi qua giai đoạn khủng hoảng thật sự: Covid khiến việc kinh doanh đình trệ, đầu tư khó khăn, tài chính áp lực, sức khỏe xuống dốc và cả những biến cố tình cảm cùng lúc ập đến. Cuốn sổ này số hoá lại đúng phương pháp đã giúp Quỳnh xây dựng lại từ con số 0 — để dùng mỗi ngày, không chỉ trong 1 khoá học 30 ngày.</p>
-      <div class="lp-founder-tags">
-        <span class="lp-founder-tag">Covid — kinh doanh đình trệ</span>
-        <span class="lp-founder-tag">Đầu tư khó khăn</span>
-        <span class="lp-founder-tag">Tài chính áp lực</span>
-        <span class="lp-founder-tag">Sức khỏe xuống dốc</span>
-      </div>
+  <section class="k-sec s-full s-cam" id="cach-lam">
+    <div class="k-tag">Cách dùng</div>
+    <h2 class="k-h2">Bạn sẽ dùng app<br><em>như thế này</em></h2>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">1</span><h3>Lần đầu: chấm điểm</h3></div>
+      <p class="tc-mo">Trả lời câu hỏi, thấy 5 trụ cột của mình.</p>
+      <div class="tc-may"><img src="../assets/lp-moi-cham-diem.jpg" alt="Biểu đồ điểm nghiệp" width="606" height="1314" loading="lazy"></div>
+      <div class="k-res">Kết quả: biết mình yếu nhất ở đâu</div>
     </div>
 
-    <div class="lp-testi-list">
-      <div class="lp-testi-card">
-        <div class="lp-testi-shot"><img src="../assets/lp-testi-le-thi-lan.jpg" alt="Chia sẻ của chị Lê Thị Lan"></div>
-        <div class="lp-testi-meta">
-          <div class="lp-testi-avatar">LL</div>
-          <div><div class="lp-testi-name">Chị Lê Thị Lan</div><div class="lp-testi-role">Học viên khoá Tâm Thức Tài Chính</div></div>
-        </div>
-      </div>
-      <div class="lp-testi-card">
-        <div class="lp-testi-shot"><img src="../assets/lp-testi-hien-ha.jpg" alt="Chia sẻ của chị Hien Ha"></div>
-        <div class="lp-testi-meta">
-          <div class="lp-testi-avatar">HH</div>
-          <div><div class="lp-testi-name">Chị Hien Ha</div><div class="lp-testi-role">Học viên khoá Tâm Thức Tài Chính</div></div>
-        </div>
-      </div>
-      <div class="lp-testi-card">
-        <div class="lp-testi-shot"><img src="../assets/lp-testi-quynh-huong.jpg" alt="Chia sẻ của chị Quỳnh Hương"></div>
-        <div class="lp-testi-meta">
-          <div class="lp-testi-avatar">QH</div>
-          <div><div class="lp-testi-name">Chị Quỳnh Hương</div><div class="lp-testi-role">Học viên khoá Tâm Thức Tài Chính</div></div>
-        </div>
-      </div>
-      <div class="lp-testi-card">
-        <div class="lp-testi-shot"><img src="../assets/lp-testi-linh-khuc.jpg" alt="Chia sẻ của chị Linh Khúc"></div>
-        <div class="lp-testi-meta">
-          <div class="lp-testi-avatar">LK</div>
-          <div><div class="lp-testi-name">Chị Linh Khúc</div><div class="lp-testi-role">Học viên khoá Tâm Thức Tài Chính</div></div>
-        </div>
-      </div>
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">2</span><h3>Mỗi ngày: ghi 30 giây</h3></div>
+      <p class="tc-mo">Gõ số, chọn mục, chọn lòng mình đang thế nào.</p>
+      <div class="tc-may"><img src="../assets/lp-moi-ghi-chep.jpg" alt="Màn hình ghi chép" width="606" height="1314" loading="lazy"></div>
+      <div class="k-res">Kết quả: thấy tiền đi kèm cảm xúc gì</div>
     </div>
-    <div class="lp-shot-cap" style="margin-top:14px;">Chia sẻ thật từ học viên khoá Tâm Thức Tài Chính của Tú Quỳnh — Sổ Dòng Tiền Tâm Thức số hoá lại đúng phương pháp này để dùng mỗi ngày. Phản hồi trực tiếp về app sẽ được cập nhật khi có.</div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">3</span><h3>Khoản cố định: 1 chạm</h3></div>
+      <p class="tc-mo">Khai 1 lần, tới ngày bấm Ghi.</p>
+      <div class="tc-may"><img src="../assets/lp-moi-co-dinh.jpg" alt="Màn hình khoản cố định" width="606" height="1314" loading="lazy"></div>
+      <div class="k-res">Kết quả: không quên tiền nhà, học phí</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">4</span><h3>Nhập sao kê ngân hàng</h3></div>
+      <p class="tc-mo">Chọn file Excel, CSV tải từ app ngân hàng.</p>
+      <div class="tc-may"><img src="../assets/lp-moi-sao-ke.jpg" alt="Màn hình nhập sao kê" width="606" height="1314" loading="lazy"></div>
+      <div class="k-res">Kết quả: khỏi gõ lại từng khoản</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">5</span><h3>Trả nợ theo thứ tự</h3></div>
+      <p class="tc-mo">Khai từng khoản, app xếp khoản trả trước.</p>
+      <div class="tc-may"><img src="../assets/lp-moi-no.jpg" alt="Màn hình quản lý nợ" width="606" height="1314" loading="lazy"></div>
+      <div class="k-res">Kết quả: biết dồn tiền vào đâu</div>
+    </div>
+
+    <div class="k-card k-step">
+      <div class="k-step-h"><span class="k-num">6</span><h3>Nhìn lại: tuần, tháng, năm</h3></div>
+      <p class="tc-mo">Thấy cả số tiền và cảm xúc đi cùng.</p>
+      <div class="tc-may"><img src="../assets/lp-moi-tong-ket.jpg" alt="Màn hình tổng kết" width="606" height="1314" loading="lazy"></div>
+      <div class="k-res">Kết quả: thấy mình đang lời hay hụt</div>
+    </div>
+    <div class="k-lbl" style="display:block;text-align:center;">Ảnh chụp app thật · số liệu mẫu</div>
   </section>
 
-  <!-- SECTION 6: BẢNG GIÁ -->
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Bảng giá &amp; ưu đãi</div>
-    <h2 class="lp-h2 lp-h2-center">Mở khoá<br><span class="gold">TRỌN ĐỜI — chỉ <s class="lp-old-inline lp-old-h2">999.000đ</s> <span class="tc-lp-price">199.000đ</span></span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-price-card">
-      <div class="lp-price-badge">🎁 Ưu đãi dành riêng cho ai vào từ trang này</div>
+  <section class="k-sec" id="xem-that">
+    <span class="k-tag">Màn hình app thật</span>
+    <h2 class="k-h2">Không tin?<br><em>Xem bên trong</em></h2>
+    <p class="k-sub">👉 Vuốt ngang để xem từng màn hình</p>
+    <div class="lp-gallery">
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-trang-chu.jpg" alt="Màn hình Trang chủ trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Trang chủ</b><span>Tâm thức tiền của tháng.</span></figcaption></figure>
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-menu.jpg" alt="Màn hình Đủ mọi mục trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Đủ mọi mục</b><span>Mỗi ngày, nhìn lại, tâm thức.</span></figcaption></figure>
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-ghi-chep.jpg" alt="Màn hình Ghi chép trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Ghi chép</b><span>Lúc này lòng bạn thế nào?</span></figcaption></figure>
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-co-dinh.jpg" alt="Màn hình Khoản cố định trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Khoản cố định</b><span>Tới ngày bấm Ghi.</span></figcaption></figure>
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-sao-ke.jpg" alt="Màn hình Nhập sao kê trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Nhập sao kê</b><span>File đọc ngay trên máy bạn.</span></figcaption></figure>
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-tong-ket.jpg" alt="Màn hình Tổng kết trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Tổng kết</b><span>Tuần, tháng, năm.</span></figcaption></figure>
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-no.jpg" alt="Màn hình Quản lý nợ trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Quản lý nợ</b><span>Khoản nào trả trước.</span></figcaption></figure>
+      <figure class="lp-gal-item"><div class="lp-gal-phone"><img src="../assets/lp-moi-cham-diem.jpg" alt="Màn hình Điểm Nghiệp trong app" width="606" height="1314" loading="lazy"></div><figcaption><b>Điểm Nghiệp</b><span>5 trụ cột.</span></figcaption></figure>
+    </div>
+    <div class="lp-gal-note">Ảnh chụp app thật · số liệu của người dùng mẫu</div>
+    <a class="k-demo-link" href="../?promo=lp199k#thiet-lap-nhanh">📊 Làm thử bài chấm điểm miễn phí →</a>
+  </section>
+
+  <section class="k-sec">
+    <div class="k-tag">Người dẫn đường</div>
+    <h2 class="k-h2">Mình đã đi qua<br><em>đoạn kẹt tiền đó</em></h2>
+    <div class="k-person k-card" style="margin-top:16px;">
+      <img src="../assets/lp-founder.jpg" alt="Lê Tú Quỳnh" loading="lazy">
+      <div><h3>Lê Tú Quỳnh</h3><p>Huấn luyện Tâm Thức Tài Chính · Sáng lập Hệ Sinh Thái HIỂU</p></div>
+    </div>
+    <div class="k-stats">
+      <div><b>154K</b>người theo dõi</div><div><b>60+</b>học viên tài chính</div><div><b>10K+</b>bài đã đăng</div>
+    </div>
+    <div class="k-pills" style="justify-content:center;margin:14px 0;"><span class="k-pill">Covid, kinh doanh đình trệ</span><span class="k-pill">Đầu tư khó khăn</span><span class="k-pill">Áp lực tiền</span><span class="k-pill">Sức khoẻ xuống dốc</span></div>
+    <details class="lp-founder-more"><summary>Xem câu chuyện</summary><p>Covid khiến việc kinh doanh đình trệ, đầu tư khó khăn, tài chính áp lực, sức khoẻ xuống dốc và biến cố tình cảm cùng lúc ập đến. Cuốn sổ này số hoá đúng phương pháp đã giúp Quỳnh xây lại từ con số 0.</p></details>
+  </section>
+
+  <section class="k-sec s-full s-fb">
+    <div class="k-tag">Học viên nói gì</div>
+    <h2 class="k-h2">"Mình đã được chuyển hoá<br><em>từ bên trong"</em></h2>
+    <p class="k-sub">👉 Vuốt ngang · bấm ảnh để xem lớn</p>
+    <div class="vuot">
+      <figure class="lp-testi-card"><div class="lp-testi-shot"><img src="../assets/lp-testi-le-thi-lan.jpg" alt="Tin nhắn của chị Lê Thị Lan" loading="lazy"></div><div class="lp-testi-meta"><div class="lp-testi-name">Chị Lê Thị Lan</div></div></figure>
+      <figure class="lp-testi-card"><div class="lp-testi-shot"><img src="../assets/lp-testi-hien-ha.jpg" alt="Tin nhắn của chị Hien Ha" loading="lazy"></div><div class="lp-testi-meta"><div class="lp-testi-name">Chị Hien Ha</div></div></figure>
+      <figure class="lp-testi-card"><div class="lp-testi-shot"><img src="../assets/lp-testi-quynh-huong.jpg" alt="Tin nhắn của chị Quỳnh Hương" loading="lazy"></div><div class="lp-testi-meta"><div class="lp-testi-name">Chị Quỳnh Hương</div></div></figure>
+      <figure class="lp-testi-card"><div class="lp-testi-shot"><img src="../assets/lp-testi-linh-khuc.jpg" alt="Tin nhắn của chị Linh Khúc" loading="lazy"></div><div class="lp-testi-meta"><div class="lp-testi-name">Chị Linh Khúc</div></div></figure>
+    </div>
+    <div class="lp-need">Đây là chia sẻ của học viên khoá Tâm Thức Tài Chính, chưa phải phản hồi về app. Kết quả mỗi người khác nhau.</div>
+  </section>
+
+  <section class="k-sec">
+    <div class="k-tag">Dành cho ai</div>
+    <h2 class="k-h2">App hợp với bạn <em>nếu…</em></h2>
+    <div class="k-chips" style="margin-top:14px;">
+      <div class="k-chip">✓ Có làm ra tiền mà không giữ được</div>
+      <div class="k-chip">✓ Đang nợ, muốn nhìn thẳng và gỡ dần</div>
+      <div class="k-chip">✓ Chịu ghi thật mỗi ngày</div>
+      <div class="k-chip x">⛔ Tìm mẹo phong thuỷ để tiền tự đến</div>
+      <div class="k-chip x">⛔ Chưa muốn mở con số thật ra xem</div>
+    </div>
+  </section>
+
+  <section class="k-sec" id="gia">
+    <div class="k-tag">Ưu đãi</div>
+    <h2 class="k-h2">Mở khoá <em>trọn đời</em></h2>
+    <div class="lp-price-card" style="margin-top:14px;">
+      <div class="lp-price-badge">🎁 Giá riêng cho trang này</div>
       <div class="lp-price-stack">
         <div class="lp-price-label">Giá gốc</div>
         <div class="lp-price-old">999.000đ</div>
         <div class="lp-price-arrow">⬇</div>
-        <div class="lp-price-label lp-price-label-new">Giá ưu đãi hôm nay <span class="tc-lp-off lp-price-off">-80%</span></div>
+        <div class="lp-price-label lp-price-label-new">Giá ưu đãi <span class="tc-lp-off lp-price-off">-80%</span></div>
         <div class="lp-price-new tc-lp-price">199.000đ</div>
-        <div class="lp-price-save">💰 Bạn tiết kiệm ngay <b class="tc-lp-save">800.000đ</b></div>
+        <div class="lp-price-save">💰 Tiết kiệm <b class="tc-lp-save">800.000đ</b></div>
       </div>
-      <div class="lp-countdown tc-lp-countdown-wrap" style="margin:4px 0 16px;">⏰ Giá này chỉ giữ trong <span class="tc-lp-countdown-time">60:00</span> — hết giờ tự lên <b>299.000đ</b></div>
-      <div class="lp-price-perday">
-        <div class="lp-price-perday-big">≈ <b class="tc-lp-perday">545đ</b> / ngày</div>
-        <div>nếu dùng trong 1 năm đầu — rẻ hơn 1 ly trà đá. Từ năm thứ 2 trở đi: <b>0đ</b>, vì bạn chỉ trả <b>1 lần duy nhất, dùng trọn đời</b>.</div>
+      <div class="lp-countdown tc-lp-countdown-wrap" style="margin:4px 0 14px;"><span style="display:block;width:100%;text-align:center;">⏰ Giữ giá trong <span class="tc-lp-countdown-time">60:00</span><small style="display:block;font-size:15px;color:#D6D3D1;margin-top:4px;">Hết giờ giá lên 299.000đ</small></span></div>
+      <div class="k-gets">
+        <div class="k-get"><i>📱</i>App dùng trọn đời, đủ tính năng</div>
+        <div class="k-get"><i>🧭</i>Điểm Nghiệp Tiền và 4 Nút Chặn</div>
+        <div class="k-get"><i>📉</i>Quản lý nợ và ngân sách</div>
+        <div class="k-get"><i>🤝</i>Giới thiệu bạn, nhận 20% hoa hồng</div>
       </div>
-      <div class="lp-price-why">
-        <div class="lp-price-why-title">💡 Vì sao mức giá này đặc biệt?</div>
-        <div class="lp-price-why-item">🎯 Đây là giá <strong>RIÊNG cho landing page này</strong> — trong app, các mốc mở khoá thường là 299.000đ / 599.000đ / 999.000đ tuỳ thời điểm bạn vào.</div>
-        <div class="lp-price-why-item">🔓 Nhận <strong>đầy đủ 100% tính năng</strong> giống hệt các mốc giá cao hơn — không bị cắt bớt vì trả ít hơn.</div>
-      </div>
-      <div class="lp-price-gets">
-        <div class="lp-price-gets-title">Mở khoá hôm nay, bạn nhận trọn bộ:</div>
-        <div class="lp-price-gets-item">✅ <span><b>Web App Sổ Dòng Tiền Tâm Thức</b> — dùng trọn đời</span></div>
-        <div class="lp-price-gets-item">✅ <span><b>Chấm Điểm Nghiệp Tiền 5 Trụ Cột</b> + Bác Sĩ Siêu Âm 4 Nút Chặn Dòng Tiền</span></div>
-        <div class="lp-price-gets-item">✅ <span>Hạt Giống Phước - Nghiệp, Mục Tiêu &amp; Cam Kết, Quản Lý Nợ, Tổng Kết Tuần/Tháng/Năm</span></div>
-        <div class="lp-price-gets-item">✅ <span>Ghi Chép Hàng Ngày + Kiến Thức Nền Tảng</span></div>
-        <div class="lp-price-gets-item">✅ <span>Chương trình giới thiệu bạn bè — <b>nhận 20% hoa hồng</b> mỗi người mua trọn đời</span></div>
-      </div>
-      <div class="lp-price-guarantee">🔁 <b>Dùng thử 7 ngày, không hợp thì hoàn 100% tiền</b> — không cần lý do, chỉ cần nhắn email đăng ký. Bạn gần như không có gì để mất.</div>
-      <button class="lp-cta lp-cta-pulse" style="margin-top:18px;border:none;cursor:pointer;" id="lp-open-signup">Đăng ký ngay — giữ giá <s class="lp-old-inline lp-old-cta">999.000đ</s> <span class="tc-lp-price">199.000đ</span> →</button>
-      <div class="lp-price-micro">🔒 Thanh toán 1 lần qua QR · Vào app ngay sau khi chuyển khoản</div>
+      <div class="lp-price-guarantee">🔁 <b>7 ngày không hợp, hoàn 100%.</b> Chỉ cần nhắn email đăng ký.</div>
+      <details class="xt"><summary>Vì sao giá này?</summary>Giá riêng cho trang này. Trong app các mốc thường là 299.000đ, 599.000đ, 999.000đ. Tính năng giống hệt nhau. Chia cho 1 năm chỉ khoảng <span class="tc-lp-perday">545đ</span> mỗi ngày.</details>
+      <button class="lp-cta lp-cta-pulse" style="margin-top:16px;border:none;cursor:pointer;width:100%;" id="lp-open-signup">Đăng ký ngay <span class="tc-lp-price">199.000đ</span> →</button>
+      <div class="lp-price-micro">🔒 Thanh toán QR · Tự xác nhận · Đóng 1 lần, không thuê bao</div>
     </div>
   </section>
 
-  <!-- SECTION 6b: ĐĂNG KÝ & THANH TOÁN (ngay tại trang, không cần qua app trước) -->
   <section class="lp-section" id="dang-ky">
     <div class="lp-eyebrow-label" style="text-align:center;">Đăng ký &amp; thanh toán</div>
-    <h2 class="lp-h2 lp-h2-center">Điền thông tin —<br><span class="gold">lấy mã QR ngay</span></h2>
+    <h2 class="lp-h2 lp-h2-center">Điền thông tin,<br><span class="gold">lấy mã QR ngay</span></h2>
     <div class="lp-h2-bar"></div>
-    <div class="lp-countdown tc-lp-countdown-wrap">⏰ Giá <s class="lp-old-inline">999.000đ</s> <span class="tc-lp-price">199.000đ</span> chỉ giữ trong <span class="tc-lp-countdown-time">60:00</span></div>
-
     <div class="lp-signup-card" id="lp-signup-form-wrap">
-      <label class="lp-signup-label">Họ và tên *</label>
-      <input class="lp-signup-input" id="lp-su-name" type="text" placeholder="Nguyễn Văn A">
-      <label class="lp-signup-label">Email *</label>
-      <input class="lp-signup-input" id="lp-su-email" type="email" placeholder="email@gmail.com">
-      <label class="lp-signup-label">Mật khẩu (để đăng nhập lại app sau này) *</label>
-      <input class="lp-signup-input" id="lp-su-pass" type="password" placeholder="Ít nhất 6 ký tự">
-      <label class="lp-show-pass"><input type="checkbox" id="lp-su-showpass"> Hiện mật khẩu để kiểm tra không gõ nhầm</label>
-      <div class="lp-save-note">📝 <b>Hãy ghi lại email + mật khẩu này</b> (chụp màn hình cũng được) — bạn sẽ dùng đúng 2 thứ này để vào app sau khi thanh toán.</div>
+      <label class="lp-signup-label" for="lp-su-name">Họ và tên *</label>
+      <input class="lp-signup-input" id="lp-su-name" type="text" placeholder="Nguyễn Văn A" autocomplete="name">
+      <label class="lp-signup-label" for="lp-su-email">Email *</label>
+      <input class="lp-signup-input" id="lp-su-email" type="email" placeholder="email@gmail.com" autocomplete="email">
+      <label class="lp-signup-label" for="lp-su-pass">Mật khẩu (để vào app) *</label>
+      <input class="lp-signup-input" id="lp-su-pass" type="password" placeholder="Ít nhất 6 ký tự" autocomplete="new-password">
+      <label class="lp-show-pass"><input type="checkbox" id="lp-su-showpass"> Hiện mật khẩu</label>
+      <div class="lp-save-note">📝 <b>Chụp lại email và mật khẩu này</b> để vào app sau khi thanh toán.</div>
       <div id="lp-signup-error" class="lp-signup-error" hidden></div>
       <button class="lp-cta" id="lp-su-submit" style="width:100%;margin-top:14px;border:none;cursor:pointer;">Xác nhận thông tin — lấy mã QR →</button>
-      <div style="text-align:center;margin-top:16px;">
-        <div class="lp-shot-cap" style="margin-bottom:10px;">Chưa chắc chắn?</div>
-        <a class="lp-cta-secondary" href="../?promo=lp199k#thiet-lap-nhanh">📊 Làm bài Chấm Điểm Nghiệp Tiền miễn phí trước →</a>
-        <div class="lp-shot-cap" style="margin-top:10px;">Không cần tài khoản · Ưu đãi vẫn được giữ khi bạn quay lại đăng ký</div>
-      </div>
     </div>
-
-    <div class="lp-signup-card" id="lp-payment-wrap" hidden>
-      <div id="lp-payment-inner"></div>
-    </div>
+    <div class="lp-signup-card" id="lp-payment-wrap" hidden><div id="lp-payment-inner"></div></div>
   </section>
 
-  <!-- SECTION 7: AI KHÔNG NÊN MUA -->
-  <section class="lp-section">
-    <h2 class="lp-h2 lp-h2-center">Ai <span class="gold">không nên</span><br>dùng app này?</h2>
-    <div class="lp-h2-bar"></div>
-    <p class="lp-h2-sub center">Để bảo vệ sự hanh thông và trường năng lượng bình an cho cộng đồng, chúng tôi xin phép từ chối phục vụ:</p>
-    <div class="lp-fit-chips">
-      <div class="lp-fit-chip">⛔ Người tìm kiếm mẹo phong thuỷ, cầu cúng tham lam để "tiền tự rơi trúng đầu" mà không chịu sửa rung động lồng ngực</div>
-      <div class="lp-fit-chip">⛔ Người có tư duy nạn nhân, thích đổ lỗi cho hoàn cảnh, né tránh không dám mở bảng tài chính thật để nhìn vào con số thật</div>
-      <div class="lp-fit-chip">⛔ Người mua app về chỉ để đếm con số khô khan, không sẵn sàng thực hành lòng biết ơn và sự khiêm hạ mỗi ngày</div>
-    </div>
-  </section>
-
-  <!-- SECTION 8: FAQ -->
-  <section class="lp-section">
-    <div class="lp-eyebrow-label" style="text-align:center;">Câu hỏi thường gặp</div>
-    <h2 class="lp-h2 lp-h2-center">Giải đáp<br><span class="gold">thắc mắc</span></h2>
-    <div class="lp-h2-bar"></div>
-    <div class="lp-faq">
-      <details class="lp-faq-item">
-        <summary>Tôi đang nợ ngập đầu thì có dùng để giải phóng nợ được không?</summary>
-        <div class="lp-faq-answer">Có. App giúp bạn chuyển hoá từ "ám ảnh sợ nợ" sang "chủ động thanh khoản" — Quản Lý Nợ tự tính chiến lược Đà Thắng Nhỏ/Diệt Lãi Cao, biết chính xác nên dồn tiền trả khoản nào trước.</div>
-      </details>
-      <details class="lp-faq-item">
-        <summary>App có an toàn, bảo mật thông tin tài chính cá nhân không?</summary>
-        <div class="lp-faq-answer">App không kết nối trực tiếp với tài khoản ngân hàng của bạn và không yêu cầu mật khẩu ngân hàng. Mọi số liệu ghi chép chỉ một mình bạn xem được.</div>
-      </details>
-      <details class="lp-faq-item">
-        <summary>Trả 199.000đ rồi có bị thu thêm hàng tháng không?</summary>
-        <div class="lp-faq-answer">Không. Đây là mức phí TRỌN ĐỜI, trả đúng 1 lần duy nhất, dùng mãi mãi — không phải gói theo tháng/năm, không tự động trừ tiền lần nào nữa.</div>
-      </details>
-      <details class="lp-faq-item">
-        <summary>Không giỏi ghi chép, sợ không kiên trì được thì sao?</summary>
-        <div class="lp-faq-answer">Ghi Chép Hàng Ngày chỉ mất khoảng 1 phút mỗi giao dịch, có sẵn danh mục gợi ý — không cần giỏi tính toán, chỉ cần ghi thật.</div>
-      </details>
+  <section class="k-sec">
+    <div class="k-tag">Hỏi nhanh</div>
+    <h2 class="k-h2">Giải đáp <em>thắc mắc</em></h2>
+    <div class="lp-faq" style="margin-top:14px;">
+      <details class="lp-faq-item" open><summary>Chuyển khoản xong thì sao?</summary><div class="lp-faq-answer">Trang tự xác nhận, mở khoá và hiện nút vào app. Chưa thấy, nhắn Zalo 0866849193.</div></details>
+      <details class="lp-faq-item"><summary>Đang nợ nhiều có dùng được không?</summary><div class="lp-faq-answer">Có. Quản Lý Nợ tính giúp bạn nên dồn tiền trả khoản nào trước.</div></details>
+      <details class="lp-faq-item"><summary>App có hỏi mật khẩu ngân hàng không?</summary><div class="lp-faq-answer">Không. Bạn chỉ chọn file sao kê đã tải về, file được đọc ngay trên máy bạn.</div></details>
+      <details class="lp-faq-item"><summary>Có thu phí hằng tháng không?</summary><div class="lp-faq-answer">Không. Trả một lần, dùng trọn đời.</div></details>
+      <details class="lp-faq-item"><summary>Sợ không kiên trì ghi được?</summary><div class="lp-faq-answer">Gõ số, chọn mục, bấm Lưu. Có cả nhập sao kê và khoản cố định.</div></details>
     </div>
   </section>
 
   <section class="lp-final">
-    <div class="lp-countdown tc-lp-countdown-wrap">⏰ Giá <s class="lp-old-inline">999.000đ</s> <span class="tc-lp-price">199.000đ</span> chỉ giữ trong <span class="tc-lp-countdown-time">60:00</span></div>
-    <a class="lp-cta" href="#dang-ky">Đăng ký ngay — mở khoá <s class="lp-old-inline lp-old-cta">999.000đ</s> <span class="tc-lp-price">199.000đ</span> →</a>
-    <div class="lp-cta-note">Trọn đời · Thanh toán 1 lần duy nhất · Không ràng buộc</div>
-    <div style="text-align:center;margin-top:20px;">
-      <div class="lp-shot-cap" style="margin-bottom:10px;">Vẫn còn lăn tăn?</div>
-      <a class="lp-cta-secondary" href="../?promo=lp199k#thiet-lap-nhanh">📊 Làm bài Chấm Điểm Nghiệp Tiền miễn phí →</a>
-      <div class="lp-shot-cap" style="margin-top:10px;">Không cần tài khoản · Ưu đãi vẫn được giữ khi bạn quay lại đăng ký</div>
-    </div>
+    <h2 class="lp-h2 lp-h2-center" style="margin-bottom:14px;color:#fff;">Sửa đúng Nhân,<br><span class="gold">Quả tự đổi</span></h2>
+    <a class="lp-cta" href="#dang-ky">Đăng ký ngay <span class="tc-lp-price">199.000đ</span> →</a>
+    <div class="lp-cta-note">Đóng 1 lần · Trọn đời</div>
   </section>
-
 </div>
+</main>
 
-<footer class="lp-footer">Bản quyền thuộc về Hệ Sinh Thái HIỂU — Sổ Dòng Tiền Tâm Thức (Lê Tú Quỳnh)</footer>
+<footer class="lp-footer">© 2026 Lê Tú Quỳnh · Hệ Sinh Thái <b style="color:#EA580C">HIỂU</b>, Hiểu để <b style="color:#EA580C">Hạnh Phúc</b><br>Hỗ trợ qua Zalo: <a href="https://zalo.me/0866849193" target="_blank" rel="noopener">0866 849 193</a></footer>
 
-<div class="lp-sticky">
-  <div class="lp-countdown-sm tc-lp-countdown-wrap">⏰ Giá <s class="lp-old-inline">999.000đ</s> <span class="tc-lp-price">199.000đ</span> còn <span class="tc-lp-countdown-time">60:00</span></div>
-  <a class="lp-cta" href="#dang-ky">Đăng ký ngay — <s class="lp-old-inline lp-old-cta">999.000đ</s> <span class="tc-lp-price">199.000đ</span> →</a>
-</div>
+<div class="lp-sticky"><a class="lp-cta" href="#gia">Xem ưu đãi &amp; đăng ký →</a></div>
+
+<script>
+// So sánh trượt vào khi cuộn tới + bấm ảnh tin nhắn để xem lớn
+(function(){
+  var v=document.getElementById('k-vsx');
+  if(v){ if('IntersectionObserver' in window) new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ v.classList.add('in'); o.disconnect(); } },{threshold:.15}).observe(v); else v.classList.add('in'); }
+  document.querySelectorAll('.lp-testi-shot img').forEach(function(img){
+    img.onclick=function(){
+      var b=document.createElement('div'); b.className='al-lb';
+      b.innerHTML='<button type="button" class="al-lb-x" aria-label="Đóng">✕</button><img alt="">';
+      b.querySelector('img').src=img.src; b.onclick=function(){ b.remove(); };
+      document.body.appendChild(b);
+    };
+  });
+})();
+</script>
+<script src="kieu-moi.js?v=2" defer></script>
 
 <!-- Tải SDK Supabase để TỰ ĐĂNG NHẬP thật ngay sau khi thanh toán xong (2026-10-01, chị Quỳnh yêu
      cầu) — không chỉ đưa link, mà gọi signInWithPassword() ngay trên trang này bằng đúng email/mật
