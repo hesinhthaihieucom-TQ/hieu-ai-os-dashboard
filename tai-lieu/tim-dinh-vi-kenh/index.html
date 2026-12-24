@@ -4,35 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tìm định vị kênh</title>
+<title>Tìm định vị kênh · Hệ Sinh Thái HIỂU</title>
+<meta name="description" content="Trả lời khoảng 10 câu hỏi để rõ kênh của bạn nên nói về gì, nói cho ai.">
+<meta name="theme-color" content="#EA580C">
+<link rel="icon" href="/he-sinh-thai-hieu/assets/images/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/he-sinh-thai-hieu/assets/images/logo.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hesinhthaihieu.com/tailieu/tim-dinh-vi-kenh/">
+<meta property="og:site_name" content="Hệ Sinh Thái HIỂU">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Kênh bạn nên nói về gì? Tìm định vị kênh">
+<meta property="og:description" content="Trả lời khoảng 10 câu hỏi để rõ kênh của bạn nên nói về gì, nói cho ai.">
+<meta property="og:image" content="https://hesinhthaihieu.com/tailieu/tim-dinh-vi-kenh/img/thumb-dinh-vi-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hesinhthaihieu.com/tailieu/tim-dinh-vi-kenh/img/thumb-dinh-vi-v1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#14201B;--panel:#1d2e27;--panel2:#24382f;--line:#34503f;--ink:#f2f6ef;--mute:#aebfb5;--acc:#c8f250;--acc-ink:#14201B;--hot:#ff8a5c}
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#FFF7ED;--line:#E5E7EB;--ink:#111827;--mute:#4B5563;--acc:#EA580C;--acc-d:#C2410C;--acc-ink:#fff;--hot:#C2410C;--bd:#FED7AA}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-header{background:var(--acc);color:var(--acc-ink)}
-header .in{max-width:680px;margin:0 auto;padding:22px 18px 20px}
-header small{display:block;font-weight:600;font-size:14px;opacity:.8}
-h1{margin:4px 0 0;font-size:clamp(32px,8vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.nav .in{max-width:680px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.nav img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+.nav small{display:block;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;line-height:1.2}
+.nav b{display:block;font-size:21px;font-weight:800;color:var(--acc);line-height:1.2}
+header{background:linear-gradient(180deg,#FFF7ED,#fff)}
+header .in{max-width:680px;margin:0 auto;padding:24px 16px 4px}
+header small{display:inline-block;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--acc-d);background:#fff;border:1px solid var(--bd);border-radius:999px;padding:5px 14px}
+h1{margin:12px 0 0;font-size:clamp(34px,9vw,48px);line-height:1.15;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--acc)}
+footer{border-top:1px solid var(--line);padding:22px 16px 34px;text-align:center;font-size:14px;color:var(--mute)}
+footer b{color:var(--ink)}footer a{font-weight:700}
 main{max-width:680px;margin:0 auto;padding:20px 16px 60px}
 .bar{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:0 0 6px}
 .bar button{min-height:32px;padding:0;border-radius:6px;background:transparent;display:flex;align-items:center}
 .bar button span{display:block;width:100%;height:6px;border-radius:3px;background:var(--line)}
 .bar button.on span{background:var(--acc)}
-.bar button.now span{background:var(--hot);height:8px}
+.bar button.now span{background:var(--ink);height:8px}
 .barnote{font-size:13px;color:var(--mute);margin:0 0 14px}
 .starts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.starts button{min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:transparent;color:var(--acc);border:1.5px dashed var(--line)}
+.starts button{min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:var(--panel2);color:var(--acc-d);border:1.5px dashed #FDBA74}
 .steps{padding-left:22px;margin:0 0 14px}.steps li{margin:0 0 8px}
-a{color:var(--acc)}
+a{color:var(--acc-d)}
+h2,h3{text-wrap:balance}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .thumbs figure{margin:0;position:relative}
 .thumbs img{width:84px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
 .thumbs button{position:absolute;top:4px;right:4px;min-height:28px;padding:2px 8px;font-size:13px;background:var(--bg);color:var(--ink)}
 .warn{background:var(--panel2);border-left:4px solid var(--hot);padding:10px 14px;border-radius:10px;margin:0 0 14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:0 0 16px}
+.card{background:var(--panel);border:1px solid var(--bd);box-shadow:0 18px 36px -26px rgba(124,45,18,.45);border-radius:18px;padding:20px 18px;margin:0 0 16px}
 .num{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 6px}
 h2{font-size:clamp(22px,5.4vw,28px);line-height:1.2;margin:0 0 8px;font-weight:800}
 h3{font-size:19px;line-height:1.25;margin:0 0 10px;font-weight:800}
@@ -41,10 +66,10 @@ p{margin:0 0 12px}
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
 textarea{min-height:120px}
 textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer}
-.go{background:var(--acc);color:var(--acc-ink)}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:12px;border:0;cursor:pointer}
+.go{background:linear-gradient(180deg,#FB923C,#EA580C);color:#fff;font-weight:800;box-shadow:0 10px 24px -12px rgba(234,88,12,.8)}
 .go:disabled{opacity:.45;cursor:default}
-.soft{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.soft{background:#fff;color:var(--acc-d);border:1.5px solid #FDBA74}
 .link{background:none;color:var(--mute);text-decoration:underline;padding:10px 6px;min-height:44px;font-weight:500}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
 .row .sp{flex:1}
@@ -54,13 +79,15 @@ button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-rad
 .fu{margin-top:16px;padding:14px;border-radius:14px;background:var(--panel2);border-left:4px solid var(--hot)}
 .fu b{display:block;color:var(--hot);font-size:14px;margin-bottom:4px}
 .fu p{margin:0 0 10px}
-.big{font-size:clamp(22px,5.6vw,30px);line-height:1.25;font-weight:800;color:var(--acc);margin:6px 0 12px}
+.big{font-size:clamp(22px,5.6vw,30px);line-height:1.3;font-weight:800;color:var(--acc-d);margin:6px 0 12px}
 .lbl{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 4px}
 ul{margin:0 0 12px;padding-left:20px}
 li{margin:0 0 4px}
+.nv{background:var(--panel2);border:2px solid var(--acc)}
+.cta{display:block;text-align:center;text-decoration:none;font-weight:800;color:#fff;background:linear-gradient(180deg,#FB923C,#EA580C);border-radius:12px;padding:14px 18px;min-height:48px}
 .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
 .pill{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--hot);color:#2a1208;margin-bottom:8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--ink);color:#fff;margin-bottom:8px}
 .tag.g{background:var(--acc);color:var(--acc-ink)}
 .idea{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
 .idea:first-of-type{border-top:0}
@@ -80,14 +107,14 @@ li{margin:0 0 4px}
 .err{color:var(--hot);font-weight:600}
 .tips{margin:0 0 12px;color:var(--ink)}
 details{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
-summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--acc);min-height:44px}
+summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--acc-d);min-height:44px}
 details .ex{padding:0 14px 12px}
 details .ex p{margin:0 0 4px}
 .tarow{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 0 6px}
 .tarow .lbl{margin:0}
 .mic{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:8px 16px;flex:none}
 .mic svg{width:18px;height:18px;fill:currentColor}
-.mic.on{background:var(--hot);color:#2a1208;border-color:var(--hot)}
+.mic.on{background:#DC2626;color:#fff;border-color:#DC2626}
 .part{min-height:1.2em;color:var(--mute);font-style:italic;font-size:15px;margin:6px 0 0}
 .kb{font-size:14px;color:var(--mute);margin:8px 0 0}
 .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:0 0 16px}
@@ -99,8 +126,10 @@ details .ex p{margin:0 0 4px}
 </style>
 </head>
 <body>
-<header><div class="in"><small>Kênh Nổ View · Chủ nhật 3/1</small><h1>Tìm định vị kênh</h1></div></header>
+<nav class="nav"><div class="in"><img src="/he-sinh-thai-hieu/assets/images/logo.png" alt="Logo Hệ Sinh Thái HIỂU"><div><small>Hệ Sinh Thái</small><b>HIỂU</b></div></div></nav>
+<header><div class="in"><small>Zoom tối 24/12</small><h1>Tìm định vị <em>kênh</em></h1></div></header>
 <main id="app"><div class="card"><p>Đang mở công cụ...</p></div></main>
+<footer><b>Hiểu Kênh</b> · Tú Quỳnh<br><a href="https://hesinhthaihieu.com/">Hệ Sinh Thái HIỂU</a></footer>
 <script>
 {
 const TYPES={
@@ -351,7 +380,8 @@ function intro(){
   h('p',{class:'hint'},'Không cần tài khoản Claude. Câu trả lời tự lưu trên máy bạn, tắt trang mở lại vẫn còn.'),
   h('label',{class:'lbl',for:'nm'},'Tên hoặc biệt danh của bạn'),
   h('input',{type:'text',id:'nm',value:S.name,autocomplete:'given-name',oninput:e=>{S.name=e.target.value;save()}}),
-  h('div',{class:'row'},h('button',{class:'go',onclick:()=>go(S.type&&QS().some(answered)?'q':'type')},S.type&&QS().some(answered)?'Làm tiếp':'Bắt đầu'))));
+  h('div',{class:'row'},h('button',{class:'go',onclick:()=>go(S.type&&QS().some(answered)?'q':'type')},S.type&&QS().some(answered)?'Làm tiếp':'Bắt đầu'))),
+  h('p',{class:'hint'},'Tham gia Kênh Nổ View, định vị của bạn sẽ được làm cụ thể và rõ hơn. ',h('a',{href:'/xay-kenh/kenh-no-view/',target:'_blank',rel:'noopener'},'Xem chương trình')));
 }
 
 function typeStep(){
@@ -449,11 +479,19 @@ function review(){
  show(...bar(),
   empty.length?h('div',{class:'warn'},h('p',{style:'margin:0 0 6px'},'Bạn còn bỏ trống câu '+empty.map(q=>qs.indexOf(q)+1).join(', ')+'. Trả lời đủ thì định vị sẽ đúng với bạn hơn.'),h('button',{class:'soft',onclick:()=>{S.back=true;go('q',qs.indexOf(empty[0]))}},'Trả lời câu '+(qs.indexOf(empty[0])+1))):'',
   getCard(''),
+  nvCard(),
   h('div',{class:'card'},h('h2',{},'Xem lại câu trả lời'),
    h('p',{class:'hint'},'Hướng kênh: '+TYPES[S.type].name+(S.sub.trim()?', '+S.sub.trim():'')+'. Câu lệnh ở trên tự cập nhật khi bạn sửa.'),
    h('button',{class:'link',onclick:()=>go('type')},'Đổi hướng kênh'),list));
 }
 
+function nvCard(){
+ return h('div',{class:'card nv'},h('p',{class:'num'},'Kênh Nổ View · 30 ngày cùng Tú Quỳnh'),
+  h('h2',{},'Muốn định vị cụ thể và rõ hơn?'),
+  h('p',{},'Bản làm hôm nay là bản đầu tiên. Vào Kênh Nổ View, tuần 1 bạn cùng Quỳnh chọn ngách và 3 câu mở đầu, đủ hẹp để người xem nhớ bạn. Sau đó mỗi ngày một việc nhỏ, có tổ, có người nhắc.'),
+  h('p',{class:'hint'},'Khai giảng thứ Bảy 2/1, nhận đăng ký đến hết 31/12.'),
+  h('a',{class:'cta',href:'/xay-kenh/kenh-no-view/',target:'_blank',rel:'noopener'},'Xem Kênh Nổ View →'));
+}
 function getCard(why){
  const txt=buildText();
  const box=h('textarea',{id:'pr',readonly:true,style:'min-height:180px','aria-label':'Câu lệnh định vị'});
@@ -471,7 +509,7 @@ function getCard(why){
    isNew?'':h('li',{},'Bấm dấu cộng hoặc biểu tượng ảnh trong ô chat, chọn 3 ảnh vừa chụp. Ảnh chỉ gửi cho AI của bạn.'),
    h('li',{},'Dán câu lệnh vào ô chat (trên điện thoại, giữ ngón tay vào ô rồi chọn Dán), bấm gửi.'),
    h('li',{},'Đọc kết quả. Muốn sửa thì nhắn tiếp ngay trong đó, ví dụ "viết câu định vị ngắn hơn" hoặc "giọng vui hơn".'),
-   h('li',{},'Chép câu định vị và 3 trụ nội dung vào biểu mẫu Chủ nhật.')),
+   h('li',{},'Lưu câu định vị và 3 trụ nội dung vào ghi chú để dùng khi làm bài.')),
   h('div',{class:'row'},b),det,opt);
  box.value=txt;return card;
 }
@@ -490,7 +528,7 @@ function profile(){
 }
 function rules(){
  const t=TYPES[S.type];
- return 'Tôi đang xây kênh Facebook Reels trong thử thách "Kênh Nổ View" 30 ngày: mỗi ngày tôi đăng một bài nhẹ, làm trong 10 đến 20 phút, dùng 10 mẫu nội dung có sẵn. Bạn hãy đóng vai một coach xây kênh giỏi và giúp tôi tìm định vị kênh.\n\n'
+ return 'Tôi đang xây kênh Facebook Reels và muốn đăng đều 30 ngày: mỗi ngày tôi đăng một bài nhẹ, làm trong 10 đến 20 phút, dùng 10 mẫu nội dung có sẵn. Bạn hãy đóng vai một coach xây kênh giỏi và giúp tôi tìm định vị kênh.\n\n'
  +(S.name.trim()?'Tên tôi là '+S.name.trim()+'. ':'')+'Kênh của tôi theo hướng: '+t.name+(S.sub.trim()?', cụ thể là '+S.sub.trim():'')+'.\n\n'
  +'Đây là câu trả lời của tôi:\n\n'+profile()+'\n\n'
  +'Điều tôi cần bạn làm:\n'
@@ -531,7 +569,7 @@ async function gen(fb){
    h('button',{class:'go',onclick:()=>gen(fb)},'Thử lại'),h('button',{class:'soft',onclick:()=>fallback('')},'Dùng ChatGPT hoặc Gemini'),h('button',{class:'link',onclick:()=>go('review')},'Về trang xem lại'))));
  }
 }
-function fallback(why){S.step='fb';show(getCard(why||'Ở đây chưa tạo trực tiếp được, bạn làm theo các bước dưới đây nhé.'),h('div',{class:'row'},h('button',{class:'link',onclick:()=>go('review')},'Về trang xem lại')))}
+function fallback(why){S.step='fb';show(getCard(why||'Ở đây chưa tạo trực tiếp được, bạn làm theo các bước dưới đây nhé.'),nvCard(),h('div',{class:'row'},h('button',{class:'link',onclick:()=>go('review')},'Về trang xem lại')))}
 
 async function copy(text,btn,box,det){
  const old=btn.textContent;
@@ -567,16 +605,17 @@ function result(){
    arr(kn.giu).length?h('div',{},h('p',{class:'lbl'},'Nên giữ'),h('ul',{},arr(kn.giu).map(x=>h('li',{},str(x))))):'',
    arr(kn.doi).length?h('div',{},h('p',{class:'lbl'},'Nên đổi'),h('ul',{},arr(kn.doi).map(x=>h('li',{},str(x))))):''):'',
   cm.length?h('div',{class:'card'},h('h3',{},'Nghĩ thêm cho rõ'),h('ul',{},cm.map(x=>h('li',{},str(x)))),h('p',{class:'note'},'Nếu trả lời được, bạn sửa câu tương ứng ở trang xem lại rồi tạo lại.')):'',
-  h('div',{class:'card'},h('h3',{},'Chép vào biểu mẫu Chủ nhật'),
+  h('div',{class:'card'},h('h3',{},'Lưu lại định vị của bạn'),
    h('p',{class:'lbl'},'Câu định vị kênh'),h('div',{class:'copybox'},str(r.dinh_vi)),
    h('p',{class:'lbl'},'3 trụ nội dung'),h('div',{class:'copybox'},tru),
    h('p',{class:'lbl'},'Mỗi ngày bạn dành được bao nhiêu phút cho kênh'),h('div',{class:'copybox'},mins||'(chưa chọn)'),
    h('div',{class:'row'},cbtn('Chép câu định vị',str(r.dinh_vi)),cbtn('Chép 3 trụ',tru),cbtn('Chép tất cả',all))),
+  nvCard(),
   h('div',{class:'card'},h('h3',{},'Muốn chỉnh gì?'),h('p',{class:'hint'},'Nói như đang nhắn cho coach. Claude sẽ viết lại toàn bộ theo ý bạn.'),micUI('fbk','Góp ý của bạn'),fbBox,h('p',{class:'part',id:'part-fbk','aria-live':'polite'}),
    h('div',{class:'row'},h('button',{class:'go',onclick:()=>{const v=S.fb.trim();if(v)gen(v);else $('fbk').focus()}},'Viết lại'),h('span',{class:'sp'}),
     h('button',{class:'soft',onclick:()=>go('review')},'Sửa câu trả lời'),
     h('button',{class:'link',onclick:ev=>{if(S.confirm){S={step:'intro',type:'',sub:'',i:0,name:'',ans:{},res:null,fb:'',back:false};go('intro')}else{S.confirm=true;ev.target.textContent='Bấm lần nữa để xóa hết';setTimeout(()=>{S.confirm=false},4000)}}},'Làm lại từ đầu'))),
-  h('p',{class:'note'},'Kết quả do AI viết từ câu trả lời của bạn. Bạn đọc lại và sửa cho đúng với mình trước khi nộp.')
+  h('p',{class:'note'},'Kết quả do AI viết từ câu trả lời của bạn. Bạn đọc lại và sửa cho đúng với mình trước khi dùng.')
  );
  fbBox.value=S.fb||'';
 }
