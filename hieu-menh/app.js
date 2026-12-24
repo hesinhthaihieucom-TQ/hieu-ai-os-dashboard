@@ -25,13 +25,23 @@
   function read() {
     var g = document.querySelector('input[name=g]:checked');
     var st = document.querySelector('input[name=st]:checked');
-    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, mi: $('f-mi').value, cal: (document.querySelector('input[name=cal]:checked') || {}).value || 'duong', leap: $('f-leap').checked ? 1 : 0, g: g ? g.value : 'nu', job: $('f-job').value.trim(), st: st ? st.value : '', fam: $('f-fam').value.trim(), pl: $('f-pl').value };
+    return { name: $('f-name').value.trim(), d: dSel.value, m: mSel.value, y: ySel.value, h: hSel.value, mi: $('f-mi').value, cal: (document.querySelector('input[name=cal]:checked') || {}).value || 'duong', leap: $('f-leap').checked ? 1 : 0, g: g ? g.value : 'nu', job: $('f-job').value.trim(), st: st ? st.value : '', fam: $('f-fam').value.trim(), pl: $('f-pl').value, plt: $('f-plt').value };
   }
+  /* ô nơi sinh hai tầng: chọn tỉnh thì ô huyện nạp đúng các quận huyện của tỉnh đó (dữ liệu trong geo-vn.js) */
+  function fillPl() {
+    var G = window.HM_GEO || [], t = $('f-plt').value, sel = $('f-pl'), html = '<option value="">Chọn quận, huyện</option>';
+    if (t !== '' && G[+t]) {
+      var P = G[+t];
+      html = '<option value="' + P[1] + ',' + P[2] + '" data-c="1">Không rõ huyện (lấy trung tâm tỉnh)</option>' + P[3].map(function (d) { return '<option value="' + d[1] + ',' + d[2] + '">' + d[0] + '</option>'; }).join('');
+    }
+    sel.innerHTML = html;
+  }
+  (function () { var G = window.HM_GEO || [], s = $('f-plt'); s.insertAdjacentHTML('beforeend', G.map(function (p, i) { return '<option value="' + i + '">' + p[0].replace(/^(Tỉnh|Thành phố) /, '') + '</option>'; }).join('')); s.addEventListener('change', function () { fillPl(); save(false); }); })();
   function save(done) { try { var v = read(); v.done = done ? 1 : 0; localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
   function restore() {
     try {
       var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!v) return null;
-      $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || ''; $('f-mi').value = v.mi || ''; $('f-pl').value = v.pl || '';
+      $('f-name').value = v.name || ''; dSel.value = v.d || ''; mSel.value = v.m || ''; ySel.value = v.y || ''; hSel.value = v.h || ''; $('f-mi').value = v.mi || ''; $('f-plt').value = v.plt || ''; fillPl(); $('f-pl').value = v.pl || '';
       var rc = document.querySelector('input[name=cal][value=' + (v.cal || 'duong') + ']'); if (rc) rc.checked = true; $('f-leap').checked = !!v.leap; toggleLeap();
       if (v.job || v.fam || v.st) $('extra').open = true;
       var r = document.querySelector('input[name=g][value=' + (v.g || 'nu') + ']'); if (r) r.checked = true;
@@ -43,7 +53,7 @@
   function toggleLeap() { var am = (document.querySelector('input[name=cal]:checked') || {}).value === 'am'; $('leap-w').hidden = !am; if (!am) $('f-leap').checked = false; }
   document.querySelectorAll('input[name=cal]').forEach(function (r) { r.addEventListener('change', function () { toggleLeap(); save(false); }); });
   $('f-leap').addEventListener('change', function () { save(false); });
-  ['f-name', 'f-d', 'f-m', 'f-y', 'f-h', 'f-mi', 'f-pl'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
+  ['f-name', 'f-d', 'f-m', 'f-y', 'f-h', 'f-mi', 'f-pl', 'f-plt'].forEach(function (id) { $(id).addEventListener('change', function () { save(false); }); });
   $('f-name').addEventListener('input', function () { save(false); });
   document.querySelectorAll('input[name=st]').forEach(function (r) { r.addEventListener('change', function () { save(false); }); });
   ['f-job', 'f-fam'].forEach(function (id) { $(id).addEventListener('input', function () { save(false); }); });
@@ -90,7 +100,8 @@
     var R = H.analyze({ fullName: v.name, day: v.d, month: v.m, year: v.y, hour: v.h === '' ? null : v.h, gender: v.g, today: new Date() });
     var okG = v.g === 'nam' || v.g === 'nu';
     var plv = (v.pl || '21.03,105.85').split(','), plOpt = $('f-pl').options[$('f-pl').selectedIndex];
-    v.plName = plOpt && v.pl ? plOpt.text : 'Hà Nội';
+    var ptOpt = $('f-plt').options[$('f-plt').selectedIndex];
+    v.plName = plOpt && v.pl && !plOpt.getAttribute('data-c') ? plOpt.text + (ptOpt && ptOpt.value ? ', ' + ptOpt.text : '') : (ptOpt && ptOpt.value ? ptOpt.text : 'Hà Nội');
     R.sao = window.HMSao ? window.HMSao.chart({ year: +v.y, month: +v.m, day: +v.d, hour: v.h === '' || v.h == null ? null : +v.h, minute: +v.mi || 0, lat: +plv[0], lon: +plv[1], tz: 7 }) : null;
     R.laSo = (window.HMTV && okG && v.h !== '' && v.h != null) ? window.HMTV.phanTich(window.HMTV.lapLaSo({ lunar: R.amLich, yearCanIdx: R.canChi.nam.canIdx, yearChiIdx: R.canChi.nam.chiIdx, hour: +v.h, gender: v.g })) : null;
     LAST = { v: v, R: R };
