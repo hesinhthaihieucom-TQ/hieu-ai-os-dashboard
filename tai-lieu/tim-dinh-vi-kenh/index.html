@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tìm định vị kênh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14201B;--panel:#1d2e27;--panel2:#24382f;--line:#34503f;--ink:#f2f6ef;--mute:#aebfb5;--acc:#c8f250;--acc-ink:#14201B;--hot:#ff8a5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:var(--acc);color:var(--acc-ink)}
+header .in{max-width:680px;margin:0 auto;padding:22px 18px 20px}
+header small{display:block;font-weight:600;font-size:14px;opacity:.8}
+h1{margin:4px 0 0;font-size:clamp(32px,8vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+main{max-width:680px;margin:0 auto;padding:20px 16px 60px}
+.bar{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:0 0 6px}
+.bar button{min-height:32px;padding:0;border-radius:6px;background:transparent;display:flex;align-items:center}
+.bar button span{display:block;width:100%;height:6px;border-radius:3px;background:var(--line)}
+.bar button.on span{background:var(--acc)}
+.bar button.now span{background:var(--hot);height:8px}
+.barnote{font-size:13px;color:var(--mute);margin:0 0 14px}
+.starts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.starts button{min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;background:transparent;color:var(--acc);border:1.5px dashed var(--line)}
+.steps{padding-left:22px;margin:0 0 14px}.steps li{margin:0 0 8px}
+a{color:var(--acc)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:84px;height:120px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.thumbs button{position:absolute;top:4px;right:4px;min-height:28px;padding:2px 8px;font-size:13px;background:var(--bg);color:var(--ink)}
+.warn{background:var(--panel2);border-left:4px solid var(--hot);padding:10px 14px;border-radius:10px;margin:0 0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin:0 0 16px}
+.num{font-size:14px;color:var(--mute);font-weight:600;margin:0 0 6px}
+h2{font-size:clamp(22px,5.4vw,28px);line-height:1.2;margin:0 0 8px;font-weight:800}
+h3{font-size:19px;line-height:1.25;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+textarea{min-height:120px}
+textarea:focus,input:focus,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer}
+.go{background:var(--acc);color:var(--acc-ink)}
+.go:disabled{opacity:.45;cursor:default}
+.soft{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.link{background:none;color:var(--mute);text-decoration:underline;padding:10px 6px;min-height:44px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.row .sp{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:600;min-height:44px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.fu{margin-top:16px;padding:14px;border-radius:14px;background:var(--panel2);border-left:4px solid var(--hot)}
+.fu b{display:block;color:var(--hot);font-size:14px;margin-bottom:4px}
+.fu p{margin:0 0 10px}
+.big{font-size:clamp(22px,5.6vw,30px);line-height:1.25;font-weight:800;color:var(--acc);margin:6px 0 12px}
+.lbl{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 4px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:0 0 4px}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.pill{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--hot);color:#2a1208;margin-bottom:8px}
+.tag.g{background:var(--acc);color:var(--acc-ink)}
+.idea{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.idea:first-of-type{border-top:0}
+.idea .n{font-weight:800;color:var(--acc);font-size:20px;grid-row:span 3}
+.idea .t{font-weight:700}
+.idea .m{font-size:14px;color:var(--mute)}
+.idea .o{font-style:italic}
+.copybox{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;user-select:text}
+.qa{padding:12px 0;border-top:1px solid var(--line)}
+.qa:first-child{border-top:0}
+.qa .a{white-space:pre-wrap;color:var(--mute)}
+.wait{display:flex;gap:14px;align-items:center}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--acc);animation:p 1s ease-in-out infinite}
+@keyframes p{50%{transform:scale(.5);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.note{font-size:14px;color:var(--mute)}
+.err{color:var(--hot);font-weight:600}
+.tips{margin:0 0 12px;color:var(--ink)}
+details{margin:0 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--acc);min-height:44px}
+details .ex{padding:0 14px 12px}
+details .ex p{margin:0 0 4px}
+.tarow{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 0 6px}
+.tarow .lbl{margin:0}
+.mic{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:8px 16px;flex:none}
+.mic svg{width:18px;height:18px;fill:currentColor}
+.mic.on{background:var(--hot);color:#2a1208;border-color:var(--hot)}
+.part{min-height:1.2em;color:var(--mute);font-style:italic;font-size:15px;margin:6px 0 0}
+.kb{font-size:14px;color:var(--mute);margin:8px 0 0}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:0 0 16px}
+.tcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border-radius:14px;padding:14px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-weight:500}
+.tcard b{font-size:17px}
+.tcard span{font-size:14px;color:var(--mute);font-weight:400;line-height:1.4}
+.tcard[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.tcard[aria-pressed=true] b{color:var(--acc)}
+</style>
+</head>
+<body>
+<header><div class="in"><small>Kênh Nổ View · Chủ nhật 3/1</small><h1>Tìm định vị kênh</h1></div></header>
+<main id="app"><div class="card"><p>Đang mở công cụ...</p></div></main>
+<script>
+{
+const TYPES={
+ kienthuc:{sx:{"nm": "Thảo", "s1": "Gần gũi, thực tế, dễ làm theo. Chuyện tiền nghe khô nên tôi muốn nói nhẹ nhàng như chị em tán gẫu.", "s2": ["Lên hình nói chuyện", "Có hôm bận tôi làm bài ảnh có chữ cho nhanh."], "s4": "Kênh mới, tôi vừa đổi tên trang thành \"Thảo Chi Tiêu Gia Đình\", chưa đăng bài nào.", "mau": "Kênh kiến thức hợp với M2, M5, M6, M4 và M7."},name:'Kiến thức, chuyên gia',desc:'Chia sẻ nghề hoặc dạy một kỹ năng: tài chính, tiếng Anh, kinh doanh, sức khỏe, công nghệ...',subPh:'Ví dụ: tài chính gia đình, tiếng Anh cho trẻ, bán hàng online',
+  tru:'trụ Kiến thức (mẹo, giải thích, sai lầm hay gặp), trụ Câu chuyện (của tôi, của học viên hoặc khách), trụ Góc nhìn và đời thường (quan điểm, một ngày làm nghề)',
+  note:'Kênh kiến thức nổ nhờ mỗi bài một ý dễ làm theo, câu mở nêu đúng nỗi lo của người xem, và có bằng chứng thật (số liệu, trước và sau).',
+  q:[
+  {id:'k1',t:'Bạn có chuyên môn hoặc kinh nghiệm gì mà người khác hay hỏi?',hint:'Nghề chính, nghề tay trái, hoặc điều bạn tự học và làm được. Kể làm bao lâu và kết quả cụ thể.',tips:['Bạn làm việc này bao lâu rồi?','Người quen hay hỏi bạn câu gì?','Bạn từng làm được kết quả cụ thể nào?'],
+   ex:['Tôi làm kế toán 8 năm. Ở nhà tôi lo toàn bộ chi tiêu, nhờ vậy hai vợ chồng trả hết nợ mua xe sau 2 năm. Chị em hay hỏi tôi cách chia lương và gửi tiết kiệm ở đâu.','Tôi dạy tiếng Anh cho trẻ tiểu học 7 năm, ở trung tâm và dạy kèm. Nhiều bé từ sợ tiếng Anh thành dám nói. Phụ huynh hay hỏi tôi kèm con ở nhà thế nào khi bố mẹ không giỏi tiếng Anh.'],
+   st:['Tôi làm ... được ... năm.','Người quen hay hỏi tôi về ...','Kết quả tôi từng làm được là ...'],min:10,fu:'Bạn làm việc này bao lâu rồi, và người ta hay hỏi bạn câu gì nhất?'},
+  {id:'k2',t:'Bạn muốn giúp ai?',hint:'Chọn một nhóm cụ thể: tuổi, nghề, hoàn cảnh. Người mới bắt đầu hay người đã biết chút ít?',tips:['Họ bao nhiêu tuổi, làm gì?','Họ đang ở mức nào: mới tinh hay đã thử rồi?','Họ lướt Facebook lúc nào?'],
+   ex:['Vợ chồng trẻ 25 đến 35 tuổi, đi làm văn phòng, có con nhỏ, lương hai người khoảng 20 đến 30 triệu mà cuối tháng vẫn hụt.','Bố mẹ có con 5 đến 10 tuổi, đi làm cả ngày, muốn con giỏi tiếng Anh nhưng không có thời gian và không tự tin kèm con.'],
+   st:['Tôi muốn giúp người ... tuổi, đang ...','Họ đang ở mức ...'],min:8,fu:'Người đó khoảng bao nhiêu tuổi, đang làm gì, và đang ở mức nào?'},
+  {id:'k3',t:'Họ đang vướng ở đâu?',hint:'Kể vấn đề họ hay than, điều họ đã thử mà chưa được. Đây là chất liệu cho câu mở 3 giây.',tips:['Họ hay than câu gì?','Họ đã thử cách nào mà chưa được?','Bạn từng vướng y như vậy không?'],
+   ex:['Lương về một tuần là hết, không biết tiền đi đâu, tải app ghi chép được vài hôm lại bỏ. Tôi cũng từng nợ thẻ gần 40 triệu, đến khi chia tiền ra 4 phong bì thì mới thoát.','Con học trung tâm mấy năm mà không dám nói, về nhà không ôn, bố mẹ không biết kèm nên hay la con.'],
+   st:['Họ hay than: "..."','Họ đã thử ... nhưng chưa được vì ...'],min:10,fu:'Họ hay than câu gì nhất, và đã thử cách nào mà chưa được?'},
+  {id:'k4',t:'Theo dõi bạn 2 đến 3 tháng, họ làm được gì?',hint:'Kết quả nhìn thấy được, đếm được thì càng tốt. Đây là lời hứa của kênh.',tips:['Họ làm được việc gì mới?','Tiền, thời gian hay cảm xúc của họ khác đi thế nào?'],
+   ex:['Tự lập được bảng chi tiêu tháng trong 15 phút, để dành ít nhất 10% lương ngay tháng đầu, vợ chồng bớt cãi nhau vì tiền.','Bố mẹ có 10 phút mỗi tối chơi tiếng Anh cùng con. Sau 3 tháng con dám nói câu đơn giản và tự giác ôn bài.'],
+   st:['Sau ... tháng, họ làm được ...','Họ không còn ...'],min:8,fu:'Sau vài tháng theo dõi bạn, họ làm được việc gì mà trước đây chưa làm được?'},
+  {id:'k5',t:'Cách bạn chia sẻ khác người khác ở đâu?',hint:'Câu chuyện riêng, phương pháp riêng, hoặc cách nói chuyện. Không cần giỏi nhất, chỉ cần khác và thật.',tips:['Phương pháp của bạn có gì đơn giản hơn?','Câu chuyện đời bạn có gì đặc biệt?','Người quen hay khen bạn điểm gì?'],
+   ex:['Tôi không dùng app, chỉ sổ tay và 4 cái phong bì, rất hợp người lười. Tôi kể chuyện từng nợ thẻ nên không bị dạy đời, nói kiểu chị em tâm sự.','Tôi dạy bằng trò chơi và bài hát, bố mẹ làm theo được ở nhà. Tôi là thầy giáo nam hiếm hoi dạy trẻ nhỏ, phụ huynh hay khen tôi kiên nhẫn.'],
+   st:['Tôi khác ở chỗ ...','Tôi từng trải qua ...'],min:8,fu:'Nếu một người quen giới thiệu bạn, họ sẽ nói "người này khác ở chỗ..." gì?'},
+  {id:'k6',t:'Sau này bạn muốn kiếm tiền từ kênh bằng gì?',hint:'Chọn một hoặc nhiều. Chưa rõ cũng không sao.',chips:['Khóa học','Tư vấn 1:1','Nhận dự án, nhận việc','Tiếp thị liên kết','Bán sản phẩm','Chưa rõ'],multi:true,
+   ex:['Tư vấn 1:1. Tôi có file bảng chi tiêu giá 99 nghìn và muốn mở gói tư vấn cho vợ chồng trẻ.','Khóa học. Sau này tôi muốn mở lớp online nhỏ cho bé và nhóm hướng dẫn phụ huynh.'],
+   st:['Sản phẩm của tôi là ..., dành cho ...','Giá khoảng ...'],min:0}
+ ]},
+ giaitri:{sx:{"nm": "Tuấn", "s1": "Hài hước, lầy lội, tử tế. Vui nhưng không làm ai tổn thương.", "s2": ["Diễn, đóng vai", "Tôi tự diễn nhiều vai, quay bằng điện thoại ở bàn làm việc."], "s4": "Tên kênh: Tuấn Đi Làm. Giới thiệu: Chuyện công sở, xem cho vui. 450 người theo dõi. Bài gần đây: \"Khi sếp nói họp 5 phút\", \"Xin nghỉ phép kiểu tôi\". Bài nhiều nhất khoảng 8.000 lượt xem.", "mau": "Với kênh giải trí, các mẫu chỉ là khung: biến tấu M3, M4 (đọc bình luận), M6, M8 thành tình huống, series nhân vật, bắt trend âm thanh. Không cần mẫu \"mẹo\"."},name:'Giải trí, hài, kể chuyện',desc:'Làm người xem cười, xúc động hoặc thấy mình trong đó: hài đời thường, kể chuyện, chữa lành...',subPh:'Ví dụ: hài đời công sở, kể chuyện làm dâu, chữa lành',
+  tru:'trụ Tình huống (sketch, chuyện quen thuộc), trụ Nhân vật hoặc series (một nhân vật, một câu cửa miệng lặp lại), trụ Đời thật (hậu trường, chuyện thật của tôi)',
+  note:'Kênh giải trí nổ nhờ người xem thấy mình trong đó, có series lặp lại để người ta chờ tập sau, và một nhân vật hoặc câu cửa miệng dễ nhớ. Không nên quá dài, 15 đến 40 giây.',
+  q:[
+  {id:'g1',t:'Bạn mang lại cảm xúc gì cho người xem?',hint:'Chọn kiểu chính, rồi tả thêm bằng lời của bạn.',chips:['Cười, hài đời thường','Kể chuyện có thật','Xúc động, chữa lành','Phản ứng, bình luận','Châm biếm nhẹ'],multi:true,tips:['Người xem xong sẽ cười, thấy ấm lòng, hay gật gù "đúng quá"?'],
+   ex:['Cười, hài đời thường. Tôi diễn lại mấy tình huống dở khóc dở cười ở công ty, sếp, đồng nghiệp, họp hành.','Kể chuyện có thật. Tôi kể chuyện làm dâu miền Tây, vui là chính nhưng có lúc thương.'],
+   st:['Xem xong người ta sẽ ...'],min:0},
+  {id:'g2',t:'Chất liệu của bạn lấy từ đâu?',hint:'Đời sống thật của bạn là kho nội dung không bao giờ hết: công việc, gia đình, quê, tình yêu, bạn bè.',tips:['Nơi nào trong đời bạn có nhiều chuyện để kể nhất?','Chuyện gì bạn kể ở bàn nhậu, bàn cà phê là ai cũng cười?'],
+   ex:['Tôi làm nhân viên văn phòng 6 năm, đổi 3 công ty, gặp đủ kiểu sếp và đồng nghiệp. Chuyện họp, chuyện xin nghỉ phép, chuyện cuối tháng hết tiền.','Tôi lấy chồng miền Tây 5 năm, nhà chồng đông người, má chồng rất vui tính. Chuyện ăn Tết, đám giỗ, nói giọng khác nhau.'],
+   st:['Tôi có nhiều chuyện nhất từ ...','Chuyện tôi kể ai cũng cười là ...'],min:10,fu:'Kể một chuyện cụ thể bạn hay kể mà ai nghe cũng cười hoặc cũng xúc động?'},
+  {id:'g3',t:'Ai sẽ thấy mình trong nội dung của bạn?',hint:'Người xem kênh giải trí share vì "đúng là mình". Tả họ cụ thể.',tips:['Họ bao nhiêu tuổi, làm gì?','Họ sẽ tag ai vào video của bạn?'],
+   ex:['Dân văn phòng 22 đến 35 tuổi, hay lướt Facebook giờ nghỉ trưa, sẽ tag đồng nghiệp vào.','Chị em đã lấy chồng, nhất là lấy chồng xa quê, sẽ tag chồng hoặc chị em bạn dâu vào.'],
+   st:['Người xem của tôi là ...','Họ sẽ tag ... vào video'],min:8,fu:'Họ bao nhiêu tuổi, làm gì, và sẽ tag ai vào video của bạn?'},
+  {id:'g4',t:'Trên kênh, bạn là nhân vật thế nào?',hint:'Tính cách, câu cửa miệng, cách ăn mặc hoặc đạo cụ quen thuộc. Một chi tiết lặp lại giúp người ta nhớ bạn.',tips:['Bạn ngoài đời được khen là người thế nào?','Có câu nói hay cử chỉ nào bạn hay dùng?','Bạn muốn đóng một vai hay là chính mình?'],
+   ex:['Tôi đóng vai nhân viên "lì" luôn tìm cách trốn họp, câu cửa miệng là "dạ em hiểu rồi ạ". Lúc nào cũng cầm ly trà sữa.','Là chính tôi, nói giọng Bắc pha miền Tây lơ lớ, hay bị má chồng chọc. Câu quen là "má ơi con lạy má".'],
+   st:['Tôi là người ...','Câu cửa miệng của tôi là ...'],min:8,fu:'Có câu nói, cử chỉ hay chi tiết nào lặp lại để người xem nhận ra bạn?'},
+  {id:'g5',t:'Kênh nào bạn thích xem, và có điều gì bạn không muốn làm?',hint:'Kể 1 đến 3 kênh và vì sao thích. Ghi luôn giới hạn của bạn, ví dụ không chửi tục, không đem người nhà ra làm trò.',tips:['Bạn thích cách diễn, cách quay hay cách kể của họ?','Điều gì bạn không bao giờ làm trên kênh?'],
+   ex:['Thích mấy kênh diễn sketch công sở vì ngắn, nhiều tập. Tôi không chửi tục và không nói xấu công ty cũ.','Thích kênh kể chuyện gia đình vì gần gũi. Tôi không quay cảnh cãi nhau thật, không làm má chồng xấu đi.'],
+   st:['Tôi thích kênh ... vì ...','Tôi không muốn ...'],min:6,fu:'Bạn thích điều gì ở kênh đó nhất?'},
+  {id:'g6',t:'Sau này bạn muốn kiếm tiền từ kênh thế nào?',hint:'Chọn một hoặc nhiều. Chưa rõ cũng không sao.',chips:['Nhận quảng cáo, review','Bán hàng','Livestream','Tiếp thị liên kết','Chưa rõ'],multi:true,
+   ex:['Nhận quảng cáo cho đồ ăn vặt, đồ văn phòng.','Bán hàng. Sau này muốn bán đặc sản miền Tây nhà chồng.'],
+   st:['Tôi muốn ...'],min:0}
+ ]},
+ mebe:{sx:{"nm": "Hằng", "s1": "Thật lòng, nhẹ nhàng, dễ làm. Tôi muốn mẹ khác thấy nuôi con không cần hoàn hảo.", "s2": ["Quay cảnh, không lộ mặt", "Tôi quay tay, đồ ăn, góc bếp, đôi khi nói giọng đọc."], "s4": "Tên kênh: Hằng Ăn Dặm Cùng Con. Giới thiệu: Mẹ 2 con, chia sẻ ăn dặm. 600 người theo dõi. Bài gần đây: \"Thực đơn ăn dặm tuần 3\", \"Bé tự xúc lần đầu\". Bài nhiều nhất khoảng 2.500 lượt xem.", "mau": "Kênh mẹ và bé hợp với M2, M3, M8, M4 và M9."},name:'Mẹ và bé, gia đình',desc:'Kinh nghiệm nuôi con, chăm con, dạy con, đời làm mẹ.',subPh:'Ví dụ: ăn dặm, dạy con tự lập, mẹ bỉm đi làm',
+  tru:'trụ Kinh nghiệm nuôi con (mẹo, cách làm cụ thể), trụ Khoảnh khắc mẹ con (chuyện vui, chuyện khó), trụ Đời mẹ (chính tôi: sức khỏe, thời gian, cảm xúc)',
+  note:'Kênh mẹ và bé nổ nhờ sự thật lòng, mẹo làm được ngay, và cảm giác "mẹ khác cũng như mình". Tôn trọng quyền riêng tư của con.',
+  q:[
+  {id:'m1',t:'Bạn đang ở giai đoạn nào của hành trình làm mẹ?',hint:'Chọn giai đoạn, rồi kể thêm: mẹ đi làm hay ở nhà, mấy con, có ai phụ không.',chips:['Đang mang thai','Con dưới 1 tuổi','Con 1 đến 3 tuổi','Con 3 đến 6 tuổi','Con đi học'],multi:true,
+   ex:['Con 1 đến 3 tuổi. Tôi có 2 con, bé lớn 5 tuổi, bé nhỏ 18 tháng, ở nhà chăm con và bán hàng online.','Con 3 đến 6 tuổi. Tôi đi làm văn phòng, con 4 tuổi, ông bà ở quê nên hai vợ chồng tự chăm.'],
+   st:['Tôi có ... con, ...','Tôi đi làm / ở nhà ...'],min:0},
+  {id:'m2',t:'Bạn giỏi hoặc từng trải qua điều gì mà mẹ khác hay hỏi?',hint:'Ăn dặm, giấc ngủ, dạy con, sức khỏe, đồ dùng, chi tiêu... Kể điều bạn làm được và kết quả.',tips:['Mẹ khác hay nhắn hỏi bạn điều gì?','Bạn đã làm được gì cho con mà tự hào?'],
+   ex:['Ăn dặm. Bé lớn từng biếng ăn, tôi đổi sang ăn dặm tự chỉ huy, giờ cả hai bé ăn rất ngoan. Mẹ quen hay hỏi thực đơn và cách cho con tự xúc.','Dạy con tự lập và kỷ luật mềm. Con tôi 4 tuổi tự dọn đồ chơi, tự mặc đồ, ít ăn vạ. Đồng nghiệp hay hỏi làm sao con nghe lời mà không cần la.'],
+   st:['Mẹ khác hay hỏi tôi về ...','Tôi đã giúp con ...'],min:10,fu:'Mẹ khác hay hỏi bạn câu gì nhất, và bạn đã làm được gì cho con?'},
+  {id:'m3',t:'Bạn muốn giúp những mẹ nào, họ đang lo gì nhất?',hint:'Tả người mẹ bạn muốn nói chuyện cùng: con mấy tuổi, đi làm hay ở nhà, đang mệt vì điều gì.',tips:['Con họ mấy tuổi?','Điều làm họ mất ngủ là gì?'],
+   ex:['Mẹ có con 6 tháng đến 2 tuổi, lần đầu cho con ăn dặm, sợ con biếng ăn, sợ hóc, bị ông bà góp ý nhiều.','Mẹ đi làm có con 2 đến 6 tuổi, ít thời gian, con hay ăn vạ, mẹ hay la con xong lại thấy có lỗi.'],
+   st:['Tôi muốn giúp mẹ có con ..., đang ...','Điều họ lo nhất là ...'],min:8,fu:'Con của họ mấy tuổi, và điều họ lo nhất là gì?'},
+  {id:'m4',t:'Chuyện khó nhất bạn từng gặp khi nuôi con là gì, bạn vượt qua thế nào?',hint:'Chuyện thật của bạn là thứ làm mẹ khác tin và theo dõi bạn.',tips:['Lúc đó chuyện gì xảy ra?','Bạn đã làm gì, ai giúp bạn?'],
+   ex:['Bé lớn biếng ăn suốt 6 tháng, bữa nào cũng đút cả tiếng, tôi khóc nhiều lần. Tôi đọc sách, đổi cách ăn dặm và chấp nhận cho con ăn bừa, sau 1 tháng con tự ăn.','Năm con 3 tuổi ăn vạ ngày nào cũng có, tôi hay quát. Tôi học về kỷ luật mềm, đặt 3 luật nhà, kiên trì 2 tháng thì con đổi hẳn.'],
+   st:['Lúc đó ...','Tôi đã vượt qua bằng cách ...'],min:10,fu:'Bạn kể cụ thể hơn: lúc đó chuyện gì xảy ra và bạn đã làm gì?'},
+  {id:'m5',t:'Bạn có cho con lên hình không?',hint:'Điều này quyết định cách quay. Không cho con lên hình vẫn làm kênh tốt được.',chips:['Có, cho con lên hình','Có nhưng che mặt con','Không cho con lên hình'],single:true,
+   ex:['Có nhưng che mặt con, chỉ quay tay con, đồ ăn và góc bếp.','Không cho con lên hình. Tôi tự nói, quay đồ dùng và góc nhà.'],
+   st:['Tôi muốn quay ...'],min:0},
+  {id:'m6',t:'Sau này bạn muốn kiếm tiền từ kênh thế nào?',hint:'Chọn một hoặc nhiều. Chưa rõ cũng không sao.',chips:['Bán đồ cho mẹ và bé','Khóa học, tư vấn','Tiếp thị liên kết','Nhận review','Chưa rõ'],multi:true,
+   ex:['Bán đồ cho mẹ và bé. Tôi đang bán dụng cụ ăn dặm online.','Khóa học, tư vấn. Sau này muốn mở nhóm kèm mẹ áp dụng kỷ luật mềm 30 ngày.'],
+   st:['Tôi muốn ...'],min:0}
+ ]},
+ phunu:{sx:{"nm": "Mai", "s1": "Nhanh gọn, vui vẻ, thực tế. Tôi muốn chị em thấy nấu ăn ngon không mất cả buổi.", "s2": ["Quay cảnh, không lộ mặt", "Tôi quay tay và nồi chảo, nói giọng đọc."], "s4": "Tên kênh: Mai Nấu Nhanh. Giới thiệu: Cơm nhà 30 phút. 900 người theo dõi. Bài gần đây: \"Thịt kho tộ nồi chiên\", \"Thực đơn tuần 300 nghìn\". Bài nhiều nhất khoảng 5.000 lượt xem.", "mau": "Kênh đời sống hợp với M2, M8, M7, M3 và M9."},name:'Phụ nữ, đời sống',desc:'Nấu ăn, làm đẹp tại nhà, nhà cửa gọn gàng, chi tiêu, tình cảm, chăm sóc bản thân.',subPh:'Ví dụ: nấu ăn nhanh cho mẹ bận, sống tối giản, chăm sóc bản thân tuổi 40',
+  tru:'trụ Mẹo đời sống (làm được ngay), trụ Câu chuyện và tâm sự (của tôi, của chị em), trụ Một ngày của tôi (hậu trường, thói quen)',
+  note:'Kênh đời sống nổ nhờ phong cách sống riêng dễ nhận ra, mẹo làm được trong 5 phút, và lời tâm sự thật.',
+  q:[
+  {id:'p1',t:'Bạn muốn nói về chủ đề đời sống nào?',hint:'Chọn một hoặc nhiều, rồi ghi rõ hơn.',chips:['Nấu ăn','Làm đẹp tại nhà','Nhà cửa gọn gàng','Chi tiêu, tiết kiệm','Tình cảm, hôn nhân','Chăm sóc bản thân'],multi:true,
+   ex:['Nấu ăn. Mâm cơm 30 phút cho gia đình 4 người, chi phí dưới 150 nghìn.','Chăm sóc bản thân. Tập thể dục ở nhà, ăn uống lành mạnh, sống chậm lại ở tuổi 40.'],
+   st:['Tôi muốn nói về ...'],min:0},
+  {id:'p2',t:'Bạn là người phụ nữ thế nào?',hint:'Tuổi, nghề, gia đình, nơi sống. Người xem theo dõi một con người, không chỉ một chủ đề.',tips:['Bạn bao nhiêu tuổi, làm gì?','Một ngày của bạn bận rộn ra sao?'],
+   ex:['Tôi 35 tuổi, làm nhân viên ngân hàng, 2 con, về nhà 6 giờ chiều là lao vào bếp. Tôi nấu nhanh mà vẫn ngon nhờ chuẩn bị đồ từ cuối tuần.','Tôi 40 tuổi, từng làm việc quá sức đến kiệt sức, 2 năm nay tôi bắt đầu lại: tập yoga, ăn lành, bớt việc. Tôi sống ở Đà Lạt.'],
+   st:['Tôi ... tuổi, làm ...','Một ngày của tôi ...'],min:10,fu:'Bạn bao nhiêu tuổi, làm gì, và một ngày của bạn thường thế nào?'},
+  {id:'p3',t:'Bạn muốn trò chuyện với ai, họ đang mong điều gì?',hint:'Tả người phụ nữ bạn muốn nói chuyện cùng như một người bạn.',tips:['Họ bao nhiêu tuổi, hoàn cảnh ra sao?','Họ đang mệt vì điều gì, mong điều gì?'],
+   ex:['Chị em đi làm 28 đến 40 tuổi, về nhà mệt mà vẫn muốn gia đình có bữa cơm ngon, không muốn gọi đồ ăn ngoài mãi.','Phụ nữ 35 đến 50 tuổi, quá bận lo cho chồng con và công việc, quên mất bản thân, muốn khỏe và vui hơn.'],
+   st:['Tôi muốn trò chuyện với ...','Họ mong ...'],min:8,fu:'Họ bao nhiêu tuổi, và đang mệt vì điều gì nhất?'},
+  {id:'p4',t:'Thay đổi hoặc câu chuyện nào của bạn mà người khác muốn học theo?',hint:'Kể trước và sau của bạn. Chuyện thật làm người xem tin bạn.',tips:['Trước đây bạn thế nào, giờ thế nào?','Điều gì giúp bạn thay đổi?'],
+   ex:['Trước tôi toàn mua cơm hộp, tốn 4 triệu một tháng. Giờ tôi soạn thực đơn tuần, đi chợ một lần, mỗi tối nấu 30 phút, tiết kiệm được một nửa.','Hai năm trước tôi mất ngủ, tăng cân, hay cáu. Tôi bỏ bớt việc, mỗi sáng tập yoga 20 phút, giờ giảm 6 ký và vui hơn nhiều.'],
+   st:['Trước đây tôi ...','Bây giờ tôi ...'],min:10,fu:'Trước đây bạn thế nào, bây giờ thế nào, và điều gì giúp bạn đổi?'},
+  {id:'p5',t:'Điều gì làm bạn khác những kênh đời sống khác?',hint:'Góc nhìn, giọng nói, phong cách sống, nơi sống, hoàn cảnh.',tips:['Người quen hay khen bạn điểm gì?','Bạn có phong cách nào dễ nhận ra?'],
+   ex:['Món nào tôi cũng tính tiền và thời gian thật, nói thẳng món nào đáng làm. Tôi nói chuyện nhanh, vui, kiểu chị em công sở.','Tôi sống ở Đà Lạt, nhà nhỏ có vườn, quay chậm và nhẹ. Tôi nói chuyện thật, không khoe.'],
+   st:['Tôi khác ở chỗ ...'],min:8,fu:'Người quen hay khen bạn điều gì?'},
+  {id:'p6',t:'Sau này bạn muốn kiếm tiền từ kênh thế nào?',hint:'Chọn một hoặc nhiều. Chưa rõ cũng không sao.',chips:['Bán sản phẩm','Tiếp thị liên kết','Nhận review','Khóa học, nhóm kèm','Chưa rõ'],multi:true,
+   ex:['Tiếp thị liên kết đồ bếp, sau này bán gia vị tự làm.','Khóa học, nhóm kèm. Muốn mở nhóm 21 ngày chăm sóc bản thân.'],
+   st:['Tôi muốn ...'],min:0}
+ ]},
+ dichvu:{sx:{"nm": "Lan", "s1": "Thật lòng, dễ hiểu, tiết kiệm. Tôi muốn khách tin chăm da không cần tốn nhiều tiền.", "s2": ["Lên hình nói chuyện", "Thêm cảnh làm da cho khách có xin phép và bài ảnh kiến thức."], "s4": "Tên kênh: Lan Spa Gò Vấp. Giới thiệu: Trị mụn, chăm sóc da, đặt lịch qua Zalo. 2.300 người theo dõi. Bài gần đây: \"Ưu đãi tháng 12 giảm 30%\", \"Ảnh tiệm mới sửa\". Bài nhiều nhất khoảng 1.500 lượt xem.", "mau": "Kênh dịch vụ hợp với M7 (trước và sau), M4 (câu khách hay hỏi), M6, M2 và M10."},name:'Dịch vụ: spa, làm đẹp, sức khỏe',desc:'Có tiệm hoặc nhận khách: spa, nail, tóc, phòng tập, phòng khám, thẩm mỹ...',subPh:'Ví dụ: spa trị mụn, phòng tập cho người bận, nha khoa',
+  tru:'trụ Kiến thức cho khách (sai lầm hay gặp, mẹo chăm sóc), trụ Kết quả (trước và sau, chuyện khách), trụ Hậu trường tiệm (một ngày làm nghề, quy trình)',
+  note:'Kênh dịch vụ nổ nhờ kết quả thật (có xin phép khách), kiến thức giúp khách tự chăm sóc, và sự gần gũi khiến người ta muốn ghé tiệm. Câu mở nên đánh đúng nỗi lo của khách.',
+  q:[
+  {id:'d1',t:'Bạn làm dịch vụ gì, ở đâu, bao lâu rồi?',hint:'Kể dịch vụ chủ lực (thứ mang lại nhiều khách nhất), khu vực, quy mô tiệm.',tips:['Dịch vụ chủ lực là gì?','Tiệm ở đâu, nhận khách khu nào?','Làm nghề bao lâu?'],
+   ex:['Tôi làm chăm sóc da 10 năm, có spa nhỏ 4 giường ở Gò Vấp. Chủ lực là trị mụn cho tuổi 20 đến 30.','Tôi là huấn luyện viên thể hình 6 năm, có phòng tập nhỏ ở Cầu Giấy, chuyên kèm người bận đi làm giảm mỡ.'],
+   st:['Tôi làm ... được ... năm, ở ...','Dịch vụ chủ lực của tôi là ...'],min:10,fu:'Dịch vụ mang lại nhiều khách nhất của bạn là gì, và tiệm ở khu vực nào?'},
+  {id:'d2',t:'Khách lý tưởng của bạn là ai?',hint:'Tuổi, nghề, khu vực, khả năng chi trả. Với dịch vụ tại chỗ, khu vực rất quan trọng.',tips:['Khách bạn thích phục vụ nhất là ai?','Họ ở gần tiệm không?'],
+   ex:['Các bạn nữ 20 đến 30 tuổi, sinh viên hoặc mới đi làm, ở quanh Gò Vấp, Phú Nhuận, chi được 300 đến 500 nghìn mỗi buổi.','Dân văn phòng 28 đến 45 tuổi ở Cầu Giấy, ngồi nhiều, bụng to, chỉ có 1 tiếng sau giờ làm.'],
+   st:['Khách của tôi là ...','Họ ở khu ...'],min:8,fu:'Khách lý tưởng của bạn bao nhiêu tuổi, ở khu nào?'},
+  {id:'d3',t:'Trước khi đến, khách hay gặp vấn đề gì, hay sợ gì?',hint:'Những câu khách hay hỏi qua tin nhắn là mỏ vàng nội dung.',tips:['Khách hay nhắn hỏi câu gì?','Khách sợ điều gì khi đi làm dịch vụ?','Khách đã tự làm sai gì ở nhà?'],
+   ex:['Mụn hết rồi lại mọc, mua kem theo review càng bôi càng nặng, tự nặn để lại sẹo. Khách hay hỏi trị mụn có đau không, bao lâu hết.','Tập gym vài tuần là bỏ, sợ tập nặng bị to người, sợ phòng tập đông người nhìn. Hay hỏi bao lâu thì giảm được bụng.'],
+   st:['Khách hay hỏi: "..."','Khách sợ ...'],min:10,fu:'Khách hay nhắn hỏi bạn câu gì nhất trước khi đến?'},
+  {id:'d4',t:'Kết quả nổi bật bạn từng làm cho khách?',hint:'Trước và sau là loại nội dung mạnh nhất của kênh dịch vụ. Chọn xem bạn có được phép quay khách không.',chips:['Khách đồng ý cho quay','Chỉ quay được che mặt','Không quay khách được'],single:true,tips:['Ca nào bạn tự hào nhất?','Mất bao lâu?'],
+   ex:['Khách đồng ý cho quay. Có bạn mụn viêm nặng, sau 3 tháng da sạch 80%, bạn ấy tự quay video cảm ơn.','Chỉ quay được che mặt. Một anh khách giảm 9 ký mỡ trong 4 tháng, tập 3 buổi một tuần.'],
+   st:['Ca tôi tự hào nhất là ...'],min:0,fuIf:a=>!a.text.trim()&&!a.extra.trim()&&a.chips.length>0,fu:'Kể một ca cụ thể: khách bị gì, bạn làm gì, bao lâu có kết quả?'},
+  {id:'d5',t:'Vì sao khách chọn bạn thay vì tiệm khác?',hint:'Giá, cách làm, thái độ, sự an toàn, câu chuyện của bạn.',tips:['Khách quen hay khen bạn điều gì?','Bạn làm khác tiệm khác ở bước nào?'],
+   ex:['Tôi không ép mua liệu trình, chỉ cách dùng đồ rẻ đúng cách, nói chuyện như chị gái. Tôi từng bị mụn nặng nên hiểu khách.','Tôi soạn bài tập theo lịch từng người, nhắn nhắc ăn uống mỗi ngày, phòng nhỏ không đông người.'],
+   st:['Khách chọn tôi vì ...'],min:8,fu:'Khách quen hay khen bạn điều gì nhất?'},
+  {id:'d6',t:'Bạn muốn kênh mang lại điều gì?',hint:'Chọn một hoặc nhiều mục tiêu.',chips:['Khách đặt lịch tại tiệm','Bán liệu trình, gói online','Tuyển học viên học nghề','Xây thương hiệu cá nhân'],multi:true,
+   ex:['Khách đặt lịch tại tiệm, và sau này bán gói tư vấn da online.','Khách đặt lịch tại tiệm, thêm gói kèm tập online cho người ở xa.'],
+   st:['Tôi muốn ...'],min:0}
+ ]},
+ banhang:{sx:{"nm": "Hương", "s1": "Chân thật, ấm áp, có tâm. Tôi muốn khách thấy bánh làm bằng cái tâm của người mẹ.", "s2": ["Quay cảnh, không lộ mặt", "Ảnh và chữ trên ảnh"], "s4": "Tên kênh: Hương Bánh Nhà Làm. Giới thiệu: Bánh bông lan, bánh kem đặt theo yêu cầu, ship Gò Vấp. 1.200 người theo dõi. Bài gần đây: \"Bông lan trứng muối mới ra lò, inbox đặt nha\", \"Bánh kem sinh nhật bé Na\". Bài nhiều nhất khoảng 3.000 lượt xem.", "mau": "Kênh bán hàng hợp với M8 (hậu trường làm hàng), M7, M4 (giải đáp băn khoăn), M3 và M10."},name:'Bán hàng',desc:'Có sản phẩm để bán: tự làm, tự trồng hay nhập về, bán online hoặc tại cửa hàng.',subPh:'Ví dụ: bánh handmade, cà phê rang xay, quần áo công sở',
+  tru:'trụ Sản phẩm (dùng thế nào, so sánh, giải đáp băn khoăn), trụ Câu chuyện (vì sao tôi làm, chuyện khách), trụ Hậu trường (làm hàng, đóng hàng, một ngày bán hàng)',
+  note:'Kênh bán hàng nổ khi không chỉ đăng ảnh và giá: hãy kể câu chuyện, cho xem hậu trường, giải đáp băn khoăn, và có lời mời mua nhẹ nhàng.',
+  q:[
+  {id:'b1',t:'Bạn bán gì, giá khoảng bao nhiêu?',hint:'Sản phẩm chủ lực, tự làm hay nhập, bán qua đâu.',tips:['Món bán chạy nhất là gì?','Giá khoảng bao nhiêu?','Tự làm, tự trồng hay nhập?'],
+   ex:['Tôi bán bánh bông lan và bánh sinh nhật tự làm, giá 150 đến 400 nghìn, bán cho khách quanh khu, mỗi tháng 80 đến 100 đơn.','Tôi bán cà phê rang xay từ vườn nhà ở Đắk Lắk, 180 nghìn nửa ký, gửi đi toàn quốc.'],
+   st:['Tôi bán ..., giá khoảng ...','Món bán chạy nhất là ...'],min:10,fu:'Món bán chạy nhất của bạn là gì, giá khoảng bao nhiêu?'},
+  {id:'b2',t:'Ai là người mua, họ mua cho ai, dịp nào?',hint:'Người mua và người dùng có khi khác nhau. Tả rõ cả hai.',tips:['Ai trả tiền?','Họ mua dịp nào, mua thường xuyên hay một lần?'],
+   ex:['Các mẹ 28 đến 40 tuổi đặt bánh sinh nhật cho con, và dân văn phòng mua bông lan ăn sáng.','Dân văn phòng 25 đến 45 tuổi uống cà phê mỗi sáng, và người mua làm quà Tết.'],
+   st:['Người mua của tôi là ...','Họ mua vào dịp ...'],min:8,fu:'Ai là người trả tiền, và họ mua vào dịp nào?'},
+  {id:'b3',t:'Vì sao khách chọn sản phẩm của bạn?',hint:'Chất lượng, nguồn gốc, giá, cách phục vụ, câu chuyện.',tips:['Khách quen hay khen điều gì?','Sản phẩm của bạn khác hàng chợ ở đâu?'],
+   ex:['Bánh ít ngọt, không chất bảo quản, làm trong ngày. Khách khen tôi nhiệt tình, hỏi gì cũng trả lời.','Cà phê nguyên chất, rang mộc, nhà tự trồng 3 đời. Khách khen uống không bị cồn ruột.'],
+   st:['Khách chọn tôi vì ...'],min:8,fu:'Khách quen hay khen sản phẩm của bạn điều gì?'},
+  {id:'b4',t:'Khách hay băn khoăn gì trước khi mua?',hint:'Mỗi băn khoăn là một bài đăng giải đáp.',tips:['Khách hay hỏi gì qua tin nhắn?','Vì sao có người hỏi rồi không mua?'],
+   ex:['Bánh có để được qua đêm không, có ship xa không, sao giá cao hơn tiệm ngoài.','Có thật nguyên chất không, pha phin hay pha máy, sao đắt hơn cà phê gói.'],
+   st:['Khách hay hỏi: "..."'],min:8,fu:'Khách hay hỏi câu gì nhất trước khi chốt đơn?'},
+  {id:'b5',t:'Câu chuyện đằng sau sản phẩm của bạn là gì?',hint:'Vì sao bạn bắt đầu, khó khăn bạn đã qua. Câu chuyện làm khách nhớ bạn.',tips:['Vì sao bạn bắt đầu?','Lúc khó nhất là khi nào?'],
+   ex:['Tôi làm bánh cho con ăn, rồi bạn bè đặt. Bốn tháng đầu lỗ vì không biết tính giá, giờ có khách quen đều.','Nhà tôi trồng cà phê 3 đời nhưng bán cho thương lái giá rẻ. Tôi về quê tự rang, tự bán để giữ giá trị cho cà phê nhà.'],
+   st:['Tôi bắt đầu vì ...','Lúc khó nhất là ...'],min:10,fu:'Vì sao bạn bắt đầu bán sản phẩm này?'},
+  {id:'b6',t:'Khách đặt hàng qua đâu?',hint:'Chọn một hoặc nhiều. Kênh sẽ dẫn khách về đúng chỗ.',chips:['Nhắn tin Facebook','Zalo','Cửa hàng Facebook','TikTok Shop','Shopee','Cửa hàng tại chỗ'],multi:true,
+   ex:['Nhắn tin Facebook và Zalo, giao trong ngày quanh khu.','Zalo và Shopee, gửi toàn quốc.'],
+   st:['Tôi chốt đơn qua ...'],min:0}
+ ]},
+ khac:{sx:{"nm": "Minh", "s1": "Bình dị, dễ làm, tiết kiệm.", "s2": ["Quay cảnh, không lộ mặt", "Tôi quay vườn và tay làm, nói giọng đọc."], "s4": "Kênh mới, tôi chưa đăng bài nào.", "mau": "Chọn mẫu hợp với chủ đề kênh."},name:'Hướng khác',desc:'Kênh của bạn không thuộc các hướng trên: du lịch, ẩm thực review, nông nghiệp, thú cưng...',subPh:'Ví dụ: trồng rau sân thượng, review quán ăn bình dân, nuôi mèo',
+  tru:'trụ Chuyên môn hoặc nội dung chính, trụ Câu chuyện, trụ Đời thường và hậu trường',
+  note:'Kênh nào cũng cần một người xem rõ ràng, một lời hứa rõ ràng, và một nhịp đăng đều.',
+  q:[
+  {id:'x1',t:'Kênh bạn muốn làm nói về gì, vì sao bạn chọn?',hint:'Tả chủ đề và lý do bạn đủ đam mê để làm mỗi ngày.',tips:['Chủ đề chính là gì?','Vì sao bạn chọn nó?'],
+   ex:['Trồng rau sạch trên sân thượng nhà phố. Tôi trồng 4 năm, cả nhà ăn rau nhà, muốn chỉ người khác làm.','Review quán ăn bình dân dưới 50 nghìn ở Hà Nội. Tôi mê ăn và đi khắp các ngõ.'],
+   st:['Kênh của tôi nói về ...','Tôi chọn vì ...'],min:10,fu:'Chủ đề chính của kênh là gì, và vì sao bạn chọn nó?'},
+  {id:'x2',t:'Bạn có kinh nghiệm hoặc trải nghiệm gì về chủ đề này?',hint:'Làm bao lâu, đã làm được gì, người khác hay hỏi gì.',tips:['Bạn làm bao lâu rồi?','Kết quả cụ thể?'],
+   ex:['Trồng 4 năm trên sân 20 mét vuông, mỗi tháng nhà tôi tự túc 70% rau. Hàng xóm hay hỏi đất trồng và trị sâu.','Ăn hơn 300 quán trong 3 năm, có danh sách quán ngon theo từng quận. Bạn bè hay hỏi ăn gì ở đâu.'],
+   st:['Tôi làm ... được ...'],min:10,fu:'Bạn làm việc này bao lâu, và đã làm được gì cụ thể?'},
+  {id:'x3',t:'Bạn muốn nói chuyện với ai, họ mong điều gì?',hint:'Tả người xem cụ thể.',tips:['Họ bao nhiêu tuổi, ở đâu?','Họ mong gì khi xem bạn?'],
+   ex:['Người sống ở nhà phố thành phố, 30 đến 50 tuổi, lo rau ngoài chợ không sạch, có sân thượng bỏ trống.','Sinh viên và dân văn phòng ở Hà Nội, muốn ăn ngon mà rẻ, ngại thử quán lạ.'],
+   st:['Người xem của tôi là ...','Họ mong ...'],min:8,fu:'Người xem của bạn bao nhiêu tuổi, và họ mong gì?'},
+  {id:'x4',t:'Điều gì làm bạn khác các kênh cùng chủ đề?',hint:'Câu chuyện, cách làm, giọng nói, góc nhìn.',tips:['Người quen hay khen bạn điều gì?'],
+   ex:['Tôi trồng bằng đồ tái chế, chi phí gần như bằng không, chỉ người bận 10 phút mỗi ngày.','Tôi chấm điểm thật, dám chê, luôn nói giá và chỗ gửi xe.'],
+   st:['Tôi khác ở chỗ ...'],min:8,fu:'Người quen hay khen bạn điều gì?'},
+  {id:'x5',t:'Kênh nào bạn thích xem, vì sao?',hint:'1 đến 3 kênh, và điều bạn thích hoặc không thích ở họ.',tips:['Bạn thích cách nói, cách quay hay nội dung?'],
+   ex:['Mấy kênh làm vườn nước ngoài, thích vì quay đẹp, chậm. Không thích kênh bán phân bón quá lố.','Kênh review đồ ăn có chấm điểm, thích vì ngắn và thật.'],
+   st:['Tôi thích kênh ... vì ...'],min:6,fu:'Bạn thích điều gì ở kênh đó?'},
+  {id:'x6',t:'Sau này bạn muốn kiếm tiền từ kênh thế nào?',hint:'Chọn một hoặc nhiều. Chưa rõ cũng không sao.',chips:['Bán sản phẩm','Nhận quảng cáo, review','Tiếp thị liên kết','Khóa học, tư vấn','Chưa rõ'],multi:true,
+   ex:['Bán sản phẩm. Sau này bán đất trồng và hạt giống.','Nhận quảng cáo, review cho quán ăn.'],
+   st:['Tôi muốn ...'],min:0}
+ ]}
+};
+const SHARED=[
+ {id:'s1',t:'Bạn muốn người ta nhớ đến mình bằng 3 từ nào?',hint:'Ba từ này quyết định giọng nói, cách quay và cách viết bài. Bấm chọn nhanh hoặc tự gõ, ghi thêm vì sao càng tốt.',words:true,
+  st:['gần gũi','thực tế','vui vẻ','thẳng thắn','ấm áp','chuyên nghiệp','truyền cảm hứng','hài hước','tận tâm','dễ hiểu','nhẹ nhàng','lầy lội'],
+  ex:['Gần gũi, thực tế, vui vẻ. Tôi muốn nói chuyện như chị em tán gẫu.','Hài hước, lầy lội, tử tế. Vui nhưng không làm ai tổn thương.'],ph:'Ví dụ: gần gũi, thực tế, vui vẻ',min:3,fu:'Thử chọn đủ 3 từ nhé.'},
+ {id:'s2',t:'Bạn thoải mái làm nội dung kiểu nào?',hint:'Chọn kiểu bạn làm được đều mỗi ngày, không phải kiểu bạn nghĩ là hay nhất. Chọn được nhiều kiểu. Ngại lên hình lúc đầu là bình thường.',chips:['Lên hình nói chuyện','Diễn, đóng vai','Quay cảnh, không lộ mặt','Giọng đọc','Ảnh và chữ trên ảnh','Viết bài chữ'],multi:true,
+  ex:['Tôi ngại lộ mặt, chọn quay tay và cảnh làm việc, thêm ảnh có chữ. Sau 2 tuần muốn thử nói chuyện.','Tôi lên hình nói được, có hôm bận thì làm bài ảnh.'],ph:'Ghi thêm nếu muốn',min:0},
+ {id:'s3',t:'Mỗi ngày bạn thật sự có bao nhiêu phút cho kênh?',hint:'Tính cả nghĩ nội dung, quay, sửa và đăng. Chọn con số bạn giữ được 30 ngày liền. Mỗi đề bài trong thử thách làm trong 10 đến 20 phút.',chips:['10 phút','20 phút','30 phút trở lên'],single:true,notext:true,min:0},
+ {id:'s4',t:'Kênh hiện tại của bạn đang thế nào?',chan:true,hint:'Không bắt buộc. AI không mở được link Facebook, nên bạn dán chữ vào đây: tên kênh, phần giới thiệu, và chú thích của 2 đến 3 bài gần đây. Ảnh chụp kênh thì để bước cuối gửi thẳng cho AI.',
+  chips:['Kênh đã đăng bài','Kênh mới, chưa đăng gì'],single:true,
+  tips:['Tên kênh và phần giới thiệu: mở trang của bạn, giữ ngón tay vào chữ để sao chép, hoặc gõ lại.','Chú thích bài: mở bài gần đây, giữ ngón tay vào phần chữ để sao chép.','Thêm vài con số: khoảng bao nhiêu người theo dõi, bài nhiều lượt xem nhất được bao nhiêu.'],
+  ex:['Tên kênh: Hương Bánh Nhà Làm. Giới thiệu: Bánh bông lan, bánh kem đặt theo yêu cầu, ship Gò Vấp. 1.200 người theo dõi. Bài gần đây: "Bông lan trứng muối mới ra lò, inbox đặt nha", "Bánh kem sinh nhật bé Na". Bài nhiều nhất khoảng 3.000 lượt xem.','Kênh mới, tôi vừa đổi tên trang thành "Thảo Chi Tiêu Gia Đình", chưa đăng bài nào.'],
+  st:['Tên kênh: ...','Giới thiệu: ...','Khoảng ... người theo dõi. Bài gần đây: "..."'],ph:'Dán tên kênh, phần giới thiệu, chú thích bài gần đây...',min:0}
+];
+const M='M1 Giới thiệu (tôi là ai, giúp ai, theo dõi để được gì); M2 Một mẹo một ý (câu mở, một mẹo, nhắc lưu lại); M3 Câu chuyện (khoảnh khắc khó, điều đã làm, bài học, câu hỏi cho người xem); M4 Hỏi đáp (đọc câu hỏi thật, trả lời gọn, mời hỏi tiếp); M5 Con số (3 sai lầm, mỗi ý một câu); M6 Ngược đời (phản lại điều ai cũng làm, nên làm gì thay); M7 Trước và sau (kết quả trước, 3 bước sau); M8 Hậu trường (5 cảnh 3 giây, chữ trên màn hình, không cần nói); M9 Bài ảnh (ảnh trích dẫn hoặc 5 trang: câu mở, 3 ý, lời kêu gọi); M10 Bán mềm (chuyện một khách, kết quả, lời mời nhẹ)';
+const KEY='knv-dinhvi-v2';
+const $=i=>document.getElementById(i);
+const app=$('app');
+function wc(s){return String(s||'').trim().split(/\s+/).filter(Boolean).length}
+function blankA(){return {text:'',chips:[],extra:'',asked:false}}
+let S={step:'intro',type:'',sub:'',i:0,name:'',ans:{},res:null,fb:'',back:false};
+function A(id){return S.ans[id]||(S.ans[id]=blankA())}
+function QS(){return S.type&&TYPES[S.type]?TYPES[S.type].q.concat(SHARED):[]}
+function load(d){if(d&&typeof d==='object'&&d.ans){S=Object.assign(S,d);for(const k in S.ans)S.ans[k]=Object.assign(blankA(),S.ans[k])}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let ctl=null,timer=null;
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let dict=null,micOff=false;const mic={on:false,ta:null,sr:null,mode:'',wd:null};
+const MICSVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
+function canMic(){return !micOff&&(!!dict||!!SR)}
+const ALT=['Trên điện thoại: bấm biểu tượng micro trên bàn phím rồi nói.','Trên Mac: bấm vào ô trả lời, rồi bấm phím micro trên bàn phím (hoặc bấm phím Fn hai lần) để đọc chính tả.','Trên Windows: bấm vào ô trả lời, rồi bấm cùng lúc phím Windows và H.','Hoặc mở trang này bằng Chrome hoặc Safari, nút Nói sẽ chạy.'];
+function addText(t){const ta=mic.ta;if(!ta||!ta.isConnected||!t)return;let v=ta.value;t=v.trim()?t:t.trimStart();if(v&&!/\s$/.test(v)&&!/^\s/.test(t))t=' '+t;ta.value=v+t;ta.dispatchEvent(new Event('input',{bubbles:true}))}
+function partEl(){return mic.ta&&document.getElementById('part-'+mic.ta.id)}
+function setPart(t){const p=partEl();if(p)p.textContent=t}
+function helpBox(id,lead){
+ const old=document.getElementById('mw-'+id);if(old)old.remove();
+ const ta=document.getElementById(id);if(!ta)return;
+ const box=h('div',{class:'warn',id:'mw-'+id,role:'status'},h('p',{style:'margin:0 0 6px;font-weight:700'},lead),h('ul',{style:'margin:0'},ALT.map(x=>h('li',{},x))));
+ const after=document.getElementById('part-'+id)||ta;after.after(box);
+}
+function micFail(lead,off){if(off)micOff=true;mic.on=false;clearTimeout(mic.wd);paintMic();setPart('');if(mic.ta)helpBox(mic.ta.id,lead)}
+const LEAD={off:'Nút Nói chưa dùng được ở đây, thường vì trình duyệt chưa hỗ trợ hoặc đang chặn micro, hay vì trang đang mở bên trong một app như Facebook hoặc Zalo. Bạn vẫn nói được bằng cách khác:',denied:'Máy chưa cho trang dùng micro. Bạn vẫn nói được bằng cách khác:',busy:'Micro đang bận, bạn thử lại sau ít giây, hoặc:',err:'Micro bị gián đoạn. Bạn bấm Nói lại, hoặc:',net:'Cần mạng ổn định để nói. Bạn thử lại, hoặc:'};
+function paintMic(){document.querySelectorAll('.mic').forEach(b=>{const on=mic.on&&mic.ta&&b.dataset.for===mic.ta.id;b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',String(!!on));b.lastChild.textContent=on?'Đang nghe, bấm để dừng':'Nói'})}
+function stopMic(){clearTimeout(mic.wd);if(!mic.on)return;mic.on=false;try{if(mic.mode==='d')dict.stop().catch(()=>{});else mic.sr&&mic.sr.stop()}catch(e){}paintMic()}
+const DMAP={not_granted:'denied',unavailable:'off',rate_limited:'busy',upstream_error:'err'};
+function startMic(ta){
+ mic.ta=ta;setPart('');const old=document.getElementById('mw-'+ta.id);if(old)old.remove();
+ if(!canMic()){micFail(LEAD.off,true);return}
+ if(dict){mic.mode='d';mic.on=true;paintMic();setPart('Đang mở micro...');
+  dict.start({language:'vi'}).then(()=>setPart('Mời bạn nói...')).catch(e=>{const c=e&&e.code;if(c==='stopped'||c==='dismissed'){mic.on=false;paintMic();setPart('');return}if(c==='unavailable'||c==='not_granted')dict=null;micFail(LEAD[DMAP[c]||'err'],!dict&&!SR)});return}
+ let started=false;
+ const r=new SR();mic.sr=r;mic.mode='s';r.lang='vi-VN';r.continuous=true;r.interimResults=true;
+ r.onstart=()=>{started=true;setPart('Mời bạn nói...')};
+ r.onaudiostart=()=>{started=true};
+ r.onresult=e=>{started=true;let part='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)addText(t);else part+=t}setPart(part)};
+ r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')micFail(LEAD.off,true);else if(e.error==='audio-capture')micFail(LEAD.denied,false);else if(e.error==='network')micFail(LEAD.net,false);else if(e.error!=='no-speech'&&e.error!=='aborted')micFail(LEAD.err,false)};
+ r.onend=()=>{clearTimeout(mic.wd);mic.on=false;paintMic();const p=partEl();if(p&&/^(Mời bạn nói|Đang mở)/.test(p.textContent))p.textContent=''};
+ try{r.start();mic.on=true;paintMic();setPart('Đang mở micro...')}catch(err){micFail(LEAD.off,true);return}
+ clearTimeout(mic.wd);mic.wd=setTimeout(()=>{if(!started&&mic.sr===r){try{r.abort()}catch(e){}micFail(LEAD.off,true)}},6000);
+}
+function micUI(id,label){
+ const b=h('button',{class:'mic',type:'button','data-for':id,'aria-pressed':'false',onclick:()=>{const ta=document.getElementById(id);if(!ta)return;if(mic.on&&mic.ta===ta)stopMic();else{stopMic();startMic(ta)}}});b.innerHTML=MICSVG;b.append(document.createTextNode('Nói'));
+ return h('div',{class:'tarow'},h('label',{class:'lbl',for:id},label),b);
+}
+function kbNote(){return h('p',{class:'kb'},'Ngại gõ? Bấm Nói rồi cứ nói tự nhiên. Nếu nút không chạy: trên điện thoại bấm micro trên bàn phím, trên Mac bấm phím micro hoặc Fn hai lần, trên Windows bấm Windows và H.')}
+
+
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){const v=attrs[k];if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='class')e.className=v;else e.setAttribute(k,v===true?'':v)}for(const c of kids.flat()){if(c==null||c===false||c==='')continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function str(v){return v==null?'':String(v)}
+function arr(v){return Array.isArray(v)?v:[]}
+function show(...nodes){stopMic();app.replaceChildren(...nodes);save()}
+function top(){window.scrollTo({top:0})}
+function go(step,i){S.step=step;if(i!=null)S.i=i;render();top()}
+function answered(q){const a=A(q.id);return !!(a.text.trim()||a.extra.trim()||a.chips.length)}
+
+function bar(){const qs=QS();return [h('div',{class:'bar',style:'grid-template-columns:repeat('+qs.length+',minmax(0,1fr))',role:'group','aria-label':'Nhảy tới câu'},qs.map((q,k)=>h('button',{type:'button',class:S.step==='q'&&k===S.i?'now':(answered(q)?'on':''),'aria-label':'Câu '+(k+1)+(answered(q)?', đã trả lời':''),onclick:()=>{S.back=false;go('q',k)}},h('span',{})))),h('p',{class:'barnote'},'Bấm vào thanh trên để nhảy tới câu bất kỳ.')]}
+
+function intro(){
+ show(h('div',{class:'card'},
+  h('h2',{},'Khoảng 10 câu hỏi, 20 phút'),
+  h('p',{},'Bạn chọn hướng kênh trước: kiến thức, giải trí, mẹ và bé, đời sống, dịch vụ, bán hàng. Câu hỏi, gợi ý và câu trả lời mẫu sẽ theo đúng hướng đó. Gõ hoặc bấm Nói đều được.'),
+  h('p',{},'Trả lời xong, bạn bấm chép một câu lệnh đã có sẵn câu trả lời, dán vào ChatGPT hoặc Gemini bản miễn phí, gửi kèm ảnh chụp kênh. AI sẽ viết cho bạn câu định vị kênh, người xem, 3 trụ nội dung, giọng nói, 5 bài đầu tiên và góp ý cho kênh hiện tại.'),
+  h('p',{class:'hint'},'Không cần tài khoản Claude. Câu trả lời tự lưu trên máy bạn, tắt trang mở lại vẫn còn.'),
+  h('label',{class:'lbl',for:'nm'},'Tên hoặc biệt danh của bạn'),
+  h('input',{type:'text',id:'nm',value:S.name,autocomplete:'given-name',oninput:e=>{S.name=e.target.value;save()}}),
+  h('div',{class:'row'},h('button',{class:'go',onclick:()=>go(S.type&&QS().some(answered)?'q':'type')},S.type&&QS().some(answered)?'Làm tiếp':'Bắt đầu'))));
+}
+
+function typeStep(){
+ const grid=h('div',{class:'types',role:'group','aria-label':'Hướng kênh'});
+ for(const k in TYPES){const t=TYPES[k];grid.append(h('button',{type:'button',class:'tcard','aria-pressed':String(S.type===k),onclick:()=>{S.type=k;save();typeStep()}},h('b',{},t.name),h('span',{},t.desc)))}
+ const t=TYPES[S.type];
+ show(h('div',{class:'card'},
+  h('h2',{},'Kênh của bạn theo hướng nào?'),
+  h('p',{class:'hint'},'Chọn hướng gần nhất. Kênh lai nhiều hướng thì chọn hướng bạn muốn kiếm tiền từ đó, rồi ghi rõ ở ô bên dưới.'),
+  grid,
+  t?h('div',{},h('label',{class:'lbl',for:'sub'},'Cụ thể bạn làm về gì?'),h('input',{type:'text',id:'sub',placeholder:t.subPh,value:S.sub,oninput:e=>{S.sub=e.target.value;save()}})):'',
+  h('p',{class:'err',id:'msg','aria-live':'polite'}),
+  h('div',{class:'row'},h('button',{class:'soft',onclick:()=>go('intro')},'Quay lại'),h('span',{class:'sp'}),
+   t?h('button',{class:'link',onclick:fillSample},'Điền thử hồ sơ mẫu'):'',
+   h('button',{class:'go',onclick:()=>{if(!S.type){$('msg').textContent='Bạn chọn một hướng nhé.';return}S.back=false;go('q',0)}},'Tiếp tục'))));
+}
+
+function fillSample(){
+ const t=TYPES[S.type],sx=t.sx;S.sub=t.subPh.replace(/^Ví dụ:\s*/,'').split(',')[0].trim();
+ S.name=sx.nm;
+ for(const q of QS()){const a=blankA();a.asked=true;const ex=q.ex?q.ex[0]:'';
+  if(q.chips){const c=q.chips.find(c=>ex.startsWith(c));if(c){a.chips=[c];a.text=ex.slice(c.length).replace(/^[.,]\s*/,'')}else a.text=ex}
+  else a.text=ex;
+  if(q.id==='s1')a.text=sx.s1;
+  if(q.id==='s2'){a.chips=sx.s2[1]&&q.chips.includes(sx.s2[1])?sx.s2:[sx.s2[0]];a.text=q.chips.includes(sx.s2[1])?'':sx.s2[1]}
+  if(q.id==='s3')a.chips=['20 phút'];
+  if(q.id==='s4'){const isNew=sx.s4.startsWith('Kênh mới');a.chips=[isNew?'Kênh mới, chưa đăng gì':'Kênh đã đăng bài'];a.text=sx.s4}
+  S.ans[q.id]=a}
+ go('review');
+}
+
+function insertAt(ta,t,words){if(!ta)return;let v=ta.value;
+ if(words){const parts=v.split(/[,;]+/).map(x=>x.trim()).filter(Boolean);if(parts.some(x=>x.toLowerCase()===t))return;ta.value=parts.concat(t).join(', ')}
+ else ta.value=v.trim()?v.replace(/\s+$/,'')+(/[.!?:"]$/.test(v.trim())?' ':'. ')+t:t;
+ ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus();
+ const k=words?-1:ta.value.indexOf('...',ta.value.length-t.length);if(k>=0)ta.setSelectionRange(k,k+3);else ta.setSelectionRange(ta.value.length,ta.value.length)}
+
+function isThin(q,a){
+ if(q.fuIf)return q.fuIf(a)?'thin':'';
+ if(/^\s*(không biết|chưa biết|chưa nghĩ ra|không có|chưa có|ko|k|không|chưa|tất cả|mọi người|ai cũng được)\s*[.!?]*\s*$/i.test(a.text.trim()))return 'thin';
+ return wc(a.text+' '+a.extra)+a.chips.length*3<q.min?'thin':'';
+}
+
+function question(){
+ const qs=QS();if(!qs.length)return go('type');
+ if(S.i>=qs.length)S.i=qs.length-1;
+ const q=qs[S.i],a=A(q.id);
+ const card=h('div',{class:'card'});
+ card.append(h('p',{class:'num'},'Câu '+(S.i+1)+' / '+qs.length+' · '+TYPES[S.type].name+(q.chan?' · không bắt buộc':'')),h('h2',{id:'qt'},q.t),q.hint?h('p',{class:'hint'},q.hint):'');
+ if(q.tips)card.append(h('p',{class:'lbl'},q.chan?'Cách lấy thông tin kênh:':'Bạn có thể kể:'),h('ul',{class:'tips'},q.tips.map(t=>h('li',{},t))));
+ if(q.chips){
+  const wrap=h('div',{class:'chips',role:'group','aria-labelledby':'qt'});
+  q.chips.forEach(c=>{wrap.append(h('button',{type:'button',class:'chip','aria-pressed':String(a.chips.includes(c)),onclick:()=>{
+   if(q.single)a.chips=a.chips[0]===c?[]:[c];else a.chips=a.chips.includes(c)?a.chips.filter(x=>x!==c):a.chips.concat(c);
+   save();question()}},c))});
+  card.append(wrap);
+ }
+ const sx=TYPES[S.type].sx,own=q.id==='s1'?sx.s1:q.id==='s2'?sx.s2.join('. '):q.id==='s4'?sx.s4:'';
+ const exs=own?[own].concat(q.ex||[]):(q.ex||[]);
+ if(exs.length)card.append(h('details',{},h('summary',{},'Xem câu trả lời mẫu'),exs.map((x,k)=>h('div',{class:'ex'},h('p',{class:'lbl'},'Ví dụ '+(k+1)),h('p',{},x)))));
+ if(q.st&&!q.notext)card.append(h('p',{class:'lbl'},q.words?'Bấm để chọn nhanh:':'Bắt đầu nhanh, bấm để chèn rồi điền tiếp:'),h('div',{class:'starts'},q.st.map(t=>h('button',{type:'button',onclick:()=>insertAt($('ta'),t,q.words)},t))));
+ if(!q.notext)card.append(micUI('ta',q.chips?'Ghi thêm':'Câu trả lời của bạn'),
+  h('textarea',{id:'ta',placeholder:q.ph||'Viết hoặc bấm Nói để trả lời...',oninput:e=>{a.text=e.target.value;save()}}),h('p',{class:'part',id:'part-ta','aria-live':'polite'}),kbNote());
+ if(a.asked===true&&q.fu&&isThin(q,a)){
+  card.append(h('div',{class:'fu'},h('b',{},'Hỏi thêm một chút'),h('p',{},q.fu),
+   micUI('tx','Trả lời thêm'),h('textarea',{id:'tx',placeholder:'Viết hoặc bấm Nói',oninput:e=>{a.extra=e.target.value;save()}}),h('p',{class:'part',id:'part-tx','aria-live':'polite'})));
+ }
+ card.append(h('div',{class:'row'},
+  h('button',{class:'soft',onclick:()=>{if(S.back){S.back=false;go('review')}else if(S.i>0)go('q',S.i-1);else go('type')}},S.back?'Về trang xem lại':'Quay lại'),
+  h('span',{class:'sp'}),
+  h('button',{class:'go',onclick:next},S.back||S.i===qs.length-1?'Xong':'Câu tiếp')));
+ show(...bar(),card);
+ const ta=$('ta');if(ta)ta.value=a.text;
+ const tx=$('tx');if(tx){tx.value=a.extra;tx.focus()}
+}
+
+function next(){
+ const qs=QS(),q=qs[S.i],a=A(q.id);
+ const typed=(a.text+a.extra).trim().length>0||(q.fuIf&&a.chips.length);
+ if(typed&&q.fu&&!a.asked&&isThin(q,a)==='thin'){a.asked=true;save();question();return}
+ if(S.back){S.back=false;go('review')}
+ else if(S.i<qs.length-1)go('q',S.i+1);else go('review');
+}
+
+function answerText(q,a){return [a.chips.join(', '),a.text.trim(),a.extra.trim()].filter(Boolean).join('. ')}
+
+function review(){
+ const qs=QS();if(!qs.length)return go('type');
+ const list=h('div',{});
+ qs.forEach((q,k)=>{const a=A(q.id);list.append(h('div',{class:'qa'},
+  h('p',{class:'lbl'},'Câu '+(k+1)+'. '+q.t),
+  h('p',{class:'a'},answerText(q,a)||(q.chan?'(bỏ qua)':'(chưa trả lời)')),
+  h('button',{class:'link',onclick:()=>{S.back=true;go('q',k)}},'Sửa câu này')))});
+ const empty=qs.filter(q=>!q.chan&&!answered(q));
+ show(...bar(),
+  empty.length?h('div',{class:'warn'},h('p',{style:'margin:0 0 6px'},'Bạn còn bỏ trống câu '+empty.map(q=>qs.indexOf(q)+1).join(', ')+'. Trả lời đủ thì định vị sẽ đúng với bạn hơn.'),h('button',{class:'soft',onclick:()=>{S.back=true;go('q',qs.indexOf(empty[0]))}},'Trả lời câu '+(qs.indexOf(empty[0])+1))):'',
+  getCard(''),
+  h('div',{class:'card'},h('h2',{},'Xem lại câu trả lời'),
+   h('p',{class:'hint'},'Hướng kênh: '+TYPES[S.type].name+(S.sub.trim()?', '+S.sub.trim():'')+'. Câu lệnh ở trên tự cập nhật khi bạn sửa.'),
+   h('button',{class:'link',onclick:()=>go('type')},'Đổi hướng kênh'),list));
+}
+
+function getCard(why){
+ const txt=buildText();
+ const box=h('textarea',{id:'pr',readonly:true,style:'min-height:180px','aria-label':'Câu lệnh định vị'});
+ const det=h('details',{},h('summary',{},'Xem câu lệnh'),h('div',{class:'ex'},box));
+ const b=h('button',{class:'go',onclick:()=>copy(txt,b,box,det)},'Chép câu lệnh');
+ const isNew=A('s4').chips[0]==='Kênh mới, chưa đăng gì';
+ const opt=h('div',{});fillClaudeOpt(opt);
+ const card=h('div',{class:'card'},h('h2',{},'Nhận định vị kênh của bạn'),
+  why?h('p',{class:'note'},why):'',
+  h('p',{class:'hint'},'Dùng ChatGPT hoặc Gemini bản miễn phí là đủ, không cần tài khoản Claude.'),
+  h('ol',{class:'steps'},
+   isNew?'':h('li',{},h('b',{},'Chụp sẵn 3 ảnh kênh: '),'trang kênh (thấy ảnh đại diện, tên, phần giới thiệu), lưới bài hoặc Reels gần đây, và bảng số liệu chuyên nghiệp 28 ngày. Chụp màn hình: iPhone bấm cùng lúc nút nguồn và nút tăng âm lượng, Android bấm nút nguồn và nút giảm âm lượng.'),
+   h('li',{},'Bấm ',h('b',{},'Chép câu lệnh'),' ngay dưới đây. Câu lệnh đã có sẵn câu trả lời của bạn, viết như chính bạn đang nhờ AI.'),
+   h('li',{},'Mở ',h('a',{href:'https://chatgpt.com/',target:'_blank',rel:'noopener'},'ChatGPT'),' hoặc ',h('a',{href:'https://gemini.google.com/',target:'_blank',rel:'noopener'},'Gemini'),' (trên điện thoại có thể mở app).'),
+   isNew?'':h('li',{},'Bấm dấu cộng hoặc biểu tượng ảnh trong ô chat, chọn 3 ảnh vừa chụp. Ảnh chỉ gửi cho AI của bạn.'),
+   h('li',{},'Dán câu lệnh vào ô chat (trên điện thoại, giữ ngón tay vào ô rồi chọn Dán), bấm gửi.'),
+   h('li',{},'Đọc kết quả. Muốn sửa thì nhắn tiếp ngay trong đó, ví dụ "viết câu định vị ngắn hơn" hoặc "giọng vui hơn".'),
+   h('li',{},'Chép câu định vị và 3 trụ nội dung vào biểu mẫu Chủ nhật.')),
+  h('div',{class:'row'},b),det,opt);
+ box.value=txt;return card;
+}
+let sampleFn;
+function fillClaudeOpt(o){
+ if(sampleFn===undefined){o.dataset.pending='1';return}
+ delete o.dataset.pending;
+ if(!sampleFn){o.replaceChildren();return}
+ o.replaceChildren(h('p',{class:'note',style:'margin-top:16px'},'Có tài khoản Claude? Bạn tạo ngay tại đây, không cần chép dán. Cách này không xem được ảnh kênh, muốn AI xem ảnh thì dùng các bước trên.'),
+  h('div',{class:'row',style:'margin-top:0'},h('button',{class:'soft',onclick:()=>gen('')},S.res?'Tạo lại bằng Claude':'Tạo bằng Claude'),S.res?h('button',{class:'link',onclick:()=>go('res')},'Xem kết quả lần trước'):''));
+}
+sampleFn=null;
+
+function profile(){
+ return QS().map(q=>'Câu hỏi: '+q.t+'\nTôi trả lời: '+(answerText(q,A(q.id))||'(tôi chưa trả lời câu này)')).join('\n\n');
+}
+function rules(){
+ const t=TYPES[S.type];
+ return 'Tôi đang xây kênh Facebook Reels trong thử thách "Kênh Nổ View" 30 ngày: mỗi ngày tôi đăng một bài nhẹ, làm trong 10 đến 20 phút, dùng 10 mẫu nội dung có sẵn. Bạn hãy đóng vai một coach xây kênh giỏi và giúp tôi tìm định vị kênh.\n\n'
+ +(S.name.trim()?'Tên tôi là '+S.name.trim()+'. ':'')+'Kênh của tôi theo hướng: '+t.name+(S.sub.trim()?', cụ thể là '+S.sub.trim():'')+'.\n\n'
+ +'Đây là câu trả lời của tôi:\n\n'+profile()+'\n\n'
+ +'Điều tôi cần bạn làm:\n'
+ +'- Viết tiếng Việt tự nhiên, xưng "bạn" với tôi, cụ thể, dùng đúng điều tôi kể. Không bịa thành tích, con số hay câu chuyện tôi không kể.\n'
+ +'- Câu định vị theo khuôn "Kênh của tôi giúp [ai] [làm được gì] bằng [cách riêng của tôi]"'+(S.type==='giaitri'?' hoặc "Kênh của tôi mang lại [cảm xúc] cho [ai] qua [chất liệu, nhân vật]"':'')+', dưới 35 từ, đọc lên là hiểu ngay.\n'
+ +'- Đúng 3 trụ nội dung hợp với hướng kênh của tôi, gợi ý: '+t.tru+'. Mỗi trụ có 3 chủ đề cụ thể, quay được ngay.\n'
+ +'- Lưu ý riêng cho hướng kênh này: '+t.note+'\n'
+ +'- Chọn dạng bài chính theo kiểu tôi thoải mái và số phút tôi có mỗi ngày.\n'
+ +'- 5 ý tưởng bài đầu tiên: ý đầu dùng mẫu M1 Giới thiệu, các ý sau dùng mẫu khác nhau trong danh sách: '+M+'. '+t.sx.mau+' Chỉ dùng M10 Bán mềm khi tôi đã có sản phẩm, dịch vụ hoặc cách kiếm tiền rõ. Mỗi ý có câu mở 3 giây viết sẵn để tôi đọc.\n'
+ +'- Gợi ý ngắn cách kênh dẫn tới kiếm tiền, theo điều tôi chọn.\n'
+ +'- Nhận xét kênh hiện tại: nếu tôi gửi kèm ảnh chụp kênh (trang kênh, bài gần đây, bảng số liệu 28 ngày) hoặc dán tên kênh, phần giới thiệu, chú thích bài, hãy xem kỹ và nói kênh đang thế nào, nên giữ gì, nên đổi gì (tên, ảnh đại diện, phần giới thiệu, kiểu bài) để khớp định vị mới. Chỉ nói điều thật sự thấy. Nếu kênh mới, gợi ý tên kênh và phần giới thiệu.';
+}
+function buildText(){return rules()+'\n- Nếu câu trả lời nào còn mờ khiến định vị chưa chắc, hỏi lại tôi 1 đến 2 câu ở cuối.\n\nTrình bày có tiêu đề rõ, theo thứ tự: 1) Câu định vị kênh, 2) Dòng giới thiệu kênh dưới 15 từ, 3) Người xem của tôi (chân dung, 3 nỗi lo hoặc mong muốn), 4) 3 trụ nội dung, mỗi trụ 3 chủ đề, 5) Giọng nói nên dùng và nên tránh, 6) Dạng bài chính và lý do, 7) 5 bài đầu tiên (tiêu đề, câu mở 3 giây, mẫu, dạng bài), 8) Hướng kiếm tiền, 9) Nhận xét kênh hiện tại, 10) Tóm tắt để tôi chép vào biểu mẫu: câu định vị và 3 trụ nội dung. Cuối cùng hỏi tôi muốn chỉnh phần nào.'}
+const SHAPE='{"dinh_vi":"Kênh của tôi ...","bio":"dòng giới thiệu kênh dưới 15 từ","nguoi_xem":{"chan_dung":"1-2 câu","noi_dau":["...","...","..."],"mong_muon":"1 câu"},"tru":[{"loai":"tên loại trụ","ten":"tên trụ ngắn","mo_ta":"1 câu","chu_de":["...","...","..."]}],"giong":{"mo_ta":"1-2 câu","nen":["...","..."],"tranh":["...","..."]},"dinh_dang":{"chinh":"dạng chính","phu":"dạng phụ","ly_do":"1 câu"},"y_tuong":[{"tieu_de":"...","cau_mo":"câu mở 3 giây","mau":"M1 Giới thiệu","dang":"dạng bài","tru":"trụ"}],"kiem_tien":"1-2 câu","kenh":{"nhan_xet":"1-2 câu, hoặc chuỗi rỗng","giu":["..."],"doi":["..."]},"con_mo":["câu hỏi để tôi nghĩ thêm, hoặc mảng rỗng"]}';
+function buildJSON(fb){let p=rules()+'\n- Nếu câu trả lời nào còn mờ, ghi 1 đến 2 câu hỏi cho tôi trong con_mo.\n\n';if(fb&&S.res)p+='Bản định vị bạn viết lần trước:\n'+JSON.stringify(S.res)+'\n\nTôi muốn chỉnh: '+fb+'\nHãy viết lại toàn bộ theo góp ý này, giữ những phần tôi không nhắc tới nếu vẫn hợp.\n\n';return p+'Trả lời CHỈ bằng một JSON object đúng khuôn sau, không thêm chữ nào khác:\n'+SHAPE}
+
+async function gen(fb){
+ S.step='load';
+ const t0=Date.now();
+ const stop=h('button',{class:'soft',onclick:()=>ctl&&ctl.abort()},'Dừng');
+ show(h('div',{class:'card'},h('div',{class:'wait'},h('span',{class:'dot'}),h('h2',{style:'margin:0'},fb?'Đang viết lại định vị...':'Đang viết định vị của bạn...')),h('p',{class:'note',id:'st'},'Claude đang đọc câu trả lời của bạn...'),h('p',{class:'hint'},'Thường mất từ nửa phút đến hai phút. Bạn cứ để trang mở nhé.'),h('div',{class:'row'},stop)));
+ let n=0;clearInterval(timer);timer=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);const e=$('st');if(e)e.textContent=(n?'Đang viết, đã được '+n+' ký tự':'Claude đang suy nghĩ')+' · '+s+' giây'},1000);
+ let sm=null;sm=null;
+ if(!sm){clearInterval(timer);fallback('');return}
+ ctl=new AbortController();
+ try{
+  const v=await sm.json(buildJSON(fb),{signal:ctl.signal,cache:false,onText:({text})=>{n=text.length}});
+  clearInterval(timer);
+  if(!v||typeof v!=='object'||!v.dinh_vi)throw{code:'invalid_json'};
+  S.res=v;S.fb='';go('res');
+ }catch(e){
+  clearInterval(timer);const c=e&&e.code;
+  if(c==='cancelled'){go(S.res?'res':'review');return}
+  if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(c)){fallback('Trang này chưa dùng được Claude trong tài khoản của bạn, bạn làm theo các bước dưới đây nhé.');return}
+  const why={rate_limited:'Tài khoản Claude của bạn đang chạm giới hạn lượt dùng. Bạn chờ một lúc rồi thử lại, hoặc dùng ChatGPT hay Gemini.',session_expired:'Bạn cần đăng nhập Claude lại rồi thử lại.',invalid_json:'Kết quả bị lỗi định dạng. Bạn bấm Thử lại nhé.',refused:'Claude chưa viết được với câu trả lời này. Bạn thử sửa vài câu rồi tạo lại.'}[c]||'Kết nối bị gián đoạn. Bạn bấm Thử lại nhé.';
+  S.step='err';
+  show(h('div',{class:'card'},h('h2',{},'Chưa tạo được định vị'),h('p',{class:'err'},why),h('div',{class:'row'},
+   h('button',{class:'go',onclick:()=>gen(fb)},'Thử lại'),h('button',{class:'soft',onclick:()=>fallback('')},'Dùng ChatGPT hoặc Gemini'),h('button',{class:'link',onclick:()=>go('review')},'Về trang xem lại'))));
+ }
+}
+function fallback(why){S.step='fb';show(getCard(why||'Ở đây chưa tạo trực tiếp được, bạn làm theo các bước dưới đây nhé.'),h('div',{class:'row'},h('button',{class:'link',onclick:()=>go('review')},'Về trang xem lại')))}
+
+async function copy(text,btn,box,det){
+ const old=btn.textContent;
+ try{await navigator.clipboard.writeText(text);btn.textContent=box?'Đã chép, giờ mở ChatGPT hoặc Gemini':'Đã chép'}catch(e){btn.textContent=box?'Chưa chép được, hãy chép tay ở dưới':'Bôi đen chữ để chép';if(box){if(det)det.open=true;box.focus();box.select()}}
+ setTimeout(()=>{btn.textContent=old},2600);
+}
+function cbtn(label,text){const b=h('button',{class:'soft',onclick:()=>copy(text,b)},label);return b}
+
+function result(){
+ const r=S.res||{};const nx=r.nguoi_xem||{};const g=r.giong||{};const d=r.dinh_dang||{};const kn=r.kenh||{};
+ const tru=arr(r.tru).map((t,k)=>(k+1)+'. '+str(t.ten)+(str(t.mo_ta)?' ('+str(t.mo_ta)+')':'')).join('\n');
+ const mins=str(A('s3').chips[0]);
+ const all='Câu định vị kênh: '+str(r.dinh_vi)+'\n\n3 trụ nội dung:\n'+tru+'\n\nMỗi ngày dành cho kênh: '+mins;
+ const ideas=h('div',{});
+ arr(r.y_tuong).forEach((y,k)=>ideas.append(h('div',{class:'idea'},h('span',{class:'n'},String(k+1)),h('span',{class:'t'},str(y.tieu_de)),h('span',{class:'m'},[str(y.mau),str(y.dang),str(y.tru)].filter(Boolean).join(' · ')),h('span',{class:'o'},str(y.cau_mo)?'"'+str(y.cau_mo)+'"':''))));
+ const fbBox=h('textarea',{id:'fbk',placeholder:'Ví dụ: tôi muốn nghiêng về mẹ bỉm hơn, giọng vui hơn',oninput:e=>{S.fb=e.target.value;save()},style:'min-height:90px'});
+ const cm=arr(r.con_mo).filter(x=>str(x).trim());
+ show(
+  h('div',{class:'card'},h('p',{class:'lbl'},(S.name.trim()?S.name.trim()+', câu':'Câu')+' định vị kênh của bạn'),h('p',{class:'big'},str(r.dinh_vi)),
+   str(r.bio)?h('p',{},h('span',{class:'lbl'},'Dòng giới thiệu kênh: '),str(r.bio)):'',
+   h('div',{class:'row'},cbtn('Chép câu định vị',str(r.dinh_vi)),str(r.bio)?cbtn('Chép dòng giới thiệu',str(r.bio)):'')),
+  h('div',{class:'card'},h('h3',{},'Người xem của bạn'),h('p',{},str(nx.chan_dung)),
+   arr(nx.noi_dau).length?h('div',{},h('p',{class:'lbl'},'Họ đang lo'),h('ul',{},arr(nx.noi_dau).map(x=>h('li',{},str(x))))):'',
+   str(nx.mong_muon)?h('p',{},h('span',{class:'lbl'},'Họ mong: '),str(nx.mong_muon)):''),
+  h('div',{class:'card'},h('h3',{},'3 trụ nội dung'),h('div',{class:'pillars'},arr(r.tru).map((t,k)=>h('div',{class:'pill'},str(t.loai)?h('span',{class:'tag'+(k===1?'':' g')},str(t.loai)):'',h('h3',{style:'font-size:17px'},str(t.ten)),h('p',{class:'note'},str(t.mo_ta)),h('ul',{},arr(t.chu_de).map(x=>h('li',{},str(x)))))))),
+  h('div',{class:'card'},h('h3',{},'Giọng nói và dạng bài'),h('p',{},str(g.mo_ta)),
+   arr(g.nen).length?h('p',{},h('span',{class:'lbl'},'Nên: '),arr(g.nen).map(str).join('; ')):'',
+   arr(g.tranh).length?h('p',{},h('span',{class:'lbl'},'Tránh: '),arr(g.tranh).map(str).join('; ')):'',
+   h('p',{},h('span',{class:'lbl'},'Dạng chính: '),str(d.chinh)+(str(d.phu)?', phụ là '+str(d.phu):'')+'. '+str(d.ly_do))),
+  h('div',{class:'card'},h('h3',{},'5 bài đầu tiên'),ideas),
+  str(r.kiem_tien).trim()?h('div',{class:'card'},h('h3',{},'Hướng kiếm tiền'),h('p',{},str(r.kiem_tien))):'',
+  str(kn.nhan_xet).trim()?h('div',{class:'card'},h('h3',{},'Kênh hiện tại của bạn'),h('p',{},str(kn.nhan_xet)),
+   arr(kn.giu).length?h('div',{},h('p',{class:'lbl'},'Nên giữ'),h('ul',{},arr(kn.giu).map(x=>h('li',{},str(x))))):'',
+   arr(kn.doi).length?h('div',{},h('p',{class:'lbl'},'Nên đổi'),h('ul',{},arr(kn.doi).map(x=>h('li',{},str(x))))):''):'',
+  cm.length?h('div',{class:'card'},h('h3',{},'Nghĩ thêm cho rõ'),h('ul',{},cm.map(x=>h('li',{},str(x)))),h('p',{class:'note'},'Nếu trả lời được, bạn sửa câu tương ứng ở trang xem lại rồi tạo lại.')):'',
+  h('div',{class:'card'},h('h3',{},'Chép vào biểu mẫu Chủ nhật'),
+   h('p',{class:'lbl'},'Câu định vị kênh'),h('div',{class:'copybox'},str(r.dinh_vi)),
+   h('p',{class:'lbl'},'3 trụ nội dung'),h('div',{class:'copybox'},tru),
+   h('p',{class:'lbl'},'Mỗi ngày bạn dành được bao nhiêu phút cho kênh'),h('div',{class:'copybox'},mins||'(chưa chọn)'),
+   h('div',{class:'row'},cbtn('Chép câu định vị',str(r.dinh_vi)),cbtn('Chép 3 trụ',tru),cbtn('Chép tất cả',all))),
+  h('div',{class:'card'},h('h3',{},'Muốn chỉnh gì?'),h('p',{class:'hint'},'Nói như đang nhắn cho coach. Claude sẽ viết lại toàn bộ theo ý bạn.'),micUI('fbk','Góp ý của bạn'),fbBox,h('p',{class:'part',id:'part-fbk','aria-live':'polite'}),
+   h('div',{class:'row'},h('button',{class:'go',onclick:()=>{const v=S.fb.trim();if(v)gen(v);else $('fbk').focus()}},'Viết lại'),h('span',{class:'sp'}),
+    h('button',{class:'soft',onclick:()=>go('review')},'Sửa câu trả lời'),
+    h('button',{class:'link',onclick:ev=>{if(S.confirm){S={step:'intro',type:'',sub:'',i:0,name:'',ans:{},res:null,fb:'',back:false};go('intro')}else{S.confirm=true;ev.target.textContent='Bấm lần nữa để xóa hết';setTimeout(()=>{S.confirm=false},4000)}}},'Làm lại từ đầu'))),
+  h('p',{class:'note'},'Kết quả do AI viết từ câu trả lời của bạn. Bạn đọc lại và sửa cho đúng với mình trước khi nộp.')
+ );
+ fbBox.value=S.fb||'';
+}
+
+function render(){
+ if(S.step==='type')typeStep();else if(S.step==='q')question();else if(S.step==='review'||S.step==='err')review();else if(S.step==='res'&&S.res)result();else if(S.step==='fb')fallback('');else intro();
+}
+function start(d){
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ load(d&&d.ans?d:saved);
+ if(S.step==='load'||S.step==='err')S.step=S.res?'res':'review';
+ if(!S.type&&['q','review','fb'].includes(S.step))S.step='type';
+ render();
+}
+start({});
+
+}
+</script>
+</body>
+</html>
