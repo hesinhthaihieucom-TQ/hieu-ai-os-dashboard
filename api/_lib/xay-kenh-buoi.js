@@ -5,9 +5,9 @@
 const BUOI = {
   brand: 'Hiểu Để Xây Kênh - Hệ Sinh Thái HIỂU',
   title: 'Xây kênh Facebook từ con số 0: tất tần tật trong 1 buổi tối',
-  dateLabel: 'thứ Năm 24/12',
+  dateLabel: 'thứ Sáu 25/12',
   timeLabel: '19h30 tối',
-  startIso: '2026-12-24T19:30:00+07:00',
+  startIso: '2026-12-25T19:30:00+07:00',
   // Chỉ người đăng ký SAU mốc này mới được nhắc/gửi link (người đã trả phí cho buổi cũ không bị nhắc nhầm buổi mới).
   registeredFromIso: '2026-12-07T22:00:00+07:00',
   zoomUrl: 'https://us06web.zoom.us/j/83466191366?pwd=0q5qPIWtOBmjR6JXfcBbNk6VkvY1ZS.1',
@@ -27,9 +27,9 @@ function reminderPlan() {
   const start = new Date(BUOI.startIso).getTime();
   const day = BUOI.startIso.slice(0, 10);
   return [
-    { key: 'sang', at: new Date(`${day}T08:00:00+07:00`).getTime(), subject: `Tối nay: Zoom ${BUOI.title}`, lead: `Hôm nay là buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> của ${BUOI.brand} mà bạn đã đăng ký. Tối nay <b>${BUOI.timeLabel} (${BUOI.dateLabel})</b> mình gặp nhau trên Zoom.` },
-    { key: 't60', at: start - 60 * 60000, subject: `1 tiếng nữa: Zoom ${BUOI.title}`, lead: `Còn khoảng <b>1 tiếng</b> nữa là tới buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> (${BUOI.timeLabel} ${BUOI.dateLabel}). Bạn chuẩn bị sẵn trang Facebook hoặc kênh đang làm để mình chỉ thẳng nhé.` },
-    { key: 't15', at: start - 15 * 60000, subject: `Còn 15 phút: vào Zoom ${BUOI.title}`, lead: `Còn <b>15 phút</b> nữa là bắt đầu buổi chia sẻ <b>“${BUOI.title}”</b>. Bạn bấm nút bên dưới để vào phòng Zoom ngay.` },
+    { key: `sang-${day}`, at: new Date(`${day}T08:00:00+07:00`).getTime(), subject: `Tối nay: Zoom ${BUOI.title}`, lead: `Hôm nay là buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> của ${BUOI.brand} mà bạn đã đăng ký. Tối nay <b>${BUOI.timeLabel} (${BUOI.dateLabel})</b> mình gặp nhau trên Zoom.` },
+    { key: `t60-${day}`, at: start - 60 * 60000, subject: `1 tiếng nữa: Zoom ${BUOI.title}`, lead: `Còn khoảng <b>1 tiếng</b> nữa là tới buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> (${BUOI.timeLabel} ${BUOI.dateLabel}). Bạn chuẩn bị sẵn trang Facebook hoặc kênh đang làm để mình chỉ thẳng nhé.` },
+    { key: `t15-${day}`, at: start - 15 * 60000, subject: `Còn 15 phút: vào Zoom ${BUOI.title}`, lead: `Còn <b>15 phút</b> nữa là bắt đầu buổi chia sẻ <b>“${BUOI.title}”</b>. Bạn bấm nút bên dưới để vào phòng Zoom ngay.` },
   ];
 }
 
@@ -42,6 +42,15 @@ function zoomBlock() {
 
 function docsBlock() {
   return `<p><b>📚 Bộ tài liệu tặng kèm (xem được ngay):</b></p><ul>${BUOI.docs.map(d => `<li><a href="${d.url}">${d.name}</a></li>`).join('')}</ul>`;
+}
+
+// Thư xin lỗi dời buổi 24/12 sang 25/12 (phòng Zoom lỗi). Cron gửi 1 lần/người cho ai đăng ký TRƯỚC mốc `before`.
+const RESCHEDULE = { key: 'doi-2026-12-25', before: '2026-12-24T19:50:00+07:00' };
+function rescheduleEmail(name, escHtml) {
+  return {
+    subject: `Xin lỗi bạn: Zoom dời sang ${BUOI.timeLabel} ${BUOI.dateLabel}`,
+    html: `<p>Chào ${escHtml(name)},</p><p>Mình xin lỗi bạn. Tối 24/12 phòng Zoom bị lỗi kỹ thuật, mình đã cố xử lý và liên hệ bên Zoom nhưng chưa được, nên buổi học không diễn ra được.</p><p>Mình biết buổi này đã dời mấy lần rồi. Bạn đã sắp xếp thời gian, gác cả tối Noel để vào mà lại phải quay ra. Mình thật sự áy náy và xin nhận lỗi, đáng ra mình phải có phương án dự phòng.</p><p><b>⏰ Hẹn lại bạn: ${BUOI.timeLabel} ${BUOI.dateLabel}.</b><br>Mình sẽ kiểm tra phòng từ sớm, chuẩn bị sẵn phòng dự phòng và gửi link cho bạn qua email trước giờ học.</p><p>Nếu tối đó bạn bận, hãy nhắn Zalo <a href="https://zalo.me/0866849193">0866 849 193</a>, mình gửi bản ghi cho bạn, không để bạn bị thiệt.</p><p>Cảm ơn bạn đã kiên nhẫn với mình ❤️</p>`,
+  };
 }
 
 function reminderEmail(step, name, escHtml) {
@@ -74,4 +83,4 @@ function unpaidWelcomeEmailHtml(name, ref, escHtml) {
   return `<p>Chào ${escHtml(name)},</p><p>Bạn đã giữ chỗ thành công buổi chia sẻ qua Zoom <b>“${BUOI.title}”</b> của ${BUOI.brand}, diễn ra lúc <b>${BUOI.timeLabel} ${BUOI.dateLabel}</b>.</p>${zoomBlock()}<p><b>👉 Vào nhóm Zalo</b> để nhận thông báo và thông tin buổi:<br><a href="${BUOI.zaloGroup}" style="${BTN}">Vào nhóm Zalo buổi ${BUOI.dateLabel}</a></p>${giftUpsellBlock(ref)}<p><b>Chuẩn bị cho buổi:</b> mở sẵn trang Facebook hoặc kênh bạn đang làm để mình chỉ thẳng vào đó.</p><p>Hẹn gặp bạn,</p>`;
 }
 
-module.exports = { unpaidWelcomeEmailHtml, giftUpsellBlock, BUOI, reminderPlan, zoomBlock, docsBlock, reminderEmail, welcomeEmailHtml, freeWelcomeEmailHtml };
+module.exports = { RESCHEDULE, rescheduleEmail, unpaidWelcomeEmailHtml, giftUpsellBlock, BUOI, reminderPlan, zoomBlock, docsBlock, reminderEmail, welcomeEmailHtml, freeWelcomeEmailHtml };
