@@ -150,14 +150,51 @@
     return el('div', { class:'box' }, [ el('h3', { text:'🔄 Đã cài bản cũ từ trước? Cập nhật 1 lần' }),
       el('p', { text:'Chỉ dành cho bạn đã cài công cụ trước đây: bấm nút rồi dán vào Claude, ở đúng thư mục công cụ đang dùng, không cần cài lại. Từ sau công cụ tự cập nhật, video và hồ sơ của bạn giữ nguyên.' }), b, note, pre ]);
   }
+  // Gắn sẵn mã cập nhật riêng của học viên vào file zip ngay trên trình duyệt (Quỳnh 24/12): giải nén ra là tự cập nhật,
+  // khỏi dán câu lệnh. Máy chủ Vercel không trả được file 25MB nên không chèn ở server. Chỉ thêm 1 file nhỏ, không nén lại.
+  function chenFile(zip, ten, chu){
+    const bytes = s => Uint8Array.from(s, c => c.charCodeAt(0));
+    const v = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+    let e = zip.length - 22;
+    while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+    if (e < 0) throw new Error('zip');
+    const so = v.getUint16(e + 10, true), dai = v.getUint32(e + 12, true), dau = v.getUint32(e + 16, true);
+    const name = bytes(ten), data = bytes(chu);
+    let crc = -1;
+    for (const b of data) { crc ^= b; for (let k = 0; k < 8; k++) crc = (crc >>> 1) ^ (0xEDB88320 & -(crc & 1)); }
+    crc = (crc ^ -1) >>> 0;
+    const khoi = (n, truong) => { const u = new Uint8Array(n), d = new DataView(u.buffer); truong.forEach(([o, s, x]) => s === 2 ? d.setUint16(o, x, true) : d.setUint32(o, x, true)); return u; };
+    const local = khoi(30 + name.length + data.length, [[0,4,0x04034b50],[4,2,20],[12,2,33],[14,4,crc],[18,4,data.length],[22,4,data.length],[26,2,name.length]]);
+    local.set(name, 30); local.set(data, 30 + name.length);
+    const muc = khoi(46 + name.length, [[0,4,0x02014b50],[4,2,788],[6,2,20],[14,2,33],[16,4,crc],[20,4,data.length],[24,4,data.length],[28,2,name.length],[38,4,0x81A40000],[42,4,dau]]);
+    muc.set(name, 46);
+    const cuoi = khoi(22, [[0,4,0x06054b50],[8,2,so + 1],[10,2,so + 1],[12,4,dai + muc.length],[16,4,dau + local.length]]);
+    return [zip.subarray(0, dau), local, zip.subarray(dau, dau + dai), muc, cuoi];
+  }
+  async function taiKemMa(){
+    const r = await fetch(data.kitUrl);
+    if (!r.ok) throw new Error('tai');
+    const parts = chenFile(new Uint8Array(await r.arrayBuffer()), 'Hieu-Kenh-Edit-Video-AI/ma-cap-nhat.txt', data.maCapNhat);
+    const url = URL.createObjectURL(new Blob(parts, { type:'application/zip' }));
+    const a = el('a', { href:url, download:'Hieu-Kenh-Edit-Video-AI.zip' }); document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
   function kitBox(){
-    // Cài lần đầu chỉ 1 việc (Quỳnh 15/12): nút tải cũng chép sẵn câu lưu mã riêng, khỏi tải lần hai chỉ để lấy mã.
+    // Cài lần đầu chỉ bấm tải (Quỳnh 24/12): mã đã nằm sẵn trong file. Không gắn được thì quay về cách dán câu lệnh.
     const cau = data.maCapNhat ? 'Bật tự cập nhật giúp mình. Lưu mã này vào file ma-cap-nhat.txt trong thư mục đang mở: ' + data.maCapNhat + ' . Không làm gì khác.' : '';
     const note = el('div', { class:'meta' }), pre = el('div', { class:'copytext', text:cau }); pre.hidden = true;
     let kit;
     if (data.kitUrl) {
       kit = el('button', { class:'btn', type:'button', text:'📦 Tải công cụ' });
       kit.onclick = async () => {
+        if (cau) {
+          kit.disabled = true; note.textContent = 'Đang chuẩn bị công cụ của riêng bạn, chờ một chút và đừng đóng trang…';
+          try {
+            await taiKemMa();
+            note.textContent = 'Đã tải xong. Giải nén rồi mở Claude trong thư mục công cụ là dùng được, công cụ tự cập nhật.';
+            kit.disabled = false; return;
+          } catch(e){ kit.disabled = false; }
+        }
         let chep = !!cau;
         if (cau) { try { await navigator.clipboard.writeText(cau); } catch(e){ chep = false; pre.hidden = false; } }
         const a = el('a', { href:data.kitUrl, target:'_blank', rel:'noopener' }); document.body.appendChild(a); a.click(); a.remove();
@@ -168,6 +205,20 @@
     const box = el('div', { class:'box kit' }, [ el('p', { text:'Công cụ Hiểu Kênh Edit Video AI và nhóm hỗ trợ.' }), kit, note, pre, grp ]);
     const cn = capNhatBox(); if (cn) return el('div', {}, [ box, cn ]);
     return box;
+  }
+
+  // Nhạc nền (Quỳnh 24/12): nghe thử, chọn bài, chép câu dặn Claude. Little Things nằm sẵn trong bộ công cụ từ bản 1.6.
+  function nhacBox(){
+    const cau = 'Lồng nhạc nền public/music/little-things.m4a trong thư mục công cụ vào video vừa dựng cho mình, nhạc nhỏ hơn giọng nói.';
+    const au = el('audio', { src:'video/little-things.m4a', controls:'', preload:'none', style:'width:100%' });
+    return el('div', {}, [
+      el('div', { class:'box' }, [ el('h3', { text:'🎵 Nhạc nền: Little Things' }),
+        el('p', { text:'Bấm nghe thử. Ưng thì chép câu dưới đây rồi dán vào Claude. Công cụ tự cập nhật là có sẵn bài này.' }), au ]),
+      copyBox({ label:'Câu chọn bài Little Things', text:cau }),
+      el('div', { class:'box' }, [ el('h3', { text:'🎧 Muốn bài khác?' }),
+        el('p', { text:'Vào kho nhạc miễn phí Mixkit, nghe và tải bài bạn thích, rồi kéo file vào Claude và dặn: "Lồng bài này làm nhạc nền".' }),
+        el('a', { class:'ghost', href:'https://mixkit.co/free-stock-music/', target:'_blank', rel:'noopener', text:'Mở kho nhạc Mixkit →' }) ])
+    ]);
   }
 
   function updateProgress(){
@@ -199,6 +250,7 @@
       main.appendChild(a);
     });
     main.appendChild(kitBox());
+    main.appendChild(nhacBox());
     main.appendChild(el('div', { class:'teacher' }, [ el('img', { src:'img/nguoi-day.jpg', alt:'Lê Tú Quỳnh', width:'56', height:'56' }), el('div', {}, [ el('b', { text:'Lê Tú Quỳnh' }), el('div', { class:'meta', text:'Đồng hành cùng bạn. Vướng chỗ nào cứ nhắn trong nhóm Zalo.' }) ]) ]));
   }
 
