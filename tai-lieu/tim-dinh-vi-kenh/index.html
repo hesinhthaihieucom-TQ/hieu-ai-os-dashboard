@@ -271,7 +271,7 @@ const TYPES={
    ex:['Nhắn tin Facebook và Zalo, giao trong ngày quanh khu.','Zalo và Shopee, gửi toàn quốc.'],
    st:['Tôi chốt đơn qua ...'],min:0}
  ]},
- khac:{sx:{"nm": "Minh", "s1": "Bình dị, dễ làm, tiết kiệm.", "s2": ["Quay cảnh, không lộ mặt", "Tôi quay vườn và tay làm, nói giọng đọc."], "s4": "Kênh mới, tôi chưa đăng bài nào.", "mau": "Chọn mẫu hợp với chủ đề kênh."},name:'Hướng khác',desc:'Kênh của bạn không thuộc các hướng trên: du lịch, ẩm thực review, nông nghiệp, thú cưng...',subPh:'Ví dụ: trồng rau sân thượng, review quán ăn bình dân, nuôi mèo',
+ khac:{sx:{"nm": "Minh", "s1": "Bình dị, dễ làm, tiết kiệm.", "s2": ["Quay cảnh, không lộ mặt", "Tôi quay vườn và tay làm, nói giọng đọc."], "s4": "Kênh mới, tôi chưa đăng bài nào.", "mau": "Chọn mẫu hợp với chủ đề kênh."},name:'Hướng khác',desc:'Du lịch, ẩm thực review, nông nghiệp, thú cưng... hoặc bạn chưa biết chọn hướng nào',subPh:'Ví dụ: trồng rau sân thượng, review quán ăn bình dân, nuôi mèo',
   tru:'trụ Chuyên môn hoặc nội dung chính, trụ Câu chuyện, trụ Đời thường và hậu trường',
   note:'Kênh nào cũng cần một người xem rõ ràng, một lời hứa rõ ràng, và một nhịp đăng đều.',
   q:[
@@ -507,6 +507,7 @@ function getCard(why){
    h('li',{},'Bấm ',h('b',{},'Chép câu lệnh'),' ngay dưới đây. Câu lệnh đã có sẵn câu trả lời của bạn, viết như chính bạn đang nhờ AI.'),
    h('li',{},'Mở ',h('a',{href:'https://chatgpt.com/',target:'_blank',rel:'noopener'},'ChatGPT'),' hoặc ',h('a',{href:'https://gemini.google.com/',target:'_blank',rel:'noopener'},'Gemini'),' (trên điện thoại có thể mở app).'),
    isNew?'':h('li',{},'Bấm dấu cộng hoặc biểu tượng ảnh trong ô chat, chọn 3 ảnh vừa chụp. Ảnh chỉ gửi cho AI của bạn.'),
+   h('li',{},'Chế độ cứ để mặc định (Tự động). Không cần bật Deep Research (Nghiên cứu sâu): chế độ đó để tra cứu trên mạng, chờ lâu và có giới hạn lượt. Nếu máy có chế độ Suy luận hoặc Tư duy thì bật cũng được.'),
    h('li',{},'Dán câu lệnh vào ô chat (trên điện thoại, giữ ngón tay vào ô rồi chọn Dán), bấm gửi.'),
    h('li',{},'Đọc kết quả. Muốn sửa thì nhắn tiếp ngay trong đó, ví dụ "viết câu định vị ngắn hơn" hoặc "giọng vui hơn".'),
    h('li',{},'Lưu câu định vị và 3 trụ nội dung vào ghi chú để dùng khi làm bài.')),
@@ -528,20 +529,26 @@ function profile(){
 }
 function rules(){
  const t=TYPES[S.type];
- return 'Tôi đang xây kênh Facebook Reels và muốn đăng đều 30 ngày: mỗi ngày tôi đăng một bài nhẹ, làm trong 10 đến 20 phút, dùng 10 mẫu nội dung có sẵn. Bạn hãy đóng vai một coach xây kênh giỏi và giúp tôi tìm định vị kênh.\n\n'
+ return 'Tôi đang xây kênh Facebook Reels và muốn đăng đều 30 ngày: mỗi ngày một bài nhẹ, làm trong 10 đến 20 phút, dùng 10 mẫu nội dung có sẵn. Bạn hãy đóng vai một coach xây kênh giỏi, nói thẳng và dễ hiểu, giúp tôi tìm định vị kênh.\n\n'
  +(S.name.trim()?'Tên tôi là '+S.name.trim()+'. ':'')+'Kênh của tôi theo hướng: '+t.name+(S.sub.trim()?', cụ thể là '+S.sub.trim():'')+'.\n\n'
  +'Đây là câu trả lời của tôi:\n\n'+profile()+'\n\n'
- +'Điều tôi cần bạn làm:\n'
- +'- Viết tiếng Việt tự nhiên, xưng "bạn" với tôi, cụ thể, dùng đúng điều tôi kể. Không bịa thành tích, con số hay câu chuyện tôi không kể.\n'
- +'- Câu định vị theo khuôn "Kênh của tôi giúp [ai] [làm được gì] bằng [cách riêng của tôi]"'+(S.type==='giaitri'?' hoặc "Kênh của tôi mang lại [cảm xúc] cho [ai] qua [chất liệu, nhân vật]"':'')+', dưới 35 từ, đọc lên là hiểu ngay.\n'
- +'- Đúng 3 trụ nội dung hợp với hướng kênh của tôi, gợi ý: '+t.tru+'. Mỗi trụ có 3 chủ đề cụ thể, quay được ngay.\n'
- +'- Lưu ý riêng cho hướng kênh này: '+t.note+'\n'
- +'- Chọn dạng bài chính theo kiểu tôi thoải mái và số phút tôi có mỗi ngày.\n'
- +'- 5 ý tưởng bài đầu tiên: ý đầu dùng mẫu M1 Giới thiệu, các ý sau dùng mẫu khác nhau trong danh sách: '+M+'. '+t.sx.mau+' Chỉ dùng M10 Bán mềm khi tôi đã có sản phẩm, dịch vụ hoặc cách kiếm tiền rõ. Mỗi ý có câu mở 3 giây viết sẵn để tôi đọc.\n'
- +'- Gợi ý ngắn cách kênh dẫn tới kiếm tiền, theo điều tôi chọn.\n'
- +'- Nhận xét kênh hiện tại: nếu tôi gửi kèm ảnh chụp kênh (trang kênh, bài gần đây, bảng số liệu 28 ngày) hoặc dán tên kênh, phần giới thiệu, chú thích bài, hãy xem kỹ và nói kênh đang thế nào, nên giữ gì, nên đổi gì (tên, ảnh đại diện, phần giới thiệu, kiểu bài) để khớp định vị mới. Chỉ nói điều thật sự thấy. Nếu kênh mới, gợi ý tên kênh và phần giới thiệu.';
+ +'LUẬT BẮT BUỘC\n'
+ +'- Chỉ dùng điều tôi đã kể. Không tự dựng chuyện của tôi, tin nhắn hay câu hỏi của người khác, học viên, khách hàng, con số, mốc thời gian, kết quả hay cách làm tôi chưa nói. Bài nào cần chi tiết tôi chưa kể thì ghi (bạn điền: cần kể gì) ngay chỗ đó.\n'
+ +'- Không hứa lượt xem hay thu nhập. Không kết luận về số liệu quá những gì tôi đưa.\n'
+ +'- Viết tiếng Việt như người nói chuyện, xưng "bạn" với tôi, không thuật ngữ. Không dùng bảng, không dùng công thức toán. Cả bài dưới 800 từ.\n\n'
+ +'TRƯỚC KHI VIẾT, TỰ XÉT\n'
+ +'Câu trả lời của tôi đã đủ rõ để chốt một định vị chưa? Nếu tôi là người mới, chưa đăng gì, hoặc trả lời còn chung chung, "chưa biết": đừng ép chốt. Hãy nói thật là chưa đủ, đưa 3 hướng có thể thử lấy từ chính điều tôi kể (mỗi hướng 1 câu: cho ai, giúp gì, vì sao hợp tôi), chọn 1 hướng nên thử trước, rồi viết các mục bên dưới theo hướng đó và ghi rõ đây là bản thử 7 ngày, kèm cách biết nên giữ hay đổi.\n\n'
+ +'TRẢ LỜI THEO ĐÚNG THỨ TỰ NÀY\n'
+ +'1) Chốt nhanh: câu định vị theo khuôn "Kênh của tôi giúp [ai] [làm được gì] bằng [cách riêng của tôi]"'+(S.type==='giaitri'?' hoặc "Kênh của tôi mang lại [cảm xúc] cho [ai] qua [chất liệu, nhân vật]"':'')+', dưới 30 từ, một người lạ đọc là hiểu, không dùng chữ sáo rỗng; dòng giới thiệu kênh dưới 15 từ; tên 3 trụ kèm tỷ lệ phần trăm.\n'
+ +'2) Người xem: một chân dung 2 câu và 3 nỗi lo, viết bằng lời họ hay nói.\n'
+ +'3) 3 trụ nội dung, mỗi trụ 3 chủ đề quay được ngay. Gợi ý: '+t.tru+'.\n'
+ +'4) Giọng nói: 2 điều nên, 2 điều tránh. Dạng bài chính theo kiểu tôi thoải mái và số phút tôi có.\n'
+ +'5) 7 bài cho 7 ngày đầu: ngày 1 dùng mẫu M1, các ngày sau mỗi ngày một mẫu khác trong danh sách: '+M+'. '+t.sx.mau+' Chỉ dùng M10 khi tôi đã có thứ để bán. Mỗi bài gồm tiêu đề, câu mở 3 giây đọc lên được ngay (dưới 20 từ, khớp tiêu đề) và 3 ý chính.\n'
+ +'6) Kiếm tiền: 2 câu, theo điều tôi chọn. Người mới thì nói việc cần làm trước khi bán.\n'
+ +'7) Kênh hiện tại: nếu tôi gửi ảnh chụp kênh hoặc dán tên, phần giới thiệu, chú thích bài thì nói nên giữ gì, đổi gì, chỉ nói điều thật sự thấy. Kênh mới thì gợi ý tên kênh, phần giới thiệu và ảnh đại diện.\n'
+ +'Lưu ý riêng cho hướng kênh này: '+t.note;
 }
-function buildText(){return rules()+'\n- Nếu câu trả lời nào còn mờ khiến định vị chưa chắc, hỏi lại tôi 1 đến 2 câu ở cuối.\n\nTrình bày có tiêu đề rõ, theo thứ tự: 1) Câu định vị kênh, 2) Dòng giới thiệu kênh dưới 15 từ, 3) Người xem của tôi (chân dung, 3 nỗi lo hoặc mong muốn), 4) 3 trụ nội dung, mỗi trụ 3 chủ đề, 5) Giọng nói nên dùng và nên tránh, 6) Dạng bài chính và lý do, 7) 5 bài đầu tiên (tiêu đề, câu mở 3 giây, mẫu, dạng bài), 8) Hướng kiếm tiền, 9) Nhận xét kênh hiện tại, 10) Tóm tắt để tôi chép vào biểu mẫu: câu định vị và 3 trụ nội dung. Cuối cùng hỏi tôi muốn chỉnh phần nào.'}
+function buildText(){return rules()+'\n\nCuối cùng hỏi tôi tối đa 2 câu quan trọng nhất còn thiếu để định vị chắc hơn, rồi chờ tôi trả lời.'}
 const SHAPE='{"dinh_vi":"Kênh của tôi ...","bio":"dòng giới thiệu kênh dưới 15 từ","nguoi_xem":{"chan_dung":"1-2 câu","noi_dau":["...","...","..."],"mong_muon":"1 câu"},"tru":[{"loai":"tên loại trụ","ten":"tên trụ ngắn","mo_ta":"1 câu","chu_de":["...","...","..."]}],"giong":{"mo_ta":"1-2 câu","nen":["...","..."],"tranh":["...","..."]},"dinh_dang":{"chinh":"dạng chính","phu":"dạng phụ","ly_do":"1 câu"},"y_tuong":[{"tieu_de":"...","cau_mo":"câu mở 3 giây","mau":"M1 Giới thiệu","dang":"dạng bài","tru":"trụ"}],"kiem_tien":"1-2 câu","kenh":{"nhan_xet":"1-2 câu, hoặc chuỗi rỗng","giu":["..."],"doi":["..."]},"con_mo":["câu hỏi để tôi nghĩ thêm, hoặc mảng rỗng"]}';
 function buildJSON(fb){let p=rules()+'\n- Nếu câu trả lời nào còn mờ, ghi 1 đến 2 câu hỏi cho tôi trong con_mo.\n\n';if(fb&&S.res)p+='Bản định vị bạn viết lần trước:\n'+JSON.stringify(S.res)+'\n\nTôi muốn chỉnh: '+fb+'\nHãy viết lại toàn bộ theo góp ý này, giữ những phần tôi không nhắc tới nếu vẫn hợp.\n\n';return p+'Trả lời CHỈ bằng một JSON object đúng khuôn sau, không thêm chữ nào khác:\n'+SHAPE}
 
