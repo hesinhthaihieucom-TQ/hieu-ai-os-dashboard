@@ -4,7 +4,7 @@
 // cron trả báo lỗi rõ ràng và KHÔNG gửi gì (tránh gửi trùng khi không đánh dấu được).
 const { supabaseAdmin } = require('../_lib/supabase-admin');
 const { sendEmail, escHtml } = require('../_lib/send-email');
-const { BUOI, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml } = require('../_lib/xay-kenh-buoi');
+const { BUOI, RESCHEDULE, rescheduleEmail, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml } = require('../_lib/xay-kenh-buoi');
 
 module.exports = async (req, res) => {
   const secret = process.env.CRON_SECRET;
@@ -38,9 +38,29 @@ module.exports = async (req, res) => {
       }
     }
   } catch (e) { console.error('gui thu chao chua ck loi', e.message); }
+  // Thư xin lỗi dời lịch (xem RESCHEDULE): gửi hỏng thì không đánh dấu, lần chạy sau gửi lại.
+  let sentDoi = 0, failedDoi = 0;
+  try {
+    const qd = await supabaseAdmin(
+      `xay_kenh_buoi_dang_ky?status=in.(da_thanh_toan,mien_phi,cho_thanh_toan)&email=not.is.null&created_at=gte.${encodeURIComponent(BUOI.registeredFromIso)}&created_at=lt.${encodeURIComponent(RESCHEDULE.before)}&select=id,name,email,nhac_da_gui`
+    );
+    if (qd.ok) {
+      for (const r of await qd.json()) {
+        const done = String(r.nhac_da_gui || '').split(',').filter(Boolean);
+        if (done.includes(RESCHEDULE.key)) continue;
+        const mail = rescheduleEmail(r.name, escHtml);
+        const out = await sendEmail({ to: r.email, subject: mail.subject, html: mail.html, fromName: BUOI.brand });
+        if (out && out.ok) {
+          done.push(RESCHEDULE.key); sentDoi++;
+          await supabaseAdmin(`xay_kenh_buoi_dang_ky?id=eq.${r.id}`, { method: 'PATCH', body: JSON.stringify({ nhac_da_gui: done.join(',') }) });
+        } else { failedDoi++; console.error('gui thu doi lich loi', out && out.status, out && out.error); }
+        await new Promise(ok => setTimeout(ok, 600)); // Resend chỉ nhận vài thư mỗi giây
+      }
+    }
+  } catch (e) { console.error('gui thu doi lich loi', e.message); }
   // Chỉ chạy trong ngày buổi (sớm hơn thì chưa tới mốc nào; tiết kiệm 1 truy vấn).
   const steps = reminderPlan().filter(s => now >= s.at && now < s.at + 90 * 60000 && now < start);
-  if (!steps.length) { res.status(200).json({ ok: true, sent: 0, welcomeSent: sentMoi, reason: 'chưa tới mốc nhắc nào' }); return; }
+  if (!steps.length) { res.status(200).json({ ok: true, sent: 0, welcomeSent: sentMoi, sentDoi, failedDoi, reason: 'chưa tới mốc nhắc nào' }); return; }
 
   try {
     const q = await supabaseAdmin(
