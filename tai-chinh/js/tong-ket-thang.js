@@ -137,7 +137,7 @@ function render(container, ctx){
     const histStartD = new Date(hy, hm-1-6, 1);
     const histStart = histStartD.getFullYear() + '-' + String(histStartD.getMonth()+1).padStart(2,'0') + '-01';
     const [entriesRes, snapshotRes, historyRes, reflectionRes, debtsRes, debtPaymentsRes, histEntriesRes] = await Promise.all([
-      ctx.supabase.from('tc_finance_entries').select('type, amount, category_label, entry_date')
+      ctx.supabase.from('tc_finance_entries').select('type, amount, category_label, entry_date, vibe')
         .eq('user_id', ctx.user.id).gte('entry_date', monthStart).lt('entry_date', monthEndExclusive),
       ctx.supabase.from('tc_networth_snapshots').select('*')
         .eq('user_id', ctx.user.id).eq('snapshot_month', state.month).maybeSingle(),
@@ -170,6 +170,7 @@ function render(container, ctx){
     const debtPaymentsTotal = (debtPaymentsRes.data||[]).reduce((s,p)=>s+Number(p.amount||0),0);
     state.goalRow = reflectionRes.data || null;
     const entries = entriesRes.data || [];
+    state.monthList = entries;
     state.cashFlow = {
       income: entries.filter(e=>e.type==='income').reduce((s,e)=>s+Number(e.amount),0),
       // Tiền chuyển vào Tích Lũy không tính vào "chi tiêu thật" — loại khỏi tổng để Tỷ lệ tích lũy
@@ -315,6 +316,8 @@ function render(container, ctx){
           <div style="background:var(--gold-soft);border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ tích lũy"><div style="font-size:26px;line-height:1;">🏦</div><div style="font-size:15px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${savingsRate}%</div><div style="font-size:14px;color:var(--ink-soft);">Giữ lại</div></div>
           ${dti!=null ? `<div style="background:${dti>=43?'var(--danger-soft)':dti>=36?'var(--gold-soft)':'var(--accent-soft)'};border-radius:18px;padding:12px 2px;text-align:center;" title="Tỷ lệ nợ/thu nhập (DTI)"><div style="font-size:26px;line-height:1;">⚖️</div><div style="font-size:15px;font-weight:800;color:${dtiColor};margin-top:4px;">${dti}%</div><div style="font-size:14px;color:var(--ink-soft);">Nợ/thu</div></div>` : ''}
         </div>
+
+        ${tamThucCardHtml(state.monthList, state.month === new Date().toISOString().slice(0,7) ? 'tháng này' : 'tháng ' + state.month.slice(5))}
 
         <div class="section">
           <h3>💸</h3>

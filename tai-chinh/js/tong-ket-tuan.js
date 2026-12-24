@@ -337,6 +337,7 @@ function render(container, ctx){
         </div>
 
         ${hasData ? `
+        ${tamThucCardHtml(state.entries, 'tuần này')}
         <div class="section">
           <h3>💸</h3>
           ${breakdownToggleHtml('expense', state.breakdownTab.expense, expenseByCategory, expenseByDay, 'var(--danger)')}

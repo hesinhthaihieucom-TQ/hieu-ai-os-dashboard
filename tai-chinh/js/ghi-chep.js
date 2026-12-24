@@ -434,10 +434,13 @@ function render(container, ctx){
           <div class="gc-bub" data-cat-more="1"><i style="background:var(--line);color:var(--ink-soft);font-size:30px;">➕</i><b>Thêm</b></div>
         </div>
 
+        <div class="gc-ask">🪷 Lúc này lòng bạn thế nào?</div>
         <div class="gc-faces" id="gc-vibe-chips">
-          ${[['green','😊'],['red','😰'],['gray','😶']].map(([k,face])=>`<div data-vibe="${k}" title="${esc(VIBE_INFO[k].label.replace(/^\S+\s/,''))}" style="background:${state.form.vibe===k?(k==='green'?'var(--accent-soft)':k==='red'?'var(--danger-soft)':'var(--line)'):'var(--panel)'};border:3px solid ${state.form.vibe===k?(k==='green'?'var(--accent)':k==='red'?'var(--danger)':'var(--ink-mute)'):'var(--line)'};${state.form.vibe&&state.form.vibe!==k?'opacity:.5;':''}">${face}</div>`).join('')}
+          ${[['green','😊','Biết ơn'],['red','😰','Lo âu'],['gray','😶','Tự động']].map(([k,face,name])=>`<div data-vibe="${k}" title="${esc(VIBE_INFO[k].label.replace(/^\S+\s/,''))}" style="background:${state.form.vibe===k?(k==='green'?'var(--accent-soft)':k==='red'?'var(--danger-soft)':'var(--line)'):'var(--panel)'};border:3px solid ${state.form.vibe===k?(k==='green'?'var(--accent)':k==='red'?'var(--danger)':'var(--ink-mute)'):'var(--line)'};${state.form.vibe&&state.form.vibe!==k?'opacity:.5;':''}">${face}<small>${name}</small></div>`).join('')}
           <div data-gc-more="1" style="border:3px solid var(--line);background:var(--panel);font-size:26px;font-weight:800;color:var(--ink-soft);">⋯</div>
         </div>
+
+        ${state.form.vibe ? `<div class="gc-feel gc-feel-${state.form.vibe}">${esc(VIBE_INFO[state.form.vibe].explain)}</div>` : ''}
 
         <input type="text" id="gc-desc" class="gc-field" placeholder="📝 Mô tả (vd: tiền nhà)" value="${esc(state.form.description)}" autocomplete="off">
         ${state.form.vibe ? ((state.reasonOpen || state.form.vibe_reason)

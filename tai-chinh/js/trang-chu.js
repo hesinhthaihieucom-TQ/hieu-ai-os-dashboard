@@ -129,11 +129,11 @@ function render(container, ctx){
       ctx.supabase.from('tc_weekly_reflections').select('id').eq('user_id', ctx.user.id).limit(1).maybeSingle(),
       ctx.supabase.from('tc_networth_snapshots').select('*')
         .eq('user_id', ctx.user.id).order('snapshot_month', { ascending:false }).limit(2),
-      ctx.supabase.from('tc_finance_entries').select('type, amount, category_label, description')
+      ctx.supabase.from('tc_finance_entries').select('type, amount, category_label, description, vibe')
         .eq('user_id', ctx.user.id).gte('entry_date', monthStart),
       ctx.supabase.from('tc_finance_entries').select('entry_date')
         .eq('user_id', ctx.user.id).gte('entry_date', sixtyAgo),
-      ctx.supabase.from('tc_karma_history').select('vibe_score')
+      ctx.supabase.from('tc_karma_history').select('vibe_score, weakest_area')
         .eq('user_id', ctx.user.id).order('taken_at', { ascending:false }).limit(1).maybeSingle(),
       ctx.supabase.from('tc_budgets').select('category_label, limit_amount').eq('user_id', ctx.user.id).eq('month', month),
       loadModuleDraft(ctx, 'khoan-co-dinh'),
@@ -182,6 +182,8 @@ function render(container, ctx){
     const pe = prevEntries.data || [];
     state.prev = { has: pe.length>0, income: pe.filter(e=>e.type==='income').reduce((t,e)=>t+Number(e.amount),0), expense: pe.filter(e=>e.type==='expense' && e.category_label !== TICH_LUY_CATEGORY_LABEL).reduce((t,e)=>t+Number(e.amount),0) };
     state.karma = karma.data && karma.data.vibe_score != null ? Number(karma.data.vibe_score) : null;
+    state.monthList = me;
+    state.weakestArea = karma.data ? karma.data.weakest_area : null;
     state.loading = false;
     draw();
     loadReviews();
@@ -237,6 +239,8 @@ function render(container, ctx){
         <div style="font-size:24px;font-weight:800;">${esc(name||'Bạn')} 👋</div>
         ${state.streak>0?`<div style="background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--gold-dark);">🔥 ${state.streak} ngày liên tiếp</div>`:''}
       </div>
+
+      ${tamThucCardHtml(state.monthList, 'tháng này', { weakestArea: state.weakestArea })}
 
       <div class="section dark" data-key="${net==null?'thiet-lap-nhanh':'tong-ket-thang'}" style="text-align:center;cursor:pointer;padding:22px 20px;">
         <div style="font-size:72px;line-height:1.1;">${treeFor(state.karma)}</div>
