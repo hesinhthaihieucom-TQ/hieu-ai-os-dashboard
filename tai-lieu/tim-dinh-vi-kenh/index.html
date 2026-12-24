@@ -384,6 +384,17 @@ function intro(){
   h('p',{class:'hint'},'Tham gia Kênh Nổ View, định vị của bạn sẽ được làm cụ thể và rõ hơn. ',h('a',{href:'/xay-kenh/kenh-no-view/',target:'_blank',rel:'noopener'},'Xem chương trình')));
 }
 
+// Mở lại trang thì hỏi trước, không nhảy thẳng vào chỗ đang dở (học viên tưởng trang chỉ có nút chép).
+function resume(){
+ let sure=false;
+ show(h('div',{class:'card'},
+  h('h2',{},'Bạn đang làm dở'),
+  h('p',{},'Câu trả lời lần trước'+(S.name?' của '+S.name:'')+' vẫn còn trên máy này. Bạn muốn làm gì?'),
+  h('div',{class:'row'},
+   h('button',{class:'go',onclick:()=>{render();top()}},'Làm tiếp'),
+   h('button',{class:'soft',onclick:ev=>{if(sure){S={step:'intro',type:'',sub:'',i:0,name:'',ans:{},res:null,fb:'',back:false};go('intro')}else{sure=true;ev.target.textContent='Bấm lần nữa để xóa hết'}}},'Làm lại từ đầu'))));
+}
+
 function typeStep(){
  const grid=h('div',{class:'types',role:'group','aria-label':'Hướng kênh'});
  for(const k in TYPES){const t=TYPES[k];grid.append(h('button',{type:'button',class:'tcard','aria-pressed':String(S.type===k),onclick:()=>{S.type=k;save();typeStep()}},h('b',{},t.name),h('span',{},t.desc)))}
@@ -647,7 +658,7 @@ function start(d){
  load(d&&d.ans?d:saved);
  if(S.step==='load'||S.step==='err')S.step=S.res?'res':'review';
  if(!S.type&&['q','review','fb'].includes(S.step))S.step='type';
- render();
+ if(S.step!=='intro'&&S.type&&QS().some(answered))resume();else render();
 }
 start({});
 
