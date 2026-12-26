@@ -7,10 +7,13 @@ const { supabaseAdmin } = require('./_lib/supabase-admin');
 const { sendEmail, escHtml } = require('./_lib/send-email');
 const { BUOI, freeWelcomeEmailHtml, unpaidWelcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
 
+const { handleUnsubscribe } = require('./_lib/xay-kenh-moi-lai');
+
 const ALPHABET = 'ABCDEFGHJKMNPQRTUVWYZ23456789'; // bỏ S/X/I/L/O/0/1 cho khỏi đọc nhầm và khỏi dính tiền tố SPS/XNH
 const makeRef = () => Array.from(crypto.randomBytes(6), (b) => ALPHABET[b % ALPHABET.length]).join('');
 
 module.exports = async (req, res) => {
+  if (req.query && req.query.huy) { await handleUnsubscribe(req, res, supabaseAdmin); return; }
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
   const b = req.body && typeof req.body === 'object' ? req.body : {};
   const name = String(b.name || '').trim().slice(0, 120);

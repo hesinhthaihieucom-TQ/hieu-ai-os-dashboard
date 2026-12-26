@@ -8,6 +8,8 @@ const BUOI = {
   dateLabel: 'thứ Tư 30/12',
   timeLabel: '19h30 tối',
   startIso: '2026-12-30T19:30:00+07:00',
+  // Câu giới thiệu chủ đề trong thư mời lại người đăng ký cũ (đổi theo từng buổi).
+  chuDe: 'Buổi này mình chỉ cách dùng AI tìm ngách kênh Facebook, hiểu thuật toán và cách mở đầu bài.',
   // Chỉ người đăng ký SAU mốc này mới được nhắc/gửi link (người đã trả phí cho buổi cũ không bị nhắc nhầm buổi mới).
   registeredFromIso: '2026-12-25T22:00:00+07:00',
   zoomUrl: 'https://us06web.zoom.us/j/83466191366?pwd=0q5qPIWtOBmjR6JXfcBbNk6VkvY1ZS.1',

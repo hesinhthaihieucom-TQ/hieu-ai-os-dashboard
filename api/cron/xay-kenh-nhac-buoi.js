@@ -5,6 +5,7 @@
 const { supabaseAdmin } = require('../_lib/supabase-admin');
 const { sendEmail, escHtml } = require('../_lib/send-email');
 const { BUOI, RESCHEDULE, rescheduleEmail, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml } = require('../_lib/xay-kenh-buoi');
+const { sendInvites } = require('../_lib/xay-kenh-moi-lai');
 
 module.exports = async (req, res) => {
   const secret = process.env.CRON_SECRET;
@@ -58,9 +59,13 @@ module.exports = async (req, res) => {
       }
     }
   } catch (e) { console.error('gui thu doi lich loi', e.message); }
+  // Mời người đăng ký các buổi trước (xem api/_lib/xay-kenh-moi-lai.js).
+  let moiLai = {};
+  try { moiLai = await sendInvites({ supabaseAdmin, sendEmail, escHtml }); }
+  catch (e) { console.error('gui thu moi lai loi', e.message); }
   // Chỉ chạy trong ngày buổi (sớm hơn thì chưa tới mốc nào; tiết kiệm 1 truy vấn).
   const steps = reminderPlan().filter(s => now >= s.at && now < s.at + 90 * 60000 && now < start);
-  if (!steps.length) { res.status(200).json({ ok: true, sent: 0, welcomeSent: sentMoi, sentDoi, failedDoi, reason: 'chưa tới mốc nhắc nào' }); return; }
+  if (!steps.length) { res.status(200).json({ ok: true, sent: 0, welcomeSent: sentMoi, sentDoi, failedDoi, moiLai, reason: 'chưa tới mốc nhắc nào' }); return; }
 
   try {
     const q = await supabaseAdmin(
@@ -89,7 +94,7 @@ module.exports = async (req, res) => {
         } else { failed++; }
       }
     }
-    res.status(200).json({ ok: true, sent, failed, registrants: rows.length });
+    res.status(200).json({ ok: true, sent, failed, registrants: rows.length, moiLai });
   } catch (e) {
     res.status(200).json({ ok: false, error: e.message });
   }
