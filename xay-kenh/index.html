@@ -209,6 +209,24 @@ body{ font-size:16px; line-height:1.65; }
 @media (prefers-reduced-motion:reduce){ .k-vsx-row,.k-vsx-row i.y{ opacity:1; transform:none; animation:none; transition:none; } .k-vsx-band,.k-live-tap{ animation:none; } .k-sc .bar u{ transition:none; width:var(--w); } }
 </style>
 <link rel="stylesheet" href="kieu-moi.css?v=6">
+<script>
+// Meta Pixel để đo quảng cáo. PIXEL_ID để trống = tắt hẳn, không tải gì của Facebook.
+// Không gửi tên, số Zalo, email; autoConfig tắt để Pixel không tự đọc nút và biểu mẫu.
+(function(){
+  var PIXEL_ID = '';
+  window.xkPixel = function(){};
+  if (!/^\d{8,20}$/.test(PIXEL_ID)) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('set', 'autoConfig', false, PIXEL_ID);
+  fbq('init', PIXEL_ID);
+  fbq('track', 'PageView');
+  // once: mã riêng để tải lại trang không đếm trùng
+  window.xkPixel = function(ev, data, once){
+    try { if (once) { if (localStorage.getItem('xk_px_' + once)) return; localStorage.setItem('xk_px_' + once, '1'); } } catch(e){}
+    fbq('track', ev, data || {});
+  };
+})();
+</script>
 </head>
 <body class="moi">
 
@@ -757,7 +775,7 @@ body{ font-size:16px; line-height:1.65; }
     clearInterval(pollT);
     pollT = setInterval(function(){
       fetch('api/xay-kenh-buoi-status?ref=' + encodeURIComponent(ref)).then(function(r){ return r.json(); })
-        .then(function(j){ if (j && j.paid) showPaid(j.name); }).catch(function(){});
+        .then(function(j){ if (j && j.paid) { xkPixel('Purchase', { value:AMOUNT, currency:'VND' }, 'mua_' + ref); showPaid(j.name); } }).catch(function(){});
     }, 5000);
   }
   // Kênh Nổ View 399K: nội dung CK "SEVQR NOVIEW <mã>" — không dính tiền tố app nào nên webhook chỉ ghi nhận giao dịch, Quỳnh đối chiếu theo mã rồi xếp tổ.
@@ -845,6 +863,7 @@ body{ font-size:16px; line-height:1.65; }
       .then(function(res){
         if (!res.ok || !res.j.ref) { fail((res.j && res.j.error) || 'Chưa lấy được mã, thử lại giúp mình.'); btn.disabled = false; btn.textContent = label; return; }
         try { localStorage.setItem(REG_KEY, JSON.stringify({ ref:res.j.ref })); } catch(e){}
+        xkPixel('Lead', {}, 'lead_' + res.j.ref);
         var wantNV = false; try { wantNV = localStorage.getItem('xk_nv') === '1'; localStorage.removeItem('xk_nv'); } catch(e){}
         if (wantNV) showPayNV(res.j.ref); else showPay(res.j.ref);
       })
