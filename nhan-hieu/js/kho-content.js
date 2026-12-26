@@ -85,6 +85,7 @@ const PILLARS = [
   { key:'phat_trien_ban_than', label:'Phát triển bản thân', tags:['phat_trien_ban_than','dong_luc','tu_duy','tam_ly','loi_song'] },
   { key:'kinh_doanh', label:'Kinh doanh', tags:['kinh_doanh','ban_hang','chien_luoc'] },
   { key:'suc_khoe_lam_dep', label:'Sức khoẻ & Làm đẹp', tags:['suc_khoe_lam_dep','suc_khoe','cham_soc_da','lam_dep'] },
+  { key:'dich_vu', label:'Spa & Dịch vụ', tags:['dich_vu','spa'] },
   { key:'xay_kenh', label:'Xây kênh & Content', tags:['xay_kenh','content','hook','giao_tiep','quan_diem','video','pov','listicle','series','tiktok'] },
 ];
 function pillarsForItem(item){
