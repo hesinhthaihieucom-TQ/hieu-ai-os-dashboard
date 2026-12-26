@@ -30,8 +30,8 @@ const an = (chu) => `<span style="display:none;max-height:0;overflow:hidden">${c
 function mail(kind, row, ref, escHtml) {
   const chao = `<p>Chào ${escHtml(row.name)},</p>`;
   const dung = '<p style="font-size:13px;color:#6B7280">Không muốn nhận nhắc nữa, bạn trả lời thư này một chữ "dừng" nha.</p>';
-  if (kind === 'dk') return { subject: 'Đăng vài hôm rồi bỏ? Giữ chỗ Kênh Nổ View để đăng đều từ 4/1', html: `${an('Chuyển 399K là có chỗ: 30 ngày xây kênh Facebook, có tổ và người nhắc.')}${chao}
-<p><b>Muốn kênh Facebook có view mà cứ đăng được vài hôm lại nghỉ?</b><br>Bạn đã đăng ký <b>Kênh Nổ View</b>, khai giảng ${KHOA.khaiGiang}. Còn một bước: chuyển khoản.</p>
+  if (kind === 'dk') return { subject: 'CHƯA XONG: chuyển 399K để giữ chỗ Kênh Nổ View', html: `${an('Chuyển 399K là có chỗ: 30 ngày xây kênh Facebook, có tổ và người nhắc.')}${chao}
+<p><b>Muốn kênh Facebook có view mà cứ đăng được vài hôm lại nghỉ?</b><br>Bạn mới đăng ký <b>Kênh Nổ View</b>, <b>chưa có chỗ</b>. Chuyển khoản xong, bạn sẽ nhận thư xác nhận. Khai giảng ${KHOA.khaiGiang}.</p>
 ${LOI_ICH}${ckBlock(ref)}<p>Tiền về là bạn nhận thư xác nhận tự động.</p>${nut(KHOA.trang, 'Xem lại 30 ngày làm gì')}${daChuyen}` };
   if (kind === 'chao') return { subject: 'Xong! Bạn có chỗ trong Kênh Nổ View: 30 ngày xây kênh từ 4/1', html: `${an('Một việc làm ngay: gửi link kênh Facebook để được xếp tổ.')}${chao}
 <p><b>Từ ${KHOA.ngayMot}, bạn không phải xây kênh một mình nữa.</b><br>Mình đã nhận 399.000đ, chỗ của bạn đã giữ. Khai giảng ${KHOA.khaiGiang}.</p>
