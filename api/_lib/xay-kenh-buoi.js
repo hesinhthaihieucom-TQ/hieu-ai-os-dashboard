@@ -20,7 +20,7 @@ const BUOI = {
   // Chỉ người đăng ký SAU mốc này mới được nhắc/gửi link (người đã trả phí cho buổi cũ không bị nhắc nhầm buổi mới).
   registeredFromIso: '2026-12-25T22:00:00+07:00',
   zoomUrl: 'https://us06web.zoom.us/j/83466191366?pwd=0q5qPIWtOBmjR6JXfcBbNk6VkvY1ZS.1',
-  zaloGroup: 'https://zalo.me/g/1npxcsp9wlgbkv0kza70',
+  zaloGroup: 'https://zalo.me/g/iestml7pbiricqiyzmfa',
   docs: [
     { name: 'Bộ công cụ 7 bước lập kênh Facebook', url: 'https://hesinhthaihieu.com/tailieu/bo-cong-cu-7-buoc/' },
     { name: 'Checklist 3 tháng xây kênh Facebook', url: 'https://hesinhthaihieu.com/tailieu/checklist-3-thang/' },
