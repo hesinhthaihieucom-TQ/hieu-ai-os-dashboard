@@ -530,10 +530,10 @@ body{ font-size:16px; line-height:1.65; }
     });
     w.appendChild(box);
     var note = document.createElement('div'); note.className = 'lp-shot-cap'; note.style.marginTop = '14px';
-    note.textContent = 'Chuyển xong, nhắn Zalo cho Quỳnh kèm ảnh biên lai để được xếp tổ và nhận thông tin khai giảng.';
+    note.textContent = 'Tiền về là bạn nhận email xác nhận, thường trong vài phút. Sau đó nhắn Zalo gửi link kênh để Quỳnh xếp tổ.';
     w.appendChild(note);
     var z = document.createElement('a'); z.className = 'lp-cta'; z.style.cssText = 'display:block;text-align:center;margin-top:14px'; z.target = '_blank'; z.rel = 'noopener';
-    z.href = 'https://zalo.me/0866849193'; z.textContent = 'Nhắn Zalo cho Quỳnh kèm biên lai →'; w.appendChild(z);
+    z.href = 'https://zalo.me/0866849193'; z.textContent = 'Nhắn Zalo gửi link kênh cho Quỳnh →'; w.appendChild(z);
     w.scrollIntoView({ behavior:'smooth', block:'center' });
   }
   try { var saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); if (saved && saved.ref) showPay(saved.ref); } catch(e){}

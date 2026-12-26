@@ -6,6 +6,7 @@ const { supabaseAdmin } = require('../_lib/supabase-admin');
 const { sendEmail, escHtml } = require('../_lib/send-email');
 const { BUOI, RESCHEDULE, rescheduleEmail, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml } = require('../_lib/xay-kenh-buoi');
 const { sendInvites } = require('../_lib/xay-kenh-moi-lai');
+const { sendNoViewReminders } = require('../_lib/kenh-no-view');
 
 module.exports = async (req, res) => {
   const secret = process.env.CRON_SECRET;
@@ -16,8 +17,12 @@ module.exports = async (req, res) => {
   if (!process.env.RESEND_API_KEY) { res.status(200).json({ ok: false, reason: 'RESEND_API_KEY chưa cấu hình, không gửi được email.' }); return; }
 
   const now = Date.now();
+  // Đặt trước chỗ thoát sớm: thư Kênh Nổ View vẫn phải chạy sau khi buổi Zoom đã bắt đầu.
+  let noView = {};
+  try { noView = await sendNoViewReminders({ supabaseAdmin, sendEmail, escHtml }); }
+  catch (e) { console.error('gui thu no view loi', e.message); }
   const start = new Date(BUOI.startIso).getTime();
-  if (now >= start) { res.status(200).json({ ok: true, sent: 0, reason: 'buổi đã bắt đầu' }); return; }
+  if (now >= start) { res.status(200).json({ ok: true, sent: 0, reason: 'buổi đã bắt đầu', noView }); return; }
   // Bù thư chào cho người đã đăng ký mà CHƯA chuyển 79K và chưa nhận email nào (đăng ký trước khi có thư này, Quỳnh 06/12).
   // Mỗi người 1 lần (đánh dấu 'moi' trong nhac_da_gui; đăng ký mới được đánh dấu sẵn lúc tạo nên không bị gửi trùng).
   // Tối đa 25 thư mỗi lần chạy để không quá thời gian của hàm; lần chạy 15 phút sau gửi tiếp phần còn lại.

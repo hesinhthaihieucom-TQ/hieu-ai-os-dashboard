@@ -15,6 +15,7 @@ const crypto = require('crypto');
 const { currentCycleKey, paidCycleAnchor } = require('./_lib/quota-cycle');
 const { sendEmail, escHtml } = require('./_lib/send-email');
 const { BUOI, welcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
+const { extractNoViewRef, confirmPayment } = require('./_lib/kenh-no-view');
 const { kitEmailHtml } = require('./_lib/kit-email');
 const { hl11EmailHtml } = require('./_lib/hl11-email');
 const { KIT_AMOUNTS } = require('./hieukenh-publish');
@@ -471,6 +472,24 @@ module.exports = async (req, res) => {
     // Buổi chia sẻ 30/11 (trang xay-kenh/, nội dung CK "SEVQR BUOI29 <mã 6 ký tự>", 99.000đ) — nhánh RIÊNG, đứng
     // trước mọi nhánh app khác và return luôn, nên không thể kích hoạt nhầm gói của app nào. Chỉ đánh dấu
     // da_thanh_toan trong xay_kenh_buoi_dang_ky (chỉ chuyển từ cho_thanh_toan, nên SePay gửi lại không gây gì thêm).
+    // Kênh Nổ View 399K, nội dung CK "SEVQR NOVIEW <mã>": tự xác nhận và gửi thư chào (api/_lib/kenh-no-view.js).
+    const noViewRef = extractNoViewRef(content);
+    if (noViewRef) {
+      const nvStatus = await confirmPayment({ supabaseAdmin, sendEmail, escHtml }, noViewRef, transferAmount);
+      await supabaseAdmin('sepay_transactions', {
+        method: 'POST',
+        prefer: 'return=minimal',
+        body: JSON.stringify({
+          sepay_id: sepayId || null, gateway: gateway || null, transaction_date: transactionDate || null,
+          account_number: accountNumber || null, transfer_amount: transferAmount || null, content: content || null,
+          ref_code_found: noViewRef, matched_profile_id: null, matched_product_order_id: null,
+          days_granted: null, topup_luot_granted: null, status: nvStatus,
+        }),
+      });
+      res.status(200).json({ success: true });
+      return;
+    }
+
     const buoiRef = extractBuoiRefCode(content);
     if (buoiRef) {
       let buoiStatus = 'unmatched_code';
