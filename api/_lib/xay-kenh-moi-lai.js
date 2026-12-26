@@ -4,7 +4,9 @@
 const { BUOI } = require('./xay-kenh-buoi');
 
 const SITE = 'https://hieu-ai-os-dashboard.vercel.app';
-const PER_RUN = 25; // cron chạy 15 phút/lần, phần còn lại gửi ở lần sau
+// Gói Resend miễn phí chỉ cho 100 thư/ngày cho CẢ hệ sinh thái (thư mua hàng, kích hoạt dùng chung), nên chỉ gửi thư mời lại
+// trong đúng 1 giờ mỗi ngày: 4 lượt cron x 15 = tối đa 60 thư/ngày, người còn lại nhận vào hôm sau. Nâng gói thì tăng được.
+const PER_RUN = 15;
 const PAGE = 1000;
 const BTN = 'display:inline-block;margin-top:6px;background:#EA580C;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold';
 
@@ -42,6 +44,8 @@ async function sendInvites({ supabaseAdmin, sendEmail, escHtml, now = Date.now()
   if (now >= start) return { invited: 0 };
   const morning = new Date(`${BUOI.startIso.slice(0, 10)}T08:00:00+07:00`).getTime();
   const kind = now >= morning ? 'sang' : 'moi';
+  const gioVN = new Date(now + 7 * 3600000).getUTCHours();
+  if (gioVN !== (kind === 'sang' ? 8 : 9)) return { invited: 0 };
   const key = `${kind === 'moi' ? 'moilai' : 'sanglai'}-${BUOI.startIso.slice(0, 10)}`;
 
   const rows = [];
