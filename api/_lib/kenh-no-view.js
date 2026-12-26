@@ -22,23 +22,29 @@ function ckBlock(ref) {
 }
 const daChuyen = `<p style="font-size:13px;color:#6B7280">Bạn đã chuyển rồi thì bỏ qua thư này và <a href="${KHOA.zalo}">nhắn Zalo cho mình</a> kèm ảnh biên lai nha.</p>`;
 
+// Lời thư theo kiểu thư mời đã chốt (BUOI.moiLai): tiêu đề trúng nỗi vướng, câu hỏi in đậm, gạch đầu dòng, một nút bấm.
+const LOI_ICH = `<ul><li><b>Mỗi ngày một việc nhỏ</b>, khỏi ngồi nghĩ hôm nay đăng gì</li><li><b>Tổ khoảng 10 người</b>, có Tổ trưởng nhắc</li><li><b>Zoom mỗi tuần</b>: ngách kênh, câu mở đầu, thuật toán Facebook, kiếm tiền từ kênh</li><li><b>Ngại quay?</b> Đăng ảnh và chữ vẫn được tính</li></ul>`;
+const nut = (href, chu) => `<p><a href="${href}" style="${BTN}">${chu}</a></p>`;
+const an = (chu) => `<span style="display:none;max-height:0;overflow:hidden">${chu}</span>`;
+
 function mail(kind, row, ref, escHtml) {
   const chao = `<p>Chào ${escHtml(row.name)},</p>`;
   const dung = '<p style="font-size:13px;color:#6B7280">Không muốn nhận nhắc nữa, bạn trả lời thư này một chữ "dừng" nha.</p>';
-  if (kind === 'chao') return { subject: 'Đã nhận 399K: bạn có chỗ trong Kênh Nổ View', html: `${chao}
-<p>Mình nhận được tiền rồi. Bạn đã có chỗ trong <b>Kênh Nổ View</b>, khai giảng ${KHOA.khaiGiang}, ngày làm việc đầu tiên là ${KHOA.ngayMot}.</p>
-<p><b>Một việc cần làm ngay:</b> nhắn Zalo cho mình link trang Facebook của bạn để mình xếp tổ.</p>
-<p><a href="${KHOA.zalo}" style="${BTN}">Nhắn Zalo gửi link kênh</a></p>` };
-  if (kind === 'r1') return { subject: 'Chỗ Kênh Nổ View của bạn còn chờ chuyển khoản', html: `${chao}
-<p>Bạn đã đăng ký Kênh Nổ View mà mình chưa thấy chuyển khoản. 30 ngày, mỗi ngày một việc nhỏ, có tổ và có người nhắc. Nhận đăng ký đến hết ${KHOA.khaiGiang}.</p>
-${ckBlock(ref)}<p><a href="${KHOA.trang}">Xem lại chương trình</a></p>${daChuyen}${dung}` };
-  if (kind === 'r2') return { subject: 'Hết hôm nay là đóng đăng ký Kênh Nổ View', html: `${chao}
-<p>Hôm nay là ngày cuối nhận đăng ký khoá này. Nếu bạn muốn đăng đều mà không làm một mình thì vào luôn nha.</p>
-${ckBlock(ref)}${daChuyen}${dung}` };
-  return { subject: 'Mai là ngày 1 Kênh Nổ View: chuẩn bị 2 thứ', html: `${chao}
-<p>Mai, ${KHOA.ngayMot}, mình bắt đầu. Tối nay bạn chuẩn bị giúp mình:</p>
-<ol><li>Link trang Facebook bạn sẽ làm.</li><li>Một chuyện thật của bạn để viết bài đầu tiên. Ảnh và chữ là được, chưa cần quay.</li></ol>
-<p><a href="${KHOA.zalo}" style="${BTN}">Cần hỏi thì nhắn Zalo</a></p>` };
+  if (kind === 'dk') return { subject: 'Đăng vài hôm rồi bỏ? Giữ chỗ Kênh Nổ View để đăng đều từ 4/1', html: `${an('Chuyển 399K là có chỗ: 30 ngày xây kênh Facebook, có tổ và người nhắc.')}${chao}
+<p><b>Muốn kênh Facebook có view mà cứ đăng được vài hôm lại nghỉ?</b><br>Bạn đã đăng ký <b>Kênh Nổ View</b>, khai giảng ${KHOA.khaiGiang}. Còn một bước: chuyển khoản.</p>
+${LOI_ICH}${ckBlock(ref)}<p>Tiền về là bạn nhận thư xác nhận tự động.</p>${nut(KHOA.trang, 'Xem lại 30 ngày làm gì')}${daChuyen}` };
+  if (kind === 'chao') return { subject: 'Xong! Bạn có chỗ trong Kênh Nổ View: 30 ngày xây kênh từ 4/1', html: `${an('Một việc làm ngay: gửi link kênh Facebook để được xếp tổ.')}${chao}
+<p><b>Từ ${KHOA.ngayMot}, bạn không phải xây kênh một mình nữa.</b><br>Mình đã nhận 399.000đ, chỗ của bạn đã giữ. Khai giảng ${KHOA.khaiGiang}.</p>
+${LOI_ICH}<p><b>Làm ngay một việc:</b> gửi mình link trang Facebook của bạn để mình xếp tổ.</p>${nut(KHOA.zalo, 'Gửi link kênh qua Zalo')}` };
+  if (kind === 'r1') return { subject: 'Đăng hoài không ai xem? Chỗ Kênh Nổ View của bạn còn chờ', html: `${an('Chuyển 399K để giữ chỗ, nhận đăng ký đến hết 2/1.')}${chao}
+<p><b>Vẫn chưa biết đăng gì để kênh Facebook có người xem?</b><br>Bạn đã đăng ký mà mình chưa thấy chuyển khoản.</p>
+${LOI_ICH}<p>Nhận đăng ký đến hết <b>${KHOA.khaiGiang}</b>.</p>${ckBlock(ref)}${nut(KHOA.trang, 'Xem lại 30 ngày làm gì')}${daChuyen}${dung}` };
+  if (kind === 'r2') return { subject: 'ĐỪNG PHÍ: hết hôm nay đóng đăng ký Kênh Nổ View', html: `${an('Hôm nay 2/1 là ngày cuối giữ chỗ 30 ngày xây kênh Facebook.')}${chao}
+<p><b>Thêm một tháng nữa đăng rồi bỏ?</b><br>Hôm nay là ngày cuối nhận đăng ký khoá này.</p>
+${LOI_ICH}${ckBlock(ref)}${nut(KHOA.trang, 'Xem lại 30 ngày làm gì')}${daChuyen}${dung}` };
+  return { subject: 'Mai 4/1 đăng bài đầu tiên: bạn chuẩn bị 2 thứ', html: `${an('Link kênh Facebook và một chuyện thật của bạn. Chưa cần quay.')}${chao}
+<p><b>Sợ mai ngồi trước màn hình không biết viết gì?</b><br>Tối nay chuẩn bị sẵn 2 thứ là đủ:</p>
+<ul><li><b>Link trang Facebook</b> bạn sẽ làm</li><li><b>Một chuyện thật của bạn</b> để viết bài đầu tiên. Ảnh và chữ là được, chưa cần quay</li></ul>${nut(KHOA.zalo, 'Cần hỏi thì nhắn Zalo')}` };
 }
 
 // Đánh dấu trước rồi mới gửi: lọc theo giá trị nhac_da_gui cũ nên 2 lần chạy chồng nhau không gửi trùng.

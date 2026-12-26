@@ -9,6 +9,8 @@ const { sendEmail, escHtml } = require('./_lib/send-email');
 const ALPHABET = 'ABCDEFGHJKMNPQRTUVWYZ23456789'; // bỏ S/X/I/L/O/0/1 cho khỏi đọc nhầm và khỏi dính tiền tố SPS/XNH
 const makeRef = () => Array.from(crypto.randomBytes(6), (b) => ALPHABET[b % ALPHABET.length]).join('');
 
+const { mail } = require('./_lib/kenh-no-view');
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') { res.status(405).json({ error: 'Method not allowed' }); return; }
   const b = req.body && typeof req.body === 'object' ? req.body : {};
@@ -43,12 +45,7 @@ module.exports = async (req, res) => {
     }).catch(() => {});
   }
   // Thư xác nhận cho khách: nhắc cách chuyển khoản và bước nhắn Zalo. Hỏng thì thôi, trang vẫn hiện mã QR.
-  await sendEmail({
-    to: email, fromName: 'Tú Quỳnh · HIỂU Để Xây Kênh',
-    subject: 'Bạn đã đăng ký giữ chỗ Kênh Nổ View (30 ngày đồng hành)',
-    html: `<p>Chào ${escHtml(name)},</p>
-<p>Mình đã nhận đăng ký <b>Kênh Nổ View</b>, chương trình đồng hành 30 ngày, khai giảng thứ Bảy 2/1.</p>
-<p>Để giữ chỗ, bạn chuyển khoản <b>399.000đ</b> với nội dung <b>SEVQR NOVIEW ${ref}</b> (mở lại trang đăng ký trên cùng trình duyệt sẽ thấy mã QR). Tiền về là bạn nhận thư xác nhận tự động, thường trong vài phút. Sau 10 phút chưa thấy thì nhắn Zalo cho mình kèm ảnh biên lai.</p>`,
-  }).catch(() => {});
+  const thu = mail('dk', { name }, ref, escHtml);
+  await sendEmail({ to: email, fromName: 'Tú Quỳnh · HIỂU Để Xây Kênh', subject: thu.subject, html: thu.html }).catch(() => {});
   res.status(200).json({ ok: true, ref });
 };
