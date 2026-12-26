@@ -548,3 +548,52 @@ function kenhAnhCompress(file){
     reader.onerror = reject; reader.readAsDataURL(file);
   });
 }
+
+// "Bài mẫu mới" trong Kho Content (chị Quỳnh 26/12): bài mới đẩy lên nổi trên đầu + có số báo, mở đọc
+// rồi thì về đúng chỗ A→Z. Nhớ theo tài khoản ở module_drafts (khoá 'kho-seen') nên đổi máy vẫn đúng.
+// Lần đầu chỉ tính bài trong 3 ngày gần nhất, và không bài nào "mới" quá 14 ngày — tránh cả kho thành mới.
+async function khoSeenLoad(ctx){
+  if(window._khoSeen && window._khoSeen.uid===ctx.user.id) return window._khoSeen;
+  const saved = await loadModuleDraft(ctx, 'kho-seen');
+  const seen = { uid:ctx.user.id, since:(saved && saved.since) || new Date(Date.now()-3*864e5).toISOString(), ids:(saved && saved.ids) || [] };
+  window._khoSeen = seen;
+  if(!saved) saveModuleDraft(ctx, 'kho-seen', { since:seen.since, ids:seen.ids });
+  return seen;
+}
+function khoCutoff(seen){
+  return new Date(Math.max(Date.parse(seen.since), Date.now()-14*864e5)).toISOString();
+}
+function khoIsNew(seen, b){
+  return !!seen && Date.parse(b.created_at) > Date.parse(khoCutoff(seen)) && !seen.ids.includes(b.id);
+}
+function khoMarkSeen(ctx, ids){
+  const seen = window._khoSeen; if(!seen) return;
+  const add = ids.filter(id=>!seen.ids.includes(id)); if(!add.length) return;
+  seen.ids = seen.ids.concat(add).slice(-600);
+  saveModuleDraft(ctx, 'kho-seen', { since:seen.since, ids:seen.ids });
+  if(window._khoNewIds) khoBadge(window._khoNewIds.filter(id=>!seen.ids.includes(id)).length);
+}
+// Số đỏ trên ô "Kho Content" ở menu + chấm ở nút mở menu (điện thoại).
+function khoBadge(n){
+  const tile = document.querySelector('.sidebar-item[data-key="kho-content"]');
+  const btn = document.querySelector('#menu-toggle-btn');
+  [[tile, n>0 ? n+' mới' : ''], [btn, n>0 ? '●' : '']].forEach(([host, text])=>{
+    if(!host) return;
+    let b = host.querySelector('.kho-new-badge');
+    if(!text){ if(b) b.remove(); return; }
+    if(!b){ b = document.createElement('span'); b.className = 'kho-new-badge'; host.appendChild(b); }
+    b.textContent = text;
+    b.style.cssText = host===btn ? 'color:#DC2626;font-size:12px;margin-left:4px;vertical-align:top;'
+      : 'display:inline-block;background:#DC2626;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:1px 7px;margin-top:3px;';
+  });
+}
+async function khoRefreshBadge(ctx){
+  try{
+    const seen = await khoSeenLoad(ctx);
+    if(!window._khoNewIds || window._khoNewUid!==ctx.user.id){
+      const { data } = await ctx.supabase.from('content_bank_shared').select('id').gt('created_at', khoCutoff(seen));
+      window._khoNewIds = (data || []).map(x=>x.id); window._khoNewUid = ctx.user.id;
+    }
+    khoBadge(window._khoNewIds.filter(id=>!seen.ids.includes(id)).length);
+  } catch(e){}
+}

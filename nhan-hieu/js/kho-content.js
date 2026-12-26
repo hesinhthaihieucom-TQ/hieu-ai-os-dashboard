@@ -172,7 +172,7 @@ function render(container, ctx){
     const { data: pos } = await ctx.supabase.from('positioning_results').select('*').eq('user_id', ctx.user.id).maybeSingle();
     state.positioning = pos || null;
     state.positioningId = pos ? pos.id : null;
-    await Promise.all([loadPosts(), loadPersonal(), loadShared(), loadScheduledPostIds(), loadCaseStudies(), loadPersonalPhotos()]);
+    await Promise.all([loadPosts(), loadPersonal(), loadShared(), loadScheduledPostIds(), loadCaseStudies(), loadPersonalPhotos(), khoSeenLoad(ctx).then(s=>{ state.seen = s; })]);
     // Đi tới từ Lịch Đăng Bài khi slot đó chưa có bài viết sẵn — mở thẳng đúng trục nội dung
     // trong Kho Content Viral thay vì bắt người dùng tự chọn lại từ đầu.
     if(window.PendingPillar){
@@ -334,6 +334,7 @@ function render(container, ctx){
     `;
   }
   function openReader(key){
+    if(key.startsWith('shared:')) khoMarkSeen(ctx, [key.slice(7)]);
     state.readerScroll = window.scrollY;
     state.readerKey = key;
     try{ history.pushState({ khReader:true }, ''); }catch(e){}
@@ -357,9 +358,10 @@ function render(container, ctx){
       <div class="tab-row">
         <div class="tab-btn ${state.tab==='da-viet'?'active':''}" data-tab="da-viet">Bài đã viết (${state.posts.length})</div>
         <div class="tab-btn ${state.tab==='kho-toi'?'active':''}" data-tab="kho-toi">Kho của tôi (${state.personalBank.length})</div>
-        <div class="tab-btn ${state.tab==='kho-chung'?'active':''}" data-tab="kho-chung">Kho Content Viral (${state.sharedBank.length})</div>
+        <div class="tab-btn ${state.tab==='kho-chung'?'active':''}" data-tab="kho-chung">Kho Content Viral (${state.sharedBank.length})${newCount()?` <b style="color:#DC2626;">· ${newCount()} mới</b>`:''}</div>
         <div class="tab-btn ${state.tab==='case-study'?'active':''}" data-tab="case-study">Case Study (${state.caseStudies.length})</div>
       </div>
+      ${state.tab!=='kho-chung' && newCount() ? `<div class="hint-box" data-tab="kho-chung" style="cursor:pointer;margin-bottom:12px;">🆕 Có <b>${newCount()} bài mẫu mới</b> trong Kho Content Viral. Bấm để xem →</div>` : ''}
       ${state.tab==='da-viet' ? daVietTab() : state.tab==='kho-toi' ? khoToiTab() : state.tab==='kho-chung' ? khoChungTab() : caseStudyTab()}
     `;
   }
@@ -893,6 +895,8 @@ function render(container, ctx){
     `;
   }
 
+  function newCount(){ return state.sharedBank.filter(b=>khoIsNew(state.seen, b)).length; }
+
   function khoChungTab(){
     const hint = khFold(`Kho bài mẫu <b>đã được kiểm chứng viral</b>, do đội ngũ tuyển chọn và cập nhật liên tục — dùng làm <b>khung sườn (hook + cấu trúc)</b> để viết lại theo giọng văn và câu chuyện thật của bạn, không phải để sao chép nguyên văn.<br><br>Đây là <b>cách nhanh nhất</b> để bài mới của bạn có nền tảng đã được thị trường kiểm chứng thay vì viết từ số 0.`);
     if(state.sharedBank.length===0) return hint + `<div class="card" style="color:var(--ink-soft);">Kho Content Viral chưa có nội dung — sẽ được cập nhật từ đội ngũ.</div>`;
@@ -916,7 +920,10 @@ function render(container, ctx){
     const searchHtml = khToolbarHtml('data-chung-search', state.chungSearch, pillarSelectHtml(kindBank, state.chungPillar, 'chung-pillar'));
     if(items.length===0) return hint + kindChips + searchHtml + `<div style="color:var(--ink-soft);font-size:15.5px;">Không có bài nào khớp tìm kiếm.</div>`;
     const cTotal = items.length;
-    return hint + kindChips + searchHtml + khCountHtml(items.length, cTotal, 'bài') + khAbc(items, b=>b.title, b=>{
+    // Bài mới lên đầu (mới nhất trước); đã mở đọc thì rơi xuống danh sách A→Z bên dưới.
+    const fresh = items.filter(b=>khoIsNew(state.seen, b)).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
+    const rest = items.filter(b=>!khoIsNew(state.seen, b));
+    const card = b=>{
       const pl = PILLARS.filter(p=>pillarsForItem(b).includes(p.key)).map(p=>khChip(esc(p.label))).join('');
       const src = SOURCE_MAP[b.source_type] || b.source_type || '';
       const isVoice = isCurrentVoiceSample('shared:'+b.id);
@@ -924,12 +931,15 @@ function render(container, ctx){
       return `
       <div class="section kh-card">
         <div class="kh-card-head"><h3>${esc(khClean(b.title))}</h3></div>
-        <div class="kh-chips">${src?khChip(esc(src),'src'):''}${pl}${isVoice?khChip('✓ Giọng mẫu','ok'):''}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
+        <div class="kh-chips">${khoIsNew(state.seen, b)?khChip('MỚI','hot'):''}${src?khChip(esc(src),'src'):''}${pl}${isVoice?khChip('✓ Giọng mẫu','ok'):''}${used>0?khChip('Đã dùng '+used+' lần','ok'):''}</div>
         ${contentBodyHtml('shared:'+b.id, b.content, { protected:true })}
         ${writeActionHtml('shared:'+b.id)}
         ${isAdmin ? `<div class="kh-opts">${adminMenuHtml(b)}</div>` : ''}
       </div>`;
-    });
+    };
+    const freshHtml = fresh.length ? `<div class="kh-letter">🆕 Bài mới (${fresh.length})</div>
+      <div style="margin-bottom:10px;"><span class="btn-ghost btn btn-sm" data-kho-seen-all="1">✓ Đã xem hết, xếp lại A→Z</span></div>` + fresh.map(card).join('') : '';
+    return hint + kindChips + searchHtml + khCountHtml(cTotal, cTotal, 'bài') + freshHtml + khAbc(rest, b=>b.title, card);
   }
 
   // Kho Case Study (2026-08-27) + Ảnh cá nhân (2026-08-28, theo yêu cầu chị Quỳnh) — 2 kho ảnh sống
@@ -1172,6 +1182,7 @@ function render(container, ctx){
       el.onclick = ()=>{ state.showAddForm = !(state.showAddForm || !!(state.newEntry.title || state.newEntry.content || state.addPersonalError)); if(!state.showAddForm){ state.newEntry.title=''; state.newEntry.content=''; state.addPersonalError=null; } draw(); };
     });
 
+    container.querySelectorAll('[data-kho-seen-all]').forEach(el=>{ el.onclick = ()=>{ khoMarkSeen(ctx, state.sharedBank.filter(b=>khoIsNew(state.seen, b)).map(b=>b.id)); draw(); }; });
     container.querySelectorAll('[data-toggle-full]').forEach(el=>{
       el.onclick = ()=>{
         openReader(el.getAttribute('data-toggle-full'));

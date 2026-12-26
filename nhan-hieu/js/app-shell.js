@@ -1316,6 +1316,8 @@ function renderApp(){
     });
   }
 
+  if(AppState.user) khoRefreshBadge({ supabase: supabaseClient, user: AppState.user });
+
   maybeShowFeatureAnnouncement();
   // Thứ tự ưu tiên: thông báo tính năng → ưu đãi ngày đầu tiên đăng ký (có hạn, giá trị doanh thu rõ nhất) →
   // mời bật thông báo → xin đánh giá. Nối chuỗi bằng .then() (không gọi song song) để không có 2
