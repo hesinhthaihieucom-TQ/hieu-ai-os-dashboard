@@ -15,11 +15,11 @@ const tags = (r) => String(r.nhac_da_gui || '').split(',').filter(Boolean);
 function inviteEmail(kind, row, escHtml) {
   const khi = `${BUOI.timeLabel} ${BUOI.dateLabel}`;
   const lead = kind === 'moi'
-    ? `Bạn từng đăng ký buổi Zoom xây kênh của mình, nên mình giữ luôn chỗ cho bạn ở buổi mới: <b>${khi}</b>. Bạn không cần đăng ký lại.</p><p>${BUOI.chuDe}`
-    : `Tối nay <b>${khi}</b> mình có buổi Zoom xây kênh. Bạn đã có chỗ sẵn, tới giờ bấm vào phòng nha.`;
+    ? `<span style="display:none;max-height:0;overflow:hidden">${BUOI.moiLai.xemTruoc}</span><p>Chào ${escHtml(row.name)},</p>${BUOI.moiLai.noiDung}`
+    : `<p>Chào ${escHtml(row.name)},</p><p>Tối nay <b>${khi}</b> mình chỉ cách dùng AI tìm ngách kênh trên Zoom. Bạn đã có chỗ sẵn, tới giờ bấm vào phòng nha.</p>`;
   return {
-    subject: kind === 'moi' ? `Mời bạn vào Zoom xây kênh ${khi}` : `Tối nay: Zoom xây kênh ${khi}`,
-    html: `<p>Chào ${escHtml(row.name)},</p><p>${lead}</p><p><a href="${BUOI.zoomUrl}" style="${BTN}">Vào phòng Zoom</a><br><span style="font-size:13px;color:#6B7280">Nếu nút không bấm được, copy link này: ${BUOI.zoomUrl}</span></p><p>Nhóm Zalo của buổi: <a href="${BUOI.zaloGroup}">tham gia nhóm</a></p><p>Hẹn gặp bạn,</p><p style="font-size:12px;color:#9CA3AF">Không muốn nhận thư mời Zoom nữa? <a href="${SITE}/api/xay-kenh-buoi-dang-ky?huy=${row.ref}" style="color:#9CA3AF">Bấm vào đây</a></p>`,
+    subject: kind === 'moi' ? BUOI.moiLai.tieuDe : `Tối nay 19h30: tìm ngách kênh bằng AI`,
+    html: `${lead}<p><a href="${BUOI.zoomUrl}" style="${BTN}">Vào phòng Zoom 19h30 ${BUOI.dateLabel}</a><br><span style="font-size:13px;color:#6B7280">Nếu nút không bấm được, copy link này: ${BUOI.zoomUrl}</span></p><p>Nhóm Zalo của buổi: <a href="${BUOI.zaloGroup}">tham gia nhóm</a></p><p>Hẹn gặp bạn,</p><p style="font-size:12px;color:#9CA3AF">Không muốn nhận thư mời Zoom nữa? <a href="${SITE}/api/xay-kenh-buoi-dang-ky?huy=${row.ref}" style="color:#9CA3AF">Bấm vào đây</a></p>`,
   };
 }
 
