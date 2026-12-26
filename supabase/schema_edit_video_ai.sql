@@ -11,6 +11,8 @@ create table if not exists edit_ai_dang_ky (
 );
 alter table edit_ai_dang_ky enable row level security;
 create index if not exists edit_ai_dang_ky_created_idx on edit_ai_dang_ky (created_at desc);
+-- 26/12/2026: đánh dấu thư mời Zoom xây kênh đã gửi / đã huỷ (api/_lib/xay-kenh-moi-lai.js).
+alter table edit_ai_dang_ky add column if not exists moi_lai text;
 
 -- 03/12/2026: sđt được chị Quỳnh CẤP TAY quyền vào học (tặng kèm bộ kit Xây Kênh, học viên 1:1...) không qua chuyển khoản.
 -- api/edit-ai-hoc.js và api/edit-ai-lp-status.js coi sđt có trong bảng này như đã thanh toán. Thêm người bằng

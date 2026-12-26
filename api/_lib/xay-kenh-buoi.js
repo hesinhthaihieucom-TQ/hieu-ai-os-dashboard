@@ -15,7 +15,7 @@ const BUOI = {
     noiDung: `<p><b>Đăng đều mà view vẫn lẹt đẹt?</b><br>Muốn kênh mang thêm thu nhập mà chưa biết nên nói về cái gì?</p>
 <p>Tối <b>thứ Tư 30/12, 19h30</b>, mình chỉ thẳng trên Zoom:</p>
 <ul><li><b>Dùng AI tìm ngách kênh Facebook</b> hợp với chính bạn</li><li><b>Thuật toán Facebook:</b> vì sao bài bị bóp</li><li><b>Câu mở đầu bài</b> giữ người xem ở lại</li><li><b>Các đường kiếm tiền</b> từ kênh Facebook</li><li><b>Làm content nhanh bằng AI</b>, đỡ ngồi nghĩ cả buổi</li></ul>
-<p>Miễn phí, khoảng 2 tiếng. Bạn từng đăng ký rồi nên <b>chỗ đã giữ sẵn</b>, không cần đăng ký lại.</p>`,
+<p>Miễn phí, khoảng 2 tiếng. Bạn từng đăng ký chương trình của mình nên <b>chỗ đã giữ sẵn</b>, không cần đăng ký lại.</p>`,
   },
   // Chỉ người đăng ký SAU mốc này mới được nhắc/gửi link (người đã trả phí cho buổi cũ không bị nhắc nhầm buổi mới).
   registeredFromIso: '2026-12-25T22:00:00+07:00',

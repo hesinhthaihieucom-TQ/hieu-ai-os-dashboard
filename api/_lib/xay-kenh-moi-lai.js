@@ -1,6 +1,9 @@
 // Mời người đã đăng ký BẤT KỲ chương trình xây kênh nào vào buổi Zoom mới (Quỳnh chốt 26/12, khỏi đăng ký lại):
 // Zoom + Kênh Nổ View (xay_kenh_buoi_dang_ky), người lấy checklist (xay_kenh_leads), tài khoản tạo từ trang 1:1 và Hiểu Kênh
-// (cùng api/hl11-signup, nhận ra bằng user_metadata.hl11_phone). Dấu "đã gửi/đã huỷ" nằm ở nhac_da_gui, note, user_metadata.
+// (cùng api/hl11-signup, nhận ra bằng user_metadata.hl11_phone), lớp dựng video (zoom_video_leads, edit_ai_dang_ky) và người dùng app
+// Xây Nhân Hiệu. Tài khoản đăng nhập dùng chung mọi app nên chỉ lấy người có dấu của app xây kênh (is_student lúc đăng ký,
+// hoặc đã dùng định vị / viết bài / chấm bài); tài khoản chỉ dùng app tài chính, sức khoẻ... không bị mời.
+// Dấu "đã gửi/đã huỷ" nằm ở nhac_da_gui, note, moi_lai, user_metadata.
 // Mỗi buổi mỗi email nhận tối đa 2 thư: thư mời (gửi ngay khi BUOI đổi sang buổi mới) và thư nhắc 8h sáng hôm buổi.
 // Người bấm "không nhận thư mời nữa" được đánh dấu 'huy' trong nhac_da_gui và không bao giờ nhận lại thư mời.
 const { BUOI } = require('./xay-kenh-buoi');
@@ -73,19 +76,43 @@ async function loadRecords(supabaseAdmin, fetcher) {
     return (await q.json()).users || [];
   });
 
+  // edit_ai_dang_ky chưa có cột moi_lai (chưa chạy lại schema_edit_video_ai.sql) thì bỏ qua nguồn này: không đánh dấu được là gửi trùng mãi.
+  const qe = await supabaseAdmin('edit_ai_dang_ky?select=moi_lai&limit=1');
+  const editAi = qe.ok ? await rest('edit_ai_dang_ky', 'select=id,name,email,moi_lai,created_at') : [];
+  const video = await rest('zoom_video_leads', 'email=not.is.null&select=id,name,email,note,created_at');
+  const dungApp = new Set();
+  for (const table of ['positioning_results', 'posts', 'content_scores']) {
+    const list = await readAll(async (page) => {
+      const q = await supabaseAdmin(`${table}?select=user_id&order=user_id.asc&limit=${PAGE}&offset=${page * PAGE}`);
+      if (!q.ok) throw new Error(`không đọc được ${table}`);
+      return q.json();
+    });
+    list.forEach((x) => dungApp.add(x.user_id));
+  }
+  const laXayKenh = (u) => {
+    const m = u.user_metadata || {};
+    return 'hl11_phone' in m || 'is_student' in m || 'moi_lai' in m || dungApp.has(u.id);
+  };
+
   const split = (v) => String(v || '').split(',').filter(Boolean);
+  const byNote = (table, r) => ({
+    email: r.email, name: r.name, token: r.id, created_at: r.created_at, tags: split((NOTE_TAG.exec(r.note || '') || [])[1]),
+    save: (tags) => patch(`${table}?id=eq.${r.id}`, { note: `${String(r.note || '').replace(NOTE_TAG, '')} [moilai:${tags.join(',')}]`.trim() }),
+  });
   return [
     ...zoom.map((r) => ({
       email: r.email, name: r.name, token: r.ref, created_at: r.created_at, tags: split(r.nhac_da_gui),
       zoom: ZOOM_STATUS.includes(r.status),
       save: (tags) => patch(`xay_kenh_buoi_dang_ky?id=eq.${r.id}`, { nhac_da_gui: tags.join(',') }),
     })),
-    ...leads.map((r) => ({
-      email: r.email, name: r.name, token: r.id, created_at: r.created_at, tags: split((NOTE_TAG.exec(r.note || '') || [])[1]),
-      save: (tags) => patch(`xay_kenh_leads?id=eq.${r.id}`, { note: `${String(r.note || '').replace(NOTE_TAG, '')} [moilai:${tags.join(',')}]`.trim() }),
+    ...leads.map((r) => byNote('xay_kenh_leads', r)),
+    ...video.map((r) => byNote('zoom_video_leads', r)),
+    ...editAi.map((r) => ({
+      email: r.email, name: r.name, token: r.id, created_at: r.created_at, tags: split(r.moi_lai),
+      save: (tags) => patch(`edit_ai_dang_ky?id=eq.${r.id}`, { moi_lai: tags.join(',') }),
     })),
-    ...users.filter((u) => u.email && u.user_metadata && u.user_metadata.hl11_phone).map((u) => ({
-      email: u.email, name: u.user_metadata.full_name || 'bạn', token: u.id, created_at: u.created_at, tags: split(u.user_metadata.moi_lai),
+    ...users.filter((u) => u.email && laXayKenh(u)).map((u) => ({
+      email: u.email, name: (u.user_metadata || {}).full_name || 'bạn', token: u.id, created_at: u.created_at, tags: split((u.user_metadata || {}).moi_lai),
       save: (tags) => authAdmin(fetcher, `users/${u.id}`, { method: 'PUT', body: JSON.stringify({ user_metadata: { moi_lai: tags.join(',') } }) }),
     })),
   ];
