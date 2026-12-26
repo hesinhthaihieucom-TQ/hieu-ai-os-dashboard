@@ -162,10 +162,10 @@ async function handleUnsubscribe(req, res, supabaseAdmin, fetcher = fetchFn) {
   const token = String((req.query && req.query.huy) || '').replace(/[^A-Za-z0-9-]/g, '').slice(0, 40); // mã ref hoặc uuid
   const page = (body) => {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.status(200).send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thư mời Zoom</title><div style="font:18px/1.6 sans-serif;max-width:420px;margin:60px auto;padding:0 20px;text-align:center">${body}</div>`);
+    res.status(200).send(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dừng nhận thư</title><div style="font:18px/1.6 sans-serif;max-width:420px;margin:60px auto;padding:0 20px;text-align:center">${body}</div>`);
   };
   if (req.method !== 'POST') {
-    page(`<p>Bạn muốn dừng nhận thư mời Zoom xây kênh?</p><form method="post" action="?huy=${token}"><button style="${BTN};border:0;font-size:18px">Dừng nhận thư mời</button></form>`);
+    page(`<p>Bạn muốn dừng nhận thư mời và thư chia sẻ về xây kênh?</p><form method="post" action="?huy=${token}"><button style="${BTN};border:0;font-size:18px">Dừng nhận thư</button></form>`);
     return;
   }
   try {
@@ -178,11 +178,11 @@ async function handleUnsubscribe(req, res, supabaseAdmin, fetcher = fetchFn) {
       if (r.email.trim().toLowerCase() !== email || r.tags.includes('huy')) continue;
       ok = (await r.save([...r.tags, 'huy'])).ok && ok;
     }
-    page(ok ? '<p>Đã dừng. Bạn sẽ không nhận thư mời Zoom nữa.</p>' : '<p>Chưa dừng được, bạn thử lại sau giúp mình.</p>');
+    page(ok ? '<p>Đã dừng. Bạn sẽ không nhận thư mời và thư chia sẻ xây kênh nữa.</p>' : '<p>Chưa dừng được, bạn thử lại sau giúp mình.</p>');
   } catch (e) {
     console.error('huy thu moi loi', e.message);
     page('<p>Chưa dừng được, bạn thử lại sau giúp mình.</p>');
   }
 }
 
-module.exports = { sendInvites, pickTargets, inviteEmail, handleUnsubscribe };
+module.exports = { sendInvites, pickTargets, inviteEmail, handleUnsubscribe, loadRecords, SITE };

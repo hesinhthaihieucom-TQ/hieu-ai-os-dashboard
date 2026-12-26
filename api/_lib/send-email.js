@@ -42,4 +42,13 @@ function escHtml(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-module.exports = { sendEmail, escHtml, SIGNATURE_HTML };
+// Gắn utm_source=email vào mọi link về web của mình trong thư (để biết đăng ký đến từ email). Bỏ qua link /api/ (nút huỷ nhận thư).
+function ganNguon(html) {
+  return String(html).replace(/href="(https:\/\/(?:hesinhthaihieu\.com|hieu-ai-os-dashboard\.vercel\.app)(?!\/api\/)[^"]*)"/g, (m, url) => {
+    const u = new URL(url);
+    u.searchParams.set('utm_source', 'email');
+    return `href="${u.toString()}"`;
+  });
+}
+
+module.exports = { sendEmail, escHtml, SIGNATURE_HTML, ganNguon };

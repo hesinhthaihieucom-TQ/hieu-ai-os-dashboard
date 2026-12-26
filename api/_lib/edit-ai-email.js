@@ -3,7 +3,7 @@
 // Gửi từ 2 nơi (cùng hàm, chống trùng bằng cột email_sent_at): api/edit-ai-lp-status.js (ngay khi trang phát hiện đã thanh toán)
 // và api/cron/edit-ai-gui-email.js (lưới an toàn mỗi 15 phút, phòng khách đóng trang ngay sau khi chuyển khoản).
 const { supabaseAdmin } = require('./supabase-admin');
-const { sendEmail, escHtml } = require('./send-email');
+const { sendEmail, escHtml, ganNguon } = require('./send-email');
 
 const BRAND = 'Làm Chủ Edit Video Bằng AI - Hệ Sinh Thái HIỂU';
 const HOC_URL = 'https://hesinhthaihieu.com/edit-video-ai/hoc/';
@@ -46,7 +46,7 @@ async function sendEditAiWelcomeIfDue(phone, knownPaid) {
   const r = rows[0];
   if (!r) return false;
   if (!knownPaid && !(await isPaid(phone))) return false;
-  const out = await sendEmail({ to: r.email, fromName: BRAND, subject: 'Link học công cụ “Edit Video Bằng AI” và việc cần làm ngay', html: buildHtml(r.name, r.phone) });
+  const out = await sendEmail({ to: r.email, fromName: BRAND, subject: 'Link học công cụ “Edit Video Bằng AI” và việc cần làm ngay', html: ganNguon(buildHtml(r.name, r.phone)) });
   if (!(out && out.ok)) return false;
   await supabaseAdmin(`edit_ai_dang_ky?id=eq.${r.id}`, { method: 'PATCH', body: JSON.stringify({ email_sent_at: new Date().toISOString() }) });
   return true;

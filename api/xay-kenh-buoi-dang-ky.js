@@ -41,6 +41,10 @@ module.exports = async (req, res) => {
   }
   if (!ref) { res.status(500).json({ error: 'Chưa lưu được đăng ký, bạn thử lại hoặc nhắn Zalo giúp mình.' }); return; }
 
+  // Nguồn đăng ký (utm_source). Ghi riêng: chưa có cột src thì PATCH lỗi, đăng ký vẫn thành công.
+  const src = String(b.src || '').replace(/[^\w.\-]/g, '').slice(0, 40);
+  if (src) await supabaseAdmin(`xay_kenh_buoi_dang_ky?ref=eq.${ref}`, { method: 'PATCH', body: JSON.stringify({ src }) }).catch(() => {});
+
   const to = process.env.XAY_KENH_NOTIFY_EMAIL || process.env.ZOOM_LEAD_NOTIFY_EMAIL;
   if (to) {
     await sendEmail({

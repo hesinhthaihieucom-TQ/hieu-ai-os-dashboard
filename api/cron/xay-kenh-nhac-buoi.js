@@ -7,6 +7,7 @@ const { sendEmail, escHtml } = require('../_lib/send-email');
 const { BUOI, RESCHEDULE, rescheduleEmail, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml } = require('../_lib/xay-kenh-buoi');
 const { sendInvites } = require('../_lib/xay-kenh-moi-lai');
 const { sendNoViewReminders } = require('../_lib/kenh-no-view');
+const { sendSauBuoi, sendThuTuan } = require('../_lib/xay-kenh-thu');
 
 module.exports = async (req, res) => {
   const secret = process.env.CRON_SECRET;
@@ -22,7 +23,15 @@ module.exports = async (req, res) => {
   try { noView = await sendNoViewReminders({ supabaseAdmin, sendEmail, escHtml }); }
   catch (e) { console.error('gui thu no view loi', e.message); }
   const start = new Date(BUOI.startIso).getTime();
-  if (now >= start) { res.status(200).json({ ok: true, sent: 0, reason: 'buổi đã bắt đầu', noView }); return; }
+  if (now >= start) {
+    // Thư sau buổi và thư thứ Sáu (api/_lib/xay-kenh-thu.js).
+    let sauBuoi = {}, thuTuan = {};
+    try { sauBuoi = await sendSauBuoi({ supabaseAdmin, sendEmail, escHtml }); }
+    catch (e) { console.error('gui thu sau buoi loi', e.message); }
+    try { thuTuan = await sendThuTuan({ supabaseAdmin, sendEmail, escHtml }); }
+    catch (e) { console.error('gui thu tuan loi', e.message); }
+    res.status(200).json({ ok: true, sent: 0, reason: 'buổi đã bắt đầu', noView, sauBuoi, thuTuan }); return;
+  }
   // Bù thư chào cho người đã đăng ký mà CHƯA chuyển 79K và chưa nhận email nào (đăng ký trước khi có thư này, Quỳnh 06/12).
   // Mỗi người 1 lần (đánh dấu 'moi' trong nhac_da_gui; đăng ký mới được đánh dấu sẵn lúc tạo nên không bị gửi trùng).
   // Tối đa 25 thư mỗi lần chạy để không quá thời gian của hàm; lần chạy 15 phút sau gửi tiếp phần còn lại.
@@ -68,6 +77,11 @@ module.exports = async (req, res) => {
   let moiLai = {};
   try { moiLai = await sendInvites({ supabaseAdmin, sendEmail, escHtml }); }
   catch (e) { console.error('gui thu moi lai loi', e.message); }
+  // Chung khung 9h với thư mời Zoom: lượt nào đã gửi thư mời thì thôi thư thứ Sáu, để không vượt hạn mức ngày.
+  if (!moiLai.invited) {
+    try { await sendThuTuan({ supabaseAdmin, sendEmail, escHtml }); }
+    catch (e) { console.error('gui thu tuan loi', e.message); }
+  }
   // Chỉ chạy trong ngày buổi (sớm hơn thì chưa tới mốc nào; tiết kiệm 1 truy vấn).
   const steps = reminderPlan().filter(s => now >= s.at && now < s.at + 90 * 60000 && now < start);
   if (!steps.length) { res.status(200).json({ ok: true, sent: 0, welcomeSent: sentMoi, sentDoi, failedDoi, moiLai, reason: 'chưa tới mốc nhắc nào' }); return; }

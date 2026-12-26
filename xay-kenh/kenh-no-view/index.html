@@ -537,6 +537,10 @@ body{ font-size:16px; line-height:1.65; }
     w.scrollIntoView({ behavior:'smooth', block:'center' });
   }
   try { var saved = JSON.parse(localStorage.getItem(REG_KEY) || 'null'); if (saved && saved.ref) showPay(saved.ref); } catch(e){}
+  // Nguồn khách: utm_source trên link, không có thì nguồn đã nhớ, rồi tới trang giới thiệu (bỏ qua web của mình).
+  var SRC = new URLSearchParams(location.search).get('utm_source') || '';
+  try { if (SRC) localStorage.setItem('xk_src', SRC); else SRC = localStorage.getItem('xk_src') || ''; } catch(e){}
+  if (!SRC && document.referrer) { try { var h = new URL(document.referrer).hostname.replace(/^www\./,''); if (h !== location.hostname.replace(/^www\./,'')) SRC = h; } catch(e){} }
   $('regBtn').addEventListener('click', function(){
     var name = $('rName').value.trim(), zalo = $('rZalo').value.replace(/[\s.\-]/g,''), email = $('rEmail').value.trim();
     var err = $('regErr'); err.hidden = true;
@@ -545,7 +549,7 @@ body{ font-size:16px; line-height:1.65; }
     if (!/^0\d{9}$/.test(zalo)) { fail('Số Zalo cần đủ 10 số, bắt đầu bằng 0.'); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail('Bạn nhập email giúp mình để nhận thư xác nhận nhé.'); return; }
     var btn = $('regBtn'), label = 'Đăng ký giữ chỗ →'; btn.disabled = true; btn.textContent = 'Đang xử lý…';
-    fetch('../api/kenh-no-view-dang-ky', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ name:name, zalo:zalo, email:email }) })
+    fetch('../api/kenh-no-view-dang-ky', { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({ name:name, zalo:zalo, email:email, src:SRC }) })
       .then(function(r){ return r.json().then(function(j){ return { ok:r.ok, j:j }; }); })
       .then(function(res){
         if (!res.ok || !res.j.ref) { fail((res.j && res.j.error) || 'Chưa lấy được mã, thử lại giúp mình.'); btn.disabled = false; btn.textContent = label; return; }

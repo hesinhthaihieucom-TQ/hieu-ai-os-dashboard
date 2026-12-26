@@ -1,5 +1,7 @@
 // Kênh Nổ View: tự xác nhận chuyển khoản 399K và bộ email cho khách (Quỳnh chốt 26/12: chương trình nào cũng có email tự động).
 // Khoá mới thì đổi khối KHOA bên dưới. Dấu đã gửi nằm ở cột nhac_da_gui: nv_paid, nv_chao, nv_r1, nv_r2, nv_pre.
+const { ganNguon } = require('./send-email');
+
 const KHOA = {
   amount: 399000,
   khaiGiang: 'thứ Bảy 2/1', ngayMot: 'thứ Hai 4/1',
@@ -28,6 +30,11 @@ const nut = (href, chu) => `<p><a href="${href}" style="${BTN}">${chu}</a></p>`;
 const an = (chu) => `<span style="display:none;max-height:0;overflow:hidden">${chu}</span>`;
 
 function mail(kind, row, ref, escHtml) {
+  const m = noiDungThu(kind, row, ref, escHtml);
+  return { subject: m.subject, html: ganNguon(m.html) };
+}
+
+function noiDungThu(kind, row, ref, escHtml) {
   const chao = `<p>Chào ${escHtml(row.name)},</p>`;
   const dung = '<p style="font-size:13px;color:#6B7280">Không muốn nhận nhắc nữa, bạn trả lời thư này một chữ "dừng" nha.</p>';
   if (kind === 'dk') return { subject: 'CHƯA XONG: chuyển 399K để giữ chỗ Kênh Nổ View', html: `${an('Chuyển 399K là có chỗ: 30 ngày xây kênh Facebook, có tổ và người nhắc.')}${chao}
