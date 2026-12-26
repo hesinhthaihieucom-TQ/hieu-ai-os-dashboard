@@ -326,6 +326,7 @@ function render(container, ctx){
         <div class="kh-reader-bar"><span class="kh-reader-back" data-reader-back>← Quay lại</span></div>
         <h2 class="kh-reader-title">${esc(title)}</h2>
         <div class="kh-reader-body${prot}">${esc(text)}</div>
+        ${sourceLinkHtml(text)}
         <div class="kh-actions"><span class="kh-secondary" style="flex:1;justify-content:center;" data-copy-value="${esc(text)}">📋 Copy bài</span></div>
         ${writeActionHtml(key)}
         ${key.startsWith('post:') ? (state.posts.find(x=>x.id===key.slice(5)) ? postOptionsPanelHtml(state.posts.find(x=>x.id===key.slice(5))) : '') : key.startsWith('personal:') ? (state.personalBank.find(x=>x.id===key.slice(9)) ? khoToiOptionsPanelHtml(state.personalBank.find(x=>x.id===key.slice(9))) : '') : ''}
@@ -366,6 +367,12 @@ function render(container, ctx){
   // Danh sách chọn bài (Bài đã viết/Kho của tôi/Kho Content Viral) chỉ hiện vài dòng đầu — đọc hết
   // cả bài ngay trong lúc lướt chọn khiến trang dài dằng dặc. Bấm "Đọc full" mới xổ ra toàn bộ,
   // "Thu gọn" để đóng lại — trạng thái nhớ theo từng item qua state.expandedIds.
+  // Bài mẫu có dòng "Bài gốc tham khảo (...): link" ở cuối — hiện thành nút bấm mở thẳng bài gốc, vì
+  // chữ trong thẻ bị esc() nên link thường không bấm được (chị Quỳnh 26/12).
+  function sourceLinkHtml(text){
+    const m = String(text||'').match(/Bài gốc[^\n]*?(https:\/\/[^\s"<>]+)/);
+    return m ? `<a class="kh-secondary" style="flex:1;justify-content:center;text-decoration:none;margin-top:8px;" href="${esc(m[1])}" target="_blank" rel="noopener noreferrer">🔗 Xem bài gốc</a>` : '';
+  }
   function contentBodyHtml(key, content, opts){
     const isExpanded = state.expandedIds.has(key);
     const text = content || '';
@@ -378,6 +385,7 @@ function render(container, ctx){
     return `
       <div class="${bodyClass} kh-body${isExpanded?' expanded':''}"${protectAttrs}>${esc(isExpanded ? text : preview)}</div>
       ${needsToggle ? `<span class="kh-toggle" data-toggle-full="${key}">Đọc full →</span>` : ''}
+      ${sourceLinkHtml(text)}
     `;
   }
 
