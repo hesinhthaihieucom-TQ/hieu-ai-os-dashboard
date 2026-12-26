@@ -13,8 +13,8 @@ const { supabaseAdmin } = require('./_lib/supabase-admin');
 
 const OWNER_EMAILS = ['ruby.tuquynh911@gmail.com'];
 const PAGE_KEYS = ['ho-so', 'lich', 'hom-nay', 'duyet-dang', 'tuan', 'bo-link'];
-const MAX_PAGE_BYTES = 300 * 1024;   // 1 trang
-const MAX_TOTAL_BYTES = 1000 * 1024; // cả lần gửi
+const MAX_PAGE_BYTES = 1200 * 1024;  // 1 trang (24/12: lịch 8 bài/ngày + kho bài mẫu vượt 300KB)
+const MAX_TOTAL_BYTES = 2000 * 1024; // cả lần gửi
 const RESERVED = ['kim-hanh', 'hanh', 'index', 'index-html', 'api', 'img', 'hoc-vien', 'quan-tri'];  // 'quan-tri' = trang quản trị lộ trình của chị Quỳnh (lo-trinh-90-ngay/quan-tri.html), file tĩnh thắng rewrite nên tên này mà thành slug học viên thì trang của họ không mở được
 const SITE_ORIGIN = 'https://hesinhthaihieu.com/lotrinh90ngay/';
 
@@ -30,7 +30,7 @@ function slugify(ten) {
 function clean(v, depth) {
   if (depth > 9) return null;
   if (v === null || typeof v === 'number' || typeof v === 'boolean') return v;
-  if (typeof v === 'string') return v.length > 6000 ? v.slice(0, 6000) : v;
+  if (typeof v === 'string') return v.length > 30000 ? v.slice(0, 30000) : v; // bài mẫu chép từ video có bài dài tới 28.000 chữ
   if (Array.isArray(v)) return v.slice(0, 600).map(x => clean(x, depth + 1));
   if (typeof v === 'object') {
     const out = {};
