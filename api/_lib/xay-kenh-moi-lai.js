@@ -10,6 +10,15 @@ const PER_RUN = 15;
 const PAGE = 1000;
 const BTN = 'display:inline-block;margin-top:6px;background:#EA580C;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold';
 
+// Các chương trình xây kênh đang mở, gắn cuối thư mời (không gắn vào thư nhắc sáng). Đổi giá trang bán thì sửa cả ở đây.
+const GOC = 'https://hesinhthaihieu.com';
+const UTM = '?utm_source=email';
+const muc = (url, ten, gia, mota) => `<p style="margin:10px 0"><a href="${GOC}${url}${UTM}" style="color:#C2410C;font-weight:bold">${ten}</a> · ${gia}<br>${mota}</p>`;
+const CHUONG_TRINH = `<div style="margin:22px 0;padding:14px 16px;border:1px solid #FED7AA;border-radius:12px;background:#FFF7ED"><p style="margin:0 0 6px"><b>Muốn đi tiếp cùng mình? Chọn theo chỗ bạn đang vướng:</b></p>
+${muc('/xay-kenh/kenh-no-view/', 'Kênh Nổ View', '399.000đ', 'Chưa đăng đều được: 30 ngày mỗi ngày một việc nhỏ, có tổ nhắc nhau. Nhận đăng ký đến hết 2/1.')}
+${muc('/xay-kenh/he-thong-tu-dong/', 'Hiểu Kênh', '1.990.000đ', 'Không có thời gian viết và đăng: AI viết sẵn bài, đăng và trả lời bình luận, bạn duyệt.')}
+${muc('/xay-nhan-hieu-1-1/lp/', 'Huấn luyện 1:1', '7.900.000đ', 'Muốn có người định hướng riêng: 3 buổi trực tiếp với mình và đồng hành theo kênh của bạn.')}</div>`;
+
 const tags = (r) => String(r.nhac_da_gui || '').split(',').filter(Boolean);
 
 function inviteEmail(kind, row, escHtml) {
@@ -17,9 +26,10 @@ function inviteEmail(kind, row, escHtml) {
   const lead = kind === 'moi'
     ? `<span style="display:none;max-height:0;overflow:hidden">${BUOI.moiLai.xemTruoc}</span><p>Chào ${escHtml(row.name)},</p>${BUOI.moiLai.noiDung}`
     : `<p>Chào ${escHtml(row.name)},</p><p>Tối nay <b>${khi}</b> mình chỉ cách dùng AI tìm ngách kênh trên Zoom. Bạn đã có chỗ sẵn, tới giờ bấm vào phòng nha.</p>`;
+  const them = kind === 'moi' ? CHUONG_TRINH : '';
   return {
     subject: kind === 'moi' ? BUOI.moiLai.tieuDe : `Tối nay 19h30: tìm ngách kênh bằng AI`,
-    html: `${lead}<p><a href="${BUOI.zoomUrl}" style="${BTN}">Vào phòng Zoom 19h30 ${BUOI.dateLabel}</a><br><span style="font-size:13px;color:#6B7280">Nếu nút không bấm được, copy link này: ${BUOI.zoomUrl}</span></p><p>Nhóm Zalo của buổi: <a href="${BUOI.zaloGroup}">tham gia nhóm</a></p><p>Hẹn gặp bạn,</p><p style="font-size:12px;color:#9CA3AF">Không muốn nhận thư mời Zoom nữa? <a href="${SITE}/api/xay-kenh-buoi-dang-ky?huy=${row.ref}" style="color:#9CA3AF">Bấm vào đây</a></p>`,
+    html: `${lead}<p><a href="${BUOI.zoomUrl}" style="${BTN}">Vào phòng Zoom 19h30 ${BUOI.dateLabel}</a><br><span style="font-size:13px;color:#6B7280">Nếu nút không bấm được, copy link này: ${BUOI.zoomUrl}</span></p><p>Nhóm Zalo của buổi: <a href="${BUOI.zaloGroup}">tham gia nhóm</a></p>${them}<p>Hẹn gặp bạn,</p><p style="font-size:12px;color:#9CA3AF">Không muốn nhận thư mời Zoom nữa? <a href="${SITE}/api/xay-kenh-buoi-dang-ky?huy=${row.ref}" style="color:#9CA3AF">Bấm vào đây</a></p>`,
   };
 }
 
