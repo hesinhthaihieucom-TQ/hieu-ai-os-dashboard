@@ -41,12 +41,10 @@ function ckBlock(ref) {
     '') + `<p style="margin:10px 0 0;font-size:15px;">Tiền về là bạn nhận thư xác nhận tự động.</p>`;
 }
 // Mời thêm các chương trình khác của hệ sinh thái (Quỳnh 27/12: ai đăng ký chương trình nào cũng được mời thêm sản phẩm khác, như thư Edit Video AI và thư Zoom). Không ghi giá.
-const moiKhac = `<p style="font-weight:700;color:#111;margin:24px 0 0;">🌱 Các chương trình khác của Hệ Sinh Thái HIỂU</p>
+const moiKhac = `<p style="font-weight:700;color:#111;margin:24px 0 0;">🌱 Mời bạn xem thêm 2 chương trình của Hệ Sinh Thái HIỂU</p>
 <ul style="margin:8px 0 0;padding-left:20px;">
 <li><b>App Xây Nhân Hiệu:</b> AI giúp tìm định vị, viết bài, chấm điểm và lên lịch đăng, dùng trên điện thoại. <a href="https://hesinhthaihieu.com/webxaynhanhieu/lp/">Dùng thử miễn phí</a></li>
-<li><b>Bộ kit Xây Kênh Tự Động:</b> AI tìm bài viral, xếp lịch đăng, trả lời bình luận thay bạn. <a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/">Xem chi tiết</a></li>
 <li><b>Làm Chủ Edit Video Bằng AI:</b> tự dựng video ngắn, không cần rành phần mềm. <a href="https://hesinhthaihieu.com/edit-video-ai/lp/">Xem chi tiết</a></li>
-<li><b>Huấn Luyện 1:1 Xây Nhân Hiệu:</b> có người kèm, đi cùng và sửa từng bài tới khi kênh có kết quả. <a href="https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/">Xem chi tiết</a></li>
 </ul>`;
 const daChuyen = `<p style="font-size:13px;color:#6B7280;margin-top:14px;">Bạn đã chuyển rồi thì bỏ qua thư này và <a href="${KHOA.zalo}">nhắn Zalo cho mình</a> kèm ảnh biên lai nha.</p>`;
 const dung = '<p style="font-size:13px;color:#6B7280;">Không muốn nhận nhắc nữa, bạn trả lời thư này một chữ "dừng" nha.</p>';
