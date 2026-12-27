@@ -12,6 +12,8 @@
     // Quỳnh 22/12: dạy học viên tự huấn luyện Claude (giọng viết, tìm video mẫu...), để không chỉ phụ thuộc vào bộ kit
     { ic:'🎓', nhom:'Bắt đầu', key:'huan-luyen', ten:'Tự huấn luyện Claude', tinh:true },
     { ic:'🧰', nhom:'Bắt đầu', key:'cong-cu',    ten:'Bộ công cụ', tinh:true },
+    // Quỳnh 27/12: mỗi chương trình một câu mời kèm link, bấm Copy là dán được vào nhóm/bình luận. Chỉ trang tu-quynh (chủ trang) thấy, học viên và khách xem thử không thấy.
+    { ic:'💌', nhom:'Bắt đầu', key:'cau-moi',    ten:'Câu mời chương trình', tinh:true, chu:'tu-quynh' },
     { ic:'👤', nhom:'Mỗi tháng và khi cần', key:'ho-so',      ten:'Hồ sơ kênh',     lenh:'/hieukenh-1-phan-tich-kenh' },
     { ic:'🔗', nhom:'Mỗi tháng và khi cần', key:'bo-link',    ten:'Link & câu mời', lenh:'/hieukenh-3-bo-link' },
     { ic:'📅', nhom:'Mỗi tuần', key:'lich',       ten:'Lịch đăng tuần', lenh:'/hieukenh-2-lap-lich-chu-de' },
@@ -24,7 +26,7 @@
     // Lịch KHÔNG phải làm 1 lần (Quỳnh 04/12): lệnh 2 lập lịch lần đầu, rồi mỗi tuần lệnh 6 làm lịch tuần sau, chạy mãi không giới hạn tuần
   ];
   // Mỗi mục dùng để làm gì, 1 dòng ngắn dưới tên mục trong menu (Quỳnh 04/12: học viên không phân biệt được các mục)
-  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cach-dung':'Lúc nào làm gì, cài tự động', 'huan-luyen':'Câu mẫu để dạy Claude', 'cong-cu':'Công cụ đi kèm', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Mỗi tuần đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
+  var DUNG = { 'bat-dau':'Cài và chạy lần đầu', 'cach-dung':'Lúc nào làm gì, cài tự động', 'huan-luyen':'Câu mẫu để dạy Claude', 'cong-cu':'Công cụ đi kèm', 'cau-moi':'Copy câu mời từng chương trình', 'ho-so':'Kênh mình đang ở đâu', 'lich':'Mỗi tuần đăng gì, lúc nào', 'bo-link':'Link và câu mời khách', 'hom-nay':'Bài viết sẵn để đăng hôm nay', 'duyet-dang':'AI đăng bài giúp bạn', 'binh-luan':'AI trả lời khách bình luận', 'tuan':'Tuần qua kênh thế nào' };
   var NAME = { kt:'Kiến thức', ch:'Chuyện', bc:'Bằng chứng', ban:'Mời, bán' };
   var DAYS = ['Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7','CN'];
 
@@ -1441,7 +1443,27 @@
     nhom('🎒 Đồ nghề tối thiểu','Đèn, giá đỡ, mic, ứng dụng miễn phí. Có rồi thì bỏ qua', '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px"><tr><th style="text-align:left">Món</th><th style="text-align:left">Giá</th><th style="text-align:left">Dùng để</th></tr>'+(C.do_nghe||[]).map(function(g){ return '<tr style="border-top:1px solid var(--line)"><td style="padding:6px 8px 6px 0"><b>'+esc(g.n)+'</b>'+(g.must?' <span class="kvb warn">nên có</span>':'')+'</td><td style="padding:6px 8px">'+esc(g.p)+'</td><td style="padding:6px 0">'+esc(g.note||'')+(g.u?'<br><a href="'+esc(safeUrl(g.u))+'" target="_blank" rel="noopener sponsored">Mua ở Shopee ↗</a>':'')+'</td></tr>'; }).join('')+'</table></div><p class="kvmo">Link Shopee là link giới thiệu của Quỳnh: mua qua link Quỳnh nhận hoa hồng nhỏ, giá bạn trả không đổi.</p>');
     nhom('📚 Học thêm (link)','Bộ công cụ 7 bước, checklist 3 tháng, Meta, CapCut, Canva…', (C.hoc||[]).map(function(l){ return '<div style="border-top:1px solid var(--line);padding:8px 0"><a href="'+esc(safeUrl(l.u))+'" target="_blank" rel="noopener noreferrer" style="font-weight:800">'+esc(l.n)+' ↗</a><div class="kvmo" style="margin:2px 0 0">'+esc(l.d||'')+'</div></div>'; }).join(''));
   }
-  var RENDER = { 'bat-dau':renderBatDau, 'cach-dung':renderCachDung, 'huan-luyen':renderHuanLuyen, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ var ch=0; renderBang(r,D,{hoSo:1,chen:function(x){ ch=1; winCards(x); }}); if(!ch) winCards(r); deckify(r,'ho-so'); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':function(r,D){ renderHomNay(r,D); if(!CTX.demo) r.appendChild(hopHuanLuyen()); }, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':function(r,D){ renderBang(r,D); deckify(r,'tuan'); } };
+  // Câu mời mỗi chương trình (Quỳnh 27/12). Không ghi giờ Zoom, hạn đăng ký hay giá để khỏi lỗi thời; chỉ dùng điều đã duyệt.
+  function renderCauMoi(root){
+    var L=[
+      {i:'🎥',n:'Zoom miễn phí hằng tuần',u:'https://hesinhthaihieu.com/xay-kenh/',t:['Mình có buổi Zoom xây kênh miễn phí hằng tuần cho cả nhà.','','Buổi này mình làm trực tiếp:','- Dùng AI tìm ngách kênh hiệu quả và ra tiền nhất cho từng người','- Chỉ ra điểm đang làm kênh mình đứng yên','','Chưa có link vào Zoom thì lấy ở đây, 1 phút là xong:']},
+      {i:'🚀',n:'KÊNH NỔ VIEW (30 ngày đồng hành)',u:'https://hesinhthaihieu.com/xay-kenh/kenh-no-view/',t:['Đang đăng đều mà kênh vẫn đứng yên thì mình mời bạn vào KÊNH NỔ VIEW.','','30 ngày đồng hành, có nhóm nhỏ nhắc nhau mỗi ngày, có giải thưởng và học bổng cho người tiến bộ nhất.','','Xem chi tiết và đăng ký ở đây:']},
+      {i:'🤖',n:'Bộ kit Xây Kênh Tự Động',u:'https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/',t:['Bạn nào muốn máy làm thay thì xem Bộ kit Xây Kênh Tự Động.','','AI tìm bài viral, xếp lịch đăng, trả lời bình luận thay mình.','','Xem trang thật đang chạy và đăng ký ở đây:']},
+      {i:'🧩',n:'App Xây Nhân Hiệu',u:'https://hesinhthaihieu.com/webxaynhanhieu/lp/',t:['Bạn nào muốn tự làm trên điện thoại thì dùng App Xây Nhân Hiệu.','','AI giúp tìm định vị, viết bài, chấm điểm và lên lịch đăng.','','Dùng thử miễn phí ở đây:']},
+      {i:'🎬',n:'Làm Chủ Edit Video Bằng AI',u:'https://hesinhthaihieu.com/edit-video-ai/lp/',t:['Bạn nào muốn tự dựng video ngắn mà không rành phần mềm thì xem lớp Edit Video Bằng AI.','','Xem chi tiết và đăng ký ở đây:']},
+      {i:'🤝',n:'Huấn Luyện 1:1 Xây Nhân Hiệu',u:'https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/',t:['Bạn nào muốn có người kèm thì có chương trình Huấn Luyện 1:1 Xây Nhân Hiệu.','','Mình đi cùng và sửa từng bài tới khi kênh có kết quả. Tặng 1 tháng dùng app.','','Xem chi tiết ở đây:']}
+    ];
+    root.appendChild(el('p','kvsub','Mỗi chương trình một câu mời kèm link. Bấm Copy rồi dán thẳng vào nhóm Zalo hoặc bình luận.'));
+    L.forEach(function(g){
+      var full=g.t.join('\n')+'\n'+g.u;
+      var c=el('div','kvcard'); c.style.cssText='padding:14px 16px;margin:0 0 12px';
+      c.innerHTML='<div style="font-weight:800;font-size:17px">'+g.i+' '+esc(g.n)+'</div><div class="cmtx" style="white-space:pre-wrap;font-size:15px;line-height:1.55;margin:8px 0;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:10px 12px"></div><button type="button" class="kvx cmbt">Copy câu mời</button>';
+      var bx=c.querySelector('.cmtx'); bx.textContent=full;
+      var bt=c.querySelector('.cmbt'); bt.onclick=function(){ copyBtn(bt, full, bx); };
+      root.appendChild(c);
+    });
+  }
+  var RENDER = { 'cau-moi':renderCauMoi, 'bat-dau':renderBatDau, 'cach-dung':renderCachDung, 'huan-luyen':renderHuanLuyen, 'cong-cu':renderCongCu, 'ho-so':function(r,D){ var ch=0; renderBang(r,D,{hoSo:1,chen:function(x){ ch=1; winCards(x); }}); if(!ch) winCards(r); deckify(r,'ho-so'); }, 'lich':renderLich, 'bo-link':renderLink, 'hom-nay':function(r,D){ renderHomNay(r,D); if(!CTX.demo) r.appendChild(hopHuanLuyen()); }, 'duyet-dang':renderDuyet(false), 'binh-luan':renderDuyet(true), 'tuan':function(r,D){ renderBang(r,D); deckify(r,'tuan'); } };
 
   function ago(iso){ try{ var d=new Date(iso); return d.toLocaleString('vi-VN'); }catch(e){ return ''; } }
 
@@ -1525,7 +1547,8 @@
       if(bt) bt.onclick=function(){ on=!on; try{ localStorage.setItem('kv-dark',on?'1':'0'); }catch(e){} ap(on); }; })();
     var head=el('div','kvh','<h1>Xây Kênh Tự Động <span style="font-weight:600">của</span> <em>'+esc(name)+'</em></h1>');
     // Bản xem thử (khách chưa mua): bỏ mục chỉ dành cho người đã mua (cài đặt, công cụ, link aff riêng), thêm dải báo chỉ xem
-    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cach-dung','huan-luyen','cong-cu'].indexOf(t.key)<0; });
+    if(CTX.demo) TABS=TABS.filter(function(t){ return ['bat-dau','cach-dung','huan-luyen','cong-cu','cau-moi'].indexOf(t.key)<0; });
+    TABS=TABS.filter(function(t){ return !t.chu || (!CTX.demo && window.LT_SLUG===t.chu); });
     var out=el('button','kvx','Thoát'); if(CTX.demo) out.style.display='none'; out.type='button'; out.onclick=function(){ if(opts&&opts.logout) opts.logout(); }; head.appendChild(out); host.appendChild(head);
     // Nút nổi luôn thấy khi cuộn (Quỳnh 04/12: trang xem thử phải có đường về ladipage để khách mua), trên điện thoại nằm trên thanh tab dưới
     if(CTX.demo&&!document.getElementById('kvbuy')){ var by=el('a','kvbuy','Xem giá & đăng ký ›'); by.id='kvbuy'; by.href='https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/'; by.target='_top'; document.body.appendChild(by); }
