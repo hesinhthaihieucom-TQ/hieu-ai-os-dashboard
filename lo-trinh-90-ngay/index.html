@@ -349,7 +349,27 @@ body{ background:#F9FAFB; }
   /* ---------- Sinh bài đăng trong ngày ---------- */
   var BASIC = ['textnen','textngan','textdai','anhchu','infographic','album'];
   function postCount(d){ if(d<=3) return 0; if(d<=7) return 2; if(d<=14) return 3; if(d<=84) return 4; return 3; }
+  function isoOf(d){
+    if(!state.data.start) return '';
+    var s = new Date(state.data.start + 'T00:00:00'); s.setDate(s.getDate() + d - 1);
+    return s.getFullYear() + '-' + ('0'+(s.getMonth()+1)).slice(-2) + '-' + ('0'+s.getDate()).slice(-2);
+  }
+  // Học viên có SO_BAI = 2 (Hạnh, Quỳnh chốt 27/12): ngày đã duyệt lấy bài viết sẵn trong TUAN_CHOT, ngày khác chỉ có khung 2 bài
+  function haiBai(d){
+    var w = (typeof TUAN_CHOT !== 'undefined') && TUAN_CHOT[isoOf(d)];
+    if(w) return w.map(function(x, i){ return { fk:x.fk, t:x.name, g:'Theo bài viral của ' + x.src, slot:x.slot, main:i === 0, san:x }; });
+    var m = MAINS[d-1];
+    return [ { fk:'reelcam', t:m ? m[1] : 'Chuyện của mình', g:m ? m[2] : 'Kể một chuyện thật', slot:'11h30', main:true },
+             { fk:'reelchu', t:'Video ngồi trong xe, có chữ ngắn', g:'Phước và phụ nữ, tích cực, không chê đàn ông', slot:'20h00' } ];
+  }
+  function baiSanHtml(x){
+    var ban = function(v, i){ return '<div class="pbox"><p><b>Bản '+(i+1)+'</b></p><div class="copytext">'+esc(v)+'</div><button class="btn small" type="button" data-copy="1" style="color:#fff">📋 Sao chép</button></div>'; };
+    return '<div class="pex">🔥 <b>Bài gốc:</b> <a href="'+esc(x.link)+'" target="_blank" rel="noopener">'+esc(x.src)+'</a> <span class="small">('+esc(x.view)+')</span></div>'
+      + ban(x.vers[0], 0)
+      + '<details class="st-more"><summary>Xem thêm '+(x.vers.length-1)+' bản khác</summary><div>'+x.vers.slice(1).map(function(v, i){ return ban(v, i+1); }).join('')+'</div></details>';
+  }
   function postsOf(d){
+    if(typeof SO_BAI !== 'undefined' && SO_BAI === 2 && d > 3) return haiBai(d);
     var n = postCount(d), out = [], m = MAINS[d-1], i, used = {};
     if(n === 0) return out;
     if(m){ out.push({ fk:m[0], t:m[1], g:m[2], slot:SLOTS[0], main:true }); used[m[0]] = 1; }
@@ -559,6 +579,8 @@ body{ background:#F9FAFB; }
     if(!p.length) h += '<p class="small">Ba ngày đầu chỉ dọn nền. Bắt đầu đăng từ ngày 4.</p>';
     for(i=0;i<p.length;i++){
       var q = p[i], f = FORMATS[q.fk];
+      if(q.san){ h += '<div class="post nt"><div class="meta">'+q.slot+' · '+esc(q.t)+'</div>' + baiSanHtml(q.san)
+        + '<button class="lnk" data-more="1">Xem khung và cách làm</button><div class="more">'+frameHtml(q.fk)+'</div></div>'; continue; }
       h += '<div class="post nt"><div class="meta">'+q.slot+' · '+esc(f.name)+(q.main?' · bài chính':'')+(q.invite?' · mời nhẹ':'')+'</div>'
          + '<div><b>Chủ đề:</b> '+esc(q.t)+'</div><div class="how"><b>Góc triển khai:</b> '+esc(q.g)+'</div>'
          + (q.axis?'<div class="how">Nhóm: '+esc(AXISNAME[q.axis])+'</div>':'')
@@ -594,6 +616,11 @@ body{ background:#F9FAFB; }
     $('lesson').innerHTML = h;
     var cb = $('lesson').querySelectorAll('input[data-k]');
     for(i=0;i<cb.length;i++){ (function(c){ c.onchange = function(){ var k = c.getAttribute('data-k'); if(c.checked) state.data.ticks[k] = true; else delete state.data.ticks[k]; queueSave(); }; })(cb[i]); }
+    var cp = $('lesson').querySelectorAll('[data-copy]');
+    for(i=0;i<cp.length;i++){ (function(b){ b.onclick = function(){
+      var tx = b.parentNode.querySelector('.copytext').textContent, ok = function(){ b.textContent = '✓ Đã chép'; }, loi = function(){ b.textContent = 'Bôi đen rồi chép tay'; };
+      if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tx).then(ok, loi); else loi();
+    }; })(cp[i]); }
     var mb = $('lesson').querySelectorAll('[data-more]');
     for(i=0;i<mb.length;i++){ (function(b){ b.onclick = function(){ var pe = b.parentNode; pe.classList.toggle('open'); b.textContent = pe.classList.contains('open') ? 'Ẩn khung' : 'Xem khung và cách làm'; }; })(mb[i]); }
     $('donebtn').onclick = function(){ if(state.data.done[d]) delete state.data.done[d]; else state.data.done[d] = true; queueSave(); updateProgress(); openLesson(d); };

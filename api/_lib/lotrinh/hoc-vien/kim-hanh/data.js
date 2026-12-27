@@ -71,7 +71,7 @@ const TOPICS = {
     { t: 'Cảm ơn chuyện nhỏ', g: 'Câu cảm ơn mỗi tuần dành cho chồng' },
     { t: 'Nhà là nơi về, không phải nơi thắng', g: 'Nhớ điều này trước khi cãi' },
     { t: 'So sánh nhà mình với nhà người ta', g: 'Nhà nào cũng có cái chén vỡ, chỉ là không đăng lên' },
-    { t: 'Làm mẹ mà vẫn là mình', g: 'Một buổi tối mẹ mệt và điều đã giúp' },
+    { t: 'Một buổi tối của riêng mình', g: 'Hôm mệt và điều đã giúp' },
     { t: 'Dạy con và dạy chồng', g: 'Điều con học được từ cách bố mẹ nói chuyện' },
     { t: 'Khi nào nên buông, khi nào nên giữ', g: 'Một suy nghĩ nhẹ, không phán xét' },
     { t: 'Bình yên của hôn nhân lâu năm', g: 'Ngồi cạnh nhau uống trà, không cần nói gì' },
@@ -171,7 +171,7 @@ const MAINS = [
   ['album', 'Chuyện nghề', '4 ảnh đẹp nhất tuần'],
   ['infographic', 'Reel đầu tiên', 'Mình học được gì sau 5 Reel đầu'],
   ['textngan', 'Nhóm Zalo', 'Mời chị em vào nhóm'],
-  ['reelchu', 'Làm mẹ mà vẫn là mình', 'Một buổi tối mẹ mệt'],
+  ['reelchu', 'Một buổi tối của riêng mình', 'Hôm mệt và điều đã giúp'],
   ['anhchu', 'Cảm ơn chị em theo dõi', 'Ảnh Hạnh cười, chữ cảm ơn'],
   ['infographic', 'Câu hỏi nhóm hay hỏi', '5 điều nhóm hỏi nhiều nhất'],
   ['reelcanh', 'Một ngày của chủ spa', 'Ghép 5 cảnh, có giờ'],
@@ -1268,3 +1268,233 @@ const AFF_RULES = [
   'Khoá dựng video AI: câu mời cũ ghi khai giảng 27/11 đã qua (trang bán cũng còn ghi 27/11), chị gửi câu mới thì em thêm vào.',
   'Chưa đưa vào: Bộ kit Hiểu để Xây Kênh (chưa có trang bán), Tái Tạo Sinh Khí thải độc (trang thai-doc chưa lên mạng), lớp 8 dòng tiền 05/06 (đã qua).'
 ];
+
+/* Quỳnh chốt 27/12/2026: mỗi ngày 2 bài, 1 bài là video ngồi trong xe có chữ. Tuần đã duyệt ghi theo NGÀY THẬT,
+   mỗi bài 5 bản, theo bài viral có link. Tuần sau thêm vào đây. */
+const SO_BAI = 2;
+const TUAN_CHOT = {
+ "2026-12-28": [
+  {
+   "slot": "11h30",
+   "fk": "reelcam",
+   "name": "Reel nói trước camera",
+   "src": "Nhung Vũ Alice",
+   "view": "2,1 triệu lượt xem",
+   "link": "https://www.facebook.com/reel/2343657689452320",
+   "vers": [
+    "9 dấu hiệu bạn đang âm thầm tích phước cho mình.\nMột, giúp ai cũng không chờ trả lại. Hai, biết lúc nào nên im. Ba, chịu sửa một tật xấu của chính mình. Bốn, không nóng thì nói, nóng thì chờ. Năm, bỏ qua được cho người từng vô ý làm mình buồn. Sáu, nghĩ xấu vừa tới là gạt đi. Bảy, việc của mình thì tự tay làm cho tới nơi. Tám, chịu phần thiệt một chút để cả nhà được vui. Chín, thấy bữa cơm đủ người cũng biết cảm ơn.\nChị em đếm thử xem mình được mấy điều?",
+    "Muốn biết mình đang gom phước tới đâu, đếm 9 cái này nè. Một, giúp xong không kể công. Hai, giữ được mấy câu không nên nói. Ba, dám bỏ một tật hại thân. Bốn, không quyết gì lúc đang nóng. Năm, người ta lỡ làm mình đau cũng cho qua được. Sáu, không nuôi ý xấu trong đầu. Bảy, nhận việc là làm cho đàng hoàng. Tám, chịu thiệt chút cho êm cái chung. Chín, còn biết quý ly nước người nhà rót cho. Được từ năm cái là mừng rồi đó.",
+    "Phước không nằm đâu xa, nằm trong cách mình sống mỗi ngày. Chị em coi mình có mấy dấu hiệu: cho mà không đợi đáp, biết hãm cái miệng, tự sửa tính mình, giận cũng không ra tay, tha cho người lỡ dại, gạt được ý nghĩ tiêu cực, làm ăn bằng sức thật, không ngại phần hơn thuộc về người khác, và thấy chuyện nhỏ cũng đáng cảm ơn. Đó, chín cái. Đang thiếu cái nào thì bù cái đó.",
+    "Có 9 chuyện làm hoài mà không ai thấy, nhưng phước thì thấy hết. Giúp người rồi quên. Nghe chuyện xấu rồi không đồn. Bỏ tật thức khuya cằn nhằn. Nóng thì đi chỗ khác. Không để bụng người vô tình. Nghĩ tiêu cực thì tự kéo mình ra. Việc mình không đùn ai. Nhịn được một câu cho nhà yên. Ăn miếng ngon biết cảm ơn người nấu. Chị em trúng mấy cái?",
+    "Đừng than mình kém phước khi chưa đếm thử. Có giúp ai mà không tính lời lỗ không? Có biết lúc nào nên ngậm miệng không? Có đang sửa một thói xấu không? Có dằn được cơn nóng không? Có tha được cho ai chưa? Có chịu nghĩ sáng lên không? Có làm việc tới nơi không? Có dám thiệt một chút không? Có biết ơn chuyện nhỏ không? Càng nhiều chữ “có”, phước càng dày."
+   ]
+  },
+  {
+   "slot": "20h00",
+   "fk": "reelchu",
+   "name": "Video ngồi trong xe, có chữ",
+   "src": "Ngọc Sam",
+   "view": "1,3 triệu lượt xem",
+   "link": "https://www.facebook.com/reel/1526143239417006",
+   "vers": [
+    "Phụ nữ nhớ nhé:\nCàng điềm tĩnh, càng biết điểm dừng, càng không hơn thua thì càng được nể, được quý.\nCàng biết thương mình, càng sống đàng hoàng thì phước càng tự tìm tới.",
+    "Phụ nữ mình nhớ nè:\nCàng ít than, càng ít giải thích, lo sống cho đẹp thì người ta càng trọng.\nCàng rộng lòng, càng giữ lời thì lộc càng dễ gõ cửa.",
+    "Chị em nghe nè:\nCái gì làm mình mệt thì bớt lại, cái gì làm mình yên thì giữ lấy.\nBiết buông đúng lúc cũng là một cái phước.",
+    "Đã là phụ nữ thì nhớ:\nKhông cần năn nỉ ai công nhận. Cứ sống tử tế, làm đàng hoàng.\nNgười hiểu sẽ quý, trời thương sẽ cho.",
+    "Chị em mình nè:\nCàng tự đứng được trên chân mình thì lòng càng vững.\nThân khỏe, tâm sáng, phước tự nhiên đầy."
+   ]
+  }
+ ],
+ "2026-12-29": [
+  {
+   "slot": "11h30",
+   "fk": "reelcam",
+   "name": "Reel nói trước camera",
+   "src": "Đặng Thái Cường",
+   "view": "456 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1078927654933469",
+   "vers": [
+    "Tối nay đi ngủ trễ 15 phút thôi nha, mình dọn nhà xíu. Không lau chùi gì hết á, chỉ cất mấy món đang bày ra thôi. Mấy cụ hay nói nhà gọn thì khó mấy cũng gỡ được. Nghe tưởng phong thủy, mà thiệt ra gần xịt à.\nMột, cái đầu nó nhẹ. Nhà bừa là ngó đâu cũng thấy việc.\nHai, sáng mở mắt ra thấy gọn gàng, tự nhiên muốn dậy.\nBa, người trong nhà đỡ quạu nhau. Đồ đâu nằm đó thì lấy gì mà cằn nhằn.\nMón nào lâu không xài thì cho đi, tiếc hoài chật nhà. Dọn nhà mà cũng là dọn cái bụng mình đó. Tối nay làm thử đi, 15 phút à.",
+    "Nè, nhà bừa mà lòng đòi yên thì khó lắm. Tối nay canh đúng 15 phút, không lau, không chà, chỉ trả đồ về chỗ cũ. Ông bà mình nói nhà sạch thì vận sáng. Mà nói thiệt, được ba cái lợi liền: ngó quanh hết thấy việc dồn đống, sáng dậy không quạu, người trong nhà hết lý do hục hặc. Đồ cả năm không đụng thì cho người cần. Dọn một góc thôi cũng được, làm đi rồi biết.",
+    "Muốn đổi vận đầu năm? Khỏi mua gì hết, dọn cái bàn ăn trước đã. Mỗi tối 15 phút cất đồ đang nằm lung tung. Thứ nhất đầu óc thoáng ra. Thứ hai mai thức dậy thấy nhà tử tế, tự nhiên muốn sống tử tế theo. Thứ ba bớt câu “đồ ai để đây”. Cái gì hư thì bỏ, cái gì dư thì tặng. Nhà nhẹ, bụng cũng nhẹ, chuyện gì cũng dễ tính.",
+    "Mấy chị có để ý không, hôm nào nhà gọn là hôm đó ít cãi? Đâu phải ngẫu nhiên. Đồ đạc chất đống thì mắt mệt, mắt mệt thì miệng gắt. Nên tối nay mình làm một chuyện nhỏ xíu: 15 phút cất dọn, ưu tiên chỗ cả nhà hay ngồi. Sáng ra khỏi đi tìm đồ, khỏi bực, khỏi trễ. Món giữ hoài không xài thì buông. Dọn ngoài mà trong cũng sạch theo.",
+    "Phong thủy rẻ nhất trên đời là cái chổi với 15 phút mỗi tối. Không cần đợi Tết mới tổng vệ sinh cho gãy lưng. Hôm nay một cái kệ, mai cái tủ giày, mốt ngăn bếp. Gọn thì dễ thở, dễ thở thì dễ thương nhau. Ai than nhà chật thì thử cho đi mấy món để dành “lỡ cần” mà ba năm chưa cần. Tối nay bắt đầu từ cái ngăn đầu tiên nha."
+   ]
+  },
+  {
+   "slot": "20h00",
+   "fk": "reelchu",
+   "name": "Video ngồi trong xe, có chữ",
+   "src": "Ngọc Sam",
+   "view": "330 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1644480653545337",
+   "vers": [
+    "Chị em biết cách dễ nhất để rước phước vô nhà là gì không?\nSáng ra bớt một câu than. Ăn thì khen, được giúp thì cảm ơn, đang bực thì uống miếng nước rồi hãy nói.\nLàm chừng 2 tháng, nhà tự nhiên êm, mặt tự nhiên tươi.",
+    "Biết vì sao có nhà lúc nào cũng ấm không?\nVì trong đó có người phụ nữ không đem bực bội ngoài đường về mâm cơm.\nGiữ được cái miệng là giữ được cái nhà.",
+    "Muốn nhà mình dễ thở hơn, thử 3 việc nha:\nBớt lớn tiếng. Bớt kể xấu. Bớt so nhà mình với nhà người ta.\nBớt được ba thứ đó, phước tự có chỗ ngồi.",
+    "Cách đẹp lên không tốn tiền là gì, biết hông?\nNgủ cho đủ, cười cho thiệt, giận thì nói ra rồi thôi.\nGương mặt không ôm bực nhìn dễ thương lắm.",
+    "Biết làm sao để người ta quý mình lâu không?\nNói ít hơn, làm kỹ hơn, hứa thì giữ.\nKhông hạ mình, cũng không lấn ai."
+   ]
+  }
+ ],
+ "2026-12-30": [
+  {
+   "slot": "11h30",
+   "fk": "reelcam",
+   "name": "Reel nói trước camera",
+   "src": "Nhung Vũ Alice",
+   "view": "683 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/4382207671994523",
+   "vers": [
+    "Phụ nữ mà tự làm ra tiền nuôi được cái thân mình, tháng nào cũng khỏi phải ngửa tay xin ai, là giỏi lắm rồi đó.\nCòn phụ thêm được tiền chợ, tiền điện trong nhà nữa thì đúng là nhà đó có phước.\nMà bà nào đang một mình gánh hết mọi khoản, thì tui nói thiệt, bà giỏi quá trời giỏi.\nNhưng nhớ nè: kiếm ra tiền thì cũng nhớ chừa một phần cho mình. Người trong nhà thấy được thì thương, còn chưa thấy thì mình tự thương mình trước nha.",
+    "Đàn bà mà tự nuôi được mình thì đừng ai xem nhẹ. Không phải chìa tay xin từng đồng là đã hơn khối người. Kiếm được thêm để lo cơm nước, hóa đơn cho nhà nữa thì nhà đó trúng lớn. Còn chị nào đang một mình cân hết, tui phục thiệt sự. Mà nghe tui dặn: đừng làm tới quên thân. Tháng nào cũng phải có một khoản mang tên mình, không xin phép ai.",
+    "Nói thẳng nha: phụ nữ có đồng ra đồng vô thì cái lưng nó thẳng. Lo được thân mình là giỏi. Đỡ thêm được gia đình là quý. Gồng nguyên cái nhà là phi thường. Nhưng phi thường chớ đâu phải sắt đá, cũng biết mệt. Nên kiếm được mười thì giữ lại cho mình một, khám sức khỏe, mua cái áo, đi chơi một bữa. Mình không thương mình thì ai thương cho đủ.",
+    "Ai nói đàn bà chỉ cần lấy chồng tốt là xong? Chồng tốt thì mừng, mà trong túi có tiền mình kiếm thì mừng gấp đôi. Mua gì khỏi rào trước đón sau, giúp ba mẹ khỏi ngại, nhà hụt đâu mình đỡ đó. Đó là phước của cả nhà chớ không riêng mình. Chị em đang cày thì cày cho khôn: có để dành, có nghỉ, có phần cho bản thân.",
+    "Người vợ biết làm ra tiền là lộc trời cho cái nhà đó. Không xin xỏ, không ỷ lại, khi khó còn chìa vai ra đỡ. Nhà nào có người như vậy thì lo mà quý. Còn chị em, đừng chờ ai khen mới thấy mình đáng giá. Cuối tháng cầm đồng tiền của mình, tự vỗ vai một cái: giỏi lắm. Rồi cất riêng một ít, phòng khi trái gió trở trời."
+   ]
+  },
+  {
+   "slot": "20h00",
+   "fk": "reelchu",
+   "name": "Video ngồi trong xe, có chữ",
+   "src": "Tuấn Nguyễn Lê",
+   "view": "777 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1354615902189750",
+   "vers": [
+    "Nhà nào đi lên được, bền được\nthường là nhờ phía sau có một người vợ biết điều và biết cố gắng.\nNgười giữ cái bếp, đáng được trân trọng lắm.",
+    "Một người đàn ông vững vàng\nthường có sau lưng một người phụ nữ chịu thương, chịu khó, chịu đỡ.\nGặp được nhau là cái phước của cả hai.",
+    "Nhà khá lâu dài không chỉ nhờ may mắn\nmà còn nhờ người phụ nữ biết giữ tiền, giữ lời, giữ hòa khí.\nPhước của gia đình nằm ở đó.",
+    "Chồng vững, nhà yên\nmột phần nhờ người vợ biết khuyên điều phải, biết đỡ lúc khó.\nVợ chồng nâng nhau thì nhà lên.",
+    "Phụ nữ không phải cái bóng phía sau\nmà là cái móng của ngôi nhà. Móng chắc thì nhà đứng lâu.\nChị em nhớ mình quan trọng nha."
+   ]
+  }
+ ],
+ "2026-12-31": [
+  {
+   "slot": "11h30",
+   "fk": "reelcam",
+   "name": "Reel nói trước camera",
+   "src": "Nhung Vũ Alice",
+   "view": "173 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1683931212896887",
+   "vers": [
+    "Cuối năm rồi, nói chuyện này hơi nhói nè. Trên đời tội nhất là cho người ta mượn tiền. Mà tội hơn nữa là lần đầu chưa trả, mình mềm lòng cho mượn tiếp.\nRồi tới lúc muốn đòi tiền của chính mình, lại phải ngồi nghĩ ra lý do, mà lý do phải khổ hơn cái lý do người ta mượn mới được. Có khổ hông chứ!\nQua năm mới, thương ai thì giúp vừa sức mình thôi. Giúp được là phước, mà biết giữ cho mình cũng là khôn nha chị em.",
+    "Ngày cuối năm, coi lại cuốn sổ nợ trong đầu đi chị em. Cho mượn một lần mà người ta lặn là xui. Lặn rồi quay lại mượn nữa mà mình vẫn gật là tại mình. Đến hồi cần tiền, mở miệng đòi mà run như đi xin. Kỳ cục hông? Sang năm nhớ: cho mượn số nào mình chịu mất được, còn lại cứ lắc đầu, không cần thấy có lỗi.",
+    "Có ai giống tui hông, đòi tiền của mình mà phải soạn kịch bản? Nào là đang kẹt, nào là tới hạn đóng này đóng kia. Người mượn thì nói một câu là xong, người cho mượn thì mất ngủ cả tuần. Tiền là mồ hôi mình đổ ra, không có gì phải ngại. Đầu năm tập một câu thôi: “Khoản đó chị cần lại, hẹn em ngày nào?” Nói nhẹ mà chắc.",
+    "Lòng tốt không sai, tốt không có cửa mới sai. Người ta than hai câu là mình mở ví, rồi tiền đi luôn, tình cũng đi theo. Muốn giữ cả hai thì trước khi đưa hỏi rõ bao giờ trả, ghi lại đàng hoàng. Ai thật lòng sẽ không giận. Ai giận vì mình hỏi kỹ thì may quá, biết sớm. Tiền mình giữ được cũng là phước để dành.",
+    "Trước giao thừa, tự dặn mình ba điều về tiền nè. Một, không cho mượn vì sợ mất lòng. Hai, người chưa trả khoản cũ thì không có khoản mới. Ba, giúp được thì giúp bằng số mình cho luôn cũng không tiếc. Vậy là khỏi ngồi nghĩ cớ đi đòi, khỏi ôm cục tức qua năm. Thương người, mà thương cái ví mình nữa nha."
+   ]
+  },
+  {
+   "slot": "20h00",
+   "fk": "reelchu",
+   "name": "Video ngồi trong xe, có chữ",
+   "src": "Tâm An Lành",
+   "view": "128 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1498407365231387",
+   "vers": [
+    "Thôi kệ đi chị em.\nCái gì của mình thì sẽ ở lại, không phải của mình thì giữ cũng khó.\nMình làm hết lòng là đủ.",
+    "Năm cũ sắp qua rồi, kệ đi nha.\nAi nói gì, ai hơn thua gì cũng được. Mình ăn ngon, ngủ yên là lời.",
+    "Buông nhẹ mà sống.\nĐừng mang cục giận qua năm mới.\nBỏ xuống được, lòng mới có chỗ đón điều lành.",
+    "Cái gì không thuộc về mình thì đừng cố quá.\nCàng níu càng mệt. Thả ra, biết đâu điều tốt hơn đang tới.",
+    "Chuyện đời để đời lo, mình giữ cái tâm.\nĐêm nằm không thẹn với ai là ngủ ngon rồi."
+   ]
+  }
+ ],
+ "2027-01-01": [
+  {
+   "slot": "11h30",
+   "fk": "reelcam",
+   "name": "Reel nói trước camera",
+   "src": "Nhung Vũ Alice",
+   "view": "2,8 triệu lượt xem",
+   "link": "https://www.facebook.com/reel/2821301191543598",
+   "vers": [
+    "Đầu năm nói chị em nghe nè: ông trời công bằng lắm. Mình làm ai ấm lòng, sớm muộn cũng có người làm mình ấm lòng. Phước nó hông tới liền, cũng hổng báo trước, mà chưa quên ai bao giờ. Ngẫm thử coi đúng hông nha.",
+    "Chị em tin nhân quả không? Tui tin. Hôm nay mình đỡ ai một tay, mai lúc té sẽ có bàn tay chìa ra, nhiều khi từ người mình không ngờ. Phước đi chậm lắm, không gõ chuông báo trước, nhưng nhớ đường rất giỏi. Đầu năm khỏi cầu cao xa, cứ làm một việc ấm bụng cho một người là đủ mở hàng.",
+    "Có người tử tế hoài mà chưa thấy gì, rồi nản. Đừng nản nha. Gieo hột đâu phải tối gieo sáng ăn. Cái tốt mình làm nó nằm đó, tới mùa là trổ. Người làm mình đau cũng vậy, khỏi trả đũa, để trời lo. Phần mình cứ sống cho sạch cái tâm. Năm mới, công bằng sẽ tới, tới đúng lúc mình cần.",
+    "Ông trời không quên ai đâu, chỉ là ổng làm việc theo lịch của ổng. Mình nhịn một câu, giúp một người, giữ một lời hứa, sổ phước cộng thêm một dòng. Chị em đừng đợi được đền đáp mới tử tế. Tử tế xong đi ngủ ngon là đã lãnh lời rồi. Phần còn lại để dành, có ngày xài tới.",
+    "Đầu năm tui chỉ chúc một chữ: sáng. Sáng lòng để không hại ai, sáng mắt để không bị ai dắt đi. Mình sống đàng hoàng thì sớm muộn người đàng hoàng cũng tìm tới. Vay sao trả vậy, chạy đâu cho khỏi. Nên hôm nay làm gì, nhớ làm cái mà mai mốt nhận lại mình vui."
+   ]
+  },
+  {
+   "slot": "20h00",
+   "fk": "reelchu",
+   "name": "Video ngồi trong xe, có chữ",
+   "src": "Tú Quỳnh",
+   "view": "3,2 triệu lượt xem",
+   "link": "https://www.facebook.com/reel/976944164980922",
+   "vers": [
+    "Nhà đang có phúc khí là nhà:\nCơm có người chờ. Giận không để qua đêm. Lỡ lời biết xin lỗi.\nCó ba điều này thì giữ nha.",
+    "Đừng vội nghĩ nhà mình thiếu phước.\nNgười nhà còn khỏe, còn nói chuyện với nhau, còn muốn về.\nVậy là quý lắm rồi.",
+    "Dấu hiệu nhà đang ấm lên:\nBớt cãi, bếp đỏ lửa, khen nhau nhiều hơn chê.\nLộc thích những chỗ ấm như vậy.",
+    "Nhà có phước không nằm ở cửa to\nmà ở chỗ bước vô thấy nhẹ lòng.\nVề nhà mà được thở phào là phước dày.",
+    "Muốn biết nhà mình còn phúc khí không?\nCoi lúc khó khăn, người trong nhà còn đứng cùng nhau không."
+   ]
+  }
+ ],
+ "2027-01-02": [
+  {
+   "slot": "11h30",
+   "fk": "reelcam",
+   "name": "Reel nói trước camera",
+   "src": "Nhung Vũ Alice",
+   "view": "456 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1605025340990978",
+   "vers": [
+    "Sao người càng hiền càng hay bị lấn tới ta? Chỉ cần một người lớn tiếng với mình là mấy người kia hùa theo, có người mình từng giúp luôn á. Trong bụng họ biết kỳ mà vẫn hùa.\nCho nên hiền thì cứ hiền, mà phải có cái vạch rõ ràng, để người ta biết quý lòng tốt của mình. Làm người tử tế đâu có sai, có điều mình tử tế mà đừng dễ bị ăn hiếp nha.",
+    "Hiền quá có khi thành cái bia. Một người nổi nóng, cả đám ùa theo, trong đó có đứa mình từng cưu mang. Đau không? Đau chớ. Nhưng đừng vì vậy mà hóa dữ. Cứ giữ lòng lành, có điều đặt cái ranh cho rõ: tới đây thôi, qua nữa là tui không nhịn. Người biết điều sẽ quý, người không biết điều tự dạt ra.",
+    "Chị em nào hay gật đầu cho êm chuyện, nghe nè. Gật hoài người ta tưởng mình không biết đau. Tốt bụng thì tốt, mà phải biết nói “không”. Nói một lần run, lần hai đỡ, lần ba người ta tự khắc dè. Đâu cần lớn tiếng, chỉ cần nói thẳng và giữ đúng lời. Hiền mà có gai mới giữ được cái hiền lâu dài.",
+    "Lạ ghê, người càng nhường càng bị đẩy. Vì người ta thấy đẩy mình không tốn gì hết. Vậy thì làm cho nó tốn: lấn một lần, mình nói rõ; lấn lần hai, mình đứng ra xa. Không chửi, không thù, chỉ là không để họ xài lòng tốt của mình nữa. Phước là của mình, đừng để ai giẫm lên rồi còn cười.",
+    "Làm người tốt đừng làm người dễ dãi. Tốt là giúp đúng người, đúng lúc, đúng sức. Dễ dãi là ai réo cũng chạy, ai trách cũng nhận, để rồi tủi một mình. Năm mới dựng cái hàng rào nhỏ quanh bụng mình đi: ai vô bằng sự tôn trọng thì mời, còn lại đứng ngoài. Vậy mới hiền được tới già."
+   ]
+  },
+  {
+   "slot": "20h00",
+   "fk": "reelchu",
+   "name": "Video ngồi trong xe, có chữ",
+   "src": "Tâm An Lành",
+   "view": "133 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1129950600044938",
+   "vers": [
+    "Trước khi ngủ, khấn 3 điều:\nXin người nhà bình an. Xin cho con đủ sáng suốt. Xin cho con bớt giận.\nRồi nhắm mắt cho nhẹ.",
+    "Tối nay bớt lướt một chút, nhắm mắt cảm ơn:\nHôm nay còn khỏe, còn bữa ăn, còn người để thương.",
+    "Đừng mang lòng nặng đi ngủ.\nTha cho người, tha cho mình, rồi nghỉ ngơi.",
+    "Lời nguyện của người phụ nữ hiểu chuyện:\nKhông xin hơn ai. Chỉ xin đủ khỏe, đủ dùng, đủ bình tĩnh.",
+    "Đêm nay nói với mình một câu:\n“Hôm nay mình làm tốt rồi, mai làm tiếp.”\nNgủ ngon cũng là phước."
+   ]
+  }
+ ],
+ "2027-01-03": [
+  {
+   "slot": "11h30",
+   "fk": "reelcam",
+   "name": "Reel nói trước camera",
+   "src": "Nhung Vũ Alice",
+   "view": "468 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/873112395825937",
+   "vers": [
+    "Sướng nhất đời là gì, nói thiệt nha: là ráng lo cho mình đủ đầy sớm sớm, rồi lui về sống chậm. Có cái góc nhỏ của riêng mình, sáng tưới cây, trưa nấu nồi canh nóng, chiều ngồi hong nắng, mở bài nhạc mình mê. Hổng phải chạy đua với ai hết. Vậy là đủ sướng rồi.",
+    "Đích tới của tui nói ra đơn giản lắm: cày cho đủ khi còn sức, rồi rút về sống thong thả. Có mảnh sân nhỏ, mấy chậu rau, buổi chiều pha bình trà ngồi nghe nhạc, điện thoại réo cũng chưa vội. Không cần ai trầm trồ, không cần hơn hàng xóm. Muốn được vậy thì hôm nay bớt một món mua cho oai, thêm một đồng để dành.",
+    "Hỏi thiệt nha, chị em chạy miết để làm gì? Tui thì để mai mốt được chậm. Sáng khỏi nghe chuông báo thức, tự tay nấu tô canh, chăm mấy bông hoa, ai rủ thích thì đi, không thích thì thôi. Cái đó mới là sang. Nên bây giờ cứ ráng, mà ráng có đích: tiền để dành, sức giữ kỹ, lòng đừng ôm chuyện thiên hạ.",
+    "Giàu nhất không phải người nhiều đồ, mà là người làm chủ được buổi sáng của mình. Thức dậy không nợ nần, không sợ ai gọi, thong dong tưới cây, ăn miếng cơm thấy ngon. Tui mê cảnh đó lắm. Đầu năm ghi ra giấy: mình cần bao nhiêu là đủ sống vui. Biết con số rồi thì bớt chạy theo người khác.",
+    "Đừng đợi già mới tính chuyện nghỉ. Tính từ bữa nay đi. Kiếm được thì giữ một phần, học thêm một nghề, chăm cái lưng cái gối. Vài năm nữa chị em có quyền chọn: làm vì vui chớ không vì bí. Một góc yên, một bản nhạc quen, người thương ngồi kế bên. Đời vậy là lời rồi, cần gì thêm."
+   ]
+  },
+  {
+   "slot": "20h00",
+   "fk": "reelchu",
+   "name": "Video ngồi trong xe, có chữ",
+   "src": "Ngọc Sam",
+   "view": "819 nghìn lượt xem",
+   "link": "https://www.facebook.com/reel/1491225856427453",
+   "vers": [
+    "Phụ nữ nhớ nhé:\nĐược trân trọng là khi người ta nhắc tới mình bằng giọng thương: “vợ anh”, “chị nhà tôi”.\nMình xứng đáng được gọi cho đàng hoàng.",
+    "Chị em ghi nhớ:\nỞ đâu được nói với mình bằng lời tử tế thì quý. Chỗ nào chưa được vậy thì nhẹ nhàng nói ra.\nMình đáng được nghe lời đẹp.",
+    "Nhớ nè phụ nữ:\nMuốn được gọi bằng lời thương thì mình cũng nói lời thương.\nLời đẹp đi hai chiều mới bền.",
+    "Đừng coi nhẹ cách xưng hô.\nNhà nào còn gọi nhau “mình ơi” là nhà đó còn thương.",
+    "Phụ nữ có phước\nlà đi đâu cũng có người vui khi nhắc tới.\nMà trước hết, mình cũng phải thương và tự hào về mình."
+   ]
+  }
+ ]
+};
