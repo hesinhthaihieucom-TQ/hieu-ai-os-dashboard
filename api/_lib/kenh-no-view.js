@@ -40,6 +40,14 @@ function ckBlock(ref) {
     `VietinBank <b>199339288888</b> (LE TU QUYNH)<br>Nội dung: <b>SEVQR NOVIEW ${ref}</b><br><img src="https://img.vietqr.io/image/vietinbank-199339288888-compact2.png?amount=399000&addInfo=${encodeURIComponent('SEVQR NOVIEW ' + ref)}&accountName=LE%20TU%20QUYNH" alt="Mã VietQR 399K" width="240" style="margin-top:8px;">`,
     '') + `<p style="margin:10px 0 0;font-size:15px;">Tiền về là bạn nhận thư xác nhận tự động.</p>`;
 }
+// Mời thêm các chương trình khác của hệ sinh thái (Quỳnh 27/12: ai đăng ký chương trình nào cũng được mời thêm sản phẩm khác, như thư Edit Video AI và thư Zoom). Không ghi giá.
+const moiKhac = `<p style="font-weight:700;color:#111;margin:24px 0 0;">🌱 Các chương trình khác của Hệ Sinh Thái HIỂU</p>
+<ul style="margin:8px 0 0;padding-left:20px;">
+<li><b>App Xây Nhân Hiệu:</b> AI giúp tìm định vị, viết bài, chấm điểm và lên lịch đăng, dùng trên điện thoại. <a href="https://hesinhthaihieu.com/webxaynhanhieu/lp/">Dùng thử miễn phí</a></li>
+<li><b>Bộ kit Xây Kênh Tự Động:</b> AI tìm bài viral, xếp lịch đăng, trả lời bình luận thay bạn. <a href="https://hesinhthaihieu.com/xay-kenh/he-thong-tu-dong/">Xem chi tiết</a></li>
+<li><b>Làm Chủ Edit Video Bằng AI:</b> tự dựng video ngắn, không cần rành phần mềm. <a href="https://hesinhthaihieu.com/edit-video-ai/lp/">Xem chi tiết</a></li>
+<li><b>Huấn Luyện 1:1 Xây Nhân Hiệu:</b> có người kèm, đi cùng và sửa từng bài tới khi kênh có kết quả. <a href="https://hesinhthaihieu.com/xay-nhan-hieu-1-1/lp/">Xem chi tiết</a></li>
+</ul>`;
 const daChuyen = `<p style="font-size:13px;color:#6B7280;margin-top:14px;">Bạn đã chuyển rồi thì bỏ qua thư này và <a href="${KHOA.zalo}">nhắn Zalo cho mình</a> kèm ảnh biên lai nha.</p>`;
 const dung = '<p style="font-size:13px;color:#6B7280;">Không muốn nhận nhắc nữa, bạn trả lời thư này một chữ "dừng" nha.</p>';
 
@@ -53,14 +61,14 @@ function noiDungThu(kind, row, ref, escHtml) {
   if (kind === 'dk') return { subject: 'CHƯA XONG: chuyển 399K để giữ chỗ Kênh Nổ View', html: khung('⏳ Chưa xong, bạn chuyển 399K để giữ chỗ nhé', `${an('Chuyển 399K là có chỗ: 30 ngày xây kênh Facebook, có tổ và người nhắc.')}${chao}
 <p>Bạn mới đăng ký <b>Kênh Nổ View</b>, hiện <b>chưa có chỗ</b>. Khai giảng ${KHOA.khaiGiang}.</p>
 ${the('BẠN SẼ CÓ', '30 ngày xây kênh có người đồng hành', LOI_ICH)}${ckBlock(ref)}
-<p style="margin:16px 0 0;">${nut(KHOA.trang, 'Xem lại 30 ngày làm gì →')}</p>${daChuyen}${cuoiThu}`) };
+<p style="margin:16px 0 0;">${nut(KHOA.trang, 'Xem lại 30 ngày làm gì →')}</p>${daChuyen}${moiKhac}${cuoiThu}`) };
   if (kind === 'chao') return { subject: 'Xong! Bạn có chỗ trong Kênh Nổ View: 30 ngày xây kênh từ 4/1', html: khung('🎉 Bạn đã có chỗ trong Kênh Nổ View!', `${an('Hai việc làm ngay: vào nhóm Zalo và gửi link kênh Facebook để được xếp tổ.')}${chao}
 <p>Mình đã nhận được <b>399.000đ</b>. Cảm ơn bạn đã tin tưởng. Từ <b>${KHOA.ngayMot}</b>, bạn không phải xây kênh một mình nữa. Khai giảng ${KHOA.khaiGiang}.</p>
 <p style="font-weight:700;color:#111;margin:18px 0 0;">Hai việc làm ngay hôm nay</p>
 ${the('VIỆC 1', 'Vào nhóm Zalo của khoá', 'Nhận thông báo, làm quen cả nhà và hỏi khi cần.', nut(KHOA.nhom, 'Vào nhóm Zalo →'))}
 ${the('VIỆC 2', 'Gửi link trang Facebook của bạn', 'Để mình xếp bạn vào tổ khoảng 10 người, có Tổ trưởng nhắc mỗi ngày.', nut(KHOA.zalo, 'Gửi link kênh qua Zalo →'))}
 <p style="font-weight:700;color:#111;margin:24px 0 0;">30 ngày bạn nhận được</p>${LOI_ICH}
-${luuY('<b>Lưu ý:</b> bạn chưa quay được cũng không sao, đăng ảnh và chữ vẫn được tính. Chỉ cần làm đều mỗi ngày.')}${cuoiThu}`) };
+${luuY('<b>Lưu ý:</b> bạn chưa quay được cũng không sao, đăng ảnh và chữ vẫn được tính. Chỉ cần làm đều mỗi ngày.')}${moiKhac}${cuoiThu}`) };
   if (kind === 'r1') return { subject: 'Đăng hoài không ai xem? Chỗ Kênh Nổ View của bạn còn chờ', html: khung('Chỗ Kênh Nổ View của bạn còn chờ', `${an('Chuyển 399K để giữ chỗ, nhận đăng ký đến hết 2/1.')}${chao}
 <p><b>Vẫn chưa biết đăng gì để kênh Facebook có người xem?</b><br>Bạn đã đăng ký mà mình chưa thấy chuyển khoản. Nhận đăng ký đến hết <b>${KHOA.khaiGiang}</b>.</p>
 ${the('BẠN SẼ CÓ', '30 ngày xây kênh có người đồng hành', LOI_ICH)}${ckBlock(ref)}
