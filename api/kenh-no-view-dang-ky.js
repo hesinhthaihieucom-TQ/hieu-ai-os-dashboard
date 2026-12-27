@@ -50,6 +50,6 @@ module.exports = async (req, res) => {
   }
   // Thư xác nhận cho khách: nhắc cách chuyển khoản và bước nhắn Zalo. Hỏng thì thôi, trang vẫn hiện mã QR.
   const thu = mail('dk', { name }, ref, escHtml);
-  await sendEmail({ to: email, fromName: 'Tú Quỳnh · HIỂU Để Xây Kênh', subject: thu.subject, html: thu.html }).catch(() => {});
+  await sendEmail({ to: email, fromName: 'Kênh Nổ View - Hệ Sinh Thái HIỂU', subject: thu.subject, html: thu.html }).catch(() => {});
   res.status(200).json({ ok: true, ref });
 };

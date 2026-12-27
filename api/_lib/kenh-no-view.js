@@ -13,23 +13,35 @@ const KHOA = {
   // Quỳnh 27/12: nhóm Zalo chung của khoá, gửi cho người đã giữ chỗ (chưa chuyển khoản thì chưa mời vào nhóm).
   nhom: 'https://zalo.me/g/afjjnwusbmtycqougphj',
 };
-const FROM = 'Tú Quỳnh · HIỂU Để Xây Kênh';
-const BTN = 'display:inline-block;margin-top:6px;background:#EA580C;color:#fff;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:bold';
+// Tên người gửi theo đúng nếp các chương trình khác: "Tên chương trình - Hệ Sinh Thái HIỂU" (chữ ký Tú Quỳnh do send-email.js tự thêm cuối thư).
+const FROM = 'Kênh Nổ View - Hệ Sinh Thái HIỂU';
 const PER_RUN = 15;
 
 const extractNoViewRef = (content) => { const m = /NOVIEW\s*([A-Z0-9]{6})/i.exec(content || ''); return m ? m[1].toUpperCase() : null; };
 const tags = (r) => String(r.nhac_da_gui || '').split(',').filter(Boolean);
 
-function ckBlock(ref) {
-  return `<p>Chuyển khoản <b>399.000đ</b> tới VietinBank <b>199339288888</b> (LE TU QUYNH), nội dung <b>SEVQR NOVIEW ${ref}</b>.<br>
-<img src="https://img.vietqr.io/image/vietinbank-199339288888-compact2.png?amount=399000&addInfo=${encodeURIComponent('SEVQR NOVIEW ' + ref)}&accountName=LE%20TU%20QUYNH" alt="Mã VietQR 399K" width="240"></p>`;
-}
-const daChuyen = `<p style="font-size:13px;color:#6B7280">Bạn đã chuyển rồi thì bỏ qua thư này và <a href="${KHOA.zalo}">nhắn Zalo cho mình</a> kèm ảnh biên lai nha.</p>`;
-
-// Lời thư theo kiểu thư mời đã chốt (BUOI.moiLai): tiêu đề trúng nỗi vướng, câu hỏi in đậm, gạch đầu dòng, một nút bấm.
-const LOI_ICH = `<ul><li><b>Mỗi ngày một việc nhỏ</b>, khỏi ngồi nghĩ hôm nay đăng gì</li><li><b>Tổ khoảng 10 người</b>, có Tổ trưởng nhắc</li><li><b>Zoom mỗi tuần</b>: ngách kênh, câu mở đầu, thuật toán Facebook, kiếm tiền từ kênh</li><li><b>Ngại quay?</b> Đăng ảnh và chữ vẫn được tính</li></ul>`;
-const nut = (href, chu) => `<p><a href="${href}" style="${BTN}">${chu}</a></p>`;
+// Khung thư và các khối giống thư Hiểu Kênh / Huấn Luyện 1:1 (kit-email.js, hl11-email.js): nút bo tròn, thẻ viền cam, ô lưu ý, dòng Zalo + Spam cuối thư.
+const BTN = 'display:inline-block;background:#EA580C;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;';
+const khung = (tieuDe, ruot) => `
+  <div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;color:#333;font-size:16px;line-height:1.6;">
+    <h2 style="color:#111;margin:0 0 10px;">${tieuDe}</h2>${ruot}
+  </div>`;
+const nut = (href, chu) => `<a href="${href}" style="${BTN}">${chu}</a>`;
+const the = (tag, tieu, thanBai, hanhDong) => `<div style="border:2px solid #EA580C;border-radius:14px;padding:14px 16px;margin-top:14px;"><div style="font-size:13px;font-weight:700;letter-spacing:.06em;color:#EA580C;">${tag}</div><div style="font-size:18px;font-weight:700;color:#111;margin:4px 0 6px;">${tieu}</div><div style="font-size:15.5px;line-height:1.55;">${thanBai}</div>${hanhDong ? `<p style="margin:12px 0 0;">${hanhDong}</p>` : ''}</div>`;
+const luuY = (noiDung) => `<div style="background:#FFF7ED;border-radius:12px;padding:14px 16px;margin-top:18px;font-size:15px;">${noiDung}</div>`;
+const buoc = (n, t) => `<tr><td style="vertical-align:top;padding:6px 10px 6px 0;"><span style="display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#EA580C;color:#fff;font-weight:700;font-size:14px;">${n}</span></td><td style="padding:6px 0;font-size:16px;line-height:1.55;">${t}</td></tr>`;
+const cuoiThu = `<p style="margin-top:18px;">Có gì chưa rõ, bạn nhắn Zalo <a href="${KHOA.zalo}">0866 849 193</a>, mình trả lời ngay.</p><p style="color:#6B7280;font-size:14px;">Nếu bạn không thấy thư hoặc không vào được nhóm, kiểm tra thư mục Spam hoặc nhắn Zalo để mình hỗ trợ.</p>`;
 const an = (chu) => `<span style="display:none;max-height:0;overflow:hidden">${chu}</span>`;
+
+const LOI_ICH = `<ul style="margin:10px 0 0;padding-left:20px;"><li><b>Mỗi ngày một việc nhỏ</b>, khỏi ngồi nghĩ hôm nay đăng gì</li><li><b>Tổ khoảng 10 người</b>, có Tổ trưởng nhắc</li><li><b>Zoom mỗi tuần</b>: ngách kênh, câu mở đầu, thuật toán Facebook, kiếm tiền từ kênh</li><li><b>Ngại quay?</b> Đăng ảnh và chữ vẫn được tính</li></ul>`;
+
+function ckBlock(ref) {
+  return the('CÁCH GIỮ CHỖ', 'Chuyển khoản 399.000đ',
+    `VietinBank <b>199339288888</b> (LE TU QUYNH)<br>Nội dung: <b>SEVQR NOVIEW ${ref}</b><br><img src="https://img.vietqr.io/image/vietinbank-199339288888-compact2.png?amount=399000&addInfo=${encodeURIComponent('SEVQR NOVIEW ' + ref)}&accountName=LE%20TU%20QUYNH" alt="Mã VietQR 399K" width="240" style="margin-top:8px;">`,
+    '') + `<p style="margin:10px 0 0;font-size:15px;">Tiền về là bạn nhận thư xác nhận tự động.</p>`;
+}
+const daChuyen = `<p style="font-size:13px;color:#6B7280;margin-top:14px;">Bạn đã chuyển rồi thì bỏ qua thư này và <a href="${KHOA.zalo}">nhắn Zalo cho mình</a> kèm ảnh biên lai nha.</p>`;
+const dung = '<p style="font-size:13px;color:#6B7280;">Không muốn nhận nhắc nữa, bạn trả lời thư này một chữ "dừng" nha.</p>';
 
 function mail(kind, row, ref, escHtml) {
   const m = noiDungThu(kind, row, ref, escHtml);
@@ -37,24 +49,30 @@ function mail(kind, row, ref, escHtml) {
 }
 
 function noiDungThu(kind, row, ref, escHtml) {
-  const chao = `<p>Chào ${escHtml(row.name)},</p>`;
-  const dung = '<p style="font-size:13px;color:#6B7280">Không muốn nhận nhắc nữa, bạn trả lời thư này một chữ "dừng" nha.</p>';
-  if (kind === 'dk') return { subject: 'CHƯA XONG: chuyển 399K để giữ chỗ Kênh Nổ View', html: `${an('Chuyển 399K là có chỗ: 30 ngày xây kênh Facebook, có tổ và người nhắc.')}${chao}
-<p><b>Muốn kênh Facebook có view mà cứ đăng được vài hôm lại nghỉ?</b><br>Bạn mới đăng ký <b>Kênh Nổ View</b>, <b>chưa có chỗ</b>. Chuyển khoản xong, bạn sẽ nhận thư xác nhận. Khai giảng ${KHOA.khaiGiang}.</p>
-${LOI_ICH}${ckBlock(ref)}<p>Tiền về là bạn nhận thư xác nhận tự động.</p>${nut(KHOA.trang, 'Xem lại 30 ngày làm gì')}${daChuyen}` };
-  if (kind === 'chao') return { subject: 'Xong! Bạn có chỗ trong Kênh Nổ View: 30 ngày xây kênh từ 4/1', html: `${an('Một việc làm ngay: gửi link kênh Facebook để được xếp tổ.')}${chao}
-<p><b>Từ ${KHOA.ngayMot}, bạn không phải xây kênh một mình nữa.</b><br>Mình đã nhận 399.000đ, chỗ của bạn đã giữ. Khai giảng ${KHOA.khaiGiang}.</p>
-${LOI_ICH}<p><b>Việc 1:</b> vào nhóm Zalo của khoá để nhận thông báo và làm quen cả nhà.</p>${nut(KHOA.nhom, 'Vào nhóm Zalo Kênh Nổ View')}
-<p><b>Việc 2:</b> gửi mình link trang Facebook của bạn để mình xếp tổ.</p>${nut(KHOA.zalo, 'Gửi link kênh qua Zalo')}` };
-  if (kind === 'r1') return { subject: 'Đăng hoài không ai xem? Chỗ Kênh Nổ View của bạn còn chờ', html: `${an('Chuyển 399K để giữ chỗ, nhận đăng ký đến hết 2/1.')}${chao}
-<p><b>Vẫn chưa biết đăng gì để kênh Facebook có người xem?</b><br>Bạn đã đăng ký mà mình chưa thấy chuyển khoản.</p>
-${LOI_ICH}<p>Nhận đăng ký đến hết <b>${KHOA.khaiGiang}</b>.</p>${ckBlock(ref)}${nut(KHOA.trang, 'Xem lại 30 ngày làm gì')}${daChuyen}${dung}` };
-  if (kind === 'r2') return { subject: 'ĐỪNG PHÍ: hết hôm nay đóng đăng ký Kênh Nổ View', html: `${an('Hôm nay 2/1 là ngày cuối giữ chỗ 30 ngày xây kênh Facebook.')}${chao}
+  const chao = `<p>Chào ${escHtml(row.name || 'bạn')},</p>`;
+  if (kind === 'dk') return { subject: 'CHƯA XONG: chuyển 399K để giữ chỗ Kênh Nổ View', html: khung('⏳ Chưa xong, bạn chuyển 399K để giữ chỗ nhé', `${an('Chuyển 399K là có chỗ: 30 ngày xây kênh Facebook, có tổ và người nhắc.')}${chao}
+<p>Bạn mới đăng ký <b>Kênh Nổ View</b>, hiện <b>chưa có chỗ</b>. Khai giảng ${KHOA.khaiGiang}.</p>
+${the('BẠN SẼ CÓ', '30 ngày xây kênh có người đồng hành', LOI_ICH)}${ckBlock(ref)}
+<p style="margin:16px 0 0;">${nut(KHOA.trang, 'Xem lại 30 ngày làm gì →')}</p>${daChuyen}${cuoiThu}`) };
+  if (kind === 'chao') return { subject: 'Xong! Bạn có chỗ trong Kênh Nổ View: 30 ngày xây kênh từ 4/1', html: khung('🎉 Bạn đã có chỗ trong Kênh Nổ View!', `${an('Hai việc làm ngay: vào nhóm Zalo và gửi link kênh Facebook để được xếp tổ.')}${chao}
+<p>Mình đã nhận được <b>399.000đ</b>. Cảm ơn bạn đã tin tưởng. Từ <b>${KHOA.ngayMot}</b>, bạn không phải xây kênh một mình nữa. Khai giảng ${KHOA.khaiGiang}.</p>
+<p style="font-weight:700;color:#111;margin:18px 0 0;">Hai việc làm ngay hôm nay</p>
+${the('VIỆC 1', 'Vào nhóm Zalo của khoá', 'Nhận thông báo, làm quen cả nhà và hỏi khi cần.', nut(KHOA.nhom, 'Vào nhóm Zalo →'))}
+${the('VIỆC 2', 'Gửi link trang Facebook của bạn', 'Để mình xếp bạn vào tổ khoảng 10 người, có Tổ trưởng nhắc mỗi ngày.', nut(KHOA.zalo, 'Gửi link kênh qua Zalo →'))}
+<p style="font-weight:700;color:#111;margin:24px 0 0;">30 ngày bạn nhận được</p>${LOI_ICH}
+${luuY('<b>Lưu ý:</b> bạn chưa quay được cũng không sao, đăng ảnh và chữ vẫn được tính. Chỉ cần làm đều mỗi ngày.')}${cuoiThu}`) };
+  if (kind === 'r1') return { subject: 'Đăng hoài không ai xem? Chỗ Kênh Nổ View của bạn còn chờ', html: khung('Chỗ Kênh Nổ View của bạn còn chờ', `${an('Chuyển 399K để giữ chỗ, nhận đăng ký đến hết 2/1.')}${chao}
+<p><b>Vẫn chưa biết đăng gì để kênh Facebook có người xem?</b><br>Bạn đã đăng ký mà mình chưa thấy chuyển khoản. Nhận đăng ký đến hết <b>${KHOA.khaiGiang}</b>.</p>
+${the('BẠN SẼ CÓ', '30 ngày xây kênh có người đồng hành', LOI_ICH)}${ckBlock(ref)}
+<p style="margin:16px 0 0;">${nut(KHOA.trang, 'Xem lại 30 ngày làm gì →')}</p>${daChuyen}${cuoiThu}${dung}`) };
+  if (kind === 'r2') return { subject: 'ĐỪNG PHÍ: hết hôm nay đóng đăng ký Kênh Nổ View', html: khung('⏰ Hôm nay là ngày cuối giữ chỗ', `${an('Hôm nay 2/1 là ngày cuối giữ chỗ 30 ngày xây kênh Facebook.')}${chao}
 <p><b>Thêm một tháng nữa đăng rồi bỏ?</b><br>Hôm nay là ngày cuối nhận đăng ký khoá này.</p>
-${LOI_ICH}${ckBlock(ref)}${nut(KHOA.trang, 'Xem lại 30 ngày làm gì')}${daChuyen}${dung}` };
-  return { subject: 'Mai 4/1 đăng bài đầu tiên: bạn chuẩn bị 2 thứ', html: `${an('Link kênh Facebook và một chuyện thật của bạn. Chưa cần quay.')}${chao}
-<p><b>Sợ mai ngồi trước màn hình không biết viết gì?</b><br>Tối nay chuẩn bị sẵn 2 thứ là đủ:</p>
-<ul><li><b>Link trang Facebook</b> bạn sẽ làm</li><li><b>Một chuyện thật của bạn</b> để viết bài đầu tiên. Ảnh và chữ là được, chưa cần quay</li></ul>${nut(KHOA.nhom, 'Vào nhóm Zalo Kênh Nổ View')}<p style="font-size:13px;color:#6B7280">Cần hỏi riêng thì <a href="${KHOA.zalo}">nhắn Zalo cho mình</a>.</p>` };
+${the('BẠN SẼ CÓ', '30 ngày xây kênh có người đồng hành', LOI_ICH)}${ckBlock(ref)}
+<p style="margin:16px 0 0;">${nut(KHOA.trang, 'Xem lại 30 ngày làm gì →')}</p>${daChuyen}${cuoiThu}${dung}`) };
+  return { subject: 'Mai 4/1 đăng bài đầu tiên: bạn chuẩn bị 2 thứ', html: khung('📝 Mai đăng bài đầu tiên, bạn chuẩn bị 2 thứ', `${an('Link kênh Facebook và một chuyện thật của bạn. Chưa cần quay.')}${chao}
+<p><b>Sợ mai ngồi trước màn hình không biết viết gì?</b> Tối nay chuẩn bị sẵn 2 thứ là đủ:</p>
+<table style="border-collapse:collapse;width:100%;">${buoc(1, '<b>Link trang Facebook</b> bạn sẽ làm.')}${buoc(2, '<b>Một chuyện thật của bạn</b> để viết bài đầu tiên. Ảnh và chữ là được, chưa cần quay.')}</table>
+${the('NHÓM ZALO', 'Vào nhóm để nhận thông báo ngày 1', 'Chưa vào nhóm thì vào ngay nhé.', nut(KHOA.nhom, 'Vào nhóm Zalo →'))}${cuoiThu}`) };
 }
 
 // Đánh dấu trước rồi mới gửi: lọc theo giá trị nhac_da_gui cũ nên 2 lần chạy chồng nhau không gửi trùng.
