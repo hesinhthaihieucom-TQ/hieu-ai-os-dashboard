@@ -11,7 +11,7 @@ module.exports = async (req, res) => {
     const rows = r.ok ? await r.json() : [];
     const row = rows[0];
     if (!row) { res.status(200).json({ ok: true, found: false, paid: false }); return; }
-    res.status(200).json({ ok: true, found: true, paid: row.status === 'da_thanh_toan', name: String(row.name || '').split(' ').slice(-1)[0] });
+    res.status(200).json({ ok: true, found: true, paid: row.status === 'da_thanh_toan' || row.status === 'no_view_da_ck', name: String(row.name || '').split(' ').slice(-1)[0] });
   } catch (e) {
     res.status(200).json({ ok: true, found: false, paid: false });
   }

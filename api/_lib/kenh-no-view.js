@@ -139,7 +139,7 @@ async function sendNoViewReminders(deps, now = Date.now()) {
     } else if (r.status === 'no_view_cho_ck' && !paid.has(em) && now <= Date.parse(KHOA.hanIso)) {
       seen.add(em); // chỉ xét lần đăng ký mới nhất của mỗi email
       if (now >= Date.parse(KHOA.nhacCuoiIso)) { if (!tags(r).includes('nv_r2')) kind = 'r2'; }
-      else if (now - Date.parse(r.created_at) >= 20 * 3600000 && !tags(r).includes('nv_r1')) kind = 'r1';
+      else if (now - Date.parse(r.created_at) >= 3600000 && !tags(r).includes('nv_r1')) kind = 'r1';
     }
     if (!kind) continue;
     seen.add(em);
