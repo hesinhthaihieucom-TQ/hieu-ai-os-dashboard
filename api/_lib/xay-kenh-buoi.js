@@ -10,6 +10,8 @@ const BUOI = {
   dateLabel: 'thứ Tư 30/12',
   timeLabel: '19h30 tối',
   startIso: '2026-12-30T19:30:00+07:00',
+  // Buổi 30/12 bị huỷ (Quỳnh chốt 30/12, dời sang đầu năm): tắt thư nhắc và thư sau buổi. Mở buổi mới thì đổi về false.
+  huy: true,
   // Thư mời lại người đăng ký cũ (đổi theo từng buổi). xemTruoc là dòng hộp thư hiện ngay sau tiêu đề.
   moiLai: {
     tieuDe: 'Đăng hoài không ai xem? Tìm lại ngách kênh bằng AI tối 30/12',
@@ -41,6 +43,7 @@ const BUOI = {
 // Mốc nhắc, tính theo giờ bắt đầu buổi. Mỗi mốc gửi 1 lần/người (đánh dấu bằng cột nhac_da_gui).
 // at: thời điểm gửi (ms). Tính theo ICT (UTC+7) từ startIso, không phụ thuộc múi giờ máy chạy.
 function reminderPlan() {
+  if (BUOI.huy) return [];
   const start = new Date(BUOI.startIso).getTime();
   const day = BUOI.startIso.slice(0, 10);
   return [

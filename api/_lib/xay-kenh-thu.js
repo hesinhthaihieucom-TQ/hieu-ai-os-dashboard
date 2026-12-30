@@ -122,7 +122,7 @@ async function guiDanhSach({ sendEmail, wait = 600 }, people, key, max, soan, do
 // Sáng hôm sau buổi, 8h (giờ VN): tối đa 20 x 4 lượt = 80 thư.
 async function sendSauBuoi(deps, now = Date.now()) {
   const start = Date.parse(BUOI.startIso);
-  if (!BUOI.sauBuoi || ngayVN(now) !== ngayVN(start + NGAY) || gioVN(now) !== 8) return { sent: 0 };
+  if (BUOI.huy || !BUOI.sauBuoi || ngayVN(now) !== ngayVN(start + NGAY) || gioVN(now) !== 8) return { sent: 0 };
   const key = `sau-${BUOI.startIso.slice(0, 10)}`;
   const records = await loadRecords(deps.supabaseAdmin, deps.fetcher || ((...a) => fetch(...a)));
   return guiDanhSach(deps, gom(records, key).filter((p) => p.buoiNay), key, 20, (p) => thuSauBuoi(p.row, p.noView, deps.escHtml));

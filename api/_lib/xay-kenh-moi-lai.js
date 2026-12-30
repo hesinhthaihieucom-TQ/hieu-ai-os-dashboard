@@ -129,7 +129,7 @@ function pickTargets(records, key) {
 
 async function sendInvites({ supabaseAdmin, sendEmail, escHtml, fetcher = fetchFn, now = Date.now(), wait = 600 }) {
   const start = new Date(BUOI.startIso).getTime();
-  if (now >= start) return { invited: 0 };
+  if (BUOI.huy || now >= start) return { invited: 0 };
   const morning = new Date(`${BUOI.startIso.slice(0, 10)}T08:00:00+07:00`).getTime();
   const kind = now >= morning ? 'sang' : 'moi';
   const gioVN = new Date(now + 7 * 3600000).getUTCHours();
