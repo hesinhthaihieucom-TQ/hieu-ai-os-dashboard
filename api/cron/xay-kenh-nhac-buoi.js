@@ -4,7 +4,7 @@
 // cron trả báo lỗi rõ ràng và KHÔNG gửi gì (tránh gửi trùng khi không đánh dấu được).
 const { supabaseAdmin } = require('../_lib/supabase-admin');
 const { sendEmail, escHtml } = require('../_lib/send-email');
-const { BUOI, RESCHEDULE, rescheduleEmail, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml } = require('../_lib/xay-kenh-buoi');
+const { BUOI, RESCHEDULE, rescheduleEmail, reminderPlan, reminderEmail, giftUpsellBlock, unpaidWelcomeEmailHtml, tieuDeChao } = require('../_lib/xay-kenh-buoi');
 const { sendInvites } = require('../_lib/xay-kenh-moi-lai');
 const { sendNoViewReminders } = require('../_lib/kenh-no-view');
 const { sendSauBuoi, sendThuTuan } = require('../_lib/xay-kenh-thu');
@@ -45,7 +45,7 @@ module.exports = async (req, res) => {
         if (sentMoi >= 25) break;
         const done = String(r.nhac_da_gui || '').split(',').filter(Boolean);
         if (done.includes('moi') || !r.ref) continue;
-        const out = await sendEmail({ to: r.email, fromName: BUOI.brand, subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`, html: unpaidWelcomeEmailHtml(r.name, r.ref, escHtml) });
+        const out = await sendEmail({ to: r.email, fromName: BUOI.brand, subject: tieuDeChao(), html: unpaidWelcomeEmailHtml(r.name, r.ref, escHtml) });
         if (out && out.ok) {
           done.push('moi'); sentMoi++;
           await supabaseAdmin(`xay_kenh_buoi_dang_ky?id=eq.${r.id}`, { method: 'PATCH', body: JSON.stringify({ nhac_da_gui: done.join(',') }) });

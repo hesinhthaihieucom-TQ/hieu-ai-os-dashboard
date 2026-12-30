@@ -14,7 +14,7 @@
 const crypto = require('crypto');
 const { currentCycleKey, paidCycleAnchor } = require('./_lib/quota-cycle');
 const { sendEmail, escHtml } = require('./_lib/send-email');
-const { BUOI, welcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
+const { BUOI, welcomeEmailHtml, tieuDeChao } = require('./_lib/xay-kenh-buoi');
 const { extractNoViewRef, confirmPayment } = require('./_lib/kenh-no-view');
 const { kitEmailHtml } = require('./_lib/kit-email');
 const { hl11EmailHtml } = require('./_lib/hl11-email');
@@ -534,7 +534,7 @@ module.exports = async (req, res) => {
               await sendEmail({
                 to: rows[0].email,
                 fromName: BUOI.brand,
-                subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`,
+                subject: tieuDeChao(),
                 html: welcomeEmailHtml(rows[0].name, escHtml),
               });
             } catch (e) { /* bỏ qua */ }

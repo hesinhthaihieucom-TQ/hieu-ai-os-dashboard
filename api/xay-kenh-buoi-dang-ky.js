@@ -5,7 +5,7 @@
 const crypto = require('crypto');
 const { supabaseAdmin } = require('./_lib/supabase-admin');
 const { sendEmail, escHtml } = require('./_lib/send-email');
-const { BUOI, freeWelcomeEmailHtml, unpaidWelcomeEmailHtml } = require('./_lib/xay-kenh-buoi');
+const { BUOI, freeWelcomeEmailHtml, unpaidWelcomeEmailHtml, tieuDeChao } = require('./_lib/xay-kenh-buoi');
 
 const { handleUnsubscribe } = require('./_lib/xay-kenh-moi-lai');
 
@@ -58,7 +58,7 @@ module.exports = async (req, res) => {
     // Gửi ngay link Zoom + nhóm Zalo; hỏng thì thôi (trang vẫn hiện nút vào nhóm Zalo).
     await sendEmail({
       to: email, fromName: BUOI.brand,
-      subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`,
+      subject: tieuDeChao(),
       html: freeWelcomeEmailHtml(name, ref, escHtml),
     }).catch(() => {});
   }
@@ -66,7 +66,7 @@ module.exports = async (req, res) => {
     // Chưa chuyển 79K vẫn vào được Zoom: gửi ngay link Zoom + nhóm Zalo, kèm lời mời mua gói quà tặng kèm. Hỏng thì thôi.
     await sendEmail({
       to: email, fromName: BUOI.brand,
-      subject: `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.timeLabel} ${BUOI.dateLabel})`,
+      subject: tieuDeChao(),
       html: unpaidWelcomeEmailHtml(name, ref, escHtml),
     }).then(async (out) => {
       // Đánh dấu đã gửi thư chào để cron bù thư không gửi trùng. Cột chưa có thì PATCH lỗi, bỏ qua (cron cũng cần cột này).
