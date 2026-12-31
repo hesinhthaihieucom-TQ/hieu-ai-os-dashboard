@@ -1518,19 +1518,10 @@ html body #main-content .dv-ed-act .btn{ flex:1; padding:14px 20px!important; bo
 .ta-nudge .btn{ font-size:20px; padding:12px 0; }
 .ta-dl-mobile{ flex-direction:column; gap:8px; }
 
-/* ==== 31/12: một kiểu nút duy nhất + bản đồ dọc ==== */
+/* ==== 31/12: một kiểu nút duy nhất ==== */
 .btn:not(.btn-ghost){ box-shadow:none!important; animation:none!important; }
 .btn-ghost,.btn.btn-ghost{ border:1px solid #D1D5DB!important; }
 .chip-links .chip-link,.chip-link{ background:#fff!important; color:#111827!important; border:1px solid #D1D5DB!important; border-radius:999px!important; box-shadow:none!important; transform:none!important; font-weight:700!important; }
 .vc-flow{ margin-top:18px; }
 .vc-st span{ filter:none; border-style:solid; }
 .hj-next{ background:#1B1511; }
-.jv{ background:#1B1511; border-radius:20px; padding:6px 10px 10px; }
-.jv-g{ font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#C9A66B; margin:12px 6px 6px; }
-.jv-row{ display:flex; align-items:center; gap:12px; padding:10px; border-radius:14px; cursor:pointer; color:#FBF3E4; }
-.jv-row.now{ background:rgba(240,194,75,.14); box-shadow:inset 0 0 0 1px #E2A93B; }
-.jv-ic{ width:40px; height:40px; flex:none; border-radius:50%; display:flex; align-items:center; justify-content:center; border:1px solid #6B5A45; color:#C9A66B; font-weight:800; }
-.jv-row.now .jv-ic{ background:#FFF4E2; border-color:#F97316; color:#C2410C; }
-.jv-row.done .jv-ic{ background:linear-gradient(135deg,#F6D77C,#E2A93B); border:0; color:#3B2A12; }
-.jv-t{ flex:1; } .jv-t b{ display:block; font-size:16.5px; } .jv-t small{ font-size:13.5px; color:#B9A27A; }
-.jv-row i{ font-style:normal; color:#C9A66B; }
