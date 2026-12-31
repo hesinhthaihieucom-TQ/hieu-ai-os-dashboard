@@ -26,6 +26,8 @@ const IMPORTANT_NOTES = [
   { icon:'🔓', text:'Mở khoá trọn đời chỉ 1 lần — xem ở Nâng Cấp' },
 ];
 
+const CHALLENGE_KEY = 'viec-nho-7-ngay';
+
 const EXPLORE = [
   { key:'kien-thuc', icon:'📖', short:'Kiến thức', label:'Kiến Thức Nền Tảng' },
   { key:'tang-thuc', icon:'🌱', short:'Hạt giống', label:'Hạt Giống Phước - Nghiệp' },
@@ -85,6 +87,28 @@ function render(container, ctx){
     state.reviewSubmitting = false; draw();
   }
 
+  function challengeHtml(){
+    const c = state.challenge || {};
+    const box = body => `<div class="section" style="background:var(--gold-soft);border:2px solid var(--gold-line);"><div style="font-size:16px;font-weight:800;margin-bottom:6px;">🎯 Việc nhỏ 7 ngày</div>${body}</div>`;
+    const todo = cat => `Trước mỗi khoản <b>${esc(String(cat).split(' / ')[0])}</b>: thở một nhịp, hỏi «mình có thật cần không?»`;
+    if(c.active){
+      const day = Math.floor((new Date(isoDate(new Date())) - new Date(c.active.start)) / 86400000) + 1;
+      if(day <= 7) return box(`<div style="font-size:16px;line-height:1.5;">${todo(c.active.cat)}</div><div style="font-size:15px;font-weight:700;color:var(--gold-dark);margin-top:6px;">Ngày ${day}/7</div>`);
+      return box(`<div style="font-size:16px;line-height:1.5;">Đủ 7 ngày rồi. ${todo(c.active.cat)}<br>Bạn làm được không?</div><div class="btn-row" style="margin-top:10px;justify-content:flex-start;gap:8px;"><button class="btn btn-sm" data-challenge="yes">Làm được</button><button class="btn btn-sm btn-ghost" data-challenge="no">Chưa trọn</button></div>`);
+    }
+    // Vừa trả lời xong thì nghỉ hết ngày đó, không mời tiếp ngay.
+    if(c.last && c.last.at === isoDate(new Date())) return box(`<div style="font-size:16px;line-height:1.5;">${c.last.ok?'Tuyệt. Bạn đã giữ được lời với chính mình.':'Không sao. Nhìn ra được là đã tiến một bước.'}</div>`);
+    if(!state.worryCat) return '';
+    return box(`<div style="font-size:16px;line-height:1.5;">${todo(state.worryCat)}</div><button class="btn btn-sm" data-challenge="start" style="margin-top:10px;">Mình nhận 7 ngày</button>`);
+  }
+  function answerChallenge(action){
+    const c = state.challenge || {}, today = isoDate(new Date());
+    if(action==='start') state.challenge = { active:{ cat: state.worryCat, start: today }, last: null };
+    else if(c.active) state.challenge = { active: null, last:{ cat: c.active.cat, ok: action==='yes', at: today } };
+    saveModuleDraft(ctx, CHALLENGE_KEY, state.challenge);
+    draw();
+  }
+
   function reviewSectionHtml(){
     return `
       <div style="margin-top:28px;">
@@ -120,7 +144,7 @@ function render(container, ctx){
     const sixtyAgo = new Date(Date.now() - 60*86400000).toISOString().slice(0,10);
     const pd = new Date(); pd.setDate(1); pd.setMonth(pd.getMonth()-1);
     const prevStart = `${pd.getFullYear()}-${String(pd.getMonth()+1).padStart(2,'0')}-01`;
-    const [setup, monthRefl, entry, weekly, snaps, monthEntries, recent, karma, budgets, recurDraft, prevEntries] = await Promise.all([
+    const [setup, monthRefl, entry, weekly, snaps, monthEntries, recent, karma, budgets, recurDraft, prevEntries, weekEntries, challenge] = await Promise.all([
       ctx.supabase.from('tc_networth_snapshots').select('estimated_income')
         .eq('user_id', ctx.user.id).not('estimated_income', 'is', null).limit(1).maybeSingle(),
       ctx.supabase.from('tc_monthly_reflections').select('*')
@@ -138,7 +162,15 @@ function render(container, ctx){
       ctx.supabase.from('tc_budgets').select('category_label, limit_amount').eq('user_id', ctx.user.id).eq('month', month),
       loadModuleDraft(ctx, 'khoan-co-dinh'),
       ctx.supabase.from('tc_finance_entries').select('type, amount, category_label').eq('user_id', ctx.user.id).gte('entry_date', prevStart).lt('entry_date', monthStart),
+      ctx.supabase.from('tc_finance_entries').select('category_label, vibe').eq('user_id', ctx.user.id).eq('type', 'expense').eq('vibe', 'red')
+        .gte('entry_date', isoDate(new Date(Date.now() - 6*86400000))),
+      loadModuleDraft(ctx, CHALLENGE_KEY),
     ]);
+    // Mục làm mình lo nhất 7 ngày qua (đếm số lần) — nguyên liệu cho việc nhỏ 7 ngày.
+    const redCount = {};
+    (weekEntries.data||[]).forEach(e=>{ if(e.category_label) redCount[e.category_label] = (redCount[e.category_label]||0)+1; });
+    state.worryCat = Object.keys(redCount).sort((a,b)=>redCount[b]-redCount[a])[0] || null;
+    state.challenge = challenge || {};
     const r = monthRefl.data;
     const hasGoal = !!(r && (Number(r.goal_income)||Number(r.goal_savings)||Number(r.goal_debt_reduction)||Number(r.goal_new_asset)||(r.goal_new_asset_type||'').trim()));
     const hasMonthReflection = !!(r && (r.reflection_regret||r.reflection_worth||r.reflection_blocker||r.reflection_good_habit||r.reflection_bad_habit));
@@ -234,12 +266,29 @@ function render(container, ctx){
     if((state.recurDue||[]).length) todo.push({ icon:'🔁', text:`${state.recurDue.length} khoản cố định chưa ghi`, key:'khoan-co-dinh' });
     (state.warns||[]).slice(0,2).forEach(w=>todo.push({ icon:'⚠️', text:`${String(w.label).split(' / ')[0]}: đã dùng ${w.pct}% hạn mức`, key:'muc-tieu' }));
     if(next) todo.push({ icon:next.icon, text:next.label, key:next.key });
+    // Nút Ghi đã lo việc "chưa ghi hôm nay", nên chỗ "nên làm tiếp" chỉ lấy việc khác.
+    const others = todo.filter(t=>t.key!=='ghi-chep');
+    const first = others[0], rest = others.slice(1);
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
         <div style="font-size:24px;font-weight:800;">${esc(name||'Bạn')} 👋</div>
         ${state.streak>0?`<div style="background:var(--gold-soft);border:1px solid var(--gold-line);border-radius:999px;padding:6px 14px;font-size:16px;font-weight:700;color:var(--gold-dark);">🔥 ${state.streak} ngày liên tiếp</div>`:''}
       </div>
 
+      <div data-key="ghi-chep" class="btn btn-full" style="display:block;cursor:pointer;text-align:center;padding:16px;margin:0 0 6px;font-size:19px;">✍️ Ghi một khoản</div>
+      <div style="text-align:center;font-size:15px;color:var(--ink-soft);margin-bottom:14px;">${state.todayLogged?'Hôm nay đã ghi ✓':'Hôm nay chưa ghi khoản nào'}</div>
+
+      <div class="section" data-key="tong-ket-thang" style="cursor:pointer;">
+        <div style="font-size:16px;font-weight:800;margin-bottom:6px;">📝 Tháng này của bạn${infoBtn('month')}</div>
+        <div style="font-size:19px;line-height:1.4;">${insight}</div>
+        ${infoBox('month')}
+      </div>
+
+      ${first ? `<div class="section" data-key="${first.key}" style="cursor:pointer;display:flex;align-items:center;gap:12px;"><span style="font-size:28px;flex:none;">${first.icon}</span><span style="flex:1;"><b style="display:block;font-size:15px;color:var(--ink-soft);">👉 Nên làm tiếp</b><span style="font-size:17px;font-weight:700;">${esc(first.text)}</span></span><span style="color:var(--ink-mute);">›</span></div>` : ''}
+      ${challengeHtml()}
+
+      <details id="tc-home-more" ${localStorage.getItem('tc_home_more')==='1'?'open':''} style="margin:6px 0 16px;">
+        <summary style="cursor:pointer;font-size:16px;font-weight:800;text-align:center;padding:12px;border:2px solid var(--line);border-radius:14px;margin-bottom:14px;">📊 Xem thêm: tâm thức, tài sản, chi tiêu</summary>
       ${tamThucCardHtml(state.monthList, 'tháng này', { weakestArea: state.weakestArea })}
 
       <div class="section dark" data-key="${net==null?'thiet-lap-nhanh':'tong-ket-thang'}" style="text-align:center;cursor:pointer;padding:22px 20px;">
@@ -256,21 +305,15 @@ function render(container, ctx){
              ${state.netDelta!=null?`<div style="display:inline-block;margin-top:8px;background:${state.netDelta>=0?'var(--accent)':'var(--danger)'};color:#fff;border-radius:999px;padding:3px 14px;font-size:15px;font-weight:700;">${state.netDelta>=0?'▲':'▼'} ${fmtShort(Math.abs(state.netDelta))}</div>`:''}`}
       </div>
 
-      <div class="section" data-key="tong-ket-thang" style="cursor:pointer;">
-        <div style="font-size:16px;font-weight:800;margin-bottom:6px;">📝 Tháng này của bạn${infoBtn('month')}</div>
-        <div style="font-size:19px;line-height:1.4;">${insight}</div>
-        ${infoBox('month')}
-      </div>
-
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;">
         <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--accent-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">💰</div><div style="font-size:18px;font-weight:800;color:var(--accent-dark);margin-top:4px;">${fmtShort(state.income)}</div><div style="font-size:13.5px;color:var(--ink-soft);white-space:nowrap;">Thu tháng này</div>${cmp(state.income, state.prev?state.prev.income:0, true)}</div>
         <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--danger-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">💸</div><div style="font-size:18px;font-weight:800;color:var(--danger);margin-top:4px;">${fmtShort(state.expense)}</div><div style="font-size:13.5px;color:var(--ink-soft);white-space:nowrap;">Chi tháng này</div>${cmp(state.expense, state.prev?state.prev.expense:0, false)}</div>
         <div data-key="tong-ket-thang" style="cursor:pointer;background:var(--gold-soft);border-radius:20px;padding:14px 6px;text-align:center;"><div style="font-size:34px;line-height:1;">🏦</div><div style="font-size:18px;font-weight:800;color:var(--gold-dark);margin-top:4px;">${fmtShort(state.tichLuy)}</div><div style="font-size:14px;color:var(--ink-soft);">Đã tích lũy</div></div>
       </div>
 
-      ${todo.length ? `<div class="section" style="padding:14px 16px;">
-        <div style="font-size:16px;font-weight:800;margin-bottom:4px;">👉 Hôm nay nên làm gì</div>
-        ${todo.map(t=>`<div data-key="${t.key}" style="cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);"><span style="font-size:26px;line-height:1;flex:none;">${t.icon}</span><span style="flex:1;font-size:16px;line-height:1.4;">${esc(t.text)}</span><span style="color:var(--ink-mute);flex:none;">›</span></div>`).join('')}
+      ${rest.length ? `<div class="section" style="padding:14px 16px;">
+        <div style="font-size:16px;font-weight:800;margin-bottom:4px;">👉 Việc khác nên làm</div>
+        ${rest.map(t=>`<div data-key="${t.key}" style="cursor:pointer;display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);"><span style="font-size:26px;line-height:1;flex:none;">${t.icon}</span><span style="flex:1;font-size:16px;line-height:1.4;">${esc(t.text)}</span><span style="color:var(--ink-mute);flex:none;">›</span></div>`).join('')}
       </div>` : ''}
       ${(state.warns||[]).length ? `<div class="section" data-key="muc-tieu" style="cursor:pointer;">
         <div style="font-size:16px;font-weight:800;margin-bottom:10px;">⚠️ Sắp vượt ngân sách <span style="font-weight:600;color:var(--ink-soft);">· mới ${state.monthPct}% tháng</span></div>
@@ -306,6 +349,8 @@ function render(container, ctx){
         ${EXPLORE.map(e=>`<div data-key="${e.key}" title="${esc(e.label)}" style="cursor:pointer;text-align:center;width:84px;"><div style="width:58px;height:58px;border-radius:50%;background:var(--panel);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto;">${e.icon}</div><div style="font-size:14px;font-weight:600;color:var(--ink-soft);margin-top:4px;">${e.short}</div></div>`).join('')}
       </div>
 
+      </details>
+
       <details style="margin-top:22px;">
         <summary style="cursor:pointer;font-size:15.5px;font-weight:700;color:var(--ink-soft);">❓ Lưu ý &amp; đánh giá</summary>
         <div style="margin-top:10px;">
@@ -321,6 +366,9 @@ function render(container, ctx){
       el.onclick = ()=>{ location.hash = el.getAttribute('data-key'); };
     });
     container.querySelectorAll('[data-info]').forEach(el=>{ el.onclick = (e)=>{ e.stopPropagation(); const k = el.getAttribute('data-info'); state.info[k] = !state.info[k]; draw(); }; });
+    const more = container.querySelector('#tc-home-more');
+    if(more) more.ontoggle = ()=>{ try{ localStorage.setItem('tc_home_more', more.open?'1':'0'); }catch(e){} };
+    container.querySelectorAll('[data-challenge]').forEach(el=>{ el.onclick = ()=>answerChallenge(el.getAttribute('data-challenge')); });
     const rvComment = container.querySelector('#rv-comment');
     if(rvComment) rvComment.oninput = ()=>{ state.reviewComment = rvComment.value; };
     const rvSubmit = container.querySelector('[data-action="submit-review"]');

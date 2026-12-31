@@ -29,6 +29,7 @@ const VIBE_INFO = {
 
 const TOUR_STEPS = [
   { selector: '#gc-cal-open', title: 'Xem và ghi ngày đã qua', text: 'Bấm ◀ ▶ để lùi/tiến từng ngày, hoặc bấm vào ngày để mở lịch tháng (ô xanh là ngày đã ghi). Chọn ngày nào thì ghi và xem đúng ngày đó.' },
+  { selector: '#gc-quick', title: 'Ghi nhanh khoản hay gặp', text: 'Chạm một khoản quen thuộc rồi chạm một mặt cảm xúc là lưu xong. Nút hiện ra khi bạn đã ghi một khoản giống nhau từ 2 lần.' },
   { selector: '#gc-type-chips', title: 'Thu nhập hay chi tiêu', text: 'Chọn đúng loại giao dịch trước — form bên dưới sẽ đổi theo (thu nhập hỏi chia quỹ, chi tiêu hỏi Tài sản/Tiêu sản).' },
   { selector: '#gc-vibe-chips', title: 'Vibe Check — bước quan trọng nhất', text: 'Chọn cảm nhận thật của bạn lúc tiền vào/ra. Đây là dữ liệu gốc cho toàn bộ tâm thức tài chính của cuốn sổ này, không phải lựa chọn cho có.' },
   { selector: '#gc-submit', title: 'Lưu giao dịch', text: 'Ghi chân thật mỗi ngày, dù khoản nhỏ nhất — đây là dữ liệu gốc mà Tổng Kết Tuần/Tháng và các tính năng khác đều dựa vào.' },
@@ -72,6 +73,8 @@ function render(container, ctx){
     formBeforeEdit: null,
     expandedOptionsIds: new Set(),
     debtWarning: null,
+    // Ghi một chạm + phản hồi sau khi lưu (31/12): recent = 60 ngày gần nhất để tìm khoản hay ghi và tính chuỗi ngày.
+    recent: [], quickArmed: false, saved: null,
     categories: [],
     showCustomCategory: false,
     reasonOpen: false,   // ô "Cảm nhận" chỉ hiện khi bấm "💭 Thêm cảm nhận" (Quỳnh 07/12)
@@ -340,7 +343,52 @@ function render(container, ctx){
     draw();
   }
 
+  async function loadRecent(){
+    const since = isoDate(new Date(Date.now() - 60*86400000));
+    const { data } = await ctx.supabase.from('tc_finance_entries')
+      .select('entry_date,type,amount,category,category_label,description')
+      .eq('user_id', ctx.user.id).gte('entry_date', since).order('entry_date', { ascending:false });
+    state.recent = data || [];
+  }
+  // Khoản "hay ghi" = cùng loại + mục + số tiền từ 2 lần trở lên, lấy 4 khoản nhiều nhất.
+  function quickItems(){
+    const by = {};
+    state.recent.forEach(e=>{
+      if(!e.category_label) return;
+      const k = [e.type, e.category_label, Number(e.amount)].join('|');
+      if(!by[k]) by[k] = { n:0, e };
+      by[k].n++;
+    });
+    return Object.values(by).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n).slice(0,4).map(x=>x.e);
+  }
+  function quickHtml(){
+    const items = state.editingId ? [] : quickItems();
+    if(!items.length) return '';
+    return `<div id="gc-quick" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">${items.map((e,i)=>`
+      <div data-quick="${i}" style="display:flex;align-items:center;gap:8px;min-width:0;padding:8px 10px;border-radius:14px;cursor:pointer;background:var(--panel);border:2px solid var(--line);">
+        <span style="font-size:22px;flex:none;">${categoryIcon(e.category_label, e.type)}</span>
+        <span style="min-width:0;line-height:1.25;"><b style="display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(e.category_label)}</b><span style="font-size:15px;font-weight:800;color:${e.type==='income'?'var(--accent)':e.type==='tich_luy'?'var(--gold-dark)':'var(--danger)'};">${fmtMoneyShort(Number(e.amount))}</span></span>
+      </div>`).join('')}</div>`;
+  }
+  function buildSaved(vibe){
+    const spent = state.entries.filter(e=>e.type==='expense').reduce((t,e)=>t+Number(e.amount),0);
+    const days = new Set(state.recent.map(e=>e.entry_date));
+    let cur = new Date(); if(!days.has(isoDate(cur))) cur = new Date(cur.getTime() - 86400000);
+    let streak = 0; while(days.has(isoDate(cur))){ streak++; cur = new Date(cur.getTime() - 86400000); }
+    const say = { green:'Tiền đi qua trong biết ơn. Giữ nhịp này nhé.', red:'Thở một nhịp. Ghi ra được là bạn đang nhìn thẳng vào nó.', gray:'Khoản sau, dừng một nhịp xem lòng mình thế nào.' }[vibe] || '';
+    return { spent, streak, say, count: state.entries.length, today: state.date === isoDate(new Date()) };
+  }
+  function savedHtml(){
+    const s = state.saved; if(!s) return '';
+    return `<div id="gc-saved" style="background:var(--accent-soft);border:2px solid var(--accent);border-radius:16px;padding:12px 14px;">
+      <div style="display:flex;justify-content:space-between;gap:8px;font-size:17px;font-weight:800;color:var(--accent-dark);"><span>✓ Đã lưu</span><span data-saved-close="1" style="cursor:pointer;">✕</span></div>
+      <div style="font-size:15px;font-weight:700;margin-top:4px;">${s.today?'Hôm nay':'Ngày này'}: ${s.count} khoản · chi ${fmtMoneyShort(s.spent)}${s.streak>1?` · 🔥 ${s.streak} ngày liên tiếp`:''}</div>
+      <div style="font-size:15px;line-height:1.45;color:var(--ink-soft);margin-top:4px;">${s.say}</div>
+    </div>`;
+  }
+
   async function submit(){
+    if(state.saving) return;
     const amt = Number(state.form.amount);
     if(!amt || amt <= 0){ state.error = '👆 Nhập số tiền.'; draw(); return; }
     // Ghi nhanh kiểu bấm-chọn: không gõ nội dung thì lấy luôn tên danh mục làm nội dung (2026-12-06, chị Quỳnh: ít chữ).
@@ -387,8 +435,13 @@ function render(container, ctx){
       state.form = blankForm(state.form.type); state.reasonOpen = false;
       await clearModuleDraft(ctx, DRAFT_KEY);
     }
-    state.showCustomCategory = false;
+    state.showCustomCategory = false; state.quickArmed = false;
     await load();
+    if(!wasEditing){
+      await loadRecent();
+      state.saved = buildSaved(payload.vibe); draw();
+      window.scrollTo(0,0);
+    }
     await loadCategories();
   }
 
@@ -410,6 +463,8 @@ function render(container, ctx){
         ${state.error ? `<div class="gc-toast">${esc(state.error)}</div>` : ''}
         ${state.editingId ? `<div class="gc-toast" style="background:var(--accent);">✏️ Đang sửa — chỉnh xong bấm ✓</div>` : ''}
 
+        ${savedHtml()}
+        ${quickHtml()}
         <div class="gc-types" id="gc-type-chips">
           ${[['income','💰','var(--accent)','var(--accent-soft)'],['expense','💸','var(--danger)','var(--danger-soft)'],['tich_luy','🏦','var(--gold)','var(--gold-soft)']].map(([k,ic,col,bg])=>`<div data-type="${k}" style="background:${state.form.type===k?'var(--panel)':bg};border:3px solid ${state.form.type===k?col:'transparent'};${state.form.type===k?'':'opacity:.65;'}">${ic}</div>`).join('')}
         </div>
@@ -434,7 +489,7 @@ function render(container, ctx){
           <div class="gc-bub" data-cat-more="1"><i style="background:var(--line);color:var(--ink-soft);font-size:30px;">➕</i><b>Thêm</b></div>
         </div>
 
-        <div class="gc-ask">🪷 Lúc này lòng bạn thế nào?</div>
+        <div class="gc-ask">${state.quickArmed?'👇 Chạm một mặt là lưu luôn':'🪷 Lúc này lòng bạn thế nào?'}</div>
         <div class="gc-faces" id="gc-vibe-chips">
           ${[['green','😊','Biết ơn'],['red','😰','Lo âu'],['gray','😶','Tự động']].map(([k,face,name])=>`<div data-vibe="${k}" title="${esc(VIBE_INFO[k].label.replace(/^\S+\s/,''))}" style="background:${state.form.vibe===k?(k==='green'?'var(--accent-soft)':k==='red'?'var(--danger-soft)':'var(--line)'):'var(--panel)'};border:3px solid ${state.form.vibe===k?(k==='green'?'var(--accent)':k==='red'?'var(--danger)':'var(--ink-mute)'):'var(--line)'};${state.form.vibe&&state.form.vibe!==k?'opacity:.5;':''}">${face}<small>${name}</small></div>`).join('')}
           <div data-gc-more="1" style="border:3px solid var(--line);background:var(--panel);font-size:26px;font-weight:800;color:var(--ink-soft);">⋯</div>
@@ -581,8 +636,17 @@ function render(container, ctx){
     container.querySelectorAll('[data-edit]').forEach(el=>{
       el.onclick = ()=>startEdit(el.getAttribute('data-edit'));
     });
+    container.querySelectorAll('[data-quick]').forEach(el=>{
+      el.onclick = ()=>{
+        const e = quickItems()[Number(el.getAttribute('data-quick'))]; if(!e) return;
+        state.form = { type:e.type, amount:String(Number(e.amount)), description:e.description||e.category_label, category:e.category||'', category_label:e.category_label, vibe:null, vibe_reason:'' };
+        state.quickArmed = true; state.saved = null; state.error = null; draw(); persistDraft();
+      };
+    });
+    const savedClose = container.querySelector('[data-saved-close]');
+    if(savedClose) savedClose.onclick = ()=>{ state.saved = null; draw(); };
     container.querySelectorAll('#gc-type-chips [data-type]').forEach(el=>{
-      el.onclick = ()=>{ state.form.type = el.getAttribute('data-type'); state.error = null; draw(); persistDraft(); };
+      el.onclick = ()=>{ state.quickArmed = false; state.saved = null; state.form.type = el.getAttribute('data-type'); state.error = null; draw(); persistDraft(); };
     });
     const catChips = container.querySelector('#gc-category-chips');
     if(catChips) catChips.querySelectorAll('[data-category]').forEach(el=>{
@@ -590,7 +654,7 @@ function render(container, ctx){
     });
     const vibeChips = container.querySelector('#gc-vibe-chips');
     if(vibeChips) vibeChips.querySelectorAll('[data-vibe]').forEach(el=>{
-      el.onclick = ()=>{ state.form.vibe = el.getAttribute('data-vibe'); state.error = null; draw(); persistDraft(); };
+      el.onclick = ()=>{ state.form.vibe = el.getAttribute('data-vibe'); state.error = null; if(state.quickArmed && !state.editingId){ submit(); return; } draw(); persistDraft(); };
     });
     const roEl = container.querySelector('#gc-reason-open');
     if(roEl) roEl.onclick = ()=>{ state.reasonOpen = true; draw(); const f = container.querySelector('#gc-vibe-reason'); if(f) f.focus(); };
@@ -667,6 +731,7 @@ function render(container, ctx){
   }
 
   load();
+  loadRecent().then(draw);
   loadDebtWarning();
   loadCategories();
   restoreDraft();

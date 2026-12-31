@@ -442,8 +442,8 @@ async function maybeShowTcPushPrompt(){
   overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(20,24,20,.78);display:flex;align-items:center;justify-content:center;padding:20px;';
   overlay.innerHTML = `
     <div style="max-width:420px;width:100%;background:#fff;border-radius:14px;padding:26px 24px;box-shadow:0 12px 36px rgba(0,0,0,.3);">
-      <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:20px;color:var(--ink);margin-bottom:8px;">🔔 Bật thông báo để không lỡ giá ưu đãi</div>
-      <div style="font-size:15px;line-height:1.6;color:var(--ink-soft);margin-bottom:14px;">Giá mở khoá TRỌN ĐỜI tăng dần theo thời gian dùng thử — 299.000đ trong 15 ngày đầu, sau đó tự động lên 599.000đ rồi 999.000đ. Bật thông báo để được nhắc trước 3 ngày mỗi lần giá sắp tăng, không cần tự nhớ ngày.</div>
+      <div style="font-family:'Be Vietnam Pro',sans-serif;font-weight:900;font-size:20px;color:var(--ink);margin-bottom:8px;">🔔 Để mình nhắc bạn ghi mỗi tối</div>
+      <div style="font-size:15px;line-height:1.6;color:var(--ink-soft);margin-bottom:14px;">Mỗi tối một lời nhắc nhỏ, bạn ghi lại vài khoản trong ngày. Ghi đều thì mới thấy tiền đi đâu và lòng mình thế nào với tiền. Đổi giờ nhắc hoặc tắt ở mục Ghi Chép.</div>
       <div id="tcpp-error" style="display:none;color:var(--danger,#A6462E);font-size:16px;margin-bottom:10px;"></div>
       <div style="display:flex;gap:10px;justify-content:flex-end;align-items:center;">
         <span id="tcpp-skip" style="font-size:16px;color:var(--ink-soft);cursor:pointer;">Để sau</span>
@@ -822,7 +822,8 @@ function renderApp(){
   // popup khoá đè lên trên (chặn hết click xuống nội dung thật phía dưới bằng pointer-events, không
   // cho sửa/lưu dữ liệu premium khi chưa trả phí) — KHÁC hẳn trước đây (render thẳng renderUpgradeScreen
   // thay hoàn toàn nội dung, không cho thấy trang thật là gì trước khi mua).
-  if(PREMIUM_ROUTES.has(AppState.route) && !canAccess) renderLockOverlay(content);
+  // 'tong-ket' tự quyết khoá hay không (có 1 tuần Tổng Kết Tuần miễn phí), xem tong-ket.js.
+  if(PREMIUM_ROUTES.has(AppState.route) && AppState.route!=='tong-ket' && !canAccess) renderLockOverlay(content);
   else removeLockOverlay();
 }
 
