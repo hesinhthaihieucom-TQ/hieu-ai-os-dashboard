@@ -110,3 +110,12 @@ body{ line-height:1.7; }
 .quiz-more{ display:block; text-align:center; margin-top:6px; font-size:16px; font-weight:600; color:#1F5A3F; }
 .quiz-again{ display:block; margin:12px auto 0; background:none; border:0; font-family:inherit; font-size:15px; color:#6E7A6F; text-decoration:underline; cursor:pointer; }
 .quiz-result-header{ padding:30px 6px 0; }
+
+/* ===== Nút cam đất trầm (chị chọn 31/12) + chữ vàng đậm hơn cho dễ đọc ===== */
+.btn-main{ background:linear-gradient(180deg,#C0603A,#A74A26); box-shadow:0 10px 24px -12px rgba(167,74,38,.7); }
+.nav-cta{ background:#AF5130; }
+.btn-sec{ border-color:#D9A58C; color:#9A4220; }
+.door[style*="#EA580C"]{ --c:#B5532B !important; }
+h1 em,.hx h1 em,.sec h2 em,.gift h2 em{ color:#8C6614; }
+.study h2 em,.cta h2 em{ color:#F0CE7A; }
+.tag,.hx-kicker,.gift-i .ic,.quiz-result-icon .ic{ color:#735410; }
