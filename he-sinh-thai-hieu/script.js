@@ -29,8 +29,8 @@
 
 // ---------- Proof tabs + lightbox ----------
 function proofSwitch(tab) {
-  document.querySelectorAll('.proof-tabs .tab-btn').forEach(function (t) { t.classList.toggle('active', t.dataset.tab === tab); });
-  document.querySelectorAll('.proof-panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
+  document.querySelectorAll('.tabs .tab-btn').forEach(function (t) { t.classList.toggle('active', t.dataset.tab === tab); });
+  document.querySelectorAll('#proof .panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + tab); });
 }
 function proofZoom(card) {
   var src = card.querySelector('img').src;
