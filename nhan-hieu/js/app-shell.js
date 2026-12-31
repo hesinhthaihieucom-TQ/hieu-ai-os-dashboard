@@ -1284,7 +1284,7 @@ function renderApp(){
     if(!items.length) return '';
     return `<div class="nv-group"><div class="nv-gh">${esc(g.t)}</div><div class="nv-grid">${items.map(k=>{
       const m = NAV_META[k] || ['•', k];
-      return `<div class="sidebar-item nv-tile ${AppState.route===k?'active':''}" data-key="${k}"><span class="nv-ic">${m[0]}</span><span class="nv-lb">${esc(m[1])}</span><span class="num">${navNum[k]}</span></div>`;
+      return `<div class="sidebar-item nv-tile ${AppState.route===k?'active':''}" data-key="${k}"><span class="nv-ic">${PAGE_ICON_SVG[k] ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="23" height="23">${PAGE_ICON_SVG[k]}</svg>` : m[0]}</span><span class="nv-lb">${esc(m[1])}</span><span class="num">${navNum[k]}</span></div>`;
     }).join('')}</div></div>`;
   }).join('');
 

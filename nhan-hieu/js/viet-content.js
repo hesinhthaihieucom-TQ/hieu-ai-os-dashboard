@@ -141,17 +141,6 @@ function render(container, ctx){
       <p>Nhập chủ đề/ý tưởng, hoặc bấm "Viết →" từ 1 ý tưởng ở bước khác — AI sẽ viết bài đầy đủ.</p>
       ${(state.result || state.ideaText || state.khoGocSource) ? `<span class="btn-ghost btn btn-sm" data-action="reset-draft" style="margin-top:8px;">Reset, làm bài mới</span>` : ''}
       </div>
-      <div class="vc-flow">
-        <div class="vc-st ${(state.ideaText||state.khoGocSource)?'done':'cur'}"><span>💡</span><b>Nhập ý tưởng</b></div><i></i>
-        <div class="vc-st ${state.result?'done':((state.ideaText||state.khoGocSource)?'cur':'')}"><span>🤖</span><b>AI viết bài</b></div><i></i>
-        <div class="vc-st ${state.savedId?'done':(state.result?'cur':'')}"><span>💾</span><b>Chấm &amp; lưu</b></div>
-      </div>
-      <div class="chip-links">
-        <a class="chip-link" href="#kho-content">📚 Kho Content</a>
-        <a class="chip-link" href="#kho-hook">🪝 Kho Hook</a>
-        <a class="chip-link" href="#lich-dang">🗓️ Lịch Đăng Bài</a>
-      </div>
-      ${!state.positioning ? `<div class="hint-box">Chưa có Định Vị đã lưu — vẫn viết được bình thường, nhưng nếu <a href="#dinh-vi">làm Định Vị trước</a>, bài viết sẽ đúng giọng văn và đối tượng của bạn hơn.</div>` : ''}
       <div class="card">
         ${state.khoGocSource ? `
           <div class="hint-box">Đang viết từ 1 bài trong <b>Kho Content</b> — sẽ <b>giữ nguyên hook và cấu trúc/trình tự bài gốc</b> (đây là công thức đã kiểm chứng viral), chỉ đổi câu từ ở các đoạn còn lại bằng giọng và câu chuyện của bạn, không sao chép nguyên văn. <span style="cursor:pointer;text-decoration:underline;" data-action="cancel-kho-goc">Huỷ, viết bài mới thay vì giữ nguyên →</span></div>
@@ -245,6 +234,17 @@ function render(container, ctx){
         ${state.error?`<div class="error-box">${esc(state.error)}</div>`:''}
       </div>
 
+      <div class="vc-flow">
+        <div class="vc-st ${(state.ideaText||state.khoGocSource)?'done':'cur'}"><span>💡</span><b>Nhập ý tưởng</b></div><i></i>
+        <div class="vc-st ${state.result?'done':((state.ideaText||state.khoGocSource)?'cur':'')}"><span>🤖</span><b>AI viết bài</b></div><i></i>
+        <div class="vc-st ${state.savedId?'done':(state.result?'cur':'')}"><span>💾</span><b>Chấm &amp; lưu</b></div>
+      </div>
+      <div class="chip-links">
+        <a class="chip-link" href="#kho-content">Kho Content</a>
+        <a class="chip-link" href="#kho-hook">Kho Hook</a>
+        <a class="chip-link" href="#lich-dang">Lịch Đăng Bài</a>
+      </div>
+      ${!state.positioning ? `<div class="hint-box">Chưa có Định Vị đã lưu — vẫn viết được bình thường, nhưng nếu <a href="#dinh-vi">làm Định Vị trước</a>, bài viết sẽ đúng giọng văn và đối tượng của bạn hơn.</div>` : ''}
       ${state.result ? resultHtml() : ''}
 
       <div style="margin-top:28px;">

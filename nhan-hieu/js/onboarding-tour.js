@@ -44,7 +44,7 @@ function startOnboardingTour(userId, alreadySeen, onSeen){
   overlay.id = 'onboarding-tour-overlay';
   overlay.style.cssText = 'position:fixed;inset:0;z-index:9999;pointer-events:none;';
   overlay.innerHTML = `
-    <div id="ot-welcome" style="position:fixed;top:0;left:${sidebarWidth}px;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;">
+    <div id="ot-welcome" style="position:fixed;top:0;left:${sidebarWidth}px;right:0;bottom:0;display:${window.innerWidth<820?'none':'flex'};align-items:center;justify-content:center;text-align:center;pointer-events:none;">
       <div style="max-width:420px;padding:0 24px;">
         <div style="font-family:'Playfair Display',serif;font-size:30px;color:#fff;margin-bottom:12px;">Chào mừng đến với Xây Nhân Hiệu!</div>
         <div style="font-size:16px;color:#DCEAE4;line-height:1.6;">Cùng xem nhanh từng bước ở sidebar bên trái trước khi bắt đầu nhé.</div>

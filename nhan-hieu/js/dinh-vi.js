@@ -321,7 +321,6 @@ function render(container, ctx){
         <div class="tag">Bước 1 · Định Vị</div>
         <h1>Tìm ra định vị thương hiệu chuẩn nhất</h1>
         <p>Trả lời thật 16 câu hỏi trong 5 nhóm — mất khoảng 9-11 phút. AI sẽ phân tích và trả về bản định vị đầy đủ, dùng được ngay.</p>
-        <p style="color:var(--accent);font-size:15px;font-weight:600;margin-top:6px;">💡 Nên trả lời kỹ, thật ngay từ đầu — mỗi lần bấm "Sửa lại câu trả lời" để làm lại sẽ tính thêm 8 lượt AI trong số lượt dùng thử của bạn.</p>
       </div>
       <div class="dv-stats">
         <div><b>16</b><span>câu hỏi</span></div><div><b>5</b><span>nhóm</span></div><div><b>~10</b><span>phút</span></div>
@@ -344,7 +343,7 @@ function render(container, ctx){
 
       <div class="btn-row" style="align-items:center;margin-top:20px;">
         <button class="btn" data-action="start" ${state.reconstructingAnswers?'disabled':''}>${state.reconstructingAnswers?'Đang khôi phục câu trả lời…':(hasSaved?'Sửa lại câu trả lời':'Bắt đầu')}</button>
-        ${!state.reconstructingAnswers?`<span style="font-size:12.5px;color:var(--ink-soft);">(tốn 8 lượt AI)</span>`:''}
+        ${!state.reconstructingAnswers?`<span style="font-size:12.5px;color:var(--ink-soft);">(tốn 8 lượt AI, làm lại cũng vậy — nên trả lời kỹ)</span>`:''}
         ${hasSaved?`<button class="btn-ghost btn" data-action="view-saved">Xem định vị đã lưu</button>`:''}
       </div>
       ${kitHoSoBannerHtml()}
