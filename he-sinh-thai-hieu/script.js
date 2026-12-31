@@ -39,103 +39,62 @@ function proofZoom(card) {
 }
 
 // ---------- Quiz ----------
+// 3 câu, mỗi câu 3 lựa chọn đại diện 3 nhánh. Kết quả chỉ 1 món MIỄN PHÍ để bắt đầu.
+// Ba câu ra ba nhánh khác nhau thì lấy theo câu 1 (khó khăn lớn nhất), không chọn bừa.
 (function () {
-  var BRANCHES = {
-    hanh: { name: 'HIỂU HẠNH', color: '#B8862E', logo: '/he-sinh-thai-hieu/assets/images/branch-hanh.png', link: 'https://hesinhthaihieu.com/sodongtientamthuc/' },
-    manh: { name: 'HIỂU MẠNH', color: '#2F6F62', logo: '/he-sinh-thai-hieu/assets/images/branch-manh.png', link: 'https://hieu-de-khoe-manh.vercel.app/' },
-    kenh: { name: 'HIỂU KÊNH', color: '#EA580C', logo: '/he-sinh-thai-hieu/assets/images/branch-kenh.png', link: 'https://xaynhanhieu8dongtien.netlify.app/' }
+  var KQ = {
+    hanh: { nhanh: 'Hiểu Hạnh · Tiền & tâm thức', ten: 'Sổ Dòng Tiền', vi: 'Nhìn rõ tiền đi đâu trước, rồi mới gỡ được chỗ kẹt.', nut: 'Dùng thử miễn phí', link: 'https://hesinhthaihieu.com/sodongtientamthuc/lp/' },
+    manh: { nhanh: 'Hiểu Mạnh · Sức khoẻ', ten: 'Bản Đồ Sức Khoẻ', vi: 'Biết cơ thể đang yếu chỗ nào thì mới sửa đúng chỗ.', nut: 'Đánh giá miễn phí', link: 'https://hieu-de-khoe-manh.vercel.app/' },
+    kenh: { nhanh: 'Hiểu Kênh · Nhân hiệu & dòng tiền', ten: 'Tìm định vị kênh', vi: 'Rõ mình nói cho ai nghe thì bài đăng mới có người dừng lại.', nut: 'Tìm định vị miễn phí', link: 'https://hesinhthaihieu.com/tailieu/tim-dinh-vi-kenh/' }
   };
-  var TOTAL = 5;
-  var state = { answers: {}, top: null };
-
-  window.quizOpen = function () {
-    document.getElementById('quizOverlay').classList.add('open');
-    document.body.style.overflow = 'hidden';
-    state.answers = {};
-    document.querySelectorAll('.quiz-opt').forEach(function (o) { o.classList.remove('selected'); });
-    goToStep(1);
-  };
-  window.quizClose = function () {
-    document.getElementById('quizOverlay').classList.remove('open');
-    document.body.style.overflow = '';
-  };
+  var TOTAL = 3, answers = {};
+  var overlay = document.getElementById('quizOverlay');
 
   function goToStep(step) {
-    document.querySelectorAll('.quiz-step').forEach(function (el) { el.classList.toggle('active', el.dataset.step == step); });
+    overlay.querySelectorAll('.quiz-step').forEach(function (el) { el.classList.toggle('active', el.dataset.step == step); });
     var wrap = document.getElementById('quizProgressWrap');
-    if (step === 'result') {
-      wrap.style.display = 'none';
-    } else {
-      wrap.style.display = 'flex';
+    wrap.style.display = step === 'result' ? 'none' : 'flex';
+    if (step !== 'result') {
       document.getElementById('quizProgressFill').style.width = (step / TOTAL * 100) + '%';
       document.getElementById('quizProgressLabel').textContent = 'Câu ' + step + '/' + TOTAL;
     }
   }
-
-  document.querySelectorAll('.quiz-options').forEach(function (group) {
-    group.addEventListener('click', function (e) {
-      var btn = e.target.closest('.quiz-opt');
-      if (!btn) return;
-      var q = group.dataset.q;
-      group.querySelectorAll('.quiz-opt').forEach(function (o) { o.classList.remove('selected'); });
-      btn.classList.add('selected');
-      state.answers[q] = btn.dataset.val;
-      setTimeout(function () {
-        if (parseInt(q) < TOTAL) goToStep(parseInt(q) + 1);
-        else showResult();
-      }, 320);
-    });
-  });
-
   function showResult() {
-    var scores = { hanh: 0, manh: 0, kenh: 0 };
-    Object.values(state.answers).forEach(function (v) { scores[v]++; });
-    var ranked = Object.keys(scores)
-      .map(function (k) { return { key: k, score: scores[k], pct: Math.round(scores[k] / TOTAL * 100) }; })
-      .sort(function (a, b) { return b.score - a.score; });
-    state.top = ranked[0].key;
-
-    var html = '';
-    ranked.forEach(function (r, idx) {
-      var b = BRANCHES[r.key];
-      var isTop = idx === 0;
-      html += '<div class="quiz-rank' + (isTop ? ' top' : '') + '">' +
-        '<div class="quiz-rank-head">' +
-          '<div class="quiz-rank-logo"><img src="' + b.logo + '" alt="' + b.name + '"></div>' +
-          '<span class="quiz-rank-name">' + b.name + (isTop ? ' <span class="quiz-rank-badge">Phù hợp nhất</span>' : '') + '</span>' +
-          '<span class="quiz-rank-pct" style="color:' + b.color + '">' + r.pct + '%</span>' +
-        '</div>' +
-        '<div class="quiz-rank-bar-track"><div class="quiz-rank-bar-fill" style="width:' + r.pct + '%;background:' + b.color + '"></div></div>' +
-      '</div>';
-    });
-    document.getElementById('quizRanks').innerHTML = html;
+    var diem = { hanh: 0, manh: 0, kenh: 0 };
+    Object.keys(answers).forEach(function (q) { diem[answers[q]]++; });
+    var top = Object.keys(diem).filter(function (k) { return diem[k] >= 2; })[0] || answers[1];
+    var r = KQ[top];
+    document.getElementById('quizBranch').textContent = r.nhanh;
+    document.getElementById('quizName').textContent = 'Bắt đầu với ' + r.ten;
+    document.getElementById('quizWhy').textContent = r.vi;
+    var go = document.getElementById('quizGo'); go.textContent = r.nut + ' →'; go.href = r.link;
+    document.getElementById('quizMore').href = '/he-sinh-thai-hieu/san-pham#s-' + top;
     goToStep('result');
   }
-
-  window.quizGoToProduct = function () {
-    if (!state.top) return;
-    var branch = state.top;
-    quizClose();
-
-    var tabMap = { hanh: 'hanh', manh: 'manh', kenh: 'kenh' };
-    if (typeof proofSwitch === 'function') proofSwitch(tabMap[branch] || 'kenh');
-
-    setTimeout(function () {
-      var proofEl = document.getElementById('proof');
-      if (proofEl) proofEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 250);
-
-    setTimeout(function () {
-      var map = { hanh: 's-hanh', manh: 's-manh', kenh: 's-kenh' };
-      var el = document.getElementById(map[branch]);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 1900);
+  window.quizOpen = function () {
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    answers = {};
+    overlay.querySelectorAll('.quiz-opt').forEach(function (o) { o.classList.remove('selected'); });
+    goToStep(1);
   };
-
-  document.getElementById('quizOverlay').addEventListener('click', function (e) {
-    if (e.target === this) quizClose();
+  window.quizClose = function () {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  };
+  overlay.querySelectorAll('.quiz-options').forEach(function (group) {
+    var busy = false; // chạm 2 lần liền không được nhảy 2 câu
+    group.addEventListener('click', function (e) {
+      var btn = e.target.closest('.quiz-opt');
+      if (!btn || busy) return;
+      busy = true;
+      var q = +group.dataset.q;
+      group.querySelectorAll('.quiz-opt').forEach(function (o) { o.classList.toggle('selected', o === btn); });
+      answers[q] = btn.dataset.val;
+      setTimeout(function () { busy = false; if (q < TOTAL) goToStep(q + 1); else showResult(); }, 320);
+    });
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.getElementById('quizOverlay').classList.contains('open')) quizClose();
-  });
+  document.getElementById('quizMore').addEventListener('click', function () { quizClose(); });
+  overlay.addEventListener('click', function (e) { if (e.target === this) quizClose(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && overlay.classList.contains('open')) quizClose(); });
 })();
