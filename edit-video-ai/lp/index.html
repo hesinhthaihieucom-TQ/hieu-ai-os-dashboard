@@ -404,8 +404,10 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
 (function(){
   const WINDOW_MS = 24*60*60*1000;
   const PROMO = 990000, REGULAR = 990000, ORIGINAL = 3500000;   // Quỳnh 11/10: đồng hồ chỉ để KÍCH CẦU, hết giờ GIÁ VẪN GIỮ 990k (không lên giá)
-  const deadline = Date.now() + WINDOW_MS;
-  const activePrice = () => Date.now() < deadline ? PROMO : REGULAR;
+  // Giảm 20% đúng 31/12/2026–1/1/2027; trong đợt này đồng hồ đếm tới hạn thật, hết hạn tự về 990.000đ.
+  const SALE_END = new Date('2027-01-01T23:59:59+07:00').getTime(), SALE_PRICE = 792000;
+  const deadline = Date.now() < SALE_END ? SALE_END : Date.now() + WINDOW_MS;
+  const activePrice = () => Date.now() < SALE_END ? SALE_PRICE : (Date.now() < deadline ? PROMO : REGULAR);
   const fmt = n => n.toLocaleString('vi-VN') + 'đ';
   const CAI_DUM = 199000;
   // Cập nhật dòng "Tổng thanh toán" theo ô tick cài dùm
@@ -417,6 +419,7 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
     document.querySelectorAll('.tc-lp-price').forEach(el => el.textContent = fmt(p));
     document.querySelectorAll('.tc-lp-off').forEach(el => el.textContent = '-' + Math.round((ORIGINAL-p)/ORIGINAL*100) + '%');
     document.querySelectorAll('.tc-lp-save').forEach(el => el.textContent = fmt(ORIGINAL-p));
+    capNhatTong();
   }
   let timer;
   function tick(){
@@ -588,5 +591,18 @@ body{ overflow-x:clip; } /* khối tràn 100vw không sinh thanh cuộn ngang tr
 })();
 </script>
 <script src="moi.js?v=2"></script>
+<script>
+// Đợt giảm 20% cuối năm (Quỳnh chốt 31/12/2026): chỉ 31/12 và 1/1, tự biến mất sau 23h59 ngày 1/1.
+(function(){
+  var END=new Date('2027-01-01T23:59:59+07:00').getTime(); if(Date.now()>=END) return;
+  var b=document.createElement('div'); b.setAttribute('role','status');
+  b.style.cssText='position:relative;z-index:60;background:#DC2626;color:#fff;text-align:center;padding:11px 14px;font-weight:800;font-size:16px;line-height:1.45';
+  document.body.insertBefore(b,document.body.firstChild);
+  function two(n){return (n<10?'0':'')+n;}
+  function tick(){ var t=Math.floor((END-Date.now())/1000); if(t<=0){ location.reload(); return; }
+    b.textContent='🎉 Giảm 20% cuối năm, hết 23h59 ngày 1/1 · còn '+two(Math.floor(t/3600))+':'+two(Math.floor(t%3600/60))+':'+two(t%60); }
+  tick(); setInterval(tick,1000);
+})();
+</script>
 </body>
 </html>
