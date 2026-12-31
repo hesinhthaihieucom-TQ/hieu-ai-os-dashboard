@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giảm 20% ba chương trình xây kênh · chỉ 31/12 và 1/1</title>
+<meta name="description" content="Chọn chương trình hợp với bạn: Edit Video AI, Hiểu Kênh, Huấn luyện 1:1. Ưu đãi hết 23h59 ngày 1/1.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Giảm 20% ba chương trình xây kênh · chỉ hôm nay và ngày mai">
+<meta property="og:description" content="Chọn chương trình hợp với bạn. Hết 23h59 ngày 1/1.">
+<meta property="og:url" content="https://hesinhthaihieu.com/xay-kenh/uu-dai/">
+<meta property="og:image" content="https://hesinhthaihieu.com/xay-kenh/uu-dai/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#FFF7ED;color:#1F2937;font-size:16px;line-height:1.55}
+.hero{background:linear-gradient(160deg,#EA580C,#DC2626);color:#fff;text-align:center;padding:30px 18px 26px}
+.hero small{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.hero h1{font-size:30px;font-weight:800;line-height:1.25}
+.cd{display:inline-block;margin-top:14px;background:#fff;color:#B91C1C;border-radius:999px;padding:8px 18px;font-weight:800;font-variant-numeric:tabular-nums}
+main{max-width:520px;margin:0 auto;padding:20px 14px}
+.card{display:block;background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(154,52,18,.10);text-decoration:none;color:inherit;border:2px solid #FED7AA}
+.who{font-size:15px;color:#9A3412;font-weight:600}
+.card h2{font-size:22px;font-weight:800;margin:4px 0}
+.what{font-size:15px;color:#4B5563}
+.price{margin:10px 0 12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price s{color:#9CA3AF}
+.price b{font-size:28px;color:#DC2626;font-weight:800}
+.btn{display:block;text-align:center;background:#EA580C;color:#fff;border-radius:12px;padding:13px;font-weight:800}
+footer{text-align:center;font-size:15px;color:#9A3412;padding:6px 16px 30px;font-weight:600}
+</style>
+</head>
+<body>
+<header class="hero">
+  <small id="top">🔥 Chỉ duy nhất hôm nay và ngày mai</small>
+  <h1 id="h1">Giảm 20% để bạn bắt tay làm kênh</h1>
+  <div class="cd" id="cd" hidden></div>
+</header>
+<main>
+  <a class="card" href="../../edit-video-ai/lp/">
+    <div class="who">Bạn ngại dựng video</div>
+    <h2>Edit Video AI</h2>
+    <p class="what">Dùng AI dựng video, khỏi ngồi cắt ghép cả buổi.</p>
+    <div class="price"><s data-old>990.000đ</s><b data-sale="792.000đ" data-normal="990.000đ">990.000đ</b></div>
+    <span class="btn">Xem chương trình →</span>
+  </a>
+  <a class="card" href="../he-thong-tu-dong/">
+    <div class="who">Bạn bí bài mỗi ngày</div>
+    <h2>Hiểu Kênh</h2>
+    <p class="what">AI viết sẵn bài, đăng giúp và phụ trả lời bình luận.</p>
+    <div class="price"><s data-old>1.990.000đ</s><b data-sale="1.592.000đ" data-normal="1.990.000đ">1.990.000đ</b></div>
+    <span class="btn">Xem chương trình →</span>
+  </a>
+  <a class="card" href="../../xay-nhan-hieu-1-1/lp/">
+    <div class="who">Bạn muốn Quỳnh kèm trực tiếp</div>
+    <h2>Huấn luyện 1:1</h2>
+    <p class="what">3 buổi Zoom riêng, lộ trình làm cho đúng kênh của bạn.</p>
+    <div class="price"><s data-old>7.900.000đ</s><b data-sale="6.320.000đ" data-normal="7.900.000đ">7.900.000đ</b></div>
+    <span class="btn">Xem chương trình →</span>
+  </a>
+</main>
+<footer>Hệ Sinh Thái HIỂU · Tú Quỳnh</footer>
+<script>
+// Đợt giảm 20% cuối năm (Quỳnh chốt 31/12/2026): hết 23h59 ngày 1/1 thì trang tự về giá thường.
+(function(){
+  var END=new Date('2027-01-01T23:59:59+07:00').getTime();
+  var cd=document.getElementById('cd');
+  function two(n){return (n<10?'0':'')+n;}
+  function show(){
+    var t=Math.floor((END-Date.now())/1000), sale=t>0;
+    document.querySelectorAll('[data-sale]').forEach(function(e){e.textContent=e.getAttribute(sale?'data-sale':'data-normal');});
+    document.querySelectorAll('[data-old]').forEach(function(e){e.hidden=!sale;});
+    cd.hidden=!sale;
+    if(!sale){ document.getElementById('top').textContent='Hệ Sinh Thái HIỂU'; document.getElementById('h1').textContent='Chọn chương trình xây kênh hợp với bạn'; return; }
+    cd.textContent='Còn '+two(Math.floor(t/3600))+':'+two(Math.floor(t%3600/60))+':'+two(t%60);
+  }
+  show(); setInterval(show,1000);
+})();
+</script>
+</body>
+</html>
