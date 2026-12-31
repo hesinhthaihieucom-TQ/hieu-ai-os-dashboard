@@ -87,6 +87,14 @@ function render(container, ctx){
     state.reviewSubmitting = false; draw();
   }
 
+  // 1 dòng tâm thức luôn nằm ngoài (khối đầy đủ đã gập ở "Xem thêm") — chị muốn nhìn là thấy (24/12).
+  function moodLine(){
+    const list = (state.monthList||[]).filter(e=>['green','red','gray'].includes(e.vibe));
+    if(!list.length) return '';
+    const pct = k => Math.round(list.filter(e=>e.vibe===k).length / list.length * 100);
+    return `<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:16px;font-weight:700;color:var(--gold-dark);">🪷 Lòng với tiền: 😊 ${pct('green')}% · 😰 ${pct('red')}% · 😶 ${pct('gray')}%</div>`;
+  }
+
   function challengeHtml(){
     const c = state.challenge || {};
     const box = body => `<div class="section" style="background:var(--gold-soft);border:2px solid var(--gold-line);"><div style="font-size:16px;font-weight:800;margin-bottom:6px;">🎯 Việc nhỏ 7 ngày</div>${body}</div>`;
@@ -281,6 +289,7 @@ function render(container, ctx){
       <div class="section" data-key="tong-ket-thang" style="cursor:pointer;">
         <div style="font-size:16px;font-weight:800;margin-bottom:6px;">📝 Tháng này của bạn${infoBtn('month')}</div>
         <div style="font-size:19px;line-height:1.4;">${insight}</div>
+        ${moodLine()}
         ${infoBox('month')}
       </div>
 
