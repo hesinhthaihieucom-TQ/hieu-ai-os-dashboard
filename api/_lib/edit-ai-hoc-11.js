@@ -3,7 +3,7 @@
 // hoặc đã chuyển học phí "SEVQR HL11 <ref_code>". Không nhận chỉ email trơn vì ai biết email cũng vào được.
 const { supabaseAdmin } = require('./supabase-admin');
 
-const AMOUNTS = [5900000, 6900000, 7900000, 8900000];
+const AMOUNTS = [5900000, 6320000, 6900000, 7900000, 8900000];
 
 async function laHocVien11(userId, email) {
   const em = String(email || '').toLowerCase();
