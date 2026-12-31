@@ -60,6 +60,7 @@ a{ color:inherit; }
 .sidebar-item:hover{ background:rgba(255,255,255,.06); color:#fff; }
 .sidebar-item.active{ background:rgba(255,255,255,.1); color:#fff; font-weight:700; }
 .sidebar-item .num{ width:30px; height:30px; border-radius:10px; background:rgba(255,255,255,.08); font-size:17px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.sidebar-item .num svg{ width:19px; height:19px; }
 .sidebar-item.active .num{ background:var(--gold); }
 .sidebar-item.nav-extra, .sidebar-item .t-short, .nav-grp{ display:none; }
 .sidebar-foot{ margin-top:auto; font-family:'Be Vietnam Pro',sans-serif; font-size:16px; color:#9CA396; line-height:1.6; padding:10px; border-top:1px solid rgba(255,255,255,.08); }
@@ -217,6 +218,7 @@ table.plan th{ background:var(--accent-soft); font-weight:600; font-size:16px; }
   .sidebar-nav{ margin-top:0; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; flex:none; overflow-y:auto; }
   .sidebar-item{ position:relative; flex-direction:column; justify-content:center; gap:4px; padding:8px 4px 8px; border-radius:20px; background:rgba(255,255,255,.07); text-align:center; font-size:16px; line-height:1.2; min-height:76px; }
   .sidebar-item .num{ width:40px; height:40px; border-radius:14px; font-size:22px; }
+  .sidebar-item .num svg{ width:24px; height:24px; }
   .sidebar-item .t-full{ display:none; }
   .sidebar-item .t-short, .sidebar-item.nav-extra{ display:flex; }
   .sidebar-item .t-short{ justify-content:center; font-weight:700; }
@@ -363,7 +365,8 @@ details.kt-section[open] summary.kt-summary::before{ content:'▾ '; }
 .gc-save{ font-size:20px; padding:15px; }
 .gc-screen > *{ flex-shrink:0; }
 .gc-types{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-.gc-types > div{ cursor:pointer; text-align:center; height:52px; border-radius:16px; font-size:28px; display:flex; align-items:center; justify-content:center; }
+.gc-types > div{ cursor:pointer; text-align:center; height:64px; border-radius:16px; font-size:24px; line-height:1.15; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.gc-types > div b{ font-size:15px; font-weight:800; }
 .gc-amount-row{ display:flex; align-items:center; gap:8px; }
 .gc-amount-row input{ flex:1; min-width:0; height:58px; padding:0 12px; border:1px solid var(--line); border-radius:16px; font-size:40px; font-weight:800; text-align:center; font-family:inherit; background:var(--input-bg); color:var(--ink); }
 .gc-del{ flex:0 0 54px; height:58px; display:flex; align-items:center; justify-content:center; border-radius:16px; background:var(--panel); border:1px solid var(--line); font-size:22px; cursor:pointer; user-select:none; }

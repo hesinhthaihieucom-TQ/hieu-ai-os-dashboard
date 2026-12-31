@@ -96,9 +96,26 @@ const BN_SVG = {
   'tong-ket': _bnSvg('<path d="M12 3v9h9"/><path d="M20.5 15A9 9 0 1 1 9 3.5"/>'),
   'muc-tieu': _bnSvg('<path d="M6 21V4"/><path d="M6 4h12l-2.5 4 2.5 4H6"/>'),
   '__menu': _bnSvg('<rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/>'),
+  'thiet-lap-nhanh': _bnSvg('<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.500 15.4 12 20 12 20z"/>'),
   plus: '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
 };
-const NAV_ICONS = { 'trang-chu':'🏠', 'thiet-lap-nhanh':'🎯', 'kien-thuc':'📖', 'tang-thuc':'🌱', 'muc-tieu':'🚩', 'ghi-chep':'✍️', 'danh-muc':'🗂️', 'tong-ket':'📊', 'nhap-sao-ke':'🏦', 'quan-ly-gd':'🧾', 'khoan-co-dinh':'🔁', 'quan-ly-no':'💳', 'nang-cap':'💎', 'tai-khoan':'👤', 'quan-tri':'🛠️' };
+const NAV_ICONS = {
+  'trang-chu': _bnSvg('<path d="M4 11l8-7 8 7"/><path d="M6 10v9h4v-5h4v5h4v-9"/>'),
+  'thiet-lap-nhanh': _bnSvg('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>'),
+  'kien-thuc': _bnSvg('<path d="M12 6c-2-1.5-4.5-2-8-2v14c3.500 0 6 .5 8 2 2-1.5 4.500-2 8-2V4c-3.500 0-6 .5-8 2z"/><path d="M12 6v14"/>'),
+  'tang-thuc': _bnSvg('<path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/>'),
+  'muc-tieu': _bnSvg('<path d="M6 21V4"/><path d="M6 4h12l-2.500 4 2.500 4H6"/>'),
+  'ghi-chep': _bnSvg('<path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 7l3 3"/>'),
+  'danh-muc': _bnSvg('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+  'tong-ket': _bnSvg('<path d="M12 3v9h9"/><path d="M20.500 15A9 9 0 1 1 9 3.500"/>'),
+  'nhap-sao-ke': _bnSvg('<path d="M3 9l9-5 9 5z"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>'),
+  'quan-ly-gd': _bnSvg('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
+  'khoan-co-dinh': _bnSvg('<path d="M4 11a8 8 0 0 1 14-4l2 2"/><path d="M20 4v5h-5"/><path d="M20 13a8 8 0 0 1-14 4l-2-2"/><path d="M4 20v-5h5"/>'),
+  'quan-ly-no': _bnSvg('<rect x="3" y="6" width="18" height="13" rx="2.500"/><path d="M3 10h18M7 15h4"/>'),
+  'nang-cap': _bnSvg('<path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18"/>'),
+  'tai-khoan': _bnSvg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.500 4.500-6 8-6s7 1.500 8 6"/>'),
+  'quan-tri': _bnSvg('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/>'),
+};
 const PREMIUM_ROUTES = new Set(NAV.filter(n=>n.premium).map(n=>n.key));
 // Route khách (chưa đăng nhập) được vào thẳng — 2026-08-26, góp ý Quỳnh: "gửi link cho người ta làm
 // bài Chấm Điểm Nghiệp, người ta ko phải đăng ký, làm xong muốn lưu thì mới hiện popup đăng ký".
@@ -738,7 +755,7 @@ function renderApp(){
       <div class="main"><div class="main-inner" id="main-content"></div></div>
     </div>
     <div class="bottom-nav" id="bottom-nav">
-      ${[['trang-chu','Nhà'],['tong-ket','Tổng kết'],['ghi-chep',''],['muc-tieu','Mục tiêu'],['__menu','Thêm']].map(([k,lb])=>
+      ${[['trang-chu','Nhà'],['tong-ket','Tổng kết'],['ghi-chep',''],(hasActiveAccess()?['muc-tieu','Mục tiêu']:['thiet-lap-nhanh','Tâm thức']),['__menu','Thêm']].map(([k,lb])=>
         k==='ghi-chep'
           ? `<div class="bn-plus" data-bn="${k}" aria-label="Ghi chép">${BN_SVG.plus}</div>`
           : `<div class="bn-item ${AppState.route===k?'active':''}" data-bn="${k}"><span class="bn-ic">${BN_SVG[k]}</span><span class="bn-lb">${lb}</span></div>`).join('')}

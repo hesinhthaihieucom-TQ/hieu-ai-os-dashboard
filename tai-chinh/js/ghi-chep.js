@@ -351,10 +351,12 @@ function render(container, ctx){
     state.recent = data || [];
   }
   // Khoản "hay ghi" = cùng loại + mục + số tiền từ 2 lần trở lên, lấy 4 khoản nhiều nhất.
+  // Để dành đã có nút loại riêng, nên mục "Tích Lũy" trong Chi (bản cũ, còn dùng làm hạn mức ở Mục Tiêu) không bày ra khi ghi.
+  function pickCats(){ return state.categories.filter(c=>c.type===state.form.type && !(c.type==='expense' && c.label===TICH_LUY_CATEGORY_LABEL)); }
   function quickItems(){
     const by = {};
     state.recent.forEach(e=>{
-      if(!e.category_label) return;
+      if(!e.category_label || (e.type==='expense' && e.category_label===TICH_LUY_CATEGORY_LABEL)) return;
       const k = [e.type, e.category_label, Number(e.amount)].join('|');
       if(!by[k]) by[k] = { n:0, e };
       by[k].n++;
@@ -466,7 +468,7 @@ function render(container, ctx){
         ${savedHtml()}
         ${quickHtml()}
         <div class="gc-types" id="gc-type-chips">
-          ${[['income','💰','var(--accent)','var(--accent-soft)'],['expense','💸','var(--danger)','var(--danger-soft)'],['tich_luy','🏦','var(--gold)','var(--gold-soft)']].map(([k,ic,col,bg])=>`<div data-type="${k}" style="background:${state.form.type===k?'var(--panel)':bg};border:3px solid ${state.form.type===k?col:'transparent'};${state.form.type===k?'':'opacity:.65;'}">${ic}</div>`).join('')}
+          ${[['income','💰','var(--accent)','var(--accent-soft)','Thu'],['expense','💸','var(--danger)','var(--danger-soft)','Chi'],['tich_luy','🏦','var(--gold)','var(--gold-soft)','Để dành']].map(([k,ic,col,bg,name])=>`<div data-type="${k}" style="background:${state.form.type===k?'var(--panel)':bg};border:3px solid ${state.form.type===k?col:'transparent'};${state.form.type===k?'':'opacity:.65;'}">${ic}<b>${name}</b></div>`).join('')}
         </div>
 
         <div class="gc-amount-box">
@@ -474,7 +476,7 @@ function render(container, ctx){
         </div>
         <div class="gc-cats" id="gc-cat-grid">
           ${(()=>{
-            const all = state.categories.filter(c=>c.type===state.form.type).slice();
+            const all = pickCats();
             const cur = state.form.category_label;
             if(cur && !all.some(c=>c.label===cur)) all.unshift({ label:cur });
             return all.map(c=>{
@@ -508,7 +510,7 @@ function render(container, ctx){
         <div class="gc-sheet-in">
           <div class="gc-sheet-head"><b>${state.form.type==='income'?'💰':state.form.type==='tich_luy'?'🏦':'💸'}</b><span class="gc-x" data-close-sheet="1">✕</span></div>
           <div class="gc-sheet-grid">
-            ${state.categories.filter(c=>c.type===state.form.type).map(c=>`<div class="gc-cat big ${state.form.category_label===c.label?'sel':''}" data-cat-tile="${esc(c.label)}"><i>${categoryIcon(c.label, state.form.type)}</i><b>${esc(c.label)}</b></div>`).join('')}
+            ${pickCats().map(c=>`<div class="gc-cat big ${state.form.category_label===c.label?'sel':''}" data-cat-tile="${esc(c.label)}"><i>${categoryIcon(c.label, state.form.type)}</i><b>${esc(c.label)}</b></div>`).join('')}
           </div>
           <div style="display:flex;gap:8px;margin-top:12px;">
             <input type="text" id="gc-category-label-custom" value="${state.showCustomCategory?esc(state.form.category_label):''}" placeholder="➕ ${isIncome?'VD: Cho thuê nhà':isTichLuy?'VD: Vàng, Cổ phiếu':'VD: Tiền điện nước'}" style="flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:16px;font-family:inherit;background:var(--input-bg);color:var(--ink);">
