@@ -1525,3 +1525,24 @@ html body #main-content .dv-ed-act .btn{ flex:1; padding:14px 20px!important; bo
 .vc-flow{ margin-top:18px; }
 .vc-st span{ filter:none; border-style:solid; }
 .hj-next{ background:#1B1511; }
+
+/* ==== Quản trị + Tài khoản gọn (31/12) ==== */
+.qt-tabs{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+.qt-tab{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 4px; border-radius:16px; border:1px solid #FBD9B5; background:#fff; font:700 13.5px 'Be Vietnam Pro',sans-serif; color:#111827; cursor:pointer; }
+.qt-tab span{ font-size:24px; line-height:1; }
+.qt-tab.on{ background:#1B1511; border-color:#E2A93B; color:#F6D77C; }
+#qt-hub-sub > .page-head:not(:has(button,.btn)){ display:none; }
+.qt-stats{ display:grid!important; grid-template-columns:repeat(2,1fr)!important; gap:10px; margin-bottom:12px; }
+.qt-stats .source-card{ margin:0!important; padding:14px 8px!important; text-align:center; border-radius:18px; }
+.qt-stats .ic{ font-family:'Playfair Display',serif; font-size:34px!important; font-weight:800; line-height:1.1; width:auto!important; height:auto!important; background:none!important; box-shadow:none!important; margin:0 auto!important; }
+.qt-stats .label{ font-size:13.5px; font-weight:700; margin-top:4px; }
+.qt-help{ margin:0 0 16px; font-size:14.5px; color:var(--ink-soft); }
+.qt-help summary{ cursor:pointer; font-weight:700; color:#9A6A12; list-style:none; }
+.qt-help div{ margin-top:8px; line-height:1.6; }
+html body #main-content .tk-card.tk-shut > :not(.tk-h){ display:none!important; }
+html body #main-content .tk-card .tk-h{ cursor:pointer; }
+html body #main-content .tk-card .tk-h::after{ content:"▾"; margin-left:auto; padding-left:8px; color:#C9A66B; }
+html body #main-content .tk-card:not(.tk-shut) .tk-h::after{ content:"▴"; }
+html body #main-content .tk-card.tk-shut{ padding-bottom:14px!important; }
+html body #main-content .tk-card.tk-shut .tk-h{ margin-bottom:0!important; }
+.tk-upload{ display:inline-block; padding:10px 16px; border-radius:999px; border:1px solid #E2A93B; background:#fff; font-weight:700; font-size:14.5px; cursor:pointer; }

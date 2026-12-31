@@ -56,7 +56,17 @@ function render(container, ctx){
   const DRAFT_KEY = 'tai-khoan-goals';
   function persistGoals(){ saveModuleDraft(ctx, DRAFT_KEY, state.goals); }
 
-  function draw(){ container.innerHTML = html(); bind(); }
+  const openCards = new Set(); // thẻ đang mở, giữ nguyên qua các lần vẽ lại
+  function draw(){ container.innerHTML = html(); bind(); foldCards(); }
+  function foldCards(){
+    container.querySelectorAll('.tk-card').forEach((card,i)=>{
+      const head = card.querySelector('.tk-h'); if(!head) return;
+      card.classList.toggle('tk-shut', !openCards.has(i));
+      head.setAttribute('role','button'); head.setAttribute('tabindex','0'); head.setAttribute('aria-expanded', String(openCards.has(i)));
+      head.onclick = ()=>{ openCards.has(i) ? openCards.delete(i) : openCards.add(i); foldCards(); };
+      head.onkeydown = e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); head.onclick(); } };
+    });
+  }
 
   async function loadGoalsDraft(){
     const draft = await loadModuleDraft(ctx, DRAFT_KEY);
@@ -178,7 +188,7 @@ function render(container, ctx){
             ? `<img src="${state.avatarPreview}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;">`
             : `<div style="width:72px;height:72px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;">${esc((state.fullName||'?').charAt(0).toUpperCase())}</div>`}
           <div>
-            <input type="file" accept="image/*" id="tk-avatar-upload" style="font-size:14.5px;">
+            <label class="tk-upload">📷 Đổi ảnh đại diện<input type="file" accept="image/*" id="tk-avatar-upload" hidden></label>
             ${state.avatarSaving?`<div style="font-size:13.5px;color:var(--ink-soft);margin-top:4px;">Đang lưu…</div>`:''}
           </div>
         </div>

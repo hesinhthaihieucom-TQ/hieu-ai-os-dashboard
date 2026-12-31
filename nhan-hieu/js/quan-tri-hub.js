@@ -9,13 +9,8 @@ function render(container, ctx){
   function draw(){
     container.innerHTML = `
       <div class="page-head"><h1>Quản trị</h1><p>Quản lý thành viên và duyệt nội dung đề xuất đẩy vào kho chung.</p></div>
-      <div class="chips" style="margin-bottom:18px;">
-        <div class="chip ${state.tab==='thanhvien'?'selected':''}" data-tab="thanhvien">Thành viên</div>
-        <div class="chip ${state.tab==='taichinh'?'selected':''}" data-tab="taichinh">Tài chính</div>
-        <div class="chip ${state.tab==='kho'?'selected':''}" data-tab="kho">Kho nội dung</div>
-        <div class="chip ${state.tab==='thongbao'?'selected':''}" data-tab="thongbao">Thông báo</div>
-        <div class="chip ${state.tab==='danhgia'?'selected':''}" data-tab="danhgia">Đánh giá app</div>
-        <div class="chip ${state.tab==='marketing'?'selected':''}" data-tab="marketing">Marketing</div>
+      <div class="qt-tabs">
+        ${[['thanhvien','👥','Thành viên'],['taichinh','💰','Tài chính'],['kho','📚','Kho nội dung'],['thongbao','📣','Thông báo'],['danhgia','⭐','Đánh giá'],['marketing','🎯','Marketing']].map(([k,i,t])=>`<button type="button" class="qt-tab ${state.tab===k?'on':''}" data-tab="${k}"><span>${i}</span>${t}</button>`).join('')}
       </div>
       <div id="qt-hub-sub"></div>
     `;

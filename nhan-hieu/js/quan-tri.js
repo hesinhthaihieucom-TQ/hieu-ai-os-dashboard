@@ -273,13 +273,13 @@ function render(container, ctx){
       .filter(x=>x.msg);
     return `
       <div class="page-head"><h1>Quản trị học viên</h1><p>Danh sách tài khoản, hạn dùng, và gia hạn nhanh sau khi học viên thanh toán. Xem doanh thu/chi phí/lợi nhuận ở tab <b>Tài chính</b>.</p></div>
-      <div style="font-size:13px;color:var(--ink-soft);margin-top:-12px;margin-bottom:16px;">Trần lượt dùng thử (trọn đời) chốt riêng lúc mỗi người đăng ký, xem đúng số ở từng thẻ bên dưới (mục "Đã dùng") — hiện tại người đăng ký từ 24/8 là 50 lượt, người đăng ký trước đó là ${TRIAL_AI_LIMIT} lượt. Trả phí thì đổi sang <b>${PAID_MONTHLY_AI_LIMIT} lượt/tháng</b> (bộ đếm khác, không cộng dồn với lượt dùng thử).</div>
+      <details class="qt-help"><summary>❓ Cách tính lượt</summary><div>Trần lượt dùng thử (trọn đời) chốt riêng lúc mỗi người đăng ký, xem đúng số ở từng thẻ bên dưới (mục "Đã dùng") — hiện tại người đăng ký từ 24/8 là 50 lượt, người đăng ký trước đó là ${TRIAL_AI_LIMIT} lượt. Trả phí thì đổi sang <b>${PAID_MONTHLY_AI_LIMIT} lượt/tháng</b> (bộ đếm khác, không cộng dồn với lượt dùng thử).</div></details>
 
-      <div class="source-grid" style="margin-bottom:20px;">
-        <div class="source-card"><div class="ic">${counts.active||0}</div><div class="label">Đang hoạt động</div></div>
-        <div class="source-card"><div class="ic">${counts.soon||0}</div><div class="label">Sắp hết hạn</div></div>
-        <div class="source-card"><div class="ic">${counts.expired||0}</div><div class="label">Đã hết hạn</div></div>
-        <div class="source-card"><div class="ic">${counts.none||0}</div><div class="label">Chưa kích hoạt</div></div>
+      <div class="source-grid qt-stats">
+        <div class="source-card"><div class="ic">${counts.active||0}</div><div class="label">✅ Đang hoạt động</div></div>
+        <div class="source-card"><div class="ic">${counts.soon||0}</div><div class="label">⏳ Sắp hết hạn</div></div>
+        <div class="source-card"><div class="ic">${counts.expired||0}</div><div class="label">⛔ Đã hết hạn</div></div>
+        <div class="source-card"><div class="ic">${counts.none||0}</div><div class="label">💤 Chưa kích hoạt</div></div>
       </div>
 
       ${mismatchCount>0 ? `<div class="error-box" style="margin-bottom:20px;">⚠️ Có <b>${mismatchCount} tài khoản</b> đã gắn "Gói" (chắc chắn đã kích hoạt tay) nhưng CHƯA bấm "💰 Đánh dấu đã trả phí" — họ đang bị hiện SAI trần lượt (trần dùng thử thay vì ${PAID_MONTHLY_AI_LIMIT} lượt/tháng). Tìm nhãn "⚠️ Chưa đánh dấu trả phí" trên từng thẻ bên dưới để sửa nhanh.</div>` : ''}
