@@ -18,7 +18,7 @@
 body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:#FFF7ED;color:#1F2937;font-size:16px;line-height:1.55}
 .hero{background:linear-gradient(160deg,#EA580C,#DC2626);color:#fff;text-align:center;padding:30px 18px 26px}
 .hero small{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
-.hero h1{font-size:30px;font-weight:800;line-height:1.25}
+.hero h1{text-wrap:balance;font-size:28px;font-weight:800;line-height:1.25}
 .cd{display:inline-block;margin-top:14px;background:#fff;color:#B91C1C;border-radius:999px;padding:8px 18px;font-weight:800;font-variant-numeric:tabular-nums}
 main{max-width:520px;margin:0 auto;padding:20px 14px}
 .card{display:block;background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px rgba(154,52,18,.10);text-decoration:none;color:inherit;border:2px solid #FED7AA}
@@ -30,16 +30,47 @@ main{max-width:520px;margin:0 auto;padding:20px 14px}
 .price s{color:#9CA3AF}
 .price b{font-size:28px;color:#DC2626;font-weight:800}
 .btn{display:block;text-align:center;background:#EA580C;color:#fff;border-radius:12px;padding:13px;font-weight:800}
+.proof{display:grid;grid-template-columns:minmax(0,.941fr) minmax(0,.667fr);gap:10px;align-items:start}
+figure{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px rgba(154,52,18,.10)}
+.zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.zoom img{display:block;width:100%;height:auto}
+figcaption{padding:8px 4px;font-size:15px;text-align:center;line-height:1.35}
+.note{font-size:15px;color:#6B7280;text-align:center;margin:8px 0 16px}
+.box{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;cursor:zoom-out;color:#fff;font-size:15px}
+.box[hidden]{display:none}
+.box img{max-width:100%;max-height:88vh;border-radius:10px}
+.more summary{cursor:pointer;color:#EA580C;font-weight:600;padding:6px 0;font-size:15px}
+.more .feat{margin-top:0}
+.card.vip{border:3px solid #EA580C;background:linear-gradient(180deg,#FFF1E2,#fff 45%)}
+.badge{display:inline-block;background:#DC2626;color:#fff;border-radius:999px;padding:5px 13px;font-size:15px;font-weight:800;margin-bottom:10px}
+.gifts{background:#FFF7ED;border:2px dashed #FB923C;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px}
+.gifts b{display:block;color:#B91C1C;font-size:16px;margin-bottom:6px}
+.gifts ul{list-style:none}.gifts li{padding:5px 0}
+.gifts small{display:block;color:#6B7280;font-size:15px}
+.ask{display:block;text-align:center;border:2px solid #0068FF;color:#0068FF;background:#fff;border-radius:14px;padding:14px;font-weight:800;text-decoration:none;margin-bottom:6px}
+.ask span{display:block;font-weight:400;color:#4B5563;font-size:15px}
 footer{text-align:center;font-size:15px;color:#9A3412;padding:6px 16px 30px;font-weight:600}
 </style>
 </head>
 <body>
 <header class="hero">
   <small id="top">🔥 Chỉ duy nhất hôm nay và ngày mai</small>
-  <h1 id="h1">Giảm 20% để bạn bắt tay làm kênh</h1>
+  <h1 id="h1">Giảm 20% để bạn<br>bắt tay làm kênh</h1>
   <div class="cd" id="cd" hidden></div>
 </header>
 <main>
+  <div class="proof">
+    <figure>
+      <button type="button" class="zoom" aria-label="Phóng to ảnh trang Facebook"><img src="../img/fb-proof-162k.jpg" alt="Trang Facebook thật của Tú Quỳnh, 162K người theo dõi" width="692" height="735"></button>
+      <figcaption><b>162K người theo dõi</b></figcaption>
+    </figure>
+    <figure>
+      <button type="button" class="zoom" aria-label="Phóng to ảnh số liệu bài viết"><img src="bang-chung.jpg" alt="Số liệu một bài: 1,6 triệu lượt xem, thu nhập ước tính 31,39 đô" width="404" height="606"></button>
+      <figcaption><b>1 bài: 31,39 US$</b></figcaption>
+    </figure>
+  </div>
+  <p class="note">Trang và số liệu thật của Quỳnh, mỗi kênh mỗi khác. Bấm ảnh để phóng to.</p>
+  <div class="box" id="box" hidden><img alt=""><span>Chạm để đóng ✕</span></div>
   <a class="card" href="../../edit-video-ai/lp/">
     <div class="who">Bạn ngại dựng video</div>
     <h2>Edit Video AI</h2>
@@ -60,15 +91,19 @@ footer{text-align:center;font-size:15px;color:#9A3412;padding:6px 16px 30px;font
       <li>🎯 Chọn ngách hợp với bạn từ chính Facebook của bạn</li>
       <li>🔍 Tìm kênh, bài viral và mổ xẻ công thức</li>
       <li>✍️ Viết sẵn bài mỗi sáng theo giọng của bạn</li>
+    </ul>
+    <details class="more"><summary>Xem thêm 4 việc AI làm giúp ▾</summary><ul class="feat">
       <li>📤 Tự đăng Facebook, Fanpage, TikTok, YouTube</li>
       <li>🔗 Tự tìm sản phẩm và gắn link tiếp thị</li>
       <li>💬 Trả lời bình luận, lọc người hỏi mua</li>
       <li>📊 Báo cáo tuần rồi tự chỉnh lịch đăng</li>
-    </ul>
+    </ul></details>
+
     <div class="price"><s data-old>1.990.000đ</s><b data-sale="1.592.000đ" data-normal="1.990.000đ">1.990.000đ</b></div>
     <span class="btn">Xem chương trình →</span>
   </a>
-  <a class="card" href="../../xay-nhan-hieu-1-1/lp/">
+  <a class="card vip" href="../../xay-nhan-hieu-1-1/lp/">
+    <span class="badge">⭐ Đầy đủ nhất · gồm cả 2 chương trình trên</span>
     <div class="who">Bạn muốn Quỳnh kèm trực tiếp</div>
     <h2>Huấn luyện 1:1</h2>
     <ul class="feat">
@@ -76,9 +111,18 @@ footer{text-align:center;font-size:15px;color:#9A3412;padding:6px 16px 30px;font
       <li>🗺️ Lộ trình thiết kế riêng cho kênh của bạn</li>
       <li>👩‍🏫 3 buổi Zoom 1:1, mỗi buổi 2 tiếng</li>
     </ul>
+    <div class="gifts">
+      <b>🎁 Tặng kèm, không mất thêm đồng nào</b>
+      <ul>
+        <li>🤖 Xây Kênh Tự Động bằng AI<small>giá thường 1.990.000đ</small></li>
+        <li>🎬 Edit Video AI<small>giá thường 990.000đ</small></li>
+        <li>📱 1 tháng dùng app Xây Nhân Hiệu</li>
+      </ul>
+    </div>
     <div class="price"><s data-old>7.900.000đ</s><b data-sale="6.320.000đ" data-normal="7.900.000đ">7.900.000đ</b></div>
     <span class="btn">Xem chương trình →</span>
   </a>
+  <a class="ask" href="https://zalo.me/0866849193" target="_blank" rel="noopener">Chưa biết chọn gói nào? Nhắn Quỳnh<span>Kể kênh của bạn qua Zalo, Quỳnh gợi ý gói hợp</span></a>
 </main>
 <footer>Hệ Sinh Thái HIỂU · Tú Quỳnh</footer>
 <script>
@@ -96,6 +140,11 @@ footer{text-align:center;font-size:15px;color:#9A3412;padding:6px 16px 30px;font
     cd.textContent='Còn '+two(Math.floor(t/3600))+':'+two(Math.floor(t%3600/60))+':'+two(t%60);
   }
   show(); setInterval(show,1000);
+  var box=document.getElementById('box');
+  document.querySelectorAll('.zoom').forEach(function(z){z.addEventListener('click',function(){var i=z.querySelector('img'),b=box.querySelector('img');b.src=i.src;b.alt=i.alt;box.hidden=false;});});
+  box.addEventListener('click',function(){box.hidden=true;});
+  // Thẻ bọc bằng <a>: bấm "Xem thêm" chỉ mở danh sách, không nhảy sang trang bán.
+  document.querySelectorAll('.more summary').forEach(function(m){m.addEventListener('click',function(e){e.preventDefault();var d=m.parentNode;d.open=!d.open;});});
 })();
 </script>
 </body>
