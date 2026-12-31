@@ -57,3 +57,26 @@
   var cu = { '#branches': 'san-pham', '#s-hanh': 'san-pham#s-hanh', '#s-manh': 'san-pham#s-manh', '#s-kenh': 'san-pham#s-kenh', '#proof': 'ket-qua', '#story': 'cau-chuyen', '#tailieu': 'qua-tang', '#hocvien': 'qua-tang#hocvien', '#ctv': 'cong-tac-vien' };
   if (cu[location.hash]) location.replace('/he-sinh-thai-hieu/' + cu[location.hash]);
 })();
+
+// Đếm khách: chỉ gửi "việc gì, ở trang nào". Không cookie, không thông tin cá nhân. Lỗi thì bỏ qua.
+(function () {
+  if (!/(hesinhthaihieu\.com|vercel\.app)$/.test(location.hostname) || navigator.webdriver) return;
+  var t = location.pathname.replace(/\/+$/, '').split('/').pop().replace(/\.html$/, '');
+  if (!t || t === 'he-sinh-thai-hieu' || t === 'index') t = 'trang-chu';
+  function dem(s) {
+    var body = JSON.stringify({ s: s, t: t });
+    if (!(navigator.sendBeacon && navigator.sendBeacon('/he-sinh-thai-hieu/api/web-dem', body))) {
+      fetch('/he-sinh-thai-hieu/api/web-dem', { method: 'POST', body: body, keepalive: true }).catch(function () {});
+    }
+  }
+  dem('xem');
+  var mo = window.quizOpen;
+  window.quizOpen = function () { dem('test_mo'); mo(); };
+  var overlay = document.getElementById('quizOverlay');
+  var kq = overlay && overlay.querySelector('.quiz-step[data-step="result"]');
+  if (kq) new MutationObserver(function () { if (kq.classList.contains('active')) dem('test_xong'); }).observe(kq, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="https://zalo.me/"]');
+    if (a) dem('zalo');
+  }, true);
+})();
