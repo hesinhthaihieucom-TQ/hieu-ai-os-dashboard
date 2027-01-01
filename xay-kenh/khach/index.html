@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Khách đăng ký soi kênh</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#17100c;color:#f6ecdf;font:16px/1.5 system-ui,sans-serif;padding:16px}
+main{max-width:1100px;margin:0 auto}h1{font-size:22px;color:#f0c674;margin:0 0 12px}
+input,button,select{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #5a4633;background:#241a13;color:inherit}
+button{cursor:pointer;background:#c2520f;border-color:#c2520f;color:#fff;font-weight:600}
+form{display:flex;flex-direction:column;gap:10px;max-width:340px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.the{background:#241a13;border:1px solid #43321f;border-radius:14px;padding:14px;margin-bottom:10px}.the.xong{opacity:.45}
+.the b{font-size:18px}.nho{color:#b9a48c;font-size:14px}.the a{color:#ffb35c;word-break:break-all}
+.hang{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}label{white-space:nowrap;cursor:pointer}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle}#loi{color:#ff9b8a}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Khách đăng ký soi kênh</h1>
+<p id="loi"></p>
+<form id="dn" hidden>
+  <input id="em" type="email" placeholder="Email tài khoản" autocomplete="username" required>
+  <input id="mk" type="password" placeholder="Mật khẩu" autocomplete="current-password" required>
+  <button>Đăng nhập</button>
+</form>
+<div id="trong" hidden>
+  <div class="bar">
+    <select id="ngay"><option value="1">24 giờ qua</option><option value="7" selected>7 ngày qua</option><option value="30">30 ngày qua</option></select>
+    <button id="tai" type="button">Tải lại</button>
+    <button id="chep" type="button">Chép để dán vào Google Sheet</button>
+    <span id="dem" class="nho"></span>
+  </div>
+  <div id="ds"></div>
+</div>
+</main>
+<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(function(){
+  var sb = window.supabase.createClient('https://ltcjlnvceuspnwldsbgi.supabase.co', 'sb_publishable_j0ohsTIc7Df5_dz5vDiniA_nB5jPYWy');
+  var $ = function(id){ return document.getElementById(id); }, ds = [];
+  function tach(n){
+    var m = /^FB: (.*?) \| Nghề: (.*?) \| Ngách: (.*)$/.exec(n || '');
+    return m ? { fb: m[1], nghe: m[2] === '-' ? '' : m[2], ngach: m[3] === '-' ? '' : m[3] } : { fb: '', nghe: '', ngach: n || '' };
+  }
+  function linkFb(t){
+    var u = /^https?:\/\//i.test(t) ? t : 'https://' + t;
+    try { return /(^|\.)(facebook\.com|fb\.com|fb\.me)$/i.test(new URL(u).hostname) ? u : ''; } catch (e) { return ''; }
+  }
+  function el(tag, chu, lop){ var e = document.createElement(tag); if (chu) e.textContent = chu; if (lop) e.className = lop; return e; }
+  function khoaXong(k){ return 'soi-xong:' + k.zalo + ':' + k.created_at; }
+  function gio(t){ return new Date(t).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }); }
+  function ve(){
+    $('ds').textContent = '';
+    $('dem').textContent = ds.length + ' người, xếp theo thứ tự đăng ký';
+    ds.forEach(function(k, i){
+      var t = tach(k.note), the = el('div', '', 'the'), hang = el('div', '', 'hang'), trai = el('div');
+      trai.appendChild(el('b', (i + 1) + '. ' + k.name));
+      trai.appendChild(el('div', gio(k.created_at) + ' · Zalo ' + k.zalo + (k.email ? ' · ' + k.email : '') + (k.status === 'da_thanh_toan' ? ' · đã chuyển 79K' : ''), 'nho'));
+      var o = el('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = !!localStorage.getItem(khoaXong(k));
+      c.onchange = function(){ if (c.checked) localStorage.setItem(khoaXong(k), '1'); else localStorage.removeItem(khoaXong(k)); the.classList.toggle('xong', c.checked); };
+      o.appendChild(c); o.appendChild(document.createTextNode(' Đã soi'));
+      hang.appendChild(trai); hang.appendChild(o); the.appendChild(hang);
+      var u = t.fb && linkFb(t.fb), p = el('div');
+      if (u) { var a = el('a', t.fb); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.appendChild(a); } else p.textContent = t.fb || 'Chưa gửi link Facebook';
+      the.appendChild(p);
+      if (t.nghe || t.ngach) the.appendChild(el('div', [t.nghe, t.ngach].filter(Boolean).join(' · ')));
+      if (c.checked) the.classList.add('xong');
+      $('ds').appendChild(the);
+    });
+  }
+  function hienDangNhap(){ $('trong').hidden = true; $('dn').hidden = false; }
+  function tai(){
+    sb.auth.getSession().then(function(r){
+      var s = r.data && r.data.session;
+      if (!s) { hienDangNhap(); return; }
+      return fetch('../api/xay-kenh-khach?days=' + $('ngay').value, { headers: { Authorization: 'Bearer ' + s.access_token } })
+        .then(function(x){ return x.json().then(function(j){
+          if (!x.ok) { $('loi').textContent = j.error || 'Có lỗi.'; if (x.status === 401 || x.status === 403) hienDangNhap(); return; }
+          $('loi').textContent = ''; $('dn').hidden = true; $('trong').hidden = false; ds = j.khach; ve();
+        }); });
+    }).catch(function(){ $('loi').textContent = 'Không tải được, bấm Tải lại.'; });
+  }
+  $('dn').onsubmit = function(e){
+    e.preventDefault(); $('loi').textContent = '';
+    sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('mk').value }).then(function(r){
+      if (r.error) { $('loi').textContent = 'Sai email hoặc mật khẩu.'; return; }
+      tai();
+    });
+  };
+  $('tai').onclick = tai; $('ngay').onchange = tai;
+  $('chep').onclick = function(){
+    // Dấu ' đầu ô: giữ số 0 đầu của Zalo và chặn nội dung khách gõ biến thành công thức trong Sheet.
+    var o = function(v){ v = String(v || '').replace(/[\t\r\n]+/g, ' '); return /^[=+\-@0]/.test(v) ? "'" + v : v; };
+    var dong = [['STT', 'Giờ đăng ký', 'Tên', 'Zalo', 'Email', 'Link Facebook', 'Nghề', 'Ngách'].join('\t')].concat(ds.map(function(k, i){
+      var t = tach(k.note); return [i + 1, gio(k.created_at), o(k.name), o(k.zalo), o(k.email), o(t.fb), o(t.nghe), o(t.ngach)].join('\t');
+    }));
+    navigator.clipboard.writeText(dong.join('\n')).then(function(){ $('dem').textContent = 'Đã chép ' + ds.length + ' người. Mở Google Sheet rồi dán.'; });
+  };
+  // Tự tải lại mỗi phút để khách mới đăng ký hiện lên trong lúc chị đang soi.
+  setInterval(function(){ if (!$('trong').hidden && !document.hidden) tai(); }, 60000);
+  tai();
+})();
+</script>
+</body>
+</html>
