@@ -50,9 +50,8 @@ module.exports = async (req, res) => {
   const src = String(b.src || '').replace(/[^\w.\-]/g, '').slice(0, 40);
   if (src) await supabaseAdmin(`xay_kenh_buoi_dang_ky?ref=eq.${ref}`, { method: 'PATCH', body: JSON.stringify({ src }) }).catch(() => {});
 
-  // Biến môi trường có thể trỏ hộp khác (1/1 chị không thấy thư nào), nên luôn gửi thêm về Gmail của chị.
-  const nhanBao = new Set(['ruby.tuquynh911@gmail.com', process.env.XAY_KENH_NOTIFY_EMAIL || process.env.ZOOM_LEAD_NOTIFY_EMAIL].filter(Boolean).map((x) => x.trim().toLowerCase()));
-  for (const to of nhanBao) {
+  const to = process.env.XAY_KENH_NOTIFY_EMAIL || process.env.ZOOM_LEAD_NOTIFY_EMAIL;
+  if (to) {
     await sendEmail({
       to,
       signature: false,
