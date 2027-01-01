@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
   }
   const vao = ZOOM_URL
     ? `<p><a href="${ZOOM_URL}">Vào phòng Zoom 19h30</a></p>`
-    : `<p>Link phòng Zoom em gửi trong nhóm Zalo trước giờ học: <a href="${NHOM_ZALO}">vào nhóm</a></p>`;
+    : `<p>Link phòng Zoom em gửi vào nhóm Zalo lúc 19h tối nay: <a href="${NHOM_ZALO}">vào nhóm</a></p>`;
   await sendEmail({
     to: email, fromName: 'Hiểu Để Xây Kênh - Hệ Sinh Thái HIỂU',
     subject: 'Em đã nhận kênh của bác: Zoom soi kênh 19h30 tối 1/1',
