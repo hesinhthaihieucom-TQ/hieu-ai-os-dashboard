@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soi kênh đầu năm 1/1/2027, Zoom miễn phí 19h30</title>
+<meta name="description" content="Gửi link Facebook, Quỳnh soi kênh trực tiếp trên Zoom tối 1/1/2027. Miễn phí.">
+<meta property="og:title" content="1111: Soi kênh, khai kênh đầu năm. Zoom miễn phí 19h30">
+<meta property="og:description" content="Gửi link Facebook của bác, em soi trực tiếp trên Zoom tối 1/1/2027.">
+<meta property="og:image" content="https://hesinhthaihieu.com/xay-kenh/soi-kenh/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.5;color:#fff6e8;background:#1a0b07 radial-gradient(120% 70% at 50% 100%,#c2410c 0,#5b1d08 35%,#1a0b07 75%) fixed}
+main{max-width:520px;margin:0 auto;padding:24px 18px 48px}
+h1{margin:0;text-align:center;font-family:"Times New Roman",Georgia,serif;color:#ffd98a;font-size:96px;line-height:1;text-shadow:0 0 28px #ff7a1a}
+h2{text-wrap:balance;margin:4px 0 8px;text-align:center;font-family:"Times New Roman",Georgia,serif;font-size:32px;line-height:1.2;color:#ffe9bd}
+.sub{text-align:center;margin:0 0 20px}
+form,.xong{background:#fff4e2;color:#3a1c0c;border-radius:20px;padding:20px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+label small{font-weight:400;color:#8a6a55}
+input{width:100%;font-size:18px;padding:13px 14px;border:2px solid #e8c9a4;border-radius:12px;background:#fff;color:#2a1206}
+input:focus{outline:none;border-color:#e2461a}
+button,.nut{display:block;width:100%;margin-top:20px;padding:16px;border:0;border-radius:14px;background:#e2461a;color:#fff;font-size:19px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;text-wrap:balance}
+button:disabled{opacity:.6}
+.loi{color:#b91c1c;font-weight:700;margin:12px 0 0}
+.note{font-size:15px;color:#8a6a55;margin:12px 0 0}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>1111</h1>
+  <h2>SOI KÊNH, KHAI KÊNH ĐẦU NĂM</h2>
+  <p class="sub">Zoom miễn phí, <b>19h30 tối thứ Sáu 1/1/2027</b>.<br>Bác gửi kênh, em soi lần lượt theo thứ tự đăng ký.</p>
+
+  <form id="f" novalidate>
+    <label for="name">Tên của bác</label>
+    <input id="name" autocomplete="name">
+    <label for="zalo">Số Zalo</label>
+    <input id="zalo" inputmode="numeric" autocomplete="tel">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email">
+    <label for="fb">Link Facebook cần soi</label>
+    <input id="fb" inputmode="url" placeholder="facebook.com/tencuaban">
+    <label for="nghe">Nghề nghiệp hiện tại</label>
+    <input id="nghe">
+    <label for="ngach">Ngách bác muốn xây nhất <small>(chưa có thì bỏ trống)</small></label>
+    <input id="ngach">
+    <p class="loi" id="loi" hidden></p>
+    <button id="gui">TÔI MUỐN SOI KÊNH, KHAI KÊNH ĐẦU NĂM</button>
+    <p class="note">Nhớ để Facebook ở chế độ công khai. Thông tin dùng để soi kênh, gửi link Zoom và thư về xây kênh, bác dừng nhận lúc nào cũng được. <a href="/xay-kenh/chinh-sach-du-lieu/">Chính sách dữ liệu</a></p>
+  </form>
+
+  <div class="xong" id="xong" hidden>
+    <h2 style="color:#c2410c">Em nhận được rồi ạ!</h2>
+    <p>Hẹn bác <b>19h30 tối nay</b>.</p>
+    <a class="nut" id="zoom" hidden>Vào phòng Zoom</a>
+    <p id="nhom">Link Zoom em gửi trong nhóm Zalo trước giờ học:</p>
+    <a class="nut" href="https://zalo.me/g/1npxcsp9wlgbkv0kza70">Vào nhóm Zalo</a>
+  </div>
+</main>
+<script>
+(function(){
+  var K='soiKenh0101', O=['name','zalo','email','fb','nghe','ngach'], $=function(i){return document.getElementById(i)};
+  // Lưu nháp trên máy để thoát ra lấy link Facebook rồi quay lại không mất chữ đã gõ.
+  var nhap={}; try{nhap=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  O.forEach(function(i){ if(nhap[i]) $(i).value=nhap[i]; $(i).addEventListener('input',function(){ nhap[i]=$(i).value; try{localStorage.setItem(K,JSON.stringify(nhap))}catch(e){} }); });
+  $('f').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var body={}; O.forEach(function(i){body[i]=$(i).value});
+    var nut=$('gui'), chu=nut.textContent; nut.disabled=true; nut.textContent='Đang gửi...'; $('loi').hidden=true;
+    fetch('/xay-kenh/api/soi-kenh-dang-ky',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){ if(!r.ok) throw new Error(j.error); return j; });})
+      .then(function(j){
+        try{localStorage.removeItem(K)}catch(e){}
+        if(j.zoom){ $('zoom').href=j.zoom; $('zoom').hidden=false; $('nhom').textContent='Nhóm Zalo để nhận thông báo:'; }
+        $('f').hidden=true; $('xong').hidden=false; window.scrollTo(0,0);
+      })
+      .catch(function(e){ nut.disabled=false; nut.textContent=chu; $('loi').textContent=e.message&&e.message!=='Failed to fetch'?e.message:'Mạng đang chập chờn, bác bấm lại giúp em.'; $('loi').hidden=false; });
+  });
+})();
+</script>
+</body>
+</html>
