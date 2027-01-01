@@ -25,6 +25,11 @@ module.exports = async (req, res) => {
   if (!/^0\d{9}$/.test(zalo)) { res.status(400).json({ error: 'Số Zalo cần đủ 10 số, bắt đầu bằng 0.' }); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { res.status(400).json({ error: 'Vui lòng nhập email để nhận thư chào mừng.' }); return; }
 
+  // Soi kênh (từ 1/1/2027): link Facebook, nghề, ngách ghi vào cột note.
+  const cat = (v, n) => String(v || '').replace(/\s+/g, ' ').trim().slice(0, n);
+  const fb = cat(b.fb, 300), nghe = cat(b.nghe, 120), ngach = cat(b.ngach, 200);
+  const soi = fb ? `FB: ${fb} | Nghề: ${nghe || '-'} | Ngách: ${ngach || '-'}` : '';
+
   // Mã trùng (unique) cực hiếm — thử lại vài lần là đủ.
   let ref = null;
   for (let i = 0; i < 4 && !ref; i++) {
@@ -32,7 +37,7 @@ module.exports = async (req, res) => {
     try {
       const r = await supabaseAdmin('xay_kenh_buoi_dang_ky', {
         method: 'POST',
-        body: JSON.stringify({ name, zalo, email, ref: candidate, amount: 79000, status: free ? 'mien_phi' : 'cho_thanh_toan' }),
+        body: JSON.stringify({ name, zalo, email, ref: candidate, amount: 79000, status: free ? 'mien_phi' : 'cho_thanh_toan', ...(soi ? { note: soi } : {}) }),
         prefer: 'return=minimal',
       });
       if (r.ok) ref = candidate;
@@ -50,8 +55,8 @@ module.exports = async (req, res) => {
     await sendEmail({
       to,
       signature: false,
-      subject: `Đăng ký buổi 30/12: ${name} (${free ? 'miễn phí' : 'chờ CK 79K'})`,
-      html: `<p><b>${escHtml(name)}</b> — Zalo: ${escHtml(zalo)}${email ? ' — ' + escHtml(email) : ''}</p><p>Mã CK: <code>SEVQR BUOI29 ${ref}</code></p>`,
+      subject: `Soi kênh 1/1: ${name} (${free ? 'miễn phí' : 'chờ CK 79K'})`,
+      html: `<p><b>${escHtml(name)}</b> — Zalo: ${escHtml(zalo)}${email ? ' — ' + escHtml(email) : ''}</p><p>${escHtml(soi)}</p><p>Mã CK: <code>SEVQR BUOI29 ${ref}</code></p>`,
     }).catch(() => {});
   }
   if (free) {

@@ -6,7 +6,9 @@ const { ganNguon } = require('./send-email');
 
 const BUOI = {
   brand: 'Hiểu Để Xây Kênh - Hệ Sinh Thái HIỂU',
-  title: 'Xây kênh Facebook từ con số 0: tất tần tật trong 1 buổi tối',
+  title: 'Soi kênh, khai kênh đầu năm',
+  // Buổi tối 1/1: chỉ hiện giờ trong thư chào. Thư nhắc hàng loạt vẫn tắt (huy) vì chưa được duyệt.
+  toiNay: { het: '2027-01-01T21:30:00+07:00', chu: '19h30 tối thứ Sáu 1/1. Link Zoom mình gửi vào nhóm Zalo lúc 19h' },
   dateLabel: 'thứ Tư 30/12',
   timeLabel: '19h30 tối',
   startIso: '2026-12-30T19:30:00+07:00',
@@ -58,11 +60,13 @@ const BTN = 'display:inline-block;margin-top:6px;background:#EA580C;color:#fff;p
 
 // Buổi bị huỷ thì thư chào không ghi ngày cũ, không kèm link phòng.
 // Mở buổi mới: GIỮ registeredFromIso 25/12 để người đã đăng ký buổi huỷ vẫn được nhắc.
+const toiNay = () => BUOI.toiNay && Date.now() < Date.parse(BUOI.toiNay.het);
 function lichChu() {
+  if (toiNay()) return `, diễn ra lúc <b>${BUOI.toiNay.chu}</b>`;
   return BUOI.huy ? '. Lịch buổi tiếp theo mình sẽ báo qua email và nhóm Zalo' : `, diễn ra lúc <b>${BUOI.timeLabel} ${BUOI.dateLabel}</b>`;
 }
 function tieuDeChao() {
-  return `Bạn đã đăng ký Zoom “${BUOI.title}” (${BUOI.huy ? 'lịch mới báo sau' : `${BUOI.timeLabel} ${BUOI.dateLabel}`})`;
+  return `Bạn đã đăng ký Zoom “${BUOI.title}” (${toiNay() ? '19h30 tối 1/1' : BUOI.huy ? 'lịch mới báo sau' : `${BUOI.timeLabel} ${BUOI.dateLabel}`})`;
 }
 
 function zoomBlock() {
