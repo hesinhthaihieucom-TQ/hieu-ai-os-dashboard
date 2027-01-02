@@ -1,7 +1,18 @@
 // Cửa vào: đăng nhập → tải trang + ảnh riêng của mình về máy → mở trang.
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
-const show = id => ['auth', 'wait', 'setup'].forEach(x => { $(x).hidden = x !== id; });
+// màn đang mở sổ: mỗi lần một câu, giữ đủ lâu để mặt trời kịp mọc
+const QUOTES = ['Hôm nay là một ngày đẹp để bắt đầu.', 'Mình xứng đáng với một năm thật rực rỡ.', 'Mỗi điều mình làm là một bông hoa nở thêm.', 'Điều tuyệt vời đang trên đường đến với mình.', 'Sống trọn từng ngày, yêu trọn từng phút.', 'Năm nay mình toả sáng theo cách của riêng mình.'];
+let shownAt = 0;
+const show = id => {
+  ['auth', 'wait', 'setup'].forEach(x => { $(x).hidden = x !== id; });
+  document.body.classList.toggle('opening', id === 'wait');
+  if (id !== 'wait') return;
+  shownAt = Date.now();
+  $('quote').textContent = QUOTES[Math.floor(Math.random() * QUOTES.length)];
+};
+const progress = (done, all) => { $('progress').textContent = done + ' / ' + all; $('bar').style.width = done / all * 100 + '%'; };
+const enter = () => setTimeout(() => location.replace('trang'), Math.max(0, 2600 - (Date.now() - shownAt)));
 const note = t => { $('note').textContent = t; };
 const CACHE = 'd100-files';
 const local = path => new URL(path, location.href.split('?')[0]);
@@ -53,7 +64,7 @@ async function download(uid) {
       const { data, error } = await store.download(uid + '/' + name);
       if (error) throw error;
       await keep(cache, name, data);
-      $('progress').textContent = ++done + ' / ' + names.length;
+      progress(++done, names.length);
     }));
   }
   return true;
@@ -74,9 +85,9 @@ $('files').onchange = async e => {
     if (error) { show('setup'); return note('Chưa tải lên được ' + f.name + ': ' + error.message); }
     await cache.delete(local('img/' + f.name));
     await keep(cache, f.name, f);
-    $('progress').textContent = ++done + ' / ' + files.length;
+    progress(++done, files.length);
   }
-  location.replace('trang');
+  enter();
 };
 
 async function ready() {
@@ -92,7 +103,7 @@ async function start(session) {
   try {
     await ready();
     if (new URLSearchParams(location.search).has('nap') || !await download(session.user.id)) return show('setup');
-    location.replace('trang');
+    enter();
   } catch (err) {
     // mất mạng mà trên máy đã có bản cũ thì vẫn mở được
     if (await (await caches.open(CACHE)).match(local('trang'))) return location.replace('trang');
