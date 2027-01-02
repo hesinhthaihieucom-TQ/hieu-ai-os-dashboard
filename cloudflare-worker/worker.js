@@ -74,6 +74,7 @@ export default {
       { prefix: '/lotrinh90ngay', originPath: '/lo-trinh-90-ngay' }, // MỚI (2026-11-30) — trang học "Lộ trình 90 ngày xây kênh" (đăng nhập, kèm khoá Huấn Luyện 1:1), cần thêm Route riêng trong Dashboard: hesinhthaihieu.com/lotrinh90ngay*. Link riêng từng học viên: /lotrinh90ngay/<slug>/ (thêm học viên ở STUDENTS trong api/lo-trinh-content.js)
       { prefix: '/xay-kenh', originPath: '/xay-kenh' }, // MỚI (2026-11-25) — phễu "Checklist xây kênh" + đăng ký buổi chia sẻ 29/11 (xay-kenh/ + api/), cần thêm Route riêng trong Dashboard: hesinhthaihieu.com/xay-kenh*
       { prefix: '/hieumenh', originPath: '/hieu-menh' }, // MỚI (2026-12-23) — web tra cứu "Hiểu Mệnh" (Thần số học + Tử vi, hieu-menh/), cần thêm Route riêng trong Dashboard: hesinhthaihieu.com/hieumenh*. Luôn gửi link có dấu / cuối (hesinhthaihieu.com/hieumenh/) vì trang dùng đường dẫn tương đối
+      { prefix: '/100dieu', originPath: '/100-dieu' }, // MỚI (2027-01-02) — sổ "100 điều rực rỡ 2027" (đăng nhập), cần thêm Route riêng trong Dashboard: hesinhthaihieu.com/100dieu*
     ];
 
     const url = new URL(request.url);
