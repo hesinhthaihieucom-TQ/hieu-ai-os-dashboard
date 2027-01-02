@@ -43,6 +43,8 @@
 (function () {
   var b = document.querySelector('.burger'), m = document.getElementById('menu');
   if (b) b.addEventListener('click', function () { b.setAttribute('aria-expanded', m.classList.toggle('open')); });
+  // Bấm mục trỏ vào chính trang đang mở thì trang không tải lại, phải tự đóng menu
+  if (b) m.addEventListener('click', function (e) { if (e.target.closest('a')) { m.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
   var tab = new URLSearchParams(location.search).get('tab');
   if (tab && document.getElementById('panel-' + tab)) proofSwitch(tab);
   window.addEventListener('hashchange', function () {
