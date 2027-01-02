@@ -46,6 +46,14 @@
     },
   };
 
+  // app để nền rồi mở lại: có bản sổ mới thì tự nạp lại (đang gõ dở thì thôi)
+  document.addEventListener('visibilitychange', async () => {
+    if (document.visibilityState !== 'visible' || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName)) return;
+    const { data } = await sb.storage.from('d100').list(await uid, { search: 'page.html' });
+    const ver = data?.find(f => f.name === 'page.html')?.updated_at;
+    if (ver && ver !== localStorage.getItem('d100ver')) location.replace('./');
+  });
+
   const user = { id: () => uid };
   window.claude = { use: async name => ({ db, assets, downloads, user }[name] || null) };
 })();

@@ -61,7 +61,16 @@ async function download(uid) {
       // trang chính tải lại mỗi lần để có bản mới; ảnh đã có trên máy thì thôi
       const url = name.startsWith('_blob/') ? new URL('/' + name, location.origin) : local('img/' + name);
       if (name !== 'page.html' && await cache.match(url)) { done++; return; }
-      const { data, error } = await store.download(uid + '/' + name);
+      let data, error;
+      if (name === 'page.html') {
+        // đường dẫn ký mỗi lần một khác: không bị kho trả bản cũ đã nhớ
+        const signed = await store.createSignedUrl(uid + '/' + name, 60);
+        if (signed.error) throw signed.error;
+        const res = await fetch(signed.data.signedUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('chưa tải được sổ');
+        data = await res.blob();
+        localStorage.setItem('d100ver', top.data.find(f => f.name === name).updated_at);
+      } else ({ data, error } = await store.download(uid + '/' + name));
       if (error) throw error;
       await keep(cache, name, data);
       progress(++done, names.length);
